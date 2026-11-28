@@ -21,14 +21,17 @@
   var kind = function () { if (!kinds) kinds = X.sim.lines.map(function (l) { return { main: l.main, pre: l.pre, gnd: l.gnd, n: l.steps.length }; }); return kinds[S.line] || { n: 0 }; };
   var inStep = function () { return S.mode === 'story' && S.beat >= 0 && S.beat < kind().n; };
   /* which tab's hints may show: the Simulator's guide ('fin') or the Arm's machine ('arm') */
-  var tabNow = function () { return X.view === 'arm' && X.armMode !== 'rev' ? 'arm' : X.view === 'fin' && X.finMode === 'plumb' ? 'fin' : X.view === 'profit' ? 'profit' : null; };
-  var hostOf = function (t) { return t === 'arm' ? $('scene-arm') : t === 'profit' ? $('scene-profit') : $('cock'); };
+  var tabNow = function () { return X.view === 'map' && X.phone && X.phone.on ? 'circ' : X.view === 'arm' && X.armMode !== 'rev' ? 'arm' : X.view === 'fin' && X.finMode === 'plumb' ? 'fin' : X.view === 'profit' ? 'profit' : null; };
+  var hostOf = function (t) { return t === 'circ' ? root : t === 'arm' ? $('scene-arm') : t === 'profit' ? $('scene-profit') : $('cock'); };
   var inView = function (e) { if (!vis(e)) return false; var r = e.getBoundingClientRect(); return r.bottom > 40 && r.top < window.innerHeight - 40; };
   var firstIn = function (sel) { return [].slice.call(root.querySelectorAll(sel)).filter(inView)[0] || null; };
   var reach = function () { return X.armLay === 'reach'; };
 
   /* in order of precedence: the one moment a hint belongs to comes first, then the ones any step can carry */
   var HINTS = [
+    /* phone 1 (28 Nov 2026): the line the Circuit used to carry under the globe is now shown once, on the first visit */
+    { id: 'circ-map', tab: 'circ', side: 'top', line: function () { return 'Drag to turn the globe, tap a country. The ring at the top left jumps to a step.'; },
+      when: function () { return q('#isx-ph-wheel'); } },
     { id: 'call', side: 'card', line: function () { return 'No right answer, no score. Choose, then see what happened; the other path stays open.'; },
       when: function () { return S.mode === 'story' && S.ph === 'ask' ? q('#isx-sn-body .dc-opts') : null; } },
     { id: 'next', side: 'free', line: function () { return phone() || U.COARSE ? 'Swipe the card, or tap Next.' : 'Next, or → on your keyboard.'; },
@@ -71,6 +74,7 @@
 
   function quiet(t) {
     if (off() || !t || X.intro || (X.enter && X.enter.on) || document.hidden || (X.remind && X.remind.on) || (X.opening && X.opening.on) || (X.views && X.views.on)) return true;
+    if (t === 'circ') return !X.booted || !!(X.phone && (X.phone.state.pick || X.phone.state.open || X.phone.state.full));
     if (t === 'arm') return !$('scene-arm');
     if (t === 'profit') return !$('scene-profit') || !X.profit || !X.profit.state.ready;
     return !$('cock') || (X.simtour && X.simtour.on) || !!q('#isx-cock.dcall');   /* the entry says how the guide works; hints start on the first card. Call screen round: a call covers the window and says on its own screen that there is no right answer, so no hint sits behind it */
@@ -156,7 +160,7 @@
   X.on('simpick', function (d) { if (!cur || (d.n == null && d.e == null)) return; if (cur.id === 'map' || (cur.id === 'gauge' && d.n)) close(false); });
   X.on('simtray', function (t) { if (cur && (t === 'read' ? cur.id === 'gauge' : !!t)) close(false); });
   X.on('views', function (id) { if (cur && id) close(false); });
-  X.on('view', function () { if (cur && cur.tab !== tabNow()) close(false); if (tabNow() === 'arm') { at = 'arm:' + X.armRel + ':' + (X.armSel || '') + ':' + X.armLay; later(1300); } if (tabNow() === 'profit') { at = 'profit:view'; later(1300); } });
+  X.on('view', function () { if (cur && cur.tab !== tabNow()) close(false); if (tabNow() === 'arm') { at = 'arm:' + X.armRel + ':' + (X.armSel || '') + ':' + X.armLay; later(1300); } if (tabNow() === 'profit') { at = 'profit:view'; later(1300); } if (tabNow() === 'circ') { at = 'circ:view'; later(2200); } });
   /* the profit dollar: a hint ends when the visitor does what it says; a new station or view may carry the next one */
   X.on('profit', function (d) {
     if (tabNow() !== 'profit') return;

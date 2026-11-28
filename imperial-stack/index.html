@@ -2385,6 +2385,7 @@ button.res:hover { transform: none; box-shadow: none; }
 <link rel="stylesheet" href="/imperial-stack/v2/wip.css">
 <link rel="stylesheet" href="/imperial-stack/v2/firms.css">
 <link rel="stylesheet" href="/imperial-stack/v2/qf.css">
+<link rel="stylesheet" href="/imperial-stack/v2/phone.css">
 
 <noscript><style>.isx.booting > .wrap { visibility: visible; } .isx.booting::before, .isx.booting::after { display: none; }</style><p style="margin:16px;color:#cfd9e2;font:15px/1.5 system-ui,sans-serif">The interactive map needs JavaScript. The text below the map explains what it shows.</p></noscript>
 <div class="isx booting" id="isx-root"><div class="wrap">
@@ -2899,11 +2900,23 @@ function declutter() {
     const cap = z === 'far' ? 9 : 1e9; let shown = 0;
     const els = [...$('globe').querySelectorAll('.glab')].filter(e => e.style.opacity !== '0');
     els.sort((a, b) => +b.dataset.pri - +a.dataset.pri);
-    const kept = [...ROOT.querySelectorAll('.hud-top > *, #isx-tabs .tb, #isx-tabs .rt, #isx-hint, #isx-mapnote, #isx-resbar .res, #isx-mapmodes, #isx-tournarr, #isx-insight, #isx-vchip')].map(e => e.getBoundingClientRect()).filter(r => r.width);
-    const box = $('globe').getBoundingClientRect();
+    const PHS = PHSHELL();
+    const kept = [...ROOT.querySelectorAll('.hud-top > *, #isx-tabs .tb, #isx-tabs .rt, #isx-hint, #isx-mapnote, #isx-resbar .res, #isx-mapmodes, #isx-tournarr, #isx-insight, #isx-vchip' + (PHS ? ', #isx-ph-wheel, #isx-trays .tp, #isx-trays .ph-ib, #isx-cmd' : ''))].map(e => e.getBoundingClientRect()).filter(r => r.width);
+    const box = $('globe').getBoundingClientRect(), M = PHS ? 10 : 2, T = PHS ? 8 : 24, B = PHS ? 8 : 0;
+    const bad = r => shown >= cap || r.left < box.left + M || r.right > box.right - M || r.top < box.top + T || r.bottom > box.bottom - B || kept.some(k => r.left < k.right + 4 && r.right > k.left - 4 && r.top < k.bottom + 2 && r.bottom > k.top - 2);
     els.forEach(e => {
-      const r = e.getBoundingClientRect(); if (!r.width) return;
-      const hit = shown >= cap || r.left < box.left + 2 || r.right > box.right - 2 || r.top < box.top + 24 || kept.some(k => r.left < k.right + 4 && r.right > k.left - 4 && r.top < k.bottom + 2 && r.bottom > k.top - 2);
+      if (PHS) e.style.translate = '';
+      let r = e.getBoundingClientRect(); if (!r.width) return;
+      let hit = bad(r);
+      /* phone 1: a label that collides tries the eight places round its anchor (the orrery's phone labels do the same) before it is dropped */
+      if (hit && PHS && shown < cap) {
+        const w = r.width, h = r.height, g = 6, dx = w / 2 + g, dy = h / 2 + g + 4;
+        for (const [ox, oy] of [[0, -dy], [0, dy], [dx, 0], [-dx, 0], [dx, -dy], [dx, dy], [-dx, -dy], [-dx, dy]]) {
+          e.style.translate = ox + 'px ' + oy + 'px'; const r2 = e.getBoundingClientRect();
+          if (!bad(r2)) { r = r2; hit = false; break; }
+        }
+        if (hit) e.style.translate = '';
+      }
       e.style.visibility = hit ? 'hidden' : 'visible';
       if (!hit) { kept.push(r); shown++; }
     });
@@ -3002,7 +3015,7 @@ function renderGlobe(move) {
       if (on && !f.schem && f.v != null && (f.k >= .3 || selIso || hlFlow) && !(revMode && revSec === 'all')) {
         const hubEnd = HUBS.has(f.to) ? f.from : HUBS.has(f.from) ? f.to : null;
         if (hubEnd) html.push({ ll: LL[hubEnd], alt: .02, el: makeLabel(NAME(hubEnd), '', f.lab || fmtBn(f.v), (hubEnd === selIso ? 1e8 : 1e5) + f.v) });
-        else { const m = gcMid(a, b, .5); html.push({ ll: [m.lat, m.lng], alt: Math.min(.3 * m.dist * .55, .4), el: makeLabel('', 'val', f.lab || fmtBn(f.v), 5e4 + f.v) }); }
+        else { const m = gcMid(a, b, .5); html.push({ ll: [m.lat, m.lng], alt: Math.min(.3 * m.dist * .55, .4), el: makeLabel(PHSHELL() ? NAME(f.from) + ' → ' + NAME(f.to) : '', 'val', f.lab || fmtBn(f.v), 5e4 + f.v) }); }   /* phone 1: no figure without its name */
       }
     });
     const nmax = Math.max(1, ...Object.entries(node).filter(([k]) => !HUBS.has(k)).map(([, v]) => v));
@@ -7204,6 +7217,8 @@ function simTipsShow() { if (window.ISX && ISX.simtour) ISX.simtour.open(true);
    Share: copies the link to the active tab; touch devices with the Web Share API open the system sheet instead.
    Sharing adds no scripts, pixels or SDKs: X and LinkedIn are plain links the reader chooses to open (the visit counter, ANA1, is separate). */
 const PHONE = () => { try { return matchMedia('(max-width: 760px)').matches; } catch (e) { return false; } };
+/* phone 1 (28 Nov 2026): the one-screen shell (v2/phone.css): under 761 px, or a landscape phone up to 1000 x 500 */
+const PHSHELL = () => { try { return matchMedia('(max-width: 760px) and (min-height: 501px), (max-height: 500px) and (orientation: landscape) and (max-width: 1000px)').matches; } catch (e) { return false; } };
 
 /* ---------- routes ---------- */
 const ROUTES = new Map([
@@ -9644,6 +9659,7 @@ isxBooted = true; routeMute = false; ISXP.sync();
 <script defer src="/imperial-stack/v2/enter.js"></script>
 <script defer src="/imperial-stack/v2/welcome.js"></script>
 <script defer src="/imperial-stack/v2/analytics.js"></script>
+<script defer src="/imperial-stack/v2/phone.js"></script>
 
 
 <aside class="er-about" aria-labelledby="er-about-h">

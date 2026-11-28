@@ -1,0 +1,233 @@
+/* The Imperial Stack v2 · phone.css (28 Nov 2026, round “phone 1”)
+   One screen on a phone. Brief: claude/handoffs/phone-analyst-view-28-nov.md.
+   Under 761 px (and in landscape on a phone, up to 1000 px wide and 500 px high) every tab gets the same 48 px top bar: the brand, one tab
+   picker (“Circuit ▾”, which opens the tab list as a sheet), the work-in-progress dot and “?”. On the Circuit the stage fills the rest:
+   the globe, the wheel (the ten steps as a ring, top left), one icon column (right), and the card as a bottom sheet with the step bar as
+   its foot. Nothing is hidden for good: the figures strip opens from “Figures” in the Layers tray, the long text from “Read the full picture”.
+   The layout rules need no script (they are media queries); phone.js adds the sheet's drag, the wheel, the picker and the full-picture mode.
+   Scoped under #isx-root and loaded after every other file, so equal specificity wins. */
+
+/* ---------- the shape of the shell, both orientations ---------- */
+/* desktop and tablets: none of the phone shell's own controls exist on the page */
+#isx-root :is(.ph-figs, .ph-figs-x, .ph-more, .ph-grab, .ph-full, .ph-fpbar, .ph-wheel, .ph-ib, .ph-pickb, .ph-pick) { display: none; }
+
+@media (max-width: 760px) and (min-height: 501px), (max-height: 500px) and (orientation: landscape) and (max-width: 1000px) {
+  #isx-root { --ph-bar: 48px; --ph-top: calc(48px + env(safe-area-inset-top, 0px)); --ph-peek: 250px; --ph-sh: var(--ph-peek); --ph-bar-h: 54px; --ph-foot: calc(70px + env(safe-area-inset-bottom, 0px)); --ph-vh: 100vh; }
+  @supports (height: 100dvh) { #isx-root { --ph-vh: 100dvh; } }
+
+  #isx-root .ph-wheel { display: block; }
+  #isx-root .ph-grab { display: block; }
+  /* the page is the frame, edge to edge */
+  body:has(#isx-root) { padding-left: 0; padding-right: 0; }
+  #isx-root .wrap { width: 100%; max-width: none; margin: 0; padding: 0; }
+  #isx-root .wrap > *:not(.frame):not(.ph-fpbar) { margin-left: 12px; margin-right: 12px; }
+  #isx-root ~ .er-about { margin-left: 12px; margin-right: 12px; }
+  #isx-root .frame { border: 0; border-radius: 0; }
+
+  /* ----- the top bar: five cells on one row, then (only where a tab has them) the tab's own switches ----- */
+  #isx-root.strip-on .hud-top, #isx-root .hud-top { position: relative; top: 0; left: 0; right: 0; z-index: 40; display: grid; grid-template-columns: 40px minmax(0, 1fr) auto auto auto; grid-template-rows: 48px auto; align-items: center; gap: 0 4px; column-gap: 4px; row-gap: 0; min-height: var(--ph-top); padding: env(safe-area-inset-top, 0px) 6px 0 2px; box-sizing: border-box;
+    background: linear-gradient(180deg, rgba(8, 14, 21, .96), rgba(6, 11, 17, .92)); border-bottom: 1px solid rgba(110, 140, 170, .16); }
+  #isx-root .hud-top .brand, #isx-root .hud-top .brand .kicker { display: contents; }
+  #isx-root .hud-top .er-home { grid-area: 1 / 1; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 48px; font-size: 0; color: var(--ink2); text-decoration: none; }
+  #isx-root .hud-top .er-home::before { content: "←"; font: 400 19px/1 var(--mono); color: #ffb547; }
+  #isx-root .hud-top .er-ps, #isx-root .hud-top .kl .kv, #isx-root .hud-top .b4mis, #isx-root .hud-top .strip3 > .seg, #isx-root .hud-top .st-div { display: none; }
+  #isx-root .hud-top h1 { grid-area: 1 / 2; min-width: 0; margin: 0; font-size: 12px; letter-spacing: .03em; line-height: 48px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #isx-root .hud-top .kl { grid-area: 1 / 4; display: inline-flex; margin: 0; }
+  #isx-root .hud-top .wipk { width: 34px; height: 44px; margin: 0; padding: 0; justify-content: center; border: 0; background: none; }
+  #isx-root .hud-top .wipk .wipw, #isx-root .hud-top .wipk .wips { display: none; }
+  #isx-root .hud-top .wipk i { width: 9px; height: 9px; }
+  #isx-root .hud-top .hlp { grid-area: 1 / 5; margin: 0; position: static; }
+  #isx-root .hud-top .brand .kicker .hlpb { width: 40px; height: 44px; border: 0; border-radius: 12px; background: none; box-shadow: none; }
+  #isx-root .hud-top .brand .kicker .hlpm { position: fixed; z-index: 70; top: calc(var(--ph-top) + 4px); right: 8px; left: auto; min-width: 240px; max-width: calc(100vw - 16px); }
+  #isx-root .hud-top .brand .kicker .hlpm > button:not([hidden]) { min-height: 44px; }
+
+  /* the picker button, then its sheet */
+  #isx-root .ph-pickb { grid-area: 1 / 3; min-width: 0; max-width: 150px; display: inline-flex; align-items: center; justify-content: flex-end; gap: 6px; height: 40px; margin: 0 2px 0 4px; padding: 0 11px; border-radius: 999px;
+    border: 1px solid rgba(255, 181, 71, .45); background: rgba(255, 181, 71, .07); color: #fff; font: 600 13px/1 var(--display); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; cursor: pointer; }
+  #isx-root .ph-pickb span { overflow: hidden; text-overflow: ellipsis; }
+  #isx-root .ph-pickb i { flex: none; width: 7px; height: 7px; border-right: 2px solid #ffb547; border-bottom: 2px solid #ffb547; transform: translateY(-2px) rotate(45deg); transition: transform .25s ease; }
+  #isx-root .ph-pickb[aria-expanded="true"] i { transform: translateY(2px) rotate(225deg); }
+  #isx-root .ph-pickb:focus-visible { outline: 2px solid #ffd27a; outline-offset: 2px; }
+  #isx-root .ph-pickb[data-v="story"], #isx-root .ph-pickb[data-v="arm"] { }
+  #isx-root .ph-pick { position: fixed; inset: 0; z-index: 90; display: flex; flex-direction: column; justify-content: flex-end; background: rgba(3, 6, 10, .6); opacity: 0; visibility: hidden; transition: opacity .25s ease, visibility 0s linear .25s; }
+  #isx-root .ph-pick.on { opacity: 1; visibility: visible; transition-delay: 0s; }
+  #isx-root .ph-pick .pp-sheet { margin: 0 8px calc(8px + env(safe-area-inset-bottom, 0px)); padding: 6px 6px 8px; border-radius: 18px; border: 1px solid #2a3a4a; background: linear-gradient(180deg, #0f1a26, #080e15); box-shadow: 0 -20px 60px -20px rgba(0, 0, 0, .9); transform: translateY(14px); transition: transform .3s cubic-bezier(.2, .8, .2, 1); }
+  #isx-root .ph-pick.on .pp-sheet { transform: none; }
+  #isx-root .ph-pick .pp-k { padding: 8px 12px 6px; font: 400 10.5px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: #ffb547; }
+  #isx-root .ph-pick .pp-i { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 52px; margin: 0; padding: 0 14px; border: 1px solid transparent; border-radius: 12px; background: none; color: var(--ink);
+    font: 600 15px/1.2 var(--display); letter-spacing: .07em; text-transform: uppercase; text-align: left; cursor: pointer; }
+  #isx-root .ph-pick .pp-i[aria-current="true"] { border-color: rgba(255, 181, 71, .5); background: rgba(255, 181, 71, .1); color: #fff; }
+  #isx-root .ph-pick .pp-i[aria-disabled="true"] { opacity: .5; cursor: default; }
+  #isx-root .ph-pick .pp-i em { font: 400 10.5px/1 var(--mono); letter-spacing: .1em; font-style: normal; color: var(--ink3); }
+  #isx-root .ph-pick .pp-i:focus-visible { outline: 2px solid #ffd27a; outline-offset: 1px; }
+  #isx-root.ph-pickopen .hud-top { z-index: 95; }
+  #isx-root.ph-pickopen #isx-trays, #isx-root.ph-pickopen .ph-wheel { visibility: hidden; }
+  #isx-root .ph-pick .pp-sheet { max-height: calc(var(--ph-vh) - var(--ph-top) - 16px); overflow-y: auto; overscroll-behavior: contain; }
+
+  /* what sat in the strip beside the tabs (the Arm's switch, the machinery's two views) keeps a second row under the bar */
+  #isx-root .hud-top .strip3 { display: contents; }
+  #isx-root .hud-top .st-ctx { grid-area: 2 / 1 / 3 / -1; display: flex; flex-wrap: wrap; gap: 6px; padding: 2px 8px 8px; box-sizing: border-box; }
+  #isx-root .hud-top .strip3.no-ctx .st-ctx { display: none; }
+  #isx-root.v-map .hud-top .st-ctx, #isx-root.v-map .hud-top #isx-tgl { display: contents; }
+
+  /* the stage's own controls on the Circuit: Firms, Layers (the page's own pills) and two more, in one column */
+  #isx-root.v-map #isx-trays { position: absolute; z-index: 9; top: calc(var(--ph-top) + 10px); right: 8px; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; width: 44px; height: auto; }
+  #isx-root.v-map #isx-trays .tp, #isx-root .ph-ib { position: relative; flex: none; display: grid; place-items: center; width: 44px; height: 44px; min-height: 44px; padding: 0; margin: 0; border-radius: 14px; border: 1px solid #2b3a49;
+    background: linear-gradient(180deg, rgba(17, 27, 38, .9), rgba(7, 12, 18, .92)); color: var(--ink); cursor: pointer; backdrop-filter: blur(8px); }
+  #isx-root.v-map #isx-trays .tp span, #isx-root.v-map #isx-trays .tp small { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  #isx-root.v-map #isx-trays .tp svg, #isx-root .ph-ib svg { width: 20px; height: 20px; }
+  #isx-root.v-map #isx-trays .tp-firms i { width: 12px; height: 12px; border-radius: 50%; background: #c08cff; box-shadow: 0 0 0 4px rgba(192, 140, 255, .22), 0 0 12px rgba(192, 140, 255, .55); }
+  #isx-root.v-map #isx-trays .tp[aria-expanded="true"], #isx-root.v-map #isx-trays .tp.on, #isx-root .ph-ib[aria-pressed="true"] { border-color: #ffb547; color: #fff; background: rgba(255, 181, 71, .16); }
+  #isx-root .ph-ib:focus-visible, #isx-root.v-map #isx-trays .tp:focus-visible { outline: 2px solid #ffd27a; outline-offset: 2px; }
+  #isx-root:not(.v-map) .ph-ib { display: none; }
+  #isx-root.v-map #isx-zoom, #isx-root.v-map #isx-hint, #isx-root.v-map #isx-resbar:not(.ph-figs-on), #isx-root.v-map #isx-legbox { display: none; }
+  #isx-root.v-map .globebox > div { transform: none; }
+
+  /* the Arm's gallery: the lede can run to four lines on a narrow phone, so its arrows sit under it, as they did under the old bar */
+  #isx-root .b3 .b3nav { top: calc(var(--b3top) + 80px); }
+
+  /* tap targets: 44 px or more, everywhere the shell puts a finger (the bar's ten ticks only show progress on a phone: the wheel is what jumps) */
+  #isx-root .hud-top #isx-wip, #isx-root .hud-top #isx-helpb, #isx-root .hud-top .hlp { min-width: 44px; min-height: 44px; box-sizing: border-box; }
+  #isx-root .hud-top .ph-pickb { height: 44px; }
+  #isx-root.v-map #isx-tournarr .howc, #isx-root.v-map #isx-tournarr #isx-t-essay, #isx-root.v-map #isx-tournarr #isx-share { min-height: 44px; }
+  #isx-root.v-map #isx-tournarr #isx-share { min-width: 44px; }
+  #isx-root.v-map #isx-tabs .rt-m { pointer-events: none; }
+
+  /* the trays open as sheets above the card, under the bar */
+  #isx-root.v-map .tray2 { position: fixed; z-index: 60; left: 8px; right: 8px; top: auto; bottom: calc(var(--ph-foot) + 6px); max-height: calc(var(--ph-vh) - var(--ph-top) - var(--ph-foot) - 20px); overflow-y: auto; overscroll-behavior: contain; }
+  #isx-root .ph-figs { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 48px; margin: 8px 0 0; padding: 0 12px; border-radius: 12px; border: 1px solid #2b3a49; background: rgba(255, 255, 255, .02); color: var(--ink);
+    font: 500 14px/1.2 var(--sans); text-align: left; cursor: pointer; }
+  #isx-root .ph-figs small { font: 400 11px/1.3 var(--mono); color: var(--ink3); }
+  #isx-root.v-map #isx-resbar.ph-figs-on { position: fixed; z-index: 75; left: 8px; right: 8px; top: calc(var(--ph-top) + 8px); max-height: calc(var(--ph-vh) - var(--ph-top) - var(--ph-foot) - 24px); overflow-y: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
+    padding: 12px; border-radius: 16px; border: 1px solid #2a3a4a; background: linear-gradient(180deg, #0f1a26, #080e15); box-shadow: 0 24px 60px -16px rgba(0, 0, 0, .9); }
+  #isx-root.v-map #isx-resbar.ph-figs-on .res { max-width: none; min-height: 64px; }
+  #isx-root.v-map #isx-resbar .ph-figs-x { grid-column: 1 / -1; min-height: 44px; border-radius: 12px; border: 1px solid #2b3a49; background: none; color: var(--ink); font: 500 14px/1 var(--sans); cursor: pointer; }
+  #isx-root:not(.v-map) .ph-figs-x { display: none; }
+}
+
+/* ---------- the Circuit on a phone: upright (sheet at the foot) and on its side (sheet to the right) ---------- */
+@media (max-width: 760px) and (min-height: 501px), (max-height: 500px) and (orientation: landscape) and (max-width: 1000px) {
+  /* nothing below the frame on the Circuit: no page scroll; “Read the full picture” opens it as a page of its own (.ph-fp) */
+  #isx-root.v-map:not(.ph-fp) .sep, #isx-root.v-map:not(.ph-fp) .ctarow6, #isx-root.v-map:not(.ph-fp) .below, #isx-root.v-map:not(.ph-fp) #isx-method, #isx-root.v-map:not(.ph-fp) #isx-support, #isx-root.v-map:not(.ph-fp) footer { display: none; }
+  #isx-root.v-map:not(.ph-fp) ~ .er-about { display: none; }
+  #isx-root.v-map:not(.ph-fp) .frame { height: var(--ph-vh); min-height: 0; max-height: var(--ph-vh); }
+  #isx-root.v-map:not(.ph-fp) .wrap { height: var(--ph-vh); overflow: hidden; }
+  #isx-root.v-map.ph-fp .frame { display: none; }
+  #isx-root.ph-fp .ph-fpbar { display: flex; }
+
+  #isx-root.v-map #isx-resbar:not(.ph-figs-on), #isx-root.v-map .mstep, #isx-root.v-map #isx-mstep { display: none; }
+  #isx-root.v-map #isx-scene-map { position: absolute; z-index: 1; left: 0; right: 0; top: var(--ph-top); bottom: var(--ph-peek); height: auto; min-height: 0; padding: 0; }
+  #isx-root.v-map #isx-scene-map .globebox { height: 100%; min-height: 0; }
+  #isx-root.v-map #isx-mapnote { position: absolute; z-index: 3; left: 12px; right: 64px; bottom: calc(var(--ph-peek) + 8px); margin: 0; padding: 0; font: 400 11px/1.3 var(--mono); color: var(--ink2); pointer-events: none; text-shadow: 0 1px 4px #000; }
+  #isx-root.v-map #isx-vchip { position: absolute; z-index: 4; left: 8px; right: 60px; bottom: 6px; }
+
+  /* the wheel */
+  #isx-root .ph-wheel { position: absolute; z-index: 9; left: 8px; top: calc(var(--ph-top) + 10px); width: 104px; height: 104px; margin: 0; padding: 0; border-radius: 50%; border: 1px solid #2b3a49;
+    background: radial-gradient(circle at 50% 50%, rgba(14, 23, 33, .88), rgba(6, 11, 17, .8)); backdrop-filter: blur(8px); touch-action: manipulation; }
+  #isx-root:not(.v-map) .ph-wheel, #isx-root.ring-on .ph-wheel .pw-label { }
+  #isx-root:not(.v-map) .ph-wheel { display: none; }
+  #isx-root .ph-wheel svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  #isx-root .ph-wheel .pw-ring { fill: none; stroke: rgba(160, 185, 210, .18); stroke-width: 1; }
+  #isx-root .ph-wheel .pw-dot { fill: #0a121a; stroke: var(--pc); stroke-width: 1.6; transition: fill .3s ease, r .3s ease; }
+  #isx-root .ph-wheel .pw-dot.seen { fill: color-mix(in srgb, var(--pc) 55%, #0a121a); }
+  #isx-root .ph-wheel .pw-dot.cur { fill: var(--pc); filter: drop-shadow(0 0 5px var(--pc)); }
+  #isx-root .ph-wheel .pw-core { fill: none; stroke: #ffd27a; stroke-width: 1.6; opacity: .55; }
+  #isx-root .ph-wheel .pw-core.on { opacity: 1; fill: rgba(255, 210, 122, .25); filter: drop-shadow(0 0 5px #ffd27a); }
+  #isx-root .ph-wheel .pw-n { font: 500 11px/1 var(--mono); fill: #fff; text-anchor: middle; dominant-baseline: central; }
+  #isx-root .ph-wheel button { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  #isx-root .ph-wheel button:focus-visible { outline: 2px solid #ffd27a; outline-offset: -4px; }
+  #isx-root.ring-on .ph-wheel .pw-n { fill: #ffd27a; }
+
+  /* the card is the sheet; the step bar is its foot */
+  #isx-root.v-map #isx-cmd { position: absolute; z-index: 11; left: 0; right: 0; bottom: 0; top: auto; display: block; height: var(--ph-sh); margin: 0; padding: 0 0 var(--ph-foot); box-sizing: border-box; border-radius: 20px 20px 0 0;
+    border: 1px solid rgba(110, 140, 170, .22); border-bottom: 0; background: linear-gradient(180deg, rgba(15, 25, 36, .97), rgba(7, 12, 18, .98)); box-shadow: 0 -18px 50px -14px rgba(0, 0, 0, .85); transition: height .34s cubic-bezier(.2, .8, .2, 1); }
+  #isx-root.v-map #isx-cmd::before { content: ""; position: absolute; left: 24px; right: 24px; top: -1px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, transparent, var(--sc, #ffb547), transparent); opacity: .8; }
+  #isx-root.v-map #isx-cmd .bigbtn { display: none; }
+  #isx-root.v-map #isx-tournarr { position: relative; display: block; height: 100%; margin: 0; padding: 26px 16px 0; box-sizing: border-box; border: 0; border-radius: 0; background: none; box-shadow: none; overflow: hidden; }
+  #isx-root.v-map #isx-tournarr::before, #isx-root.v-map #isx-tournarr::after { display: none; }
+  #isx-root.v-map #isx-tournarr .tfold, #isx-root.v-map #isx-tournarr .pips, #isx-root.v-map #isx-tournarr .tx6:empty { display: none; }
+  #isx-root .ph-grab { position: absolute; z-index: 3; left: 0; right: 0; top: 0; height: 44px; margin: 0; padding: 0; border: 0; background: none; cursor: grab; touch-action: none; -webkit-tap-highlight-color: transparent; }
+  #isx-root .ph-grab::before { content: ""; position: absolute; left: 50%; top: 9px; width: 40px; height: 4px; margin-left: -20px; border-radius: 3px; background: rgba(190, 210, 230, .4); transition: background .2s ease; }
+  #isx-root .ph-grab:focus-visible { outline: 2px solid #ffd27a; outline-offset: -4px; border-radius: 20px 20px 0 0; }
+  #isx-root.ph-dragging .ph-grab { cursor: grabbing; }
+  #isx-root.ph-dragging #isx-cmd { transition: none; }
+
+  /* peek: the kicker and the count, the title, three lines, the figure */
+  #isx-root.v-map #isx-tournarr .tk { margin: 0 0 4px; font-size: 10.5px; min-height: 0; }
+  #isx-root.v-map #isx-tournarr h3 { margin: 0 0 4px; font-size: 17px; line-height: 1.2; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  #isx-root.v-map #isx-tournarr p#isx-t-p { margin: 0 0 6px; font-size: 13px; line-height: 1.42; }
+  #isx-root.v-map:not(.ph-open):not([data-ph="l"]) #isx-tournarr p#isx-t-p { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  #isx-root.v-map #isx-tournarr .tfig { display: flex; align-items: center; gap: 10px; min-height: 0; margin: 0 0 6px; padding: 0; }
+  #isx-root.v-map #isx-tournarr .tfig .v { flex: none; font-size: 21px; line-height: 1; }
+  #isx-root.v-map #isx-tournarr .tfig .vc { flex: 1 1 auto; min-width: 0; margin: 0; font-size: 11px; line-height: 1.3; }
+  #isx-root.v-map:not(.ph-open):not([data-ph="l"]) #isx-tournarr .tfig .vc { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  #isx-root.v-map:not(.ph-open):not([data-ph="l"]) #isx-tournarr > :not(.tk, h3, p#isx-t-p, .tfig, .ph-grab, .ph-more) { display: none; }
+  #isx-root .ph-more { flex: none; display: none; align-items: center; gap: 5px; min-height: 44px; margin: -6px -6px -6px 0; padding: 0 10px; border: 0; border-radius: 10px; background: none; color: #ffd27a; font: 500 12px/1 var(--mono); letter-spacing: .08em; cursor: pointer; }
+  #isx-root.v-map:not(.ph-open):not([data-ph="l"]) #isx-tournarr .tfig .ph-more { display: inline-flex; }
+  #isx-root .ph-more:focus-visible { outline: 2px solid #ffd27a; outline-offset: 1px; }
+
+  /* open: the whole card scrolls inside itself */
+  #isx-root.v-map:is(.ph-open, [data-ph="l"]) #isx-tournarr { overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding-bottom: 18px; }
+  #isx-root.v-map:is(.ph-open, [data-ph="l"]) #isx-tournarr .tnav { display: flex; }
+  #isx-root.v-map #isx-tournarr .b4below { display: none; }
+  #isx-root.v-map #isx-tournarr .b4row { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 44px auto; gap: 8px; margin: 16px 0 0; order: 0; }
+  #isx-root.v-map #isx-tournarr .dock6 { position: relative; display: flex; justify-content: flex-end; margin: 6px 0 0; padding: 0; order: 0; }
+  #isx-root.v-map #isx-tournarr .dock6 .dk-es, #isx-root.v-map #isx-tournarr .dock6 .dk-bmc, #isx-root.v-map #isx-tournarr .dock6 .dk-fs { display: none; }
+  #isx-root.v-map #isx-tournarr .dock6 .shpop { right: 0; left: auto; bottom: auto; top: calc(100% + 8px); transform: translateY(-6px); }
+  #isx-root.v-map #isx-tournarr .dock6 .shpop.on { transform: none; }
+  #isx-root .ph-full { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 48px; margin: 14px 0 0; padding: 0 16px; border-radius: 12px; border: 1px solid rgba(255, 181, 71, .5); background: rgba(255, 181, 71, .08); color: #fff; font: 600 14px/1 var(--display); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
+  #isx-root .ph-full:focus-visible { outline: 2px solid #ffd27a; outline-offset: 2px; }
+  #isx-root:not(.v-map) .ph-full { display: none; }
+  #isx-root.v-map:not(.ph-open):not([data-ph="l"]) #isx-tournarr .ph-full { display: none; }
+
+
+  /* the closing ring: the nine boxes are a list on the stage, to the right of the wheel; the card is the sheet as ever */
+  #isx-root.ring-ls.v-map #isx-ringl { position: fixed; z-index: 10; left: 120px; right: 8px; top: calc(var(--ph-top) + 8px); bottom: calc(var(--ph-peek) + 8px); overflow-y: auto; overscroll-behavior: contain; padding: 0 2px 8px 0; scrollbar-width: thin; }
+  #isx-root.ring-ls.v-map.ph-open #isx-ringl { display: none; }
+  #isx-root.ring-ls.v-map .ringl .rl-in { grid-template-columns: minmax(0, 1fr); }
+  #isx-root.ring-ls.v-map .ringl li button { min-height: 44px; }
+  #isx-root.v-map.ring-on #isx-trays { display: none; }
+  #isx-root.v-map.ph-open #isx-trays { visibility: hidden; }
+
+  /* the step bar, the sheet's foot */
+  #isx-root.v-map #isx-tabs { position: absolute; z-index: 14; left: 10px; right: 10px; bottom: calc(8px + env(safe-area-inset-bottom, 0px)); margin: 0; }
+
+  /* the full picture: the page that used to sit below the map, now a page of its own */
+  #isx-root .ph-fpbar { display: none; position: sticky; top: 0; z-index: 50; align-items: center; justify-content: space-between; gap: 10px; min-height: 52px; padding: env(safe-area-inset-top, 0px) 10px 0 6px; background: rgba(6, 11, 17, .96); border-bottom: 1px solid rgba(110, 140, 170, .2); }
+  #isx-root .ph-fpbar button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border-radius: 12px; border: 1px solid rgba(255, 181, 71, .5); background: rgba(255, 181, 71, .08); color: #fff; font: 600 13px/1 var(--display); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
+  #isx-root .ph-fpbar span { font: 400 10.5px/1.2 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink3); }
+  #isx-root:not(.v-map) .ph-fpbar { display: none; }
+
+  /* a first look at the globe only: everything else steps aside */
+  #isx-root.ph-imm .hud-top, #isx-root.ph-imm #isx-cmd, #isx-root.ph-imm #isx-tabs, #isx-root.ph-imm .ph-wheel, #isx-root.ph-imm #isx-mapnote { visibility: hidden; }
+  #isx-root.ph-imm.v-map #isx-scene-map { top: 0; bottom: 0; }
+  #isx-root.ph-imm.v-map #isx-trays { top: calc(10px + env(safe-area-inset-top, 0px)); }
+  #isx-root.ph-imm.v-map #isx-trays, #isx-root.ph-imm.v-map #isx-trays .ph-ib { visibility: visible; }   /* the bar is hidden, and its children with it: the column stays, so Leave full screen can be tapped */
+  #isx-root.ph-imm.v-map #isx-trays .tp-firms, #isx-root.ph-imm.v-map #isx-trays .tp-layers { display: none; }
+}
+
+@media (max-width: 760px) and (min-height: 501px) and (prefers-reduced-motion: reduce) {
+  #isx-root.v-map #isx-cmd, #isx-root .ph-pick, #isx-root .ph-pick .pp-sheet, #isx-root .ph-pickb i { transition: none; }
+}
+
+/* ---------- on its side: the globe on the left, the card as a column on the right ---------- */
+@media (max-height: 500px) and (orientation: landscape) and (max-width: 1000px) {
+  #isx-root { --ph-bar: 44px; --ph-top: calc(44px + env(safe-area-inset-top, 0px)); --ph-sw: clamp(300px, 44vw, 400px); --ph-peek: 0px; --ph-foot: 62px; --ph-bar-h: 50px; }
+  #isx-root.v-map #isx-scene-map { right: var(--ph-sw); bottom: 0; }
+  #isx-root.v-map #isx-cmd { left: auto; right: 0; top: var(--ph-top); bottom: 0; width: var(--ph-sw); height: auto; border-radius: 0; border: 0; border-left: 1px solid rgba(110, 140, 170, .22); transition: none; box-shadow: -14px 0 40px -14px rgba(0, 0, 0, .8); }
+  #isx-root.v-map #isx-cmd::before { left: -1px; right: auto; top: 24px; bottom: 24px; width: 2px; height: auto; background: linear-gradient(180deg, transparent, var(--sc, #ffb547), transparent); }
+  #isx-root.v-map #isx-tournarr { padding-top: 12px; }
+  #isx-root .ph-grab, #isx-root .ph-more, #isx-root.v-map #isx-tournarr .tfig .ph-more { display: none; }
+  #isx-root.v-map #isx-tabs { left: auto; right: 10px; width: calc(var(--ph-sw) - 20px); bottom: calc(6px + env(safe-area-inset-bottom, 0px)); }
+  #isx-root.v-map #isx-trays { right: calc(var(--ph-sw) + 8px); gap: 6px; }
+  #isx-root.v-map .tray2 { left: 60px; right: calc(var(--ph-sw) + 60px); top: calc(var(--ph-top) + 8px); bottom: 8px; max-height: none; }
+  #isx-root.v-map #isx-resbar.ph-figs-on { left: 60px; right: calc(var(--ph-sw) + 60px); max-height: calc(var(--ph-vh) - var(--ph-top) - 16px); }
+  #isx-root.ring-ls.v-map #isx-ringl { left: 120px; right: calc(var(--ph-sw) + 60px); bottom: 8px; }
+  #isx-root.v-map #isx-mapnote { right: calc(var(--ph-sw) + 60px); bottom: 8px; }
+  #isx-root.v-map #isx-vchip { right: calc(var(--ph-sw) + 60px); }
+  #isx-root .ph-wheel { width: 96px; height: 96px; }
+  #isx-root .ph-pick .pp-i { min-height: 44px; }
+  #isx-root.ph-imm.v-map #isx-scene-map { right: 0; }
+  #isx-root.ph-imm.v-map #isx-trays { right: 8px; }
+  #isx-root.ph-imm #isx-cmd { display: none; }
+}

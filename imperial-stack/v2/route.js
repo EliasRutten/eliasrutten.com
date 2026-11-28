@@ -23,7 +23,7 @@
   var AL = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg>';
   var AR = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg>';
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
-  var phone = function () { return window.innerWidth <= 760; };
+  var phone = function () { return window.innerWidth <= 760 || (window.innerHeight <= 500 && window.innerWidth <= 1000 && window.matchMedia('(orientation: landscape)').matches); };
   var still = function () { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
   var emit = function (ev) { subs.slice().forEach(function (fn) { try { fn(ev); } catch (e) { if (window.console) console.error(e); } }); };
 
@@ -34,6 +34,7 @@
     if (dock.parentNode !== bar) bar.appendChild(dock);
   }
   function release() {
+    if (dock && dock.dataset.phKeep) return;   /* phone 1: the sheet holds the dock, the share button and the coffee button */
     if (dock && dockHome && dock.parentNode !== dockHome) dockHome.insertBefore(dock, dockAfter && dockAfter.parentNode === dockHome ? dockAfter : null);
   }
 

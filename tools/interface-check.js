@@ -47,6 +47,14 @@ const LINE = /^(Click|Tap) any actor or line for what it does and its sources\.$
         if (touch) await js(p, () => { const f = document.getElementById('isx-fs'); f.scrollIntoView({ block: 'center' }); });
         await p.waitForTimeout(200);
         const r = await fsInfo(p), tag = `full screen (${name}, ${w}×${h})`;
+        /* phone 1 (28 Nov 2026): on a phone the Circuit's Full screen is in the icon column, labelled “Full screen: the globe alone”, 44 px */
+        if (name === 'Circuit' && w <= 760) {
+          const q = await js(p, () => { const f = document.getElementById('isx-ph-fs'), r = f ? f.getBoundingClientRect() : null, hit = r ? document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) : null; return { n: document.querySelectorAll('#isx-ph-fs').length, aria: f && f.getAttribute('aria-label'), w: r && Math.round(r.width), h: r && Math.round(r.height), onTop: !!hit && f.contains(hit), inView: !!r && r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.bottom <= innerHeight }; });
+          ok(`${tag}: one button in the icon column, on screen, 44 px, named “Full screen: the globe alone”`, q.n === 1 && /^Full screen/.test(q.aria || '') && q.w >= 44 && q.h >= 44 && q.onTop && q.inView, q);
+          ok(`${tag}: no page errors`, p._errs.length === 0, p._errs);
+          await p.context().close();
+          continue;
+        }
         ok(`${tag}: one button, on screen, with the visible label “Full screen” as its name`, r.n === 1 && r.vis && r.text === 'Full screen' && r.labW > 40 && r.labH >= 8 && r.fontPx >= 9 && r.aria === null && r.inView && r.onTop, r);
         if (name === 'Circuit') ok(`${tag}: beside the zoom buttons, on their row, directly before +`, r.inZoom && r.zoomVis && r.sameRow && r.gap >= 0 && r.gap <= 12 && /full screen/i.test(r.zoomLabel) && !/full screen/i.test(r.dockLabel), r);
         else if (name === 'Arm') ok(`${tag}: in the dock, clear of the Arm’s tabs`, r.inDock && !r.inZoom && r.clearOfTabs && /full screen/i.test(r.dockLabel), r);
@@ -71,6 +79,15 @@ const LINE = /^(Click|Tap) any actor or line for what it does and its sources\.$
     /* it works: desktop and phone (Chromium; iPhones have no full-screen API for pages, where the button is not shown) */
     for (const [w, h, touch, hash] of [[1440, 900, false, '#circuit'], [1440, 900, false, '#simulator'], [390, 844, true, '#circuit'], [390, 844, true, '#scenarios']]) {
       const q = await page(hash, { w, h, touch });
+      /* phone 1 (28 Nov 2026): on a phone the Circuit's Full screen is the icon column's “globe alone” (everything else steps aside); a second tap brings it back */
+      if (touch && hash === '#circuit') {
+        await q.tap('#isx-ph-fs'); await q.waitForTimeout(500);
+        const a1 = await js(q, () => ({ imm: document.getElementById('isx-root').classList.contains('ph-imm'), pressed: document.getElementById('isx-ph-fs').getAttribute('aria-pressed'), label: document.getElementById('isx-ph-fs').getAttribute('aria-label'), barHidden: getComputedStyle(document.querySelector('.hud-top')).visibility === 'hidden' }));
+        await q.tap('#isx-ph-fs'); await q.waitForTimeout(500);
+        const a2 = await js(q, () => ({ imm: document.getElementById('isx-root').classList.contains('ph-imm'), pressed: document.getElementById('isx-ph-fs').getAttribute('aria-pressed') }));
+        ok('full screen works (#circuit, 390×844, phone shell): the globe alone, “Leave full screen”, and back', a1.imm && a1.pressed === 'true' && /^Leave/.test(a1.label) && a1.barHidden && !a2.imm && a2.pressed === 'false', { a1, a2 });
+        await q.context().close(); continue;
+      }
       const can = await js(q, () => !!(document.fullscreenEnabled || document.webkitFullscreenEnabled));
       await js(q, () => document.getElementById('isx-fs').scrollIntoView({ block: 'center' })); await q.waitForTimeout(200);
       if (touch) await q.tap('#isx-fs'); else await q.click('#isx-fs');
@@ -90,6 +107,8 @@ const LINE = /^(Click|Tap) any actor or line for what it does and its sources\.$
     const DOORS = [['#simulator', 'The imperial machinery', 'Follow the money in the Scott Bessent Simulator', 'fin'], ['#profit', 'The order', 'Whose profits the world’s savings buy', 'profit'], ['#imperial-arm', 'The imperial arm', 'Scenarios: how Washington leverages the stack internationally', 'story'], ['#elite-network', 'The elite network', 'See the internal structure of dominant American capital', 'arm']];   /* the bar’s order since T1, 26 Nov 2026 */
     for (const [w, h, touch] of [[1440, 900, false], [1280, 760, false], [1024, 768, false], [390, 844, true]]) {
       const p = await page('#circuit/ring', { w, h, touch, wait: 2200 });
+      /* phone 1 (28 Nov 2026): on a phone the doors are in the open sheet (“More”) */
+      await js(p, () => { if (window.ISX && ISX.phone && ISX.phone.on) ISX.phone.open(true); }); await p.waitForTimeout(700);
       const r = await js(p, () => { const d = [...document.querySelectorAll('#isx-tournarr a.rgdoor')], bar = document.getElementById('isx-tabs').getBoundingClientRect(), card = document.getElementById('isx-tournarr').getBoundingClientRect(), rb = document.getElementById('isx-resbar'), rbr = rb && rb.getClientRects().length && getComputedStyle(rb).visibility !== 'hidden' ? rb.getBoundingClientRect() : null;
         return { doors: d.map(a => { const q = a.getBoundingClientRect(), s = getComputedStyle(a); return { href: a.getAttribute('href'), t: a.querySelector('b').textContent, s: a.querySelector('span').textContent, w: Math.round(q.width), h: Math.round(q.height), x: Math.round(q.left), y: Math.round(q.top), bw: s.borderTopWidth, fs: getComputedStyle(a.querySelector('b')).fontSize, fw: getComputedStyle(a.querySelector('b')).fontWeight, vis: a.getClientRects().length > 0 }; }),
           old: document.querySelectorAll('#isx-tournarr .rggo, #isx-tournarr [data-ring="sim"]').length, again: !!document.querySelector('#isx-tournarr [data-ring="again"]'), phone: innerWidth <= 760,
@@ -232,7 +251,7 @@ const LINE = /^(Click|Tap) any actor or line for what it does and its sources\.$
     await p.context().close();
     for (const [w, h, touch] of [[1440, 900, false], [390, 844, true]]) {
       p = await page('#simulator', { w, h, touch });
-      r = await js(p, () => { const vis = e => e.getClientRects().length > 0; return { tab: document.querySelector('#isx-v-fin').innerText.trim(), sw: [...document.querySelectorAll('#isx-cock .fsw button b, #isx-st-fin button')].filter(vis).map(b => b.innerText.trim()), ov: document.documentElement.scrollWidth > innerWidth + 1 }; });
+      r = await js(p, () => { const vis = e => e.getClientRects().length > 0; return { tab: (window.ISX && ISX.phone && ISX.phone.on ? document.querySelector('#isx-ph-pickb') : document.querySelector('#isx-v-fin')).innerText.trim(),   /* phone 1: the tab picker names the tab in hand */ sw: [...document.querySelectorAll('#isx-cock .fsw button b, #isx-st-fin button')].filter(vis).map(b => b.innerText.trim()), ov: document.documentElement.scrollWidth > innerWidth + 1 }; });
       ok(`names (${w}×${h}): the tab reads “Machinery”, the view “Simulator” or its full name; nothing overflows`, /^machinery$/i.test(r.tab) && r.sw.length > 0 && r.sw.every(t => /^(scott bessent )?simulator$|^the capital stack$/i.test(t)) && !r.ov, r);
       await p.context().close();
     }

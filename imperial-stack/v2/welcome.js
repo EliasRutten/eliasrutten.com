@@ -27,10 +27,10 @@
   /* ---------- the parts of the interface, in the order the tour brings them in ---------- */
   var PARTS = [
     ['#isx-cmd', '#isx-tabs', '#isx-mstep'],
-    ['#isx-legbox', '#isx-zoom', '#isx-mapmodes', '#isx-hint', '#isx-mapnote', '#isx-rkick'],
-    ['#isx-resbar', '#isx-vchip'],
-    ['#isx-strip', '.hud-top .seg'],
-    ['#isx-tgl', '#isx-strip .st-div'],
+    ['#isx-legbox', '#isx-zoom', '#isx-mapmodes', '#isx-hint', '#isx-mapnote', '#isx-rkick', '#isx-ph-wheel'],
+    ['#isx-resbar', '#isx-vchip', '#isx-trays'],
+    ['#isx-strip', '.hud-top .seg', '#isx-ph-pickb'],
+    ['#isx-tgl', '#isx-strip .st-div', '#isx-trays'],
     ['#isx-dock', '#isx-b4row', '.hud-top .er-ps', '.hud-top .kl', '#isx-help', '#isx-about', '#isx-tourb', '#isx-mis']
   ];
   var ALL = PARTS.reduce(function (a, b) { return a.concat(b); }, []);
@@ -46,13 +46,13 @@
     fn: 'Work in progress: small mistakes and bugs may still be there, but the general thesis holds.'
   };
   function stops() {
-    var co = U.COARSE, gl = !root.classList.contains('no-gl'), ph = sheet(), mis = [].some.call(root.querySelectorAll('[data-mis]'), shown);
+    var co = U.COARSE, gl = !root.classList.contains('no-gl'), ph = sheet(), PS = !!(X.phone && X.phone.on && X.view === 'map'), mis = [].some.call(root.querySelectorAll('[data-mis]'), shown);
     return [
       { at: ['#isx-cmd'], side: 'right', h: 'Follow the money, one step at a time.', p: 'This card tells the story; the bar below is the route. Press <em>Next</em>' + (co ? '' : ', or →,') + ' to move the money one step. Ten steps, five acts.' },
-      { at: ['#isx-legbox', '#isx-zoom', '#isx-globe'], side: 'left', h: 'The globe is live.', p: (gl ? (co ? 'Swipe to turn it, tap a country for its figures.' : 'Drag to turn it, click a country for its figures.') : (co ? 'Tap a country for its figures.' : 'Click a country for its figures.')) + ' Each colour is a flow; the thicker the arc, the more money it carries.' },
-      { at: ['#isx-resbar', '#isx-vchip'], side: 'right', h: 'The machine’s vital signs.', p: 'Six dated figures that move with the markets: Big Tech spending, the US deficit, who buys US shares and bonds. Select one for the source.' + (ph ? ' Swipe for more.' : '') },
-      { at: ['.hud-top .seg'], side: 'bottom', h: 'Six views of the same machine.', p: 'The Circuit shows the money moving; Machinery shows how Washington manages it; The order shows what it pays and to whom; Arm and Network show how it is enforced and who stands behind it. Crisis is coming.' },
-      { at: ['#isx-tgl'], side: 'bottom', h: 'Look beneath the flows.', p: '<em>Firms</em> shows who owns what; <em>Layers</em> adds the blocs, the surpluses and the holdings of US shares to the map.' },
+      { at: PS ? ['#isx-ph-wheel'] : ['#isx-legbox', '#isx-zoom', '#isx-globe'], side: PS ? 'bottom' : 'left', h: PS ? 'The globe is live, and the ring is a shortcut.' : 'The globe is live.', p: (PS ? 'The ring at the top left holds the ten steps; tap one to jump there. ' : '') + (gl ? (co ? 'Swipe to turn it, tap a country for its figures.' : 'Drag to turn it, click a country for its figures.') : (co ? 'Tap a country for its figures.' : 'Click a country for its figures.')) + ' Each colour is a flow; the thicker the arc, the more money it carries.' },
+      { at: PS ? ['#isx-trays'] : ['#isx-resbar', '#isx-vchip'], side: PS ? 'left' : 'right', h: 'The machine’s vital signs.', p: 'Six dated figures that move with the markets: Big Tech spending, the US deficit, who buys US shares and bonds. ' + (PS ? 'They sit under <em>Layers</em>, in <em>Figures</em>. Select one for the source.' : 'Select one for the source.' + (ph ? ' Swipe for more.' : '')) },
+      { at: PS ? ['#isx-ph-pickb'] : ['.hud-top .seg'], side: 'bottom', h: 'Six views of the same machine.', p: 'The Circuit shows the money moving; Machinery shows how Washington manages it; The order shows what it pays and to whom; Arm and Network show how it is enforced and who stands behind it. Crisis is coming.' },
+      { at: PS ? ['#isx-trays'] : ['#isx-tgl'], side: PS ? 'left' : 'bottom', h: 'Look beneath the flows.', p: '<em>Firms</em> shows who owns what; <em>Layers</em> adds the blocs, the surpluses and the holdings of US shares to the map.' },
       { at: ['#isx-b4row', '#isx-dock'], side: 'top', h: 'Take it with you.', p: '<em>Share</em> copies a link to exactly this view. The thesis behind the map is coming soon on Substack; related pieces are there now.' + (mis ? ' Spot an error? <em>Mistake?</em> goes straight to me.' : '') + ' The <em>?</em>, top left, runs this again.', last: true }
     ];
   }
@@ -72,6 +72,7 @@
   stage.on = function () { return root.classList.contains('wl-stage'); };
   function bring(i, how) {   /* the parts of stop i (0-based) */
     els(PARTS[i]).forEach(function (e) { show(e, how); });
+    if (i === 2 && X.phone && X.phone.on) els(['#isx-strip', '#isx-tgl']).forEach(function (e) { show(e, how); });   /* phone 1: the icon column sits inside the strip and the toggle bar, so they come in with it (the tabs, which are held back on their own, stay so) */
   }
   function unstage(how) {   /* everything at once, then the class goes */
     if (!stage.on()) return;

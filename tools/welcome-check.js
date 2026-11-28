@@ -13,7 +13,8 @@ const ok = (name, cond, info) => { if (cond) { pass++; console.log('  ok   ' + n
 /* keep everything else on the page quiet; the welcome's own key stays unset */
 const QUIET = { 'isx-simtour': 'off', 'isx-insights': 'off', 'isx-tips-globe': 'off' };
 const PARTS = [['#isx-cmd', '#isx-tabs'], ['#isx-legbox', '#isx-zoom'], ['#isx-resbar'], ['#isx-strip', '.hud-top .seg'], ['#isx-tgl'], ['#isx-dock', '#isx-help', '#isx-mis']];
-const PHONE_PARTS = [['#isx-cmd', '#isx-tabs'], ['#isx-zoom'], ['#isx-resbar'], ['.hud-top .seg'], ['#isx-tgl'], ['#isx-dock', '#isx-b4row', '#isx-help']];
+/* phone 1 (28 Nov 2026): on a phone the stops point at the shell's own parts: the wheel, the icon column (Figures is in Layers), the tab picker; share and Mistake? are in the open sheet, so the last stop shows “?” */
+const PHONE_PARTS = [['#isx-cmd', '#isx-tabs'], ['#isx-ph-wheel'], ['#isx-trays'], ['#isx-ph-pickb'], ['#isx-trays'], ['#isx-help']];
 
 (async () => {
   const b = await chromium.launch(), errors = [];
@@ -212,7 +213,7 @@ const PHONE_PARTS = [['#isx-cmd', '#isx-tabs'], ['#isx-zoom'], ['#isx-resbar'], 
       const t = await p.evaluate(() => { const t = document.getElementById('isx-wltip'), tr = t.getBoundingClientRect(); return { h: t.querySelector('h3').textContent, p: t.querySelector('p').textContent, inView: tr.top >= 0 && tr.bottom <= innerHeight + 1 }; });
       heads.push(t.h);
       ok(`phone stop ${i + 1}: its parts in, the tip on screen`, allOn(on) && t.inView, { on, t });
-      if (i === 2) ok('phone stop 3: the tiles’ strip, “Swipe for more”', /Swipe for more\.$/.test(t.p), t.p);
+      if (i === 2) ok('phone stop 3: the figures, found under Layers › Figures', /Layers<\/em>, in <em>Figures|Layers, in Figures/.test(t.p), t.p);
     }
     ok('phone: the same six stops', heads.length === 6 && new Set(heads).size === 6, heads);
     await next(p); await settle(p);

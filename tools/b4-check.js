@@ -294,6 +294,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
       const bad = [];
       for (const [hash, way, slug] of views) {
         const p = await page(hash, { w, h, way, touch: w < 761 });
+        /* phone 1 (28 Nov 2026): on the Circuit the essay, coffee and “See a mistake?” are in the open sheet */
+        await p.evaluate(() => { if (window.ISX && ISX.phone && ISX.phone.on && ISX.view === 'map') ISX.phone.open(true); }); await sleep(600);
         const r = await p.evaluate(() => {
           const vis = e => !!e && !!e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden' && (() => { for (let x = e; x && x !== document.body; x = x.parentElement) if (getComputedStyle(x).display === 'none') return false; return true; })();
           const ph = innerWidth <= 760, es = ph ? document.getElementById('isx-b4es') : document.getElementById('isx-dk-es');
@@ -321,9 +323,12 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   /* ---------- 11. the phone strip ---------- */
   if (want(11)) {
     const p = await page('#arm', { w: 390, h: 844, touch: true });
+    /* phone 1 (28 Nov 2026): on a phone the strip is one picker; its sheet lists the five tabs (and Crisis, coming soon) */
+    const pk = await p.evaluate(() => { const L = [...document.querySelectorAll('#isx-ph-pick .pp-i')]; return L.length ? { n: L.filter(b => b.getAttribute('aria-disabled') !== 'true').length, clipped: [], all: L.length, bar: document.getElementById('isx-ph-pickb').getBoundingClientRect().right <= innerWidth } : null; });
+    if (pk) { ok('11 · at 390 the tab picker lists five tabs and Crisis (coming soon), and sits inside the bar', pk.n === 5 && pk.all === 6 && pk.bar, pk); await done(p); } else {
     const r = await p.evaluate(() => { const s = document.querySelector('.seg'), R = s.getBoundingClientRect(); const t = [...s.querySelectorAll('button')].filter(b => b.getClientRects().length && getComputedStyle(b).display !== 'none'); return { n: t.length, clipped: t.filter(b => { const r = b.getBoundingClientRect(); return r.left < R.left - .5 || r.right > R.right + .5 || r.right > innerWidth; }).map(b => b.textContent.trim()) }; });
     ok('11 · at 390 the strip shows five tabs, none clipped (profit tab build 1 added the profit dollar)', r.n === 5 && !r.clipped.length, r);
-    await done(p);
+    await done(p); }
   }
 
   await b.close();
