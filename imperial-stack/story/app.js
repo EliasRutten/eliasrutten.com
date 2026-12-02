@@ -906,7 +906,8 @@ const CPS = () => (ST.pace === 'slow' ? 20 : ST.pace === 'calm' ? 24 : ST.pace =
 /* SJ-8 (T2): 2× added (Elias: “There should also be a 2x speed option”). At 2× the floor is a skimming 30 letters a second, not the brisk
    reader's 21: whoever picks 2× is skimming, and said so. Flights shorten too, never below 0.75 of their length (camScale) */
 /* SJ-10: 0.5× added, and the speed now sets the pace with auto off too (the letters, a page's pause, the flights, the voice) */
-const SPEEDS = [.5, .75, 1, 1.25, 1.5, 2], SPD = () => ST.speed || 1, READCPS = () => SPD() >= 2 ? 30 : 21, READMIN = n => n / READCPS() * 1000;
+/* … and auto never moves on before the line could have been read aloud: 15 letters a second times the speed (7.5 at 0.5×, 30 at 2×) */
+const SPEEDS = [.5, .75, 1, 1.25, 1.5, 2], SPD = () => ST.speed || 1, READCPS = () => 15 * SPD(), READMIN = n => n / READCPS() * 1000;
 const holdAt = (ms, text, typedMs) => Math.max(ms / SPD(), READMIN(text.length) - (typedMs || 0));
 const MOREW = { ukr: 'Ukraine', icc: 'the court', nexperia: 'Nexperia', huawei: 'Huawei', russia: 'Russia’s reserves', kenya: 'Tether in Kenya' }, DETOUR = { '01.T3': 'ukr', '01.7': 'icc', '03.18': 'nexperia', '04.6': 'huawei', '07.5': 'russia', '08.7': 'kenya' };   /* SJ-7 (R3): two more detours */
 const snapEl = e => { if (!e) return; e.style.left = '0px'; e.style.top = '0px'; const r = e.getBoundingClientRect(), f = v => { const x = (v * DPR) % 1; return (x > .5 ? x - 1 : x) / DPR; }; e.style.left = (-f(r.left)) + 'px'; e.style.top = (-f(r.top)) + 'px'; };
