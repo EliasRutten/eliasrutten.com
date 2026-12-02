@@ -906,8 +906,9 @@ const CPS = () => (ST.pace === 'slow' ? 20 : ST.pace === 'calm' ? 24 : ST.pace =
 /* SJ-8 (T2): 2× added (Elias: “There should also be a 2x speed option”). At 2× the floor is a skimming 30 letters a second, not the brisk
    reader's 21: whoever picks 2× is skimming, and said so. Flights shorten too, never below 0.75 of their length (camScale) */
 /* SJ-10: 0.5× added, and the speed now sets the pace with auto off too (the letters, a page's pause, the flights, the voice) */
-/* … and auto never moves on before the line could have been read aloud: 15 letters a second times the speed (7.5 at 0.5×, 30 at 2×) */
-const SPEEDS = [.5, .75, 1, 1.25, 1.5, 2], SPD = () => ST.speed || 1, READCPS = () => 15 * SPD(), READMIN = n => n / READCPS() * 1000;
+/* … and auto never moves on before the line could have been read aloud: 15 letters a second times the speed (7.5 at 0.5×), never above a
+   brisk reader's 21 below 2× (SJ-6c) and a skimmer's 30 at 2× (SJ-8) */
+const SPEEDS = [.5, .75, 1, 1.25, 1.5, 2], SPD = () => ST.speed || 1, READCPS = () => SPD() >= 2 ? 30 : Math.min(21, 15 * SPD()), READMIN = n => n / READCPS() * 1000;
 const holdAt = (ms, text, typedMs) => Math.max(ms / SPD(), READMIN(text.length) - (typedMs || 0));
 const MOREW = { ukr: 'Ukraine', icc: 'the court', nexperia: 'Nexperia', huawei: 'Huawei', russia: 'Russia’s reserves', kenya: 'Tether in Kenya' }, DETOUR = { '01.T3': 'ukr', '01.7': 'icc', '03.18': 'nexperia', '04.6': 'huawei', '07.5': 'russia', '08.7': 'kenya' };   /* SJ-7 (R3): two more detours */
 const snapEl = e => { if (!e) return; e.style.left = '0px'; e.style.top = '0px'; const r = e.getBoundingClientRect(), f = v => { const x = (v * DPR) % 1; return (x > .5 ? x - 1 : x) / DPR; }; e.style.left = (-f(r.left)) + 'px'; e.style.top = (-f(r.top)) + 'px'; };
@@ -1350,6 +1351,9 @@ const DEV = (() => {
   };
 })();
 /* ===== 48-voice.js ===== */
+/* SJ-10: the voice follows the speed control with its pitch kept; below 0.75× recorded speech smears, so at 0.5× the voice plays at 0.75×
+   and the slower pace comes from the letters and the pauses between lines (auto already waits for the voice and for the line) */
+const VRATE = () => Math.max(.75, Math.min(2, ST.speed || 1));
 /* ---------- SJ-7 (A9) · AN OPTIONAL VOICE. If voiceover/<id>.mp3 exists (listed in voiceover/manifest.json, which make-page.py writes,
    empty when there is no audio), the line is spoken as it is typed: the clips of a passage play one after another, auto mode waits
    for the voice to finish (its length sets the hold), the speed buttons (0.75× to 2×) set the playback rate, Pause pauses it,
@@ -1358,12 +1362,12 @@ const DEV = (() => {
 const VO = (() => { let ids = new Set(), au = null, q = [], key = '', played = 0, made = 0;
   fetch('voiceover/manifest.json').then(r => r.ok ? r.json() : { ids: [] }).then(j => { ids = new Set(j.ids || []); }).catch(() => {});
   const stop = () => { q = []; if (au) { au.pause(); au.src = ''; au = null; } };
-  const next = () => { if (!q.length) { au = null; return; } const id = q.shift(); au = new Audio(`voiceover/${id}.mp3`); made++; au.preservesPitch = true; au.playbackRate = ST.speed || 1; au.onended = next; au.onerror = next; au.play().then(() => { played++; }).catch(next); };
+  const next = () => { if (!q.length) { au = null; return; } const id = q.shift(); au = new Audio(`voiceover/${id}.mp3`); made++; au.preservesPitch = true; au.playbackRate = VRATE(); au.onended = next; au.onerror = next; au.play().then(() => { played++; }).catch(next); };
   return {
     has: () => ids.size > 0, playing: () => !!au && !au.paused,
     tick() { if (!ids.size || !started) return; const u = UL[U]; if (!u || u.silent || !u.pages) { if (key) { key = ''; stop(); } return; }
       const k = U + '|' + PG + '|' + ST.skin; if (k !== key) { key = k; stop(); if (INSTANT) return; const pg = u.pages[PG], a = pg.s, b = pg.s + pg.text.length; q = u.lines.filter(l => l.s >= a - 1 && l.s < b && ids.has(l.id)).map(l => l.id); next(); }
-      if (au) { if (PAUSED && !au.paused) au.pause(); else if (!PAUSED && au.paused && au.currentTime > 0 && !au.ended) au.play().catch(() => {}); const r = ST.speed || 1; if (au.playbackRate !== r) au.playbackRate = r; } },
+      if (au) { if (PAUSED && !au.paused) au.pause(); else if (!PAUSED && au.paused && au.currentTime > 0 && !au.ended) au.play().catch(() => {}); const r = VRATE(); if (au.playbackRate !== r) au.playbackRate = r; } },
     stat: () => ({ n: ids.size, made, played }),
   }; })();
 /* ===== 49-rewards.js ===== */
