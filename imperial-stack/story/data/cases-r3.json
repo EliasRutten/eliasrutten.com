@@ -1,0 +1,115 @@
+{
+ "russia": {
+  "t": "Russia 2022",
+  "h": "Russia 2022: switching off a country",
+  "when": "2022–2025",
+  "sum": "In two weeks in 2022 the West switched off most of the financial and digital stack for a G20 economy: reserves, payment messaging, cards and software. Russia rerouted through its own rails and China’s. Three years later the frozen reserves were still in Brussels.",
+  "steps": [
+   {
+    "date": "26–28 February 2022",
+    "title": "Reserves frozen",
+    "text": "The US, EU and allies froze the Bank of Russia’s reserves held in their jurisdictions: roughly half of its reserves of more than $600bn.",
+    "src": "US Treasury, 28 Feb 2022; Bank of Russia"
+   },
+   {
+    "date": "From 12 March 2022",
+    "title": "Banks cut from SWIFT",
+    "text": "Seven Russian banks were removed from SWIFT, the messaging network banks use for cross-border payments.",
+    "src": "EU Council, 2 Mar 2022"
+   },
+   {
+    "date": "5 March 2022",
+    "title": "Cards stop working",
+    "text": "Visa and Mastercard suspended operations in Russia. Cards issued in Russia stopped working abroad, and foreign cards stopped working in Russia.",
+    "src": "Visa and Mastercard statements, 5 Mar 2022"
+   },
+   {
+    "date": "March 2022",
+    "title": "Software leaves",
+    "text": "Apple halted sales on 1 March and Microsoft new sales on 4 March; Oracle and SAP suspended operations. Russian firms had to move off Western software and cloud.",
+    "src": "Company statements, Mar 2022"
+   },
+   {
+    "date": "2022 onwards",
+    "title": "Russia’s own rails",
+    "text": "Russia fell back on its own card scheme, Mir, its SPFS messaging system and trade settled in yuan.",
+    "src": "Bank of Russia"
+   },
+   {
+    "date": "12 December 2025",
+    "title": "Frozen indefinitely",
+    "text": "The EU made the freeze open-ended: €210bn of Russian state assets in the EU, €185bn of them at Euroclear in Brussels, no longer depend on six-monthly renewals.",
+    "src": "Reuters via The Star, 12 Dec 2025"
+   },
+   {
+    "date": "2024–2025",
+    "title": "Who pays",
+    "text": "Profits on the frozen assets back a $50bn G7 loan to Ukraine (2024). A plan to lend Ukraine the assets themselves failed in December 2025; the EU borrowed €90bn instead.",
+    "src": "G7, Oct 2024; Irish Times, 19 Dec 2025"
+   }
+  ]
+ },
+ "kenya": {
+  "t": "Tether in Kenya",
+  "h": "From a Nairobi phone to a Treasury bill",
+  "when": "2025–2026",
+  "sum": "A dollar token bought in Nairobi ends up as a loan to the US government. The holder earns nothing; Tether keeps the interest, Cantor Fitzgerald the custody fees, and Washington borrows a little more cheaply. The savings that leave the shilling also leave Kenya’s own debt market, and the issuer can freeze any wallet.",
+  "steps": [
+   {
+    "date": "2025",
+    "title": "Dollars by phone",
+    "text": "A trader in Nairobi turns shillings into USDT through M-Pesa and an exchange, to pay a supplier abroad or to hold dollars instead of shillings. Kenya ranked fifth in the world for stablecoin use in 2025, and stablecoins were 43% of crypto transactions in sub-Saharan Africa.",
+    "src": "Bybit 2025 World Crypto Rankings and Yellow Card, via People Daily"
+   },
+   {
+    "date": "2025",
+    "title": "Tether issues the token",
+    "text": "Tether, registered in El Salvador, issues one USDT for every dollar it receives. About $186bn of USDT was in circulation at the end of 2025.",
+    "src": "Tether Q4 2025 attestation"
+   },
+   {
+    "date": "Since 2021",
+    "title": "The dollars go to Wall Street",
+    "text": "Most of Tether’s reserves are held by Cantor Fitzgerald in New York, which earns tens of millions of dollars a year in fees and negotiated a stake of about 5% in Tether, the Wall Street Journal reported.",
+    "src": "Wall Street Journal, via The Block, Nov 2024"
+   },
+   {
+    "date": "End of 2025",
+    "title": "Into Treasury bills",
+    "text": "The reserves are mostly short-term US government debt: more than $141bn of exposure to US Treasuries at the end of 2025. The GENIUS Act of July 2025 requires dollar stablecoins to be backed by cash and short-term Treasuries.",
+    "src": "Tether Q4 2025 attestation; GENIUS Act"
+   },
+   {
+    "date": "2021–2026",
+    "title": "Cheaper borrowing for Washington",
+    "text": "Stablecoin demand pushes bill yields down. A $3.5bn inflow lowers 3-month bill yields by 0.7 basis points at once and by up to 4 within ten days, BIS researchers estimate. Savers abroad lend to the US government through a token that pays them nothing.",
+    "src": "BIS Working Paper 1270 (Ahmed and Aldasoro, data to March 2026)"
+   },
+   {
+    "date": "September 2025",
+    "title": "What Kenya gives up",
+    "text": "The holder earns no interest. Kenya’s own 91-day Treasury bills paid 7.9% in September 2025. Savings moved into USDT finance Washington rather than Nairobi, and the interest goes to Tether.",
+    "src": "Central Bank of Kenya weekly bulletin, 19 Sep 2025"
+   },
+   {
+    "date": "2025",
+    "title": "Interest becomes property",
+    "text": "Tether made more than $10bn of profit in 2025 and owns a portfolio of more than $20bn: about 70% of the Argentine farm group Adecoagro, 11.5% of Juventus, a large stake in the US video platform Rumble, gold-royalty firms and AI companies.",
+    "src": "Tether; CoinDesk; Calcio e Finanza"
+   },
+   {
+    "date": "2025",
+    "title": "From Cantor to Commerce",
+    "text": "Cantor’s chief executive, Howard Lutnick, became US Commerce Secretary in 2025, pledging to divest his interests. Democratic senators later questioned him about Cantor’s ties to Tether.",
+    "src": "The Block, Nov 2024; DL News"
+   },
+   {
+    "date": "Any day",
+    "title": "Dollars on the issuer’s terms",
+    "text": "Tether can freeze any USDT address. It froze about $27m held by the sanctioned Russian exchange Garantex in March 2025, working with US authorities. A Kenyan saver holds dollars that one company can switch off.",
+    "src": "Cointelegraph, Mar 2025"
+   }
+  ]
+ },
+ "_read": "imperial-stack/index.html, read 2 Dec 2026 (site repository, read only)"
+}

@@ -1,0 +1,1094 @@
+{
+ "note": "Round SJ-6, 1 Dec 2026. SJ-4’s facts (unchanged: keynote, haven, london, pax, counter, detours) plus this round’s additions, each with its source. USD bn unless said. Built by prototypes/sj-feel/scripts/facts-build.py.",
+ "keynote": {
+  "firms": [
+   {
+    "t": "GOOGL",
+    "n": "Alphabet",
+    "period": "Q3 2026",
+    "doc": "10-Q filed 2026-10-29",
+    "rev": 127.577,
+    "rev_y": 102.346,
+    "oi": 40.576,
+    "oi_y": 31.228,
+    "capex": 51.355,
+    "capex_y": null
+   },
+   {
+    "t": "AMZN",
+    "n": "Amazon",
+    "period": "Q3 2026",
+    "doc": "10-Q filed 2026-10-30",
+    "rev": 201.944,
+    "rev_y": 180.169,
+    "oi": 28.076,
+    "oi_y": 17.422,
+    "capex": 77.259,
+    "capex_y": 35.095
+   },
+   {
+    "t": "AAPL",
+    "n": "Apple",
+    "period": "Q4 FY2026 (derived) / FY 2026",
+    "doc": "10-K filed 2026-11-03",
+    "rev": 114.477,
+    "rev_y": null,
+    "oi": 35.631,
+    "oi_y": null,
+    "capex": 2.242,
+    "capex_y": null
+   },
+   {
+    "t": "META",
+    "n": "Meta",
+    "period": "Q3 2026",
+    "doc": "10-Q filed 2026-10-22",
+    "rev": 64.601,
+    "rev_y": 51.242,
+    "oi": 12.988,
+    "oi_y": 20.535,
+    "capex": 33.942,
+    "capex_y": null
+   },
+   {
+    "t": "MSFT",
+    "n": "Microsoft",
+    "period": "Q1 FY27",
+    "doc": "10-Q filed 2026-10-28",
+    "rev": 92.279,
+    "rev_y": 77.673,
+    "oi": 45.915,
+    "oi_y": 37.961,
+    "capex": 39.367,
+    "capex_y": 19.394
+   },
+   {
+    "t": "NVDA",
+    "n": "Nvidia",
+    "period": "Q3 FY27 (8-K); Q2 FY27 (10-Q)",
+    "doc": "8-K 2026-11-17; 10-Q 2026-08-26",
+    "rev": 115.844,
+    "rev_y": 57.006,
+    "oi": 77.52,
+    "oi_y": 36.01,
+    "capex": 4.422,
+    "capex_y": 1.637
+   }
+  ],
+  "rev": "$717bn",
+  "oi": "$241bn",
+  "out": {
+   "GOOGL": [
+    "47%",
+    "outside the US"
+   ],
+   "MSFT": [
+    "46%",
+    "outside the US"
+   ],
+   "META": [
+    "59%",
+    "outside the US and Canada"
+   ]
+  },
+  "foot": "Latest quarter: Alphabet, Amazon and Meta Q3 2026; Microsoft Q1 FY27 and Apple Q4 FY2026 (both to September); Nvidia Q3 FY27, to 25 Oct 2026, from its 8-K. Company filings (SJ-3, read 29 Nov 2026). Apple a year earlier: not collected.",
+  "pay": [
+   {
+    "t": "AAPL",
+    "period": "FY 2026",
+    "bb": 86.39,
+    "div": 15.721,
+    "tot": 102.111
+   },
+   {
+    "t": "GOOGL",
+    "period": "FY 2025",
+    "bb": 45.709,
+    "div": 10.049,
+    "tot": 55.758
+   },
+   {
+    "t": "META",
+    "period": "FY 2025",
+    "bb": 26.248,
+    "div": 5.324,
+    "tot": 31.572
+   },
+   {
+    "t": "MSFT",
+    "period": "FY 2026",
+    "bb": 22.271,
+    "div": 26.445,
+    "tot": 48.716
+   },
+   {
+    "t": "NVDA",
+    "period": "FY26",
+    "bb": 40.086,
+    "div": 0.974,
+    "tot": 41.06
+   }
+  ],
+  "pay_tot": "$279bn",
+  "amzn_capex": "$77bn",
+  "bb_zero": "Alphabet and Meta: no buybacks in the first nine months of 2026 (their 10-Qs)"
+ },
+ "haven": {
+  "msft_share": "38.1%",
+  "msft_staff": "2.9%",
+  "msft_src": "Microsoft, country-by-country report for the year to 30 Jun 2025 (via Taxplorer, round D12)",
+  "shifted": "$1.04tn",
+  "shifted_irl": "$184bn",
+  "places": [
+   [
+    "Ireland",
+    184
+   ],
+   [
+    "Netherlands",
+    164
+   ],
+   [
+    "Singapore",
+    132
+   ],
+   [
+    "Switzerland",
+    103
+   ],
+   [
+    "Luxembourg",
+    98
+   ]
+  ],
+  "shifted_src": "Gidron, Wier and Zucman, “Global profit shifting, 1975–2023” (2026): profit shifted into tax havens, 2023",
+  "rates": [
+   [
+    "Cayman Islands",
+    0.5,
+    "under 0.5%"
+   ],
+   [
+    "Singapore, Switzerland",
+    6,
+    "6%"
+   ],
+   [
+    "Ireland",
+    15,
+    "15%"
+   ],
+   [
+    "All countries",
+    21,
+    "21%"
+   ]
+  ],
+  "rates_src": "IRS, country-by-country statistics, tax year 2023: tax paid by US groups as a share of their profit there"
+ },
+ "london": {
+  "share": "31%",
+  "rows": [
+   [
+    "British Virgin Islands",
+    7.0
+   ],
+   [
+    "Cayman Islands",
+    6.7
+   ],
+   [
+    "Bermuda",
+    5.4
+   ],
+   [
+    "Jersey",
+    4.3
+   ],
+   [
+    "Guernsey",
+    2.8
+   ],
+   [
+    "Isle of Man",
+    2.7
+   ],
+   [
+    "United Kingdom",
+    2.2
+   ]
+  ],
+  "src": "Tax Justice Network, Corporate Tax Haven Index, 5 Nov 2026: share of the index’s score (a measure of risk, not of profit moved). SJ-3b."
+ },
+ "pax": [
+  {
+   "n": "United States",
+   "iso": "USA",
+   "date": "2025-12-12",
+   "order": 1
+  },
+  {
+   "n": "United Kingdom",
+   "iso": "GBR",
+   "date": "2025-12-12",
+   "order": 2
+  },
+  {
+   "n": "Japan",
+   "iso": "JPN",
+   "date": "2025-12-12",
+   "order": 3
+  },
+  {
+   "n": "Republic of Korea",
+   "iso": "KOR",
+   "date": "2025-12-12",
+   "order": 4
+  },
+  {
+   "n": "Singapore",
+   "iso": "SGP",
+   "date": "2025-12-12",
+   "order": 5
+  },
+  {
+   "n": "Australia",
+   "iso": "AUS",
+   "date": "2025-12-12",
+   "order": 6
+  },
+  {
+   "n": "Israel",
+   "iso": "ISR",
+   "date": "2025-12-12",
+   "order": 7
+  },
+  {
+   "n": "Qatar",
+   "iso": "QAT",
+   "date": "2026-01-12",
+   "order": 8
+  },
+  {
+   "n": "United Arab Emirates",
+   "iso": "ARE",
+   "date": "2026-01-14",
+   "order": 9
+  },
+  {
+   "n": "India",
+   "iso": "IND",
+   "date": "2026-02-20",
+   "order": 10
+  },
+  {
+   "n": "Sweden",
+   "iso": "SWE",
+   "date": "2026-03-17",
+   "order": 11
+  },
+  {
+   "n": "Finland",
+   "iso": "FIN",
+   "date": "2026-04-16",
+   "order": 12
+  },
+  {
+   "n": "Philippines",
+   "iso": "PHL",
+   "date": "2026-04-16",
+   "order": 13
+  },
+  {
+   "n": "Norway",
+   "iso": "NOR",
+   "date": "2026-05-06",
+   "order": 14
+  },
+  {
+   "n": "Netherlands",
+   "iso": "NLD",
+   "date": "2026-06-23",
+   "order": 15
+  },
+  {
+   "n": "Germany",
+   "iso": "DEU",
+   "date": "2026-06-23",
+   "order": 16
+  },
+  {
+   "n": "Greece",
+   "iso": "GRC",
+   "date": "2026-06-23",
+   "order": 17
+  },
+  {
+   "n": "European Union",
+   "iso": "__EU",
+   "date": "2026-06-23",
+   "order": 18
+  },
+  {
+   "n": "Argentina",
+   "iso": "ARG",
+   "date": "2026-06-26",
+   "order": 19
+  },
+  {
+   "n": "Chile",
+   "iso": "CHL",
+   "date": "2026-06-26",
+   "order": 20
+  },
+  {
+   "n": "Costa Rica",
+   "iso": "CRI",
+   "date": "2026-06-26",
+   "order": 21
+  },
+  {
+   "n": "El Salvador",
+   "iso": "SLV",
+   "date": "2026-06-26",
+   "order": 22
+  },
+  {
+   "n": "Panama",
+   "iso": "PAN",
+   "date": "2026-06-26",
+   "order": 23
+  },
+  {
+   "n": "Kazakhstan",
+   "iso": "KAZ",
+   "date": "2026-06-26",
+   "order": 24
+  },
+  {
+   "n": "Italy",
+   "iso": "ITA",
+   "date": "2026-07-31",
+   "order": 25
+  },
+  {
+   "n": "Paraguay",
+   "iso": "PRY",
+   "date": "2026-10-23",
+   "order": 26
+  },
+  {
+   "n": "Taiwan",
+   "iso": "TWN",
+   "date": "2026-01-27",
+   "order": null
+  }
+ ],
+ "counter": [
+  [
+   "rent_eur",
+   378.53700000000003,
+   "$379bn",
+   "Site page ac5a35b, Circuit step 01: Europe’s part (RENT)"
+  ],
+  [
+   "rent_tot",
+   815.9313000000001,
+   "$816bn",
+   "Site page ac5a35b, Circuit step 01: foreign revenue of 15 US platform, cloud, AI and payment firms, latest fiscal year (REV, RENT_TOT)"
+  ],
+  [
+   "imp_tot",
+   396.5,
+   "$397bn",
+   "Site page ac5a35b, Circuit step 02: the same, all origins, 2025 (the page’s cap prints $397bn)"
+  ],
+  [
+   "tools_world",
+   167.38639999999998,
+   "$167bn",
+   "Site page ac5a35b, Circuit step 03: world trade in chip-making machines, 2025 (TWORLD), for the counter"
+  ],
+  [
+   "chips_tot",
+   476.8,
+   "$477bn",
+   "Site page ac5a35b, Circuit step 04: the 25 chip flows shown, 2025 (HS 8542), for the counter"
+  ]
+ ],
+ "detours": {
+  "icc": {
+   "min": 2
+  },
+  "kenya": {
+   "min": 3
+  },
+  "nexperia": {
+   "min": 2
+  },
+  "huawei": {
+   "min": 2
+  },
+  "russia": {
+   "min": 2
+  },
+  "ukr": {
+   "min": 2
+  }
+ },
+ "places": {
+  "KYIV": [
+   50.45,
+   30.52
+  ],
+  "UKRC": [
+   48.9,
+   33.0
+  ],
+  "CANNES": [
+   43.55,
+   7.02
+  ],
+  "BRUS": [
+   50.85,
+   4.35
+  ],
+  "NIJ": [
+   51.84,
+   5.86
+  ],
+  "MOSC": [
+   57.5,
+   45.0
+  ],
+  "CHNC": [
+   35.5,
+   104.0
+  ],
+  "LUXC": [
+   49.61,
+   6.13
+  ],
+  "ZUR": [
+   47.0,
+   8.3
+  ],
+  "AMS": [
+   52.37,
+   4.9
+  ],
+  "NATOL": [
+   61.0,
+   -18.0
+  ],
+  "BEIJ": [
+   39.9,
+   116.4
+  ],
+  "NYCC": [
+   40.71,
+   -74.01
+  ],
+  "CAYM": [
+   19.31,
+   -81.25
+  ],
+  "TOKY": [
+   36.2,
+   138.3
+  ],
+  "SING": [
+   1.35,
+   103.82
+  ],
+  "KORC": [
+   36.5,
+   127.8
+  ],
+  "NBOC": [
+   -1.29,
+   36.82
+  ],
+  "SLVC": [
+   13.7,
+   -89.2
+  ],
+  "DCC": [
+   38.9,
+   -77.04
+  ],
+  "RUSC": [
+   56,
+   50
+  ]
+ },
+ "nato": {
+  "n": 32,
+  "src": "NATO, member countries (32; Sweden joined on 7 Mar 2024)",
+  "iso": [
+   "ALB",
+   "BEL",
+   "BGR",
+   "CAN",
+   "HRV",
+   "CZE",
+   "DNK",
+   "EST",
+   "FIN",
+   "FRA",
+   "DEU",
+   "GRC",
+   "HUN",
+   "ISL",
+   "ITA",
+   "LVA",
+   "LTU",
+   "LUX",
+   "MNE",
+   "NLD",
+   "MKD",
+   "NOR",
+   "POL",
+   "PRT",
+   "ROU",
+   "SVK",
+   "SVN",
+   "ESP",
+   "SWE",
+   "TUR",
+   "GBR",
+   "USA"
+  ]
+ },
+ "waico": {
+  "n": 37,
+  "src": "This site’s country table (37 members by 31 July 2026)",
+  "iso": [
+   "KAZ",
+   "DZA",
+   "BLR",
+   "BRA",
+   "KHM",
+   "CMR",
+   "CHN",
+   "CUB",
+   "ETH",
+   "IDN",
+   "KEN",
+   "KGZ",
+   "LAO",
+   "LSO",
+   "MYS",
+   "MOZ",
+   "MMR",
+   "NIC",
+   "OMN",
+   "PAK",
+   "COG",
+   "RUS",
+   "SEN",
+   "SRB",
+   "ZAF",
+   "TJK",
+   "UZB",
+   "VEN",
+   "ZMB",
+   "DMA",
+   "BRN",
+   "GEO",
+   "IRN",
+   "SDN",
+   "TZA",
+   "TGO",
+   "VNM"
+  ]
+ },
+ "front": {
+  "date": "30 Nov 2026",
+  "src": "Institute for the Study of War, Russian Offensive Campaign Assessments of 28, 29 and 30 Nov 2026",
+  "note": "A coarse line through the places those assessments name; not ISW’s own map, and not a survey.",
+  "pts": [
+   [
+    50.3,
+    36.95
+   ],
+   [
+    50.2,
+    37.45
+   ],
+   [
+    50.0,
+    37.75
+   ],
+   [
+    49.71,
+    37.66
+   ],
+   [
+    49.38,
+    37.78
+   ],
+   [
+    49.0,
+    37.92
+   ],
+   [
+    48.85,
+    37.95
+   ],
+   [
+    48.55,
+    37.74
+   ],
+   [
+    48.38,
+    37.2
+   ],
+   [
+    48.02,
+    36.55
+   ],
+   [
+    47.68,
+    36.3
+   ],
+   [
+    47.5,
+    35.8
+   ],
+   [
+    47.52,
+    35.3
+   ],
+   [
+    47.45,
+    34.6
+   ],
+   [
+    47.1,
+    33.9
+   ],
+   [
+    46.76,
+    33.37
+   ],
+   [
+    46.62,
+    32.62
+   ],
+   [
+    46.5,
+    32.05
+   ]
+  ]
+ },
+ "moat": [
+  [
+   66,
+   -24
+  ],
+  [
+   60,
+   -30
+  ],
+  [
+   52,
+   -34
+  ],
+  [
+   44,
+   -38
+  ],
+  [
+   36,
+   -42
+  ],
+  [
+   28,
+   -45
+  ],
+  [
+   20,
+   -47
+  ]
+ ],
+ "episodes": {
+  "ukr": {
+   "h": "Ukraine: the kill chain and the kill switch",
+   "when": "2022–2026",
+   "sum": "Ukraine’s kill chain runs on US commercial layers: satellite imagery, targeting software and satellite internet. Each layer comes with a switch, and the switches sit in Washington and with one private owner.",
+   "pltr": "Palantir’s software merges satellite, drone and open-source feeds and proposes targets.",
+   "src": "Time, Feb 2024; Reuters, Feb 2023"
+  },
+  "russia": {
+   "t": "Russia 2022",
+   "h": "Russia 2022: switching off a country",
+   "when": "2022–2025",
+   "sum": "In two weeks in 2022 the West switched off most of the financial and digital stack for a G20 economy: reserves, payment messaging, cards and software. Russia rerouted through its own rails and China’s. Three years later the frozen reserves were still in Brussels.",
+   "steps": [
+    {
+     "date": "26–28 February 2022",
+     "title": "Reserves frozen",
+     "text": "The US, EU and allies froze the Bank of Russia’s reserves held in their jurisdictions: roughly half of its reserves of more than $600bn.",
+     "src": "US Treasury, 28 Feb 2022; Bank of Russia"
+    },
+    {
+     "date": "From 12 March 2022",
+     "title": "Banks cut from SWIFT",
+     "text": "Seven Russian banks were removed from SWIFT, the messaging network banks use for cross-border payments.",
+     "src": "EU Council, 2 Mar 2022"
+    },
+    {
+     "date": "5 March 2022",
+     "title": "Cards stop working",
+     "text": "Visa and Mastercard suspended operations in Russia. Cards issued in Russia stopped working abroad, and foreign cards stopped working in Russia.",
+     "src": "Visa and Mastercard statements, 5 Mar 2022"
+    },
+    {
+     "date": "March 2022",
+     "title": "Software leaves",
+     "text": "Apple halted sales on 1 March and Microsoft new sales on 4 March; Oracle and SAP suspended operations. Russian firms had to move off Western software and cloud.",
+     "src": "Company statements, Mar 2022"
+    },
+    {
+     "date": "2022 onwards",
+     "title": "Russia’s own rails",
+     "text": "Russia fell back on its own card scheme, Mir, its SPFS messaging system and trade settled in yuan.",
+     "src": "Bank of Russia"
+    },
+    {
+     "date": "12 December 2025",
+     "title": "Frozen indefinitely",
+     "text": "The EU made the freeze open-ended: €210bn of Russian state assets in the EU, €185bn of them at Euroclear in Brussels, no longer depend on six-monthly renewals.",
+     "src": "Reuters via The Star, 12 Dec 2025"
+    },
+    {
+     "date": "2024–2025",
+     "title": "Who pays",
+     "text": "Profits on the frozen assets back a $50bn G7 loan to Ukraine (2024). A plan to lend Ukraine the assets themselves failed in December 2025; the EU borrowed €90bn instead.",
+     "src": "G7, Oct 2024; Irish Times, 19 Dec 2025"
+    }
+   ]
+  },
+  "kenya": {
+   "t": "Tether in Kenya",
+   "h": "From a Nairobi phone to a Treasury bill",
+   "when": "2025–2026",
+   "sum": "A dollar token bought in Nairobi ends up as a loan to the US government. The holder earns nothing; Tether keeps the interest, Cantor Fitzgerald the custody fees, and Washington borrows a little more cheaply. The savings that leave the shilling also leave Kenya’s own debt market, and the issuer can freeze any wallet.",
+   "steps": [
+    {
+     "date": "2025",
+     "title": "Dollars by phone",
+     "text": "A trader in Nairobi turns shillings into USDT through M-Pesa and an exchange, to pay a supplier abroad or to hold dollars instead of shillings. Kenya ranked fifth in the world for stablecoin use in 2025, and stablecoins were 43% of crypto transactions in sub-Saharan Africa.",
+     "src": "Bybit 2025 World Crypto Rankings and Yellow Card, via People Daily"
+    },
+    {
+     "date": "2025",
+     "title": "Tether issues the token",
+     "text": "Tether, registered in El Salvador, issues one USDT for every dollar it receives. About $186bn of USDT was in circulation at the end of 2025.",
+     "src": "Tether Q4 2025 attestation"
+    },
+    {
+     "date": "Since 2021",
+     "title": "The dollars go to Wall Street",
+     "text": "Most of Tether’s reserves are held by Cantor Fitzgerald in New York, which earns tens of millions of dollars a year in fees and negotiated a stake of about 5% in Tether, the Wall Street Journal reported.",
+     "src": "Wall Street Journal, via The Block, Nov 2024"
+    },
+    {
+     "date": "End of 2025",
+     "title": "Into Treasury bills",
+     "text": "The reserves are mostly short-term US government debt: more than $141bn of exposure to US Treasuries at the end of 2025. The GENIUS Act of July 2025 requires dollar stablecoins to be backed by cash and short-term Treasuries.",
+     "src": "Tether Q4 2025 attestation; GENIUS Act"
+    },
+    {
+     "date": "2021–2026",
+     "title": "Cheaper borrowing for Washington",
+     "text": "Stablecoin demand pushes bill yields down. A $3.5bn inflow lowers 3-month bill yields by 0.7 basis points at once and by up to 4 within ten days, BIS researchers estimate. Savers abroad lend to the US government through a token that pays them nothing.",
+     "src": "BIS Working Paper 1270 (Ahmed and Aldasoro, data to March 2026)"
+    },
+    {
+     "date": "September 2025",
+     "title": "What Kenya gives up",
+     "text": "The holder earns no interest. Kenya’s own 91-day Treasury bills paid 7.9% in September 2025. Savings moved into USDT finance Washington rather than Nairobi, and the interest goes to Tether.",
+     "src": "Central Bank of Kenya weekly bulletin, 19 Sep 2025"
+    },
+    {
+     "date": "2025",
+     "title": "Interest becomes property",
+     "text": "Tether made more than $10bn of profit in 2025 and owns a portfolio of more than $20bn: about 70% of the Argentine farm group Adecoagro, 11.5% of Juventus, a large stake in the US video platform Rumble, gold-royalty firms and AI companies.",
+     "src": "Tether; CoinDesk; Calcio e Finanza"
+    },
+    {
+     "date": "2025",
+     "title": "From Cantor to Commerce",
+     "text": "Cantor’s chief executive, Howard Lutnick, became US Commerce Secretary in 2025, pledging to divest his interests. Democratic senators later questioned him about Cantor’s ties to Tether.",
+     "src": "The Block, Nov 2024; DL News"
+    },
+    {
+     "date": "Any day",
+     "title": "Dollars on the issuer’s terms",
+     "text": "Tether can freeze any USDT address. It froze about $27m held by the sanctioned Russian exchange Garantex in March 2025, working with US authorities. A Kenyan saver holds dollars that one company can switch off.",
+     "src": "Cointelegraph, Mar 2025"
+    }
+   ]
+  }
+ },
+ "chain": {
+  "title": "Here is why this story is about the money.",
+  "nodes": [
+   "Rents in",
+   "Chips bought",
+   "Built in America",
+   "Activity up in America",
+   "The world’s money drawn in",
+   "A “reward” sent back"
+  ],
+  "rev": "$717bn",
+  "oi": "$241bn",
+  "out": {
+   "GOOGL": [
+    "47%",
+    "outside the US"
+   ],
+   "MSFT": [
+    "46%",
+    "outside the US"
+   ],
+   "META": [
+    "59%",
+    "outside the US and Canada"
+   ]
+  },
+  "nvda": {
+   "now": 115.844,
+   "before": 57.006,
+   "period": "three months to 25 Oct 2026, against a year earlier (Nvidia, 8-K of 17 Nov 2026)"
+  },
+  "capex": {
+   "v": "$730bn",
+   "who": "Amazon, Alphabet, Microsoft and Meta, planned for 2026 (company guidance)",
+   "share": 92,
+   "share_src": "Goldman Sachs, Feb 2026: capital spending as a share of operating cash flow, 2026 consensus, five hyperscalers (with Oracle)",
+   "amzn": "$77bn"
+  },
+  "growth": {
+   "share": "about a third",
+   "src": "ING, 19 Aug 2026: AI’s share of US economic growth in 2026"
+  },
+  "drawn": {
+   "idx": 72,
+   "gdp": 48,
+   "src": "MSCI, 30 Apr 2026: US share of the MSCI World index, and of developed-market GDP (2025)"
+  },
+  "back": [
+   [
+    "Orders for their factories",
+    "step 02"
+   ],
+   [
+    "Returns on the money they invest in America",
+    "step 07"
+   ]
+  ],
+  "tease": [
+   "Step 10",
+   "How it is paid for"
+  ],
+  "foot": "Latest quarter: Alphabet, Amazon and Meta Q3 2026; Microsoft Q1 FY27 and Apple Q4 FY2026 (both to September); Nvidia Q3 FY27, to 25 Oct 2026, from its 8-K. Company filings (SJ-3, read 29 Nov 2026). Apple a year earlier: not collected."
+ },
+ "score": {
+  "profit": 42,
+  "gdp": 26,
+  "src": "Forbes Global 2000, 2026 list (compiled 17 Nov 2026): US firms’ share of its profits. IMF, World Economic Outlook, Oct 2026: US share of world output, 2025.",
+  "door": "https://eliasrutten.com/imperial-stack/#profit/order/pp"
+ },
+ "order": {
+  "cards": [
+   [
+    "1995",
+    "The WTO opens. Intellectual property is protected by treaty from day one.",
+    "WTO, 1 Jan 1995"
+   ],
+   [
+    "2025",
+    "Tariffs on the whole world, then Pax Silica: the silicon curtain.",
+    "EO 14257, 2 Apr 2025; Pax Silica launched 12 Dec 2025 (State Department)"
+   ]
+  ],
+  "door": "https://eliasrutten.com/imperial-stack/#profit/order",
+  "door_t": "The order, 1995–2026"
+ },
+ "asml_china": {
+  "v": "33%",
+  "src": "ASML’s sales to China, 2025 (ASML, via Reuters)"
+ },
+ "bop": {
+  "v": "$195bn",
+  "src": "US balance of payments, charges for the use of intellectual property, 2025 (BEA, via FRED)"
+ },
+ "links": {
+  "map": "https://eliasrutten.com/imperial-stack/",
+  "support": "https://www.buymeacoffee.com/ruttenelias",
+  "substack": "https://eliasrutten.substack.com",
+  "mistake": "https://substack.com/@eliasrutten"
+ },
+ "papers": [
+  {
+   "id": "time",
+   "file": "img/paper-time.jpg",
+   "outlet": "TIME",
+   "date": "8 Feb 2024",
+   "head": "How Tech Giants Turned Ukraine Into an AI War Lab",
+   "url": "https://time.com/6691662/ai-ukraine-war-palantir/"
+  },
+  {
+   "id": "reuters-ukr",
+   "file": "img/paper-reuters-ukr.jpg",
+   "outlet": "Reuters, on Euronews",
+   "date": "2 Feb 2023",
+   "head": "Ukraine is using Palantir’s software for ‘targeting,’ CEO says",
+   "url": "https://www.euronews.com/next/2023/02/02/ukraine-crisis-palantir"
+  },
+  {
+   "id": "ftm",
+   "file": "img/paper-ftm.jpg",
+   "outlet": "Follow the Money",
+   "date": "25 Apr 2026",
+   "head": "Marechaussee werkte met omstreden techreus Palantir: minister verzweeg contract voor Tweede Kamer",
+   "tr": "Military police worked with controversial tech giant Palantir: minister kept the contract from parliament",
+   "own": "the author’s own reporting, with Sebastiaan Brommersma",
+   "url": "https://www.ftm.nl/artikelen/minister-van-weel-informeerde-kamer-niet-over-palantir-contract"
+  },
+  {
+   "id": "ap",
+   "file": "img/paper-ap.jpg",
+   "outlet": "AP",
+   "date": "15 May 2025",
+   "head": "Trump’s sanctions on ICC prosecutor have halted tribunal’s work",
+   "url": "https://apnews.com/article/icc-trump-sanctions-karim-khan-court-a4b4c02751ab84c09718b1b95cbd5db3"
+  },
+  {
+   "id": "ap-dec",
+   "file": "img/paper-ap-dec.jpg",
+   "outlet": "AP",
+   "date": "12 Dec 2025",
+   "head": "Cut off by their banks and even iced out by Alexa, sanctioned ICC staffers remain resolute",
+   "url": "https://www.yahoo.com/news/articles/cut-off-banks-even-iced-051239923.html",
+   "cap": "set in type until a screenshot is sent; read in AP’s copy on Yahoo News"
+  },
+  {
+   "id": "nltimes",
+   "file": "img/paper-nltimes.jpg",
+   "outlet": "NL Times",
+   "date": "26 Nov 2026",
+   "head": "Netherlands draws line over U.S. plan to restrict ASML exports to China",
+   "url": "https://nltimes.nl/2026/11/26/netherlands-draws-line-us-plan-restrict-asml-exports-china",
+   "cap": "set in type until a screenshot is sent"
+  },
+  {
+   "id": "guardian",
+   "file": "img/paper-guardian.jpg",
+   "outlet": "The Guardian",
+   "date": "3 Jun 2021",
+   "head": "Microsoft’s Irish subsidiary posted £220bn profit in single year",
+   "url": "https://www.theguardian.com/world/2021/jun/03/microsoft-irish-subsidiary-paid-zero-corporate-tax-on-220bn-profit-last-year"
+  },
+  {
+   "id": "match",
+   "file": "img/paper-match.jpg",
+   "outlet": "Reuters",
+   "date": "24 Nov 2026",
+   "head": "Dutch lawmakers urge government to resist US MATCH bill targeting ASML",
+   "url": "https://www.reuters.com/world/china/dutch-lawmakers-urge-government-resist-us-match-bill-targeting-asml-2026-11-24/"
+  },
+  {
+   "id": "ft-nov",
+   "file": "img/paper-ft-nov.jpg",
+   "outlet": "Financial Times",
+   "date": "15 Nov 2026",
+   "head": "US and allies sign accord to protect AI supply chains from China",
+   "url": "https://www.ft.com/content/3c2197fc-9618-4838-91e6-522ce1a96a22",
+   "cap": "15 Nov 2026 · the San Francisco Declaration, a second text under Pax Silica"
+  },
+  {
+   "id": "ft-jun",
+   "file": "img/paper-ft-jun.jpg",
+   "outlet": "Financial Times",
+   "date": "24 Jun 2026",
+   "head": "EU joins US pact to break reliance on Chinese AI supply chains",
+   "url": ""
+  }
+ ],
+ "r3": {
+  "hw": {
+   "tw": 133,
+   "mx": 93.6,
+   "bloc": 48,
+   "sig": 11,
+   "mid": 30,
+   "waico": 22,
+   "src": "This map’s step 05 (US goods imports by origin, 2025; blocs as on 2 Dec 2026: Pax Silica’s 26 parties, WAICO’s 37)"
+  },
+  "surp": {
+   "tw_ca": "19.5%",
+   "kor": "$279bn",
+   "kor_tech": 62,
+   "cn": 724,
+   "de": 228,
+   "jp": 217,
+   "us": -1180,
+   "src": "This map’s step 06",
+   "src34": "Taiwan’s central bank (2025); Bank of Korea (January to August 2026); this map’s step 06",
+   "src35": "IMF World Economic Outlook, October 2026: current accounts, 2025 (as on this map’s order tab)",
+   "note": "SJ-10 (T12): the current vintage; the Circuit’s country table still carries the July 2026 figures ($735bn, $225bn, $216bn), to be moved in a data round"
+  },
+  "sec": {
+   "all": 1880,
+   "shares": 1010,
+   "tsy": -164,
+   "eq": 165,
+   "cay": 2160,
+   "centres": 43,
+   "dom": 27,
+   "cust": 16,
+   "src": "US Treasury, TIC: purchases in the 12 months to August 2026; the annual survey of foreign holdings, 30 June 2025; the Federal Reserve on Cayman funds (this map’s step 07)"
+  },
+  "tools": {
+   "bills": "22%",
+   "band": "15–20%",
+   "bb": "$6bn",
+   "src": "US Treasury (debt composition, July 2026; buyback operations from September 2026); Federal Reserve (bill purchases from December 2025; the leverage rule from April 2026); the GENIUS Act (July 2025) (this map’s step 08)"
+  },
+  "centres": {
+   "rise": 245,
+   "third": 82,
+   "hf": 1850,
+   "y10": "5.33%",
+   "src": "US Treasury, TIC (year to August 2026); Federal Reserve estimate of Cayman hedge funds’ Treasuries (end 2024) (this map’s step 08)",
+   "src44": "The 10-year Treasury yield’s intraday high, October 2026 (this map’s step 08)"
+  },
+  "wealth": {
+   "nw": 185.7,
+   "q": 12.5,
+   "stocks": 88,
+   "spend": 45,
+   "ai": 49,
+   "ai_n": 41,
+   "src": "Federal Reserve, financial accounts (mid-2026); its distributional accounts (stocks held by the richest tenth); Moody’s (consumer spending) (this map’s step 09)",
+   "src46": "JPMorgan (AI stocks in the S&P 500) (this map’s step 09)"
+  },
+  "pay": {
+   "bbd": 279,
+   "bonds": 194,
+   "bonds25": 108,
+   "meta": 37.5,
+   "src": "Company filings, latest fiscal years: buybacks and dividends of Apple, Microsoft, Alphabet, Nvidia and Meta",
+   "src48": "Bond sales of Amazon, Alphabet, Meta and Oracle in 2026 to early July, 79% above all of 2025; Meta’s new stock, October 2026; Alphabet and Meta: no buybacks in the first nine months of 2026 (10-Qs)",
+   "note": "SJ-3, 29 Nov 2026; 2025 shown as $194bn ÷ 1.79"
+  },
+  "camp": {
+   "gw": "2.26 GW",
+   "src": "Microsoft on Fairwater, Mount Pleasant, Wisconsin (planned); the eight campuses are this map’s own data-centre points"
+  }
+ }
+}

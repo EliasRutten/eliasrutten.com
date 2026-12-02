@@ -1,0 +1,379 @@
+/* Story mode · polish (round SJ-6c, 1 Dec 2026). A bench file, not site code. Loads after device.css.
+   Elias, 1 Dec: “just make sure to safeguard for amateurish looks”; “think game design like pip boy, pokedex … architecture through that
+   lense while application through current design lense”. THE STYLE SHEET (NOTES.md, “Style sheet”) is below as tokens; every rule in
+   this file uses them and nothing else. The device's frame, light and readouts are the game's; what is inside the screen keeps the site's look. */
+
+body{
+  /* three strokes · one easing · one glow · twelve colours · one radius per size */
+  --s1:1px;--s2:1.75px;--s3:2.5px;
+  --ez:cubic-bezier(.2,.8,.2,1);
+  --site:#3d8eff;--ice:#bfe0ff;--ukr:#7cc8ff;
+  --glow-in:0 0 0 1px rgba(61,142,255,.22);--glow-out:0 0 18px -4px rgba(61,142,255,.42);
+  --rx:3px;--rs:8px;--rm:12px;--rl:16px;--rd:24px;
+  --seg-off:rgba(150,190,235,.13);
+}
+
+/* ---------- the device's frame: the site's glass, a hairline of the globe's blue light, the light the hologram casts ---------- */
+#box{border-color:rgba(61,142,255,.24);box-shadow:0 0 0 5px rgba(5,9,15,.94),0 0 0 6px rgba(61,142,255,.16),0 0 46px -18px rgba(61,142,255,.5),0 30px 70px rgba(0,0,0,.6),inset 0 1px 0 rgba(190,224,255,.08)}
+#box::after{content:"";position:absolute;left:0;top:0;width:calc(var(--dl) + 140px);height:100%;border-radius:var(--rd) 0 0 var(--rd);pointer-events:none;
+  background:radial-gradient(60% 55% at 28% 34%,rgba(61,142,255,.13),transparent 70%);opacity:.6;transition:opacity .6s var(--ez)}
+#box:has(#pane.spk)::after,#box:has(#sgn.spk)::after{opacity:1}
+
+/* ---------- the hologram (Pip-Boy, Pokédex): the portrait is projected from an emitter at the foot of its screen ----------
+   a cone of light rising from the emitter, fine scanlines, a soft flicker while the guide speaks (none under reduced motion),
+   the light it casts onto the bar (#box::after). One recipe: the globe's own blue. */
+#pane,#sgn{border-radius:var(--rm);border:var(--s1) solid rgba(61,142,255,.36);background:radial-gradient(120% 90% at 50% 100%,#0e2140,#070d16 70%);
+  box-shadow:var(--glow-in),var(--glow-out),inset 0 0 22px rgba(61,142,255,.12),0 0 0 3px rgba(5,9,15,.7)}
+#pane img,#sgn img{filter:saturate(.82) contrast(1.05) brightness(1.03)}
+#pane::before,#sgn::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(0deg,rgba(61,142,255,.36),rgba(61,142,255,.09) 46%,transparent 80%);clip-path:polygon(16% 100%,84% 100%,104% 0,-4% 0);mix-blend-mode:screen;opacity:.8;transition:opacity .6s var(--ez)}
+#pane::after,#sgn::after{content:"";position:absolute;left:22%;right:22%;bottom:3px;height:2px;z-index:3;border-radius:2px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,var(--ice),transparent);box-shadow:0 0 8px 1px rgba(61,142,255,.8),0 0 18px 2px rgba(61,142,255,.35);opacity:.7;transition:opacity .6s var(--ez)}
+#pane .ras{z-index:2;opacity:1;mix-blend-mode:screen;background:repeating-linear-gradient(0deg,rgba(150,205,255,.07) 0 1px,transparent 1px 3px),linear-gradient(rgba(61,142,255,.1),rgba(61,142,255,.1))}
+#sgn{position:relative}
+#sgn .ras2{position:absolute;inset:0;z-index:2;pointer-events:none;mix-blend-mode:screen;background:repeating-linear-gradient(0deg,rgba(150,205,255,.06) 0 1px,transparent 1px 3px),linear-gradient(rgba(61,142,255,.08),rgba(61,142,255,.08))}
+#pane.spk,#sgn.spk{border-color:rgba(124,200,255,.62);box-shadow:var(--glow-in),0 0 24px -4px rgba(61,142,255,.62),inset 0 0 26px rgba(61,142,255,.18),0 0 0 3px rgba(5,9,15,.7)}
+#pane.spk::before,#sgn.spk::before{opacity:1}#pane.spk::after,#sgn.spk::after{opacity:1}
+body:not(.rm) #pane.spk img,body:not(.rm) #sgn.spk img.on{animation:holo 3.2s var(--ez) infinite}
+@keyframes holo{0%,100%{opacity:1}46%{opacity:1}49%{opacity:.9}52%{opacity:.98}55%{opacity:.94}60%{opacity:1}}
+/* the place under the portrait: a readout, not a card */
+#stamp{border-radius:var(--rm);border:var(--s1) solid rgba(61,142,255,.2);background:linear-gradient(180deg,rgba(14,32,58,.55),rgba(7,13,22,.7));box-shadow:inset 0 1px 0 rgba(190,224,255,.05)}
+#stamp b{color:var(--ice)}
+
+/* ---------- the screen's raster: finer, and only on the glass ---------- */
+#dtabs::after,#dmain::after{background:repeating-linear-gradient(0deg,rgba(150,200,255,.022) 0 1px,transparent 1px 3px)}
+
+/* ---------- the steps (“rents · orders · machines”): a segmented control, not a row of words ----------
+   a recessed track; the current step a raised pill with its colour as a ring and a soft light; each step's scenes as segments under it */
+#dtabs{padding:4px 6px 4px 5px;height:44px;align-items:center}
+#dtabs #steps{height:34px;align-items:stretch;gap:3px;padding:3px;border-radius:999px;background:rgba(3,7,13,.6);box-shadow:inset 0 1px 2px rgba(0,0,0,.55),inset 0 0 0 var(--s1) rgba(150,190,235,.08)}
+#dtabs .stp{margin:0;border:0;border-radius:999px;padding:0 14px 1px 11px;gap:7px;transition:background .45s var(--ez),box-shadow .45s var(--ez)}
+#dtabs .stp+.stp::before{display:none}
+#dtabs .stp small{color:var(--ink3);opacity:1}
+#dtabs .stp b{color:var(--ink3);font-size:11.5px;letter-spacing:.09em}
+#dtabs .stp.done b,#dtabs .stp.done small{color:var(--ink2)}
+#dtabs .stp.cur{background:linear-gradient(180deg,color-mix(in srgb,var(--c) 22%,#0d1726),color-mix(in srgb,var(--c) 9%,#0a121d));box-shadow:inset 0 0 0 var(--s1) color-mix(in srgb,var(--ct) 55%,transparent),0 0 16px -6px var(--c),inset 0 1px 0 rgba(255,255,255,.07)}
+#dtabs .stp.cur b{color:#fff;text-shadow:none}#dtabs .stp.cur small{color:var(--ct)}
+#dtabs .stp.cur::after{display:none}
+#dtabs .stp .pr{display:none!important}
+#dtabs .stp .sg{position:absolute;left:14px;right:16px;bottom:3px;display:flex;gap:2px;height:2px}
+#dtabs .stp:not(.cur) .sg{display:none}
+.sg i,.gz i{flex:1 1 0;min-width:2px;border-radius:2px;background:var(--seg-off);transition:background .45s var(--ez),box-shadow .45s var(--ez)}
+#dtabs .stp .sg i.on{background:var(--ct);box-shadow:0 0 6px -1px var(--c)}
+#dtabs .stp.skip{opacity:.6}
+#dtabs .stp:not(.cur){background:none}
+
+/* ---------- controls on the screen: round, one height, the site's glass ---------- */
+#ctl button{height:30px;border-radius:999px;border:var(--s1) solid rgba(150,190,235,.16);background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.01));transition:background .3s var(--ez),border-color .3s var(--ez),color .3s var(--ez)}
+#ctl button[aria-pressed="true"]{box-shadow:0 0 14px -6px var(--act)}
+/* the speed of auto mode: one control, a few steps, remembered */
+#speed{font:600 10.5px/1 var(--lab)!important;letter-spacing:.06em!important;min-width:46px!important}
+#speed b{font:400 var(--num-xs)/1 var(--numx);letter-spacing:var(--numx-ls);color:var(--ink)}
+body:not(.auto) #speed{opacity:.55}
+
+/* ---------- who speaks: the name plate, and its signal (round capsules that breathe while the guide speaks) ---------- */
+#plate{border-radius:999px;border:var(--s1) solid rgba(150,190,235,.14);background:rgba(4,9,16,.62)}
+#name{background:linear-gradient(180deg,#ffdc93,#f2c066);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(120,80,10,.25);padding:0 13px 0 15px}
+#sig{gap:2.5px;height:12px;margin-left:10px;align-items:center}
+#sig i{width:3px;height:12px;border-radius:2px;background:currentColor;transform:scaleY(.34);transform-origin:50% 50%;animation:none;opacity:.85}
+#sig.on i{animation:sigc 1.4s var(--ez) infinite}
+#sig.on i:nth-child(2){animation-delay:.18s}#sig.on i:nth-child(3){animation-delay:.36s}#sig.on i:nth-child(4){animation-delay:.54s}
+@keyframes sigc{0%,100%{transform:scaleY(.34)}40%{transform:scaleY(1)}70%{transform:scaleY(.55)}}
+body.rm #sig.on i{animation:none;transform:scaleY(.7)}
+#sig{opacity:.4}#sig.on{opacity:1}
+
+/* ---------- In and Out: two readouts with a segmented gauge each (In against all the rents; Out against In) ---------- */
+#tray{height:30px;border-radius:999px;border:var(--s1) solid rgba(150,190,235,.14);background:rgba(4,9,16,.62);overflow:visible}
+#tray .ro{gap:7px;padding:0 12px 0 10px;border-radius:999px}
+#tray .ro+.ro{border-left:0;box-shadow:inset var(--s1) 0 0 rgba(150,190,235,.12)}
+#tray .ro::before{width:12px;height:12px;background:radial-gradient(circle at 50% 50%,var(--tc) 0 2.2px,transparent 2.6px),radial-gradient(circle at 38% 32%,color-mix(in srgb,var(--tc) 45%,#fff),var(--tc) 70%);box-shadow:0 0 0 var(--s1) color-mix(in srgb,var(--tc) 50%,#000),inset 0 0 0 2px color-mix(in srgb,var(--tc) 70%,#000),0 0 8px -2px var(--tc)}
+#tray .ro b{min-width:48px}
+#tray .gz{display:flex;gap:2px;width:34px;height:4px}
+#tray .gz i.on{background:var(--tc);box-shadow:0 0 5px -1px var(--tc)}
+#tray .ro.bump::before{animation:coinin .6s var(--ez)}
+@keyframes coinin{0%{transform:scale(1)}35%{transform:scale(1.28)}100%{transform:scale(1)}}
+
+/* ---------- the status line: readouts in the readout face; the title ladder as a segmented gauge ---------- */
+#foot{border-radius:999px;background:rgba(4,9,16,.55);box-shadow:inset 0 1px 2px rgba(0,0,0,.45),inset 0 0 0 var(--s1) rgba(150,190,235,.1)}
+#lv{border-radius:999px;height:22px;border:var(--s1) solid color-mix(in srgb,var(--gold) 55%,transparent);background:color-mix(in srgb,var(--gold) 9%,#070d16);box-shadow:0 0 12px -6px var(--gold)}
+#lad-bar{display:flex!important;gap:2px;height:5px!important;flex:0 0 66px!important;max-width:none!important;background:none!important;overflow:visible!important}
+#lad-bar i{flex:1 1 0;border-radius:2px;background:var(--seg-off)}
+#lad-bar i.on{background:var(--gold);box-shadow:0 0 6px -1px var(--gold)}
+#lad-bar i.part{background:linear-gradient(90deg,var(--gold) calc(var(--p)*100%),var(--seg-off) calc(var(--p)*100%))}
+#lad-bar>u{display:none!important}
+.ro.q em{color:var(--ink)}
+#chips .ro.q{border-radius:999px}
+
+/* ---------- the device's keys: one height, one radius, a little smaller; Next sized to the screen ---------- */
+#navl button{height:38px;min-width:38px;border-radius:999px;border:var(--s1) solid rgba(150,190,235,.16);background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(0,0,0,.14));box-shadow:inset 0 -1px 0 rgba(0,0,0,.35)}
+#foot{height:38px}
+#next{width:clamp(176px,17vw,232px);height:40px}
+@media (max-width:1399px) and (min-width:641px){#keys{display:none!important}}
+
+/* ---------- the key (Ukraine stretch): the site's card, small, at the lower left of the stage ---------- */
+#mkey{position:absolute;left:24px;bottom:calc(var(--devh,330px) + 26px);z-index:3;padding:10px 13px 9px;border-radius:var(--rl);border:var(--s1) solid var(--line2);
+  background:linear-gradient(180deg,color-mix(in srgb,var(--glass-hi) 94%,transparent),color-mix(in srgb,var(--glass) 96%,transparent));box-shadow:0 14px 40px rgba(0,0,0,.5);
+  opacity:0;transform:translateY(8px);transition:opacity .45s var(--ez),transform .45s var(--ez);pointer-events:none}
+#mkey.on{opacity:1;transform:none}
+#mkey b{display:block;margin-bottom:7px;font:600 9.5px/1 var(--lab);letter-spacing:.16em;text-transform:uppercase;color:var(--ink3)}
+#mkey ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+#mkey li{display:none;align-items:center;gap:9px;font:400 12.5px/1.2 var(--txt);color:var(--ink2)}
+#mkey li.in{display:flex;animation:kin .45s var(--ez)}
+@keyframes kin{from{opacity:0;transform:translateX(-4px)}to{opacity:1;transform:none}}
+#mkey .sw{flex:none;width:16px;height:11px;border-radius:var(--rx);border:var(--s1) solid}
+#mkey .sw.nato{background:rgba(207,230,255,.44);border-color:#cfe6ff}
+#mkey .sw.ukr{background:rgba(124,200,255,.3);border-color:var(--ukr)}
+#mkey .sw.occ{border-color:rgba(255,143,94,.7);background:repeating-linear-gradient(135deg,rgba(255,143,94,.55) 0 1px,transparent 1px 4px),rgba(124,200,255,.22)}
+#mkey .sw.front{height:0;border:0;border-top:var(--s3) solid #ff8f5e;border-radius:2px;box-shadow:0 0 6px #ff8f5e}
+#mkey .sw.east{background:rgba(255,143,94,.3);border-color:#ff8f5e}
+#mkey .sw.us{background:rgba(255,210,122,.3);border-color:var(--gold)}
+#mkey .sw.chn{background:rgba(243,194,127,.2);border-color:#f3c27f}
+body.popped #mkey{visibility:hidden}
+
+/* ---------- coins: round, finished, one easing (57-coins.js) ---------- */
+.coin{width:16px;height:16px;left:-8px;top:-8px;font-size:9.5px;color:#4a3406;background:radial-gradient(circle at 50% 50%,transparent 0 4.6px,rgba(120,80,10,.32) 4.8px 5.4px,transparent 5.6px),radial-gradient(circle at 36% 30%,#fff7d8,#ffd27a 48%,#c99232);
+  box-shadow:0 0 0 var(--s1) rgba(110,72,10,.9),0 0 10px -2px rgba(255,210,122,.8),0 3px 6px rgba(0,0,0,.45)}
+.coin.rent{box-shadow:0 0 0 1.5px var(--rent),0 0 10px -2px var(--rent),0 3px 6px rgba(0,0,0,.45)}.coin.capex{box-shadow:0 0 0 1.5px var(--capex),0 0 10px -2px var(--capex),0 3px 6px rgba(0,0,0,.45)}
+
+/* ---------- the keynote fits the room above the device (Elias, 1 Dec: “the keynote is not visible on my laptop”) ---------- */
+.kslide{transform-origin:50% 0;transform:scale(var(--ks,1))}
+.kfloor{margin-top:calc(14px - (1 - var(--ks,1)) * var(--kh,600px))}
+
+/* ---------- laptops (a short window): the same device, tighter. Elias, 1 Dec: “slightly smaller in terms of buttons on the bottom, and the
+   design can be more efficient … the total text size can be smaller on smaller screens”. The passage keeps fewer rows (40-director.js). ---------- */
+@media (min-width:641px) and (max-height:860px){
+  body{--dl:calc(92px*var(--k))}
+  #box{padding:8px 10px 7px}
+  #pane,#sgn{height:calc(98px*var(--k))}
+  #dtabs{height:40px}#dtabs #steps{height:30px}#dtabs .stp b{font-size:11px}
+  #ctl button{height:28px}
+  #rail{margin-bottom:5px}#plate,#tray{height:28px}
+  #dmain{padding:7px 14px 7px 16px}
+  #bar{margin-top:7px}
+  #navl button,#foot{height:34px}#navl button{min-width:34px}
+  #next{height:36px}
+  #stamp{padding:5px 8px}
+}
+@media (min-width:641px) and (max-height:700px){
+  body{--dl:calc(80px*var(--k))}
+  #pane,#sgn{height:calc(82px*var(--k))}
+  #stamp span{display:none}
+  #lad-t{max-width:120px}
+}
+@media (min-width:641px) and (max-width:1180px){
+  #dtabs .stp{padding:0 10px 0 9px}
+  #dtabs .stp:not(.cur):not(.done) b{display:none}
+  #ro-src{padding:0 9px}
+}
+
+/* ---------- a phone: the same parts, the same sheet ---------- */
+@media (max-width:640px){
+  #box>#steps{border-radius:999px;background:rgba(3,7,13,.6);box-shadow:inset 0 1px 2px rgba(0,0,0,.55),inset 0 0 0 var(--s1) rgba(150,190,235,.08);padding:2px}
+  #box>#steps .stp{border-radius:999px}
+  #box>#steps .stp.cur{background:linear-gradient(180deg,color-mix(in srgb,var(--c) 22%,#0d1726),color-mix(in srgb,var(--c) 9%,#0a121d));box-shadow:inset 0 0 0 var(--s1) color-mix(in srgb,var(--ct) 55%,transparent)}
+  #box>#steps .stp .pr{display:none!important}
+  #box>#steps .stp .sg{position:absolute;left:8px;right:8px;bottom:2px;display:flex;gap:2px;height:2px}
+  #box>#steps .stp:not(.cur) .sg{display:none}
+  #box>#steps .stp .sg i.on{background:var(--ct)}
+  #pane::after,#sgn::after{bottom:2px;height:1.5px}
+  #tray .gz{display:none}
+  #lad-bar{flex-basis:40px!important}
+  #next{width:auto}
+}
+/* the keynote on a short window: wider and tighter first, then scaled to the room (never below .72, where its smallest text is still about 9 px) */
+@media (min-width:641px) and (max-height:900px){
+  #keynote{padding-top:58px}
+  .kslide{width:min(1240px,calc(100% - 48px));padding:12px 18px 8px}
+  .kslide header{margin-bottom:9px;padding-bottom:8px}.kslide header b{font-size:17px}
+  .knodes{gap:14px 34px}.knode{min-height:0;padding:9px 12px 10px}.knode .kev{margin-top:6px}
+  .knode[data-n="4"] .karr{top:-13px;height:11px}.knode[data-n="1"] .karr{bottom:-13px;height:11px}
+  .kslide footer{margin-top:8px;padding-top:6px;font-size:10.5px}
+  .kfloor{display:none}
+}
+
+/* ===================== after the fresh readers (REVIEW-6c.md, ids D, U and C) ===================== */
+/* D2 · the projection reads as a projection: the figure dissolves into the emitter, sits lower in its frame (the hair inside it), and its whites take the tint */
+#pane img{object-position:50% 4%;-webkit-mask-image:linear-gradient(0deg,transparent 0,rgba(0,0,0,.55) 9%,#000 26%);mask-image:linear-gradient(0deg,transparent 0,rgba(0,0,0,.55) 9%,#000 26%);filter:saturate(.72) contrast(1.04) brightness(.96)}
+#sgn img{-webkit-mask-image:linear-gradient(0deg,transparent 0,rgba(0,0,0,.6) 8%,#000 24%);mask-image:linear-gradient(0deg,transparent 0,rgba(0,0,0,.6) 8%,#000 24%)}
+#pane .ras{background:repeating-linear-gradient(0deg,rgba(150,205,255,.08) 0 1px,transparent 1px 3px),linear-gradient(rgba(61,142,255,.15),rgba(61,142,255,.15))}
+#pane::after,#sgn::after{left:14%;right:14%;bottom:5px;height:3px;opacity:.9}
+/* D1 · a device, not a panel: an inner lip round the screen, and the emitter's housing as a lit base under the portrait */
+#dtabs,#dmain{box-shadow:inset 0 0 0 var(--s1) var(--scr-line),inset 0 1px 0 rgba(190,224,255,.07),inset 0 -1px 0 rgba(0,0,0,.5),inset 0 0 40px rgba(61,142,255,.06)}
+#pane,#sgn{border-bottom:3px solid rgba(61,142,255,.55)}
+/* D1, D3, C19 · the place readout fills its column (no dead space, no card that jumps), its heading balanced, never past its edge */
+#stamp{flex:1 1 auto;align-content:start;min-height:0;overflow:hidden}
+#stamp b{text-wrap:balance;overflow-wrap:anywhere;min-width:0}
+#stamp span{text-wrap:balance}
+@media (min-width:641px) and (max-height:860px){#stamp b{font-size:9.5px;letter-spacing:.08em}#stamp svg{width:12px;height:12px}}
+/* D6 · the signal: four capsules rising in height, dark on the gold plate, breathing while the guide speaks */
+#sig{opacity:1;gap:2px;align-items:flex-end;height:11px}
+#sig i{width:3px;border-radius:2px;transform:none;background:color-mix(in srgb,var(--name-ink) 78%,transparent);opacity:.32;animation:none}
+#sig i:nth-child(1){height:4px}#sig i:nth-child(2){height:6px}#sig i:nth-child(3){height:8.5px}#sig i:nth-child(4){height:11px}
+#sig.on i{opacity:1;animation:sigd 1.6s var(--ez) infinite}
+@keyframes sigd{0%,100%{opacity:1}50%{opacity:.45}}
+body.rm #sig.on i{animation:none;opacity:1}
+/* D7 · In and Out: a flat ring LED, and one continuous capsule gauge (not dots), kept beside its value */
+#tray .ro::before{width:10px;height:10px;background:radial-gradient(circle,var(--tc) 0 2.4px,transparent 2.8px);box-shadow:inset 0 0 0 2px var(--tc),0 0 7px -1px var(--tc)}
+#tray .gz{width:30px;height:4px;gap:0;border-radius:2px;background:var(--seg-off);overflow:hidden}
+#tray .gz i{border-radius:0;background:none!important;box-shadow:none!important}
+#tray .gz i.on,#tray .gz i.part{background:var(--tc)!important}
+#tray .gz i.part{opacity:.5}
+#tray .ro b{min-width:0}
+#tray .ro.zero .gz{opacity:0}
+/* D8 · the title gauge: six chunky capsules, whole ones lit, the next one dim (no half dot) */
+#lad-bar{gap:3px;height:6px!important;flex:0 0 58px!important}
+#lad-bar i{border-radius:3px}
+#lad-bar i.part{background:color-mix(in srgb,var(--gold) 40%,transparent)}
+/* D4 · the tabs' segments: taller, lifted off the pill's edge, countable */
+#dtabs .stp{padding-bottom:5px}
+#dtabs .stp .sg{bottom:5px;height:3px;gap:3px}
+#dtabs .stp .sg i.part{background:color-mix(in srgb,var(--ct) 40%,transparent)}
+/* D5 · the speed control as bright as its neighbours; the A+ sign readable */
+body:not(.auto) #speed{opacity:1}#speed b{color:var(--ink2)}body.auto #speed b{color:var(--ink)}
+#tsize sup{font-size:11px;margin-left:1px;vertical-align:2px}
+/* D8, D11 · the counters give way before the title does */
+@media (max-width:1180px) and (min-width:641px){#ro-jets::after,#ro-route::after,#ro-dos::after{display:none}}
+/* C2, D11 · the keynote's “Step 10” badge stands below the footnote, not on it */
+#keynote.loop .kslide footer{padding-bottom:40px}
+/* C10 · labels balance their lines */
+.tag small,.tag span{text-wrap:balance}
+/* C20 · the title over the globe has a soft backing */
+.brand b{text-shadow:0 0 10px rgba(4,7,12,.9),0 0 22px rgba(4,7,12,.8)}
+/* C21, D10 · phone: the level alone (the title is in the list); the tray's values never clipped */
+@media (max-width:640px){#lad-t{display:none}#tray .ro{padding:0 9px 0 8px;gap:5px}#tray .ro small{display:none}#tray .ro b{font-size:12px}#pane::after,#sgn::after{opacity:.9}}
+/* U3, U4 · the key's swatches as the map draws them */
+#mkey .sw.occ{border-color:rgba(255,143,94,.85);background:repeating-linear-gradient(135deg,rgba(255,143,94,.75) 0 1px,transparent 1px 4px),rgba(255,143,94,.12)}
+#mkey .sw.ukr{background:rgba(124,200,255,.42)}
+#mkey .sw.nato{background:rgba(220,236,255,.55);border-color:#e6f2ff}
+#mkey .sw.us{background:rgba(255,210,122,.42);border-color:var(--gold)}
+#mkey .sw.chn{background:rgba(243,194,127,.16);border-color:#c99a5a;border-style:dashed}
+
+/* ---------- SJ-7 (A4): Max as a cut-out rig (src/parts/46-max.js). The canvas takes the picture's place and its hologram treatment ---------- */
+#mx{position:absolute;inset:0;width:100%;height:100%;z-index:1;-webkit-mask-image:linear-gradient(0deg,transparent 0,rgba(0,0,0,.55) 9%,#000 26%);mask-image:linear-gradient(0deg,transparent 0,rgba(0,0,0,.55) 9%,#000 26%);filter:saturate(.72) contrast(1.04) brightness(.96)}
+#pane.rig img{visibility:hidden}
+body:not(.rm) #pane.spk #mx{animation:holo 3.2s var(--ez) infinite}
+body[data-skin="analyst"] #mx{display:none}
+
+/* ---------- SJ-7 (A6): coins that pop, spin, drop through the slot and land (57-coins.js) ---------- */
+#coins{perspective:700px}
+.coin b{display:block;font:inherit;line-height:1;backface-visibility:visible}
+#tray .ro{position:relative}
+.coin.lander{position:absolute;left:8px;top:50%;margin-top:-8px;z-index:2;pointer-events:none}
+#tray .ro.land::after{content:"";position:absolute;left:8px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;border:var(--s1) solid var(--tc);box-shadow:0 0 8px -1px var(--tc);pointer-events:none;animation:ringf .55s var(--ez) forwards}
+@keyframes ringf{from{transform:scale(.6);opacity:.95}to{transform:scale(1.7);opacity:0}}
+body.rm #tray .ro.land::after{animation:none;opacity:0}
+
+/* ---------- SJ-7 (A7, A8): the casing (licence light, maker's mark, support mark), SERVICE SUSPENDED, toasts, the quest log, ▼ ---------- */
+#case{margin-top:auto;display:flex;flex-direction:column;gap:3px;padding:6px 8px 5px;border-radius:var(--rm);background:linear-gradient(180deg,rgba(4,8,14,.55),rgba(10,18,30,.35));box-shadow:inset 0 1px 2px rgba(0,0,0,.55),inset 0 -1px 0 rgba(190,224,255,.05)}
+#lic{display:flex;align-items:center;gap:6px;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:rgba(191,224,255,.72);white-space:nowrap;overflow:hidden}
+#lic i{flex:none;width:7px;height:7px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#fff,#bfe0ff 45%,#3d8eff);box-shadow:0 0 0 var(--s1) rgba(4,8,14,.9),0 0 6px rgba(61,142,255,.7)}
+#lic.amber{color:#ffdc9a}#lic.amber i{background:radial-gradient(circle at 38% 32%,#fff,#ffd27a 45%,#ffb547);box-shadow:0 0 0 var(--s1) rgba(4,8,14,.9),0 0 8px rgba(255,181,71,.85)}
+body:not(.rm) #lic.amber i{animation:licp 1.6s var(--ez) infinite}@keyframes licp{50%{opacity:.55}}
+#mark{font:500 8.5px/1.25 var(--lab);letter-spacing:.06em;text-transform:uppercase;color:rgba(130,149,163,.55);text-shadow:0 1px 0 rgba(0,0,0,.8),0 -1px 0 rgba(190,224,255,.06)}
+#ppp{font:500 8.5px/1.3 var(--lab);letter-spacing:.06em;text-transform:uppercase;color:rgba(130,149,163,.62);text-decoration:none}
+#ppp:hover,#ppp:focus-visible{color:#ffd27a}
+#susp{position:absolute;inset:0;z-index:5;display:none;place-content:center;justify-items:center;gap:4px;border-radius:var(--rm);background:rgba(8,14,22,.94);text-align:center}
+#susp.on{display:grid}#susp b{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:#ffdc9a;text-shadow:0 0 10px rgba(255,181,71,.55)}#susp small{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:rgba(191,224,255,.6)}
+#susp.flick{animation:flick 1s steps(1) both}@keyframes flick{0%{opacity:0}6%{opacity:1}12%{opacity:.2}18%{opacity:1}74%{opacity:1}80%{opacity:.3}86%{opacity:.9}100%{opacity:0}}
+#says{position:relative}
+#toast{position:absolute;left:0;right:0;bottom:0;z-index:6;display:none;flex-direction:column;gap:2px;padding:7px 9px;border-radius:var(--rm);border:var(--s1) solid rgba(255,210,122,.55);background:linear-gradient(180deg,rgba(40,30,8,.96),rgba(14,12,6,.97));box-shadow:0 0 0 1px rgba(5,9,15,.9),0 0 18px -4px rgba(255,210,122,.55);pointer-events:none}
+#toast.on{display:flex}#toast i{font-style:normal;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,220,154,.8)}#toast b{font-size:12px;line-height:1.2;color:#ffd27a}
+#toast.quest{border-color:rgba(191,224,255,.5);background:linear-gradient(180deg,rgba(10,26,48,.97),rgba(6,12,20,.97));box-shadow:0 0 0 1px rgba(5,9,15,.9),0 0 18px -4px rgba(61,142,255,.6)}#toast.quest i{color:rgba(191,224,255,.75)}#toast.quest b{color:#e4ecf3}
+#toast.pop{animation:tpop .42s var(--ez) both}@keyframes tpop{from{transform:translateY(8px) scale(.96);opacity:0}to{transform:none;opacity:1}}
+#steps .stp.done small::after{content:"✓";margin-left:3px;font-size:10px;color:var(--ct)}
+#steps .stp.lvup{animation:lvup .9s var(--ez)}@keyframes lvup{0%{box-shadow:0 0 0 0 var(--c)}30%{box-shadow:0 0 0 3px var(--c),0 0 18px var(--c)}100%{box-shadow:0 0 0 0 transparent}}
+body:not([data-skin="analyst"]) #line.whole::after{content:"▼";display:inline-block;margin-left:.45em;font-size:.62em;vertical-align:.12em;color:#ffd27a;text-shadow:0 0 6px rgba(255,210,122,.6)}
+body:not(.rm):not([data-skin="analyst"]) #line.whole::after{animation:adv 1.1s steps(1) infinite}@keyframes adv{50%{opacity:0}}
+#support{display:none;flex:0 1 auto;min-width:0;margin:0;padding:6px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:400 12px/1.2 var(--txt);color:var(--ink2)}
+#support.on{display:block}#support a{color:#ffd27a;text-decoration:none;border-bottom:var(--s1) dotted rgba(255,210,122,.5)}#support a:hover{color:#ffdc9a}#support i{display:inline-block;width:3px;height:3px;margin:0 9px;border-radius:50%;background:var(--dim,#8295a3);vertical-align:3px}
+@media (max-height:860px){#mark{display:none}}
+@media (max-width:640px){#case{display:none}#toast{left:auto;bottom:auto;top:-40px;min-width:180px}#support{white-space:normal;font-size:11px;padding:4px 8px}}
+
+/* ---------- SJ-7 (R3): the figure panel of scenes 32 to 53 (55-r3.js), in the site's card look and the sheet's values ---------- */
+#figp{position:absolute;right:34px;top:96px;width:430px;padding:14px 16px 12px;border-radius:var(--rl,16px);border:var(--s1) solid rgba(61,142,255,.24);background:linear-gradient(180deg,rgba(14,26,44,.94),rgba(8,14,22,.96));box-shadow:0 0 0 1px rgba(61,142,255,.12),0 0 18px -4px rgba(61,142,255,.42),0 20px 56px rgba(0,0,0,.5);opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .4s var(--ez),transform .45s var(--ez);z-index:3;font:400 13px/1.4 var(--txt);color:var(--ink2)}
+#figp.on{opacity:1;transform:none;pointer-events:auto}
+#figp section{display:none}#figp section.cur{display:block;animation:printin .4s var(--ez)}
+#figp h4{margin:0 0 8px;font:600 11px/1.3 var(--lab);letter-spacing:.13em;text-transform:uppercase;color:#ffd27a}
+#figp .site{margin:0 0 10px;font:400 13.5px/1.45 var(--txt);color:var(--ink)}
+#figp .fr{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+#figp .fr li{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:10px;row-gap:4px;opacity:.28;transition:opacity .4s var(--ez)}
+#figp .fr li.on{opacity:1}#figp .fr li.dim.on{opacity:.62}
+#figp .fr li span{grid-column:1;font:400 13px/1.35 var(--txt);color:var(--ink)}
+#figp .fr li b{grid-column:2;grid-row:1;justify-self:end;font-size:13px;color:var(--fc);white-space:nowrap}
+#figp .fb{grid-column:1 / 3;position:relative;height:8px;border-radius:4px;background:rgba(150,190,235,.08);overflow:hidden}
+#figp .fb u{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--fc);box-shadow:0 0 6px -1px var(--fc);transform-origin:left;transform:scaleX(0);transition:transform .7s var(--ez)}
+#figp .fr li.on .fb u{transform:none}
+#figp .fb s{position:absolute;top:0;bottom:0;background:rgba(255,210,122,.18);border-left:var(--s1) solid rgba(255,210,122,.6);border-right:var(--s1) solid rgba(255,210,122,.6)}
+#figp .fr li small{grid-column:1 / 3;font:400 11px/1.3 var(--txt);color:var(--ink3)}
+#figp .fsrc,#figp .fnote{margin:10px 0 0;font:400 11px/1.4 var(--txt);color:var(--ink3)}
+#figp .doors{display:grid;gap:8px;margin-top:4px}
+#figp .door{display:grid;grid-template-columns:1fr auto auto;align-items:center;column-gap:8px;padding:9px 12px;border-radius:12px;border:var(--s1) solid rgba(255,210,122,.45);text-decoration:none;color:var(--ink)}
+#figp .door b{font:600 12px/1.25 var(--lab);letter-spacing:.06em;text-transform:uppercase;color:#ffd27a}#figp .door small{grid-column:1;font:400 11.5px/1.3 var(--txt);color:var(--ink2)}
+#figp .door .wip{grid-row:1 / 3;grid-column:2}#figp .door svg{grid-row:1 / 3;grid-column:3;color:#ffd27a}
+#figp .door:hover{background:rgba(255,210,122,.08)}
+#figp .kdraw{width:100%;height:auto;margin:2px 0 6px}#figp .kdraw path{fill:none;stroke-linecap:round;stroke-width:2.5}
+#figp .kdraw .ax{stroke:rgba(150,190,235,.2);stroke-width:1}#figp .kdraw .up{stroke:#ffd27a}#figp .kdraw .dn{stroke:#ff5d8f;opacity:.75}
+#figp .kdraw text{font:500 9px var(--lab);letter-spacing:.08em;text-transform:uppercase;fill:#8295a3;text-anchor:end}
+#figp section.ktop .kdraw .up{filter:drop-shadow(0 0 5px #ffd27a)}#figp section.ktop .kdraw .dn{opacity:.35}
+body:not(.rm) #figp section.cur .kdraw path.up,body:not(.rm) #figp section.cur .kdraw path.dn{stroke-dasharray:260;stroke-dashoffset:260;animation:kdraw 1.1s var(--ez) .15s forwards}@keyframes kdraw{to{stroke-dashoffset:0}}
+body.rm #figp .fb u{transition:none}
+@media (max-width:640px){#figp{left:10px;right:10px;top:54px;width:auto;padding:10px 12px}#figp .fr li span{font-size:12px}#figp .site{font-size:12.5px}#figp .fsrc{display:none}}
+@media (max-height:860px) and (min-width:641px){#figp{top:72px;width:390px;padding:11px 13px 10px}#figp .fsrc{font-size:10.5px}}
+/* ten steps in the tab row: the names of steps that are not current give way to their numbers */
+#steps .stp:not(.cur) b{display:none}
+#figp .fr li.na{display:none}
+#figp section[data-k="idea"] h4{font-size:12px;line-height:1.35;color:#ffd27a}
+#figp .fold{margin-top:8px;border-top:var(--s1) solid rgba(150,190,235,.12);padding-top:7px}#figp .fold summary{cursor:pointer;font:600 10.5px/1.3 var(--lab);letter-spacing:.1em;text-transform:uppercase;color:#bfe0ff;list-style:none}
+#figp .fold summary::before{content:"+ ";color:#ffd27a}#figp .fold[open] summary::before{content:"− "}#figp .fold p{margin:6px 0 0;font:400 12.5px/1.45 var(--txt);color:var(--ink2)}
+@media (max-width:640px){#support,#support.on{display:none}#tray .ro b{min-width:0;font-size:11px;letter-spacing:-.01em;overflow:visible}#tray .ro{overflow:visible;padding:0 7px}}   /* SJ-7: on a phone the support line gives way to the keys; the tray's figures never clip ($816bn) */
+@media (max-width:640px){#steps .stp.done small::after{display:none}}
+/* SJ-7, after the readers: rows appear when said (no greyed rows); negative bars run from the right; SERVICE SUSPENDED on a plate */
+#figp .fr li:not(.on){display:none}
+#figp .fb u.neg{left:auto;right:0;transform-origin:right}
+#susp{background:rgba(5,9,15,.97)}#susp b{padding:7px 14px;border-radius:12px;border:var(--s1) solid rgba(255,181,71,.5);background:rgba(40,28,8,.6);box-shadow:0 0 18px -4px rgba(255,181,71,.5)}
+#says:has(#susp.on) #car{opacity:0!important}
+@media (max-width:640px){#steps{overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent);mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent)}#steps::-webkit-scrollbar{display:none}#steps .stp{flex:none}}
+@media (max-width:640px){.coin.lander,#tray .ro.land::after{display:none}}   /* SJ-7: on a phone the tray has no ring light; a landing coin would sit on the digits */
+
+/* ---------- SJ-8 (2 Dec 2026). Every value from the style sheet above ---------- */
+/* T3 · jump forward: the step tabs are buttons; a moment further on carries a small dot; the start screen's tip */
+#steps .stp[role=button]{cursor:pointer}
+#steps .stp[role=button]:hover b,#steps .stp[role=button]:focus-visible b{color:var(--ink)}
+#steps .stp[role=button]:focus-visible{outline:var(--s2) solid var(--site);outline-offset:2px}
+#mom .mrow.ahead b::after{content:"";display:inline-block;width:5px;height:5px;margin:0 0 2px 7px;border-radius:999px;background:var(--ink3);vertical-align:middle}
+#start .sskip{display:inline-flex;align-items:center;gap:10px;margin:14px auto 0;padding:5px 6px 5px 14px;border-radius:999px;border:var(--s1) solid rgba(191,224,255,.16);background:rgba(8,14,22,.62);font:400 12.5px/1.35 var(--txt);color:var(--ink2)}
+#start .sskip b{color:var(--ink);font-weight:600}
+#start .sskip button{width:22px;height:22px;border-radius:999px;border:0;background:rgba(191,224,255,.08);color:var(--ink2);font:400 14px/1 var(--txt);cursor:pointer}
+#start .sskip button:hover{background:rgba(191,224,255,.16);color:var(--ink)}
+/* T6 · (SJ-9: the column of pips was removed; the character sheet in final.css takes its place) */
+@keyframes qping{0%{transform:scale(1)}35%{transform:scale(1.7)}100%{transform:scale(1)}}
+/* T5 · (SJ-9: the “!” badge was removed; a lit segment on the titles control takes its place, final.css) */
+#more,#ro-dos{position:relative}
+@keyframes bang{0%,100%{transform:scale(1)}20%{transform:scale(1.3)}}
+#more-n{margin-left:8px;font-style:normal;color:var(--gold);letter-spacing:.06em}
+#more-n.tick{animation:qping .6s var(--ez)}
+/* T7 · the collection */
+#titlelist .coll{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}
+#titlelist .coll li::before,#titlelist .tlog li::before{content:none}
+#titlelist .tlog li{border:0;border-radius:0;padding:1px 0;background:none;font:inherit;color:var(--ink2)}
+#titlelist .coll li{font:400 13px/1.35 var(--txt);letter-spacing:0;color:var(--ink2);display:grid;gap:2px;padding:7px 10px;border-radius:var(--rs);border:var(--s1) solid rgba(191,224,255,.12);background:rgba(8,14,22,.5)}
+#titlelist .coll li b{color:var(--gold);font-weight:600}
+#titlelist .coll li small{color:var(--ink2)}
+#titlelist .coll li.sil b{color:var(--ink3);letter-spacing:.2em}
+#titlelist .coll li.sil small{color:var(--ink3)}
+#titlelist .tsup{font-size:12px;color:var(--ink2)}
+#titlelist .tsup a,#endcard a,#endcard button{color:var(--ice)}
+#titlelist h4 span{color:var(--gold)}
+#titlelist h5{margin:12px 0 4px;color:var(--ink2);font-weight:600}
+#titlelist .tlog{margin:0;padding-left:16px;color:var(--ink2);font-size:12px}
+#titlelist .joke{margin-top:10px;color:var(--ink3);font-size:12px}
+/* T7 (b), T8, T11 · the end card under the last line */
+#endcard{display:none;margin-top:10px;gap:14px;align-items:center;flex-wrap:wrap}
+#endcard.on{display:flex}
+#endcard .ecard{display:grid;gap:2px;padding:10px 16px;border-radius:var(--rm);border:var(--s1) solid rgba(255,210,122,.4);background:rgba(8,14,22,.7);box-shadow:var(--glow-in),var(--glow-out)}
+#endcard .ecard small{color:var(--ink2);text-transform:uppercase;letter-spacing:.12em;font-size:10.5px}
+#endcard .ecard b{color:var(--gold);font-size:17px}
+#endcard .ecard span{color:var(--ink3);font-size:11px}
+#endcard .eacts{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:13px}
+#endcard .eacts button{background:none;border:var(--s1) solid rgba(191,224,255,.25);border-radius:999px;padding:4px 12px;cursor:pointer;font:inherit}
+#endcard .emap{padding:6px 14px;border-radius:999px;background:rgba(255,210,122,.14);border:var(--s1) solid rgba(255,210,122,.5);color:var(--gold)!important;font-weight:600}

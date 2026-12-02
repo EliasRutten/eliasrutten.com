@@ -106,6 +106,24 @@
 }
 @media (max-width: 760px) { #isx-root .wl-tb { margin-left: 6px; } }
 
+/* ---------- SJ-10: the door to the story (the welcome card and the header) ---------- */
+#isx-root a.wl-tb { text-decoration: none; }
+#isx-root .wl-tb.wl-sb { border-color: rgba(255, 210, 122, .55); color: #ffe6b0; }
+#isx-root .wl-tb.wl-sb:hover { border-color: #ffd27a; color: #fff; }
+#isx-root .wl-tb.wl-sb + .b4mis { margin-left: 8px; }
+#isx-root .wl-story { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 22px auto 0; max-width: 420px; padding: 14px 22px 13px; border-radius: 16px;
+  border: 1px solid #ffd27a; background: rgba(255, 210, 122, .1); color: #fff; text-decoration: none; transition: background .15s, box-shadow .15s; }
+#isx-root .wl-story:hover { background: rgba(255, 210, 122, .18); box-shadow: 0 0 22px rgba(255, 210, 122, .22); }
+#isx-root .wl-story:focus-visible { outline: 2px solid #ffd27a; outline-offset: 3px; }
+#isx-root .wl-story .wl-st { font: 400 15px/1 var(--title); letter-spacing: .06em; text-transform: uppercase; }
+#isx-root .wl-story small { font: 400 13px/1.4 var(--sans); color: #c9d4de; text-wrap: balance; }
+#isx-root .wl-story + .wl-acts { margin-top: 14px; }
+@media (max-width: 600px) {
+  #isx-root .wl-story { margin-top: 16px; padding: 12px 16px 11px; }
+  #isx-root .wl-story small { font-size: 12.5px; }
+  #isx-root .wl-story + .wl-acts { margin-top: 10px; }
+}
+
 /* ---------- reduced motion: nothing moves ---------- */
 #isx-root.rm .wl-pop, #isx-root.rm .wl-fade, #isx-root.rm .wl-card, #isx-root.rm .wl-ban { animation: none; }
 #isx-root.rm .wl-tip, #isx-root.rm .wl-card.wl-out { transition: none; }

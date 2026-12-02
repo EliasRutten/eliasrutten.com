@@ -1,0 +1,276 @@
+/* Story mode · final 2 (round SJ-9, 2 Dec 2026). A bench file, not site code. Loads last. Every value comes from the style sheet
+   (NOTES.md; the tokens at the top of polish.css): three strokes, one easing (--ez), one glow (the globe's blue, or the gold of what is
+   earned), twelve colours, one radius per size. */
+
+/* ---------- P2 · the character sheet: the bottom bar continues past the device's left edge, beside Max ----------
+   Built as the device is built: the same bezel and glass, the screen's raster, segmented gauges in the ladder's family (5 px segments,
+   3 px radius, gold when lit), names in the label face, numbers in the readout face. It stands BEFORE the device in the page, so the
+   device's frame lies over the join and the two read as one object. Its last row is the bar's: the coffee, an end-cap at the bar's height. */
+@media (min-width:641px){#box{width:min(calc(1010px*var(--k)),calc(100% - 44px - var(--wing,0px)))}}
+#sheet{position:absolute;z-index:0;left:calc(var(--bx,22px) - var(--wing,0px));bottom:var(--edge);width:calc(var(--wing,0px) + 9px);min-height:var(--sheet-h,0px);box-sizing:border-box;clip-path:inset(-80px 0 -80px -80px);
+  display:flex;flex-direction:column;gap:6px;padding:11px 19px 9px 11px;border-radius:var(--rd) 0 0 var(--rd);
+  border:var(--s1) solid rgba(61,142,255,.24);border-right:0;
+  background:radial-gradient(140% 70% at 100% 0%,rgba(40,86,150,.16),transparent 60%),linear-gradient(180deg,rgba(13,23,37,.97),rgba(7,12,20,.98));
+  box-shadow:0 0 0 5px rgba(5,9,15,.94),0 0 0 6px rgba(61,142,255,.16),0 0 46px -18px rgba(61,142,255,.5),0 30px 70px rgba(0,0,0,.6),inset 0 1px 0 rgba(190,224,255,.08);
+  transition:opacity .45s var(--ez)}
+body.sheetfold #sheet,#sheet:has(+#box.away),body.prestart #sheet{display:none}
+#sheet h6,.sheetpop h6{display:flex;align-items:baseline;justify-content:space-between;margin:0;padding:0 3px 0 4px;font:600 9.5px/1 var(--lab);letter-spacing:.16em;text-transform:uppercase;color:var(--ink3)}
+#sheet h6 em,.sheetpop h6 em{font:500 9.5px/1 var(--lab);letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);font-style:normal}
+#sheet h6 em b,.sheetpop h6 em b{font:400 var(--num-xs)/1 var(--numx);letter-spacing:var(--numx-ls);color:var(--ink2)}
+/* the screen: one inset glass for the gauges */
+#sheet ul{flex:1 1 auto;justify-content:space-between}
+#sheet ul,.sheetpop ul{position:relative;list-style:none;margin:0;padding:8px 9px 9px 10px;display:flex;flex-direction:column;gap:7px;border-radius:var(--rm);
+  background:var(--scr);box-shadow:inset 0 0 0 var(--s1) var(--scr-line),inset 0 0 30px rgba(61,142,255,.06)}
+#sheet ul::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(150,200,255,.022) 0 1px,transparent 1px 3px)}
+#sheet li,.sheetpop li{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;row-gap:4px;align-items:baseline;outline:0;cursor:help}
+#sheet li b,.sheetpop li b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 9.5px/1 var(--lab);letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);transition:color .45s var(--ez)}
+#sheet li em,.sheetpop li em{font-style:normal;font:400 var(--num-xs)/1 var(--numx);letter-spacing:var(--numx-ls);color:var(--ink3);transition:color .45s var(--ez)}
+#sheet li em small,.sheetpop li em small{font-size:.86em;color:var(--ink3);opacity:.7;margin-left:1px}
+#sheet li.lit b,.sheetpop li.lit b{color:var(--ink)}
+#sheet li.lit em,.sheetpop li.lit em{color:var(--gold)}
+#sheet li[data-g="curio"].lit em,.sheetpop li[data-g="curio"].lit em{color:var(--ice)}
+li[data-g="charm"]{margin-top:3px;padding-top:8px;box-shadow:0 calc(-1 * var(--s1)) 0 rgba(150,190,235,.12)}   /* the route's holdings apart from his traits and yours (reader 2, G5) */
+.gs{grid-column:1 / 3;display:flex;gap:2px;height:5px}
+.gs i{flex:1 1 0;min-width:2px;border-radius:var(--rx);background:rgba(150,190,235,.2);transition:background .45s var(--ez),box-shadow .45s var(--ez)}
+.gs i.on{background:var(--gold);box-shadow:0 0 6px -1px var(--gold)}
+.gs i.gain{animation:seglit .7s var(--ez)}body.rm .gs i.gain{animation:none}
+.gs i.part{background:color-mix(in srgb,var(--gold) 40%,transparent)}
+li[data-g="curio"] .gs i.on{background:var(--ice);box-shadow:0 0 6px -1px var(--site)}
+/* how a gauge is earned: a small card above it, on hover or focus (the site's own tooltip look) */
+#sheet li[data-tip]:hover::after,#sheet li[data-tip]:focus-visible::after{content:attr(data-tip);position:absolute;left:-4px;bottom:calc(100% + 10px);z-index:40;width:228px;padding:9px 11px;border-radius:var(--rm);
+  border:var(--s1) solid var(--line2);background:rgba(8,13,20,.985);box-shadow:0 14px 34px rgba(0,0,0,.55);font:400 11.5px/1.4 var(--txt);letter-spacing:0;text-transform:none;color:var(--ink2);white-space:normal;pointer-events:none}
+#sheet li:focus-visible{box-shadow:0 0 0 var(--s1) rgba(124,200,255,.5);border-radius:var(--rx)}
+/* the end-cap on the bar's line: the coffee, lit after the first finished step */
+/* a key, not a seventh row (both readers): Next's construction, one label, a chevron; amber once lit */
+#sheet .cap,.sheetpop .cap{flex:none;display:flex;align-items:center;justify-content:space-between;gap:6px;height:36px;padding:0 10px 0 13px;border-radius:999px;text-decoration:none;color:var(--ink3);
+  background:var(--key-bg);box-shadow:inset 0 0 0 var(--s1) var(--key-ring),inset 0 -2px 0 -.5px var(--key-lip),inset 0 1px 0 rgba(255,255,255,.05);transition:box-shadow .3s var(--ez),color .3s var(--ez)}
+#sheet .cap b,.sheetpop .cap b{min-width:0;white-space:nowrap;font:600 9.5px/1 var(--lab);letter-spacing:.1em;text-transform:uppercase;color:inherit}
+#sheet .cap svg,.sheetpop .cap svg{flex:none}
+#sheet .cap:hover,.sheetpop .cap:hover{color:var(--ink)}
+#sheet .cap.lit,.sheetpop .cap.lit{color:var(--capex);box-shadow:inset 0 0 0 var(--s1) color-mix(in srgb,var(--capex) 55%,transparent),inset 0 -2px 0 -.5px var(--capex),0 0 14px -7px var(--capex)}
+#sheet .cap:active{transform:translateY(1px)}
+#sheet .cap:not(.lit){pointer-events:auto}
+@media (min-width:641px) and (max-height:900px){#sheet{gap:5px;padding-top:9px}#sheet ul{gap:5px;padding:7px 9px 8px 10px}#sheet .cap{height:32px}li[data-g="charm"]{padding-top:6px}}
+@media (min-width:641px) and (max-height:700px){#sheet h6{display:none}#sheet ul{gap:5px}}
+/* folded: a chip in the status line, five small bars (each gauge's fill) and the total; it opens the sheet */
+#ro-sheet{display:none}
+body.sheetfold #ro-sheet{display:inline-flex;align-items:center;gap:6px}
+#ro-sheet .mini{display:inline-flex;flex-direction:column;justify-content:center;gap:1.5px;height:14px}
+#ro-sheet .mini i{display:block;width:15px;height:1.6px;border-radius:1px;background:linear-gradient(90deg,var(--gold) calc(var(--f,0)*100%),rgba(150,190,235,.28) calc(var(--f,0)*100%))}
+#ro-sheet em{color:var(--ink)}   /* the same colour as the row's other numerals (reader 1, C22) */
+@media (min-width:641px){body.sheetfold #ro-sheet::after{content:"gathered";font:500 10.5px/1 var(--txt);letter-spacing:.01em;color:var(--ink3);margin-left:-1px}}
+.sheetpop{display:flex;flex-direction:column;gap:9px;margin-top:4px}
+.sheetpop li{cursor:default}
+.sheetpop li::after{content:attr(data-tip);grid-column:1 / 3;font:400 11.5px/1.35 var(--txt);color:var(--ink3);text-transform:none;letter-spacing:0}
+
+/* ---------- P3 · the titles control: a segment per title; the newest glows until the list is opened (in place of the “!”) ---------- */
+#more.bang::after,#ro-dos.bang::after{content:none!important;display:none!important}
+#more .tm{display:inline-flex;align-items:center;gap:2px;height:6px;flex:none;margin-left:2px}
+#more .tm i{width:7px;height:5px;border-radius:2px;background:var(--seg-off);transition:background .45s var(--ez),box-shadow .45s var(--ez)}
+#more .tm i.on{background:color-mix(in srgb,var(--gold) 72%,#3a2a08)}
+#more .tm i.new{background:var(--gold);box-shadow:0 0 0 var(--s1) color-mix(in srgb,var(--gold) 50%,transparent),0 0 9px var(--gold)}
+#more .tm i.pending{background:var(--seg-off)!important;box-shadow:none!important}
+#more .tm i.lit{animation:seglit calc(.6s*var(--lvk,1)) var(--ez)}
+@keyframes seglit{0%{transform:scaleY(1);box-shadow:0 0 0 0 var(--gold)}35%{transform:scaleY(1.6);box-shadow:0 0 0 2px color-mix(in srgb,var(--gold) 40%,transparent),0 0 14px var(--gold)}100%{transform:scaleY(1)}}
+#more-n{color:var(--ink3)}#more.fresh #more-n{color:var(--gold)}
+#ro-dos.fresh{box-shadow:inset 0 -2px 0 -0.5px var(--gold),0 0 12px -6px var(--gold)}
+#ro-dos.fresh em{color:var(--gold)}
+
+/* ---------- P3 · the level-up moment (49c-levelup.js), about 1.2 s, once ---------- */
+#lad-bar i{transition:background .26s var(--ez),box-shadow .26s var(--ez)}
+#box.lvl #lad-bar i{transition-duration:calc(.22s*var(--lvk,1))}
+#box.lvl #lad-bar i:nth-child(2){transition-delay:calc(.03s*var(--lvk,1))}#box.lvl #lad-bar i:nth-child(3){transition-delay:calc(.06s*var(--lvk,1))}#box.lvl #lad-bar i:nth-child(4){transition-delay:calc(.09s*var(--lvk,1))}
+#box.lvl #lad-bar i:nth-child(5){transition-delay:calc(.12s*var(--lvk,1))}#box.lvl #lad-bar i:nth-child(6){transition-delay:calc(.15s*var(--lvk,1))}#box.lvl #lad-bar i:nth-child(7){transition-delay:calc(.18s*var(--lvk,1))}#box.lvl #lad-bar i:nth-child(8){transition-delay:calc(.21s*var(--lvk,1))}
+#ladder.lvflash{animation:lvflash calc(.7s*var(--lvk,1)) var(--ez)}
+@keyframes lvflash{0%{box-shadow:none}25%{box-shadow:inset 0 0 0 var(--s1) color-mix(in srgb,var(--gold) 70%,transparent),0 0 22px -4px var(--gold)}100%{box-shadow:none}}
+#ladder{border-radius:999px}
+#lvring{position:absolute;z-index:5;pointer-events:none;border-radius:var(--rm);opacity:0;box-shadow:inset 0 0 0 var(--s2) var(--gold),inset 0 0 22px color-mix(in srgb,var(--gold) 45%,transparent),0 0 16px -2px color-mix(in srgb,var(--gold) 60%,transparent)}
+#lvring.go{animation:lvring calc(.78s*var(--lvk,1)) var(--ez)}
+@keyframes lvring{0%{opacity:0;transform:scale(.97)}22%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.04)}}   /* a glow that lights the portrait's own frame and fades, inside its cell (reader 1, C20: the first ring ran into the device's rim) */
+#lad-t.stamp,#lv.stamp{animation:stamp calc(.42s*var(--lvk,1)) var(--ez)}
+@keyframes stamp{0%{transform:translateY(-9px) scale(1.06);opacity:0;text-shadow:0 0 12px var(--gold)}45%{transform:translateY(1px) scale(1);opacity:1}70%{transform:translateY(0)}100%{transform:none;opacity:1;text-shadow:none}}   /* pressed down into the plate, not grown over the bar (a still of the first draft showed the title over the segments) */
+#lad-t{display:inline-block;transform-origin:0 50%}
+#ladder #lad-bar{margin-left:6px}
+#more .amp{font:500 12px/1 var(--txt);font-style:normal;letter-spacing:0}
+#chips{gap:5px!important}
+#box.lvl2 #lad-t{color:var(--gold)}
+body.rm #ladder.lvflash,body.rm #lvring.go,body.rm #lad-t.stamp,body.rm #lv.stamp,body.rm #more .tm i.lit{animation:none}
+body.rm #box.lvl #lad-bar i{transition:none}
+/* the sheet inside the pop (where it is folded): the pop's own list styles do not apply */
+.pop .sheetpop ul{display:flex;flex-direction:column;flex-wrap:nowrap;gap:12px;padding:12px 12px 13px}
+.pop .sheetpop li{display:grid;grid-template-columns:minmax(0,1fr) auto;row-gap:5px;padding:0;border:0;border-radius:0;background:none;font:inherit;color:inherit}
+.pop .sheetpop li::before{content:none}
+.pop .sheetpop h6{padding-right:40px;min-height:26px;align-items:center}
+.pop .sheetpop li b{font-size:10.5px}
+.pop .sheetpop .gs{height:6px}
+.pop .sheetpop .cap{height:44px}
+
+/* ---------- P4 · one finish for every control: the same key, the same press ----------
+   A key is a pill of the screen's glass with a hairline ring and a darker lower lip (the Next button's construction, in ice instead of
+   amber); hover lifts its ring, a press sinks it by a pixel, a pressed or open state takes the active amber ring and the one soft glow.
+   Readouts sit in recessed wells (the status line's recipe): a dark track, an inner shadow at the top, a hairline ring. */
+body{--key-bg:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.012));--key-ring:rgba(150,190,235,.18);--key-lip:rgba(150,190,235,.16);
+  --well:rgba(4,9,16,.6);--well-sh:inset 0 1px 2px rgba(0,0,0,.5),inset 0 0 0 var(--s1) rgba(150,190,235,.1);--kh:30px}
+@media (min-width:641px) and (max-height:900px){body{--kh:28px}}
+#ctl button,#navl button,#ro-src,#chips .ro.q{border:0!important;background:var(--key-bg)!important;color:var(--ink2);
+  box-shadow:inset 0 0 0 var(--s1) var(--key-ring),inset 0 -2px 0 -.5px var(--key-lip),inset 0 1px 0 rgba(255,255,255,.05)!important;
+  transition:box-shadow .3s var(--ez),color .3s var(--ez),transform .15s var(--ez),background .3s var(--ez)}
+#ctl button:hover,#navl button:hover,#ro-src:hover,#chips .ro.q:hover{color:var(--ink);box-shadow:inset 0 0 0 var(--s1) rgba(191,224,255,.34),inset 0 -2px 0 -.5px rgba(191,224,255,.3),inset 0 1px 0 rgba(255,255,255,.07)!important}
+#ctl button:active,#navl button:active,#ro-src:active,#chips .ro.q:active,#tray .ro:active,#more:active{transform:translateY(1px)}
+#ctl button[aria-pressed="true"],body.paused #pause,#ro-src[aria-expanded="true"],#chips .ro.q[aria-expanded="true"],#navl button[aria-expanded="true"]{color:var(--act-t)!important;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--act) 16%,#0d1726),color-mix(in srgb,var(--act) 6%,#0a121d))!important;
+  box-shadow:inset 0 0 0 var(--s1) color-mix(in srgb,var(--act) 58%,transparent),inset 0 -2px 0 -.5px var(--act),0 0 14px -6px var(--act)!important}
+#ctl button:focus-visible,#navl button:focus-visible,#ro-src:focus-visible,#chips .ro.q:focus-visible,#more:focus-visible,#tray .ro:focus-visible{outline:var(--s2) solid var(--site);outline-offset:2px}
+
+/* ---------- P4 · the top bar: two tracks of the same make, the steps and the controls ---------- */
+#dtabs{gap:8px}
+#ctl{height:34px;gap:3px;padding:3px!important;border-radius:999px;background:rgba(3,7,13,.6);box-shadow:inset 0 1px 2px rgba(0,0,0,.55),inset 0 0 0 var(--s1) rgba(150,190,235,.08)}
+#ctl button{height:28px!important;min-width:30px;padding:0 10px!important;border-radius:999px!important;font:600 10.5px/1 var(--lab);letter-spacing:.12em}
+#ctl button:not([aria-pressed="true"]):not(:hover){background:none!important;box-shadow:none!important}
+#ctl #speed{min-width:40px!important}
+#ctl #pause,#ctl #tsize{min-width:30px;padding:0 9px!important}
+@media (min-width:641px) and (max-height:900px){#ctl{height:32px}#ctl button{height:26px!important}}
+
+/* ---------- P4 · the rail: name, titles, In and Out, sources, one height, one recipe ---------- */
+#dmain{container:dm / inline-size}
+#rail{gap:8px;align-items:center}
+#plate,#tray{height:var(--kh)!important;border:0!important;background:var(--well)!important;box-shadow:var(--well-sh)!important}
+#name{height:100%;border-radius:999px}
+#ro-src{height:var(--kh)!important;padding:0 13px!important;border-radius:999px!important;font:600 10px/1 var(--lab)!important;letter-spacing:.14em!important}
+#more{gap:8px;padding:0 12px 0 12px;border-radius:0 999px 999px 0;transition:color .3s var(--ez),background .3s var(--ez)}
+#more:hover{color:var(--ink);background:rgba(191,224,255,.04)}
+#more u{border-bottom:0;padding-bottom:0;color:var(--holo-t)}
+#more span{max-width:none}
+#more .pi{font-style:normal}
+#more svg{color:var(--ink3)}
+#tray .ro small{font:600 10px/1 var(--lab);letter-spacing:.14em}
+/* measured (checks-9/p4/rail.txt): what the rail gives up first when the screen is narrow, so nothing is ever cut with an ellipsis:
+   the tray's gauges (the figure stays), then “Political Influencer”, then “CEO · Chairman”, then the count beside the segments */
+@container dm (max-width:1033px){#tray .gz{display:none}#tray .ro b{min-width:0}}
+#rail.np1 #more .pi{display:none}#rail.np2 #more span{display:none}   /* set by railFit() from a measurement (SJ-9, reader 1) */
+@container dm (max-width:706px){#more-n{display:none}}
+@container dm (max-width:626px){#more .tm{display:none}#ro-src{padding:0 10px!important}}
+
+/* ---------- P4 · the bottom bar's left keys: one rounded group, one height, a clear gap, Next's finish ---------- */
+#navl{display:inline-flex;align-items:center;gap:4px;height:40px;padding:3px;border-radius:999px;background:var(--well);box-shadow:var(--well-sh)}
+#navl button{height:34px!important;min-width:34px!important;border-radius:999px!important}
+#navl #restart,#navl #moments{width:34px;padding:0}
+#navl #back{padding:0 14px 0 10px!important}
+@media (min-width:641px) and (max-height:900px){#navl{height:34px;padding:2px}#navl button{height:30px!important;min-width:30px!important}#navl #restart,#navl #moments{width:30px}}
+@media (max-width:640px){#navl{height:46px;gap:5px}#navl button{height:40px!important;min-width:40px!important}#navl #restart,#navl #moments{width:40px}}
+
+/* the box keeps one size (thread 28): the stamp is as tall as its longest place, measured on layout (stampFit), so the place's lines never
+   make the device taller from one scene to the next (reader 1, C5; it did before this round too) */
+
+/* ---------- P4 · Arrived: a boarding-pass stub. A perforation parts the status from the place; landed, the pin and the word light up ----------
+   (SJ-9, after reader 1: the cut-out notches broke the border unevenly and the lit left edge read as a focus ring; both are gone) */
+#stamp{--py:23px;position:relative;padding:6px 9px 7px!important;border-radius:var(--rm)!important;border:0!important;
+  background:radial-gradient(circle,rgba(191,224,255,.26) .8px,transparent 1.2px) 6px calc(var(--py) - 1px) / 6px 2px repeat-x,linear-gradient(180deg,rgba(16,36,64,.62),rgba(7,13,22,.74))!important;
+  background-clip:padding-box;box-shadow:inset 0 0 0 var(--s1) rgba(61,142,255,.24),inset 0 1px 0 rgba(190,224,255,.06)!important;row-gap:5px!important;align-content:start}
+#stamp svg{color:var(--ink3);opacity:.9;transition:color .45s var(--ez)}
+#stamp b{font:600 10px/1.15 var(--lab)!important;letter-spacing:.14em!important;color:var(--ink2)!important;transition:color .45s var(--ez)}
+#stamp span{color:var(--ink2)}
+#stamp #st-c{color:var(--ink3)}
+#stamp.landed{box-shadow:inset 0 0 0 var(--s1) rgba(124,200,255,.5),inset 0 1px 0 rgba(190,224,255,.1),0 0 16px -8px rgba(61,142,255,.7)!important}
+#stamp.landed b{color:#eef6ff!important}
+#stamp.landed svg{color:var(--ukr);opacity:1}
+@media (min-width:641px) and (max-height:860px){#stamp{--py:21px;padding:5px 8px 6px!important;row-gap:5px!important}}
+
+/* ---------- P4 · Licensed: the casing plate. A screw head, a lamp in a bezel, a strip of calibration ticks; amber, calm, when under review ---------- */
+#case{position:relative;padding:6px 8px 5px!important;gap:3px!important;border-radius:var(--rm)!important;
+  background:linear-gradient(180deg,rgba(8,14,24,.7),rgba(12,22,36,.42))!important;box-shadow:inset 0 1px 2px rgba(0,0,0,.6),inset 0 0 0 var(--s1) rgba(150,190,235,.1),inset 0 -1px 0 rgba(190,224,255,.05)!important;
+  transition:box-shadow .6s var(--ez),background .6s var(--ez)}
+#case::before{content:"";position:absolute;top:6px;width:4px;height:4px;border-radius:999px;background:radial-gradient(circle at 40% 35%,rgba(191,224,255,.45),rgba(60,80,100,.5) 60%);box-shadow:0 0 0 var(--s1) rgba(0,0,0,.6)}
+#case::before{right:7px}
+#lic{font:600 9.5px/1 var(--lab)!important;letter-spacing:.14em!important;color:var(--ice)!important;gap:7px!important}
+#lic i{width:8px!important;height:8px!important;box-shadow:0 0 0 var(--s1) rgba(4,8,14,.95),0 0 0 2.5px rgba(150,190,235,.16),0 0 6px rgba(61,142,255,.7)!important}
+#case .lticks{display:block;height:4px;margin:1px 0 2px;border-radius:1px;background:repeating-linear-gradient(90deg,rgba(150,190,235,.3) 0 1px,transparent 1px 6px);-webkit-mask:linear-gradient(90deg,#000 70%,transparent);mask:linear-gradient(90deg,#000 70%,transparent)}
+body:not(.rm) #lic.amber i{animation:none!important}
+#case:has(#lic.amber){box-shadow:inset 0 1px 2px rgba(0,0,0,.6),inset 0 0 0 var(--s1) rgba(255,181,71,.5),0 0 16px -8px rgba(255,181,71,.65)!important}   /* amber edge and lamp on the plate's own dark (reader 1: the brown fill read as muddy) */
+#case:has(#lic.amber) #lic{color:#ffdc9a!important}
+#case:has(#lic.amber) #lic i{box-shadow:0 0 0 var(--s1) rgba(4,8,14,.95),0 0 0 2.5px rgba(255,181,71,.3),0 0 9px rgba(255,181,71,.9)!important}
+#case:has(#lic.amber) .lticks{background:repeating-linear-gradient(90deg,rgba(255,181,71,.55) 0 1px,transparent 1px 6px)}
+#case:has(#lic.amber) #mark{color:rgba(255,220,154,.55)}
+
+/* ---------- P5 · nothing runs while nothing moves ----------
+   The ▼ at the end of a line blinked forever, and Next's arrow nudged forever: both kept the browser making pictures while the reader read.
+   Now the ▼ blinks three times and stays lit; the arrow nudges twice and rests. The ring a coin leaves on the tray is not kept once it has faded */
+body:not(.rm):not([data-skin="analyst"]) #line.whole::after{animation:adv 1.1s steps(1) 3}
+#next.ready svg{animation-iteration-count:2}
+#tray .ro.land::after{animation-fill-mode:none!important;opacity:0}
+/* a phone: the status line has the folded sheet's chip now, so the ladder's segments give way to a page count (they lay over it) */
+@media (max-width:640px){#lad-bar{flex:0 1 40px!important;min-width:0}#foot:has(#pager:not(:empty)) #lad-bar{display:none!important}
+  #dtabs{box-shadow:none!important;border:0!important;background:none!important}   /* the square frame round the phone's status row (both readers) */
+  #ladder #lv{display:inline-flex!important;height:20px;padding:0 6px;font-size:11px}   /* the level has a place on a phone (reader 2, G18) */
+  #ladder #lad-t{display:none!important}#ladder{flex:none;min-width:0;overflow:visible}   /* on a phone the level pill stands alone: the title was cut to one letter and ran under the page count */
+  #ro-jets em{min-width:0}
+  #box>#steps .stp.cur{flex:0 0 auto!important;min-width:max-content}   /* the current step holds its number and name (it was squeezed to 14 px; reader 1, C2) */
+  #rail{gap:6px!important}#ro-src{padding:0 9px!important;letter-spacing:.1em!important}#tray{min-width:0}}   /* the phone's rail: a gap before Sources (reader 1, C3) */
+/* the earned title is never cut while the segments can give way (reader 1, C19; reader 2, G11): at 1615 × 1303 the counters' keys took 12 px from it */
+@media (min-width:641px){#ladder #lad-t{flex:0 0 auto}#ladder #lad-bar{flex:0 1 58px!important;min-width:24px}#chips .ro.q{padding:0 8px 0 7px!important}}
+
+/* P5 · the keynote's coin loop ran on, hidden, in every scene after the keynote (the at-rest test found it) */
+#keynote:not(.on) .kcoin{animation:none!important}
+
+/* SJ-9 · the suspension joke, second version (49d-gag.js). A tube switching off: two black lids close on the picture, leaving a
+   bright line that shrinks to a dot; then a full-screen notice on the screen's own night blue with scanlines; then the reverse. */
+#blackout{position:fixed;inset:0;z-index:3000;pointer-events:auto;cursor:default}
+#blackout[hidden]{display:none}
+#blackout .lid{position:absolute;left:0;right:0;height:50%;background:#020408}
+#blackout .lid.t{top:0;transform-origin:top}#blackout .lid.b{bottom:0;transform-origin:bottom}
+#blackout .beam{position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:#e9f4ff;box-shadow:0 0 14px 3px rgba(150,200,255,.55),0 0 50px 8px rgba(90,150,230,.25);opacity:0}
+#blackout .gn{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;padding:32px 24px;text-align:center;opacity:0;
+  background:radial-gradient(120% 90% at 50% 45%,#0b1626 0%,#050a12 60%,#020408 100%)}
+#blackout .gn::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.028) 0 1px,transparent 1px 3px);mix-blend-mode:screen}
+#blackout .gn::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 160px 40px rgba(0,0,0,.75)}
+#blackout .code{margin:0;font:500 12px/1 var(--lab);letter-spacing:.16em;text-transform:uppercase;color:rgba(255,220,154,.72)}
+#blackout .code b{color:#ffb547;font-weight:600}
+#blackout .seal{position:relative;display:grid;place-items:center;width:clamp(84px,10vw,112px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 38%,#12233a 0%,#08111d 70%);
+  box-shadow:0 0 0 1px rgba(255,181,71,.55),0 0 0 5px #050a12,0 0 0 6px rgba(191,224,255,.22),0 0 26px 2px rgba(255,181,71,.22)}
+#blackout .seal img{width:86%;height:86%;border-radius:50%;object-fit:cover;box-shadow:inset 0 0 0 1px rgba(191,224,255,.2)}
+#blackout .sat{position:absolute;left:max(14px,2.2vw);bottom:max(12px,1.8vh);z-index:2;margin:0;max-width:calc(100% - 28px);text-align:left;font:400 10px/1.2 var(--lab);letter-spacing:.05em;color:rgba(191,224,255,.34)}
+#blackout h2{margin:2px 0 0;max-width:22ch;font:600 clamp(22px,3.6vw,40px)/1.12 var(--hd);letter-spacing:.04em;text-transform:uppercase;text-wrap:balance;color:#ffe2ad;text-shadow:0 0 18px rgba(255,181,71,.35)}
+#blackout .why{margin:0;max-width:46ch;font:400 clamp(14px,1.5vw,17px)/1.5 var(--txt);color:rgba(214,230,248,.82)}
+#blackout .ref{margin:0;font:400 12px/1 var(--lab);letter-spacing:.08em;color:rgba(191,224,255,.45)}
+#blackout .tty{margin:10px 0 0;padding:9px 16px;border-radius:999px;border:1px solid rgba(191,224,255,.16);background:rgba(4,8,14,.7);font:400 13px/1 "Departure Mono",ui-monospace,monospace;letter-spacing:.06em;color:rgba(191,224,255,.75)}
+#blackout .dots{display:inline-block;width:3ch;text-align:left}
+#blackout .cur{display:inline-block;width:.55em;height:1em;margin-left:2px;vertical-align:-2px;background:rgba(191,224,255,.75);animation:gcur 1s steps(1) infinite}
+@keyframes gcur{50%{opacity:0}}
+/* switching off: lids close (ease in), the line flares and narrows to a dot */
+#blackout.g-off .lid{animation:glid .42s cubic-bezier(.55,0,.9,.4) both}
+@keyframes glid{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+#blackout.g-off .beam{animation:gbeam .5s .34s cubic-bezier(.6,0,.4,1) both}
+@keyframes gbeam{0%{opacity:1;transform:scaleX(1)}55%{opacity:1;transform:scaleX(.006)}100%{opacity:0;transform:scaleX(.006) scaleY(.5)}}
+/* the notice: black, then it settles in with two small horizontal tears */
+#blackout.g-note .lid{transform:none}
+#blackout.g-note .gn{animation:gnote .55s ease-out both}
+@keyframes gnote{0%{opacity:0;transform:translateX(0)}18%{opacity:.9;transform:translateX(-6px) skewX(-2deg)}26%{opacity:.4;transform:translateX(4px)}40%{opacity:1;transform:none}100%{opacity:1}}
+#blackout.g-note h2{animation:gtear 4.2s 1.2s steps(1) both}
+@keyframes gtear{0%,100%{transform:none;text-shadow:0 0 18px rgba(255,181,71,.35)}38%{transform:translateX(3px);text-shadow:-2px 0 rgba(255,90,120,.55),2px 0 rgba(90,200,255,.55)}39.5%{transform:none;text-shadow:0 0 18px rgba(255,181,71,.35)}71%{transform:translateX(-2px);text-shadow:2px 0 rgba(255,90,120,.5),-2px 0 rgba(90,200,255,.5)}72.5%{transform:none;text-shadow:0 0 18px rgba(255,181,71,.35)}}
+/* switching on: the dot opens to a line, the lids open */
+#blackout.g-wake .gn{opacity:0;transition:opacity .12s}
+#blackout.g-wake .lid{animation:glid .38s .24s cubic-bezier(.1,.6,.45,1) reverse both}
+#blackout.g-wake .beam{animation:gbeamon .34s cubic-bezier(.4,0,.2,1) both}
+@keyframes gbeamon{0%{opacity:0;transform:scaleX(.006)}20%{opacity:1;transform:scaleX(.006)}70%{opacity:1;transform:scaleX(1)}100%{opacity:0;transform:scaleX(1)}}
+/* reduced motion: the notice stands still, no lids, no line, no tears, no blinking cursor */
+#blackout.g-still .lid,#blackout.g-still .beam{display:none}#blackout.g-still .gn{opacity:1;animation:none}#blackout.g-still h2{animation:none}#blackout.g-still .cur{animation:none}
+/* Max, afterwards: his face and the line, as a card in his own voice */
+#kidding{position:fixed;left:50%;top:34%;z-index:2900;display:flex;align-items:center;gap:14px;max-width:min(90vw,460px);padding:12px 22px 12px 12px;border-radius:22px;
+  background:linear-gradient(180deg,rgba(16,28,44,.96),rgba(8,15,26,.96));border:1px solid rgba(255,181,71,.5);box-shadow:0 0 0 1px rgba(0,0,0,.4),0 18px 50px -12px rgba(0,0,0,.7),0 0 30px -6px rgba(255,181,71,.35);
+  transform:translate(-50%,-50%) translateY(10px) scale(.96);opacity:0;transition:opacity .28s var(--ez,ease),transform .4s var(--ez,ease);pointer-events:none}
+#kidding[hidden]{display:none}
+#kidding.on{opacity:1;transform:translate(-50%,-50%)}
+#kidding img{width:62px;height:62px;flex:none;border-radius:16px;object-fit:cover;box-shadow:inset 0 0 0 1px rgba(191,224,255,.25);border:1px solid rgba(191,224,255,.22)}
+#kidding div{display:grid;gap:3px;text-align:left}
+#kidding b{font:600 clamp(18px,2.4vw,24px)/1.1 var(--hd);letter-spacing:.04em;text-transform:uppercase;color:#ffe2ad}
+#kidding span{font:400 clamp(14px,1.6vw,16px)/1.35 var(--txt);color:rgba(220,234,250,.9)}
+#kidding small{font:400 12px/1.3 var(--lab);letter-spacing:.08em;text-transform:uppercase;color:rgba(255,220,154,.6)}
+body.rm #kidding{transition:none;transform:translate(-50%,-50%)}
+
+/* SJ-9 · the full-screen key: the two icons swap; dimmed where the window forbids it; not on phones (no room in the row, and most phones have no full screen for pages) */
+#fs .fc{display:none}body.fullscreen #fs .fx{display:none}body.fullscreen #fs .fc{display:inline}
+#fs.na{opacity:.45}
+@media (max-width:640px){#fs{display:none!important}}
+
+/* SJ-10: on the site, Bench settings exist only with ?bench=1 */
+body.nobench #lab-btn, body.nobench #lab { display: none !important; }

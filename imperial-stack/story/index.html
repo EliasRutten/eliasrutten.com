@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The story · The Imperial Stack · Elias Rutten</title>
+<meta name="description" content="The Imperial Stack, told as a story: follow the money round the globe with Max Moat, a tech chief executive, or with Seigniora, an analyst. An interactive by Elias Rutten.">
+<link rel="canonical" href="https://eliasrutten.com/imperial-stack/story/">
+<meta name="theme-color" content="#05080d">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/imperial-stack/vendor/globe.gl-2.41.4.min.js" as="script">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="feel.css">
+<link rel="stylesheet" href="device.css">
+<link rel="stylesheet" href="polish.css">
+<link rel="stylesheet" href="final.css">
+</head>
+<body class="bench" data-holo="b" data-globe="mix" data-vivid="1" data-skin="default" data-text="reg">
+<div id="stage">
+  <div id="globe" aria-hidden="true"></div>
+  <canvas id="ov" aria-hidden="true"></canvas>
+  <div id="tags"></div>
+  <div id="fade" aria-hidden="true"></div>
+  <i id="frame" aria-hidden="true"></i>
+
+  <header id="top"><div class="brand"><b>The Circuit</b></div></header>
+
+  <aside id="idea" aria-live="polite"></aside>
+  <div id="events"></div>
+  <div id="bubbles"></div>
+  <aside id="haven" aria-label="The haven stop: figures"></aside>
+  <aside id="lonp" aria-label="London: the tax-haven index"></aside>
+  <aside id="paxp" aria-label="Pax Silica: who signed, and when"></aside>
+  <section id="keynote" aria-label="The keynote: the slide"></section>
+
+  <!-- SJ-6b: ONE BAR (Elias, 1 Dec: “The things should all be integrated into the bar in seamless way, no thing sitting on top”).
+       A device with its own frame, in the manner of a Pip-Boy: the guide's portrait in an inset screen on the left with the place under it;
+       the steps as tabs along the top of the screen; the passage on the screen; the controls and the readouts along the bottom edge. -->
+  <section id="box" aria-label="The guide">
+    <div id="dleft">
+      <div id="pane" aria-hidden="true"><img id="pimg" src="img/max-2.jpg" alt=""><canvas id="hg" width="72" height="72"></canvas><i class="ras"></i></div>
+      <div id="sgn" aria-hidden="true"><img data-f="rest" class="on" src="img/seigniora-rest.jpg" alt=""><img data-f="speak" src="img/seigniora-speak.jpg" alt=""><img data-f="brow" src="img/seigniora-brow.jpg" alt=""><img data-f="read" src="img/seigniora-read.jpg" alt=""><i class="ras2"></i></div>
+      <span id="lv"></span>
+      <div id="stamp"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.500-6-6.500-11a6.500 6.500 0 0113 0c0 5-6.500 11-6.500 11z"/><circle cx="12" cy="10" r="2.300"/></svg><b id="st-a"></b><span id="st-b" class="px"></span><span id="st-c" class="px"></span></div>
+    </div>
+    <div id="dtabs"><div id="steps" aria-label="Steps of the story"></div><span id="ctl">
+      <button id="auto" type="button" aria-pressed="false" title="Auto: the story plays by itself (A)"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.500l5.500 3.500-5.500 3.500z" fill="currentColor"/></svg><span>Auto</span></button>
+      <button id="speed" type="button" aria-label="Auto speed: 1×. Press to change" title="How fast auto mode plays (0.75× to 2×)"><b>1×</b></button>
+      <button id="pause" type="button" aria-pressed="false" aria-label="Pause" title="Pause (P)"><svg class="pa" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/></svg><svg class="pl" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button>
+      <button id="tsize" type="button" aria-pressed="false" aria-label="Larger letters" title="Larger letters">A<sup>+</sup></button>
+      <button id="fs" type="button" aria-pressed="false" aria-label="Full screen" title="Full screen (F)"><svg class="fx" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><svg class="fc" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button>
+    </span></div>
+    <div id="dmain">
+      <div id="rail">
+      <span id="plate"><b id="name">Max Moat<i id="sig" aria-hidden="true"><i></i><i></i><i></i><i></i></i></b><button id="more" type="button" aria-expanded="false" aria-controls="titlelist"><span>CEO · Chairman ·<i class="pi"> Political Influencer ·</i></span> <u><i class="amp">&amp;</i> 47 other titles</u><em id="more-n" class="px"></em><svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M5 15h14l-7-8z"/></svg></button><span id="role" hidden>Senior analyst · seigniorage desk</span></span>
+      <span id="tray" aria-label="The money so far">
+        <button class="ro" id="ro-in" type="button" aria-expanded="false" aria-controls="pop" title="In: the rents collected so far"><small>In</small><b id="usd-in" class="px">$0</b><i class="gz sgz" aria-hidden="true"></i></button>
+        <button class="ro" id="ro-out" type="button" aria-expanded="false" aria-controls="pop" title="Out: the orders paid"><small>Out</small><b id="usd-out" class="px">$0</b><i class="gz sgz" aria-hidden="true"></i></button>
+      </span>
+      <button id="ro-src" type="button" aria-expanded="false" aria-controls="pop">Sources</button>
+    </div>
+      <div id="says">
+        <div id="lines"><div id="lwrap"><div id="linner"><p id="line" aria-hidden="true"></p><i id="car" aria-hidden="true"></i></div></div><i id="scanbar" aria-hidden="true"></i><p id="line-sr" aria-live="polite"></p></div>
+        <div id="choices" hidden></div>
+      </div>
+    </div>
+    <nav id="bar" aria-label="Moving through the story">
+      <span id="navl"><button id="back" type="button" aria-label="Back: the scene before" title="Back (←)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.500 5.500L8 12l6.500 6.500"/></svg><span>Back</span></button><button id="restart" type="button" aria-label="To the start of this step" title="Start of this step (Home)"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.500 6v12M18 6.500L10 12l8 5.500z"/></svg></button><button id="moments" type="button" aria-expanded="false" aria-controls="mom" aria-label="Moments: go back to any scene you have reached" title="Moments (M)"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 7h9M10 12h9M10 17h9"/><circle cx="5.500" cy="7" r="1.200" fill="currentColor"/><circle cx="5.500" cy="12" r="1.200" fill="currentColor"/><circle cx="5.500" cy="17" r="1.200" fill="currentColor"/></svg></button></span>
+      <div id="foot">
+        <div id="ladder"><b id="lad-t" class="px"></b><i id="lad-bar"><u></u></i><span id="lad-next" class="px"></span></div>
+        <span id="chips">
+          <button class="ro q" id="ro-jets" type="button" aria-expanded="false" aria-controls="pop"><svg viewBox="-12 -10 24 20" width="15" height="13" aria-hidden="true"><path fill="currentColor" d="M10 0L3-1.800-2.500-9H-5L-2.500-1.600-7.500-1.200-9.500-4.400H-11L-9.800 0-11 4.400H-9.500L-7.500 1.200-2.500 1.600-5 9H-2.500L3 1.800Z"/></svg><em id="jets-n" class="px"></em></button>
+          <button class="ro q" id="ro-route" type="button" aria-expanded="false" aria-controls="pop" title="The route"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.500-6-6.500-11a6.500 6.500 0 0113 0c0 5-6.500 11-6.500 11z"/></svg><em id="route-n" class="px"></em><span id="route-dots"></span></button>
+          <button class="ro q" id="ro-dos" type="button" aria-expanded="false" aria-controls="pop"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h6l2 2h10v10H3z"/></svg><em id="dos-n" class="px"></em></button>
+        </span>
+      </div>
+      <p id="howto" aria-live="polite"></p>
+      <span id="keys" aria-hidden="true"><kbd>←</kbd><kbd>→</kbd><em>move</em><span class="mk"><kbd>↓</kbd><em id="more-l">more</em></span></span>
+      <button id="next" type="button" aria-label="Next: go on with the story"><i class="glow" aria-hidden="true"></i><i class="fill" aria-hidden="true"></i><small id="next-s">Next</small><b id="next-l">Continue</b><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.500 5.500L16 12l-6.500 6.500"/></svg></button>
+    </nav>
+    <div id="titlelist" class="pop" hidden role="dialog" aria-label="Max Moat’s titles"></div>
+    <div id="pop" class="pop" hidden role="dialog"></div>
+    <div id="mom" class="pop" hidden role="dialog" aria-label="Moments"></div>
+    <span id="question"></span>
+  </section>
+
+  <section id="start" aria-label="Start"></section>
+  <button id="lab-btn" type="button" aria-expanded="false" aria-controls="lab">Bench settings</button>
+  <form id="lab" hidden aria-label="Bench settings"></form>
+</div>
+
+<noscript><p style="padding:24px">This page needs JavaScript and WebGL.</p></noscript>
+<script src="/imperial-stack/vendor/globe.gl-2.41.4.min.js"></script>
+<script src="perf.js"></script>
+<script src="line.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

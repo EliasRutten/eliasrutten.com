@@ -31,7 +31,7 @@
     ['#isx-resbar', '#isx-vchip', '#isx-trays'],
     ['#isx-strip', '.hud-top .seg', '#isx-ph-pickb'],
     ['#isx-tgl', '#isx-strip .st-div', '#isx-trays'],
-    ['#isx-dock', '#isx-b4row', '.hud-top .er-ps', '.hud-top .kl', '#isx-help', '#isx-about', '#isx-tourb', '#isx-mis']
+    ['#isx-dock', '#isx-b4row', '.hud-top .er-ps', '.hud-top .kl', '#isx-help', '#isx-about', '#isx-tourb', '#isx-storyb', '#isx-mis']
   ];
   var ALL = PARTS.reduce(function (a, b) { return a.concat(b); }, []);
   var els = function (sels) { var out = []; sels.forEach(function (q) { root.querySelectorAll(q).forEach(function (e) { out.push(e); }); }); return out; };
@@ -43,8 +43,14 @@
     h: 'This is how America finances its imperial stack – and how the imperial stack keeps the dollar afloat.',
     l: 'Follow the money on one globe: from the rents US platforms collect abroad, through the chips and the factories, back into US shares and bonds.',
     go: 'Show me around', skip: 'Skip to the map', off: 'Don’t show this again',
-    fn: 'Work in progress: small mistakes and bugs may still be there, but the general thesis holds.'
+    fn: 'Work in progress: small mistakes and bugs may still be there, but the general thesis holds.',
+    /* SJ-10 (drafts): the door to the story (imperial-stack/story/), and what it says once the story has been finished in this browser */
+    st: 'Take the story', stS: 'The same loop, told as a story by the man who collects the rent. About 16 minutes.', stA: 'Take the story again', stD: 'You finished it as {title}.'
   };
+  /* SJ-10 (T12 P5): the story's hand-over key, written at its end: { title, view, finished, earned, of } */
+  function storyDone() { try { var v = JSON.parse(localStorage.getItem('imperial-stack:story') || 'null'); return v && v.finished && v.title ? v : null; } catch (e) { return null; } }
+  function storyDoor() { var d = storyDone();
+    return '<a class="wl-story" href="/imperial-stack/story/" data-wl-story><span class="wl-st">' + esc(d ? WL.stA : WL.st) + ' <span aria-hidden="true">→</span></span><small>' + esc(d ? WL.stD.replace('{title}', d.title) : WL.stS) + '</small></a>'; }
   function stops() {
     var co = U.COARSE, gl = !root.classList.contains('no-gl'), ph = sheet(), PS = !!(X.phone && X.phone.on && X.view === 'map'), mis = [].some.call(root.querySelectorAll('[data-mis]'), shown);
     return [
@@ -103,6 +109,7 @@
     card.setAttribute('role', 'dialog'); card.setAttribute('aria-modal', 'false'); card.setAttribute('aria-labelledby', 'isx-wl-h'); card.setAttribute('aria-describedby', 'isx-wl-l');
     card.innerHTML = '<p class="wl-k"><i class="dia" aria-hidden="true"></i><span>' + esc(WL.k) + '</span><span aria-hidden="true">·</span><span>' + WL.n + ' <em>of 05</em></span></p>'
       + '<h2 id="isx-wl-h">' + esc(WL.h) + '<span class="wl-ast" aria-hidden="true">*</span></h2><i class="wl-rule" aria-hidden="true"></i><p class="wl-l" id="isx-wl-l">' + esc(WL.l) + '</p>'
+      + storyDoor()
       + '<div class="wl-acts"><button type="button" class="wl-go" data-wl="go">' + esc(WL.go) + ' <span aria-hidden="true">→</span></button><button type="button" class="wl-skip" data-wl="skip">' + esc(WL.skip) + '</button></div>'
       + '<p class="wl-fn"><b aria-hidden="true">*</b>' + esc(WL.fn) + '</p>'
       + offBox();

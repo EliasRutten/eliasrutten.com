@@ -1,0 +1,1527 @@
+{
+ "meta": {
+  "site_commit": "ac5a35b",
+  "extracted_by": "imperial-stack-work scripts/extract.py (round SL-flow, 28 Nov 2026)"
+ },
+ "LL": {
+  "USA": [
+   39.5,
+   -98.5
+  ],
+  "JPN": [
+   36.5,
+   138.5
+  ],
+  "KOR": [
+   36.3,
+   127.8
+  ],
+  "SGP": [
+   1.35,
+   103.8
+  ],
+  "AUS": [
+   -25.5,
+   134.0
+  ],
+  "ISR": [
+   31.4,
+   35.0
+  ],
+  "GBR": [
+   52.8,
+   -1.8
+  ],
+  "QAT": [
+   25.3,
+   51.2
+  ],
+  "ARE": [
+   24.0,
+   54.3
+  ],
+  "IND": [
+   22.5,
+   78.9
+  ],
+  "SWE": [
+   62.5,
+   16.0
+  ],
+  "FIN": [
+   63.0,
+   26.0
+  ],
+  "PHL": [
+   12.5,
+   122.5
+  ],
+  "NOR": [
+   61.0,
+   9.5
+  ],
+  "ARG": [
+   -34.5,
+   -64.5
+  ],
+  "CHL": [
+   -32.0,
+   -70.8
+  ],
+  "CRI": [
+   9.9,
+   -84.1
+  ],
+  "SLV": [
+   13.7,
+   -89.2
+  ],
+  "DEU": [
+   51.1,
+   10.4
+  ],
+  "GRC": [
+   39.3,
+   22.5
+  ],
+  "KAZ": [
+   48.0,
+   67.0
+  ],
+  "NLD": [
+   52.2,
+   5.4
+  ],
+  "PAN": [
+   8.6,
+   -80.2
+  ],
+  "ITA": [
+   42.6,
+   12.6
+  ],
+  "PRY": [
+   -23.3,
+   -58.2
+  ],
+  "TWN": [
+   23.7,
+   121.0
+  ],
+  "AUT": [
+   47.5,
+   14.5
+  ],
+  "BEL": [
+   50.6,
+   4.6
+  ],
+  "BGR": [
+   42.7,
+   25.4
+  ],
+  "HRV": [
+   45.3,
+   15.8
+  ],
+  "CYP": [
+   35.0,
+   33.2
+  ],
+  "CZE": [
+   49.8,
+   15.4
+  ],
+  "DNK": [
+   56.0,
+   9.5
+  ],
+  "EST": [
+   58.7,
+   25.0
+  ],
+  "FRA": [
+   46.6,
+   2.4
+  ],
+  "HUN": [
+   47.2,
+   19.4
+  ],
+  "IRL": [
+   53.2,
+   -8.0
+  ],
+  "LVA": [
+   56.9,
+   24.6
+  ],
+  "LTU": [
+   55.3,
+   23.9
+  ],
+  "LUX": [
+   49.8,
+   6.1
+  ],
+  "MLT": [
+   35.9,
+   14.4
+  ],
+  "POL": [
+   52.1,
+   19.4
+  ],
+  "PRT": [
+   39.6,
+   -8.2
+  ],
+  "ROU": [
+   45.9,
+   25.0
+  ],
+  "SVK": [
+   48.7,
+   19.7
+  ],
+  "SVN": [
+   46.1,
+   14.8
+  ],
+  "ESP": [
+   40.2,
+   -3.7
+  ],
+  "DZA": [
+   28.0,
+   2.6
+  ],
+  "BLR": [
+   53.7,
+   28.0
+  ],
+  "BRA": [
+   -10.8,
+   -51.9
+  ],
+  "KHM": [
+   12.6,
+   104.9
+  ],
+  "CMR": [
+   5.7,
+   12.4
+  ],
+  "CHN": [
+   35.0,
+   104.0
+  ],
+  "CUB": [
+   21.8,
+   -79.0
+  ],
+  "ETH": [
+   8.6,
+   39.6
+  ],
+  "IDN": [
+   -0.8,
+   113.9
+  ],
+  "KEN": [
+   0.2,
+   37.9
+  ],
+  "KGZ": [
+   41.2,
+   74.8
+  ],
+  "LAO": [
+   19.9,
+   102.5
+  ],
+  "LSO": [
+   -29.6,
+   28.2
+  ],
+  "MYS": [
+   4.2,
+   101.9
+  ],
+  "MOZ": [
+   -18.7,
+   35.5
+  ],
+  "MMR": [
+   21.0,
+   96.0
+  ],
+  "NIC": [
+   12.9,
+   -85.2
+  ],
+  "OMN": [
+   21.0,
+   57.0
+  ],
+  "PAK": [
+   30.4,
+   69.3
+  ],
+  "COG": [
+   -0.7,
+   15.8
+  ],
+  "RUS": [
+   60.0,
+   90.0
+  ],
+  "SEN": [
+   14.5,
+   -14.5
+  ],
+  "SRB": [
+   44.0,
+   21.0
+  ],
+  "ZAF": [
+   -29.0,
+   24.0
+  ],
+  "TJK": [
+   38.9,
+   71.3
+  ],
+  "UZB": [
+   41.4,
+   64.6
+  ],
+  "VEN": [
+   6.4,
+   -66.6
+  ],
+  "ZMB": [
+   -13.1,
+   27.8
+  ],
+  "DMA": [
+   15.4,
+   -61.4
+  ],
+  "BRN": [
+   4.5,
+   114.7
+  ],
+  "GEO": [
+   42.3,
+   43.4
+  ],
+  "IRN": [
+   32.4,
+   53.7
+  ],
+  "SDN": [
+   15.6,
+   30.2
+  ],
+  "TZA": [
+   -6.4,
+   34.9
+  ],
+  "TGO": [
+   8.6,
+   0.8
+  ],
+  "VNM": [
+   16.0,
+   106.0
+  ],
+  "MEX": [
+   23.6,
+   -102.5
+  ],
+  "THA": [
+   15.0,
+   101.0
+  ],
+  "CAN": [
+   57.0,
+   -100.0
+  ],
+  "CHE": [
+   46.8,
+   8.2
+  ],
+  "PLAT": [
+   37.4,
+   -121.9
+  ],
+  "NYC": [
+   40.7,
+   -74.0
+  ],
+  "FAB": [
+   33.4,
+   -111.9
+  ],
+  "DC": [
+   38.9,
+   -77.04
+  ],
+  "DEFHUB": [
+   33.9,
+   -118.2
+  ],
+  "M_LA": [
+   34.05,
+   -118.24
+  ],
+  "M_CHI": [
+   41.88,
+   -87.63
+  ],
+  "M_HOU": [
+   29.76,
+   -95.37
+  ],
+  "M_MIA": [
+   25.76,
+   -80.19
+  ],
+  "M_SEA": [
+   47.61,
+   -122.33
+  ],
+  "M_ATL": [
+   33.75,
+   -84.39
+  ],
+  "M_DAL": [
+   32.78,
+   -96.8
+  ],
+  "M_DEN": [
+   39.74,
+   -104.99
+  ],
+  "M_BOS": [
+   42.36,
+   -71.06
+  ],
+  "M_PHX": [
+   33.45,
+   -112.07
+  ],
+  "R_EUR": [
+   50.0,
+   10.0
+  ],
+  "R_CHN": [
+   30.5,
+   114.0
+  ],
+  "R_APAC": [
+   12.0,
+   104.0
+  ],
+  "R_AMER": [
+   -12.0,
+   -55.0
+  ],
+  "R_MEA": [
+   9.0,
+   28.0
+  ],
+  "CYM": [
+   19.31,
+   -81.25
+  ],
+  "BMU": [
+   32.3,
+   -64.78
+  ],
+  "VGB": [
+   18.42,
+   -64.64
+  ],
+  "COD": [
+   -2.9,
+   23.6
+  ],
+  "MPM": [
+   35.48,
+   -115.53
+  ],
+  "D_NC": [
+   41.7,
+   -86.51
+  ],
+  "D_MEM": [
+   35.06,
+   -89.95
+  ],
+  "D_ABI": [
+   32.45,
+   -99.73
+  ],
+  "D_ATL": [
+   33.75,
+   -84.39
+  ],
+  "D_WI": [
+   42.72,
+   -87.88
+  ],
+  "D_NM": [
+   31.86,
+   -106.67
+  ],
+  "D_HYP": [
+   32.42,
+   -91.73
+  ],
+  "D_TWF": [
+   43.35,
+   -78.55
+  ]
+ },
+ "CITY": {
+  "VELD": [
+   51.42,
+   5.4,
+   "Veldhoven"
+  ],
+  "HAGUE": [
+   52.08,
+   4.31,
+   "The Hague"
+  ],
+  "HSIN": [
+   24.8,
+   120.97,
+   "Hsinchu"
+  ],
+  "PYEONG": [
+   36.99,
+   127.11,
+   "Pyeongtaek"
+  ],
+  "DUB": [
+   53.35,
+   -6.26,
+   "Dublin"
+  ],
+  "SHEN": [
+   22.54,
+   114.06,
+   "Shenzhen"
+  ],
+  "WASH": [
+   38.9,
+   -77.04,
+   "Washington"
+  ],
+  "SV": [
+   37.4,
+   -121.9,
+   "Silicon Valley"
+  ]
+ },
+ "names": {
+  "USA": "United States",
+  "JPN": "Japan",
+  "KOR": "South Korea",
+  "SGP": "Singapore",
+  "AUS": "Australia",
+  "ISR": "Israel",
+  "GBR": "United Kingdom",
+  "QAT": "Qatar",
+  "ARE": "UAE",
+  "IND": "India",
+  "SWE": "Sweden",
+  "FIN": "Finland",
+  "PHL": "Philippines",
+  "NOR": "Norway",
+  "ARG": "Argentina",
+  "CHL": "Chile",
+  "CRI": "Costa Rica",
+  "SLV": "El Salvador",
+  "DEU": "Germany",
+  "GRC": "Greece",
+  "KAZ": "Kazakhstan",
+  "NLD": "Netherlands",
+  "PAN": "Panama",
+  "ITA": "Italy",
+  "PRY": "Paraguay",
+  "TWN": "Taiwan",
+  "AUT": "Austria",
+  "BEL": "Belgium",
+  "BGR": "Bulgaria",
+  "HRV": "Croatia",
+  "CYP": "Cyprus",
+  "CZE": "Czechia",
+  "DNK": "Denmark",
+  "EST": "Estonia",
+  "FRA": "France",
+  "HUN": "Hungary",
+  "IRL": "Ireland",
+  "LVA": "Latvia",
+  "LTU": "Lithuania",
+  "LUX": "Luxembourg",
+  "MLT": "Malta",
+  "POL": "Poland",
+  "PRT": "Portugal",
+  "ROU": "Romania",
+  "SVK": "Slovakia",
+  "SVN": "Slovenia",
+  "ESP": "Spain",
+  "DZA": "Algeria",
+  "BLR": "Belarus",
+  "BRA": "Brazil",
+  "KHM": "Cambodia",
+  "CMR": "Cameroon",
+  "CHN": "China",
+  "CUB": "Cuba",
+  "ETH": "Ethiopia",
+  "IDN": "Indonesia",
+  "KEN": "Kenya",
+  "KGZ": "Kyrgyzstan",
+  "LAO": "Laos",
+  "LSO": "Lesotho",
+  "MYS": "Malaysia",
+  "MOZ": "Mozambique",
+  "MMR": "Myanmar",
+  "NIC": "Nicaragua",
+  "OMN": "Oman",
+  "PAK": "Pakistan",
+  "COG": "Republic of the Congo",
+  "RUS": "Russia",
+  "SEN": "Senegal",
+  "SRB": "Serbia",
+  "ZAF": "South Africa",
+  "TJK": "Tajikistan",
+  "UZB": "Uzbekistan",
+  "VEN": "Venezuela",
+  "ZMB": "Zambia",
+  "DMA": "Dominica",
+  "BRN": "Brunei",
+  "GEO": "Georgia",
+  "IRN": "Iran",
+  "SDN": "Sudan",
+  "TZA": "Tanzania",
+  "TGO": "Togo",
+  "VNM": "Vietnam",
+  "MEX": "Mexico",
+  "THA": "Thailand",
+  "CAN": "Canada",
+  "CHE": "Switzerland"
+ },
+ "pax": {
+  "USA": true,
+  "JPN": "founding signatory",
+  "KOR": "founding signatory",
+  "SGP": "early signatory",
+  "AUS": "early signatory",
+  "ISR": "early signatory",
+  "GBR": "early signatory",
+  "QAT": "signed early 2026",
+  "ARE": "signed early 2026",
+  "IND": "signed 20 Feb 2026",
+  "SWE": "signed before June 2026",
+  "FIN": "signed before June 2026",
+  "PHL": "signed Apr 2026",
+  "NOR": "signed May 2026",
+  "ARG": "signed 25 Jun 2026",
+  "CHL": "signed 25 Jun 2026",
+  "CRI": "signed 25 Jun 2026",
+  "SLV": "signed 25 Jun 2026",
+  "DEU": "signed 25 Jun 2026",
+  "GRC": "signed 25 Jun 2026",
+  "KAZ": "signed 25 Jun 2026",
+  "NLD": "signed 25 Jun 2026",
+  "PAN": "signed 25 Jun 2026",
+  "ITA": "signed 31 Jul 2026 (25th)",
+  "PRY": "signed 23 Oct 2026 (26th)"
+ },
+ "flags": {
+  "USA": "pa",
+  "JPN": "pa",
+  "KOR": "pa",
+  "SGP": "pa",
+  "AUS": "pa",
+  "ISR": "pa",
+  "GBR": "pa",
+  "QAT": "pa",
+  "ARE": "pa",
+  "IND": "pa",
+  "SWE": "pa",
+  "FIN": "pa",
+  "PHL": "pa",
+  "NOR": "pa",
+  "ARG": "pa",
+  "CHL": "pa",
+  "CRI": "pa",
+  "SLV": "pa",
+  "DEU": "pa",
+  "GRC": "pa",
+  "KAZ": "pwa",
+  "NLD": "pa",
+  "PAN": "pa",
+  "ITA": "pa",
+  "PRY": "pa",
+  "TWN": "n",
+  "AUT": "e",
+  "BEL": "e",
+  "BGR": "e",
+  "HRV": "e",
+  "CYP": "e",
+  "CZE": "e",
+  "DNK": "ea",
+  "EST": "ea",
+  "FRA": "e",
+  "HUN": "e",
+  "IRL": "e",
+  "LVA": "ea",
+  "LTU": "ea",
+  "LUX": "e",
+  "MLT": "e",
+  "POL": "ea",
+  "PRT": "ea",
+  "ROU": "e",
+  "SVK": "e",
+  "SVN": "e",
+  "ESP": "e",
+  "DZA": "w",
+  "BLR": "w",
+  "BRA": "w",
+  "KHM": "w",
+  "CMR": "w",
+  "CHN": "w",
+  "CUB": "w",
+  "ETH": "w",
+  "IDN": "w",
+  "KEN": "w",
+  "KGZ": "w",
+  "LAO": "w",
+  "LSO": "w",
+  "MYS": "w",
+  "MOZ": "w",
+  "MMR": "w",
+  "NIC": "w",
+  "OMN": "w",
+  "PAK": "w",
+  "COG": "w",
+  "RUS": "w",
+  "SEN": "w",
+  "SRB": "w",
+  "ZAF": "w",
+  "TJK": "w",
+  "UZB": "w",
+  "VEN": "w",
+  "ZMB": "w",
+  "DMA": "w",
+  "BRN": "w",
+  "GEO": "w",
+  "IRN": "w",
+  "SDN": "w",
+  "TZA": "w",
+  "TGO": "w",
+  "VNM": "w",
+  "MEX": "",
+  "THA": "",
+  "CAN": "",
+  "CHE": ""
+ },
+ "rent": {
+  "tot": 815.9,
+  "regions": [
+   [
+    "EUR",
+    "Europe",
+    378.5,
+    46.4
+   ],
+   [
+    "CHN",
+    "Greater China",
+    32.2,
+    3.9
+   ],
+   [
+    "APAC",
+    "Rest of Asia-Pacific",
+    227.9,
+    27.9
+   ],
+   [
+    "AMER",
+    "Canada and Latin America",
+    110.2,
+    13.5
+   ],
+   [
+    "MEA",
+    "Middle East and Africa",
+    67.1,
+    8.2
+   ]
+  ],
+  "firms": [
+   {
+    "n": "Alphabet",
+    "fy": "2025",
+    "tot": 402.8,
+    "abroad": 208.7,
+    "eur": 100.7,
+    "basis": "part"
+   },
+   {
+    "n": "Amazon (AWS, ads, sellers, Prime)",
+    "fy": "2025",
+    "tot": 419.1,
+    "abroad": 142.5,
+    "eur": 79.6,
+    "basis": "est"
+   },
+   {
+    "n": "Microsoft",
+    "fy": "FY to Jun 2025",
+    "tot": 281.7,
+    "abroad": 137.2,
+    "eur": 67.6,
+    "basis": "part"
+   },
+   {
+    "n": "Meta",
+    "fy": "2025",
+    "tot": 201.0,
+    "abroad": 126.2,
+    "eur": 46.6,
+    "basis": "part"
+   },
+   {
+    "n": "Apple services",
+    "fy": "FY to Sep 2025",
+    "tot": 109.2,
+    "abroad": 69.5,
+    "eur": 24.0,
+    "basis": "est"
+   },
+   {
+    "n": "Netflix",
+    "fy": "2025",
+    "tot": 45.2,
+    "abroad": 26.7,
+    "eur": 12.2,
+    "basis": "part"
+   },
+   {
+    "n": "Oracle",
+    "fy": "FY to May 2025",
+    "tot": 57.4,
+    "abroad": 23.9,
+    "eur": 11.5,
+    "basis": "part"
+   },
+   {
+    "n": "Mastercard",
+    "fy": "2025",
+    "tot": 32.8,
+    "abroad": 22.3,
+    "eur": 11.5,
+    "basis": "est"
+   },
+   {
+    "n": "Visa",
+    "fy": "FY to Sep 2025",
+    "tot": 40.0,
+    "abroad": 24.4,
+    "eur": 9.6,
+    "basis": "part"
+   },
+   {
+    "n": "PayPal",
+    "fy": "2025",
+    "tot": 33.2,
+    "abroad": 14.3,
+    "eur": 9.0,
+    "basis": "part"
+   },
+   {
+    "n": "OpenAI",
+    "fy": "2025",
+    "tot": 13.0,
+    "abroad": 7.2,
+    "eur": 2.9,
+    "basis": "est"
+   },
+   {
+    "n": "Tether (profit)",
+    "fy": "2025",
+    "tot": 10.0,
+    "abroad": 9.5,
+    "eur": 1.7,
+    "basis": "est"
+   },
+   {
+    "n": "Anthropic",
+    "fy": "2025",
+    "tot": 4.5,
+    "abroad": 1.8,
+    "eur": 0.8,
+    "basis": "est"
+   },
+   {
+    "n": "Circle",
+    "fy": "2025",
+    "tot": 2.7,
+    "abroad": 1.6,
+    "eur": 0.5,
+    "basis": "est"
+   },
+   {
+    "n": "CoreWeave",
+    "fy": "2025",
+    "tot": 5.1,
+    "abroad": 0.3,
+    "eur": 0.3,
+    "basis": "est"
+   }
+  ],
+  "ip2025": 195.3
+ },
+ "imp": {
+  "tot": 396.5,
+  "rows": [
+   [
+    "TWN",
+    146.5
+   ],
+   [
+    "MEX",
+    94.3
+   ],
+   [
+    "VNM",
+    49.2
+   ],
+   [
+    "THA",
+    23.5
+   ],
+   [
+    "CHN",
+    19.1
+   ],
+   [
+    "MYS",
+    18.2
+   ],
+   [
+    "KOR",
+    12.6
+   ],
+   [
+    "JPN",
+    4.8
+   ],
+   [
+    "ISR",
+    4.7
+   ],
+   [
+    "PHL",
+    3.8
+   ],
+   [
+    "NLD",
+    3.1
+   ],
+   [
+    "SGP",
+    2.8
+   ],
+   [
+    "DEU",
+    2.5
+   ],
+   [
+    "IRL",
+    2.5
+   ],
+   [
+    "CRI",
+    2.4
+   ],
+   [
+    "HUN",
+    2.2
+   ],
+   [
+    "CAN",
+    1.2
+   ],
+   [
+    "GBR",
+    0.7
+   ],
+   [
+    "FRA",
+    0.7
+   ],
+   [
+    "CZE",
+    0.6
+   ],
+   [
+    "IDN",
+    0.6
+   ],
+   [
+    "IND",
+    0.3
+   ],
+   [
+    "ITA",
+    0.2
+   ]
+  ]
+ },
+ "tools": {
+  "world": 167.4,
+  "sold": [
+   [
+    "JPN",
+    32.1
+   ],
+   [
+    "SGP",
+    31.0
+   ],
+   [
+    "NLD",
+    29.4
+   ],
+   [
+    "USA",
+    23.1
+   ],
+   [
+    "MYS",
+    10.3
+   ],
+   [
+    "KOR",
+    8.7
+   ],
+   [
+    "HKG",
+    7.0
+   ],
+   [
+    "TWN",
+    6.1
+   ],
+   [
+    "CHN",
+    5.8
+   ],
+   [
+    "DEU",
+    5.4
+   ],
+   [
+    "AUT",
+    2.3
+   ],
+   [
+    "ISR",
+    1.1
+   ]
+  ],
+  "bought": [
+   [
+    "CHN",
+    51.6
+   ],
+   [
+    "TWN",
+    35.2
+   ],
+   [
+    "KOR",
+    25.0
+   ],
+   [
+    "USA",
+    13.7
+   ],
+   [
+    "SGP",
+    12.7
+   ],
+   [
+    "NLD",
+    8.4
+   ],
+   [
+    "JPN",
+    8.4
+   ],
+   [
+    "MYS",
+    5.2
+   ],
+   [
+    "HKG",
+    4.4
+   ],
+   [
+    "DEU",
+    2.2
+   ]
+  ],
+  "top4_share": 69.1,
+  "pairs": [
+   [
+    "NLD",
+    "CHN",
+    8.69
+   ],
+   [
+    "NLD",
+    "TWN",
+    7.19
+   ],
+   [
+    "NLD",
+    "KOR",
+    7.06
+   ],
+   [
+    "NLD",
+    "FAB",
+    2.78
+   ],
+   [
+    "NLD",
+    "JPN",
+    1.02
+   ],
+   [
+    "NLD",
+    "SGP",
+    0.53
+   ],
+   [
+    "JPN",
+    "CHN",
+    12.8
+   ],
+   [
+    "JPN",
+    "TWN",
+    7.42
+   ],
+   [
+    "JPN",
+    "KOR",
+    4.77
+   ],
+   [
+    "JPN",
+    "FAB",
+    3.07
+   ],
+   [
+    "JPN",
+    "SGP",
+    1.31
+   ],
+   [
+    "JPN",
+    "MYS",
+    0.63
+   ],
+   [
+    "USA",
+    "TWN",
+    4.84
+   ],
+   [
+    "USA",
+    "KOR",
+    4.18
+   ],
+   [
+    "USA",
+    "CHN",
+    2.28
+   ],
+   [
+    "USA",
+    "SGP",
+    1.81
+   ],
+   [
+    "USA",
+    "NLD",
+    1.7
+   ],
+   [
+    "USA",
+    "JPN",
+    1.5
+   ],
+   [
+    "USA",
+    "MYS",
+    1.07
+   ]
+  ],
+  "mat": [
+   [
+    "JPN",
+    "TWN",
+    1.79
+   ],
+   [
+    "JPN",
+    "CHN",
+    0.76
+   ],
+   [
+    "JPN",
+    "KOR",
+    0.66
+   ],
+   [
+    "JPN",
+    "FAB",
+    0.56
+   ],
+   [
+    "JPN",
+    "SGP",
+    0.32
+   ],
+   [
+    "JPN",
+    "DEU",
+    0.2
+   ],
+   [
+    "KOR",
+    "CHN",
+    1.91
+   ],
+   [
+    "KOR",
+    "FAB",
+    0.25
+   ],
+   [
+    "KOR",
+    "TWN",
+    0.11
+   ]
+  ]
+ },
+ "chips": {
+  "tot": 476.8,
+  "to_cn": 228.1,
+  "china_share": 48,
+  "flows": [
+   [
+    "TWN",
+    "CHN",
+    152.5
+   ],
+   [
+    "TWN",
+    "SGP",
+    54.3
+   ],
+   [
+    "TWN",
+    "KOR",
+    24.3
+   ],
+   [
+    "TWN",
+    "MYS",
+    19.4
+   ],
+   [
+    "TWN",
+    "JPN",
+    14.5
+   ],
+   [
+    "TWN",
+    "PLAT",
+    13.0
+   ],
+   [
+    "TWN",
+    "MEX",
+    6.4
+   ],
+   [
+    "KOR",
+    "CHN",
+    63.2
+   ],
+   [
+    "KOR",
+    "TWN",
+    34.8
+   ],
+   [
+    "KOR",
+    "VNM",
+    22.2
+   ],
+   [
+    "KOR",
+    "SGP",
+    5.2
+   ],
+   [
+    "KOR",
+    "MYS",
+    4.8
+   ],
+   [
+    "KOR",
+    "PHL",
+    2.7
+   ],
+   [
+    "KOR",
+    "PLAT",
+    1.9
+   ],
+   [
+    "JPN",
+    "CHN",
+    12.4
+   ],
+   [
+    "JPN",
+    "TWN",
+    9.6
+   ],
+   [
+    "JPN",
+    "KOR",
+    3.7
+   ],
+   [
+    "JPN",
+    "VNM",
+    2.9
+   ],
+   [
+    "JPN",
+    "MYS",
+    1.8
+   ],
+   [
+    "JPN",
+    "THA",
+    1.4
+   ],
+   [
+    "JPN",
+    "PLAT",
+    1.2
+   ],
+   [
+    "MYS",
+    "PLAT",
+    10.7
+   ],
+   [
+    "MYS",
+    "MEX",
+    7.1
+   ],
+   [
+    "ISR",
+    "PLAT",
+    4.4
+   ],
+   [
+    "CRI",
+    "PLAT",
+    2.4
+   ]
+  ]
+ },
+ "km_veldhoven_hsinchu": 9475,
+ "episodes": {
+  "icc": {
+   "t": "The court",
+   "h": "A court in The Hague, cut off",
+   "when": "2025",
+   "sum": "Sanctions turn the stack against an institution in The Hague. A court that depends on US email, payment cards and software can be cut off by an order in Washington, and the way out runs through European providers.",
+   "steps": [
+    {
+     "date": "6 February 2025",
+     "title": "Sanctions on a court",
+     "text": "An executive order authorises sanctions on the International Criminal Court and designates its chief prosecutor, Karim Khan. Judges and deputy prosecutors follow in June and August.",
+     "src": "Executive Order 14203; OFAC (Jun and Aug 2025)"
+    },
+    {
+     "date": "2025",
+     "title": "Every US firm must comply",
+     "text": "Sanctions bar US people and companies from providing services to those designated. Every US platform, card network and cloud provider is bound.",
+     "src": "OFAC"
+    },
+    {
+     "date": "May 2025",
+     "title": "The email goes dark",
+     "text": "Microsoft disables the chief prosecutor’s email account, the AP reports. Microsoft says it never stopped or suspended its services to the court.",
+     "src": "AP, May 2025; Microsoft"
+    },
+    {
+     "date": "May 2025",
+     "title": "The court is hit",
+     "text": "The court’s own work runs on Microsoft. With its prosecutor cut off, his email moves to Proton, a Swiss provider.",
+     "src": "AP, May 2025"
+    },
+    {
+     "date": "2025",
+     "title": "Cards and accounts",
+     "text": "US payment networks and platforms close the accounts of sanctioned officials.",
+     "src": "Le Monde, Nov 2025"
+    },
+    {
+     "date": "August 2025 onwards",
+     "title": "A judge, digitally erased",
+     "text": "The French judge Nicolas Guillou, sanctioned in August, loses his Visa, Mastercard and Amex cards and his Amazon, Airbnb and PayPal accounts; Expedia cancels hotel bookings, even in France.",
+     "src": "Le Monde, Nov 2025"
+    },
+    {
+     "date": "10 June 2025",
+     "title": "“I cannot guarantee it”",
+     "text": "Asked under oath by a French Senate inquiry whether French data could be handed to US authorities, Microsoft France’s director of public and legal affairs says he cannot guarantee it would not be. US law, including the CLOUD Act, reaches data US firms hold abroad.",
+     "src": "French Senate inquiry, 10 Jun 2025"
+    },
+    {
+     "date": "October 2025",
+     "title": "The court moves out",
+     "text": "The ICC plans to replace Microsoft Office with openDesk, an open-source suite from Germany’s public centre for digital sovereignty, ZenDiS.",
+     "src": "Handelsblatt; Euractiv, Oct 2025"
+    }
+   ]
+  },
+  "nexperia": {
+   "t": "Nexperia",
+   "h": "The Dutch squeeze: ASML and Nexperia",
+   "when": "2023–2025",
+   "sum": "The Netherlands holds two chokepoints of its own: ASML’s machines and Nexperia’s basic chips. In both cases the decisive rules were written in Washington, the Dutch state carried them out, and China retaliated against the Netherlands. When Washington and Beijing struck a deal, the rules were paused over The Hague’s head.",
+   "steps": [
+    {
+     "date": "2023–2024",
+     "title": "The precedent: ASML",
+     "text": "After talks with Washington, the Netherlands has required export licences for ASML’s advanced chip machines to China since 2023 and widened them in 2024; the US also restricted servicing of some machines already in China. China still bought $8.7bn of Dutch chip tools in 2025.",
+     "src": "Dutch export rules (Sep 2023, Sep 2024); Reuters (ASML CEO on servicing, 2024); UN Comtrade 2025"
+    },
+    {
+     "date": "December 2024",
+     "title": "The owner is blacklisted",
+     "text": "The US put Wingtech, Nexperia’s Chinese owner, on its entity list. Nexperia itself, a Dutch company, was not listed.",
+     "src": "US Commerce Department, Dec 2024"
+    },
+    {
+     "date": "12 June 2025",
+     "title": "Washington’s condition",
+     "text": "US officials told the Dutch government it was “almost certain” that Nexperia’s Chinese chief executive would have to be replaced, or the firm could lose access to the US market, according to meeting minutes quoted by the Dutch court.",
+     "src": "Enterprise Chamber ruling, via DutchNews and Bloomberg, Oct 2025"
+    },
+    {
+     "date": "29 September 2025",
+     "title": "The 50% rule",
+     "text": "Washington extended its export controls to every company at least 50% owned by a blacklisted firm. Nexperia, wholly owned by Wingtech, was caught overnight.",
+     "src": "US Commerce Department; SCMP timeline, Nov 2025"
+    },
+    {
+     "date": "30 Sep – 7 Oct 2025",
+     "title": "The Dutch state takes control",
+     "text": "The economy ministry invoked the Goods Availability Act, a 1952 law, to stop Nexperia moving assets without permission. The Enterprise Chamber in Amsterdam suspended the chief executive and put Wingtech’s shares under an administrator.",
+     "src": "Dutch Ministry of Economic Affairs; Enterprise Chamber, Oct 2025"
+    },
+    {
+     "date": "4 October 2025",
+     "title": "Beijing hits back",
+     "text": "China banned exports from Nexperia’s Chinese unit, which makes about 70% of the company’s output. The unit declared itself independent of the Dutch head office.",
+     "src": "SCMP timeline, Nov 2025"
+    },
+    {
+     "date": "October–November 2025",
+     "title": "Car plants run short",
+     "text": "European carmakers and suppliers, Volkswagen and ZF among them, warned of shortages of the basic chips Nexperia makes and worked to find substitutes.",
+     "src": "SCMP timeline, Nov 2025"
+    },
+    {
+     "date": "30 Oct – 19 Nov 2025",
+     "title": "A deal over The Hague’s head",
+     "text": "After Trump and Xi met in Busan, Washington suspended the 50% rule for a year from 10 November and Beijing granted export exemptions. On 19 November the Netherlands suspended its order “as a show of goodwill”.",
+     "src": "SCMP timeline, Nov 2025"
+    }
+   ]
+  },
+  "huawei": {
+   "t": "Huawei",
+   "h": "Huawei: the whole stack, withdrawn",
+   "when": "2019–2023",
+   "sum": "Huawei shows what happens when a firm is cut off from every layer at once: the operating system, the chip designs and the factories that make them. The world’s largest phone seller fell to sixth within six months. It also shows the limit: China rebuilt the layers it could.",
+   "steps": [
+    {
+     "date": "16 May 2019",
+     "title": "Entity list",
+     "text": "The US put Huawei on its entity list: no US technology without a licence.",
+     "src": "US Commerce Department, May 2019"
+    },
+    {
+     "date": "19 May 2019",
+     "title": "Android without Google",
+     "text": "Google suspended Huawei’s licence for Google Mobile Services. Huawei could still use open-source Android, but new models lost the Play Store, Gmail and Maps.",
+     "src": "Reuters, May 2019"
+    },
+    {
+     "date": "2019–2020",
+     "title": "Phones without apps",
+     "text": "Outside China, new Huawei phones shipped without Google’s apps, and buyers abroad turned away.",
+     "src": "Counterpoint; CNBC"
+    },
+    {
+     "date": "May and August 2020",
+     "title": "The chip rule",
+     "text": "Washington extended its rules to foreign-made chips produced with US tools or software. TSMC, which made Huawei’s Kirin processors, stopped shipping to Huawei from 15 September 2020.",
+     "src": "US Commerce Department rules, May and Aug 2020; Reuters"
+    },
+    {
+     "date": "Q2 → Q4 2020",
+     "title": "From first to sixth",
+     "text": "Huawei could no longer have its own chip designs made. From the world’s largest smartphone seller in the second quarter of 2020, it fell to sixth in the fourth, with shipments down 41%.",
+     "src": "Counterpoint, via CNBC, Jan 2021"
+    },
+    {
+     "date": "November 2020",
+     "title": "Selling a brand to survive",
+     "text": "Huawei sold its budget phone brand Honor.",
+     "src": "CNBC, Jan 2021"
+    },
+    {
+     "date": "August 2023",
+     "title": "Building around the stack",
+     "text": "Huawei’s Mate 60 phone launched with a 7-nanometre chip made by China’s SMIC, running Huawei’s own HarmonyOS. Being cut off slowed Huawei, and pushed China to build the missing layers itself.",
+     "src": "TechInsights teardown, Sep 2023"
+    }
+   ]
+  }
+ }
+}
