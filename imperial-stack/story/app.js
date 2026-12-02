@@ -857,7 +857,7 @@ const ILLS = {
 const safe = (f, d) => { try { const v = f(); return v || d; } catch (e) { return d; } };
 const EVS = {
   ukr: { ll: 'KYIV', date: `${EP.ukr.when} · Ukraine`, title: EP.ukr.h, text: `${EP.ukr.sum} ${EP.ukr.pltr}`, src: `${EP.ukr.src}. From this site’s case file.` },
-  icc: { ll: 'HAGUE', date: '6 Feb 2025 · The Hague', title: EP.icc.h, text: `${EP.icc.steps[0].text.split('. ')[0]}. By December 2025, AP reported, his banks had closed his accounts and his US visa was revoked; a sanctioned judge lost her credit cards and her smart speaker stopped answering. In May 2025, ${EP.icc.steps[2].text}`, src: `${EP.icc.steps[0].src}; AP, 12 Dec 2025; ${EP.icc.steps[2].src}. From this site’s case file, with SJ-7’s addition (draft).` },   /* SJ-7 A1 */
+  icc: { ll: 'HAGUE', date: '6 Feb 2025 · The Hague', title: EP.icc.h, text: `${EP.icc.steps[0].text.split('. ')[0]}. By December 2025, AP reported, his banks had closed his accounts and his US visa was revoked; a sanctioned judge lost her credit cards and her smart speaker stopped answering. In May 2025, ${EP.icc.steps[2].text}`, src: `${EP.icc.steps[0].src}; AP, 12 Dec 2025; ${EP.icc.steps[2].src}. From this site’s case file, with the AP’s report of 12 Dec 2025 added.` },   /* SJ-7 A1 */
   nexperia: { ll: 'HAGUE', date: `${EP.nexperia.when} · The Hague`, title: EP.nexperia.h, text: safe(() => EP.nexperia.sum.split('. ').slice(1).join('. '), EP.nexperia.sum), src: 'From this site’s case file: eight steps, each with its source.' },
   huawei: { ll: 'SHEN', date: `${EP.huawei.steps[0].date} · Shenzhen`, title: EP.huawei.h, text: safe(() => `${EP.huawei.steps[0].text} ${EP.huawei.steps[4].text.split('. ')[1].replace(/\.$/, '')}. ${EP.huawei.sum.split('. ')[2]}`, EP.huawei.sum), src: safe(() => `${EP.huawei.steps[0].src}; ${EP.huawei.steps[4].src}. From this site’s case file.`, 'From this site’s case file.') },
   /* SJ-7 (R3): Russia's reserves (38b) and Tether in Kenya (42b), from the site's own case files (scripts/cases-r3.py) */
@@ -865,6 +865,10 @@ const EVS = {
   kenya: { ll: 'NBOC', date: `${EP.kenya.when} · Nairobi`, title: EP.kenya.h, text: EP.kenya.sum, src: `${EP.kenya.steps.map(q => q.src).slice(0, 4).join('; ')}. From this site’s case file.` },
 };
 let detour = false, EVC = null, evOn = null;
+/* SJ-10 (Elias, 2 Dec: on a phone the case card ran under Max's box, its buttons hidden): on a phone the card keeps to the room above the
+   device; what does not fit scrolls inside the card, and the row with “Open the case” and “Back to the tour” stays pinned to its foot */
+function evFit(el) { if (!el) return; if (!PH) { el.style.maxHeight = ''; return; } const b = $('box').getBoundingClientRect(), top = el.getBoundingClientRect().top || 60; el.style.maxHeight = Math.max(180, Math.round((b.top > 0 ? b.top : innerHeight) - top - 10)) + 'px'; }
+addEventListener('resize', () => { if (evOn) { evFit(evOn.el); RECT.ev = evOn.el.getBoundingClientRect(); } });
 Object.entries(EVS).forEach(([id, e]) => { const d = document.createElement('article'); d.className = 'ev'; d.style.top = '92px'; d.style.left = '34px'; e.id = id;
   d.innerHTML = `<span class="date">${esc(e.date)}</span><span class="stamp">CASE FILE · DETOUR</span>${ILLS[id]}<h3>${esc(e.title)}</h3><p>${esc(e.text)}</p><p class="src">${esc(e.src)}</p><div class="row"><a class="door" href="${DOOR(id)}" target="_blank" rel="noopener">Open the case <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg></a><span class="mins">${FX.detours[id] ? FX.detours[id].min : 2} min</span><button class="ack" type="button">Back to the tour</button></div>`;
   d.querySelector('.ack').addEventListener('click', () => { less(); }); $('events').appendChild(d); e.el = d; });
@@ -891,14 +895,18 @@ let pageDone = false, viaBack = false, hold = null, casc = null, sil = null, cam
 const seenU = new Set(), RECT = { pn: null, ev: null }, CASES = new Set();
 const ever = k => KR >= KA(k);
 const typedNow = () => COL.typed && !ST.rm && ST.tin !== 'none';
-const RCPS = () => ST.pace === 'slow' ? 13 : ST.pace === 'brisk' ? 21 : 17;
+/* SJ-10 (Elias, 2 Dec: “the text … is going a little too rapidly … make the standard speed slower, if someone would be speaking at a normal
+   pace. So 30 maybe?”): the default types 30 letters a second and auto waits as if the line were read aloud at a speaking pace, about
+   15 letters (two and a half words) a second; SJ-6b's 40 is now “brisk” */
+const RCPS = () => (ST.pace === 'slow' ? 11 : ST.pace === 'calm' ? 13 : ST.pace === 'brisk' ? 21 : 15);
 /* SJ-6b: letters a second. The default is 40, a little faster than the old calm 30 (Elias, 1 Dec: “a bit faster than calm but not too much, like 40”) */
-const CPS = () => (ST.pace === 'slow' ? 20 : ST.pace === 'calm' ? 30 : 40) * SPD();
+const CPS = () => (ST.pace === 'slow' ? 20 : ST.pace === 'calm' ? 24 : ST.pace === 'brisk' ? 40 : 30) * SPD();
 /* SJ-6c · auto mode's speed (Elias, 1 Dec: “it should be adjustable though within the realms of normality”): four steps, remembered.
    It scales the letters and the waits of auto mode, never below what a brisk reader needs (21 letters a second, the bench's “brisk”): READMIN */
 /* SJ-8 (T2): 2× added (Elias: “There should also be a 2x speed option”). At 2× the floor is a skimming 30 letters a second, not the brisk
    reader's 21: whoever picks 2× is skimming, and said so. Flights shorten too, never below 0.75 of their length (camScale) */
-const SPEEDS = [.75, 1, 1.25, 1.5, 2], SPD = () => ST.auto ? ST.speed : 1, READCPS = () => SPD() >= 2 ? 30 : 21, READMIN = n => n / READCPS() * 1000;
+/* SJ-10: 0.5× added, and the speed now sets the pace with auto off too (the letters, a page's pause, the flights, the voice) */
+const SPEEDS = [.5, .75, 1, 1.25, 1.5, 2], SPD = () => ST.speed || 1, READCPS = () => SPD() >= 2 ? 30 : 21, READMIN = n => n / READCPS() * 1000;
 const holdAt = (ms, text, typedMs) => Math.max(ms / SPD(), READMIN(text.length) - (typedMs || 0));
 const MOREW = { ukr: 'Ukraine', icc: 'the court', nexperia: 'Nexperia', huawei: 'Huawei', russia: 'Russia’s reserves', kenya: 'Tether in Kenya' }, DETOUR = { '01.T3': 'ukr', '01.7': 'icc', '03.18': 'nexperia', '04.6': 'huawei', '07.5': 'russia', '08.7': 'kenya' };   /* SJ-7 (R3): two more detours */
 const snapEl = e => { if (!e) return; e.style.left = '0px'; e.style.top = '0px'; const r = e.getBoundingClientRect(), f = v => { const x = (v * DPR) % 1; return (x > .5 ? x - 1 : x) / DPR; }; e.style.left = (-f(r.left)) + 'px'; e.style.top = (-f(r.top)) + 'px'; };
@@ -1048,7 +1056,7 @@ function jumpTo(i, o = {}) { if (started && o.fly && !jumpTold && i > U + 1 && K
 function setPaused(p) { if (p === PAUSED) return; PAUSED = p; document.body.classList.toggle('paused', p); if (p) LINE.pause(); else LINE.resume(); $('pause').setAttribute('aria-pressed', String(p)); $('pause').title = p ? 'Go on (P)' : 'Pause (P)'; barKey = ''; }
 function setAuto(a) { ST.auto = a; document.body.classList.toggle('auto', a); $('auto').setAttribute('aria-pressed', String(a)); try { localStorage.setItem('sj-auto', a ? '1' : '0'); } catch (e) { /* no storage */ }
   if (a && started && pageDone && !hold && !viaBack && U < UL.length - 1 && !UL[U].silent && PG >= UL[U].pages.length - 1) setHold(1600, goNext, 'auto'); if (!a && hold && hold.kind === 'auto') { hold = null; nextB.classList.remove('holding'); } barKey = ''; }
-function setSpeed(v) { ST.speed = SPEEDS.includes(v) ? v : 1; const b = $('speed'); if (b) { b.querySelector('b').textContent = String(ST.speed).replace(/^0/, '0') + '×'; b.setAttribute('aria-label', `Auto speed: ${ST.speed}×. Press to change`); } try { localStorage.setItem('sj-speed', String(ST.speed)); } catch (e) { /* no storage */ } barKey = ''; }
+function setSpeed(v) { ST.speed = SPEEDS.includes(v) ? v : 1; const b = $('speed'); if (b) { b.querySelector('b').textContent = String(ST.speed).replace(/^0/, '0') + '×'; b.setAttribute('aria-label', `Speed: ${ST.speed}×. Press to choose`); } try { localStorage.setItem('sj-speed', String(ST.speed)); } catch (e) { /* no storage */ } barKey = ''; }
 function setText(t) { ST.text = t; document.body.dataset.text = t; $('tsize').setAttribute('aria-pressed', String(t === 'big')); try { localStorage.setItem('sj-text', t); } catch (e) { /* no storage */ } layoutBox(); }
 /* the detour: a case file from the site's own imperial arm */
 function openDetour() { const u = UL[U], c = u && u.choice; if (!c || u.silent) return; if (!pageDone) { hurry = true; LINE.finish(); } const id = DETOUR[c.id]; detour = true; EVC = EVS[id]; CASES.add(id); choices.hidden = true; dirty = true; requestAnimationFrame(measure); }
@@ -1349,7 +1357,7 @@ const DEV = (() => {
 const VO = (() => { let ids = new Set(), au = null, q = [], key = '', played = 0, made = 0;
   fetch('voiceover/manifest.json').then(r => r.ok ? r.json() : { ids: [] }).then(j => { ids = new Set(j.ids || []); }).catch(() => {});
   const stop = () => { q = []; if (au) { au.pause(); au.src = ''; au = null; } };
-  const next = () => { if (!q.length) { au = null; return; } const id = q.shift(); au = new Audio(`voiceover/${id}.mp3`); made++; au.playbackRate = ST.speed || 1; au.onended = next; au.onerror = next; au.play().then(() => { played++; }).catch(next); };
+  const next = () => { if (!q.length) { au = null; return; } const id = q.shift(); au = new Audio(`voiceover/${id}.mp3`); made++; au.preservesPitch = true; au.playbackRate = ST.speed || 1; au.onended = next; au.onerror = next; au.play().then(() => { played++; }).catch(next); };
   return {
     has: () => ids.size > 0, playing: () => !!au && !au.paused,
     tick() { if (!ids.size || !started) return; const u = UL[U]; if (!u || u.silent || !u.pages) { if (key) { key = ''; stop(); } return; }
@@ -1622,6 +1630,31 @@ const FS = (() => {
   return { enter, exit, is, can };
 })();
 window.__fs = () => ({ can: FS.can(), on: FS.is() });
+/* ===== 49f-speed.js ===== */
+/* ---------- SJ-10 · the speed control (Elias, 2 Dec: “not just … speed up but also slow down (0,75 x or 0,5x)”, and the voice-over
+   adjustable in speed). One control for the story's whole pace, whether auto is on or not: the letters, the pauses auto waits, the flights
+   (never below 0.75 of their length, never above 1.15), and the voice's playback rate when recorded voices exist (pitch kept). Six fixed
+   steps, as players and podcast apps offer them (0.5× to 2×): a press opens a small menu above the key with the six steps and the current
+   one lit; Shift+< and Shift+> step down and up from anywhere (as on YouTube). The choice is kept in the browser (sj-speed). ---------- */
+const SPM = (() => { const m = document.createElement('div'); m.id = 'spm'; m.hidden = true; m.setAttribute('role', 'radiogroup'); m.setAttribute('aria-label', 'Speed');
+  m.innerHTML = `<b class="spm-h">Speed</b><span class="spm-r">${SPEEDS.map(v => `<button type="button" role="radio" data-v="${v}" aria-checked="false">${v}×</button>`).join('')}</span><small class="spm-n">Letters, pauses, flights and voice</small>`;
+  document.body.appendChild(m);
+  const place = () => { const r = $('speed').getBoundingClientRect(), w = m.offsetWidth, h = m.offsetHeight; m.style.left = Math.round(clamp(r.right - w, 8, innerWidth - w - 8)) + 'px'; m.style.top = Math.round(r.top - h - 8 >= 8 ? r.top - h - 8 : r.bottom + 8) + 'px'; };
+  const sync = () => m.querySelectorAll('button').forEach(b => { const on = +b.dataset.v === ST.speed; b.setAttribute('aria-checked', String(on)); b.tabIndex = on ? 0 : -1; });
+  const open = o => { m.hidden = !o; $('speed').setAttribute('aria-expanded', String(o)); if (o) { sync(); place(); const c = m.querySelector('[aria-checked="true"]'); if (c) c.focus({ preventScroll: true }); } };
+  $('speed').setAttribute('aria-haspopup', 'true'); $('speed').setAttribute('aria-expanded', 'false');
+  $('speed').addEventListener('click', e => { e.stopPropagation(); open(m.hidden); });
+  m.addEventListener('click', e => { e.stopPropagation(); const b = e.target.closest('button[data-v]'); if (!b) return; setSpeed(+b.dataset.v); sync(); open(false); $('speed').focus({ preventScroll: true }); });
+  m.addEventListener('keydown', e => { const bs = [...m.querySelectorAll('button')], i = bs.indexOf(document.activeElement);
+    if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { e.preventDefault(); e.stopPropagation(); bs[Math.min(bs.length - 1, i + 1)].focus(); }
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { e.preventDefault(); e.stopPropagation(); bs[Math.max(0, i - 1)].focus(); }
+    else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); open(false); $('speed').focus({ preventScroll: true }); } });
+  document.addEventListener('click', e => { if (!m.hidden && !m.contains(e.target)) open(false); });
+  addEventListener('resize', () => { if (!m.hidden) place(); });
+  addEventListener('keydown', e => { if (e.metaKey || e.ctrlKey || e.altKey) return; const t = e.target; if (t && t.matches && t.matches('input, textarea, select')) return;
+    if (e.key === '<' || e.key === '>') { const i = SPEEDS.indexOf(ST.speed), j = clamp(i + (e.key === '>' ? 1 : -1), 0, SPEEDS.length - 1); if (j !== i) setSpeed(SPEEDS[j]); sync(); e.preventDefault(); } });
+  return { open, sync, on: () => !m.hidden };
+})();
 /* ===== 50-net.js ===== */
 /* ---------- the overlay: the trail, the head, the net, the column, the corners ---------- */
 /* the net over Europe (a drawing; its note says so). Polished: every spoke regular, every ring sagging a little between two spokes
@@ -2257,7 +2290,7 @@ function setPose(y, now) {
     if (vis !== t.on) { t.on = vis; t.el.classList.toggle('on', vis); FR.mark('label'); } if (t.flagAt) { const f = on(t.flagAt); if (f !== t.flagOn) { t.flagOn = f; t.el.classList.toggle('flag', f); } } }
   /* a narrow screen: two labels never lie on each other; the one that came last stays */
   if (crowd) { crowd.sort((a, b) => b[0].t0 - a[0].t0); const kept = []; for (const c of crowd) { const hit = kept.some(k => c[1] < k[1] + k[3] + 4 && c[1] + c[3] > k[1] - 4 && c[2] < k[2] + k[4] + 4 && c[2] + c[4] > k[2] - 4); if (!hit) kept.push(c); if (hit !== !!c[0].cov) { c[0].cov = hit; c[0].el.classList.toggle('cov', hit); } } }
-  { const want = detour ? EVC : null; if (want !== evOn) { if (evOn) evOn.el.classList.remove('on'); if (want) want.el.classList.add('on'); evOn = want; document.body.classList.toggle('det', !!want); RECT.ev = want ? want.el.getBoundingClientRect() : null; } }
+  { const want = detour ? EVC : null; if (want !== evOn) { if (evOn) evOn.el.classList.remove('on'); document.body.classList.toggle('det', !!want); if (want) { evFit(want.el); want.el.classList.add('on'); } evOn = want; RECT.ev = want ? want.el.getBoundingClientRect() : null; } }
 }
 function frame(now) {
   requestAnimationFrame(frame); LOOP.n++; const t0w = performance.now(); FR.begin(now);   /* SJ-9 (P5): the frame recorder */
@@ -2292,7 +2325,7 @@ nextB.addEventListener('click', onward); backB.addEventListener('click', backwar
 /* SJ-6b (bug 3): after a pointer press, the device's buttons give back their focus. Before, a clicked button kept the keyboard focus, so the
    next Space or Enter pressed that button again (after a click on Back, Space went back once more instead of on) */
 $('box').addEventListener('pointerup', e => { const b = e.target.closest && e.target.closest('#bar button, #ctl button, #dtabs button'); if (b && e.pointerType) setTimeout(() => { if (document.activeElement === b) b.blur(); }, 0); });
-$('pause').addEventListener('click', () => { if (started) setPaused(!PAUSED); }); $('auto').addEventListener('click', () => setAuto(!ST.auto)); $('speed').addEventListener('click', () => setSpeed(SPEEDS[(SPEEDS.indexOf(ST.speed) + 1) % SPEEDS.length])); $('tsize').addEventListener('click', () => setText(ST.text === 'big' ? 'reg' : 'big'));
+$('pause').addEventListener('click', () => { if (started) setPaused(!PAUSED); }); $('auto').addEventListener('click', () => setAuto(!ST.auto)); $('tsize').addEventListener('click', () => setText(ST.text === 'big' ? 'reg' : 'big'));
 $('says').addEventListener('click', e => { if (e.target.closest('button') || e.target.closest('dfn') || e.target.closest('a')) return; onward(); });   /* as in a game: a click on the text moves on too */
 const inSide = t => t && t.closest && (t.closest('.pop') || t.closest('#lab') || t.closest('#idea') || t.closest('.ev') || t.closest('.bub') || t.closest('#start') || t.closest('.paper') || t.closest('#tip') || t.closest('#notes') || t.closest('#paxp'));
 addEventListener('keydown', e => { if (e.key === 'Escape') { if (tipOpen()) hideTip(); else if (popOpen) closePops(); else if (!$('lab').hidden) { $('lab').hidden = true; $('lab-btn').setAttribute('aria-expanded', 'false'); } else less(); return; }
@@ -2471,7 +2504,7 @@ window.__fr = { start: () => FR.start(), stop: () => FR.stop(), sum: a => FR.sum
 /* ===== 82-lab.js ===== */
 /* ---------- bench settings (the artifact cannot take an address with options, so they live on the page). Not part of the design. ---------- */
 const LAB = [
-  ['pace', 'The pace', [['std', '40 letters a second, a breath between words; read at 17 a second (this round)'], ['calm', 'Calm: 30 a second (SJ-6)'], ['brisk', 'Brisk: 40, no breath; read at 21'], ['slow', 'Slow: 20 a second; read at 13']]],
+  ['pace', 'The pace at 1× (SJ-10: 30 letters a second, Elias’s choice)', [['std', '30 letters a second, a breath between words; auto waits at a speaking pace, 15 a second (default)'], ['calm', 'Calm: 24 a second; waits at 13'], ['brisk', 'Brisk: 40, no breath; waits at 21 (SJ-6b to SJ-9’s default)'], ['slow', 'Slow: 20 a second; waits at 11']]],
   ['tin', 'How Max’s letters come in', [['glow', 'Typed: a letter flares, then cools'], ['typed', 'Typed, plain'], ['none', 'Not typed: the passage fades in']]],
   ['cam', 'Camera feel (SJ-8; SJ-9: Livelier is the default, Elias’s choice): how the globe flies between places', [['calm', 'Calmer: longer, gentler flights'], ['default', 'Standard: quick take-off, long landing'], ['lively', 'Livelier: shorter, brisker flights (default)']]],
   ['text', 'Letter size', [['reg', 'Regular'], ['big', 'Larger (the A+ button)']]],
