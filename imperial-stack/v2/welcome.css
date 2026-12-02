@@ -111,6 +111,7 @@
 #isx-root .wl-tb.wl-sb { border-color: rgba(255, 210, 122, .55); color: #ffe6b0; }
 #isx-root .wl-tb.wl-sb:hover { border-color: #ffd27a; color: #fff; }
 #isx-root .wl-tb.wl-sb + .b4mis { margin-left: 8px; }
+@media (max-width: 1439px) { #isx-root .wl-tb.wl-sb { width: auto; padding: 0 10px 0 8px; } #isx-root .wl-tb.wl-sb span { position: static; width: auto; height: auto; overflow: visible; clip: auto; } }   /* SJ-10: a fresh reader took the bare ▷ for “play”: the word stays */
 #isx-root .wl-story { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 22px auto 0; max-width: 420px; padding: 14px 22px 13px; border-radius: 16px;
   border: 1px solid #ffd27a; background: rgba(255, 210, 122, .1); color: #fff; text-decoration: none; transition: background .15s, box-shadow .15s; }
 #isx-root .wl-story:hover { background: rgba(255, 210, 122, .18); box-shadow: 0 0 22px rgba(255, 210, 122, .22); }

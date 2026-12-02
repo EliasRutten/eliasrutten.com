@@ -866,11 +866,11 @@ const EVS = {
 };
 let detour = false, EVC = null, evOn = null;
 /* SJ-10 (Elias, 2 Dec: on a phone the case card ran under Max's box, its buttons hidden): on a phone the card keeps to the room above the
-   device; what does not fit scrolls inside the card, and the row with “Open the case” and “Back to the tour” stays pinned to its foot */
+   device; what does not fit scrolls inside the card, and the row with “Open the case” and “Back to the story” stays pinned to its foot */
 function evFit(el) { if (!el) return; if (!PH) { el.style.maxHeight = ''; return; } const b = $('box').getBoundingClientRect(), top = el.getBoundingClientRect().top || 60; el.style.maxHeight = Math.max(180, Math.round((b.top > 0 ? b.top : innerHeight) - top - 10)) + 'px'; }
 addEventListener('resize', () => { if (evOn) { evFit(evOn.el); RECT.ev = evOn.el.getBoundingClientRect(); } });
 Object.entries(EVS).forEach(([id, e]) => { const d = document.createElement('article'); d.className = 'ev'; d.style.top = '92px'; d.style.left = '34px'; e.id = id;
-  d.innerHTML = `<span class="date">${esc(e.date)}</span><span class="stamp">CASE FILE · DETOUR</span>${ILLS[id]}<h3>${esc(e.title)}</h3><p>${esc(e.text)}</p><p class="src">${esc(e.src)}</p><div class="row"><a class="door" href="${DOOR(id)}" target="_blank" rel="noopener">Open the case <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg></a><span class="mins">${FX.detours[id] ? FX.detours[id].min : 2} min</span><button class="ack" type="button">Back to the tour</button></div>`;
+  d.innerHTML = `<span class="date">${esc(e.date)}</span><span class="stamp">CASE FILE · DETOUR</span>${ILLS[id]}<h3>${esc(e.title)}</h3><p>${esc(e.text)}</p><p class="src">${esc(e.src)}</p><div class="row"><a class="door" href="${DOOR(id)}" target="_blank" rel="noopener">Open the case <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg></a><span class="mins">${FX.detours[id] ? FX.detours[id].min : 2} min</span><button class="ack" type="button">Back to the story</button></div>`;
   d.querySelector('.ack').addEventListener('click', () => { less(); }); $('events').appendChild(d); e.el = d; });
 /* the note about the net: one line at rest, the whole note on hover, a click or the Down key (context first, more behind a click) */
 const NOTE_NET = (() => { const d = document.createElement('button'); d.type = 'button'; d.className = 'note chip'; d.id = 'netnote'; d.setAttribute('aria-expanded', 'false');
@@ -2410,12 +2410,12 @@ async function layers() {
    pull-back (I2). It fails if the camera does not follow the story, if either move does not happen, or if the picture loop stops.
    It also says what could make the globe stand still on purpose (reduced motion, a hidden tab, pause) so a pasted line says why. */
 async function motion() {
-  const out = $('chk-out'); out.textContent = 'Checking the globe’s motion: the dive to the front and the pull-back, about 30 seconds. Leave this tab open.'; $('lab').hidden = true;
+  const out = $('chk-out'); out.textContent = 'Checking the globe’s motion: the dive to the front and the pull-back, about 45 seconds. Leave this tab open.'; $('lab').hidden = true;
   const wasAuto = ST.auto; if (wasAuto) setAuto(false); if (PAUSED) setPaused(false); if (!started) begin(ST.skin); await sleep(300);
   const env = { mq: matchMedia('(prefers-reduced-motion: reduce)').matches, hid: 0, paused: 0 }, S = [], cam0 = () => globe.pointOfView();
   jumpTo(uIx('2')); await sleep(900); const L0 = LOOP.n, G0 = globe.renderer().info.render.frame, t0 = performance.now(); { const v = cam0(); S.push({ t: 0, u: '2', lat: v.lat, lng: v.lng, alt: v.altitude, wl: PS.lat, wn: PS.lng, wa: PS.alt }); } enterUnit(uIx('I1'));
   let pressed = '';
-  while (performance.now() - t0 < 32000) { await sleep(100); if (document.hidden) env.hid++; if (PAUSED) env.paused++;
+  while (performance.now() - t0 < 60000) {   /* SJ-10: 60 s (was 32): at 30 letters a second the pull-back comes later; the check still stops at scene 4 */ await sleep(100); if (document.hidden) env.hid++; if (PAUSED) env.paused++;
     const v = cam0(), u = UL[U] ? UL[U].u : ''; S.push({ t: performance.now() - t0, u, lat: v.lat, lng: v.lng, alt: v.altitude, wl: PS ? PS.lat : 0, wn: PS ? PS.lng : 0, wa: PS ? PS.alt : 0 });
     if (['I1', '3', '3b', '3c', 'I2'].includes(u) && pageDone && shownKey && !outing && !hold && !tw && pressed !== u) { pressed = u; await sleep(500); if (UL[U].u === u) onward(); }   /* a unit stands whole and waits: go on, as a reader would */
     if (u === '4' || u === '4b') break; }

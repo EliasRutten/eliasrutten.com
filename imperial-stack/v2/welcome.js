@@ -45,7 +45,7 @@
     go: 'Show me around', skip: 'Skip to the map', off: 'Don’t show this again',
     fn: 'Work in progress: small mistakes and bugs may still be there, but the general thesis holds.',
     /* SJ-10 (drafts): the door to the story (imperial-stack/story/), and what it says once the story has been finished in this browser */
-    st: 'Take the story', stS: 'The same loop, told as a story by the man who collects the rent. About 20 minutes.', stA: 'Take the story again', stD: 'You finished it as {title}.'
+    st: 'Take the story', stS: 'The same loop, told as a story by Max Moat, the man who collects the rent. About 20 minutes.', stA: 'Take the story again', stD: 'You finished it as {title}.'
   };
   /* SJ-10 (T12 P5): the story's hand-over key, written at its end: { title, view, finished, earned, of } */
   function storyDone() { try { var v = JSON.parse(localStorage.getItem('imperial-stack:story') || 'null'); return v && v.finished && v.title ? v : null; } catch (e) { return null; } }
