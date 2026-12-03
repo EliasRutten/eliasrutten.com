@@ -7,8 +7,8 @@ Rules: HANDOFF.md §6. Change only your own rows; one small commit per change (`
 | ID | Owner | Status | Branch | Head | PR | Note |
 |---|---|---|---|---|---|---|
 | G3 | Claude | review | `claude/suite-base` | 94945fe | – | Done by Claude (3 lines; faster than briefing Gemini). Syntax checked; the suite itself not run. Merge before SK-1 on “land it”. |
-| G1 | Claude | queued (after SK-1) | `gemini/home-mobile` | – | – | Homepage only. |
-| G2 | Claude | queued (after SK-1) | `gemini/home-images` | – | – | Homepage only. |
+| G1 | Claude | parked | `gemini/home-mobile` | – | – | Only if Elias reports a real problem. |
+| G2 | Claude | parked | `gemini/home-images` | – | – | Only if Elias reports a real problem. |
 | G4 | Claude | queued (after SK-1) | `gemini/audit-meta` | – | – | Report only. |
 | G5 | Claude | queued (after SK-1) | `gemini/link-audit` | – | – | New tool only. |
 | SK-1 | Claude | queued | `wip/sk-1`, `wip/sk-1-site` | – | – | One skin for the Circuit and the story. Owns `imperial-stack/**`. Starts after G3 is merged or parked. |
