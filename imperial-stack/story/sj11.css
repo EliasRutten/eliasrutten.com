@@ -1,0 +1,144 @@
+/* SJ-11 · the last polish before the launch (3 Dec 2026). Loaded last; every rule here says which item of the handoff it answers. */
+
+/* ---------- F4: the Circuit's own pair of buttons. Copied rule for rule from imperial-stack/index.html (“the labelled pair under the map”,
+   .ctarow6 .cta6b, .cta6-th, .cta-cup, with #isx-root's dark text on the orange and b4.css's border on the coffee), so the two pages
+   show the same buttons; scripts/same-buttons.js compares them property by property. The second round's shared skin changes both. ---------- */
+@font-face { font-family: "Saira Condensed"; font-weight: 700; font-style: normal; font-display: swap; src: url(fonts/saira-condensed-700.woff2) format("woff2"); }   /* the Circuit's own file, as embedded in its page */
+.cta6b { line-height: 24px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 290px; max-width: 100%; height: 48px; border-radius: 12px; text-decoration: none; font-family: "Saira Condensed", "Arial Narrow", sans-serif; font-weight: 700; font-size: 16px; letter-spacing: .1em; text-transform: uppercase; transition: background .15s, border-color .15s, box-shadow .2s, translate .15s; }
+.cta6b:hover { translate: 0 -1px; }
+.cta6-th { border: 1px solid #ff6719; background: #ff6719; color: #1c0c03; width: auto; min-width: 290px; padding: 0 22px; }
+.cta6-th:hover { background: #ff7a38; border-color: #ff7a38; box-shadow: 0 0 18px rgba(255, 103, 25, .3); }
+.cta6-th .ssl { color: #1c0c03; }
+.cta-cup { border: 1px solid color-mix(in srgb, #ffd27a 45%, #2a3a4a); background: color-mix(in srgb, #ffdd00 7%, #0b131b); color: #ffe680; }
+.cta-cup:hover { color: #fff6c2; box-shadow: 0 0 18px rgba(255, 221, 0, .2); }
+.cta6b .cup { font-size: 17px; line-height: 1; }
+@media (max-width: 760px) { .cta6b { width: 100%; } }
+/* the start screen's row: undo the old small pills (final.css .sback a) */
+#start .sback { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 12px 0 0; }
+#start .sback a.cta6b { min-height: 0; padding: 0; border-radius: 12px; font: 700 16px/24px "Saira Condensed", "Arial Narrow", sans-serif; letter-spacing: .1em; text-transform: uppercase; box-shadow: none; }
+#start .sback a.cta6-th { padding: 0 22px; background: #ff6719; color: #1c0c03; }
+#start .sback a.cta6-th:hover { background: #ff7a38; box-shadow: 0 0 18px rgba(255, 103, 25, .3); }
+#start .sback a.cta-cup { background: color-mix(in srgb, #ffdd00 7%, #0b131b); color: #ffe680; box-shadow: none; }
+#start .sback a.cta-cup:hover { color: #fff6c2; box-shadow: 0 0 18px rgba(255, 221, 0, .2); }
+#start .sback a:focus-visible, #pwin a:focus-visible, #pwin button:focus-visible { outline: 2px solid #ffb547; outline-offset: 2px; }   /* the Circuit's focus ring */
+@media (max-width: 640px) { #start .sback a.cta6b { width: 100%; min-height: 0; } }
+
+/* ---------- F1: the start screen's window keeps everything it holds. The window is a column: kicker and heading, then one scroll room
+   (.sscroll) for the intro and the two collapsibles; it gives way first when the window is short, and what sits below it never moves. ---------- */
+@media (min-width: 641px) {
+  #start { max-height: calc(100% - 72px); }
+  #start > * { flex: none; }
+  #start > .swin { flex: 0 1 auto; min-height: 168px; overflow: hidden; }
+  .swin .sscroll { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin-right: -12px; padding-right: 12px; scrollbar-width: thin; scrollbar-color: #2c3d4d transparent; outline: none; }
+  .swin .sscroll.more { -webkit-mask-image: linear-gradient(#000 calc(100% - 22px), transparent); mask-image: linear-gradient(#000 calc(100% - 22px), transparent); }   /* more below: the room's foot fades */
+  .swin .smore { flex: none; }
+  .swin .smore > div { max-height: none; overflow: visible; padding-right: 0; }
+  /* a short window: tighter, the tip folded away, so the window keeps room for its text */
+}
+@media (min-width: 641px) and (max-height: 820px) {
+  #start .stitle { margin: 10px 0 8px; }
+  #start .sdesc { min-height: 0; margin-top: 8px; font-size: 14.5px; }
+  #start .sgo { margin-top: 6px; gap: 5px; }
+  #start .sskip { display: none; }
+  #start .sfoot { margin-top: 8px; font-size: 12.5px; }
+  #start .sbuilt { margin-top: 2px; }
+  #start .sback { margin-top: 8px; }
+  #start .slinks { margin-top: 5px; }
+  .swin { padding-top: 14px; }
+}
+@media (min-width: 641px) and (max-height: 700px) {
+  #start .stitle { display: none; }
+  #start .sbuilt { font-size: 11px; }
+}
+/* a very short window (a phone on its side): the start screen scrolls as a whole, as on a phone; nothing is squeezed */
+@media (min-width: 641px) and (max-height: 560px) {
+  #start { top: 44px; bottom: 0; transform: translateX(-50%); max-height: none; overflow-y: auto; justify-content: flex-start; padding-bottom: 12px; }
+  #start > .swin { min-height: 0; overflow: visible; }
+  .swin .sscroll { overflow: visible; }
+}
+
+/* ---------- F5: Story is the recommended way in: a small tag on its button, and its portrait ringed in the guide's light even when
+   another way is chosen. Analyst stays one press away, the same size. ---------- */
+.sbar button[data-w="story"] .sp { box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--act) 70%, transparent); }
+.sbar .srec { position: absolute; left: 50%; top: -9px; transform: translateX(-50%); padding: 2px 8px; border-radius: 999px; background: var(--act); color: #0b0d06; font: 700 10.5px/1.2 var(--lab); font-style: normal; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; pointer-events: none; box-shadow: 0 2px 8px rgba(0, 0, 0, .5); }
+.sbar { overflow: visible; margin-top: 8px; }
+@media (max-width: 640px) { .sbar .srec { top: -8px; padding: 1px 6px; } }
+
+/* ---------- F6 (a): “Support this map”, the sheet's end-cap, in the instruments' amber from the start, so it reads as support ---------- */
+#sheet .cap.supnow, .sheetpop .cap.supnow { width: 100%; border: 0; background: color-mix(in srgb, var(--capex) 10%, transparent); color: var(--capex); cursor: pointer; font: inherit; box-shadow: inset 0 0 0 var(--s1) color-mix(in srgb, var(--capex) 55%, transparent), inset 0 -2px 0 -.5px var(--capex); }
+#sheet .cap.supnow, .sheetpop .cap.supnow { justify-content: center; padding: 0 8px; }
+#sheet .cap.supnow b, .sheetpop .cap.supnow b { overflow: visible; letter-spacing: .06em; }
+.pop .sheetpop .cap.supnow b { font-size: 11px; }
+#sheet .cap.supnow:hover, .sheetpop .cap.supnow:hover, #sheet .cap.supnow:focus-visible, .sheetpop .cap.supnow:focus-visible { color: #ffd08a; background: color-mix(in srgb, var(--capex) 18%, transparent); box-shadow: inset 0 0 0 var(--s1) var(--capex), inset 0 -2px 0 -.5px var(--capex), 0 0 14px -6px var(--capex); }
+#titlelist .tsup .supnow { border: 0; padding: 4px 10px; border-radius: 999px; background: color-mix(in srgb, var(--capex) 12%, transparent); color: var(--capex); font: 600 10.5px/1.2 var(--lab); letter-spacing: .1em; text-transform: uppercase; cursor: pointer; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--capex) 50%, transparent); }
+
+/* ---------- F6 (c): the plea's window, inside the speaking box, on the plea's last page. The Circuit's two buttons (F4) and Share ---------- */
+#pwin { position: absolute; left: 0; right: 0; bottom: 6px; z-index: 3; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 14px; background: color-mix(in srgb, var(--glass, #080e16) 88%, transparent); box-shadow: inset 0 0 0 1px rgba(191, 224, 255, .14), 0 0 0 1px rgba(61, 142, 255, .22), 0 0 18px -4px rgba(61, 142, 255, .42); }
+#pwin[hidden] { display: none; }
+#pwin .pw-h { flex: 1 0 100%; margin: 0 0 -2px; font: 600 10.5px/1.2 var(--lab); letter-spacing: .14em; text-transform: uppercase; color: var(--gold, #ffd27a); }   /* the window says whose map it supports (a fresh reader: “who is he?”) */
+#pwin .cta6b { width: auto; min-width: 0; height: 40px; padding: 0 16px; flex: 0 1 auto; white-space: nowrap; cursor: pointer; }
+#pwin .cta6b .sm { display: none; }
+#pwin .pw-share { border: 1px solid #2a3a4a; background: #0f1922; color: #e4ebf1; }
+#pwin .pw-share:hover, #pwin .pw-share[aria-expanded="true"] { border-color: #8fa3b6; color: #fff; }
+#pwin .pw-share svg { flex: none; }
+#pshare { position: absolute; right: 8px; bottom: calc(100% + 8px); z-index: 4; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; width: min(380px, 100%); padding: 8px; border-radius: 14px; background: #0b131b; box-shadow: inset 0 0 0 1px #2a3a4a, 0 14px 36px rgba(0, 0, 0, .55); }
+#pshare[hidden] { display: none; }
+#pshare a, #pshare button { display: flex; align-items: center; justify-content: center; min-height: 36px; padding: 0 10px; border: 0; border-radius: 10px; background: rgba(255, 255, 255, .03); color: #e4ebf1; text-decoration: none; font: 600 12px/1.2 var(--lab); letter-spacing: .06em; cursor: pointer; white-space: nowrap; }
+#pshare a:hover, #pshare button:hover, #pshare a:focus-visible, #pshare button:focus-visible { background: rgba(255, 255, 255, .08); color: #fff; }
+#pwin.pwin { animation: pwin-in .42s cubic-bezier(.2, .8, .2, 1); }
+@keyframes pwin-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+body.rm #pwin.pwin, body.rm #pwin { animation: none; }
+@media (prefers-reduced-motion: reduce) { #pwin.pwin { animation: none; } }
+/* the box's narrow widths: the short labels */
+@container dm (max-width: 700px) { #pwin .cta6b .lg { display: none; } #pwin .cta6b .sm { display: inline; } #pwin .cta6b { padding: 0 12px; letter-spacing: .06em; } }
+@media (max-width: 640px) {
+  #pwin { bottom: 4px; padding: 6px; gap: 6px; flex-wrap: wrap; }
+  #pwin .pw-h { margin: 0 2px; }
+  #pwin .cta6b { flex: 1 1 0; min-width: 0; height: 44px; padding: 0 8px; font-size: 15px; letter-spacing: .04em; gap: 6px; }
+  #pwin .cta6b .lg { display: none; } #pwin .cta6b .sm { display: inline; }
+  #pshare { left: 0; right: 0; width: auto; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #pshare a, #pshare button { min-height: 44px; }
+}
+
+/* ---------- F2: what scripts/hit.js found over the size matrix ---------- */
+/* the ladder's title is never cut: up to two lines in the bar (her female titles and the longer ones of the second half) */
+@media (min-width: 641px) {
+  #ladder #lad-t { white-space: normal; overflow: visible; text-overflow: clip; max-width: 210px; line-height: 1.12; text-wrap: balance; }
+}
+@media (min-width: 641px) and (max-height: 700px) { #ladder #lad-t { max-width: 170px; } }
+/* a panel on the stage keeps above the device, whatever the window's height (the score's door ran under the device's tabs at 1280 × 632) */
+@media (min-width: 641px) {
+  #notes, #orderp, #scorep { max-height: calc(100vh - var(--devh, 0px) - 108px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #2c3d4d transparent; }
+}
+@media (min-width: 641px) and (max-height: 760px) {
+  #notes, #orderp, #scorep { top: 66px; padding: 10px 14px 10px; }
+  #notes, #orderp, #scorep { max-height: calc(100vh - var(--devh, 0px) - 78px); }
+  #scorep .hb { gap: 8px; } #scorep p { margin: 6px 0; font-size: 11px; }
+}
+/* the start screen's window and its column, centred so the column never runs past the window's foot (2560 × 1352 with both collapsibles
+   open: “Spotted a mistake?” ended 2 px below the window; the old -47% shift pushed a full-height column down by 3% of its height) */
+@media (min-width: 641px) and (min-height: 561px) { #start { top: calc(50% + 14px); transform: translate(-50%, -50%); } }
+/* phones: the start screen scrolls as a whole; nothing in its column is squeezed (the same cause as F1: the column shrank its children,
+   so the collapsibles' titles lay under the line below them) */
+@media (max-width: 640px) { #start > * { flex: none; } #start > .swin { overflow: visible; } }
+/* phones: the step strip can be swiped (it was clipped: #box>#steps had overflow hidden, so steps 08 to 10 could not be reached by hand) */
+@media (max-width: 640px) { #box > #steps { overflow-x: auto; overscroll-behavior-x: contain; touch-action: pan-x; } }
+/* narrow desktops: the arrival stamp's lines and the current step's name are never cut */
+@media (min-width: 641px) and (max-width: 1300px) { #stamp #st-b, #stamp #st-c { letter-spacing: 0; font-size: 10.5px; } #stamp { padding-left: 6px !important; padding-right: 5px !important; } }
+@media (min-width: 641px) { #dtabs .stp.cur { flex-shrink: 0; } #dtabs .stp.cur b { overflow: visible; text-overflow: clip; flex: none; } }
+/* the keynote's layer covers the whole stage; only its slide takes the pointer (at 1920 × 1080 the layer lay over “Support this map”
+   for scenes 13 to 16, so a click there went to the empty layer) */
+#keynote.on { pointer-events: none; } #keynote.on > * { pointer-events: auto; }
+/* the licence light's word is never cut (“LICENSEI” at 1366 × 680; “Under review” is longer still): tighter, and it may wrap */
+@media (min-width: 641px) and (max-height: 900px) { #lic { letter-spacing: .06em !important; gap: 5px !important; } #lic b { white-space: normal; line-height: 1.05; min-width: 0; } }
+/* a phone on its side: the story asks for it upright (the map has its own sideways layout) */
+#turn { display: none; }
+@media (max-height: 480px) and (orientation: landscape) and (max-width: 1000px) {
+  #turn { display: flex; position: fixed; inset: 0; z-index: 100; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 20px; text-align: center; background: rgba(5, 8, 13, .96); color: var(--ink, #e4ecf3); }
+  #turn svg { color: var(--gold, #ffd27a); }
+  #turn b { font: 600 15px/1.2 var(--lab); letter-spacing: .12em; text-transform: uppercase; }
+  #turn p { margin: 0; font: 400 14px/1.4 var(--txt); color: var(--ink2, #8295a3); }
+  #turn a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--gold, #ffd27a) 55%, transparent); color: var(--gold, #ffd27a); text-decoration: none; font: 600 12px/1 var(--lab); letter-spacing: .1em; text-transform: uppercase; }
+}
+/* the smallest phones (360 px): the status row's chips and controls tighten, so the gathered-points chip no longer lies on Auto */
+@media (max-width: 380px) { #dtabs #ctl button { padding-left: 4px !important; padding-right: 4px !important; min-width: 0 !important; } #dtabs .ro.q { padding: 0 5px 0 4px !important; gap: 3px !important; } #dtabs #ctl { gap: 0 !important; } }

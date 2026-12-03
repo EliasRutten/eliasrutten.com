@@ -77,7 +77,7 @@
    "de": ""
   },
   "foot": {
-   "en": "Every figure is dated and sourced, one click away.",
+   "en": "Every figure is dated and sourced and found within the dashboard.",
    "nl": "",
    "es": "",
    "fr": "",
@@ -85,8 +85,8 @@
   }
  },
  "words": {
-  "max": 2910,
-  "sg": 2632
+  "max": 2974,
+  "sg": 2666
  },
  "units": [
   {
@@ -138,13 +138,19 @@
     {
      "id": "SG.0a2",
      "text": {
-      "en": "The route runs in ten steps, and along the way we’ll collect ten insights into how the dollar system works.",
+      "en": "The route runs in ten steps. Each place where the rents are collected confers a title, the old feudal way; we’ll collect them as we go, starting with Countess of Palo Alto.",
       "nl": "",
       "es": "",
       "fr": "",
       "de": ""
      },
-     "dfn": [],
+     "dfn": [
+      [
+       50,
+       55,
+       "rents"
+      ]
+     ],
      "draft": "new"
     }
    ],
@@ -202,7 +208,7 @@
     {
      "id": "SG.0p2",
      "text": {
-      "en": "It looks complex. By the end you’ll be able to read it. The first insight is in my desk’s name.",
+      "en": "It looks complex. By the end you’ll be able to read it. We begin with what my desk is named after.",
       "nl": "",
       "es": "",
       "fr": "",
@@ -223,7 +229,7 @@
    "title": "Why “Moat”",
    "step": 1,
    "flag": false,
-   "on": "the camera closes in on Silicon Valley; at “a ring of water” a ring of light draws itself round it, the moat; at “rivals, regulators” three small labels stand outside the ring, held off. In Analyst: at “issuing money” a label at Washington (“the dollar · issued here”); at “monopolies” the same ring round Silicon Valley (SJ-8: the three labels now come in 0c, where she names them).",
+   "on": "the camera closes in on Silicon Valley; at “a ring of water” a ring of light draws itself round it, the moat; at “rivals, regulators” three small labels stand outside the ring, held off. In Analyst (SJ-11): at “oldest monopoly” a label at Silicon Valley (“money · the oldest monopoly”, with seigniorage under it) that holds through the scene; at “tech giants” the same ring round Silicon Valley. The label “the dollar · issued here” at Washington is gone (F8: it came and went within one line) (SJ-8: the three labels now come in 0c, where she names them).",
    "max": [
     {
      "id": "S4a",
@@ -254,7 +260,7 @@
     {
      "id": "SG.S",
      "text": {
-      "en": "Seigniorage is the profit of issuing money: a note costs cents to print and buys its full face value.",
+      "en": "Money is the oldest monopoly. A coin bore the ruler’s head because it was good wherever he held the monopoly on violence, in Max Weber’s phrase, and violence means any form of coercion. Seigniorage was his profit on it: the coin cost less to strike than it bought.",
       "nl": "",
       "es": "",
       "fr": "",
@@ -262,17 +268,22 @@
      },
      "dfn": [
       [
-       0,
-       11,
+       100,
+       120,
+       "violence"
+      ],
+      [
+       186,
+       197,
        "seigniorage"
       ]
      ],
-     "draft": "kept"
+     "draft": "new"
     },
     {
      "id": "SG.01.0",
      "text": {
-      "en": "This desk follows its modern equivalents: monopolies, “moats” in investors’ language, that charge for what others cannot do without.",
+      "en": "Today the tech giants hold many of the ruler’s functions: they can cut anyone off, set the terms of access and enforce their own rules.",
       "nl": "",
       "es": "",
       "fr": "",
@@ -293,26 +304,12 @@
    "title": "Patents and networks",
    "step": 1,
    "flag": false,
-   "on": "at “patents, networks or sheer size” three more labels gather inside the ring, in his own light. In Analyst (SJ-8): at “Money itself” the label at Washington comes back (“the dollar · the oldest moat”); at “Card networks and payment platforms” the labels “platforms · card networks · stablecoins” stand at the ring. No Tether label here.",
+   "on": "at “patents, networks or sheer size” three more labels gather inside the ring, in his own light. In Analyst (SJ-11): at “Card networks” the labels “platforms · card networks · stablecoins” stand at the ring. No Tether label here.",
    "max": [
     {
      "id": "S4c",
      "text": {
-      "en": "Some build theirs out of patents, networks or sheer size. All perfectly respectable.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [],
-     "draft": "kept"
-    }
-   ],
-   "sg": [
-    {
-     "id": "SG.01.0b",
-     "text": {
-      "en": "Money itself is the oldest of them: whoever issues it earns on what it puts out, and whoever runs the rails it moves on charges on every payment. Card networks and payment platforms run those rails today; stablecoins now issue digital dollars of their own.",
+      "en": "Some build theirs out of patents, networks or sheer size. All perfectly respectable. But the oldest moat of all is money. A king’s coin was only good where he held what a fellow called Weber named the monopoly on violence, and violence comes in many forms.",
       "nl": "",
       "es": "",
       "fr": "",
@@ -320,8 +317,28 @@
      },
      "dfn": [
       [
-       205,
-       216,
+       201,
+       221,
+       "violence"
+      ]
+     ],
+     "draft": "new"
+    }
+   ],
+   "sg": [
+    {
+     "id": "SG.01.0b",
+     "text": {
+      "en": "Card networks, payment platforms and stablecoins run the rails money now moves on, and charge on every payment.",
+      "nl": "",
+      "es": "",
+      "fr": "",
+      "de": ""
+     },
+     "dfn": [
+      [
+       37,
+       48,
        "stablecoin"
       ]
      ],
@@ -344,21 +361,21 @@
     {
      "id": "S4d",
      "text": {
-      "en": "But what better moat than the power of the United States of America behind you? The imperial machinery of its government. I’d call that a solid bet.",
+      "en": "These days we hold a good few of those forms ourselves: we can cut you off, set the terms and enforce our own rules. And behind us stands the power of the United States of America, the imperial machinery of its government. The author of this map calls it our organising umbrella. I’d call that a solid bet.",
       "nl": "",
       "es": "",
       "fr": "",
       "de": ""
      },
      "dfn": [],
-     "draft": "kept"
+     "draft": "new"
     }
    ],
    "sg": [
     {
      "id": "SG.0c",
      "text": {
-      "en": "Most of these monopolies are American, and they have the American state behind them.",
+      "en": "Most of these giants are American, and the American government has become the organising umbrella over them. That is the thesis of this map’s author, Elias Rutten.",
       "nl": "",
       "es": "",
       "fr": "",
@@ -5276,6 +5293,24 @@
     "de": ""
    },
    "first": "SG.S (0b)",
+   "site": false
+  },
+  "violence": {
+   "t": {
+    "en": "Monopoly on violence",
+    "nl": "",
+    "es": "",
+    "fr": "",
+    "de": ""
+   },
+   "d": {
+    "en": "Max Weber’s definition of the state (“Politics as a Vocation”, 1919): the claim to the monopoly of legitimate physical force in a territory. On this map violence means any form of coercion, Elias Rutten’s widening: cutting someone off, setting the terms of access, enforcing the rules.",
+    "nl": "",
+    "es": "",
+    "fr": "",
+    "de": ""
+   },
+   "first": "S4c (0c); Analyst: SG.S (0b)",
    "site": false
   },
   "stablecoin": {
