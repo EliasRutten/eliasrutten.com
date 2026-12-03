@@ -17,6 +17,8 @@ Logs go to `/tmp/suite-<commit>/` (not kept in the repo). A check's `commit` can
 NODE_PATH=<where playwright is> AXE=<path to axe.min.js> nohup node tools/run-suite.js > /tmp/suite.out 2>&1 &
 ```
 
+Since 3 Dec 2026 the plain address `/imperial-stack/` opens the story, so pass the Circuit's own address: `--base=http://127.0.0.1:8731/imperial-stack/?map`. Without `--base` the checks meet the redirect.
+
 It starts its own `python3 -m http.server` at the repo root (port 8731), runs the 20 checks one after another (the quick ones first, `stage5` and `axe` last), and takes roughly 1.5 hours on two cores. Never run anything else beside it: several checks measure timing and fail on a busy machine. A single failure from a busy machine shows as a timing difference (for example “resolves in about a quarter of a second :: 991”); re-run that check alone before calling it real.
 
 Not in the suite: `perf-check.js` and `perf-ring.js` (they compare two builds; nothing passes or fails) and `regress.js` (the regression walk, below).
