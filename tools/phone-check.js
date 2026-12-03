@@ -90,7 +90,7 @@ const STEPS = [['00', '#circuit'], ['01', '#circuit/01'], ['05', '#circuit/05'],
       }
       /* the ring */
       const p = await page('#circuit/10', w, h);
-      await js(p, () => { const b = document.querySelector('#isx-ph-wheel button[data-i="ring"]'); b.click(); });
+      await js(p, () => ISX.setRing(true));   /* SJ-10b: the wheel is gone; the ring opens as the address #circuit/ring does */
       await p.waitForTimeout(2200);
       const m = await measure(p), tag = w + '×' + h + ' ring: ';
       ok(tag + 'ring on', m.ring === true);
@@ -105,21 +105,10 @@ const STEPS = [['00', '#circuit'], ['01', '#circuit/01'], ['05', '#circuit/05'],
   /* ================= 2. the wheel ================= */
   if (want(2)) {
     const p = await page('#circuit/04', 390, 844);
-    const w = await js(p, () => {
-      const wh = document.getElementById('isx-ph-wheel'), bs = [...wh.querySelectorAll('button')];
-      const r = wh.getBoundingClientRect();
-      return { n: bs.length, labels: bs.map(b => b.getAttribute('aria-label')), size: [Math.round(r.width), Math.round(r.height)], left: Math.round(r.left), top: Math.round(r.top), cur: wh.querySelectorAll('.pw-dot.cur').length };
-    });
-    ok('wheel: ten stations and the closing ring', w.n === 11, w.n);
-    ok('wheel: aria “Step 04 · Chips”', w.labels.includes('Step 04 · Chips'), w.labels);
-    ok('wheel: a 104 px disc top left', w.size[0] === 104 && w.size[1] === 104 && w.left < 16, w);
-    ok('wheel: one station current', w.cur === 1, w.cur);
-    await js(p, () => document.querySelector('#isx-ph-wheel button[aria-label="Step 07 · Capex"], #isx-ph-wheel button[data-i="7"]').click());
-    await p.waitForTimeout(1500);
-    ok('wheel: a tap goes to the step', (await js(p, () => ISX.step)) === 7, await js(p, () => ISX.step));
-    await js(p, () => document.querySelector('#isx-ph-wheel button[data-i="ring"]').click());
-    await p.waitForTimeout(1500);
-    ok('wheel: the centre goes to the closing ring', await js(p, () => document.getElementById('isx-root').classList.contains('ring-on')));
+    /* SJ-10b (Elias, 3 Dec): the ring is removed on phones; Next on the card still steps */
+    ok('no ring on the page (removed on Elias’s word, 3 Dec)', await js(p, () => !document.getElementById('isx-ph-wheel')));
+    await js(p, () => ISX.setRing(true)); await p.waitForTimeout(1500);
+    ok('the closing ring still opens (ISX.setRing, the address #circuit/ring)', await js(p, () => document.getElementById('isx-root').classList.contains('ring-on')));
     await p.context().close();
   }
 

@@ -122,7 +122,9 @@
 
   /* ---------- the wheel ---------- */
   var wheel = el('div', 'ph-wheel'); wheel.id = 'isx-ph-wheel'; wheel.setAttribute('role', 'group'); wheel.setAttribute('aria-label', 'The steps of the loop');
-  frame.appendChild(wheel);
+  /* SJ-10b (Elias, 3 Dec: “on the phone the ring … is now redundant, since … the text [is] on the same page. Remove it.”): the wheel is
+     no longer put on the page; the object stays so the code that syncs it runs on nothing. The card's Back and Next and the address
+     #circuit/ring still reach every step and the closing ring */
   var WS = 104, WC = WS / 2, WR = 38, wsig = '', dots = [], core = null, coreN = null;
   var ring = function () { return root.classList.contains('ring-on'); };
   function wheelBuild() {

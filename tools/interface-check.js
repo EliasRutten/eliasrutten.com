@@ -21,7 +21,7 @@ const LINE = /^(Click|Tap) any actor or line for what it does and its sources\.$
     const set = Object.assign({ 'isx-tips-globe': 'off', 'isx-tips-sim': 'off', 'isx-stack': 'open', 'isx-first': 'off', 'isx-insights': 'off', 'isx-tour': 'off', 'isx-sim-mode': 'story' }, opts.ls || {}), pos = opts.pos || null;
     await c.addInitScript(o => { try { if (!sessionStorage.getItem('__seeded')) { Object.keys(o.set).forEach(k => localStorage.setItem(k, o.set[k])); if (o.pos) sessionStorage.setItem('isx-sim-pos', o.pos); sessionStorage.setItem('__seeded', '1'); } } catch (e) {} }, { set, pos });
     const p = await c.newPage(); p._errs = []; p.on('pageerror', e => p._errs.push(String(e).slice(0, 200)));
-    await p.goto(base + (opts.q || '') + hash, { waitUntil: 'load' });
+    await p.goto(base + ((q => q && base.includes('?') ? '&' + q.slice(1) : q)(opts.q || '')   /* SJ-10b: base may carry ?map */ || '') + hash, { waitUntil: 'load' });
     await p.waitForFunction(() => window.ISX && ISX.booted, null, { timeout: 60000 });
     await p.waitForTimeout(opts.wait || 1500);
     return p;

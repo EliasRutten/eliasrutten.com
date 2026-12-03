@@ -1660,6 +1660,37 @@ const SPM = (() => { const m = document.createElement('div'); m.id = 'spm'; m.hi
     if (e.key === '<' || e.key === '>') { const i = SPEEDS.indexOf(ST.speed), j = clamp(i + (e.key === '>' ? 1 : -1), 0, SPEEDS.length - 1); if (j !== i) setSpeed(SPEEDS[j]); sync(); e.preventDefault(); } });
   return { open, sync, on: () => !m.hidden };
 })();
+/* ===== 49g-plea.js ===== */
+/* ---------- SJ-10b · one plea, where it is earned (Elias, 3 Dec: “one plea for donations and substack subscribers somewhere in the
+   story … a place where it is earned and high conversion chance”). Scene 31, the score: the first half's payoff (US firms take 42% of
+   the profits with about a quarter of the world's output), reached by far more readers than the end, which keeps its own Subscribe and
+   coffee. Why there: reciprocity (the reader has just been given something), the goal gradient (half-way), a cost anchor (about €3,000
+   of work beside the price of a coffee), social proof (readers and supporters, the site's own figures), the free ask first (subscribe,
+   then the coffee), and a light touch: the author's voice against Max's (“Max never works for free”). Never a pop-up, never in the way:
+   it comes when the line stands whole, Continue goes on as always, “Carry on” closes it, and it shows once per browser (sj-plea).
+   On a phone it takes the score panel's place and the device folds to its controls, as for a case card. All copy is a draft. ---------- */
+const PLEA = (() => {
+  let seen = (() => { try { return localStorage.getItem('sj-plea') === '1'; } catch (e) { return false; } })(), on = false, t0 = 0;
+  const el = document.createElement('aside'); el.id = 'plea'; el.setAttribute('aria-label', 'A word from the author'); el.setAttribute('aria-live', 'polite');
+  el.innerHTML = `<div class="ph"><p class="pk">Half-time · from the author</p><button type="button" class="pc" data-pl="close">Carry on</button></div><h3>Max never works for free. I do.</h3>
+    <p>I built this map on my own: about 200 hours in 30 days, almost every day. At the Dutch minimum wage (€14.99 an hour) that is about €3,000 of work, plus about €300 in AI tools. No ads, no paywall, no sponsor. If the first half showed you something new, two clicks keep it free and growing.</p>
+    <div class="pr"><a class="pp1" data-pl="sub" href="${SUBX}" target="_blank" rel="noopener"><b>Subscribe, free</b><small>Join 4,000+ readers in 100 countries</small></a><a class="pp2" data-pl="bmc" href="${BMC}" target="_blank" rel="noopener"><b>Buy me a coffee</b><small>151 supporters so far (Nov 2026)</small></a></div>
+    <p class="pf">Hours estimated from the project’s record: work on 29 of the 30 days from 4 Nov to 3 Dec 2026. Minimum wage: Rijksoverheid, from 1 Jul 2026.</p>`;
+  $('stage').appendChild(el);
+  const place = () => { if (PH) { el.style.left = el.style.width = ''; requestAnimationFrame(() => { const b = $('box').getBoundingClientRect(); el.style.maxHeight = Math.max(200, Math.round((b.top > 0 ? b.top : innerHeight) - 60 - 10)) + 'px'; }); return; }
+    el.style.maxHeight = ''; const s = $('scorep'), r = s && s.getClientRects().length ? s.getBoundingClientRect() : null, b = $('box').getBoundingClientRect();
+    const w = r ? r.width : 452, x = r ? r.left : innerWidth - w - 34, y = r ? r.bottom + 14 : 96; el.style.width = Math.round(w) + 'px'; el.style.left = Math.round(x) + 'px'; el.style.top = Math.round(y) + 'px';
+    el.style.maxHeight = Math.max(160, Math.round(b.top - y - 14)) + 'px'; };
+  const show = o => { if (o === on) return; on = o; document.body.classList.toggle('plea', o); if (o) place(); el.classList.toggle('on', o); el.inert = !o; };
+  const done = () => { seen = true; try { localStorage.setItem('sj-plea', '1'); } catch (e) { /* no storage */ } show(false); };
+  el.inert = true;
+  el.addEventListener('click', e => { const b = e.target.closest('[data-pl]'); if (!b) return; e.stopPropagation(); if (b.dataset.pl === 'close') done(); else setTimeout(done, 50); });
+  addEventListener('resize', () => { if (on) place(); });
+  return { tick() { const u = UL[U], here = started && u && u.u === '31' && !detour;
+      if (here && !seen && pageDone && !LINE.typing()) { if (!t0) t0 = performance.now(); if (!on && performance.now() - t0 > (PH ? 1200 : 500)) show(true); }
+      else { t0 = 0; if (on && !here) done(); else if (on && !pageDone) show(false); } },
+    on: () => on, reset() { seen = false; try { localStorage.removeItem('sj-plea'); } catch (e) { /* none */ } } };
+})();
 /* ===== 50-net.js ===== */
 /* ---------- the overlay: the trail, the head, the net, the column, the corners ---------- */
 /* the net over Europe (a drawing; its note says so). Polished: every spoke regular, every ring sagging a little between two spokes
@@ -2199,7 +2230,14 @@ document.addEventListener('click', e => { const t = e.target.closest && e.target
    and one oval bar with three ways in. Story comes first and is the one selected (SJ-6b); nothing is marked "Recommended".
    The bar chooses; the gold button under it starts (so a phone can read what a choice is before taking it). ---------- */
 const START = $('start');
-const WAYS = [['story', 'Story'], ['analyst', 'Analyst'], ['dash', 'Dashboard']];   /* SJ-6b: Story first and chosen (Elias, 1 Dec) */
+const WAYS = [['story', 'Story'], ['analyst', 'Analyst'], ['dash', 'Dashboard']];
+/* SJ-10b (Elias, 3 Dec: the start screen “should also explain that there's more beyond just the story … what is to be found where”):
+   the five tabs, in the site's own words (its entry screens), drafts */
+const ELSE = [['#circuit', 'The Circuit (the Dashboard)', 'The whole loop on one live globe, in ten steps: click any country for its figures, or switch on the layers.'],
+  ['#simulator', 'The imperial machinery', 'How Washington manages the loop at home: work the levers yourself in the Scott Bessent Simulator, at one of three levels.'],
+  ['#profit', 'The order', 'The world order that pays its profit to the centre: how it grew from 1995, and why it is splitting in two.'],
+  ['#imperial-arm', 'The imperial arm', 'Fourteen cases where Washington reached into another country’s economy, from Starlink over Ukraine to Huawei, Nexperia and the court in The Hague.'],
+  ['#elite-network', 'The elite network', 'Who stands behind it: the officials, firms and owners through whom Washington’s reach is organised, and how much of their revenue comes from abroad.']];   /* SJ-6b: Story first and chosen (Elias, 1 Dec) */
 let wayNow = ST.skin === 'analyst' ? 'analyst' : 'story';
 const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
 const withDfn = (t, list) => { let o = '', p = 0; list.slice().sort((a, b) => a[0] - b[0]).forEach(d => { o += esc(t.slice(p, d[0])) + df(d[2], t.slice(d[0], d[1])); p = d[1]; }); return o + esc(t.slice(p)); };
@@ -2210,6 +2248,7 @@ function fillStart() { const s = STORY.start, more = tx(s.more), cut = more.inde
       <h1>${esc(tx(s.head))}</h1>
       <p class="sintro">${esc(tx(s.intro))}</p>
       <details class="smore"><summary><span>${esc(tx(s.more_head))}</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div><p>${withDfn(body, s.more_dfn || [])}</p>${ask ? `<p class="sask">${esc(ask)} <a href="${FX.links.support}" target="_blank" rel="noopener">Support this work ${ARW}</a></p>` : ''}</div></details>
+      <details class="smore selse"><summary><span>What else is here</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div><p>The story is one way in. Behind it the map has five tabs, each one press away, to explore at your own pace:</p><ul class="stabs">${ELSE.map(([h, t, l]) => `<li><a href="${SITE}${h}" target="${MAPT}" rel="noopener"><b>${esc(t)}</b>${ARW}</a><span>${esc(l)}</span></li>`).join('')}</ul></div></details>
     </div>
     <p class="stitle">${esc(tx(s.title))}</p>
     <div class="sbar" role="radiogroup" aria-label="Three ways in">${WAYS.map(([k, l]) => `<button type="button" role="radio" data-w="${k}" aria-checked="false"><span class="sp">${k === 'analyst' ? '<img src="img/seigniora-rest.jpg" alt="">' : k === 'story' ? `<img src="img/max-${ST.pic}-face.jpg" alt="">` : ic('all', 20)}</span><b>${l}</b></button>`).join('')}</div>
@@ -2311,7 +2350,7 @@ function frame(now) {
   if (rest < 2) { dirty = false; prof('labels', () => setPose(y, now)); lastY = y; }
   if (rest < 2 || ripple || OVA) prof('overlay', () => { OVD = false; if (OFF.ov) g2.clearRect(0, 0, ov.width, ov.height); else drawOverlay(y, PS, now); ovShow(OVD); });
   prof('flows', () => { if (!OFF.flows) flowSync(now, PS.alt); });
-  prof('readouts', () => { GUIDE.tick(); hudSync(PS, now); HG(now); MAXR.tick(now); DEV.tick(); SHEET.tick(); VO.tick(); });
+  prof('readouts', () => { GUIDE.tick(); hudSync(PS, now); HG(now); MAXR.tick(now); DEV.tick(); SHEET.tick(); VO.tick(); PLEA.tick(); });
   if (LINE.typing() !== typingWas) { typingWas = !typingWas; barKey = ''; }
   prof('bar', barSync); if (PROF.on) PROF.n++;
   FR.end(t0w);   /* also draws the globe now if it asked to draw before our work in this picture (81-frames.js) */
@@ -2595,7 +2634,7 @@ window.__key = k => ({ next: onward, back: backward, more, less, pause: () => se
 window.__begin = v => begin(v); window.__maxStat = () => MAXR.stat(); window.__vo = () => VO.stat(); window.__coins = () => ({ log: COINLOG.slice(), pend: { ...COINPEND }, inVal: trayNow(TRAY_IN), outVal: trayNow(TRAY_OUT) }); window.__glideCheck = h => glideCheck(h); window.__camScale = () => camScale(); window.__earned = () => [...EARN]; window.__earnReset = () => { EARN.clear(); earnSave(); }; window.__hops = () => SEGS.filter(s => s.hop).map(s => [s.id, +s.hop.deg.toFixed(1), +s.hop.dalt.toFixed(2), s.glide ? 'GLIDE' : '']); window.__start = () => toStart();
 window.__jump = (k, whole) => jumpTo(typeof k === 'number' ? k : uIx(String(k)), { whole: whole !== false });
 window.__enter = k => enterUnit(typeof k === 'number' ? k : uIx(String(k)));
-window.__finish = () => LINE.finish();
+window.__finish = () => LINE.finish(); window.__plea = () => ({ on: PLEA.on(), seen: (() => { try { return localStorage.getItem('sj-plea'); } catch (e) { return null; } })() }); window.__pleaReset = () => PLEA.reset();
 window.__wholeOrPress = () => { const u = UL[U]; if (!started || !u || u.silent || outing) return false; if (pageDone && PG >= u.pages.length - 1) return true; onward(); return false; };   /* for the tests: one look and one press, as one act */
 window.__units = () => UL.map(u => ({ u: u.u, kind: u.kind, step: u.step, title: u.title, silent: u.silent, wait: u.wait, pages: (u.pages || []).length, len: u.len, cues: u.cues.map(c => u.u + '.' + c[0]), cams: u.cams.map(c => c.seg) }));
 window.__texts = () => UL.map(u => ({ u: u.u, kind: u.kind, lines: u.lines.map(l => [l.id, l.text]), pages: (u.pages || []).map(p => p.text), site: u.site.map(s => [s.id, tx(s.text)]), notes: u.notes.map(n => [n.id, n.head, tx(n.text)]), choice: u.choice && [u.choice.id, tx(u.choice.ask), u.choice.mins, tx(u.choice.go)] }));

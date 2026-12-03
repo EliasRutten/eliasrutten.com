@@ -30,8 +30,8 @@
   /* in order of precedence: the one moment a hint belongs to comes first, then the ones any step can carry */
   var HINTS = [
     /* phone 1 (28 Nov 2026): the line the Circuit used to carry under the globe is now shown once, on the first visit */
-    { id: 'circ-map', tab: 'circ', side: 'top', line: function () { return 'Drag to turn the globe, tap a country. The ring at the top left jumps to a step.'; },
-      when: function () { return q('#isx-ph-wheel'); } },
+    { id: 'circ-map', tab: 'circ', side: 'top', line: function () { return 'Drag to turn the globe, tap a country.'; },   /* SJ-10b: the ring is gone on phones */
+      when: function () { return matchMedia('(max-width: 760px) and (min-height: 501px), (max-height: 500px) and (orientation: landscape) and (max-width: 1000px)').matches ? q('#isx-globe') : null; } },
     { id: 'call', side: 'card', line: function () { return 'No right answer, no score. Choose, then see what happened; the other path stays open.'; },
       when: function () { return S.mode === 'story' && S.ph === 'ask' ? q('#isx-sn-body .dc-opts') : null; } },
     { id: 'next', side: 'free', line: function () { return phone() || U.COARSE ? 'Swipe the card, or tap Next.' : 'Next, or → on your keyboard.'; },

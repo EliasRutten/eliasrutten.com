@@ -138,3 +138,7 @@
 #isx-root .en-fine .en-off input { width: 15px; height: 15px; margin: 0; accent-color: #ffb547; cursor: pointer; }
 #isx-root .en-fine .en-off input:focus-visible { outline: 2px solid #ffd27a; outline-offset: 3px; }
 @media (max-width: 760px) { #isx-root .en-fine .en-off { margin-left: 0; } }
+
+/* SJ-10b: what the map has cost, beside the coffee button */
+#isx-root .support .sup-cost { margin: 14px 0 12px; padding: 10px 12px; border-left: 2px solid #ffd27a; background: rgba(255, 210, 122, .06); border-radius: 0 10px 10px 0; font: 400 13.5px/1.5 var(--sans); color: #c9d4de; }
+#isx-root .support .sup-cost b { display: block; margin-bottom: 3px; font: 400 10.5px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #ffd27a; }
