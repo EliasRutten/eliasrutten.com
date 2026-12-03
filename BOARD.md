@@ -4,7 +4,7 @@ Rules: HANDOFF.md §6. Change only your own rows; one small commit per change (`
 
 | ID | Owner | Status | Branch | Head | PR | Note |
 |---|---|---|---|---|---|---|
-| G3 | Gemini | queued | `gemini/suite-base` | – | – | First. Merge before SK-1 starts. |
+| G3 | Claude | review | `claude/suite-base` | 94945fe | – | Done by Claude (3 lines; faster than briefing Gemini). Syntax checked; the suite itself not run. Merge before SK-1 on “land it”. |
 | G1 | Gemini | queued | `gemini/home-mobile` | – | – | Homepage only. |
 | G2 | Gemini | queued | `gemini/home-images` | – | – | Homepage only. |
 | G4 | Gemini | queued | `gemini/audit-meta` | – | – | Report only. |
