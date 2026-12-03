@@ -751,10 +751,10 @@ function buildTags() {
   /* SJ-11 (F8; Elias, 3 Dec: the marker “dollar is issued here” “disappears as quickly as it appears and is thus unreadable. I wonder how relevant it is.”):
      it lived from “issuing money” to “monopolies”, two clauses of one passage, and Washington is off the close camera on Silicon Valley. Gone; the new
      opening carries the point. Her money label below now holds through the whole scene */
-  if (an) tag({ ll: [36.9, -121.3], dx: 40, dy: 34, pdx: -120, pdy: 60, cls: 'big two', ...G0, nodot: 1, html: `<span>money · <b>the oldest monopoly</b></span><small>${df('seigniorage', 'seigniorage')}: the issuer’s profit</small>`, show: () => btw('0b.note', '0c') });   /* SJ-8 (T13); SJ-11: at 0b, held through the scene */
+  /* SJ-11b (Elias, 3 Dec, after seeing the Analyst: “random tabs … they aren't in the Max one either. Remove them.”): the Analyst-only labels “money · the oldest monopoly”, “Silicon Valley · where the platforms are run” and “Brave1 Dataroom” are gone; the Analyst's floating labels are now the same set as Max's (only the words of the held ones differ). The facts stay in the passages. */
   [[[39.1, -124.2], -150, -14, 'Rivals', 'Platforms'], [[39.15, -120.2], 14, -14, 'Regulators', 'Card networks'], [[35.75, -121.4], 14, 8, 'Ideas about our margins', 'Stablecoins']].forEach(([ll, dx, dy, a, b]) => tag({ ll, dx, dy, pdx: dx * .6, pdy: dy, cls: 'held', ...E0, nodot: 1, html: `${an ? b : a}`, show: () => an ? btw('0c.rails', '0d.us') : btw('0b.keep', '0c.pat') }));   /* SJ-8 (T13): in Analyst the three stand where she names them; no Tether label */
-  if (an) tag({ ll: [37.4, -121.95], dx: -150, dy: -58, pdx: -110, pdy: -58, cls: 'two', ...H0, nodot: 1, html: `<span>Silicon Valley</span><small>where the platforms are run</small>`, show: () => btw('0b.ring', '0d.us') });
-  if (an) tag({ ll: at('KYIV'), dx: 24, dy: 30, pdx: -150, pdy: 64, cls: 'two', ...H0, nodot: 1, html: `<span>Brave1 Dataroom</span><small>launched January 2026 · terms not disclosed</small>`, show: () => btw('3b.data', '3c') });
+
+
   /* his own moats sit inside the ring, in his light, where the threats stood outside it (a reader took them for more enemies) */
   if (!an) [[[38.0, -122.25], -40, -76, 'Patents'], [[37.85, -121.35], 16, -40, 'Networks'], [[36.95, -122.0], -40, 20, 'Sheer size']].forEach(([ll, dx, dy, c]) => tag({ ll, dx, dy, pdx: dx * .6, pdy: dy, cls: 'big', ...H0, nodot: 1, html: c, show: () => btw('0c.pat', '0d.us') }));
   /* SJ-8 (T13): the Tether label at 0c is gone; Tether stays in Washington (08.6, 42b and its detour) */
@@ -1157,7 +1157,9 @@ function fillPop() {
   else if (popOpen === 'sheet') h = `<div class="sheetpop">${SHEET.html(true)}</div>`;   /* SJ-9 (P2): the sheet, where it is folded */
   $('pop').innerHTML = x + h; if (popOpen === 'sheet') SHEET.paintPop($('pop')); $('pop').setAttribute('aria-label', { in: 'In', out: 'Out', jets: 'Private jets', route: 'The route', sheet: 'Gathered on the way' }[popOpen] || 'Dossier');
 }
-function openPop(kind) { const btn = $(kind === 'titles' ? 'more' : kind === 'mom' ? 'moments' : 'ro-' + kind); if (popOpen === kind) { closePops(); return; } closePops(); popOpen = kind; document.body.classList.add('popped'); btn.setAttribute('aria-expanded', 'true'); if (kind === 'titles' || kind === 'dos') RWD.opened(); if (kind === 'titles') $('titlelist').hidden = false; else if (kind === 'mom') { fillMom(); $('mom').hidden = false; const c = $('mom').querySelector('.cur'); if (c) c.scrollIntoView({ block: 'center' }); } else { fillPop(); $('pop').hidden = false; } }
+/* SJ-11b: a list that opens above the device is never taller than the room above it (at 1366 × 680 the Menu list ran 107 px past the top edge, its title and first rows out of sight) */
+function fitPop(el) { if (!el || getComputedStyle(el).position === 'fixed') { if (el) el.style.maxHeight = ''; return; } el.style.maxHeight = ''; const room = $('box').getBoundingClientRect().top - 14 - 8; if (el.getBoundingClientRect().top < 8) el.style.maxHeight = Math.max(160, Math.floor(room)) + 'px'; }
+function openPop(kind) { const btn = $(kind === 'titles' ? 'more' : kind === 'mom' ? 'moments' : 'ro-' + kind); if (popOpen === kind) { closePops(); return; } closePops(); popOpen = kind; document.body.classList.add('popped'); btn.setAttribute('aria-expanded', 'true'); if (kind === 'titles' || kind === 'dos') RWD.opened(); if (kind === 'titles') { $('titlelist').hidden = false; fitPop($('titlelist')); } else if (kind === 'mom') { fillMom(); $('mom').hidden = false; fitPop($('mom')); const c = $('mom').querySelector('.cur'); if (c) c.scrollIntoView({ block: 'center' }); } else { fillPop(); $('pop').hidden = false; fitPop($('pop')); } }
 /* where each moment's figures come from, in one line (the sources of the script's fact log and of SJ-4's facts) */
 const SRC = {
   'I1': `${FX.nato.src}. The front line: ${FX.front.src}. ${FX.front.note}`, '3': 'Time, 8 Feb 2024 (the software free of charge in the early years); Reuters, 2 Feb 2023 (“responsible for most of the targeting in Ukraine”). The terms of the January 2026 platform are not disclosed.', '3c': 'Follow the Money, 25 Apr 2026 (Elias Rutten and Sebastiaan Brommersma): the Royal Military Police worked with Palantir; the minister did not inform parliament of the contract.',
@@ -1177,11 +1179,11 @@ const SRC = {
 const RST = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.500 6v12M18 6.500L10 12l8 5.500z"/></svg>';
 const stepStart = () => { const st = UL[U].step; return UL.findIndex(u => u.step === st && !u.silent && u.kind === 'scene'); };
 function toStepStart() { if (!started) return; const i = stepStart(); jumpTo(U === i ? 0 : i, { fly: true }); }
-function fillMom() { const list = UL.filter(u => u.kind === 'scene'), open = list;   /* SJ-8 (T3): every moment is open; the story is a recommendation, never a lock */ let h = '<button class="x" type="button" aria-label="Close">×</button><h4>Moments</h4>', last = -1;
+function fillMom() { const list = UL.filter(u => u.kind === 'scene'), open = list;   /* SJ-8 (T3): every moment is open; the story is a recommendation, never a lock */ let h = '<button class="x" type="button" aria-label="Close">×</button><h4>Menu</h4>', last = -1;
   h += `<div class="mq"><button type="button" class="mrow q" data-i="${started ? stepStart() : 0}">${RST}<span>Start of this step</span></button><button type="button" class="mrow q" data-i="0">${RST}<span>The very start</span></button><button type="button" class="mrow q" data-i="-1">${RST}<span>The start screen</span></button></div><ol class="mlist">`;
   open.forEach(u => { const sp = STEPS[u.step], here = started && (u.i === U || (UL[U].kind !== 'scene' && UL.slice(0, U).filter(q => q.kind === 'scene').pop() === u)); if (u.step !== last) { last = u.step; h += `<li class="mh" style="--c:${sp.c};--ct:${sp.ct}">${ic(sp.ic, 12)}<span>${sp.n ? sp.n + ' · ' : ''}${sp.t}</span></li>`; } h += `<li><button type="button" class="mrow${here ? ' cur' : ''}${started && u.i > KR + 1e-6 ? ' ahead' : ''}" data-i="${u.i}"><b>${esc(u.title)}</b><em>scene ${esc(u.u)}</em>${here ? '<u>you are here</u>' : ''}</button></li>`; });
   h += `</ol><p>It reads best in order; skip anywhere you like. Moments further on are marked with a dot.</p>`; $('mom').innerHTML = h; }
-$('moments').addEventListener('click', () => openPop('mom')); $('restart').addEventListener('click', toStepStart);
+$('moments').addEventListener('click', () => openPop('mom'));   /* SJ-11b (Elias, 3 Dec: the start-of-step key beside Back “can be frustrating”): it lives only in the Menu now (and on Home) */
 $('more').addEventListener('click', () => openPop('titles')); ['in', 'out', 'jets', 'route', 'dos'].forEach(k => $('ro-' + k).addEventListener('click', e => { e.stopPropagation(); openPop(k); }));
 document.addEventListener('click', e => { const t = e.target; if (t.closest('.pop .x')) { closePops(); return; } const mr = t.closest('.mrow'); if (mr) { const k = +mr.dataset.i; closePops(); if (k < 0) toStart(); else jumpTo(k, { fly: true }); return; } const r = t.closest('.re'); if (r) { const k = +r.dataset.u; closePops(); jumpTo(k, { fly: true }); if (r.textContent === 'Reopen') setTimeout(openDetour, 80); return; }
   if (popOpen && !t.closest('.pop') && !t.closest('.ro') && !t.closest('#more') && !t.closest('#moments')) closePops(); });
@@ -2377,6 +2379,11 @@ function begin(v, quiet) { if (v && v !== ST.skin) { ST.skin = v; apply('skin');
   box.classList.remove('away'); if (quiet) return; enterUnit(0, { now: true }); const c = UL[0].cams[0]; if (c) flyTo(c.y - 6, ST.rm ? 0 : 1500, ease); }
 function toStart() { PLEA.drop(); started = false; START.inert = false; PAUSED = false; document.body.classList.remove('paused'); document.body.classList.add('prestart'); closePops(); hideTip(); detour = false; LINE.clear(); shownKey = ''; hold = null; casc = null; sil = null; U = 0; PG = 0; KP = 0; INSTANT = true; instN = 4;
   flyTo(0, ST.rm ? 0 : 1400, ease); box.classList.add('away'); dirty = true; barKey = ''; }
+/* SJ-11b (Elias, 3 Dec): the top bar's “Start screen” key. It wipes the reader's place (toStart sets the story back to its first scene), so the first press asks, the second within four seconds goes; one press never loses a visit */
+{ const b = $('tostart'), sp = b.querySelector('span'); let armed = 0;
+  const disarm = () => { armed = 0; clearTimeout(disarm.t); b.classList.remove('arm'); sp.textContent = 'Start screen'; b.setAttribute('aria-label', 'Back to the start screen'); };
+  b.addEventListener('click', e => { e.stopPropagation(); b.blur(); if (armed) { disarm(); toStart(); return; } armed = 1; b.classList.add('arm'); sp.textContent = 'Sure? Your place is lost'; b.setAttribute('aria-label', 'Press again to go back to the start screen; your place in the story is lost'); disarm.t = setTimeout(disarm, 4000); });
+  window.__tostart = () => b.click(); }
 
 /* SJ-8 (T3): the start screen's tip can be dismissed, and stays dismissed */
 document.addEventListener('click', e => { const b = e.target.closest('#sskip button'); if (!b) return; const p = $('sskip'); if (p) p.remove(); try { localStorage.setItem('sj-skiptip', '0'); } catch (x) { /* no storage */ } });
@@ -2420,7 +2427,7 @@ function barSync() {
   if (PH) { const st = $('steps'), cur = st.querySelector('.stp.cur'); if (cur) { const x = cur.offsetLeft - (st.clientWidth - cur.offsetWidth) / 2; st.scrollLeft = Math.max(0, x); } }   /* SJ-7: on a phone the current step is always in view */
   $('next-l').textContent = PLEA.on() ? 'Carry on' : end ? 'Open the map' : PAUSED ? 'Paused: go on' : u && u.silent && started ? 'In flight' : u && u.choice && !choices.hidden ? tx(u.choice.go) : 'Continue';   /* SJ-6b, after the bar's second reader: at a choice the big button is the choice to carry on */ $('next-s').textContent = ST.auto && !PAUSED ? 'Auto' : 'Next';
   nextB.classList.toggle('ready', !typing && pageDone && !hold && !(u && u.silent)); backB.classList.toggle('off', !started || (U <= 0 && PG <= 0)); backB.setAttribute('aria-disabled', String(U <= 0));
-  HOWTO.classList.toggle('on', started && U === 0 && !everOn && !ST.rec); $('restart').classList.toggle('off', U <= 0); if (popOpen === 'mom') fillMom();
+  HOWTO.classList.toggle('on', started && U === 0 && !everOn && !ST.rec); if (popOpen === 'mom') fillMom();
   $('keys').classList.toggle('more', !!mw); $('more-l').textContent = mw || 'more'; NOTE_NET.classList.toggle('hot', mw === 'the net'); choices.classList.toggle('hot', !!mw && mw !== 'the net');
 }
 /* the little globe in Max's hand: his portrait is a still, so this is the one thing in it that moves, and only while he speaks */

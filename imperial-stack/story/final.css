@@ -154,10 +154,10 @@ body{--key-bg:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.01
 /* ---------- P4 · the bottom bar's left keys: one rounded group, one height, a clear gap, Next's finish ---------- */
 #navl{display:inline-flex;align-items:center;gap:4px;height:40px;padding:3px;border-radius:999px;background:var(--well);box-shadow:var(--well-sh)}
 #navl button{height:34px!important;min-width:34px!important;border-radius:999px!important}
-#navl #restart,#navl #moments{width:34px;padding:0}
+#navl #moments{padding:0 14px 0 10px!important}
 #navl #back{padding:0 14px 0 10px!important}
-@media (min-width:641px) and (max-height:900px){#navl{height:34px;padding:2px}#navl button{height:30px!important;min-width:30px!important}#navl #restart,#navl #moments{width:30px}}
-@media (max-width:640px){#navl{height:46px;gap:5px}#navl button{height:40px!important;min-width:40px!important}#navl #restart,#navl #moments{width:40px}}
+@media (min-width:641px) and (max-height:900px){#navl{height:34px;padding:2px}#navl button{height:30px!important;min-width:30px!important}#navl #moments{min-width:0!important}}
+@media (max-width:640px){#navl{height:46px;gap:5px}#navl button{height:40px!important;min-width:40px!important}#navl #moments{padding:0 12px 0 9px!important}}
 
 /* the box keeps one size (thread 28): the stamp is as tall as its longest place, measured on layout (stampFit), so the place's lines never
    make the device taller from one scene to the next (reader 1, C5; it did before this round too) */

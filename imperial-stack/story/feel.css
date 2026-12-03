@@ -337,7 +337,6 @@ body.prestart #start{opacity:1;pointer-events:auto}
   #titlelist,#pop{left:0;right:0;width:auto}
   #bar{grid-template-columns:auto minmax(0,1fr) auto auto}
   #steps{display:none}#navl{grid-column:1}#ctl{grid-column:3;padding:0 4px}#ctl button{height:40px;min-width:40px;padding:0 8px}#ctl button span{display:none}
-  #restart{display:none}
   #next{min-width:0;width:auto;max-width:46vw;padding:0 8px 0 14px}
   .tip6{max-width:calc(100vw - 20px)}
   .paper{top:calc(54px + var(--i)*14px)}.paper.l,.paper.r{left:auto;right:calc(8px + (2 - var(--i))*8px)}

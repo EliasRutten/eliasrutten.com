@@ -60,8 +60,8 @@ body{--dl:calc(108px*var(--k));--dev-r:24px;--scr:rgba(9,20,35,.66);--scr-line:r
 #navl{flex:none;gap:4px}
 #navl button{height:40px;min-width:40px;border-radius:12px;border:1px solid var(--line2);background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(0,0,0,.18));box-shadow:inset 0 -2px 0 rgba(0,0,0,.35);color:var(--ink2);display:inline-flex;align-items:center;justify-content:center;gap:6px}
 #navl button:hover{color:var(--ink);border-color:color-mix(in srgb,var(--ink) 30%,transparent)}
-#back{width:auto!important;padding:0 14px 0 9px;font:600 11px/1 var(--lab);letter-spacing:.12em;text-transform:uppercase}
-#back span{pointer-events:none}#back svg{pointer-events:none}
+#back,#moments{width:auto!important;padding:0 14px 0 9px;font:600 11px/1 var(--lab);letter-spacing:.12em;text-transform:uppercase}   /* SJ-11b: the Menu key is labelled like Back */
+#back span,#moments span{pointer-events:none}#back svg,#moments svg{pointer-events:none}
 #foot{flex:1 1 auto;min-width:0;margin:0;padding:0 4px 0 6px;gap:14px;height:40px;border-radius:12px;background:rgba(5,10,18,.45);box-shadow:inset 0 0 0 1px var(--scr-line)}
 #ladder{padding-left:8px;flex:1 1 auto;min-width:0}#ladder b{min-width:0;overflow:hidden;text-overflow:ellipsis}#ladder #lad-t{flex:0 1 auto}#lad-next{display:none}#lad-bar{flex:0 0 44px}
 #chips{flex:none}

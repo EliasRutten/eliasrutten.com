@@ -142,3 +142,12 @@ body.rm #pwin.pwin, body.rm #pwin { animation: none; }
 }
 /* the smallest phones (360 px): the status row's chips and controls tighten, so the gathered-points chip no longer lies on Auto */
 @media (max-width: 380px) { #dtabs #ctl button { padding-left: 4px !important; padding-right: 4px !important; min-width: 0 !important; } #dtabs .ro.q { padding: 0 5px 0 4px !important; gap: 3px !important; } #dtabs #ctl { gap: 0 !important; } }
+
+/* SJ-11b (Elias, 3 Dec: “the go back to start screen thing” went missing; it was only a row inside Moments): a labelled way back, always in the top bar once the story has begun. Style sheet only: the lab face, the site's 1 px line, round caps, the same easing and radius as the other keys */
+#tostart{pointer-events:auto;margin-left:18px;display:none;align-items:center;gap:6px;height:28px;padding:0 12px 0 9px;border:1px solid rgba(160,190,230,.28);border-radius:999px;background:rgba(8,16,30,.55);color:var(--ink2);font:600 10.5px/1 var(--lab);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;white-space:nowrap;transition:color .2s var(--ease,ease),border-color .2s var(--ease,ease)}
+body:not(.prestart) #tostart{display:inline-flex}
+#tostart:hover{color:var(--ink);border-color:rgba(160,190,230,.55)}
+#tostart:focus-visible{outline:2px solid #ffb547;outline-offset:2px}
+@media (max-width:640px){#tostart{margin-left:10px;height:30px;padding:0 10px 0 7px}#tostart span{display:none}#tostart{width:34px;padding:0;justify-content:center}}
+#tostart.arm{color:#1c0c03;background:#ffb547;border-color:#ffb547}
+@media (max-width:640px){#tostart.arm{width:auto;padding:0 10px}#tostart.arm span{display:inline;font-size:9.5px}}
