@@ -8,7 +8,7 @@
    5. the ledger: a second filter, by kind of coercion, and the kind on each switch */
 
 /* ---------- 1. Full screen ---------- */
-#isx-root .b3 #isx-fs { display: inline-flex; align-items: center; gap: 9px; width: auto; height: 44px; margin: 0; padding: 0 16px 0 13px; border-radius: 12px; border: 1px solid #2a3b4a; background: rgba(8, 14, 20, .6); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+#isx-root .b3 #isx-fs { display: inline-flex; align-items: center; gap: 9px; width: auto; height: 44px; margin: 0; padding: 0 16px 0 13px; border-radius: var(--sk-r-ctl); border: 1px solid #2a3b4a; background: rgba(8, 14, 20, .6); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
   font: 500 12.5px/1 var(--display); letter-spacing: .16em; text-transform: uppercase; color: #b4c2cf; box-shadow: none; transition: border-color .25s, color .25s; }
 #isx-root .b3 #isx-fs svg { flex: none; width: 15px; height: 15px; color: #ffd27a; }
 #isx-root .b3 #isx-fs:hover { border-color: #ffd27a; color: #ffd27a; }
@@ -18,15 +18,15 @@
 
 /* ---------- 2. the date ---------- */
 #isx-root .b3 .b3hud > .b6date { left: 50%; top: var(--b3top); transform: translateX(-50%); width: max-content; max-width: calc(100% - 2 * var(--b6side, 430px)); min-height: 44px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; pointer-events: none; }
-#isx-root .b3 .b6date small { display: flex; align-items: center; gap: 9px; max-width: 100%; font: 10.5px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #9aabba; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 1px 10px #04070b; }
+#isx-root .b3 .b6date small { display: flex; align-items: center; gap: 9px; max-width: 100%; font: 10.5px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--sk-ink2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 1px 10px #04070b; }
 #isx-root .b3 .b6date small::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--b3gc); }
-#isx-root .b3 .b6date b { display: block; max-width: 100%; font: 600 26px/1 var(--display); letter-spacing: .08em; text-transform: uppercase; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 1px 16px #04070b, 0 0 2px #04070b; }
+#isx-root .b3 .b6date b { display: block; max-width: 100%; font: 600 26px/1 var(--display); letter-spacing: .08em; text-transform: uppercase; color: var(--sk-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 1px 16px #04070b, 0 0 2px #04070b; }
 @media (max-width: 1365px) and (min-width: 761px) { #isx-root .b3 .b3hud > .b6date { --b6side: 410px; } #isx-root .b3 .b6date b { font-size: 22px; } }
 @media (max-width: 1100px) and (min-width: 761px) { #isx-root .b3 .b3hud > .b6date { --b6side: 400px; } #isx-root .b3 .b6date small { display: none; } #isx-root .b3 .b6date b { font-size: 19px; } }
 /* the card's kicker keeps the date for screen readers; on a phone, where the top of the stage belongs to the case's nodes,
    the date shows there instead of above */
 #isx-root .b3 .b3kk em.b6cd { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-@media (max-width: 760px) { #isx-root .b3 .b3hud > .b6date { display: none; } #isx-root .b3 .b3kk em.b6cd { position: static; width: auto; height: auto; overflow: visible; clip-path: none; color: #e4ebf1; } }
+@media (max-width: 760px) { #isx-root .b3 .b3hud > .b6date { display: none; } #isx-root .b3 .b3kk em.b6cd { position: static; width: auto; height: auto; overflow: visible; clip-path: none; color: var(--sk-ink); } }
 /* the outlined date behind the map stays as texture, quieter */
 #isx-root .b3 .b3wm { -webkit-text-stroke-color: rgba(160, 200, 240, .055); }
 #isx-root .b3 .b3wm[data-tone="red"] { -webkit-text-stroke-color: rgba(208, 80, 106, .1); }
@@ -72,8 +72,8 @@
 /* ---------- 5. the ledger: two filters, and the kind on each switch ---------- */
 #isx-root .b3 .b6fl { display: grid; gap: 10px; margin-bottom: 22px; }
 #isx-root .b3 .b6fl .b3fch { margin: 0; align-items: center; }
-#isx-root .b3 .b6fk { width: 64px; font: 10.5px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #8a9bab; }
-#isx-root .b3 .b3lc .b6k { display: block; margin-bottom: 8px; font: 10.5px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #9aabba; }
+#isx-root .b3 .b6fk { width: 64px; font: 10.5px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--sk-ink3); }
+#isx-root .b3 .b3lc .b6k { display: block; margin-bottom: 8px; font: 10.5px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--sk-ink2); }
 @media (max-width: 760px) { #isx-root .b3 .b6fk { width: 100%; } }
 
 /* ---------- 4b. the texture round the node holds still: a drifting pattern under a round mask was repainted every frame

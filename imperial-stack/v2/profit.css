@@ -20,7 +20,7 @@
 #isx-root .pf-k i { font-style: normal; margin: 0 3px; }
 #isx-root .pf-q { margin: 3px 0 0; font-family: var(--display); font-weight: 600; font-size: 30px; line-height: 1.08; letter-spacing: .04em; text-transform: uppercase; color: var(--ink); }
 #isx-root .pf-jump { display: flex; gap: 8px; padding-bottom: 3px; }
-#isx-root .pf-jump button { height: 32px; padding: 0 14px; border: 1px solid #2b3a49; border-radius: 999px; background: rgba(10, 18, 27, .6); color: var(--ink2); cursor: pointer; font-family: var(--mono); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; transition: color .18s, border-color .18s; }
+#isx-root .pf-jump button { height: 32px; padding: 0 14px; border: 1px solid var(--sk-hair2); border-radius: var(--sk-r-pill); background: rgba(10, 18, 27, .6); color: var(--ink2); cursor: pointer; font-family: var(--mono); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; transition: color .18s, border-color .18s; }
 #isx-root .pf-jump button:hover { color: var(--ink); border-color: #4a6076; }
 #isx-root .pf-jump button span { color: var(--pgold); margin-left: 3px; }
 
@@ -29,7 +29,7 @@
 #isx-root .pf-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 #isx-root .pf-chips .cl { font-family: var(--mono); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--pi3); margin-right: 2px; }
 #isx-root .pf-chips .gap { width: 12px; }
-#isx-root .pf-chip { height: 30px; padding: 0 12px; border: 1px solid #253442; border-radius: 999px; background: transparent; color: var(--ink2); cursor: pointer; font-family: var(--mono); font-size: 11.5px; letter-spacing: .06em; white-space: nowrap; transition: background .18s, color .18s, border-color .18s; }
+#isx-root .pf-chip { height: 30px; padding: 0 12px; border: 1px solid var(--sk-hair); border-radius: var(--sk-r-pill); background: transparent; color: var(--ink2); cursor: pointer; font-family: var(--mono); font-size: 11.5px; letter-spacing: .06em; white-space: nowrap; transition: background .18s, color .18s, border-color .18s; }
 #isx-root .pf-chip:hover { color: var(--ink); border-color: #3a4d5e; }
 #isx-root .pf-chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 #isx-root .pf-bhead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 14px; margin-top: 2px; }
@@ -38,15 +38,15 @@
 #isx-root .pf-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 6px; }
 #isx-root .pf-tiles:empty { display: none; }
 #isx-root .pf-tiles.eq { grid-template-columns: 1.35fr repeat(6, minmax(0, 1fr)); }
-#isx-root .pf-tile { position: relative; padding: 7px 10px 6px; border: 1px solid var(--line); border-radius: 9px; min-width: 0; }
+#isx-root .pf-tile { position: relative; padding: 7px 10px 6px; border: 1px solid var(--line); border-radius: var(--sk-r-chip); min-width: 0; }
 #isx-root .pf-tiles.eq .pf-tile { padding-left: 22px; }
 #isx-root .pf-tile .op { position: absolute; left: 8px; top: 9px; font-family: var(--mono); font-size: 13px; color: var(--pi3); }
 #isx-root .pf-tile .v { display: flex; align-items: center; gap: 7px; font-family: var(--display); font-weight: 600; font-size: 23px; letter-spacing: .02em; line-height: 1.1; color: var(--ink); white-space: nowrap; }
-#isx-root .pf-tile .sw { flex: none; width: 10px; height: 10px; border-radius: 2px; }
+#isx-root .pf-tile .sw { flex: none; width: 10px; height: 10px; border-radius: var(--sk-r-seg); }
 #isx-root .pf-tile .sw.ln { height: 3px; width: 14px; border-radius: 1.5px; }
 #isx-root .pf-tile .k { margin-top: 2px; color: var(--ink2); font-size: 12px; line-height: 1.25; }
 #isx-root .pf-tile .d { color: var(--pi3); font-size: 10.5px; font-family: var(--mono); letter-spacing: .04em; }
-#isx-root .pf-tile.big .v { color: #fff; }
+#isx-root .pf-tile.big .v { color: var(--sk-ink); }
 #isx-root .pf-tile.empty { border-style: dashed; }
 #isx-root .pf-tile.empty .v { color: var(--pi3); }
 #isx-root .pf-reading { margin: 0; min-height: 21px; color: var(--ink2); font-size: 13.5px; }
@@ -61,7 +61,7 @@
 #isx-root .pf-fig svg text.rk { font-size: 9.5px; letter-spacing: .14em; fill: #7f91a0; paint-order: stroke; stroke: #0a131d; stroke-width: 4px; stroke-linejoin: round; }
 #isx-root .pf-fig svg .col { transition: opacity .2s; }
 #isx-root .pf-fig svg [tabindex]:focus-visible { outline: 2px solid var(--pgold); outline-offset: 2px; }
-#isx-root .pf-tw { position: absolute; inset: 0; overflow: auto; border: 1px solid var(--line); border-radius: 8px; }
+#isx-root .pf-tw { position: absolute; inset: 0; overflow: auto; border: 1px solid var(--line); border-radius: var(--sk-r-chip); }
 #isx-root .pf-tw table { width: 100%; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; }
 #isx-root .pf-tw table + table { margin-top: 14px; }
 #isx-root .pf-tw caption { text-align: left; padding: 8px 10px; color: var(--ink2); font-size: 12px; }
@@ -77,13 +77,13 @@
 #isx-root .pf-lg { flex: 1 1 auto; display: flex; flex-wrap: wrap; gap: 4px 16px; color: var(--ink2); font-size: 12px; }
 #isx-root .pf-lg span { display: inline-flex; align-items: center; gap: 6px; }
 #isx-root .pf-lg i { width: 14px; height: 3px; border-radius: 1.5px; display: inline-block; flex: none; }
-#isx-root .pf-lg i.bx { width: 10px; height: 10px; border-radius: 2px; }
+#isx-root .pf-lg i.bx { width: 10px; height: 10px; border-radius: var(--sk-r-seg); }
 #isx-root .pf-lg i.ol { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--ink2); }
-#isx-root .pf-lg i.dm { width: 9px; height: 9px; border-radius: 2px; transform: rotate(45deg); }
-#isx-root .pf-tbtn { height: 30px; padding: 0 13px; border: 1px solid #253442; border-radius: 999px; background: transparent; color: var(--ink2); cursor: pointer; font-family: var(--mono); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; }
+#isx-root .pf-lg i.dm { width: 9px; height: 9px; border-radius: var(--sk-r-seg); transform: rotate(45deg); }
+#isx-root .pf-tbtn { height: 30px; padding: 0 13px; border: 1px solid var(--sk-hair); border-radius: var(--sk-r-pill); background: transparent; color: var(--ink2); cursor: pointer; font-family: var(--mono); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; }
 #isx-root .pf-tbtn:hover { color: var(--ink); border-color: #3a4d5e; }
 #isx-root .pf-tbtn[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-#isx-root .pf-tip { position: absolute; z-index: 6; pointer-events: none; min-width: 180px; max-width: 290px; padding: 8px 10px; background: rgba(6, 11, 17, .97); border: 1px solid #253442; border-radius: 8px 8px 4px 4px; font-size: 12px; color: var(--ink2); box-shadow: 0 12px 30px -12px #000; }
+#isx-root .pf-tip { position: absolute; z-index: 6; pointer-events: none; min-width: 180px; max-width: 290px; padding: 8px 10px; background: rgba(6, 11, 17, .97); border: 1px solid var(--sk-hair); border-radius: 8px 8px 4px 4px; font-size: 12px; color: var(--ink2); box-shadow: 0 12px 30px -12px #000; }
 #isx-root .pf-tip b { display: block; color: var(--ink); font-weight: 600; font-size: 13px; margin-bottom: 3px; }
 #isx-root .pf-tip div { display: flex; justify-content: space-between; gap: 14px; }
 #isx-root .pf-tip div span:last-child { color: var(--ink); white-space: nowrap; }
@@ -96,7 +96,7 @@
 #isx-root .pf-text p { margin: 0 0 11px; }
 #isx-root .pf-x { font-size: 17px; line-height: 1.5; color: var(--ink); }
 #isx-root .pf-rd { padding-left: 12px; border-left: 2px solid var(--pgold); font-size: 15px; line-height: 1.5; color: var(--ink); }
-#isx-root .pf-why { padding: 9px 12px 10px; border: 1px solid #253442; border-radius: 10px; color: var(--ink2); font-size: 13.5px; line-height: 1.45; background: rgba(255, 181, 71, .04); }
+#isx-root .pf-why { padding: 9px 12px 10px; border: 1px solid var(--sk-hair); border-radius: var(--sk-r-ctl); color: var(--ink2); font-size: 13.5px; line-height: 1.45; background: rgba(255, 181, 71, .04); }
 #isx-root .pf-why b { display: block; margin-bottom: 2px; font-family: var(--mono); font-weight: 400; font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--pgold); }
 #isx-root .pf-nt { color: var(--ink2); font-size: 13px; }
 #isx-root .pf-mech p { font-size: 14.5px; line-height: 1.55; color: #c6d1db; }
@@ -104,7 +104,7 @@
 #isx-root .pf-src a { color: var(--ink2); text-underline-offset: 2px; }
 #isx-root .pf-src a:hover { color: var(--ink); }
 #isx-root .pf-doors { display: grid; gap: 8px; }
-#isx-root .pf-door { display: block; width: 100%; padding: 9px 13px 10px; border: 1px solid #2b3a49; border-radius: 12px; background: rgba(10, 18, 27, .6); color: var(--ink2); text-align: left; cursor: pointer; transition: border-color .18s, background .18s; }
+#isx-root .pf-door { display: block; width: 100%; padding: 9px 13px 10px; border: 1px solid var(--sk-hair2); border-radius: var(--sk-r-ctl); background: rgba(10, 18, 27, .6); color: var(--ink2); text-align: left; cursor: pointer; transition: border-color .18s, background .18s; }
 #isx-root .pf-door .dl { display: flex; align-items: center; gap: 8px; font-family: var(--display); font-weight: 600; font-size: 15px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink); }
 #isx-root .pf-door .dl b { font-weight: 600; margin-right: auto; }
 #isx-root .pf-door .dl i { font-style: normal; color: var(--pgold); font-size: 18px; line-height: 1; }
@@ -115,12 +115,12 @@
 #isx-root .pf-door.lock { border-style: dashed; cursor: default; background: transparent; }
 #isx-root .pf-door.lock .dl { color: var(--ink2); }
 #isx-root .pf-door.lock .dl svg { flex: none; color: var(--pi3); }
-#isx-root .pf-door.lock .dl em { font-style: normal; font-family: var(--mono); font-weight: 400; font-size: 9px; letter-spacing: .12em; color: var(--pgold); border: 1px solid rgba(255, 181, 71, .45); border-radius: 999px; padding: 2px 7px 1px; white-space: nowrap; }
+#isx-root .pf-door.lock .dl em { font-style: normal; font-family: var(--mono); font-weight: 400; font-size: 9px; letter-spacing: .12em; color: var(--pgold); border: 1px solid rgba(255, 181, 71, .45); border-radius: var(--sk-r-pill); padding: 2px 7px 1px; white-space: nowrap; }
 
 /* a link from a card of the machinery into this tab */
 #isx-root .pf-in { margin: 10px 0 0; }
-#isx-root .pf-in a { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border: 1px solid rgba(215, 139, 255, .5); border-radius: 999px; color: #e7c9ff; text-decoration: none; font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; }
-#isx-root .pf-in a:hover { background: rgba(215, 139, 255, .1); color: #fff; }
+#isx-root .pf-in a { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border: 1px solid rgba(215, 139, 255, .5); border-radius: var(--sk-r-pill); color: #e7c9ff; text-decoration: none; font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; }
+#isx-root .pf-in a:hover { background: rgba(215, 139, 255, .1); color: var(--sk-ink); }
 #isx-root .pf-in a i { font-style: normal; font-size: 14px; line-height: 1; }
 /* the ring's four doors */
 #isx-root .rgdoors:has(> .rgdoor:nth-child(4)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }

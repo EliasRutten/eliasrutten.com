@@ -1,0 +1,154 @@
+{
+ "v2/arc.css": {
+  "colours": 119,
+  "radii": 5
+ },
+ "v2/b1.css": {
+  "colours": 167,
+  "radii": 7
+ },
+ "v2/b3.css": {
+  "colours": 181,
+  "radii": 1
+ },
+ "v2/b4.css": {
+  "colours": 101,
+  "radii": 1
+ },
+ "v2/b6.css": {
+  "colours": 51,
+  "radii": 0
+ },
+ "v2/call.css": {
+  "colours": 132,
+  "radii": 0
+ },
+ "v2/clarity.css": {
+  "colours": 105,
+  "radii": 2
+ },
+ "v2/content.css": {
+  "colours": 113,
+  "radii": 0
+ },
+ "v2/enter.css": {
+  "colours": 75,
+  "radii": 0
+ },
+ "v2/entry.css": {
+  "colours": 29,
+  "radii": 1
+ },
+ "v2/firms.css": {
+  "colours": 107,
+  "radii": 1
+ },
+ "v2/fix.css": {
+  "colours": 60,
+  "radii": 1
+ },
+ "v2/interface.css": {
+  "colours": 86,
+  "radii": 5
+ },
+ "v2/onboard.css": {
+  "colours": 80,
+  "radii": 0
+ },
+ "v2/orrery.css": {
+  "colours": 200,
+  "radii": 1
+ },
+ "v2/phone.css": {
+  "colours": 64,
+  "radii": 2
+ },
+ "v2/printer.css": {
+  "colours": 45,
+  "radii": 0
+ },
+ "v2/profit.css": {
+  "colours": 35,
+  "radii": 5
+ },
+ "v2/qf.css": {
+  "colours": 0,
+  "radii": 0
+ },
+ "v2/reach.css": {
+  "colours": 51,
+  "radii": 0
+ },
+ "v2/sim.css": {
+  "colours": 46,
+  "radii": 3
+ },
+ "v2/sk1.css": {
+  "colours": 3,
+  "radii": 0
+ },
+ "v2/stage3.css": {
+  "colours": 167,
+  "radii": 3
+ },
+ "v2/stage4.css": {
+  "colours": 28,
+  "radii": 0
+ },
+ "v2/stage5.css": {
+  "colours": 23,
+  "radii": 1
+ },
+ "v2/stage8.css": {
+  "colours": 136,
+  "radii": 3
+ },
+ "v2/tiers.css": {
+  "colours": 56,
+  "radii": 1
+ },
+ "v2/v2.css": {
+  "colours": 79,
+  "radii": 4
+ },
+ "v2/welcome.css": {
+  "colours": 43,
+  "radii": 2
+ },
+ "v2/wip.css": {
+  "colours": 24,
+  "radii": 0
+ },
+ "index.html": {
+  "colours": 804,
+  "radii": 28
+ },
+ "story/base.css": {
+  "colours": 167,
+  "radii": 48
+ },
+ "story/device.css": {
+  "colours": 35,
+  "radii": 14
+ },
+ "story/feel.css": {
+  "colours": 69,
+  "radii": 40
+ },
+ "story/final.css": {
+  "colours": 164,
+  "radii": 23
+ },
+ "story/polish.css": {
+  "colours": 214,
+  "radii": 29
+ },
+ "story/sj11.css": {
+  "colours": 61,
+  "radii": 9
+ },
+ "story/sk1.css": {
+  "colours": 0,
+  "radii": 0
+ }
+}

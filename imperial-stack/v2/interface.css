@@ -28,14 +28,14 @@
 #isx-root.fs #isx-fs .fs-out { display: inline; }
 #isx-root #isx-fs .fsl { white-space: nowrap; }
 /* (a) beside the zoom buttons, on the Circuit's globe */
-#isx-root .zoom6 .dk-fs { display: inline-flex; align-items: center; gap: 7px; width: auto; height: 30px; padding: 0 11px 0 9px; border-radius: 8px; font: 600 12.5px/1 var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--ink); text-decoration: none; }
+#isx-root .zoom6 .dk-fs { display: inline-flex; align-items: center; gap: 7px; width: auto; height: 30px; padding: 0 11px 0 9px; border-radius: var(--sk-r-chip); font: 600 12.5px/1 var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--ink); text-decoration: none; }
 #isx-root .zoom6 .dk-fs svg { flex: none; width: 14px; height: 14px; color: #ffd27a; }
-#isx-root .zoom6 .dk-fs:hover { color: #fff; }
+#isx-root .zoom6 .dk-fs:hover { color: var(--sk-ink); }
 #isx-root .zoom6 .dk-fs[hidden] { display: none; }
-@media (pointer: coarse) { #isx-root .zoom6 .dk-fs { width: auto; height: 44px; padding: 0 14px 0 12px; border-radius: 12px; font-size: 13.5px; } #isx-root .zoom6 .dk-fs svg { width: 16px; height: 16px; } }
+@media (pointer: coarse) { #isx-root .zoom6 .dk-fs { width: auto; height: 44px; padding: 0 14px 0 12px; border-radius: var(--sk-r-ctl); font-size: 13.5px; } #isx-root .zoom6 .dk-fs svg { width: 16px; height: 16px; } }
 /* (b) the last segment of the bar, in the Simulator and Scenarios (and in the Circuit while the ring covers the globe) */
 #isx-root .rt-host .rt .dock6 .dk-fs { width: auto; display: inline-flex; align-items: center; gap: 8px; padding: 0 17px 0 14px; font: 600 13px/1 var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--ink2); border-radius: 0 999px 999px 0; }
-#isx-root .rt-host .rt .dock6 .dk-fs:hover { color: #fff; }
+#isx-root .rt-host .rt .dock6 .dk-fs:hover { color: var(--sk-ink); }
 #isx-root .rt-host .rt .dock6 .dk-fs svg { flex: none; }
 /* where the bar is short of room the label stands under the icon: below 1440 px, and in the Circuit's bar (eleven steps by name) on the ring */
 #isx-root .rt-host .rt[data-id="circuit"] .dock6 .dk-fs { flex-direction: column; justify-content: center; gap: 5px; padding: 0 10px 0 8px; font: 9px/1 var(--mono); letter-spacing: .08em; }
@@ -55,70 +55,70 @@
 
 /* ---------- 3. the bottom bar: the top strip's material, a lit bubble, flow marks ---------- */
 /* one rounded bar of dark glass, as the strip at the top: a soft gradient, a hairline edge, a light from above */
-#isx-root .rt-host .rt { border-radius: 999px; padding: 4px; border: 1px solid #22313f; background: linear-gradient(180deg, rgba(17, 27, 38, .9), rgba(7, 12, 18, .94));
+#isx-root .rt-host .rt { border-radius: var(--sk-r-pill); padding: 4px; border: 1px solid var(--sk-hair); background: linear-gradient(180deg, rgba(17, 27, 38, .9), rgba(7, 12, 18, .94));
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07), inset 0 -1px 0 rgba(0, 0, 0, .5), 0 14px 34px -20px rgba(0, 0, 0, .95); }
 /* no backdrop blur here, unlike the strip: the bar lies over the moving map, where a blur is redrawn with every frame, and at 90% opacity it added nothing to see */
 /* parts are divided by short hairlines that fade out at both ends, never by full-height rules */
 #isx-root .rt-host .rt > * + * { border-left: 1px solid transparent; border-image: linear-gradient(180deg, transparent 18%, #2c3d4d 34%, #2c3d4d 66%, transparent 82%) 1; }
 #isx-root .rt-host .rt > .rt-nx, #isx-root .rt-host .rt > .rt-nx + * { border-left: 0; border-image: none; }
-#isx-root .rt-host .rt button:focus-visible, #isx-root .rt-host .rt a:focus-visible { border-radius: 999px; }
+#isx-root .rt-host .rt button:focus-visible, #isx-root .rt-host .rt a:focus-visible { border-radius: var(--sk-r-pill); }
 /* Back: a round button at the bar's left end */
-#isx-root .rt-host .rt .rt-bk { width: 46px; border-radius: 999px; }
+#isx-root .rt-host .rt .rt-bk { width: 46px; border-radius: var(--sk-r-pill); }
 #isx-root .rt-host .rt .rt-bk:hover { background: rgba(255, 255, 255, .05); }
 /* Next: the lit pill, in the grammar of the open tab at the top (gold: what is in focus) */
-#isx-root .rt-host .rt .rt-nx { margin: 0 6px 0 0; border-radius: 999px; padding: 0 14px 0 20px; color: #ffe2a6;
+#isx-root .rt-host .rt .rt-nx { margin: 0 6px 0 0; border-radius: var(--sk-r-pill); padding: 0 14px 0 20px; color: #ffe2a6;
   background: radial-gradient(120% 150% at 50% 118%, rgba(255, 210, 122, .4) 0%, rgba(255, 210, 122, .11) 52%, transparent 78%), rgba(255, 255, 255, .04);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, #ffd27a 48%, #22313f), inset 0 -2px 0 -0.5px #ffd27a, 0 0 26px -8px #ffd27a; transition: box-shadow .25s ease, background .25s ease, color .2s; }
-#isx-root .rt-host .rt .rt-nx:hover { color: #fff; background: radial-gradient(120% 150% at 50% 118%, rgba(255, 210, 122, .52) 0%, rgba(255, 210, 122, .16) 52%, transparent 78%), rgba(255, 255, 255, .05); box-shadow: inset 0 0 0 1px color-mix(in srgb, #ffd27a 70%, #22313f), inset 0 -2px 0 -0.5px #ffd27a, 0 0 30px -6px #ffd27a; }
+#isx-root .rt-host .rt .rt-nx:hover { color: var(--sk-ink); background: radial-gradient(120% 150% at 50% 118%, rgba(255, 210, 122, .52) 0%, rgba(255, 210, 122, .16) 52%, transparent 78%), rgba(255, 255, 255, .05); box-shadow: inset 0 0 0 1px color-mix(in srgb, #ffd27a 70%, #22313f), inset 0 -2px 0 -0.5px #ffd27a, 0 0 30px -6px #ffd27a; }
 #isx-root .rt-host .rt .rt-nx b { text-shadow: 0 0 16px rgba(255, 210, 122, .45); }
-#isx-root .rt-host .rt .rt-nx.hold, #isx-root .rt-host .rt .rt-nx.off { background: rgba(255, 255, 255, .025); box-shadow: inset 0 0 0 1px #22313f; color: #8193a2; }
+#isx-root .rt-host .rt .rt-nx.hold, #isx-root .rt-host .rt .rt-nx.off { background: rgba(255, 255, 255, .025); box-shadow: inset 0 0 0 1px #22313f; color: var(--sk-ink3); }
 #isx-root .rt-host .rt .rt-nx.hold b, #isx-root .rt-host .rt .rt-nx.off b { text-shadow: none; }
 #isx-root .rt-host .rt .rt-nx.br { color: #ffb39a; background: radial-gradient(120% 150% at 50% 118%, rgba(255, 138, 92, .42) 0%, rgba(255, 138, 92, .11) 52%, transparent 78%), rgba(255, 255, 255, .04); box-shadow: inset 0 0 0 1px color-mix(in srgb, #ff8a5c 48%, #22313f), inset 0 -2px 0 -0.5px #ff8a5c, 0 0 26px -8px #ff8a5c; }
 #isx-root .rt-host .rt .rt-nx.br b { text-shadow: 0 0 16px rgba(255, 138, 92, .45); }
 /* the route: the bubble lies under the marks, the flow marks over them */
 #isx-root .rt-host .rt .rt-segs { position: relative; z-index: 1; }
-#isx-root .rt-host .rt .rt-here { left: 0; top: 0; bottom: auto; width: 20px; height: 14px; border-radius: 999px; --hc: #ffd27a;
+#isx-root .rt-host .rt .rt-here { left: 0; top: 0; bottom: auto; width: 20px; height: 14px; border-radius: var(--sk-r-pill); --hc: #ffd27a;
   background: radial-gradient(120% 150% at 50% 118%, color-mix(in srgb, var(--hc) 42%, transparent) 0%, color-mix(in srgb, var(--hc) 12%, transparent) 52%, transparent 78%), rgba(255, 255, 255, .04);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--hc) 48%, #22313f), inset 0 -2px 0 -0.5px var(--hc), 0 0 22px -8px var(--hc);
   transition: transform var(--mo-t) var(--mo), width var(--mo-t) var(--mo), height var(--mo-t) var(--mo), opacity .25s ease, box-shadow .4s ease, background .4s ease; }
 #isx-root .rt-host .rt .rt-here.cut { transition: none; }
 #isx-root .rt-host .rt.cp .rt-here, #isx-root .rt-host .rt.ph .rt-here { bottom: auto; }
 #isx-root .rt-host .rt .rt-flow { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
-#isx-root .rt-host .rt .rt-flow i { position: absolute; left: 0; width: 8px; height: 2px; border-radius: 2px; background: var(--hc, #ffd27a); box-shadow: 0 0 8px var(--hc, #ffd27a); opacity: 0; }
+#isx-root .rt-host .rt .rt-flow i { position: absolute; left: 0; width: 8px; height: 2px; border-radius: var(--sk-r-seg); background: var(--hc, #ffd27a); box-shadow: 0 0 8px var(--hc, #ffd27a); opacity: 0; }
 /* the step in hand no longer needs its own glow: the bubble carries it */
 #isx-root .rt-host .rt .rt-m.c::before, #isx-root .rt-host .rt .rt-l.c::before { box-shadow: none; }
 #isx-root .rt-host .rt .rt-s.lab { grid-template-rows: 16px 1fr; }
-#isx-root .rt-host .rt .rt-st { padding: 3px 3px 5px; border-radius: 999px; }
+#isx-root .rt-host .rt .rt-st { padding: 3px 3px 5px; border-radius: var(--sk-r-pill); }
 #isx-root .rt-host .rt .rt-flow i { width: 9px; }
 #isx-root .rt-host .rt .rt-st.c b { text-shadow: 0 0 14px color-mix(in srgb, var(--sc) 60%, transparent); }
 /* the tab's own switch: the open one framed, as the views in the top strip */
 #isx-root .rt-host .rt .rt-ctl { align-items: center; padding: 0 4px; gap: 2px; }
 #isx-root .rt-host .rt .rt-sw { align-self: stretch; align-items: center; gap: 2px; }
-#isx-root .rt-host .rt .rt-swb, #isx-root .rt-host .rt .rt-tg { height: 36px; border-radius: 999px; }
+#isx-root .rt-host .rt .rt-swb, #isx-root .rt-host .rt .rt-tg { height: 36px; border-radius: var(--sk-r-pill); }
 #isx-root .rt-host .rt .rt-swb + .rt-swb { border-left: 0; }
 #isx-root .rt-host .rt .rt-swb[aria-pressed="true"], #isx-root .rt-host .rt .rt-tg[aria-pressed="true"] { background: rgba(255, 255, 255, .045); box-shadow: inset 0 0 0 1px color-mix(in srgb, #ffd27a 42%, #22313f); }
-#isx-root .rt-host .rt .rt-line { border-radius: 999px; }
+#isx-root .rt-host .rt .rt-line { border-radius: var(--sk-r-pill); }
 /* the dock: round segments; the thesis keeps its Substack orange, as a lit pill */
 #isx-root .rt-host .rt .dock6 { align-items: center; padding-left: 5px; gap: 2px; }
-#isx-root .rt-host .rt .dock6 .dk { height: 40px; border-radius: 999px; }
+#isx-root .rt-host .rt .dock6 .dk { height: 40px; border-radius: var(--sk-r-pill); }
 #isx-root .rt-host .rt .dock6 .dk:not(.dk-fs) { width: 42px; }
 #isx-root .rt-host .rt .dock6 .dk ~ .dk { border-left: 0; }
 #isx-root .rt-host .rt .dock6 .dk-th { box-shadow: 0 0 18px -6px #FF6719; }
-#isx-root .rt-host .rt .dock6 .dk-fs { height: 40px; border-radius: 999px; }
+#isx-root .rt-host .rt .dock6 .dk-fs { height: 40px; border-radius: var(--sk-r-pill); }
 @media (min-width: 1440px) { #isx-root .rt-host .rt:not([data-id="circuit"]) .dock6 .dk-fs { padding: 0 15px 0 12px; } }
-#isx-root .rt-host .rt .dock6 .dk-sh:has(+ .shpop:last-child) { border-radius: 999px; width: 42px; padding-right: 0; margin-right: 3px; }
+#isx-root .rt-host .rt .dock6 .dk-sh:has(+ .shpop:last-child) { border-radius: var(--sk-r-pill); width: 42px; padding-right: 0; margin-right: 3px; }
 @media (max-width: 1279px) { #isx-root .rt-host .rt .dock6 .dk:not(.dk-fs) { width: 38px; } }
 #isx-root .rt-host .rt.cp .dock6 .dk:not(.dk-fs) { width: 36px; }
 /* phones: the bar's three parts keep their own boxes; the ends are round and the material is the same */
 #isx-root .rt-host .rt.ph { padding: 0; border: 0; background: none; box-shadow: none; border-radius: 0; }
 #isx-root .rt-host .rt.ph > * + * { border-image: none; }
-#isx-root .rt-host .rt.ph .rt-bk { border-radius: 999px 0 0 999px; border: 1px solid #22313f; border-right: 0; background: linear-gradient(180deg, rgba(17, 27, 38, .98), rgba(7, 12, 18, .98)); }
-#isx-root .rt-host .rt.ph .rt-route { border: 1px solid #22313f; border-left-color: rgba(255, 255, 255, .07); border-right: 0; background: linear-gradient(180deg, rgba(17, 27, 38, .98), rgba(7, 12, 18, .98)); }
+#isx-root .rt-host .rt.ph .rt-bk { border-radius: 999px 0 0 999px; border: 1px solid var(--sk-hair); border-right: 0; background: linear-gradient(180deg, rgba(17, 27, 38, .98), rgba(7, 12, 18, .98)); }
+#isx-root .rt-host .rt.ph .rt-route { border: 1px solid var(--sk-hair); border-left-color: rgba(255, 255, 255, .07); border-right: 0; background: linear-gradient(180deg, rgba(17, 27, 38, .98), rgba(7, 12, 18, .98)); }
 #isx-root .rt-host .rt.ph .rt-nx { margin: 0; border-radius: 0 999px 999px 0; border: 0; padding: 0 12px 0 14px;
   background: radial-gradient(120% 150% at 50% 118%, rgba(255, 210, 122, .4) 0%, rgba(255, 210, 122, .11) 52%, transparent 78%), linear-gradient(180deg, rgb(24, 30, 36), rgb(11, 15, 20)); }
 #isx-root .rt-host .rt.ph .rt-nx.hold, #isx-root .rt-host .rt.ph .rt-nx.off { background: linear-gradient(180deg, rgba(17, 27, 38, .98), rgba(7, 12, 18, .98)); box-shadow: inset 0 0 0 1px #22313f; }
 #isx-root .rt-host .rt.ph .rt-nx.br { background: radial-gradient(120% 150% at 50% 118%, rgba(255, 138, 92, .42) 0%, rgba(255, 138, 92, .11) 52%, transparent 78%), linear-gradient(180deg, rgb(26, 24, 26), rgb(12, 13, 17)); }
-#isx-root .rt-host .rt.ph .rt-ctl { border-radius: 999px; border: 1px solid #22313f; background: linear-gradient(180deg, rgba(17, 27, 38, .98), rgba(7, 12, 18, .98)); padding: 0; gap: 0; align-items: stretch; }
+#isx-root .rt-host .rt.ph .rt-ctl { border-radius: var(--sk-r-pill); border: 1px solid var(--sk-hair); background: linear-gradient(180deg, rgba(17, 27, 38, .98), rgba(7, 12, 18, .98)); padding: 0; gap: 0; align-items: stretch; }
 /* on a phone every control in that row keeps the row's full height (44 px to touch) */
 #isx-root .rt-host .rt.ph .rt-sw { align-items: stretch; gap: 0; }
 #isx-root .rt-host .rt.ph .rt-swb, #isx-root .rt-host .rt.ph .rt-tg { height: auto; }
@@ -177,18 +177,18 @@
 #isx-root .ringl li button { background: linear-gradient(180deg, #121d28, #0a121a 55%, #070c12); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06); }
 
 /* ---------- 5. three doors at the end of the ring ---------- */
-#isx-root .tournarr .rgk { margin: 14px 0 7px; font: 9.5px/1 var(--mono); letter-spacing: .18em; text-transform: uppercase; color: #8fa3b6; }
+#isx-root .tournarr .rgk { margin: 14px 0 7px; font: 9.5px/1 var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--sk-ink3); }
 #isx-root .tournarr .rgdw { container-type: inline-size; }
 #isx-root .tournarr .rgdoors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 #isx-root .tournarr .rgdoor { position: relative; display: grid; grid-template-rows: auto 1fr auto; align-content: start; gap: 6px; min-height: 132px; padding: 13px 11px 9px; border-radius: 16px 16px 8px 8px; text-decoration: none; color: var(--ink);
-  border: 1px solid color-mix(in srgb, var(--dc) 34%, #22313f);
+  border: 1px solid color-mix(in srgb, var(--dc) 34%, var(--sk-hair));
   background: radial-gradient(130% 62% at 50% -6%, color-mix(in srgb, var(--dc) 22%, transparent) 0%, color-mix(in srgb, var(--dc) 6%, transparent) 55%, transparent 80%), linear-gradient(180deg, #101a24, #080e15);
   box-shadow: inset 0 2px 0 -0.5px var(--dc), 0 10px 22px -16px rgba(0, 0, 0, .9); transition: border-color .25s ease, box-shadow .25s ease, background .25s ease, transform var(--mo-t) var(--mo); }
 #isx-root .tournarr .rgdoor b { font: 600 14px/1.12 var(--display); letter-spacing: .07em; text-transform: uppercase; color: var(--dc); text-wrap: balance; }
 #isx-root .tournarr .rgdoor span { font: 12px/1.38 var(--sans); color: #b4c2ce; text-wrap: pretty; }
 #isx-root .tournarr .rgdoor i { justify-self: end; font: 14px/1 var(--sans); font-style: normal; color: var(--dc); opacity: .8; transition: transform var(--mo-t) var(--mo), opacity .2s; }
-#isx-root .tournarr .rgdoor:hover, #isx-root .tournarr .rgdoor:focus-visible { border-color: color-mix(in srgb, var(--dc) 70%, #22313f); box-shadow: inset 0 2px 0 -0.5px var(--dc), 0 0 26px -10px var(--dc), 0 10px 22px -16px rgba(0, 0, 0, .9); }
-#isx-root .tournarr .rgdoor:hover span, #isx-root .tournarr .rgdoor:focus-visible span { color: #e4ebf1; }
+#isx-root .tournarr .rgdoor:hover, #isx-root .tournarr .rgdoor:focus-visible { border-color: color-mix(in srgb, var(--dc) 70%, var(--sk-hair)); box-shadow: inset 0 2px 0 -0.5px var(--dc), 0 0 26px -10px var(--dc), 0 10px 22px -16px rgba(0, 0, 0, .9); }
+#isx-root .tournarr .rgdoor:hover span, #isx-root .tournarr .rgdoor:focus-visible span { color: var(--sk-ink); }
 #isx-root .tournarr .rgdoor:hover i, #isx-root .tournarr .rgdoor:focus-visible i { transform: translateX(3px); opacity: 1; }
 #isx-root .tournarr .rgdoor:focus-visible { outline: 2px solid #ffd27a; outline-offset: 2px; }
 #isx-root .tournarr .rgacts { margin-top: 10px; }
@@ -196,7 +196,7 @@
 /* a narrow card (small laptops, tablets, phones): the three doors as three rows of the same size */
 @container (max-width: 345px) {
   #isx-root .tournarr .rgdoors { grid-template-columns: minmax(0, 1fr); gap: 6px; }
-  #isx-root .tournarr .rgdoor { grid-template-rows: auto auto; grid-template-columns: minmax(0, 1fr) auto; column-gap: 10px; row-gap: 3px; min-height: 0; padding: 10px 12px 10px; border-radius: 12px; box-shadow: inset 2px 0 0 -0.5px var(--dc), 0 10px 22px -16px rgba(0, 0, 0, .9);
+  #isx-root .tournarr .rgdoor { grid-template-rows: auto auto; grid-template-columns: minmax(0, 1fr) auto; column-gap: 10px; row-gap: 3px; min-height: 0; padding: 10px 12px 10px; border-radius: var(--sk-r-ctl); box-shadow: inset 2px 0 0 -0.5px var(--dc), 0 10px 22px -16px rgba(0, 0, 0, .9);
     background: radial-gradient(60% 130% at -4% 50%, color-mix(in srgb, var(--dc) 20%, transparent) 0%, transparent 75%), linear-gradient(180deg, #101a24, #080e15); }
   #isx-root .tournarr .rgdoor span { grid-column: 1; }
   #isx-root .tournarr .rgdoor i { grid-column: 2; grid-row: 1 / 3; align-self: center; }
@@ -216,4 +216,4 @@
 @media (max-width: 760px) { #isx-root .fsw .lg { display: none; } #isx-root .fsw .sm { display: inline; } }
 /* a line opens its card on a click, as an actor does */
 #isx-root .feh { cursor: pointer; }
-#isx-root .dossier .pk .rl-sw { display: inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 2px; }
+#isx-root .dossier .pk .rl-sw { display: inline-block; width: 14px; height: 3px; border-radius: var(--sk-r-seg); vertical-align: middle; margin-right: 2px; }

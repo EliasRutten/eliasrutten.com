@@ -27,12 +27,12 @@
 #isx-root .s2 .s5two { display: grid; grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr); gap: 10px; align-items: stretch; }
 #isx-root #isx-cock.s2 .s2card .s5two > button { height: auto; align-self: stretch; }
 #isx-root #isx-cock.s2 .s2card .s5two .s4go { min-height: 72px; padding: 10px 14px 10px 18px; }
-#isx-root #isx-cock.s2 .s2card .s5full { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 72px; margin: 0; padding: 10px 12px 10px 16px; border-radius: 13px; border: 1px solid #6c7f91; background: rgba(255, 255, 255, .04); color: #fff; text-align: left; cursor: pointer; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05); transition: border-color .18s, background .18s; }
-#isx-root #isx-cock.s2 .s2card .s5full:hover { border-color: #e4ebf1; background: rgba(255, 255, 255, .09); }
+#isx-root #isx-cock.s2 .s2card .s5full { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 72px; margin: 0; padding: 10px 12px 10px 16px; border-radius: var(--sk-r-ctl); border: 1px solid #6c7f91; background: rgba(255, 255, 255, .04); color: var(--sk-ink); text-align: left; cursor: pointer; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05); transition: border-color .18s, background .18s; }
+#isx-root #isx-cock.s2 .s2card .s5full:hover { border-color: var(--sk-ink); background: rgba(255, 255, 255, .09); }
 #isx-root #isx-cock.s2 .s2card .s5full:focus-visible { outline: 2px solid #ffb547; outline-offset: 3px; }
-#isx-root #isx-cock.s2 .s2card .s5full b { display: block; font-family: var(--display); font-weight: 600; font-size: 18px; letter-spacing: .07em; text-transform: uppercase; line-height: 1.1; color: #fff; }
+#isx-root #isx-cock.s2 .s2card .s5full b { display: block; font-family: var(--display); font-weight: 600; font-size: 18px; letter-spacing: .07em; text-transform: uppercase; line-height: 1.1; color: var(--sk-ink); }
 #isx-root #isx-cock.s2 .s2card .s5full small { display: block; margin-top: 3px; font-family: var(--sans); font-size: 12px; line-height: 1.3; letter-spacing: 0; text-transform: none; color: #b6c3cf; }
-#isx-root #isx-cock.s2 .s2card .s5full svg { flex: none; width: 20px; height: 20px; color: #c9d4de; }
+#isx-root #isx-cock.s2 .s2card .s5full svg { flex: none; width: 20px; height: 20px; color: var(--sk-ink); }
 #isx-root .s2 .s5two + .s4or { justify-content: flex-start; }
 
 /* ---------- the bar: Back to the guide says where the guide stands ---------- */
@@ -96,13 +96,13 @@
 @keyframes isx-s5in { from { opacity: 0; } }
 
 /* ---------- the full ladder: a quiet list, the rest behind a click ---------- */
-#isx-root #isx-cock.s2 .s5lad { position: absolute; z-index: 8; top: 150px; right: 18px; width: min(940px, calc(100% - 36px)); max-height: calc(100% - 238px); overflow-y: auto; scrollbar-width: thin; padding: 14px 16px 12px; border-radius: 16px; background: rgba(8, 13, 19, .985); border: 1px solid #253442; box-shadow: 0 30px 70px -26px #000; color: var(--ink); animation: isx-tray2 .22s ease both; }
+#isx-root #isx-cock.s2 .s5lad { position: absolute; z-index: 8; top: 150px; right: 18px; width: min(940px, calc(100% - 36px)); max-height: calc(100% - 238px); overflow-y: auto; scrollbar-width: thin; padding: 14px 16px 12px; border-radius: var(--sk-r-panel); background: rgba(8, 13, 19, .985); border: 1px solid var(--sk-hair); box-shadow: 0 30px 70px -26px #000; color: var(--ink); animation: isx-tray2 .22s ease both; }
 #isx-root #isx-cock.s2 .s5lad[hidden] { display: none; }
 #isx-root .s5lad .s5h { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 6px; }
-#isx-root .s5lad .s5h h3 { margin: 0; font-family: var(--display); font-weight: 600; font-size: 22px; line-height: 1.1; letter-spacing: .06em; text-transform: uppercase; color: #fff; }
+#isx-root .s5lad .s5h h3 { margin: 0; font-family: var(--display); font-weight: 600; font-size: 22px; line-height: 1.1; letter-spacing: .06em; text-transform: uppercase; color: var(--sk-ink); }
 #isx-root .s5lad .s5h p { margin: 3px 0 0; font-size: 12.5px; line-height: 1.4; color: var(--ink2); }
 #isx-root .s5lad .s5cl { flex: none; width: 34px; height: 34px; margin: -4px -6px 0 0; border: 0; border-radius: 50%; background: none; color: var(--ink2); font-size: 20px; line-height: 1; cursor: pointer; }
-#isx-root .s5lad .s5cl:hover { color: #fff; background: rgba(255, 255, 255, .06); }
+#isx-root .s5lad .s5cl:hover { color: var(--sk-ink); background: rgba(255, 255, 255, .06); }
 #isx-root .s5lad .s5cl:focus-visible, #isx-root .s5lad .s5rb:focus-visible, #isx-root .s5lad .s5find:focus-visible, #isx-root .s5lad summary:focus-visible { outline: 2px solid #ffb547; outline-offset: 2px; }
 #isx-root .s5lad .s5cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px 22px; align-items: start; }
 #isx-root .s5lad .s5g-up { grid-column: 1; grid-row: 1; }
@@ -112,9 +112,9 @@
 #isx-root .s5lad .s5g h4 b { font-family: var(--display); font-weight: 600; font-size: 14.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--zc); }
 #isx-root .s5lad .s5g h4 span { font-family: var(--mono); font-weight: 400; font-size: 10px; letter-spacing: .03em; color: var(--ink2); }
 #isx-root .s5lad .s5g ul { list-style: none; margin: 0; padding: 0; }
-#isx-root .s5lad .s5rb { display: grid; grid-template-columns: minmax(0, 1fr) auto 12px; grid-template-areas: "n v c" "m m c"; column-gap: 10px; row-gap: 0; align-items: baseline; width: 100%; margin: 0; padding: 3px 8px 4px; border: 0; border-radius: 8px; background: none; color: var(--ink); text-align: left; font: inherit; }
+#isx-root .s5lad .s5rb { display: grid; grid-template-columns: minmax(0, 1fr) auto 12px; grid-template-areas: "n v c" "m m c"; column-gap: 10px; row-gap: 0; align-items: baseline; width: 100%; margin: 0; padding: 3px 8px 4px; border: 0; border-radius: var(--sk-r-chip); background: none; color: var(--ink); text-align: left; font: inherit; }
 #isx-root .s5lad button.s5rb { cursor: pointer; }
-#isx-root .s5lad .s5n { grid-area: n; min-width: 0; font-family: var(--sans); font-size: 13px; line-height: 1.3; color: #eef3f7; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#isx-root .s5lad .s5n { grid-area: n; min-width: 0; font-family: var(--sans); font-size: 13px; line-height: 1.3; color: var(--sk-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #isx-root .s5lad .s5v { grid-area: v; font-family: var(--display); font-weight: 700; font-size: 15.5px; line-height: 1.2; letter-spacing: .02em; color: var(--tc); white-space: nowrap; font-variant-numeric: tabular-nums; }
 #isx-root .s5lad .s5m { grid-area: m; min-width: 0; font-size: 11.5px; line-height: 1.35; color: var(--ink2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #isx-root .s5lad .s5c { grid-area: c; align-self: center; width: 7px; height: 7px; border-right: 1.5px solid var(--ink3); border-bottom: 1.5px solid var(--ink3); transform: rotate(45deg) translate(-2px, -2px); transition: transform .18s; }
@@ -124,23 +124,23 @@
 #isx-root .s5lad .s5rb[aria-expanded="true"] .s5c { transform: rotate(-135deg) translate(-2px, -2px); }
 #isx-root .s5lad .s5later .s5n, #isx-root .s5lad .s5later .s5m { color: var(--ink3); }
 #isx-root .s5lad .s5later .s5v { color: var(--ink3); }
-#isx-root .s5lad .s5d { margin: 2px 8px 8px; padding: 8px 12px 10px; border-left: 2px solid var(--tc); border-radius: 0 8px 8px 0; background: rgba(255, 255, 255, .025); font-size: 12.5px; line-height: 1.45; color: #cfd9e2; }
+#isx-root .s5lad .s5d { margin: 2px 8px 8px; padding: 8px 12px 10px; border-left: 2px solid var(--tc); border-radius: 0 8px 8px 0; background: rgba(255, 255, 255, .025); font-size: 12.5px; line-height: 1.45; color: var(--sk-ink); }
 #isx-root .s5lad .s5d[hidden] { display: none; }
 #isx-root .s5lad .s5d p { margin: 0 0 6px; }
-#isx-root .s5lad .s5dk b { font-weight: 600; color: #fff; }
+#isx-root .s5lad .s5dk b { font-weight: 600; color: var(--sk-ink); }
 #isx-root .s5lad .s5dk span { margin-left: 9px; font-family: var(--mono); font-size: 10.5px; color: var(--ink2); }
 #isx-root .s5lad .s5d .lsrc { margin-top: 0; font-size: 10.5px; color: var(--ink2); }
-#isx-root .s5lad .s5find { display: inline-flex; align-items: center; gap: 6px; height: 30px; margin-top: 8px; padding: 0 12px; border-radius: 8px; border: 1px solid #33475a; background: none; color: var(--ink); cursor: pointer; font-family: var(--display); font-weight: 600; font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; }
-#isx-root .s5lad .s5find:hover { border-color: #8fa3b6; color: #fff; }
+#isx-root .s5lad .s5find { display: inline-flex; align-items: center; gap: 6px; height: 30px; margin-top: 8px; padding: 0 12px; border-radius: var(--sk-r-chip); border: 1px solid var(--sk-hair2); background: none; color: var(--ink); cursor: pointer; font-family: var(--display); font-weight: 600; font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; }
+#isx-root .s5lad .s5find:hover { border-color: var(--sk-ink3); color: var(--sk-ink); }
 #isx-root .s5lad .s5find svg { width: 14px; height: 14px; }
 /* what stood around the rungs: one click away */
 #isx-root .s5lad .s5x { margin: 2px 0 0; }
-#isx-root .s5lad .s5x > summary { display: flex; align-items: baseline; gap: 9px; min-height: 24px; padding: 3px 8px; border-radius: 8px; cursor: pointer; list-style: none; font-family: var(--mono); font-size: 10px; letter-spacing: .02em; line-height: 1.5; color: var(--ink2); white-space: nowrap; overflow: hidden; }
+#isx-root .s5lad .s5x > summary { display: flex; align-items: baseline; gap: 9px; min-height: 24px; padding: 3px 8px; border-radius: var(--sk-r-chip); cursor: pointer; list-style: none; font-family: var(--mono); font-size: 10px; letter-spacing: .02em; line-height: 1.5; color: var(--ink2); white-space: nowrap; overflow: hidden; }
 #isx-root .s5lad .s5x > summary::-webkit-details-marker { display: none; }
 #isx-root .s5lad .s5x > summary span { flex: none; letter-spacing: .1em; text-transform: uppercase; color: var(--ink); }
 #isx-root .s5lad .s5x > summary::after { content: "+"; margin-left: auto; font-size: 13px; color: var(--ink2); }
 #isx-root .s5lad .s5x[open] > summary::after { content: "–"; }
-#isx-root .s5lad .s5x > summary:hover { background: rgba(255, 255, 255, .04); color: #fff; }
+#isx-root .s5lad .s5x > summary:hover { background: rgba(255, 255, 255, .04); color: var(--sk-ink); }
 #isx-root .s5lad .s5xs { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px 8px 6px; }
 #isx-root .s5lad .fig3, #isx-root .s5lad .slot3 { display: inline-flex; height: 28px; padding: 0 9px; }
 #isx-root .s5lad .fig3 .tv { font-size: 15px; line-height: 28px; }

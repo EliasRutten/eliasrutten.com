@@ -4,18 +4,18 @@
    .ctarow6 .cta6b, .cta6-th, .cta-cup, with #isx-root's dark text on the orange and b4.css's border on the coffee), so the two pages
    show the same buttons; scripts/same-buttons.js compares them property by property. The second round's shared skin changes both. ---------- */
 @font-face { font-family: "Saira Condensed"; font-weight: 700; font-style: normal; font-display: swap; src: url(fonts/saira-condensed-700.woff2) format("woff2"); }   /* the Circuit's own file, as embedded in its page */
-.cta6b { line-height: 24px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 290px; max-width: 100%; height: 48px; border-radius: 12px; text-decoration: none; font-family: "Saira Condensed", "Arial Narrow", sans-serif; font-weight: 700; font-size: 16px; letter-spacing: .1em; text-transform: uppercase; transition: background .15s, border-color .15s, box-shadow .2s, translate .15s; }
+.cta6b { line-height: 24px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 290px; max-width: 100%; height: 48px; border-radius: 12px; text-decoration: none; font-family: var(--sk-hd); font-weight: 700; font-size: 16px; letter-spacing: .1em; text-transform: uppercase; transition: background .15s, border-color .15s, box-shadow .2s, translate .15s; }
 .cta6b:hover { translate: 0 -1px; }
 .cta6-th { border: 1px solid #ff6719; background: #ff6719; color: #1c0c03; width: auto; min-width: 290px; padding: 0 22px; }
 .cta6-th:hover { background: #ff7a38; border-color: #ff7a38; box-shadow: 0 0 18px rgba(255, 103, 25, .3); }
 .cta6-th .ssl { color: #1c0c03; }
-.cta-cup { border: 1px solid color-mix(in srgb, #ffd27a 45%, #2a3a4a); background: color-mix(in srgb, #ffdd00 7%, #0b131b); color: #ffe680; }
+.cta-cup { border: 1px solid color-mix(in srgb, #ffd27a 45%, var(--sk-hair2)); background: color-mix(in srgb, #ffdd00 7%, #0b131b); color: #ffe680; }
 .cta-cup:hover { color: #fff6c2; box-shadow: 0 0 18px rgba(255, 221, 0, .2); }
 .cta6b .cup { font-size: 17px; line-height: 1; }
 @media (max-width: 760px) { .cta6b { width: 100%; } }
 /* the start screen's row: undo the old small pills (final.css .sback a) */
 #start .sback { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 12px 0 0; }
-#start .sback a.cta6b { min-height: 0; padding: 0; border-radius: 12px; font: 700 16px/24px "Saira Condensed", "Arial Narrow", sans-serif; letter-spacing: .1em; text-transform: uppercase; box-shadow: none; }
+#start .sback a.cta6b { min-height: 0; padding: 0; border-radius: 12px; font: 700 16px/24px var(--sk-hd); letter-spacing: .1em; text-transform: uppercase; box-shadow: none; }
 #start .sback a.cta6-th { padding: 0 22px; background: #ff6719; color: #1c0c03; }
 #start .sback a.cta6-th:hover { background: #ff7a38; box-shadow: 0 0 18px rgba(255, 103, 25, .3); }
 #start .sback a.cta-cup { background: color-mix(in srgb, #ffdd00 7%, #0b131b); color: #ffe680; box-shadow: none; }

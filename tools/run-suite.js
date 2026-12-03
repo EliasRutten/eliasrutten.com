@@ -1,5 +1,5 @@
 /* The full check suite, one check after another (go-live rounds only; every other round runs the small set in claude/START-HERE.md).
-   Usage: node tools/run-suite.js [--out=tools/results/<commit>.json] [--logs=<dir>] [--port=8731] [--only=a,b] [--skip=a,b]
+   Usage: node tools/run-suite.js [--out=tools/results/<commit>.json] [--logs=<dir>] [--port=8731] [--base=<url>] [--only=a,b] [--skip=a,b]
    Starts `python3 -m http.server` at the repo root itself, runs each check with its own log file, and writes one results file:
    per check the exit code, the PASS and FAIL counts, the names of the failed lines, the seconds it took and the commit it ran against.
    Needs playwright (NODE_PATH may point to it) and axe-core (AXE=/path/to/axe.min.js, else `require.resolve('axe-core/axe.min.js')`).
@@ -18,7 +18,7 @@ const logs = path.resolve(root, arg('logs', `/tmp/suite-${commit}`));
 const port = arg('port', '8731');
 const only = arg('only', '').split(',').filter(Boolean);
 const skip = arg('skip', '').split(',').filter(Boolean);
-const base = `http://127.0.0.1:${port}/imperial-stack/`;
+const base = arg('base', `http://127.0.0.1:${port}/imperial-stack/?map`);   /* SK-1: since SJ-10b the plain address opens the story; the map's checks open it with ?map (--base= to change) */
 const ORDER = ['b4', 'b6', 'content', 'entry', 'thesis', 'fix', 'onboard', 'welcome', 'stage1', 'stage2', 'stage3', 'profit', 'arc', 'b1', 'b3',
   'interface', 'firms', 'clarity', 'tiers', 'stage5', 'axe'];
 const list = ORDER.filter(n => (!only.length || only.includes(n)) && !skip.includes(n));

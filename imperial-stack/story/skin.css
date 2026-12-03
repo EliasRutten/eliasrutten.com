@@ -1,0 +1,74 @@
+/* THE SKIN (round SK-1, 3 Dec 2026). The one place a look's values live, for the story AND the Circuit.
+   Source: imperial-stack-work prototypes/sj-feel/src/skin.css. make-page.py copies it into the story (skin.css, loaded first);
+   site-page.py also writes it to the site as imperial-stack/v2/skin.css, which the Circuit loads before its own sheets.
+   scripts/skin-check.js fails if the two copies differ, and if any sheet of either page sets a colour, a font or a radius outside
+   these tokens beyond the count frozen in scripts/skin-baseline.json (a ratchet: the count may only fall).
+   Tokens only: no selector here draws anything, so this file can never move a layout by itself.
+
+   The voice is Max Moat's lettering (what Elias liked in the story, 30 Nov to 3 Dec):
+     · labels in Chakra Petch 600, small, upper case, spaced .1 to .16 em (his name plate, the device's keys, the stamp);
+     · figures in Departure Mono, the pixel face, only at 11, 22 or 33 px, where one square of the face is a whole screen pixel
+       (on 1× and 2× screens); never spaced, never bold;
+     · running text in Saira, headings in Saira Condensed; the Circuit's title keeps Saira Wide.
+   Colours: the story's twelve, its neutrals (off-white ink, two blue-greys, hairlines of blue-grey) and its gold for the control
+   that acts. The step colours are NOT here: the Circuit keeps its bright ones (they key its flows on the globe), the story its own. */
+:root{
+  /* ---- lettering ---- */
+  --sk-lab:"Chakra Petch",system-ui,sans-serif;          /* labels, keys, tabs, kickers */
+  --sk-txt:"Saira",system-ui,sans-serif;                  /* running text */
+  --sk-hd:"Saira Condensed","Saira",system-ui,sans-serif; /* headings, one-word roles */
+  --sk-title:"Saira Wide","Saira",sans-serif;             /* the Circuit's title only */
+  --sk-num:"Departure Mono",ui-monospace,monospace;       /* every figure */
+  --sk-num-xs:11px;--sk-num-s:22px;--sk-num-l:33px;       /* the pixel face's grid: 11 px a square row */
+  --sk-numx:var(--sk-num);--sk-numx-ls:0;               /* the face of small figures: the label face where the grid has no small size (below) */
+  --sk-lab-w:600;--sk-lab-ls:.12em;--sk-lab-ls-wide:.16em;
+  --sk-lab-xs:9.5px;--sk-lab-s:10.5px;--sk-lab-m:12px;
+
+  /* ---- reading comfort (B2): the measure, the leading, the rhythm ---- */
+  --sk-measure:30em;          /* passage text: about 62 characters a line in Saira (55 to 70 is the comfortable range); set on the text itself */
+  --sk-measure-em:30;         /* the same measure for a box whose own letters differ from its passage's: max-width = this × the passage's size */
+  --sk-lead:1.48;             /* line-height of passages */
+  --sk-para:.6em;             /* between a passage's paragraphs */
+  --sk-list-gap:10px;         /* between entries of a list of links */
+
+  /* ---- colour: surfaces ---- */
+  --sk-bg:#04070b;--sk-glass:#080e16;--sk-glass-hi:#0c1622;--sk-pane:#060b12;--sk-bar:rgba(7,12,18,.95);--sk-shade:rgba(0,0,0,.55);
+  /* ---- colour: structure ---- */
+  --sk-line:rgba(255,255,255,.1);--sk-line2:rgba(255,255,255,.16);
+  --sk-hair:rgba(173,189,201,.18);--sk-hair2:rgba(173,189,201,.3);
+  --sk-site:#3d8eff;--sk-ice:#bfe0ff;--sk-ukr:#7cc8ff;
+  /* ---- colour: ink (no pure white text) ---- */
+  --sk-ink:#e4ecf3;--sk-ink2:#adbdc9;--sk-ink3:#8295a3;
+  /* ---- colour: attention (one warm accent, small) ---- */
+  --sk-act:#ffd27a;--sk-act-t:#ffe2a6;--sk-on-act:#1a1408;
+  --sk-substack:#ff6719;--sk-on-substack:#140802;
+  /* ---- colour: Max's own (the story's guide only) ---- */
+  --sk-holo:#9eeabb;--sk-holo-t:#d8fbe6;--sk-kit:#e0983a;--sk-kit-t:#ffdc9a;
+
+  /* ---- shape: one radius per size ---- */
+  --sk-r-seg:3px;     /* bar segments, ticks, swatches */
+  --sk-r-chip:8px;    /* chips, small tags, inputs */
+  --sk-r-ctl:12px;    /* square-ish controls, menus, tooltips */
+  --sk-r-panel:16px;  /* panels, cards, trays */
+  --sk-r-device:24px; /* the device, the stage's frame, large windows */
+  --sk-r-box:34px;    /* the story's speaking box */
+  --sk-r-pill:999px;  /* pills: tags, tabs, keys, buttons */
+
+  /* ---- strokes: three ---- */
+  --sk-s1:1px;--sk-s2:1.75px;--sk-s3:2.5px;
+
+  /* ---- glow: one recipe, the globe's own light ---- */
+  --sk-glow-in:0 0 0 1px rgba(61,142,255,.22);
+  --sk-glow-out:0 0 18px -4px rgba(61,142,255,.42);
+  --sk-glow:var(--sk-glow-in),var(--sk-glow-out);
+  --sk-drop:0 20px 56px rgba(0,0,0,.5);
+
+  /* ---- motion: one easing ---- */
+  --sk-ease:cubic-bezier(.2,.8,.2,1);--sk-t-fast:.3s;--sk-t:.45s;
+}
+/* The pixel face is drawn only where one of its squares is a whole number of screen pixels (size = 11 × n ÷ the screen's scale),
+   as the story does (its 40-director.js, PERF.gridSize). On 1× and 2× screens that is 11, 22 and 33 px; on scaled screens the sizes
+   below. Where the grid has no small size between about 10.8 and 12.6 px, small figures take the label face instead. */
+@media (min-resolution:1.2dppx) and (max-resolution:1.3dppx){:root{--sk-numx:var(--sk-lab);--sk-numx-ls:.05em;--sk-num-xs:11.5px;--sk-num-s:17.6px;--sk-num-l:26.4px}}
+@media (min-resolution:1.45dppx) and (max-resolution:1.55dppx){:root{--sk-numx:var(--sk-lab);--sk-numx-ls:.05em;--sk-num-xs:11.5px;--sk-num-s:22px;--sk-num-l:29.333px}}
+@media (min-resolution:1.7dppx) and (max-resolution:1.8dppx){:root{--sk-num-xs:12.571px;--sk-num-s:18.857px;--sk-num-l:31.429px}}

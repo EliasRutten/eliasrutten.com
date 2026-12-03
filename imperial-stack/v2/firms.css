@@ -5,7 +5,7 @@
 #isx-root .web3.fw .wstage { display: grid; grid-template-rows: auto minmax(0, 1fr); place-items: stretch; gap: 6px; top: 82px; }
 #isx-root .web3.fw .fwpan { min-height: 0; min-width: 0; display: grid; } #isx-root .web3.fw svg { min-height: 0; min-width: 0; }
 #isx-root .web3.fw .wstage.tab .fwpan, #isx-root .web3.fw .wstage.tab .wkey, #isx-root .web3.fw .wstage:not(.tab) .fwtab { display: none; }
-#isx-root .web3.fw .wcard { border-color: #2a3947; }
+#isx-root .web3.fw .wcard { border-color: var(--sk-hair2); }
 #isx-root .web3.fw .wk3 { color: #ffb547; } #isx-root .web3.fw .wk3.sub { color: var(--ink2); }
 #isx-root .web3.fw .wk3.t-state { color: #f08a80; } #isx-root .web3.fw .wk3.t-founder { color: #4fd0b8; } #isx-root .web3.fw .wk3.t-firm { color: #8fb8f5; } #isx-root .web3.fw .wk3.t-employees { color: #c9a6f0; } #isx-root .web3.fw .wk3.t-other, #isx-root .web3.fw .wk3.t-pass { color: var(--ink2); }
 
@@ -16,32 +16,32 @@
 
 /* the controls: four filter chips, each opening a panel of values; two switches; the table */
 #isx-root .fw .fwbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 7px; min-height: 38px; }
-#isx-root .fw .fchip { display: inline-flex; align-items: center; gap: 7px; flex: 0 1 auto; min-width: 0; height: 34px; padding: 0 10px 0 13px; border-radius: 999px; border: 1px solid #2a3947; background: var(--glass); color: var(--ink); font: 500 12.5px var(--sans); cursor: pointer; white-space: nowrap; }
+#isx-root .fw .fchip { display: inline-flex; align-items: center; gap: 7px; flex: 0 1 auto; min-width: 0; height: 34px; padding: 0 10px 0 13px; border-radius: var(--sk-r-pill); border: 1px solid var(--sk-hair2); background: var(--glass); color: var(--ink); font: 500 12.5px var(--sans); cursor: pointer; white-space: nowrap; }
 #isx-root .fw .fchip span, #isx-root .fw .fbtn span { overflow: hidden; text-overflow: ellipsis; }
 #isx-root .fw .fchip > i { flex: none; width: 10px; height: 6px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%239aabba' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat center; transition: transform .2s; }
 #isx-root .fw .fchip[aria-expanded="true"] > i { transform: rotate(180deg); }
-#isx-root .fw .fchip b { flex: none; display: grid; place-items: center; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 999px; background: rgba(255, 181, 71, .2); color: #ffd28a; font: 500 10.5px/1 var(--mono); }
-#isx-root .fw .fchip:hover, #isx-root .fw .fchip[aria-expanded="true"] { border-color: #8fa3b6; color: #fff; } #isx-root .fw .fchip.set { border-color: #ffb547; }
+#isx-root .fw .fchip b { flex: none; display: grid; place-items: center; min-width: 18px; height: 18px; padding: 0 4px; border-radius: var(--sk-r-pill); background: rgba(255, 181, 71, .2); color: #ffd28a; font: 500 10.5px/1 var(--mono); }
+#isx-root .fw .fchip:hover, #isx-root .fw .fchip[aria-expanded="true"] { border-color: var(--sk-ink3); color: var(--sk-ink); } #isx-root .fw .fchip.set { border-color: #ffb547; }
 #isx-root .fw .fvh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 #isx-root .fw .fgap { flex: 1; }
-#isx-root .fw .fbtn { display: inline-flex; align-items: center; gap: 8px; flex: 0 1 auto; min-width: 0; height: 34px; margin: 0; padding: 0 13px; border-radius: 999px; border: 1px solid #2a3947; background: var(--glass); color: var(--ink); font: 500 12.5px var(--sans); cursor: pointer; white-space: nowrap; }
-#isx-root .fw .fbtn:hover { border-color: #8fa3b6; color: #fff; }
+#isx-root .fw .fbtn { display: inline-flex; align-items: center; gap: 8px; flex: 0 1 auto; min-width: 0; height: 34px; margin: 0; padding: 0 13px; border-radius: var(--sk-r-pill); border: 1px solid var(--sk-hair2); background: var(--glass); color: var(--ink); font: 500 12.5px var(--sans); cursor: pointer; white-space: nowrap; }
+#isx-root .fw .fbtn:hover { border-color: var(--sk-ink3); color: var(--sk-ink); }
 /* FW-back (27 Nov 2026): the Back button, first in the bar; it stays where it is and dims when there is nothing to undo */
 #isx-root .fw .fback { gap: 6px; padding: 0 12px 0 10px; }
 #isx-root .fw .fback[aria-disabled="true"] { opacity: .42; cursor: default; }
-#isx-root .fw .fback[aria-disabled="true"]:hover { border-color: #2a3947; color: var(--ink); }
-#isx-root .fw .fsw i { flex: none; width: 24px; height: 14px; border-radius: 999px; background: #22313f; position: relative; transition: background .2s; }
+#isx-root .fw .fback[aria-disabled="true"]:hover { border-color: var(--sk-hair2); color: var(--ink); }
+#isx-root .fw .fsw i { flex: none; width: 24px; height: 14px; border-radius: var(--sk-r-pill); background: #22313f; position: relative; transition: background .2s; }
 #isx-root .fw .fsw i::after { content: ""; position: absolute; left: 2px; top: 2px; width: 10px; height: 10px; border-radius: 50%; background: #9aabba; transition: transform .2s, background .2s; }
 #isx-root .fw .fsw[aria-checked="true"] { border-color: #ffb547; } #isx-root .fw .fsw[aria-checked="true"] i { background: rgba(255, 181, 71, .35); } #isx-root .fw .fsw[aria-checked="true"] i::after { transform: translateX(10px); background: #ffb547; }
 #isx-root .web3.fw .fpanw { position: absolute; z-index: 3; left: 0; right: 0; top: 44px; } #isx-root .web3.fw .fpanw[hidden] { display: none; }
-#isx-root .fw .fpan { padding: 10px 12px 12px; border-radius: 14px; border: 1px solid #33475a; background: rgba(8, 13, 22, .96); box-shadow: 0 22px 50px -22px #000; animation: isx-fwpan .25s cubic-bezier(.2, .8, .2, 1) both; }
+#isx-root .fw .fpan { padding: 10px 12px 12px; border-radius: var(--sk-r-panel); border: 1px solid var(--sk-hair2); background: rgba(8, 13, 22, .96); box-shadow: 0 22px 50px -22px #000; animation: isx-fwpan .25s cubic-bezier(.2, .8, .2, 1) both; }
 @keyframes isx-fwpan { from { opacity: 0; transform: translateY(-4px); } }
 #isx-root .fw .fph { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; } #isx-root .fw .fph b { font: 400 10.5px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #ffb547; } #isx-root .fw .fph span { font-size: 12px; color: var(--ink2); }
-#isx-root .fw .fpx { margin-left: auto; height: 28px; padding: 0 12px; border-radius: 999px; border: 1px solid #2a3947; background: none; color: var(--ink); font: 500 12px var(--sans); cursor: pointer; } #isx-root .fw .fpx:hover { border-color: #8fa3b6; }
-#isx-root .fw .fprow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; } #isx-root .fw .fprow + .fprow { margin-top: 9px; padding-top: 9px; border-top: 1px dashed #2a3947; }
-#isx-root .fw .fpk { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; background: #1a2633; color: #fff; font: 500 11px/1 var(--mono); }
-#isx-root .fw .fopt { height: 30px; padding: 0 11px; border-radius: 999px; border: 1px solid #2a3947; background: none; color: var(--ink); font: 400 12.5px var(--sans); cursor: pointer; white-space: nowrap; }
-#isx-root .fw .fopt:hover { border-color: #8fa3b6; } #isx-root .fw .fopt[aria-pressed="true"] { border-color: #ffb547; background: rgba(255, 181, 71, .16); color: #ffd28a; }
+#isx-root .fw .fpx { margin-left: auto; height: 28px; padding: 0 12px; border-radius: var(--sk-r-pill); border: 1px solid var(--sk-hair2); background: none; color: var(--ink); font: 500 12px var(--sans); cursor: pointer; } #isx-root .fw .fpx:hover { border-color: var(--sk-ink3); }
+#isx-root .fw .fprow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; } #isx-root .fw .fprow + .fprow { margin-top: 9px; padding-top: 9px; border-top: 1px dashed var(--sk-hair2); }
+#isx-root .fw .fpk { display: grid; place-items: center; width: 22px; height: 22px; border-radius: var(--sk-r-chip); background: #1a2633; color: var(--sk-ink); font: 500 11px/1 var(--mono); }
+#isx-root .fw .fopt { height: 30px; padding: 0 11px; border-radius: var(--sk-r-pill); border: 1px solid var(--sk-hair2); background: none; color: var(--ink); font: 400 12.5px var(--sans); cursor: pointer; white-space: nowrap; }
+#isx-root .fw .fopt:hover { border-color: var(--sk-ink3); } #isx-root .fw .fopt[aria-pressed="true"] { border-color: #ffb547; background: rgba(255, 181, 71, .16); color: #ffd28a; }
 
 /* the ring */
 #isx-root .fw .farc { fill: none; stroke: #263646; stroke-width: 1; }
@@ -94,56 +94,56 @@
 #isx-root .web3.fw .wkey { display: grid; gap: 4px; left: 0; bottom: 0; font-size: 11px; pointer-events: none; }
 #isx-root .web3.fw .wkey i { width: 16px; height: 0; border-top: 3px solid var(--fw-other); }
 #isx-root .web3.fw .wkey i.t-manager { border-color: var(--fw-manager); } #isx-root .web3.fw .wkey i.t-founder { border-color: var(--fw-founder); } #isx-root .web3.fw .wkey i.t-state { border-color: var(--fw-state); } #isx-root .web3.fw .wkey i.t-firm { border-color: var(--fw-firm); } #isx-root .web3.fw .wkey i.t-employees { border-color: var(--fw-employees); }
-#isx-root .web3.fw .wkey i.k-loss { width: 11px; height: 11px; border: 1.3px dashed #ff8a5c; border-radius: 50%; margin: 0 2.5px; } #isx-root .web3.fw .wkey i.k-na { border-top: 2px dotted #9aabba; }
+#isx-root .web3.fw .wkey i.k-loss { width: 11px; height: 11px; border: 1.3px dashed #ff8a5c; border-radius: 50%; margin: 0 2.5px; } #isx-root .web3.fw .wkey i.k-na { border-top: 2px dotted var(--sk-ink2); }
 #isx-root .web3.fw .wkey i.k-bad { border-top: 2px dashed #ff8a5c; } #isx-root .web3.fw .wkey i.k-site { border-top: 1px solid rgba(228, 235, 241, .6); }
-#isx-root .web3.fw .wkey i.k-sec { width: 9px; height: 9px; border: 1.1px dashed #7d8fa0; border-radius: 2px; margin: 0 3.5px; }
+#isx-root .web3.fw .wkey i.k-sec { width: 9px; height: 9px; border: 1.1px dashed #7d8fa0; border-radius: var(--sk-r-seg); margin: 0 3.5px; }
 
 /* the card */
 #isx-root .fw .fst { text-decoration: none; color: #ffb547; cursor: help; font-weight: 600; }
 #isx-root .fw .fscope { font-family: var(--mono); font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: #ffb547; }
-#isx-root .fw .fseg { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-top: 12px; border: 1px solid #2a3947; border-radius: 999px; padding: 2px; }
-#isx-root .fw .fseg button { height: 32px; border: 0; border-radius: 999px; background: none; color: var(--ink2); font: 500 12.5px var(--sans); cursor: pointer; }
+#isx-root .fw .fseg { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-top: 12px; border: 1px solid var(--sk-hair2); border-radius: var(--sk-r-pill); padding: 2px; }
+#isx-root .fw .fseg button { height: 32px; border: 0; border-radius: var(--sk-r-pill); background: none; color: var(--ink2); font: 500 12.5px var(--sans); cursor: pointer; }
 #isx-root .fw .fseg button[aria-pressed="true"] { background: rgba(255, 181, 71, .16); color: #ffd28a; }
 #isx-root .fw .fbars { display: grid; gap: 3px; margin-top: 10px; }
-#isx-root .fw .fbar { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: baseline; width: 100%; padding: 4px 9px 5px; border-radius: 9px; border: 1px solid transparent; background: none; color: var(--ink); text-align: left; font: 400 12.5px var(--sans); }
-#isx-root .fw button.fbar { cursor: pointer; } #isx-root .fw button.fbar:hover { border-color: #33475a; background: rgba(255, 255, 255, .03); }
+#isx-root .fw .fbar { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: baseline; width: 100%; padding: 4px 9px 5px; border-radius: var(--sk-r-chip); border: 1px solid transparent; background: none; color: var(--ink); text-align: left; font: 400 12.5px var(--sans); }
+#isx-root .fw button.fbar { cursor: pointer; } #isx-root .fw button.fbar:hover { border-color: var(--sk-hair2); background: rgba(255, 255, 255, .03); }
 #isx-root .fw .fbar.on { border-color: #ffb547; background: rgba(255, 181, 71, .08); }
 #isx-root .fw .fbar b { font-weight: 500; } #isx-root .fw .fbar span { font-family: var(--mono); font-size: 10.5px; color: var(--ink2); white-space: nowrap; }
-#isx-root .fw .fbar i { grid-column: 1 / -1; height: 7px; border-radius: 4px; background: #131e2b; overflow: hidden; } #isx-root .fw .fbar u { display: block; height: 100%; border-radius: 4px; background: #e4ebf1; }
+#isx-root .fw .fbar i { grid-column: 1 / -1; height: 7px; border-radius: var(--sk-r-seg); background: #131e2b; overflow: hidden; } #isx-root .fw .fbar u { display: block; height: 100%; border-radius: var(--sk-r-seg); background: #e4ebf1; }
 #isx-root .fw .fbar.t-manager u { background: var(--fw-manager); } #isx-root .fw .fbar.t-founder u { background: var(--fw-founder); } #isx-root .fw .fbar.t-state u { background: var(--fw-state); } #isx-root .fw .fbar.t-firm u { background: var(--fw-firm); } #isx-root .fw .fbar.t-employees u { background: var(--fw-employees); } #isx-root .fw .fbar.t-other u { background: var(--fw-other); }
 #isx-root .fw .fbar.cty u { background: #c9d4de; }
-#isx-root .fw .fbar.rest { margin-top: 5px; padding-top: 9px; border-top: 1px dashed #2a3947; border-radius: 0 0 9px 9px; } #isx-root .fw .fbar.rest b { color: var(--ink2); }
+#isx-root .fw .fbar.rest { margin-top: 5px; padding-top: 9px; border-top: 1px dashed var(--sk-hair2); border-radius: 0 0 9px 9px; } #isx-root .fw .fbar.rest b { color: var(--ink2); }
 #isx-root .fw .fbar.rest u { background: repeating-linear-gradient(135deg, #5c6d7c 0 3px, #26333f 3px 6px); }
-#isx-root .fw .fhowb { display: flex; justify-content: space-between; align-items: center; width: 100%; margin-top: 12px; height: 36px; padding: 0 12px; border-radius: 10px; border: 1px solid #2a3947; background: none; color: var(--ink); font: 500 12.5px var(--sans); cursor: pointer; }
-#isx-root .fw .fhowb:hover { border-color: #8fa3b6; }
+#isx-root .fw .fhowb { display: flex; justify-content: space-between; align-items: center; width: 100%; margin-top: 12px; height: 36px; padding: 0 12px; border-radius: var(--sk-r-ctl); border: 1px solid var(--sk-hair2); background: none; color: var(--ink); font: 500 12.5px var(--sans); cursor: pointer; }
+#isx-root .fw .fhowb:hover { border-color: var(--sk-ink3); }
 #isx-root .fw .fhow { margin: 8px 0 0; padding: 0 0 0 16px; display: grid; gap: 6px; font-size: 12.5px; line-height: 1.45; color: #c5d1db; }
 #isx-root .fw .ftiles { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 11px; } #isx-root .fw .ftiles.one { grid-template-columns: 1fr; }
-#isx-root .fw .ftiles > div { display: grid; gap: 3px; padding: 9px 11px; border-radius: 11px; border: 1px solid #22313f; background: rgba(255, 255, 255, .025); }
+#isx-root .fw .ftiles > div { display: grid; gap: 3px; padding: 9px 11px; border-radius: var(--sk-r-ctl); border: 1px solid var(--sk-hair); background: rgba(255, 255, 255, .025); }
 #isx-root .fw .ftiles small { font-family: var(--mono); font-size: 9.5px; letter-spacing: .05em; line-height: 1.35; color: var(--ink2); }
-#isx-root .fw .ftiles b { font-family: var(--display); font-weight: 600; font-size: 24px; line-height: 1; letter-spacing: .02em; color: #fff; }
+#isx-root .fw .ftiles b { font-family: var(--display); font-weight: 600; font-size: 24px; line-height: 1; letter-spacing: .02em; color: var(--sk-ink); }
 #isx-root .web3.fw .wcard p.fline { margin-top: 5px; font-size: 13px; } #isx-root .fw .fline b { display: inline-block; min-width: 54px; font-family: var(--mono); font-weight: 400; font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink3); }
 #isx-root .fw .fown li { display: grid; grid-template-columns: 1fr auto; gap: 1px 10px; align-items: baseline; padding: 6px 0; border-top: 1px solid #1a2633; }
-#isx-root .fw .fown li > span { grid-column: 1 / -1; font-size: 11.5px; line-height: 1.4; color: var(--ink2); } #isx-root .fw .fown li > span.fv { grid-column: 2; font-family: var(--mono); font-size: 11px; color: #fff; white-space: nowrap; }
+#isx-root .fw .fown li > span { grid-column: 1 / -1; font-size: 11.5px; line-height: 1.4; color: var(--ink2); } #isx-root .fw .fown li > span.fv { grid-column: 2; font-family: var(--mono); font-size: 11px; color: var(--sk-ink); white-space: nowrap; }
 #isx-root .fw .fown li > small { grid-column: 1 / -1; font-size: 11px; line-height: 1.4; color: var(--ink3); } #isx-root .fw .fown li.na > span.fv { color: var(--ink2); } #isx-root .fw .fown em { font-style: normal; color: #f0b27a; }
 #isx-root .fw .fown .wlk { text-align: left; }
-#isx-root .web3.fw .wsrc a { color: inherit; text-decoration: underline; text-underline-offset: 2px; } #isx-root .web3.fw .wsrc a:hover { color: #fff; }
+#isx-root .web3.fw .wsrc a { color: inherit; text-decoration: underline; text-underline-offset: 2px; } #isx-root .web3.fw .wsrc a:hover { color: var(--sk-ink); }
 
 /* the ten views, a view's own card, and what the ownership web's card carried */
 #isx-root .fw .fvs { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 2px; }
-#isx-root .fw .fv1 { display: flex; align-items: center; gap: 9px; width: 100%; min-height: 30px; padding: 3px 9px; border-radius: 9px; border: 1px solid transparent; background: none; color: var(--ink); text-align: left; font: 500 13px/1.25 var(--sans); cursor: pointer; }
+#isx-root .fw .fv1 { display: flex; align-items: center; gap: 9px; width: 100%; min-height: 30px; padding: 3px 9px; border-radius: var(--sk-r-chip); border: 1px solid transparent; background: none; color: var(--ink); text-align: left; font: 500 13px/1.25 var(--sans); cursor: pointer; }
 #isx-root .fw .fv1.on { border-color: #ffb547; background: rgba(255, 181, 71, .08); }
 #isx-root .fw .fvw, #isx-root .web3.fw .fcap { display: none; }   /* phones only: the views one tap away, and what a view says above the picture */
-#isx-root .fw .fv1:hover { border-color: #33475a; background: rgba(255, 255, 255, .04); color: #fff; }
+#isx-root .fw .fv1:hover { border-color: var(--sk-hair2); background: rgba(255, 255, 255, .04); color: var(--sk-ink); }
 #isx-root .fw .fv1 > span:first-child { flex: none; width: 17px; font: 400 10.5px/1 var(--mono); color: #ffb547; text-align: right; } #isx-root .fw .fv1 b { flex: 1; font-weight: 500; }
-#isx-root .web3.fw .wcard p.fread { font-size: 14px; } #isx-root .fw .fread .ftick { font-weight: 600; color: #fff; }
-#isx-root .fw .ftick.run { position: relative; display: inline-block; color: transparent !important; } #isx-root .fw .ftick.run::after { content: attr(data-t); position: absolute; left: 0; top: 0; color: #fff; white-space: nowrap; }
+#isx-root .web3.fw .wcard p.fread { font-size: 14px; } #isx-root .fw .fread .ftick { font-weight: 600; color: var(--sk-ink); }
+#isx-root .fw .ftick.run { position: relative; display: inline-block; color: transparent !important; } #isx-root .fw .ftick.run::after { content: attr(data-t); position: absolute; left: 0; top: 0; color: var(--sk-ink); white-space: nowrap; }
 #isx-root .web3.fw .fvl { max-height: 232px; overflow-x: hidden; overflow-y: auto; padding-right: 4px; grid-template-columns: minmax(0, 1fr); } #isx-root .fw .fvl li { padding: 5px 0; grid-template-columns: minmax(0, 1fr) auto; } #isx-root .fw .fvl li > span { overflow-wrap: anywhere; }
-#isx-root .fw .fgrp { margin-top: 10px; padding-top: 2px; border-top: 1px dashed #2a3947; } #isx-root .fw .fgrp .wk3.sub { color: #ffb547; margin-top: 10px; }
+#isx-root .fw .fgrp { margin-top: 10px; padding-top: 2px; border-top: 1px dashed var(--sk-hair2); } #isx-root .fw .fgrp .wk3.sub { color: #ffb547; margin-top: 10px; }
 #isx-root .fw .fmore { margin-top: 4px; }
 #isx-root .web3.fw .wcard p.fsum { font-size: 13px; color: #c5d1db; } #isx-root .fw .fline.bad { color: #ff8a5c; }
-#isx-root .web3.fw .wseat button { display: inline-flex; align-items: baseline; gap: 6px; padding: 2px 9px; border-radius: 999px; border: 1px solid #22313f; background: none; font: 400 12px var(--sans); color: var(--ink2); cursor: pointer; }
-#isx-root .web3.fw .wseat button:hover { border-color: #8fa3b6; color: #fff; }
-#isx-root .fw .fold2 { margin-top: 12px; border-top: 1px dashed #2a3947; padding-top: 8px; } #isx-root .fw .fold2 summary { cursor: pointer; font: 400 10.5px/1.4 var(--mono); letter-spacing: .06em; color: var(--ink2); } #isx-root .fw .fold2 summary:hover { color: #fff; }
+#isx-root .web3.fw .wseat button { display: inline-flex; align-items: baseline; gap: 6px; padding: 2px 9px; border-radius: var(--sk-r-pill); border: 1px solid var(--sk-hair); background: none; font: 400 12px var(--sans); color: var(--ink2); cursor: pointer; }
+#isx-root .web3.fw .wseat button:hover { border-color: var(--sk-ink3); color: var(--sk-ink); }
+#isx-root .fw .fold2 { margin-top: 12px; border-top: 1px dashed var(--sk-hair2); padding-top: 8px; } #isx-root .fw .fold2 summary { cursor: pointer; font: 400 10.5px/1.4 var(--mono); letter-spacing: .06em; color: var(--ink2); } #isx-root .fw .fold2 summary:hover { color: var(--sk-ink); }
 #isx-root .fw .fold2 summary:focus-visible { outline: 2px solid #ffb547; outline-offset: 2px; }
 #isx-root .fw .wk3 .wipm { letter-spacing: .14em; }
 
@@ -154,7 +154,7 @@
 #isx-root .fw .fwtab caption { text-align: left; padding: 0 0 8px; font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: #ffb547; }
 #isx-root .fw .fwtab th, #isx-root .fw .fwtab td { padding: 5px 10px 5px 0; border-top: 1px solid #1a2633; text-align: left; vertical-align: baseline; color: #c5d1db; font-weight: 400; }
 #isx-root .fw .fwtab thead th { position: sticky; top: 0; background: #0a111c; border-top: 0; font-family: var(--mono); font-size: 9.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink2); }
-#isx-root .fw .fwtab .num { text-align: right; font-family: var(--mono); font-size: 11.5px; white-space: nowrap; color: #fff; }
+#isx-root .fw .fwtab .num { text-align: right; font-family: var(--mono); font-size: 11.5px; white-space: nowrap; color: var(--sk-ink); }
 #isx-root .fw .fwtab .wlk { font-weight: 600; text-align: left; }
 
 /* FW-back (27 Nov 2026): the Back button is one more item, and a picked view adds “Clear” and a count on a chip, so the bar wraps when it must (it was forced onto one row from 1100 px and ran off the screen); the panel under it is placed from the bar's own height (v2/firms.js, placePanel) */
@@ -164,8 +164,8 @@
 @media (max-width: 760px) {
   #isx-root .web3.fw .wstage { display: block; order: 2; min-width: 0; } #isx-root .web3.fw .wcard { order: 3; overflow: visible; } #isx-root .web3.fw .wclose { order: 1; }
   #isx-root .fw .fwbar { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; } #isx-root .fw .fchip { height: 44px; justify-content: space-between; } #isx-root .fw .fbtn { height: 44px; justify-content: center; } #isx-root .fw .fgap { display: none; }
-  #isx-root .fw .fback { grid-column: 1; } #isx-root .fw .fvw { display: inline-flex; grid-column: 2; border-color: rgba(255, 181, 71, .55); } #isx-root .web3.fw .fcap:not([hidden]) { display: grid; gap: 3px; margin-top: 8px; padding: 10px 12px; border-radius: 12px; border: 1px solid #2a3947; background: rgba(255, 255, 255, .03); }
-  #isx-root .fw .fcap small { font: 400 10.5px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #ffb547; } #isx-root .fw .fcap b { font: 600 17px/1.15 var(--display); letter-spacing: .04em; text-transform: uppercase; color: #fff; } #isx-root .fw .fcap span { font-size: 13px; line-height: 1.45; color: #dbe4ec; }
+  #isx-root .fw .fback { grid-column: 1; } #isx-root .fw .fvw { display: inline-flex; grid-column: 2; border-color: rgba(255, 181, 71, .55); } #isx-root .web3.fw .fcap:not([hidden]) { display: grid; gap: 3px; margin-top: 8px; padding: 10px 12px; border-radius: var(--sk-r-ctl); border: 1px solid var(--sk-hair2); background: rgba(255, 255, 255, .03); }
+  #isx-root .fw .fcap small { font: 400 10.5px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #ffb547; } #isx-root .fw .fcap b { font: 600 17px/1.15 var(--display); letter-spacing: .04em; text-transform: uppercase; color: var(--sk-ink); } #isx-root .fw .fcap span { font-size: 13px; line-height: 1.45; color: var(--sk-ink); }
   #isx-root .web3.fw .fpanw { position: static; margin-top: 6px; } #isx-root .fw .fopt, #isx-root .fw .fpx { height: 44px; } #isx-root .fw .fv1 { min-height: 44px; } #isx-root .web3.fw .wseat button { min-height: 44px; } #isx-root .fw .fold2 summary { min-height: 44px; display: flex; align-items: center; }
   /* the picture keeps a readable size and pans sideways inside its own box; the page itself never scrolls sideways */
   #isx-root .web3.fw .fwpan { display: block; overflow-x: auto; overscroll-behavior-x: contain; margin-top: 6px; } #isx-root .web3.fw svg { display: block; width: 880px; max-width: none; height: 770px; }
