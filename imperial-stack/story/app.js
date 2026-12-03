@@ -1432,6 +1432,7 @@ function fillTitles() { const L = LV(), an = AN(), n = L.filter(l => got(l[1])).
    'imperial-stack:story' = { title, view, finished: ISO date, earned: n, of: N } */
 const endEl = document.createElement('div'); endEl.id = 'endcard'; $('says').appendChild(endEl);
 function fillEnd() { const L = LV(), an = AN(), got1 = L.filter(l => got(l[1])), t = got1.length ? got1[got1.length - 1][0] : L[0][0];
+  ANA('end-' + (an ? 'analyst' : 'story'));   /* SJ-10c: reached the end */
   try { localStorage.setItem('imperial-stack:story', JSON.stringify({ title: t, view: an ? 'analyst' : 'story', finished: new Date().toISOString(), earned: got1.length, of: L.length })); } catch (e) { /* no storage */ }
   endEl.innerHTML = `<div class="ecard"><small>${an ? 'Your reading' : 'Your title'}</small><b>${esc(an ? got1.length + ' of ' + L.length + ' insights' : t)}</b><span>The Imperial Stack · eliasrutten.com</span></div>
     <div class="eacts"><a class="emap" href="${FX.links.map}" target="${MAPT}" rel="noopener">Open the map ${ARW}</a><button type="button" id="esave">Save the card</button><a href="${SUBS}" target="_blank" rel="noopener">Subscribe</a><a href="${COFFEE}" target="_blank" rel="noopener">Buy me a coffee</a></div>`;
@@ -1684,10 +1685,10 @@ const PLEA = (() => {
   const show = o => { if (o === on) return; on = o; document.body.classList.toggle('plea', o); if (o) place(); el.classList.toggle('on', o); el.inert = !o; };
   const done = () => { seen = true; try { localStorage.setItem('sj-plea', '1'); } catch (e) { /* no storage */ } show(false); };
   el.inert = true;
-  el.addEventListener('click', e => { const b = e.target.closest('[data-pl]'); if (!b) return; e.stopPropagation(); if (b.dataset.pl === 'close') done(); else setTimeout(done, 50); });
+  el.addEventListener('click', e => { const b = e.target.closest('[data-pl]'); if (!b) return; e.stopPropagation(); if (b.dataset.pl === 'close') done(); else { ANA('plea-' + b.dataset.pl); setTimeout(done, 50); } });
   addEventListener('resize', () => { if (on) place(); });
   return { tick() { const u = UL[U], here = started && u && u.u === '31' && !detour;
-      if (here && !seen && pageDone && !LINE.typing()) { if (!t0) t0 = performance.now(); if (!on && performance.now() - t0 > (PH ? 1200 : 500)) show(true); }
+      if (here && !seen && pageDone && !LINE.typing()) { if (!t0) t0 = performance.now(); if (!on && performance.now() - t0 > (PH ? 1200 : 500)) { show(true); ANA('score'); } }
       else { t0 = 0; if (on && !here) done(); else if (on && !pageDone) show(false); } },
     on: () => on, reset() { seen = false; try { localStorage.removeItem('sj-plea'); } catch (e) { /* none */ } } };
 })();
@@ -2256,14 +2257,20 @@ function fillStart() { const s = STORY.start, more = tx(s.more), cut = more.inde
     <div class="sgo"><a id="sopen" class="sbtn" href="${FX.links.map}" target="${MAPT}" rel="noopener" hidden><i class="glow" aria-hidden="true"></i><b>Open the map</b>${ARW}</a><button type="button" id="sbegin" class="sbtn"><i class="glow" aria-hidden="true"></i><b id="sbegin-l"></b><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.500 5.500L16 12l-6.500 6.500"/></svg></button><span class="smin" id="smin"></span></div>
     ${(() => { try { return localStorage.getItem('sj-skiptip') === '0'; } catch (e) { return false; } })() ? '' : '<p class="sskip" id="sskip"><span>It reads best in order; skip anywhere you like with <b>Moments</b> or the step tabs.</span><button type="button" aria-label="Dismiss this tip">×</button></p>'}
     <p class="sfoot">${esc(tx(s.foot))}</p>
-    <p class="slinks"><a href="${FX.links.support}" target="_blank" rel="noopener">Support this work</a><a href="${FX.links.substack}" target="_blank" rel="noopener">Power · Profit · Politics on Substack</a><a href="${FX.links.mistake}" target="_blank" rel="noopener">Spotted a mistake? Tell me</a></p>`;
+    <p class="sbuilt">Built by one person: about 200 hours over 30 days (Nov 2026).${ONSITE ? ' Visits are counted without cookies, to see what readers use.' : ''}</p>
+    <p class="sback"><a class="sbk1" data-an="start-sub" href="${SUBX}" target="_blank" rel="noopener">Subscribe on Substack</a><a class="sbk2" data-an="start-bmc" href="${BMC}" target="_blank" rel="noopener">Buy me a coffee</a></p>
+    <p class="slinks"><a href="${FX.links.mistake}" target="_blank" rel="noopener">Spotted a mistake? Tell me</a></p>`;
   const set = k => { wayNow = k; START.querySelectorAll('.sbar button').forEach(b => { const o = b.dataset.w === k; b.setAttribute('aria-checked', String(o)); b.tabIndex = o ? 0 : -1; });
     $('sdesc').innerHTML = md(tx(s[k])); $('sbegin-l').textContent = 'Begin'; $('sbegin').hidden = k === 'dash'; $('sopen').hidden = k !== 'dash'; $('smin').textContent = k === 'dash' ? (ONSITE ? 'the map itself, on this page' : 'opens the live map in a new tab') : `all ten steps · about ${mins(k === 'story' ? STORY.words.max : STORY.words.sg)} minutes`; };
   START.querySelectorAll('.sbar button').forEach(b => { b.addEventListener('click', e => { e.stopPropagation(); set(b.dataset.w); }); b.addEventListener('dblclick', () => go()); });
   START.querySelector('.sbar').addEventListener('keydown', e => { const i = WAYS.findIndex(w => w[0] === wayNow); if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); e.stopPropagation(); set(WAYS[(i + 1) % 3][0]); START.querySelector('.sbar [aria-checked="true"]').focus(); } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); e.stopPropagation(); set(WAYS[(i + 2) % 3][0]); START.querySelector('.sbar [aria-checked="true"]').focus(); } });
   const go = () => { if (wayNow === 'dash') $('sopen').click(); else { FS.enter(); begin(wayNow === 'story' ? 'default' : 'analyst'); } };   /* SJ-9: Begin asks for full screen, inside the press (the browser allows it only there) */   /* the map opens by a plain link: a page in a frame may not open windows by script */
   $('sbegin').addEventListener('click', e => { e.stopPropagation(); go(); }); START.__go = go; set(wayNow); }
-function begin(v, quiet) { if (v && v !== ST.skin) { ST.skin = v; apply('skin'); buildLab(); } wayNow = ST.skin === 'default' ? 'story' : 'analyst'; started = true; document.body.classList.remove('prestart'); START.inert = true; if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur();   /* the start screen is gone: nothing on it can still be pressed by a key */ everOn = false; seenU.clear(); KP = 0; KR = 0; INSTANT = true; instN = 4; hideTip(); closePops();
+/* SJ-10c: what the story counts, once per visit each, only on the site and only if the counter's script loaded (the page works without
+   it): which way in was taken, reaching the score, reaching the end, and the plea's two buttons. One event name, story, one property, step */
+const ANA = (() => { const s = new Set(); return k => { if (!ONSITE || s.has(k)) return; s.add(k); try { if (window.umami && typeof umami.track === 'function') umami.track('story', { step: k }); } catch (e) { /* counter blocked or failing */ } }; })();
+document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('#start [data-an]'); if (a) ANA(a.dataset.an); }, true);
+function begin(v, quiet) { if (v && v !== ST.skin) { ST.skin = v; apply('skin'); buildLab(); } wayNow = ST.skin === 'default' ? 'story' : 'analyst'; started = true; if (!quiet) ANA('begin-' + wayNow); document.body.classList.remove('prestart'); START.inert = true; if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur();   /* the start screen is gone: nothing on it can still be pressed by a key */ everOn = false; seenU.clear(); KP = 0; KR = 0; INSTANT = true; instN = 4; hideTip(); closePops();
   box.classList.remove('away'); if (quiet) return; enterUnit(0, { now: true }); const c = UL[0].cams[0]; if (c) flyTo(c.y - 6, ST.rm ? 0 : 1500, ease); }
 function toStart() { started = false; START.inert = false; PAUSED = false; document.body.classList.remove('paused'); document.body.classList.add('prestart'); closePops(); hideTip(); detour = false; LINE.clear(); shownKey = ''; hold = null; casc = null; sil = null; U = 0; PG = 0; KP = 0; INSTANT = true; instN = 4;
   flyTo(0, ST.rm ? 0 : 1400, ease); box.classList.add('away'); dirty = true; barKey = ''; }
