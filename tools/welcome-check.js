@@ -14,7 +14,8 @@ const ok = (name, cond, info) => { if (cond) { pass++; console.log('  ok   ' + n
 const QUIET = { 'isx-simtour': 'off', 'isx-insights': 'off', 'isx-tips-globe': 'off' };
 const PARTS = [['#isx-cmd', '#isx-tabs'], ['#isx-legbox', '#isx-zoom'], ['#isx-resbar'], ['#isx-strip', '.hud-top .seg'], ['#isx-tgl'], ['#isx-dock', '#isx-help', '#isx-mis']];
 /* phone 1 (28 Nov 2026): on a phone the stops point at the shell's own parts: the wheel, the icon column (Figures is in Layers), the tab picker; share and Mistake? are in the open sheet, so the last stop shows “?” */
-const PHONE_PARTS = [['#isx-cmd', '#isx-tabs'], ['#isx-ph-wheel'], ['#isx-trays'], ['#isx-ph-pickb'], ['#isx-trays'], ['#isx-help']];
+const PHONE_PARTS = [['#isx-cmd', '#isx-tabs'], ['#isx-globe'],   /* SJ-10b: the ring is gone on phones; stop 2 points at the globe */
+  ['#isx-trays'], ['#isx-ph-pickb'], ['#isx-trays'], ['#isx-help']];
 
 (async () => {
   const b = await chromium.launch(), errors = [];

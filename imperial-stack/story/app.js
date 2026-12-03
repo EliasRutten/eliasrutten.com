@@ -1664,7 +1664,7 @@ const SPM = (() => { const m = document.createElement('div'); m.id = 'spm'; m.hi
 /* ---------- SJ-10b · one plea, where it is earned (Elias, 3 Dec: “one plea for donations and substack subscribers somewhere in the
    story … a place where it is earned and high conversion chance”). Scene 31, the score: the first half's payoff (US firms take 42% of
    the profits with about a quarter of the world's output), reached by far more readers than the end, which keeps its own Subscribe and
-   coffee. Why there: reciprocity (the reader has just been given something), the goal gradient (half-way), a cost anchor (about €3,000
+   coffee. Why there: reciprocity (the reader has just been given something), the goal gradient (well into the story; no “half-time”, Elias, 30 Nov), a cost anchor (about €3,000
    of work beside the price of a coffee), social proof (readers and supporters, the site's own figures), the free ask first (subscribe,
    then the coffee), and a light touch: the author's voice against Max's (“Max never works for free”). Never a pop-up, never in the way:
    it comes when the line stands whole, Continue goes on as always, “Carry on” closes it, and it shows once per browser (sj-plea).
@@ -1672,8 +1672,8 @@ const SPM = (() => { const m = document.createElement('div'); m.id = 'spm'; m.hi
 const PLEA = (() => {
   let seen = (() => { try { return localStorage.getItem('sj-plea') === '1'; } catch (e) { return false; } })(), on = false, t0 = 0;
   const el = document.createElement('aside'); el.id = 'plea'; el.setAttribute('aria-label', 'A word from the author'); el.setAttribute('aria-live', 'polite');
-  el.innerHTML = `<div class="ph"><p class="pk">Half-time · from the author</p><button type="button" class="pc" data-pl="close">Carry on</button></div><h3>Max never works for free. I do.</h3>
-    <p>I built this map on my own: about 200 hours in 30 days, almost every day. At the Dutch minimum wage (€14.99 an hour) that is about €3,000 of work, plus about €300 in AI tools. No ads, no paywall, no sponsor. If the first half showed you something new, two clicks keep it free and growing.</p>
+  el.innerHTML = `<div class="ph"><p class="pk">A word from the author</p><button type="button" class="pc" data-pl="close">Carry on</button></div><h3>Max never works for free. I do.</h3>
+    <p>I built this map on my own: about 200 hours in 30 days, almost every day. At the Dutch minimum wage (€14.99 an hour) that is about €3,000 of work, plus about €300 in AI tools. No ads, no paywall, no sponsor. If the story so far showed you something new, two clicks keep it free and growing.</p>
     <div class="pr"><a class="pp1" data-pl="sub" href="${SUBX}" target="_blank" rel="noopener"><b>Subscribe, free</b><small>Join 4,000+ readers in 100 countries</small></a><a class="pp2" data-pl="bmc" href="${BMC}" target="_blank" rel="noopener"><b>Buy me a coffee</b><small>151 supporters so far (Nov 2026)</small></a></div>
     <p class="pf">Hours estimated from the project’s record: work on 29 of the 30 days from 4 Nov to 3 Dec 2026. Minimum wage: Rijksoverheid, from 1 Jul 2026.</p>`;
   $('stage').appendChild(el);
