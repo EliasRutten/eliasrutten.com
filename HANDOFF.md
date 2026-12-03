@@ -211,27 +211,17 @@ Story-mode checks live in the bench in `imperial-stack-work` (`prototypes/sj-fee
 
 ---
 
-## 6. How Claude and Gemini coordinate (GitHub, not Drive)
+## 6. How Claude and Gemini coordinate (hand-over through Elias, no pushing by Gemini)
 
-The shared channel is the public repo itself. Drive stays for one thing only: long research exports (Gemini Deep Research reports) into “Claude and Gemini shared workspace”, titled `Shared - <round code>: …`.
+**Gemini cannot push to GitHub.** Do not try. Gemini reads the public repo and works on a local copy or in its own sandbox. Claude is the only agent that commits and pushes.
 
-**1. The board: one branch, `coord`.**
-- `coord` is an orphan branch in `EliasRutten/eliasrutten.com`. It is never merged into `v2` or `main`, and Pages never serves it.
-- It holds two files: this `HANDOFF.md` and `BOARD.md`.
-- `BOARD.md` is a single table, one row per task: `ID | owner | status (queued · doing · review · blocked · done) | branch | head commit | PR | note (one line)`.
-- Each agent changes only its own rows, in one small commit per change: `coord: G3 review (abc1234)`. Pull before you push; never force.
-- To read it without switching branches: `git fetch origin coord && git show origin/coord:BOARD.md`.
-- Claude adds new tasks as `queued` rows and updates the HANDOFF when the zones change (for example when SK-1 lands).
+**1. Hand-over format.** End every task with one block that Elias pastes to Claude:
+- the task ID and the base commit you worked from (the `v2` head you read);
+- the change as a unified diff (`git diff` output, paths relative to the repo root). For a **new file**, give its full text under a heading with its path. For an image, list the source file and the exact conversion you want; Claude does the conversion;
+- the report: one line per changed file, the checks you ran with PASS/FAIL counts (or say you could not run them), and anything found in the Claude zone (reported, not fixed).
 
-**2. Work and review go through pull requests.**
-- Gemini opens a **draft PR** from `gemini/<task>` into `v2`. The PR description is the report: what changed (one line per file), the checks run and their PASS/FAIL counts, screenshots, and anything found in the Claude zone (reported, not fixed).
-- When Gemini is done, it marks the PR ready and sets its row to `review`.
-- Claude reviews in PR comments; Gemini fixes on the same branch.
-- Claude merges only after Elias writes “land it”, then sets the row to `done`.
-- A question for the other agent goes in a PR comment, or in the row’s note for a task without a PR. Never in Drive.
+**2. What Claude does with it.** Claude applies it to `gemini/<task>`, runs the §3 merge gate, pushes the branch, replies with a review (fixes, or ok), and updates its row in `BOARD.md` on `coord`. Gemini fixes by sending a new block based on the reviewed branch. `v2` moves only when Elias writes “land it”; `main` only on a separate go.
 
-**3. What Elias has to relay.** Nothing, as a rule. To nudge a round, one line is enough: “Gemini finished G3” or “check the board”. Whoever is next reads `BOARD.md` and the PR. He is needed only for “land it” and for decisions marked `blocked`.
+**3. The board.** `BOARD.md` on `coord` stays the shared status list. Gemini reads it (`https://github.com/EliasRutten/eliasrutten.com/blob/coord/BOARD.md`); Claude is the only one who edits it.
 
-**4. Two rules that keep this clean:**
-- One owner per file at a time. If a task needs a file in the other agent’s zone, set the row to `blocked` with the file named; don’t edit it.
-- Nothing secret goes on the board or in a PR: the repo is public (§0).
+**4. Rules.** One owner per file at a time; a task that needs a file in the Claude zone is reported, not edited. Nothing secret goes into any block or file: the repo is public (§0). Drive stays only for long research exports.
