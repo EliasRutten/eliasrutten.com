@@ -76,8 +76,8 @@ const HAS = (() => { const g = id => document.getElementById(id), set = (e, c, v
    to flip. Everything else is as the brief's §4b and SND1 ask:
      · nothing is fetched and no audio is made before the reader's first press (Begin, or the Sound switch): browsers demand the gesture;
      · the files (sound/*.m4a; .ogg where a browser cannot play AAC, which is the bench's own test browser) load lazily, only when sound is on;
-     · one master gain, one “duck” gain (SFX.duck / SFX.unduck: the voice-over of SJ-16 lowers every layer with one call), one bed gain;
-     · the bed fades in over 2 s and out over 1 s, never a cut; everything stops with one switch (in the bar, on the start screen, key S);
+     · one master gain, one “duck” gain (SFX.duck / SFX.unduck: the voice-over of SJ-16 lowers every layer with one call);
+     · everything fades, never cuts; everything stops with one switch (in the bar, on the start screen, key S);
      · the tab hidden: the audio clock is suspended; back: it resumes;
      · reduced motion keeps sound but gets the quieter set (no seal thud, no shimmer);
      · the choice is stored (sj-sound) in try/catch; with audio blocked or files missing every call is a silent no-op, never an error;
@@ -87,30 +87,28 @@ const HAS = (() => { const g = id => document.getElementById(id), set = (e, c, v
    The levels below are a mix, set from the measured files (REVIEW-15.md has the table); every file is normalised, so these are the only volumes. ---------- */
 const SOUND_DEFAULT = false;
 const SFX = (() => {
-  const TAKES = { tick: 3, back: 2, paper: 3 }, NOTES = 9, ONE = ['close', 'file', 'seal', 'down', 'up', 'land', 'insight', 'end'];
-  const GAIN = { tick: .9, back: .85, note: .85, close: .85, paper: .8, file: .8, seal: 1, down: 1, up: .9, land: .8, insight: 1, end: 1, bed: .8 };   /* pass 2 (Elias: “too subtle”): everything up about 3 dB; the bed still sits about 7 dB under the notes */
-  const QUIET_SKIP = new Set(['seal']), HAPT = { tick: 6, back: 6, close: 12, seal: [8, 40, 16], land: 10 };
-  const WALK = [0, 2, 1, 3, 2, 4, 3, 5, 4, 6, 5, 7, 4, 3, 1, 2];   /* a quiet line through the first eight notes; the ninth, the highest, is the insight's */
+  const TAKES = { paper: 3 }, ONE = ['close', 'file', 'seal', 'down', 'up', 'land', 'insight', 'note-9', 'end'];   /* SJ-15 pass 3 (Elias, 5 Dec): the ticks, the walking notes and the room tone are cut; what stays is “on the way” and “the big moments” */
+  const GAIN = { close: .85, paper: .8, file: .8, seal: 1, down: 1, up: .9, land: .8, insight: 1, note: .85, end: 1 };
+  const QUIET_SKIP = new Set(['seal']), HAPT = { close: 12, seal: [8, 40, 16], land: 10 };
   const TOUCH = (() => { try { return matchMedia('(pointer: coarse)').matches; } catch (e) { return false; } })();
-  let on = SOUND_DEFAULT, ctx = null, master = null, duckG = null, bedG = null, bedSrc = null, loading = null, begun = false, ni = 0, t0 = performance.now();
+  let on = SOUND_DEFAULT, ctx = null, master = null, duckG = null, loading = null, begun = false, t0 = performance.now();
   const bufs = {}, last = {}, LOG = Q.has('sfxlog') ? [] : null;
   try { const v = localStorage.getItem('sj-sound'); if (v != null) on = v === '1'; } catch (e) { /* no storage: the default */ }
   if (Q.has('sound')) on = Q.get('sound') === '1';
   const can = t => { try { return !!document.createElement('audio').canPlayType(t); } catch (e) { return false; } }, canOgg = can('audio/ogg; codecs="opus"');
   let ext = can('audio/mp4; codecs="mp4a.40.2"') ? 'm4a' : canOgg ? 'ogg' : '';
   /* a host that does not carry the .m4a files (the private preview's host serves only .ogg) gets the .ogg set, where the browser can play it */
-  const pick = () => ext !== 'm4a' ? Promise.resolve() : fetch('sound/tick-1.m4a', { method: 'HEAD' }).then(r => { if (!r.ok) ext = canOgg ? 'ogg' : ''; }).catch(() => { ext = canOgg ? 'ogg' : ''; });
-  const names = () => { const n = []; Object.entries(TAKES).forEach(([k, c]) => { for (let i = 1; i <= c; i++) n.push(`${k}-${i}`); }); for (let i = 1; i <= NOTES; i++) n.push(`note-${i}`); return n.concat(ONE, ['bed']); };
+  const pick = () => ext !== 'm4a' ? Promise.resolve() : fetch('sound/close.m4a', { method: 'HEAD' }).then(r => { if (!r.ok) ext = canOgg ? 'ogg' : ''; }).catch(() => { ext = canOgg ? 'ogg' : ''; });
+  const names = () => { const n = []; Object.entries(TAKES).forEach(([k, c]) => { for (let i = 1; i <= c; i++) n.push(`${k}-${i}`); }); return n.concat(ONE); };
   const ensure = () => { if (ctx) return true; if (!ext) return false;
-    try { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false; ctx = new AC(); master = ctx.createGain(); duckG = ctx.createGain(); bedG = ctx.createGain(); master.gain.value = 0; bedG.gain.value = 0; duckG.connect(master); bedG.connect(duckG); master.connect(ctx.destination); } catch (e) { ctx = null; }
+    try { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false; ctx = new AC(); master = ctx.createGain(); duckG = ctx.createGain(); master.gain.value = 0; duckG.connect(master); master.connect(ctx.destination); } catch (e) { ctx = null; }
     return !!ctx; };
   const load = () => loading || (loading = pick().then(() => !ext ? null : Promise.all(names().map(n => fetch(`sound/${n}.${ext}`).then(r => r.ok ? r.arrayBuffer() : Promise.reject(new Error('missing'))).then(b => new Promise((res, rej) => ctx.decodeAudioData(b, res, rej))).then(b => { bufs[n] = b; }).catch(() => { /* a missing or undecodable file is a silent gap */ })))));
   const ramp = (g, v, s) => { try { const t = ctx.currentTime; g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(g.gain.value, t); g.gain.linearRampToValueAtTime(v, t + s); } catch (e) { /* no audio */ } };
-  const bedStart = () => { if (bedSrc || !bufs.bed || !on || !begun || !ctx) return; try { bedSrc = ctx.createBufferSource(); bedSrc.buffer = bufs.bed; bedSrc.loop = true; bedSrc.loopStart = 1; bedSrc.loopEnd = 73; bedSrc.connect(bedG); bedSrc.start(0, 1);   /* the file carries a second of the loop before and after: the seam is exact */ ramp(bedG, GAIN.bed, 2); } catch (e) { bedSrc = null; } };
-  const wake = () => { if (!on || !begun || !ensure()) return; try { if (ctx.state === 'suspended' && !document.hidden) ctx.resume(); } catch (e) { /* stays silent */ } ramp(master, 1, .4); load().then(bedStart); };
-  const rest = () => { if (!ctx) return; ramp(master, 0, 1); ramp(bedG, 0, 1); const s = bedSrc; bedSrc = null; setTimeout(() => { try { if (s) s.stop(); if (!on && ctx.state === 'running') ctx.suspend(); } catch (e) { /* already stopped */ } }, 1100); };
+  const wake = () => { if (!on || !begun || !ensure()) return; try { if (ctx.state === 'suspended' && !document.hidden) ctx.resume(); } catch (e) { /* stays silent */ } ramp(master, 1, .4); load(); };
+  const rest = () => { if (!ctx) return; ramp(master, 0, 1); setTimeout(() => { try { if (!on && ctx.state === 'running') ctx.suspend(); } catch (e) { /* already stopped */ } }, 1100); };
   document.addEventListener('visibilitychange', () => { if (!ctx) return; try { if (document.hidden) ctx.suspend(); else if (on && begun) ctx.resume(); } catch (e) { /* stays as it is */ } });
-  const paint = () => document.querySelectorAll('[data-snd]').forEach(b => { b.setAttribute('aria-checked', String(on)); b.title = on ? 'Sound is on: soft ticks, notes and a quiet room tone. Press to switch it off (S)' : 'Sound is off. Press for soft ticks, notes and a quiet room tone (S)'; const l = b.querySelector('b'); if (l) l.textContent = on ? 'Sound on' : 'Sound off'; });
+  const paint = () => document.querySelectorAll('[data-snd]').forEach(b => { b.setAttribute('aria-checked', String(on)); b.title = on ? 'Sound is on: a few soft sounds at the big moments. Press to switch it off (S)' : 'Sound is off. Press for a few soft sounds at the big moments (S)'; const l = b.querySelector('b'); if (l) l.textContent = on ? 'Sound on' : 'Sound off'; });
   const play = (name, o = {}) => { if (LOG) LOG.push([Math.round(performance.now() - t0 + (o.delay || 0) * 1000), name, o.gain || 1]); if (!on) return;
     if (HAPT[name] && TOUCH && navigator.vibrate) { try { navigator.vibrate(HAPT[name]); } catch (e) { /* no haptics */ } }
     if (!ctx || ctx.state !== 'running' || (ST.rm && QUIET_SKIP.has(name))) return;
@@ -119,16 +117,14 @@ const SFX = (() => {
     try { const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = b; g.gain.value = (GAIN[name.split('-')[0]] || .5) * (o.gain || 1); s.connect(g); g.connect(duckG); s.start(ctx.currentTime + (o.delay || 0)); } catch (e) { /* a sound that cannot start is skipped */ } };
   return {
     play, get on() { return on; },
-    /* the next note of the quiet line, as the reader commits to the next scene; the insight takes the ninth */
-    note() { play(`note-${WALK[ni++ % WALK.length] + 1}`); },
     /* the first press of Begin: the gesture that lets audio start. Nothing is fetched unless sound is on */
     begin() { begun = true; t0 = performance.now(); if (LOG) LOG.length = 0; wake(); },
     set(v) { on = !!v; try { localStorage.setItem('sj-sound', on ? '1' : '0'); } catch (e) { /* no storage */ } paint(); if (on) wake(); else rest(); },
     toggle() { this.set(!on); },
     /* SJ-16's voice lowers every layer with one call, and lets them back up */
     duck(v = .3, s = .25) { if (ctx) ramp(duckG, v, s); }, unduck(s = .6) { if (ctx) ramp(duckG, 1, s); },
-    /* the staged joke: real silence while the screen is dark */
-    hush(h) { if (ctx && bedSrc) ramp(bedG, h ? 0 : GAIN.bed, h ? .3 : 1.4); },
+    /* the staged joke: with no room tone there is nothing to hush; the call stays so the joke's code need not change */
+    hush() {},
     paint, stat: () => ({ on, ctx: !!ctx, state: ctx ? ctx.state : '', loaded: Object.keys(bufs).length, missing: ctx && loading ? names().filter(n => !bufs[n]) : [], begun, ext, def: SOUND_DEFAULT, log: LOG }),
   };
 })();
@@ -1170,7 +1166,6 @@ function swap(dir, fn) { const live = shownKey && !ST.rm && COL.typed && !box.cl
   if (live) { LINE.finish(); outing = true; LINE.out(dir).then(() => { outing = false; fn(); }); } else fn(); }
 function enterUnit(i, o = {}) {
   PLEA.drop(); i = clamp(i, 0, UL.length - 1); const dir = i >= U ? 1 : -1, u = UL[i]; if (i > 0) everOn = true; viaBack = !!o.back; casc = null; sil = null; camAt = null; if (detour) { detour = false; dirty = true; } hideTip();
-  if (started && i === U + 1 && !o.jump && !o.now && !o.whole && !INSTANT) SFX.note();   /* SJ-15: the next note, as the reader goes on to the next scene */
   U = i; PG = o.back ? Math.max(0, u.pages.length - 1) : 0; barKey = '';
   /* SJ-6b (bug 1): coming back to a scene, by Back, a moment or the start of a step, its drawings draw themselves in again. Before, the page
      kept the time a drawing had first come in, so a second visit showed it already whole, or (from a jump) nowhere near the camera */
@@ -1207,14 +1202,14 @@ function direct(dt) {
 /* ---------- moving on. A press answers at once: while something is arriving it makes it whole; when all is whole it moves on ---------- */
 const easeOutC = t => 1 - Math.pow(1 - t, 3);
 /* SJ-15: a press is answered at once, before anything heavy: the key goes down for a moment and ticks (the tick only with sound on) */
-const pressFx = (b, s) => { SFX.play(s); if (ST.rm || !b) return; b.classList.add('dn15'); clearTimeout(b.__dn); b.__dn = setTimeout(() => b.classList.remove('dn15'), 120); };
-const onward = () => { if (!started) { begin(ST.skin); return; } pressFx(nextB, 'tick'); if (PAUSED) { setPaused(false); return; } if (PLEA.on()) { PLEA.next(); return; }   /* SJ-11: the spoken plea takes the press */ if (outing) { hurryNext = true; return; }
+const pressFx = (b) => { if (ST.rm || !b) return; b.classList.add('dn15'); clearTimeout(b.__dn); b.__dn = setTimeout(() => b.classList.remove('dn15'), 120); };
+const onward = () => { if (!started) { begin(ST.skin); return; } pressFx(nextB); if (PAUSED) { setPaused(false); return; } if (PLEA.on()) { PLEA.next(); return; }   /* SJ-11: the spoken plea takes the press */ if (outing) { hurryNext = true; return; }
   const u = UL[U]; if (u.silent) { if (sil) { sil = null; if (tw) { yd = tw.to; tw = null; dirty = true; } } if (U < UL.length - 1) enterUnit(U + 1); return; }
   if (casc) { casc = null; onPageDone(true, false); return; }
   if (!pageDone) { hurry = true; if (!LINE.finish()) onPageDone(true, false); return; }
   if (PG < u.pages.length - 1) { nextPage(); return; }
   if (U < UL.length - 1) enterUnit(U + 1); else if (ONSITE) location.href = FX.links.map; else window.open(FX.links.map, '_blank', 'noopener'); };   /* SJ-8 (T11): the end hands over to the map */
-const backward = () => { if (!started) return; pressFx(backB, 'back'); if (PAUSED) setPaused(false); if (PLEA.on()) { PLEA.back(); return; } hurryNext = false; if (PG > 0 && !UL[U].silent) { PG--; viaBack = true; swap(-1, () => showPage(true)); return; } let i = U - 1; while (i > 0 && UL[i].silent) i--; if (i >= 0 && i !== U) enterUnit(i, { back: true }); };
+const backward = () => { if (!started) return; pressFx(backB); if (PAUSED) setPaused(false); if (PLEA.on()) { PLEA.back(); return; } hurryNext = false; if (PG > 0 && !UL[U].silent) { PG--; viaBack = true; swap(-1, () => showPage(true)); return; } let i = U - 1; while (i > 0 && UL[i].silent) i--; if (i >= 0 && i !== U) enterUnit(i, { back: true }); };
 /* go straight to a unit (moments, the dossier, the route, the tests): whole, the camera there at once */
 let jumpTold = false;
 function jumpTo(i, o = {}) { if (started && o.fly && !jumpTold && i > U + 1 && KR < i) { jumpTold = true; setTimeout(() => DEV.note('A tip', 'It reads best in order; skip anywhere you like.'), 400); }   /* SJ-8 (T3): once, at the first jump forward */
@@ -1625,18 +1620,15 @@ const endEl = document.createElement('div'); endEl.id = 'endcard'; $('says').app
 function fillEnd() { const L = LV(), got1 = L.filter(l => got(l[1])), t = got1.length ? got1[got1.length - 1][0] : L[0][0];
   ANA('end-story');   /* SJ-10c: reached the end */
   try { localStorage.setItem('imperial-stack:story', JSON.stringify({ title: t, view: 'story', finished: new Date().toISOString(), earned: got1.length, of: L.length })); } catch (e) { /* no storage */ }
-  const dz = dossier15(t);   /* SJ-15: what the reader gathered, before the support links (Elias, 4 Dec: yes) */
-  endEl.innerHTML = `<div class="ecard"><small>${PH ? esc(`Your dossier · ${dz.rows[0][0].replace(' of ', '/')} titles · ${dz.rows[1][0].replace(' of ', '/')} case files`) : 'Your dossier · your title'}</small><b>${esc(t)}</b>${PH ? '' : `<em class="edos15">${dz.html}</em>`}<span>The Imperial Stack · eliasrutten.com</span></div>
-    <div class="eacts"><a class="emap" href="${FX.links.map}" target="${MAPT}" rel="noopener">Open the map ${ARW}</a><button type="button" id="esave">Save the card</button><button type="button" id="ecopy">${PH ? 'Copy' : 'Copy my dossier'}</button><a href="${SUBS}" target="_blank" rel="noopener">Subscribe</a><a href="${COFFEE}" target="_blank" rel="noopener">Buy me a coffee</a></div>`;
-  $('esave').addEventListener('click', () => saveCard(t));
-  $('ecopy').addEventListener('click', async () => { const b = $('ecopy'); let ok = false; try { await navigator.clipboard.writeText(dossier15(t).text); ok = true; } catch (e) { try { const ta = document.createElement('textarea'); ta.value = dossier15(t).text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;left:-99px;top:0;opacity:0'; document.body.appendChild(ta); ta.select(); ok = document.execCommand('copy'); ta.remove(); } catch (e2) { ok = false; } } b.textContent = ok ? 'Copied' : 'Copy failed'; setTimeout(() => { b.textContent = PH ? 'Copy' : 'Copy my dossier'; }, 1800); }); }
+  endEl.innerHTML = `<div class="ecard"><small>Your title</small><b>${esc(t)}</b><span>The Imperial Stack · eliasrutten.com</span></div>
+    <div class="eacts"><a class="emap" href="${FX.links.map}" target="${MAPT}" rel="noopener">Open the map ${ARW}</a><button type="button" id="esave">Save the card</button><a href="${SUBS}" target="_blank" rel="noopener">Subscribe</a><a href="${COFFEE}" target="_blank" rel="noopener">Buy me a coffee</a></div>`;
+  $('esave').addEventListener('click', () => saveCard(t)); }   /* SJ-15: the dossier was tried and taken out again (Elias, 5 Dec: “skip the dossier”) */
 function saveCard(t) { const c = document.createElement('canvas'), w = 1200, h = 630; c.width = w; c.height = h; const g = c.getContext('2d');
   const bg = g.createLinearGradient(0, 0, 0, h); bg.addColorStop(0, '#0b1420'); bg.addColorStop(1, SS.C.glass); g.fillStyle = bg; g.fillRect(0, 0, w, h);
   g.strokeStyle = rgba(SS.C.site, .5); g.lineWidth = 2.5; g.beginPath(); g.roundRect(40, 40, w - 80, h - 80, 24); g.stroke();
   g.fillStyle = SS.C.dim; g.font = '600 28px Saira, sans-serif'; g.fillText('MY TITLE ON THE IMPERIAL STACK', 90, 150);
   g.fillStyle = SS.C.gold; g.font = '700 64px Saira, sans-serif'; g.fillText(t, 90, 260, w - 180);
   g.fillStyle = SS.C.ink; g.font = '400 30px Saira, sans-serif'; g.fillText(`Ten steps round the dollar’s circuit, with Max Moat.`, 90, 340, w - 180);
-  g.fillStyle = SS.C.dim; g.font = '500 25px Saira, sans-serif'; g.fillText(dossier15(t).line, 90, 404, w - 180);
   g.fillStyle = SS.C.ice; g.font = '600 28px Saira, sans-serif'; g.fillText('eliasrutten.com · Power · Profit · Politics', 90, 520);
   c.toBlob(b => { if (!b) return; const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'imperial-stack-title.png'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }, 'image/png'); }
 window.__rwd = () => RWD.stat(); window.__closePops = () => closePops(); window.__rwdReset = () => RWD.reset();
