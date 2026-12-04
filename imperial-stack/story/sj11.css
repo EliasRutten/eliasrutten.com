@@ -345,3 +345,20 @@ body:not(.rm) #tags .tag.on:not(.held):not(.title-tag) .p{animation:tag-settle15
 .ev.fit15{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(150,190,235,.35) transparent}
 .ev.fit15 .row{position:sticky;bottom:-14px;z-index:1;margin:12px -18px -14px;padding:10px 18px 14px;background:var(--glass,#080e16);border-top:1px solid var(--hair,rgba(228,236,243,.12));border-radius:0 0 var(--r-card,16px) var(--r-card,16px)}
 .ev.fit15 .ill{height:52px;margin:8px 0 8px}
+/* (after the fresh review) the start screen's Sound pill sits beside Begin, not under it: an extra row there pushed “What else is here”
+   out of the window at 1160 x 727. On a phone it is the icon alone, 44 px square */
+#start .sgo{position:relative}
+#start .ssnd{position:absolute;top:9px;left:calc(50% + 124px);margin:0;white-space:nowrap}
+@media (max-width:640px){#start .ssnd{top:4px;left:auto;right:max(6px,calc(50% - 160px));width:44px;height:44px;padding:0;justify-content:center;margin:0}#start .ssnd b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#start .ssnd svg{width:18px;height:18px}}
+/* a phone's end card: the dossier is one quiet line (the trays above it already carry the money), so the box does not grow over the
+   source card; a phone's titles list keeps one row per title */
+@media (max-width:640px){
+  #endcard .edos15{display:block;margin:4px 0 2px;line-height:1.35}
+  #endcard .edos15 i{display:inline;padding:0;border:0;background:none;font:400 11px/1.35 var(--txt);letter-spacing:0;white-space:normal}
+  #endcard .edos15 i:nth-child(n+4){display:none}
+  #endcard .edos15 i:nth-child(-n+2)::after{content:" · ";color:var(--ink3)}
+  #titlelist .coll li.sil{flex-wrap:nowrap}
+  #titlelist .coll li.sil b.red15{width:40px;min-width:40px;max-width:40px}
+}
+/* a case card that scrolls says so: its text fades into the pinned row */
+.ev.fit15 .row::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:22px;pointer-events:none;background:linear-gradient(180deg,transparent,var(--glass,#080e16))}

@@ -88,7 +88,7 @@ const HAS = (() => { const g = id => document.getElementById(id), set = (e, c, v
 const SOUND_DEFAULT = false;
 const SFX = (() => {
   const TAKES = { tick: 3, back: 2, paper: 3 }, NOTES = 9, ONE = ['close', 'file', 'seal', 'down', 'up', 'land', 'insight', 'end'];
-  const GAIN = { tick: .6, back: .55, note: .7, close: .7, paper: .6, file: .65, seal: .85, down: .8, up: .7, land: .6, insight: .9, end: .9, bed: .6 };   /* the bed sits about 7 dB under the notes */
+  const GAIN = { tick: .9, back: .85, note: .85, close: .85, paper: .8, file: .8, seal: 1, down: 1, up: .9, land: .8, insight: 1, end: 1, bed: .8 };   /* pass 2 (Elias: “too subtle”): everything up about 3 dB; the bed still sits about 7 dB under the notes */
   const QUIET_SKIP = new Set(['seal']), HAPT = { tick: 6, back: 6, close: 12, seal: [8, 40, 16], land: 10 };
   const WALK = [0, 2, 1, 3, 2, 4, 3, 5, 4, 6, 5, 7, 4, 3, 1, 2];   /* a quiet line through the first eight notes; the ninth, the highest, is the insight's */
   const TOUCH = (() => { try { return matchMedia('(pointer: coarse)').matches; } catch (e) { return false; } })();
@@ -96,12 +96,15 @@ const SFX = (() => {
   const bufs = {}, last = {}, LOG = Q.has('sfxlog') ? [] : null;
   try { const v = localStorage.getItem('sj-sound'); if (v != null) on = v === '1'; } catch (e) { /* no storage: the default */ }
   if (Q.has('sound')) on = Q.get('sound') === '1';
-  const ext = (() => { try { const a = document.createElement('audio'); return a.canPlayType('audio/mp4; codecs="mp4a.40.2"') ? 'm4a' : a.canPlayType('audio/ogg; codecs="opus"') ? 'ogg' : ''; } catch (e) { return ''; } })();
+  const can = t => { try { return !!document.createElement('audio').canPlayType(t); } catch (e) { return false; } }, canOgg = can('audio/ogg; codecs="opus"');
+  let ext = can('audio/mp4; codecs="mp4a.40.2"') ? 'm4a' : canOgg ? 'ogg' : '';
+  /* a host that does not carry the .m4a files (the private preview's host serves only .ogg) gets the .ogg set, where the browser can play it */
+  const pick = () => ext !== 'm4a' ? Promise.resolve() : fetch('sound/tick-1.m4a', { method: 'HEAD' }).then(r => { if (!r.ok) ext = canOgg ? 'ogg' : ''; }).catch(() => { ext = canOgg ? 'ogg' : ''; });
   const names = () => { const n = []; Object.entries(TAKES).forEach(([k, c]) => { for (let i = 1; i <= c; i++) n.push(`${k}-${i}`); }); for (let i = 1; i <= NOTES; i++) n.push(`note-${i}`); return n.concat(ONE, ['bed']); };
   const ensure = () => { if (ctx) return true; if (!ext) return false;
     try { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false; ctx = new AC(); master = ctx.createGain(); duckG = ctx.createGain(); bedG = ctx.createGain(); master.gain.value = 0; bedG.gain.value = 0; duckG.connect(master); bedG.connect(duckG); master.connect(ctx.destination); } catch (e) { ctx = null; }
     return !!ctx; };
-  const load = () => loading || (loading = Promise.all(names().map(n => fetch(`sound/${n}.${ext}`).then(r => r.ok ? r.arrayBuffer() : Promise.reject(new Error('missing'))).then(b => new Promise((res, rej) => ctx.decodeAudioData(b, res, rej))).then(b => { bufs[n] = b; }).catch(() => { /* a missing or undecodable file is a silent gap */ }))));
+  const load = () => loading || (loading = pick().then(() => !ext ? null : Promise.all(names().map(n => fetch(`sound/${n}.${ext}`).then(r => r.ok ? r.arrayBuffer() : Promise.reject(new Error('missing'))).then(b => new Promise((res, rej) => ctx.decodeAudioData(b, res, rej))).then(b => { bufs[n] = b; }).catch(() => { /* a missing or undecodable file is a silent gap */ })))));
   const ramp = (g, v, s) => { try { const t = ctx.currentTime; g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(g.gain.value, t); g.gain.linearRampToValueAtTime(v, t + s); } catch (e) { /* no audio */ } };
   const bedStart = () => { if (bedSrc || !bufs.bed || !on || !begun || !ctx) return; try { bedSrc = ctx.createBufferSource(); bedSrc.buffer = bufs.bed; bedSrc.loop = true; bedSrc.loopStart = 1; bedSrc.loopEnd = 73; bedSrc.connect(bedG); bedSrc.start(0, 1);   /* the file carries a second of the loop before and after: the seam is exact */ ramp(bedG, GAIN.bed, 2); } catch (e) { bedSrc = null; } };
   const wake = () => { if (!on || !begun || !ensure()) return; try { if (ctx.state === 'suspended' && !document.hidden) ctx.resume(); } catch (e) { /* stays silent */ } ramp(master, 1, .4); load().then(bedStart); };
@@ -1623,10 +1626,10 @@ function fillEnd() { const L = LV(), got1 = L.filter(l => got(l[1])), t = got1.l
   ANA('end-story');   /* SJ-10c: reached the end */
   try { localStorage.setItem('imperial-stack:story', JSON.stringify({ title: t, view: 'story', finished: new Date().toISOString(), earned: got1.length, of: L.length })); } catch (e) { /* no storage */ }
   const dz = dossier15(t);   /* SJ-15: what the reader gathered, before the support links (Elias, 4 Dec: yes) */
-  endEl.innerHTML = `<div class="ecard"><small>Your dossier · your title</small><b>${esc(t)}</b><em class="edos15">${dz.html}</em><span>The Imperial Stack · eliasrutten.com</span></div>
-    <div class="eacts"><a class="emap" href="${FX.links.map}" target="${MAPT}" rel="noopener">Open the map ${ARW}</a><button type="button" id="esave">Save the card</button><button type="button" id="ecopy">Copy my dossier</button><a href="${SUBS}" target="_blank" rel="noopener">Subscribe</a><a href="${COFFEE}" target="_blank" rel="noopener">Buy me a coffee</a></div>`;
+  endEl.innerHTML = `<div class="ecard"><small>${PH ? esc(`Your dossier · ${dz.rows[0][0].replace(' of ', '/')} titles · ${dz.rows[1][0].replace(' of ', '/')} case files`) : 'Your dossier · your title'}</small><b>${esc(t)}</b>${PH ? '' : `<em class="edos15">${dz.html}</em>`}<span>The Imperial Stack · eliasrutten.com</span></div>
+    <div class="eacts"><a class="emap" href="${FX.links.map}" target="${MAPT}" rel="noopener">Open the map ${ARW}</a><button type="button" id="esave">Save the card</button><button type="button" id="ecopy">${PH ? 'Copy' : 'Copy my dossier'}</button><a href="${SUBS}" target="_blank" rel="noopener">Subscribe</a><a href="${COFFEE}" target="_blank" rel="noopener">Buy me a coffee</a></div>`;
   $('esave').addEventListener('click', () => saveCard(t));
-  $('ecopy').addEventListener('click', async () => { const b = $('ecopy'); let ok = false; try { await navigator.clipboard.writeText(dossier15(t).text); ok = true; } catch (e) { try { const ta = document.createElement('textarea'); ta.value = dossier15(t).text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;left:-99px;top:0;opacity:0'; document.body.appendChild(ta); ta.select(); ok = document.execCommand('copy'); ta.remove(); } catch (e2) { ok = false; } } b.textContent = ok ? 'Copied' : 'Copy failed'; setTimeout(() => { b.textContent = 'Copy my dossier'; }, 1800); }); }
+  $('ecopy').addEventListener('click', async () => { const b = $('ecopy'); let ok = false; try { await navigator.clipboard.writeText(dossier15(t).text); ok = true; } catch (e) { try { const ta = document.createElement('textarea'); ta.value = dossier15(t).text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;left:-99px;top:0;opacity:0'; document.body.appendChild(ta); ta.select(); ok = document.execCommand('copy'); ta.remove(); } catch (e2) { ok = false; } } b.textContent = ok ? 'Copied' : 'Copy failed'; setTimeout(() => { b.textContent = PH ? 'Copy' : 'Copy my dossier'; }, 1800); }); }
 function saveCard(t) { const c = document.createElement('canvas'), w = 1200, h = 630; c.width = w; c.height = h; const g = c.getContext('2d');
   const bg = g.createLinearGradient(0, 0, 0, h); bg.addColorStop(0, '#0b1420'); bg.addColorStop(1, SS.C.glass); g.fillStyle = bg; g.fillRect(0, 0, w, h);
   g.strokeStyle = rgba(SS.C.site, .5); g.lineWidth = 2.5; g.beginPath(); g.roundRect(40, 40, w - 80, h - 80, 24); g.stroke();
@@ -1719,15 +1722,17 @@ window.__sheet = () => SHEET.stat(); window.__sheetReset = () => SHEET.reset();
    announcement); the log keeps it. Seigniora's insights keep their quiet toast (the Analyst view is not a game). ---------- */
 const TMETER = (() => {
   const m = document.createElement('i'); m.id = 'tmeter'; m.className = 'tm'; m.setAttribute('aria-hidden', 'true'); $('more').insertBefore(m, $('more-n'));
-  let newest = (() => { try { return +(localStorage.getItem('sj-newest') || -1); } catch (e) { return -1; } })(), prev = null, pend = -1, pendT = 0;
+  let newest = (() => { try { return +(localStorage.getItem('sj-newest') || -1); } catch (e) { return -1; } })(), prev = null, pend = -1, pendT = 0, holdT = 0;
   return {
     paint(fresh) { const L = LV(), g = L.map(l => got(l[1])); segs(m, L.length);
-      if (prev && prev.length === g.length) g.forEach((v, i) => { if (v && !prev[i]) { newest = i; if (!ST.rm && !INSTANT && started) { pend = i; clearTimeout(pendT); pendT = setTimeout(() => TMETER.reveal(), 1600); } } }); prev = g; try { localStorage.setItem('sj-newest', String(newest)); } catch (e) { /* none */ }
+      if (prev && prev.length === g.length) g.forEach((v, i) => { if (v && !prev[i]) { newest = i; if (!ST.rm && !INSTANT && started) { pend = i; clearTimeout(pendT); pendT = setTimeout(() => TMETER.reveal(), 1600 + Math.max(0, holdT - performance.now())); } } }); prev = g; try { localStorage.setItem('sj-newest', String(newest)); } catch (e) { /* none */ }
       /* SJ-9, after reader 2 (G16): a segment just earned stays dark, and the count unchanged, until the level-up's fourth beat lights it */
       [...m.children].forEach((c, i) => { const cls = g[i] ? (i === pend ? 'pending' : fresh && i === newest ? 'on new' : 'on') : ''; if (c.className !== cls) c.className = cls; });
       const shown = g.filter((v, i) => v && i !== pend).length; $('more-n').textContent = `${shown}/${L.length} titles`; if (typeof railFit === 'function') requestAnimationFrame(railFit);
       $('more').classList.toggle('fresh', !!fresh);
       $('more').setAttribute('aria-label', `Max Moat’s titles: ${g.filter(Boolean).length} of ${L.length} earned${fresh ? ', a new one' : ''}. Open the list`); },
+    /* SJ-15: a level-up that waits for a landing keeps the segment dark as long, so the count still ticks with the stamp */
+    hold(ms) { holdT = performance.now() + ms; if (pend >= 0) { clearTimeout(pendT); pendT = setTimeout(() => TMETER.reveal(), 1600 + ms); } },
     /* the level-up's fourth beat: the newest segment lights */
     reveal() { clearTimeout(pendT); const i = pend; pend = -1; RWD.repaint(); const c = m.children[i]; if (c) flash(c, 'lit'); if (i >= 0) flash($('more-n'), 'tick'); },
   };
@@ -1743,7 +1748,7 @@ const LEVELUP = (() => {
       if (ST.rm) { n++; set(); return false; }
       if (T) { T.forEach(clearTimeout); B.classList.remove('lvl', 'lvl2'); }
       /* SJ-15: never in the same moment as a camera flight: a title earned in the air waits for the landing, then plays */
-      if (tw && tw.dur > 500 && (tw.k || 0) < .98) { T = [setTimeout(() => { T = null; LEVELUP.play(set); }, tw.dur * (1 - (tw.k || 0)) + 140)]; return true; }
+      if (tw && tw.dur > 500 && (tw.k || 0) < .98) { const w = tw.dur * (1 - (tw.k || 0)) + 140; TMETER.hold(w); T = [setTimeout(() => { T = null; LEVELUP.play(set); }, w)]; return true; }
       n++;
       { const pn = $('pane'); ring.style.left = pn.offsetLeft + 'px'; ring.style.top = pn.offsetTop + 'px'; ring.style.width = pn.offsetWidth + 'px'; ring.style.height = pn.offsetHeight + 'px'; }   /* read once, at the moment */
       segSet($('lad-bar'), 1); B.classList.add('lvl');
@@ -2484,7 +2489,8 @@ document.addEventListener('click', e => { const t = e.target.closest && e.target
      · the halfway line: standing at the end of step 05, the bar's one calm line reads HALF15 and the first five steps light in a run;
      · a detour dims the globe a little while its case file is open (#dim15), and the file opens with a paper sound;
      · the end card carries the reader's dossier (title, titles, case files, stops, the In and Out trays) and a copy button, before the
-       support links; no new visit-counter event (the counting sentence on the start screen stays true as it is);
+       support links (on a phone, where the box must not grow over the source card: two counts in the card's small label, and “Copy”);
+       no new visit-counter event (the counting sentence on the start screen stays true as it is);
      · a locked title in the collection is a redacted bar with its step, not a “?”;
      · the insight card and the end each have one sound, started here when their picture comes on;
      · the Sound switch (in the bar, on the start screen): one handler for both. ---------- */
