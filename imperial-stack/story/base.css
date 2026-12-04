@@ -28,10 +28,6 @@ body[data-vivid="1"]{--rent:#ff5d8f;--rent-t:#ffb3c8;--capex:#ffb547;--capex-t:#
 body[data-globe="live"],body[data-globe="pix"]{--land:rgba(70,134,214,.2);--land-us:rgba(104,170,246,.26);--coast:rgba(128,190,255,.74);--atmo:#3d8eff;--tint:.14;--bg-hi:#0e2036}
 body[data-globe="holo"]{--land:rgba(96,214,150,.11);--land-us:rgba(140,236,180,.18);--coast:rgba(150,236,186,.68);--atmo:#35c98a;--tint:.16;--bg-hi:#0b2620;--bg-mid:#06110f}
 body[data-cb="1"]{--rent:#e589a3;--rent-t:#fbd0da;--capex:#e9ad55;--capex-t:#f6d9a5;--tools:#6b61c4;--tools-t:#c9c6fa;--chips:#a3e9f1;--chips-t:#d9f8fb;--land:rgba(62,122,198,.11);--coast:rgba(112,174,242,.5)}
-body[data-skin="analyst"]{--say:"Saira",system-ui,sans-serif;--say-s:21px;--say-l:1.45;--say-w:500;--num:"Saira Condensed","Saira",system-ui,sans-serif;--num-s:25px;--num-xs:13px;--numx:var(--num);
-  --holo:#9db3cc;--holo-t:#e4ecf3;--kit:#8fa5bd;--kit-t:#dbe6f0;--rim:var(--holo);--name-bg:transparent;--name-ink:var(--ink2);--money:var(--ink);--act:#ffd27a;--act-t:#ffe2a6;
-  --raster:0;--glow:0;--typed:0;--portrait:0;--pixel:0;--r-box:16px;--r-card:14px;--r-pane:12px;--r-tag:8px;
-  --land:rgba(88,118,156,.14);--land-us:rgba(120,150,190,.2);--coast:rgba(150,176,208,.5);--atmo:#5d7da6;}
 @font-face{font-family:"Chakra Petch";font-weight:500;font-display:block;src:url(pass3/fonts/chakra-petch-latin-500-normal.woff2) format("woff2")}
 @font-face{font-family:"Chakra Petch";font-weight:600;font-display:block;src:url(pass3/fonts/chakra-petch-latin-600-normal.woff2) format("woff2")}
 @font-face{font-family:"Saira";font-weight:400;font-display:block;src:url(pass3/fonts/saira-latin-400-normal.woff2) format("woff2")}
@@ -179,9 +175,6 @@ body[data-cb="1"] #idea li em.ls2{border-top-style:dotted}
 #lab a{color:var(--gold)}
 #lab h5{margin:12px 0 8px;padding-top:10px;border-top:1px solid var(--hair);font:600 11px/1 var(--lab);letter-spacing:.13em;text-transform:uppercase;color:var(--ink)}
 body.rec #lab-btn,body.rec #lab{display:none!important}
-body[data-skin="analyst"] #titlelist{left:22px}
-body[data-skin="analyst"] #line{color:var(--ink);letter-spacing:.005em}
-body[data-skin="analyst"] .tag .p b,body[data-skin="analyst"] .ftag strong{font-weight:600;letter-spacing:.02em}
 .tag.num .p{flex-direction:row;align-items:center;gap:6px}
 body[data-cb="1"] .tag .p::before{width:4px}
 body:not([data-cb="1"]) .cbn{display:none}
@@ -310,16 +303,6 @@ kbd{font-family:var(--lab)}
 #lab #chk-out{font:400 12px/1.45 var(--txt);color:var(--ink2);min-height:0}
 #lab #chk-out:empty{display:none}
 #bnote{left:30px;top:62px}
-body[data-skin="analyst"] #line{color:var(--ink);letter-spacing:.005em;text-shadow:none}
-body[data-skin="analyst"] #car,body[data-skin="analyst"] #scanbar{display:none}
-body[data-skin="analyst"] #bar{border-radius:12px}
-body[data-skin="analyst"] .stp{border-image:none;border-left:0;margin:9px 3px;padding:0 16px 3px 12px;border-radius:7px;background:rgba(255,255,255,.035)}
-body[data-skin="analyst"] .stp.cur{background:color-mix(in srgb,var(--c) 26%,transparent)}
-body[data-skin="analyst"] .stp .pr{left:12px;right:16px;bottom:5px}
-body[data-skin="analyst"] #next{border-radius:10px}
-body[data-skin="analyst"] #back{border-radius:10px}
-body[data-skin="analyst"] #keys kbd{border-radius:4px}
-body[data-skin="analyst"] .note.chip,body[data-skin="analyst"] .pop{border-radius:12px}
 @media (max-width:1180px){
 #keys em:first-of-type,#keys>kbd{display:none}
 #keys{padding:0 12px 0 6px}
@@ -382,8 +365,6 @@ body.popped #tags{opacity:.22;transition:opacity .3s var(--ease)}
 }
 #globe,#ov{opacity:0;transition:opacity .9s var(--ease)}
 body.up #globe,body.up #ov{opacity:1}
-body[data-skin="analyst"] .stp.cur{margin:8px 3px;padding:0 16px 9px 12px;gap:4px;border-radius:7px;box-shadow:none}
-body[data-skin="analyst"] .stp.cur .pr{left:12px;right:16px;bottom:4px}
 #rev{align-self:center;margin-left:22px;display:inline-flex;align-items:center;height:30px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:var(--bar);font:500 10.5px/1 var(--lab);letter-spacing:.12em;text-transform:uppercase;color:var(--act-t);text-decoration:none}
 #rev:hover{border-color:color-mix(in srgb,var(--act) 55%,transparent)}
 body.rec #rev{display:none}
@@ -430,7 +411,6 @@ body.rec #rev{display:none}
 @keyframes holosweep{0%{transform:translateY(-34px);opacity:0}12%{opacity:calc(.9*var(--glow))}88%{opacity:calc(.6*var(--glow))}100%{transform:translateY(var(--pph));opacity:0}}
 @keyframes holoin{0%{opacity:.6}12%{opacity:1}20%{opacity:.82}30%{opacity:1}}
 body.rm .holo .sweep{animation:none}
-body[data-skin="analyst"] .holo::before{content:none}
 @media (max-width:640px){
 #restart{display:none}
 #moments{width:44px;height:44px}
@@ -516,7 +496,6 @@ body.bench #lab-btn{top:10px!important;right:10px;height:28px;padding:0 9px;font
 .bub .tr{font-size:12px;margin-top:5px}
 .bub .who{font-size:10.5px;margin-top:5px}
 .bub figcaption{margin-bottom:5px}
-body[data-skin="analyst"]{--say-s:16.5px;--say-l:1.42}
 .bub{overflow:auto;pointer-events:none}
 .bub.on{pointer-events:auto}
 .ev .row{gap:6px}

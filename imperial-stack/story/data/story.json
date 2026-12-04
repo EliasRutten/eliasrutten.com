@@ -55,22 +55,15 @@
     "dominant"
    ]
   ],
-  "analyst": {
-   "en": "**Analyst** · Seigniora, an analyst, takes you along the route: the figures and the argument, plainly.",
-   "nl": "",
-   "es": "",
-   "fr": "",
-   "de": ""
-  },
   "story": {
-   "en": "**Story** · Max Moat, a tech tycoon with a jet, tells the same story his way: somewhat easier, with jokes.",
+   "en": "**Story** · Max Moat, a tech tycoon with a jet, takes you along the route: the figures and the argument, with jokes.",
    "nl": "",
    "es": "",
    "fr": "",
    "de": ""
   },
   "dash": {
-   "en": "**Dashboard** · The map, the data and the tools. Explore on your own, without a guide.",
+   "en": "**Dashboard** · Just the facts, without the game: the map, the data and the tools, to explore on your own.",
    "nl": "",
    "es": "",
    "fr": "",
@@ -85,8 +78,7 @@
   }
  },
  "words": {
-  "max": 2974,
-  "sg": 2666
+  "max": 2974
  },
  "units": [
   {
@@ -122,38 +114,6 @@
      "draft": "new"
     }
    ],
-   "sg": [
-    {
-     "id": "SG.0a",
-     "text": {
-      "en": "Welcome. I’m Seigniora, senior analyst on the seigniorage desk. I’ll take you along the route the dollar’s profits travel, with the figures and their sources.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [],
-     "draft": "new"
-    },
-    {
-     "id": "SG.0a2",
-     "text": {
-      "en": "The route runs in ten steps. Each place where the rents are collected confers a title, the old feudal way; we’ll collect them as we go, starting with Countess of Palo Alto.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [
-      [
-       50,
-       55,
-       "rents"
-      ]
-     ],
-     "draft": "new"
-    }
-   ],
    "site": [],
    "notes": [],
    "quotes": [],
@@ -183,32 +143,6 @@
      "id": "M0.P2",
      "text": {
       "en": "Complex, isn’t it? Well, by the end of it you’ll understand it as well as I do. First, though, my name.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [],
-     "draft": "new"
-    }
-   ],
-   "sg": [
-    {
-     "id": "SG.0p",
-     "text": {
-      "en": "Before the detail, take a brief look at the whole system this route follows: every flow on this map.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [],
-     "draft": "new"
-    },
-    {
-     "id": "SG.0p2",
-     "text": {
-      "en": "It looks complex. By the end you’ll be able to read it. We begin with what my desk is named after.",
       "nl": "",
       "es": "",
       "fr": "",
@@ -256,43 +190,6 @@
      "draft": "kept"
     }
    ],
-   "sg": [
-    {
-     "id": "SG.S",
-     "text": {
-      "en": "Money is the oldest monopoly. A coin bore the ruler’s head because it was good wherever he held the monopoly on violence, in Max Weber’s phrase, and violence means any form of coercion. Seigniorage was his profit on it: the coin cost less to strike than it bought.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [
-      [
-       100,
-       120,
-       "violence"
-      ],
-      [
-       186,
-       197,
-       "seigniorage"
-      ]
-     ],
-     "draft": "new"
-    },
-    {
-     "id": "SG.01.0",
-     "text": {
-      "en": "Today the tech giants hold many of the ruler’s functions: they can cut anyone off, set the terms of access and enforce their own rules.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [],
-     "draft": "new"
-    }
-   ],
    "site": [],
    "notes": [],
    "quotes": [],
@@ -325,26 +222,6 @@
      "draft": "new"
     }
    ],
-   "sg": [
-    {
-     "id": "SG.01.0b",
-     "text": {
-      "en": "Card networks, payment platforms and stablecoins run the rails money now moves on, and charge on every payment.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [
-      [
-       37,
-       48,
-       "stablecoin"
-      ]
-     ],
-     "draft": "new"
-    }
-   ],
    "site": [],
    "notes": [],
    "quotes": [],
@@ -362,20 +239,6 @@
      "id": "S4d",
      "text": {
       "en": "These days we hold a good few of those forms ourselves: we can cut you off, set the terms and enforce our own rules. And behind us stands the power of the United States of America, the imperial machinery of its government. The author of this map calls it our organising umbrella. I’d call that a solid bet.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [],
-     "draft": "new"
-    }
-   ],
-   "sg": [
-    {
-     "id": "SG.0c",
-     "text": {
-      "en": "Most of these giants are American, and the American government has become the organising umbrella over them. That is the thesis of this map’s author, Elias Rutten.",
       "nl": "",
       "es": "",
       "fr": "",
@@ -411,20 +274,6 @@
      "draft": "new"
     }
    ],
-   "sg": [
-    {
-     "id": "SG.1",
-     "text": {
-      "en": "And America has a moat of its own: an ocean wide, and allies who rely on its military protection.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [],
-     "draft": "new"
-    }
-   ],
    "site": [],
    "notes": [],
    "quotes": [],
@@ -449,20 +298,6 @@
      },
      "dfn": [],
      "draft": "new"
-    }
-   ],
-   "sg": [
-    {
-     "id": "SG.01.G",
-     "text": {
-      "en": "Protection has always been a service with a price. The feudal lord kept the walls; the peasants paid their dues. The question for Europe is who keeps its walls now, and what it pays for them.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [],
-     "draft": "kept"
     }
    ],
    "site": [],
@@ -491,7 +326,6 @@
      "draft": "kept"
     }
    ],
-   "sg": [],
    "site": [],
    "notes": [],
    "quotes": [],
@@ -509,20 +343,6 @@
      "id": "01.F",
      "text": {
       "en": "Outside the gates, there is a war. Russia launched its full-scale invasion of Ukraine in 2022.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [],
-     "draft": "new"
-    }
-   ],
-   "sg": [
-    {
-     "id": "SG.I1a",
-     "text": {
-      "en": "Just outside those walls there is a war: Russia launched its full-scale invasion of Ukraine in February 2022.",
       "nl": "",
       "es": "",
       "fr": "",
@@ -576,26 +396,6 @@
      "draft": "new"
     }
    ],
-   "sg": [
-    {
-     "id": "SG.01.T",
-     "text": {
-      "en": "Ukraine is also a test ground, and a showroom, for American technology. Palantir, a US data-analysis firm, provided its software to Ukraine free of charge in the early years of the war (Time, February 2024); in February 2023 its chief executive said it was “responsible for most of the targeting in Ukraine”.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [
-      [
-       286,
-       295,
-       "targeting"
-      ]
-     ],
-     "draft": "new"
-    }
-   ],
    "site": [],
    "notes": [],
    "quotes": [],
@@ -609,20 +409,6 @@
    "flag": false,
    "on": "at “Brave1 Dataroom” a label at Kyiv: “Brave1 Dataroom · launched January 2026 · terms not disclosed”. (In Story there is no line here. SJ-6c: the door to the site’s Ukraine case moved to 3c.)",
    "max": [],
-   "sg": [
-    {
-     "id": "SG.01.T2",
-     "text": {
-      "en": "The terms of Brave1 Dataroom, the platform Ukraine’s defence ministry launched with Palantir in January 2026 to train AI on battlefield data, have not been disclosed.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [],
-     "draft": "new"
-    }
-   ],
    "site": [],
    "notes": [],
    "quotes": [],
@@ -640,20 +426,6 @@
      "id": "01.T4",
      "text": {
       "en": "The market was meant to be Europe’s armies and police. But in Europe, people have started asking questions. In the Netherlands the military police worked with Palantir, and the minister kept the contract from parliament. Questions are bad for expansion.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [],
-     "draft": "new"
-    }
-   ],
-   "sg": [
-    {
-     "id": "SG.01.T4",
-     "text": {
-      "en": "The market it showcased is Europe’s armies and police, and there public pushback now threatens the expansion. In the Netherlands the military police worked with Palantir, and the minister kept the contract from parliament (Follow the Money, April 2026).",
       "nl": "",
       "es": "",
       "fr": "",
@@ -712,26 +484,6 @@
      "draft": "new"
     }
    ],
-   "sg": [
-    {
-     "id": "SG.I1",
-     "text": {
-      "en": "Let’s pull back. From up here the walls are clear: thirty-two countries sit inside NATO, under an American guarantee. Outside them: Russia, and China, its partner.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [
-      [
-       83,
-       87,
-       "nato"
-      ]
-     ],
-     "draft": "new"
-    }
-   ],
    "site": [],
    "notes": [],
    "quotes": [],
@@ -756,20 +508,6 @@
      },
      "dfn": [],
      "draft": "kept"
-    }
-   ],
-   "sg": [
-    {
-     "id": "SG.I2b",
-     "text": {
-      "en": "Back to Europe, and to what it pays: not only for its defence, but for services it cannot do without.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [],
-     "draft": "new"
     }
    ],
    "site": [],
@@ -798,7 +536,6 @@
      "draft": "new"
     }
    ],
-   "sg": [],
    "site": [],
    "notes": [],
    "quotes": [],
@@ -823,26 +560,6 @@
      },
      "dfn": [],
      "draft": "new"
-    }
-   ],
-   "sg": [
-    {
-     "id": "SG.02",
-     "text": {
-      "en": "Rents are income from owning something others cannot do without, rather than from making something new: here, the fees US platform, cloud, card and AI firms charge abroad for their services. Europe is the largest source: about $379bn a year to fifteen US firms, 46% of what they earn outside the United States.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [
-      [
-       0,
-       5,
-       "rents"
-      ]
-     ],
-     "draft": "kept"
     }
    ],
    "site": [],
@@ -871,26 +588,6 @@
      "draft": "kept"
     }
    ],
-   "sg": [
-    {
-     "id": "SG.02b",
-     "text": {
-      "en": "The irony is structural. Europe’s competition law kept its own markets contestable and its firms small; the platforms that won those markets were built under looser rules elsewhere. The EU’s single market integrated enough to open Europe to the platforms, but not enough to give its own firms comparable scale: the worst of both worlds. Europe became a customer of rents rather than a collector of them.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [
-      [
-       71,
-       82,
-       "contestable"
-      ]
-     ],
-     "draft": "new"
-    }
-   ],
    "site": [],
    "notes": [],
    "quotes": [],
@@ -917,7 +614,6 @@
      "draft": "new"
     }
    ],
-   "sg": [],
    "site": [],
    "notes": [],
    "quotes": [],
@@ -948,38 +644,6 @@
       ]
      ],
      "draft": "new"
-    }
-   ],
-   "sg": [
-    {
-     "id": "SG.03a",
-     "text": {
-      "en": "The payment buys access, not goods, and access that can be withdrawn is leverage. When Washington sanctioned the International Criminal Court in The Hague, US providers had to comply. The prosecutor lost his bank accounts and his email; one sanctioned judge found her cards cancelled and her smart speaker silent.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [
-      [
-       98,
-       108,
-       "sanctions"
-      ]
-     ],
-     "draft": "new"
-    },
-    {
-     "id": "SG.03b",
-     "text": {
-      "en": "Here political power overrides profit. Yet the same power maintains the order in which those profits are earned: economic power is political power, and political power secures economic power.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [],
-     "draft": "kept"
     }
    ],
    "site": [
@@ -1054,20 +718,6 @@
      "draft": "new"
     }
    ],
-   "sg": [
-    {
-     "id": "SG.I3",
-     "text": {
-      "en": "Let’s follow the money to where it is booked.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [],
-     "draft": "new"
-    }
-   ],
    "site": [],
    "notes": [],
    "quotes": [],
@@ -1091,31 +741,6 @@
       "de": ""
      },
      "dfn": [],
-     "draft": "kept"
-    }
-   ],
-   "sg": [
-    {
-     "id": "SG.04a",
-     "text": {
-      "en": "Dublin is where the rents are booked. In 2025, Microsoft reported 38.1% of its group’s profit in Ireland, with 2.9% of its staff, at an accrued tax rate of 14.1%. Booking follows tax law, not where the work is done.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [
-      [
-       30,
-       36,
-       "book"
-      ],
-      [
-       136,
-       152,
-       "accrued"
-      ]
-     ],
      "draft": "kept"
     }
    ],
@@ -1151,26 +776,6 @@
      "draft": "new"
     }
    ],
-   "sg": [
-    {
-     "id": "SG.04a2",
-     "text": {
-      "en": "Ireland is one node in a wider system: about $1.04tn of profit was shifted to tax havens in 2023, a third of what multinationals booked abroad. US groups paid 15% on their Irish profit; in the Cayman Islands, under 0.5%.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [
-      [
-       78,
-       88,
-       "haven"
-      ]
-     ],
-     "draft": "new"
-    }
-   ],
    "site": [],
    "notes": [],
    "quotes": [],
@@ -1197,7 +802,6 @@
      "draft": "kept"
     }
    ],
-   "sg": [],
    "site": [],
    "notes": [],
    "quotes": [],
@@ -1230,7 +834,6 @@
      "draft": "new"
     }
    ],
-   "sg": [],
    "site": [],
    "notes": [],
    "quotes": [],
@@ -1248,20 +851,6 @@
      "id": "04c2",
      "text": {
       "en": "Less tax, more profit, happier investors. That means more foreign money flowing to America, and rich Americans getting richer. Hold onto that thought.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [],
-     "draft": "kept"
-    }
-   ],
-   "sg": [
-    {
-     "id": "SG.04c2",
-     "text": {
-      "en": "Lower tax means higher profits for shareholders, most of them American, and more money for US markets. Step 07 follows it there.",
       "nl": "",
       "es": "",
       "fr": "",
@@ -1294,26 +883,6 @@
       "de": ""
      },
      "dfn": [],
-     "draft": "new"
-    }
-   ],
-   "sg": [
-    {
-     "id": "SG.04b",
-     "text": {
-      "en": "The havens have an older centre: London. It became the centre of the offshore dollar market from the late 1950s, with Soviet banks among its early depositors. Washington tolerated it: it carried the dollar beyond American rules.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [
-      [
-       69,
-       84,
-       "eurodollar"
-      ]
-     ],
      "draft": "new"
     }
    ],
@@ -1354,20 +923,6 @@
      "draft": "new"
     }
    ],
-   "sg": [
-    {
-     "id": "SG.04c",
-     "text": {
-      "en": "Britain’s formal empire ended; its financial network did not. In the Tax Justice Network’s index, the UK and six of its territories and dependencies account for 31% of corporate tax-haven risk.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [],
-     "draft": "new"
-    }
-   ],
    "site": [],
    "notes": [],
    "quotes": [],
@@ -1385,20 +940,6 @@
      "id": "05b",
      "text": {
       "en": "Don’t feel singled out, Europe. Everybody pays for my services. You just pay the most, which is why we love our allies. Asia-Pacific sends $228bn, the Americas $110bn, the Middle East and Africa $67bn.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [],
-     "draft": "new"
-    }
-   ],
-   "sg": [
-    {
-     "id": "SG.05a",
-     "text": {
-      "en": "Europe is the largest payer of these rents, not the only one. Asia-Pacific pays $228bn, Canada and Latin America $110bn, the Middle East and Africa $67bn.",
       "nl": "",
       "es": "",
       "fr": "",
@@ -1440,20 +981,6 @@
      "draft": "new"
     }
    ],
-   "sg": [
-    {
-     "id": "SG.05b",
-     "text": {
-      "en": "Greater China pays only $32bn: it kept its own platforms behind its own walls.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [],
-     "draft": "new"
-    }
-   ],
    "site": [],
    "notes": [],
    "quotes": [],
@@ -1480,36 +1007,6 @@
      "draft": "new"
     }
    ],
-   "sg": [
-    {
-     "id": "SG.05b2",
-     "text": {
-      "en": "Keeping your own platforms is called digital sovereignty. Washington opposes it, and since December 2025 has organised allies through Pax Silica, a US-led coalition on AI and chip supply chains. China answers with a bloc of its own: WAICO, the World AI Cooperation Organization.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [
-      [
-       37,
-       56,
-       "digsov"
-      ],
-      [
-       134,
-       144,
-       "paxsilica"
-      ],
-      [
-       233,
-       238,
-       "waico"
-      ]
-     ],
-     "draft": "new"
-    }
-   ],
    "site": [],
    "notes": [],
    "quotes": [],
@@ -1523,7 +1020,6 @@
    "flag": false,
    "on": "the jet lands at San José; all the rent flows converge on Silicon Valley.",
    "max": [],
-   "sg": [],
    "site": [],
    "notes": [],
    "quotes": [],
@@ -1573,48 +1069,6 @@
      "draft": "new"
     }
    ],
-   "sg": [
-    {
-     "id": "SG.06a",
-     "text": {
-      "en": "Silicon Valley is where the rents are collected: about $816bn a year earned abroad by fifteen firms, without a shipment.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [],
-     "draft": "kept"
-    },
-    {
-     "id": "SG.06b",
-     "text": {
-      "en": "All US firms together record only $195bn of charges for intellectual property in the US balance of payments, the country’s accounts with the world. Most of what these firms earn abroad is booked by subsidiaries there, which is why trade statistics understate it.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [
-      [
-       44,
-       77,
-       "ipcharges"
-      ],
-      [
-       88,
-       107,
-       "bop"
-      ],
-      [
-       198,
-       210,
-       "subsidiary"
-      ]
-     ],
-     "draft": "new"
-    }
-   ],
    "site": [],
    "notes": [],
    "quotes": [],
@@ -1632,20 +1086,6 @@
      "id": "06d",
      "text": {
       "en": "Five names bring in 84% of it: Alphabet, Google to you, Amazon, Microsoft, Meta and Apple. I’m told it is a competitive market.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [],
-     "draft": "new"
-    }
-   ],
-   "sg": [
-    {
-     "id": "SG.06c",
-     "text": {
-      "en": "Five firms account for 84%: Alphabet, Amazon, Microsoft, Meta and Apple. Concentration is the condition of the rent, not a side effect of it.",
       "nl": "",
       "es": "",
       "fr": "",
@@ -1681,7 +1121,6 @@
      "draft": "new"
     }
    ],
-   "sg": [],
    "site": [],
    "notes": [],
    "quotes": [],
@@ -1708,26 +1147,6 @@
       [
        88,
        104,
-       "opprofit"
-      ]
-     ],
-     "draft": "new"
-    }
-   ],
-   "sg": [
-    {
-     "id": "SG.K1",
-     "text": {
-      "en": "Here is why this story is about the money. In the latest quarter, six firms, those five and the chip designer Nvidia, took $717bn of revenue and $241bn of operating profit. Much of it comes from abroad: Alphabet 47%, Microsoft 46%, Meta 59% outside North America.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [
-      [
-       155,
-       171,
        "opprofit"
       ]
      ],
@@ -1764,20 +1183,6 @@
       ]
      ],
      "draft": "kept"
-    }
-   ],
-   "sg": [
-    {
-     "id": "SG.K3a",
-     "text": {
-      "en": "The rents buy chips: Nvidia, which sells most of the AI chips, doubled its revenue on a year earlier, to $116bn in three months.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [],
-     "draft": "new"
     }
    ],
    "site": [],
@@ -1818,36 +1223,6 @@
      "draft": "new"
     }
    ],
-   "sg": [
-    {
-     "id": "SG.K3",
-     "text": {
-      "en": "And they are spent in the United States. Amazon, Alphabet, Microsoft and Meta plan about $730bn of capital spending for 2026, mostly on data centres; across the five hyperscalers, those four and Oracle, capex takes about 92% of their operating cash flow (Goldman Sachs, February 2026). ING estimates that AI accounts for about a third of US economic growth in 2026.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [
-      [
-       99,
-       115,
-       "capex"
-      ],
-      [
-       166,
-       178,
-       "hyperscalers"
-      ],
-      [
-       234,
-       253,
-       "ocf"
-      ]
-     ],
-     "draft": "new"
-    }
-   ],
    "site": [],
    "notes": [],
    "quotes": [],
@@ -1880,31 +1255,6 @@
      "draft": "new"
     }
    ],
-   "sg": [
-    {
-     "id": "SG.K7",
-     "text": {
-      "en": "Building those data centres draws capital towards US markets: US shares are 72% of the MSCI World index, which most global funds track, against 48% of developed-market GDP (MSCI, April 2026).",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [
-      [
-       87,
-       97,
-       "msci"
-      ],
-      [
-       151,
-       167,
-       "devmarket"
-      ]
-     ],
-     "draft": "new"
-    }
-   ],
    "site": [],
    "notes": [],
    "quotes": [],
@@ -1922,20 +1272,6 @@
      "id": "06g",
      "text": {
       "en": "And the rest of the world? Redistributing would be terribly wasteful. We reward our friends instead: orders for their factories, and fine returns on the money they invest back with us.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [],
-     "draft": "new"
-    }
-   ],
-   "sg": [
-    {
-     "id": "SG.K7b",
-     "text": {
-      "en": "What goes back abroad is a reward in two forms: orders for allied factories, the next step, and returns on the money foreigners invest in the United States, step 07.",
       "nl": "",
       "es": "",
       "fr": "",
@@ -1983,20 +1319,6 @@
      "draft": "new"
     }
    ],
-   "sg": [
-    {
-     "id": "SG.K8",
-     "text": {
-      "en": "How these data centres are financed, and what that does to the financial economy, the world of share and bond prices, is step 10.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [],
-     "draft": "new"
-    }
-   ],
    "site": [],
    "notes": [],
    "quotes": [],
@@ -2023,26 +1345,6 @@
      "draft": "new"
     }
    ],
-   "sg": [
-    {
-     "id": "SG.02.1",
-     "text": {
-      "en": "The rents return abroad as orders: some to Mexico, far more across the Pacific.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [
-      [
-       4,
-       9,
-       "rents"
-      ]
-     ],
-     "draft": "new"
-    }
-   ],
    "site": [],
    "notes": [],
    "quotes": [],
@@ -2060,20 +1362,6 @@
      "id": "02.3",
      "text": {
       "en": "By mid-2026 the US was importing computers and parts at $601bn a year: four times the rate of 2023.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [],
-     "draft": "new"
-    }
-   ],
-   "sg": [
-    {
-     "id": "SG.02.2",
-     "text": {
-      "en": "By mid-2026 the US imported computers and parts at $601bn a year, four times the rate of 2023.",
       "nl": "",
       "es": "",
       "fr": "",
@@ -2109,20 +1397,6 @@
      "draft": "new"
     }
    ],
-   "sg": [
-    {
-     "id": "SG.I7",
-     "text": {
-      "en": "Let’s follow the largest of those orders across the Pacific.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [],
-     "draft": "new"
-    }
-   ],
    "site": [],
    "notes": [],
    "quotes": [],
@@ -2146,38 +1420,6 @@
       "de": ""
      },
      "dfn": [],
-     "draft": "kept"
-    }
-   ],
-   "sg": [
-    {
-     "id": "SG.02.2b",
-     "text": {
-      "en": "Taiwan sent $147bn of computers, parts and chips in 2025, more than any other country.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [],
-     "draft": "new"
-    },
-    {
-     "id": "SG.02.3",
-     "text": {
-      "en": "This is how the allies are subsidised: not by grants, but by orders. Their industrial surplus depends on American spending, and that spending depends on rents collected worldwide.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [
-      [
-       75,
-       93,
-       "indsurplus"
-      ]
-     ],
      "draft": "kept"
     }
    ],
@@ -2207,26 +1449,6 @@
      "draft": "new"
     }
    ],
-   "sg": [
-    {
-     "id": "SG.02.5",
-     "text": {
-      "en": "Taiwan’s fabs, its chip factories, depend on machines made elsewhere: the next step follows them back.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [
-      [
-       9,
-       13,
-       "fab"
-      ]
-     ],
-     "draft": "new"
-    }
-   ],
    "site": [],
    "notes": [],
    "quotes": [],
@@ -2251,20 +1473,6 @@
      },
      "dfn": [],
      "draft": "kept"
-    }
-   ],
-   "sg": [
-    {
-     "id": "SG.I8",
-     "text": {
-      "en": "Let’s follow them back west.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [],
-     "draft": "new"
     }
    ],
    "site": [],
@@ -2293,26 +1501,6 @@
       [
        73,
        93,
-       "chiptools"
-      ]
-     ],
-     "draft": "new"
-    }
-   ],
-   "sg": [
-    {
-     "id": "SG.03.2",
-     "text": {
-      "en": "On the way west, the biggest buyer: China bought $51.6bn of chip-making machines in 2025, almost a third of world trade: the market Washington is trying to close.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [
-      [
-       60,
-       80,
        "chiptools"
       ]
      ],
@@ -2356,31 +1544,6 @@
      "draft": "new"
     }
    ],
-   "sg": [
-    {
-     "id": "SG.03.2b",
-     "text": {
-      "en": "The MATCH Act, a bill in Congress, would press allied suppliers to align their export controls on chip-making tools with those of the US.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [
-      [
-       4,
-       13,
-       "match"
-      ],
-      [
-       79,
-       94,
-       "exportcontrols"
-      ]
-     ],
-     "draft": "new"
-    }
-   ],
    "site": [],
    "notes": [],
    "quotes": [],
@@ -2398,20 +1561,6 @@
      "id": "03.3",
      "text": {
       "en": "And who sells them? Four economies ship about 70% of the world’s machines: Japan, Singapore, the Netherlands and the US.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [],
-     "draft": "kept"
-    }
-   ],
-   "sg": [
-    {
-     "id": "SG.03.3",
-     "text": {
-      "en": "Four economies ship about 70% of them: Japan, Singapore, the Netherlands and the US.",
       "nl": "",
       "es": "",
       "fr": "",
@@ -2447,31 +1596,6 @@
      "draft": "new"
     }
    ],
-   "sg": [
-    {
-     "id": "SG.03.4",
-     "text": {
-      "en": "The route returns to Europe, now as a producer. The most advanced machine in the chain is made here, while the rents of what it makes possible are collected in the core, the economies at the top. The division of labour is a hierarchy.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [
-      [
-       111,
-       116,
-       "rents"
-      ],
-      [
-       160,
-       168,
-       "core"
-      ]
-     ],
-     "draft": "new"
-    }
-   ],
    "site": [],
    "notes": [],
    "quotes": [],
@@ -2495,26 +1619,6 @@
       "de": ""
      },
      "dfn": [],
-     "draft": "new"
-    }
-   ],
-   "sg": [
-    {
-     "id": "SG.03.5",
-     "text": {
-      "en": "The Netherlands sold $29.4bn of them abroad in 2025, most from ASML in Veldhoven, the maker of the most advanced ones. Production is determinant, decisive in the end: without these machines, no advanced fab runs.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [
-      [
-       133,
-       144,
-       "determinant"
-      ]
-     ],
      "draft": "new"
     }
    ],
@@ -2544,7 +1648,6 @@
      "draft": "new"
     }
    ],
-   "sg": [],
    "site": [],
    "notes": [],
    "quotes": [],
@@ -2568,26 +1671,6 @@
       "de": ""
      },
      "dfn": [],
-     "draft": "new"
-    }
-   ],
-   "sg": [
-    {
-     "id": "SG.03.6",
-     "text": {
-      "en": "On the day Pax Silica was declared, ASML’s former chief executive, Peter Wennink, gave the Dutch cabinet a report asking for far more investment, with public money to pull in the private kind.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [
-      [
-       11,
-       21,
-       "paxsilica"
-      ]
-     ],
      "draft": "new"
     }
    ],
@@ -2629,20 +1712,6 @@
      },
      "dfn": [],
      "draft": "new"
-    }
-   ],
-   "sg": [
-    {
-     "id": "SG.03.7",
-     "text": {
-      "en": "The supplier asks its own state for subsidies. The determinant producer pays for its own position in a chain whose rents are collected elsewhere.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [],
-     "draft": "kept"
     }
    ],
    "site": [],
@@ -2695,20 +1764,6 @@
      "draft": "kept"
     }
    ],
-   "sg": [
-    {
-     "id": "SG.03.9",
-     "text": {
-      "en": "The Dutch sell more machines to China than to Taiwan: $8.69bn against $7.19bn in 2025. China bought 33% of ASML’s sales that year. Dependence runs both ways: the chain needs ASML, and ASML needs China. That is why it has to be managed politically.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [],
-     "draft": "new"
-    }
-   ],
    "site": [],
    "notes": [],
    "quotes": [],
@@ -2726,20 +1781,6 @@
      "id": "03.10",
      "text": {
       "en": "No need to worry. We made a deal.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [],
-     "draft": "kept"
-    }
-   ],
-   "sg": [
-    {
-     "id": "SG.03.11",
-     "text": {
-      "en": "Pax Silica, the US-led coalition on AI and semiconductor supply chains, was declared in Washington on 12 December 2025. By 23 October 2026 it had 26 signatories. Taiwan takes part without signing.",
       "nl": "",
       "es": "",
       "fr": "",
@@ -2817,26 +1858,6 @@
      "draft": "new"
     }
    ],
-   "sg": [
-    {
-     "id": "SG.03.14",
-     "text": {
-      "en": "Going by its verbs, signing commits a country to nothing in law: the declaration’s members “intend”, “seek” and “endeavor”. From 1995 the WTO came to bind almost every economy to one set of rules; Pax Silica gathers a chosen few, on terms Washington sets.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [
-      [
-       138,
-       141,
-       "wto"
-      ]
-     ],
-     "draft": "new"
-    }
-   ],
    "site": [
     {
      "id": "03.14",
@@ -2909,20 +1930,6 @@
      "draft": "new"
     }
    ],
-   "sg": [
-    {
-     "id": "SG.03.16",
-     "text": {
-      "en": "The Dutch government objected to the MATCH Act in May and signed Pax Silica in June. In November it formally rejected the bill and told Parliament it would try to have it taken out of the US defence bill. A signature costs little; the terms are set elsewhere. Informality keeps the arrangement flexible for the side that writes the rules.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [],
-     "draft": "new"
-    }
-   ],
    "site": [],
    "notes": [],
    "quotes": [
@@ -2942,20 +1949,6 @@
      "id": "03.17",
      "text": {
       "en": "Washington lets them do both. A signature costs nothing, and the terms are written elsewhere. It has happened here before: in October 2025, after pressure from Washington, the Dutch state took control of Nexperia, a Chinese-owned chipmaker in Nijmegen.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [],
-     "draft": "new"
-    }
-   ],
-   "sg": [
-    {
-     "id": "SG.27",
-     "text": {
-      "en": "It has happened here before: in October 2025, after pressure from Washington, the Dutch state took control of Nexperia, a Chinese-owned chipmaker in Nijmegen.",
       "nl": "",
       "es": "",
       "fr": "",
@@ -3020,20 +2013,6 @@
      "draft": "new"
     }
    ],
-   "sg": [
-    {
-     "id": "SG.04.1",
-     "text": {
-      "en": "Let’s take one of these machines to the fab that uses it, about 9,500 kilometres away: the producers are divided by design.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [],
-     "draft": "new"
-    }
-   ],
    "site": [],
    "notes": [],
    "quotes": [],
@@ -3066,26 +2045,6 @@
      "draft": "new"
     }
    ],
-   "sg": [
-    {
-     "id": "SG.28",
-     "text": {
-      "en": "Hsinchu: TSMC, the world’s largest contract chipmaker, runs eight of its fabs here.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [
-      [
-       73,
-       77,
-       "fab"
-      ]
-     ],
-     "draft": "new"
-    }
-   ],
    "site": [],
    "notes": [],
    "quotes": [],
@@ -3110,20 +2069,6 @@
      },
      "dfn": [],
      "draft": "kept"
-    }
-   ],
-   "sg": [
-    {
-     "id": "SG.04.3",
-     "text": {
-      "en": "From here, the largest flow runs to China: it took 48% of the chip flows on this map, $153bn from Taiwan alone. China’s customs record chips by where they were made, so chips shipped through Hong Kong are already in that figure; only smuggled chips are missing.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [],
-     "draft": "new"
     }
    ],
    "site": [],
@@ -3152,20 +2097,6 @@
      "draft": "new"
     }
    ],
-   "sg": [
-    {
-     "id": "SG.04.3b",
-     "text": {
-      "en": "Not one of these flows begins or ends in Europe.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [],
-     "draft": "new"
-    }
-   ],
    "site": [],
    "notes": [],
    "quotes": [],
@@ -3183,20 +2114,6 @@
      "id": "04.5",
      "text": {
       "en": "If the destination worries you, relax. Washington keeps a hand on the tap. Ask Huawei, China’s telecoms champion: in 2020 Washington cut it off from TSMC’s chips.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [],
-     "draft": "new"
-    }
-   ],
-   "sg": [
-    {
-     "id": "SG.04.5",
-     "text": {
-      "en": "Export controls let Washington regulate the flow from a distance: Huawei, China’s telecoms champion, is the case on file: in 2020, US rules cut it off from TSMC’s chips.",
       "nl": "",
       "es": "",
       "fr": "",
@@ -3279,50 +2196,6 @@
      "draft": "new"
     }
    ],
-   "sg": [
-    {
-     "id": "SG.04.7",
-     "text": {
-      "en": "Neither producer can use its position against Washington; Washington can use both.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [],
-     "draft": "kept"
-    },
-    {
-     "id": "SG.T1",
-     "text": {
-      "en": "Let’s look at the route so far from above.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [],
-     "draft": "new"
-    },
-    {
-     "id": "SG.T2",
-     "text": {
-      "en": "Three flows make a triangle: rents, orders, machines.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [
-      [
-       29,
-       34,
-       "rents"
-      ]
-     ],
-     "draft": "new"
-    }
-   ],
    "site": [
     {
      "id": "T3",
@@ -3372,26 +2245,6 @@
      "draft": "new"
     }
    ],
-   "sg": [
-    {
-     "id": "SG.31",
-     "text": {
-      "en": "That is what this division of labour delivers. On the Forbes Global 2000 list of 2026, US firms took 42% of the profits; the US produced about 26% of world output in 2025. Production is spread around the triangle; profit is concentrated at its top.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [
-      [
-       54,
-       72,
-       "forbes2000"
-      ]
-     ],
-     "draft": "new"
-    }
-   ],
    "site": [],
    "notes": [],
    "quotes": [],
@@ -3430,20 +2283,6 @@
      "draft": "kept"
     }
    ],
-   "sg": [
-    {
-     "id": "SG.05.2",
-     "text": {
-      "en": "Taiwan sent $133bn of computers, servers and parts in 2025.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [],
-     "draft": "new"
-    }
-   ],
    "site": [],
    "notes": [],
    "quotes": [],
@@ -3461,20 +2300,6 @@
      "id": "05.3",
      "text": {
       "en": "Mexico builds servers from Taiwanese and Chinese parts, and ships us $93.6bn. Building next door has a name, nearshoring: the parts are still from Asia, but the paperwork is from Mexico.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [],
-     "draft": "new"
-    }
-   ],
-   "sg": [
-    {
-     "id": "SG.05.2b",
-     "text": {
-      "en": "Mexico, assembling Taiwanese and Chinese parts, sent $93.6bn.",
       "nl": "",
       "es": "",
       "fr": "",
@@ -3528,26 +2353,6 @@
      "draft": "kept"
     }
    ],
-   "sg": [
-    {
-     "id": "SG.05.4",
-     "text": {
-      "en": "Pax Silica members and Taiwan supplied 48% of America’s imports of this hardware; the signatories alone 11%.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [
-      [
-       0,
-       10,
-       "paxsilica"
-      ]
-     ],
-     "draft": "new"
-    }
-   ],
    "site": [],
    "notes": [],
    "quotes": [],
@@ -3574,26 +2379,6 @@
       [
        102,
        107,
-       "waico"
-      ]
-     ],
-     "draft": "new"
-    }
-   ],
-   "sg": [
-    {
-     "id": "SG.05.4b",
-     "text": {
-      "en": "Countries in neither camp supplied 30%; WAICO members, China’s bloc, 22%. The blocs are porous; the hierarchy is not.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [
-      [
-       40,
-       45,
        "waico"
       ]
      ],
@@ -3638,26 +2423,6 @@
      "draft": "new"
     }
    ],
-   "sg": [
-    {
-     "id": "SG.06.2",
-     "text": {
-      "en": "The orders become surpluses: Taiwan’s current account reached 19.5% of GDP in 2025; Korea’s surplus for January to August 2026, $279bn, beat all of 2025 twice over.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [
-      [
-       38,
-       53,
-       "ca"
-      ]
-     ],
-     "draft": "kept"
-    }
-   ],
    "site": [],
    "notes": [],
    "quotes": [],
@@ -3684,7 +2449,6 @@
      "draft": "new"
     }
    ],
-   "sg": [],
    "site": [],
    "notes": [],
    "quotes": [],
@@ -3723,26 +2487,6 @@
      "draft": "kept"
     }
    ],
-   "sg": [
-    {
-     "id": "SG.06.5",
-     "text": {
-      "en": "The United States runs the deficit, −$1.18tn: it is the customer of last resort, and can be because the world accepts its dollars.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [
-      [
-       56,
-       79,
-       "lastresort"
-      ]
-     ],
-     "draft": "kept"
-    }
-   ],
    "site": [],
    "notes": [],
    "quotes": [],
@@ -3769,7 +2513,6 @@
      "draft": "kept"
     }
    ],
-   "sg": [],
    "site": [
     {
      "id": "06.6",
@@ -3814,20 +2557,6 @@
      "draft": "new"
     }
    ],
-   "sg": [
-    {
-     "id": "SG.06.8",
-     "text": {
-      "en": "What is not consumed at home is lent abroad, mostly to the United States.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [],
-     "draft": "new"
-    }
-   ],
    "site": [],
    "notes": [],
    "quotes": [],
@@ -3845,20 +2574,6 @@
      "id": "07.1",
      "text": {
       "en": "Come on, let’s follow their savings to New York. Wall Street, to be precise.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [],
-     "draft": "new"
-    }
-   ],
-   "sg": [
-    {
-     "id": "SG.I12",
-     "text": {
-      "en": "Let’s follow those savings to New York.",
       "nl": "",
       "es": "",
       "fr": "",
@@ -3906,26 +2621,6 @@
      "draft": "kept"
     }
    ],
-   "sg": [
-    {
-     "id": "SG.07.2",
-     "text": {
-      "en": "In the twelve months to August 2026, foreigners bought $1.88tn of US securities, $1.01tn of it shares. This is the second of those two forms: the world’s savings, invested back into American markets.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [
-      [
-       69,
-       79,
-       "securities"
-      ]
-     ],
-     "draft": "new"
-    }
-   ],
    "site": [],
    "notes": [],
    "quotes": [],
@@ -3958,26 +2653,6 @@
      "draft": "new"
     }
    ],
-   "sg": [
-    {
-     "id": "SG.07.3",
-     "text": {
-      "en": "Official holders are shifting: central banks’ Treasuries fell by $164bn that year while they added $165bn of US shares.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [
-      [
-       0,
-       16,
-       "official"
-      ]
-     ],
-     "draft": "kept"
-    }
-   ],
    "site": [],
    "notes": [],
    "quotes": [],
@@ -4001,26 +2676,6 @@
       "de": ""
      },
      "dfn": [],
-     "draft": "new"
-    }
-   ],
-   "sg": [
-    {
-     "id": "SG.07.4",
-     "text": {
-      "en": "Reserves are safe only as long as the issuer allows: the freezing of Russia’s reserves showed every central bank the condition.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [
-      [
-       0,
-       8,
-       "fxreserves"
-      ]
-     ],
      "draft": "new"
     }
    ],
@@ -4079,20 +2734,6 @@
      "draft": "new"
     }
    ],
-   "sg": [
-    {
-     "id": "SG.07.6a",
-     "text": {
-      "en": "The largest “foreign” holder of US shares is the Cayman Islands, $2.16tn, and the Federal Reserve believes Americans own most of those funds.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [],
-     "draft": "new"
-    }
-   ],
    "site": [],
    "notes": [],
    "quotes": [],
@@ -4131,31 +2772,6 @@
      "draft": "kept"
     }
    ],
-   "sg": [
-    {
-     "id": "SG.07.6b",
-     "text": {
-      "en": "43% of foreign-held US shares sit in fund and custody centres. “Foreign” is often American money, routed.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [
-      [
-       37,
-       41,
-       "funddom"
-      ],
-      [
-       46,
-       61,
-       "custodial"
-      ]
-     ],
-     "draft": "kept"
-    }
-   ],
    "site": [],
    "notes": [],
    "quotes": [],
@@ -4179,26 +2795,6 @@
       "de": ""
      },
      "dfn": [],
-     "draft": "kept"
-    }
-   ],
-   "sg": [
-    {
-     "id": "SG.08.1",
-     "text": {
-      "en": "Washington manages the demand for its own debt, and with it the liquidity of the financial economy.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [
-      [
-       64,
-       73,
-       "liquidity"
-      ]
-     ],
      "draft": "kept"
     }
    ],
@@ -4240,41 +2836,6 @@
      "draft": "new"
     }
    ],
-   "sg": [
-    {
-     "id": "SG.08.3",
-     "text": {
-      "en": "The tools: more short-term bills (about 22% of the debt in July 2026, above the Treasury’s advisers’ guide of 15–20%); buybacks of long bonds, up to $6bn an operation since September; a looser leverage rule for the largest banks since April; Fed purchases of bills since December 2025; and the GENIUS Act, which made dollar stablecoins buyers of bills.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [
-      [
-       27,
-       32,
-       "bills"
-      ],
-      [
-       119,
-       141,
-       "buyback"
-      ],
-      [
-       193,
-       206,
-       "eslr"
-      ],
-      [
-       294,
-       304,
-       "genius"
-      ]
-     ],
-     "draft": "new"
-    }
-   ],
    "site": [],
    "notes": [],
    "quotes": [],
@@ -4301,7 +2862,6 @@
      "draft": "new"
     }
    ],
-   "sg": [],
    "site": [],
    "notes": [],
    "quotes": [],
@@ -4326,20 +2886,6 @@
      },
      "dfn": [],
      "draft": "new"
-    }
-   ],
-   "sg": [
-    {
-     "id": "SG.08.5",
-     "text": {
-      "en": "Seigniorage returns here in private form: stablecoin issuers such as Tether earn the interest on the bills behind their tokens, and extend the demand for US debt to people who will never hold a dollar account.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [],
-     "draft": "kept"
     }
    ],
    "site": [],
@@ -4368,7 +2914,6 @@
      "draft": "new"
     }
    ],
-   "sg": [],
    "site": [],
    "notes": [],
    "quotes": [],
@@ -4424,26 +2969,6 @@
      "draft": "kept"
     }
    ],
-   "sg": [
-    {
-     "id": "SG.08.8",
-     "text": {
-      "en": "Treasuries booked in seven financial centres rose $245bn in a year, three times the rise in all foreign holdings. Cayman-domiciled hedge funds held about $1.85tn at the end of 2024, by the Fed’s estimate.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [
-      [
-       131,
-       142,
-       "hedgefund"
-      ]
-     ],
-     "draft": "kept"
-    }
-   ],
    "site": [],
    "notes": [],
    "quotes": [],
@@ -4476,20 +3001,6 @@
      "draft": "new"
     }
    ],
-   "sg": [
-    {
-     "id": "SG.08.10",
-     "text": {
-      "en": "The management has limits: the 10-year yield touched 5.33% in October.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [],
-     "draft": "kept"
-    }
-   ],
    "site": [],
    "notes": [],
    "quotes": [],
@@ -4507,20 +3018,6 @@
      "id": "08.11",
      "text": {
       "en": "Want to meet my friends? The map has a whole tab on them, and another where you can work the levers yourself.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [],
-     "draft": "new"
-    }
-   ],
-   "sg": [
-    {
-     "id": "SG.08.11",
-     "text": {
-      "en": "Who runs these institutions, and where they came from, is in the map’s elite-network tab; in the Scott Bessent Simulator, named after the Treasury Secretary, you can work the levers yourself.",
       "nl": "",
       "es": "",
       "fr": "",
@@ -4568,20 +3065,6 @@
      "draft": "kept"
     }
    ],
-   "sg": [
-    {
-     "id": "SG.09.1",
-     "text": {
-      "en": "Asset prices carry consumption. American households were worth $185.7tn in mid-2026, $12.5tn more than a quarter earlier.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [],
-     "draft": "kept"
-    }
-   ],
    "site": [],
    "notes": [],
    "quotes": [],
@@ -4599,20 +3082,6 @@
      "id": "09.3",
      "text": {
       "en": "The richest tenth own 88% of household stocks and, by Moody’s count, more than 45% of consumer spending.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [],
-     "draft": "new"
-    }
-   ],
-   "sg": [
-    {
-     "id": "SG.09.3",
-     "text": {
-      "en": "The richest tenth own 88% of household stocks and, by Moody’s count, account for more than 45% of consumer spending.",
       "nl": "",
       "es": "",
       "fr": "",
@@ -4648,7 +3117,6 @@
      "draft": "new"
     }
    ],
-   "sg": [],
    "site": [],
    "notes": [],
    "quotes": [],
@@ -4672,26 +3140,6 @@
       "de": ""
      },
      "dfn": [],
-     "draft": "new"
-    }
-   ],
-   "sg": [
-    {
-     "id": "SG.09.5",
-     "text": {
-      "en": "41 AI stocks make up 49% of the S&P 500 (JPMorgan). The AI trade and American consumption are now one exposure.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [
-      [
-       32,
-       39,
-       "sp500"
-      ]
-     ],
      "draft": "new"
     }
    ],
@@ -4721,7 +3169,6 @@
      "draft": "kept"
     }
    ],
-   "sg": [],
    "site": [],
    "notes": [],
    "quotes": [],
@@ -4777,32 +3224,6 @@
      "draft": "kept"
     }
    ],
-   "sg": [
-    {
-     "id": "SG.K2",
-     "text": {
-      "en": "Buybacks recycle corporate cash into the stock market: they lift share prices and keep cash circulating among shareholders.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [],
-     "draft": "kept"
-    },
-    {
-     "id": "SG.KL1b",
-     "text": {
-      "en": "More value sits in the financial economy than in the real economy.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [],
-     "draft": "kept"
-    }
-   ],
    "site": [],
    "notes": [],
    "quotes": [],
@@ -4847,44 +3268,6 @@
      "draft": "kept"
     }
    ],
-   "sg": [
-    {
-     "id": "SG.KL",
-     "text": {
-      "en": "Now the firms divert that cash into capital spending, and increasingly borrow to fund it. Less cash returns to the market while more of their debt has to be absorbed by it. A financial economy built on rising prices needs a steady supply of liquidity.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [
-      [
-       36,
-       52,
-       "capex"
-      ]
-     ],
-     "draft": "kept"
-    },
-    {
-     "id": "SG.KL2",
-     "text": {
-      "en": "That supply is managed in Washington, by the Treasury and the Fed, as step 08 showed. The state keeps the financial economy liquid so that the private order can keep accumulating.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [
-      [
-       143,
-       156,
-       "privorder"
-      ]
-     ],
-     "draft": "kept"
-    }
-   ],
    "site": [],
    "notes": [],
    "quotes": [],
@@ -4902,20 +3285,6 @@
      "id": "10.3",
      "text": {
       "en": "Meta sold $37.5bn of new stock in October. And Alphabet and Meta bought back none of their own shares in the first nine months. Told you: data centres, not buybacks.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [],
-     "draft": "kept"
-    }
-   ],
-   "sg": [
-    {
-     "id": "SG.10.2",
-     "text": {
-      "en": "The firms now borrow for the build: about $194bn of bonds from Amazon, Alphabet, Meta and Oracle in 2026 to early July, 79% more than in all of 2025. Meta sold $37.5bn of new stock in October; Alphabet and Meta bought back none of their shares in the first nine months.",
       "nl": "",
       "es": "",
       "fr": "",
@@ -4963,7 +3332,6 @@
      "draft": "new"
     }
    ],
-   "sg": [],
    "site": [],
    "notes": [],
    "quotes": [],
@@ -4990,7 +3358,6 @@
      "draft": "new"
     }
    ],
-   "sg": [],
    "site": [],
    "notes": [],
    "quotes": [],
@@ -5041,38 +3408,6 @@
      "draft": "kept"
     }
    ],
-   "sg": [
-    {
-     "id": "SG.10.6",
-     "text": {
-      "en": "The circuit closes: rents fund orders, orders become surpluses, surpluses buy US assets, asset prices fund the next round. It holds as long as the world wants American assets.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [
-      [
-       20,
-       25,
-       "rents"
-      ]
-     ],
-     "draft": "kept"
-    },
-    {
-     "id": "SG.10.6b",
-     "text": {
-      "en": "This is the picture from the start; now you can read it.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [],
-     "draft": "new"
-    }
-   ],
    "site": [],
    "notes": [],
    "quotes": [],
@@ -5097,20 +3432,6 @@
      },
      "dfn": [],
      "draft": "new"
-    }
-   ],
-   "sg": [
-    {
-     "id": "SG.10.8",
-     "text": {
-      "en": "The argument, stated plainly:",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [],
-     "draft": "kept"
     }
    ],
    "site": [
@@ -5163,20 +3484,6 @@
      "draft": "kept"
     }
    ],
-   "sg": [
-    {
-     "id": "SG.E1",
-     "text": {
-      "en": "These structures grew out of each country’s economic history. They are maintained by the state institutions that manage them.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [],
-     "draft": "kept"
-    }
-   ],
    "site": [],
    "notes": [],
    "quotes": [],
@@ -5212,43 +3519,6 @@
      "id": "E10",
      "text": {
       "en": "Thanks for the company. Do come back: I’ll have a few more titles by then.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [],
-     "draft": "new"
-    }
-   ],
-   "sg": [
-    {
-     "id": "SG.E3",
-     "text": {
-      "en": "The case against digital sovereignty, from the US side: an essay by Jacob Helberg, the State Department official who launched Pax Silica, 23 June 2026.",
-      "nl": "",
-      "es": "",
-      "fr": "",
-      "de": ""
-     },
-     "dfn": [
-      [
-       17,
-       36,
-       "digsov"
-      ],
-      [
-       126,
-       136,
-       "paxsilica"
-      ]
-     ],
-     "draft": "new"
-    },
-    {
-     "id": "SG.E10",
-     "text": {
-      "en": "That is the route. The figures and their sources stay on the map.",
       "nl": "",
       "es": "",
       "fr": "",

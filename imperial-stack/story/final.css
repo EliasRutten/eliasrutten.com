@@ -195,7 +195,7 @@ body:not(.rm) #lic.amber i{animation:none!important}
 /* ---------- P5 · nothing runs while nothing moves ----------
    The ▼ at the end of a line blinked forever, and Next's arrow nudged forever: both kept the browser making pictures while the reader read.
    Now the ▼ blinks three times and stays lit; the arrow nudges twice and rests. The ring a coin leaves on the tray is not kept once it has faded */
-body:not(.rm):not([data-skin="analyst"]) #line.whole::after{animation:adv 1.1s steps(1) 3}
+body:not(.rm) #line.whole::after{animation:adv 1.1s steps(1) 3}
 #next.ready svg{animation-iteration-count:2}
 #tray .ro.land::after{animation-fill-mode:none!important;opacity:0}
 /* a phone: the status line has the folded sheet's chip now, so the ladder's segments give way to a page count (they lay over it) */

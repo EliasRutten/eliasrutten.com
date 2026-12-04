@@ -22,9 +22,25 @@ L.fit = (lines, width, want, rows) => {
   for (let n = Math.max(1, Math.floor(per * .78)); n <= Math.ceil(per * 1.2); n++) { const px = 11 * n / P.dpr; if (px >= want * .78 && px <= want * 1.2) cand.push({ n, px }); }
   if (!cand.length) cand.push({ n: Math.max(1, Math.round(per)), px: 11 * Math.max(1, Math.round(per)) / P.dpr });
   const pick = cand.reduce((a, b) => Math.abs(b.px - want) < Math.abs(a.px - want) - .01 ? b : a, cand[0]);
-  const lead = (14 * pick.n + 2 * Math.round((1.42 * 11 * pick.n - 14 * pick.n) / 2)) / P.dpr;       /* rows a whole number of screen pixels apart */
-  return { px: pick.px, lead, n: pick.n, rows, cols: Math.floor(width / (pick.px * 7 / 11) + .01) };
+  return L.leads({ px: pick.px, n: pick.n, rows, cols: Math.floor(width / (pick.px * 7 / 11) + .01) });
 };
+/* SJ-12 (Elias, 3 Dec: “1,5 spacing or something in between rather than the tight spacing we have now”; look D): the rows stand 1.6
+   apart, in the pixel grid's steps (rows a whole number of screen pixels apart, the half-leading whole too, so the letters stay sharp:
+   36 px at the standard 22 px letters). lead0 is the old 1.42 spacing: the room's height is still counted in it, so the box keeps its size.
+   sb: the gap after a sentence, about 0.4 of a row (14 px at the standard size), in whole screen pixels */
+L.leads = f => { const P = window.PERF, ld = k => (14 * f.n + 2 * Math.round((k * 11 * f.n - 14 * f.n) / 2)) / P.dpr; f.lead = ld(1.6); f.lead0 = ld(1.42); f.sb = Math.round(f.lead * .4 * P.dpr) / P.dpr; return f; };
+/* SJ-12 (look D: one sentence to a line): where a sentence ends inside a passage, the index of the space after it. A full stop, question
+   mark, exclamation mark or ellipsis (closing quotes allowed) followed by a space and a word that starts like a sentence (a capital, a
+   figure, an opening quote). Not after an abbreviation (“U.S.”, “Mr.”, “e.g.”): there no break is the safe side. The words never change */
+/* SJ-12 (look D: figures in gold, so the eye lands on the numbers first). One small, boring rule, so it never marks a wrong thing: money
+   (a currency sign and a figure, with bn, tn, m, k or the word) and percentages. Years, counts and bare figures are not marked. Returns
+   [start, end] in code points */
+L.figs = text => { const out = [], re = /[$€£]\d+(?:[.,]\d+)*(?:bn|tn|m|k|\s(?:billion|million|trillion)\b)?|\b\d+(?:[.,]\d+)*(?:%|\sper\scent\b)/gu; let m;
+  while ((m = re.exec(text))) { const s0 = Array.from(text.slice(0, m.index)).length; out.push([s0, s0 + Array.from(m[0]).length]); } return out; };
+L.breaks = text => { const out = [], re = /[.!?…][”’")\]]* (?=[“‘"(\[]?[\p{Lu}\d$€£])/gu; let m;
+  while ((m = re.exec(text))) { const w = text.slice(0, m.index + 1).split(' ').pop();
+    if (/^(?:\p{Lu}\.){2,}$/u.test(w) || /^(?:Mr|Mrs|Ms|Dr|St|No|vs|e\.g|i\.e|etc|Inc|Ltd|Co|Jr|Sr)\.$/i.test(w)) continue; out.push(m.index + m[0].length - 1); }
+  return out; };
 L.snap = () => { if (!el) return; const P = window.PERF; inner.style.left = '0px'; inner.style.top = '0px'; const r = inner.getBoundingClientRect(), f = v => { const x = (v * P.dpr) % 1; return (x > .5 ? x - 1 : x) / P.dpr; }; inner.style.left = (-f(r.left)) + 'px'; inner.style.top = (-f(r.top)) + 'px'; };
 
 const live = new Set();
@@ -49,15 +65,19 @@ function settle(tk) { if (tk !== token || !S || S.done) return; S.done = true; c
 L.show = (text, o = {}) => {
   const P = window.PERF, tk = ++token, T = Array.from(text); clear(); outing = false;
   [wrap, inner, bar].forEach(e => e.getAnimations().forEach(a => a.cancel()));
-  const parts = o.parts && o.parts.length ? o.parts : [[0, T.length]], dfn = o.dfn || [];
+  const parts = o.parts && o.parts.length ? o.parts : [[0, T.length]], dfn = o.dfn || [], fig = o.fig || [];
   const keyAt = i => { for (const d of dfn) if (i >= d[0] && i < d[1]) return d[2]; return ''; };
+  /* SJ-12: o.sb puts each sentence on a line of its own (a block break after it); o.fig marks figures' letters (gold). Positions count
+     code points, as T does */
+  const brk = new Set(), figAt = i => fig.some(f => i >= f[0] && i < f[1]);
+  if (o.sb) { const cp = []; let k = 0; for (const ch of text) { cp.push(k); k += ch.length; } const idx = new Map(cp.map((v, i) => [v, i])); L.breaks(text).forEach(j => { if (idx.has(j)) brk.add(idx.get(j)); }); }
   const fr = document.createDocumentFragment(), cells = []; let w = null, df = null, dk = '', ln = null, pi = -1;
   T.forEach((ch, i) => {
     while (pi < parts.length - 1 && i >= parts[pi + 1][0]) { pi++; ln = document.createElement('span'); ln.className = 'ln'; fr.appendChild(ln); w = null; df = null; }
-    if (ch === ' ') { (i >= parts[pi][1] ? fr : ln).appendChild(document.createTextNode(' ')); cells.push(null); w = null; df = null; return; }
+    if (ch === ' ') { const box0 = i >= parts[pi][1] ? fr : ln; if (brk.has(i)) { const b = document.createElement('span'); b.className = 'sb'; b.setAttribute('aria-hidden', 'true'); box0.appendChild(b); } box0.appendChild(document.createTextNode(' ')); cells.push(null); w = null; df = null; return; }
     if (!w) { w = document.createElement('span'); w.className = 'w'; ln.appendChild(w); df = null; }
     const k = keyAt(i); if (k !== dk || (k && !df)) { dk = k; df = null; if (k) { df = document.createElement('dfn'); df.className = 'df'; df.dataset.d = k; df.tabIndex = 0; w.appendChild(df); } }
-    const c = document.createElement('span'); c.className = 'c'; c.textContent = ch; if (k) c.style.setProperty('--ph', (cells.filter(Boolean).length * 7) % 2 ? '1' : '0');
+    const c = document.createElement('span'); c.className = figAt(i) ? 'c g' : 'c'; c.textContent = ch; if (k) c.style.setProperty('--ph', (cells.filter(Boolean).length * 7) % 2 ? '1' : '0');
     if (o.flare !== false && !o.whole) { const h = document.createElement('i'); h.className = 'h'; h.textContent = ch; c.appendChild(h); } (df || w).appendChild(c); cells.push(c); });
   el.textContent = ''; el.className = o.whole ? 'whole' : ''; el.appendChild(fr); if (sr) sr.textContent = text; car.style.opacity = '0';
   S = { id: o.id, done: !!o.whole, t0: clock(), end: 0, len: T.length, rests: [], times: [], paused: 0, pausedAt: null, timer: 0, total: 0, cells: [], next: 0, pumpT: 0 };
