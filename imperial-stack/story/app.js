@@ -1028,10 +1028,9 @@ function layoutBox() {
 }
 /* SJ-9 (reader 1): what the name plate gives up when the rail is full: first “Political Influencer”, then “CEO · Chairman”. Measured on
    layout and when a tray figure changes width, never while drawing */
-let lastRailW = -1;
-function railFit(force = false) { const r = $('rail'), sp = $('more').querySelector('span'); if (!r || !sp || PH) return;
-  const rw = r.clientWidth; if (!force && rw === lastRailW) return; lastRailW = rw;
-  r.classList.remove('np1', 'np2'); if (sp.scrollWidth > sp.clientWidth + 1) { r.classList.add('np1'); if (sp.scrollWidth > sp.clientWidth + 1) r.classList.add('np2'); } }
+function railFit() { const r = $('rail'), m = $('more'), sp = m && m.querySelector('span'); if (!r || !sp || PH) return;
+  const over = () => sp.scrollWidth > sp.clientWidth + 1 || m.scrollWidth > m.clientWidth + 1;
+  r.classList.remove('np1', 'np2'); if (over()) { r.classList.add('np1'); if (over()) r.classList.add('np2'); } }
 /* SJ-12: the place stamp holds the height of its tallest place at every window (it used to below 900 px tall, where the stamp's lines,
    one to three, made the whole box 306 to 347 px tall at 1366 × 768 from passage to passage). A fixed height, so no place can push it */
 function stampFit() { const s = $('stamp'), b = $('st-b'), c = $('st-c'), a = $('st-a'); if (!s) return; s.style.minHeight = ''; s.style.height = ''; if (PH || !s.offsetWidth) return; const o = [a.textContent, b.textContent, c.textContent]; let h = 0;
@@ -1632,7 +1631,7 @@ const TMETER = (() => {
       if (prev && prev.length === g.length) g.forEach((v, i) => { if (v && !prev[i]) { newest = i; if (!ST.rm && !INSTANT && started) { pend = i; clearTimeout(pendT); pendT = setTimeout(() => TMETER.reveal(), 1600); } } }); prev = g; try { localStorage.setItem('sj-newest', String(newest)); } catch (e) { /* none */ }
       /* SJ-9, after reader 2 (G16): a segment just earned stays dark, and the count unchanged, until the level-up's fourth beat lights it */
       [...m.children].forEach((c, i) => { const cls = g[i] ? (i === pend ? 'pending' : fresh && i === newest ? 'on new' : 'on') : ''; if (c.className !== cls) c.className = cls; });
-      const shown = g.filter((v, i) => v && i !== pend).length; $('more-n').textContent = `${shown}/${L.length} titles`;
+      const shown = g.filter((v, i) => v && i !== pend).length; $('more-n').textContent = `${shown}/${L.length} titles`; if (typeof railFit === 'function') requestAnimationFrame(railFit);
       $('more').classList.toggle('fresh', !!fresh);
       $('more').setAttribute('aria-label', `Max Moat’s titles: ${g.filter(Boolean).length} of ${L.length} earned${fresh ? ', a new one' : ''}. Open the list`); },
     /* the level-up's fourth beat: the newest segment lights */
