@@ -2391,6 +2391,7 @@ button.res:hover { transform: none; box-shadow: none; }
 <link rel="stylesheet" href="/imperial-stack/v2/firms.css">
 <link rel="stylesheet" href="/imperial-stack/v2/qf.css">
 <link rel="stylesheet" href="/imperial-stack/v2/phone.css">
+<link rel="stylesheet" href="/imperial-stack/v2/strip-type.css">
 
 <noscript><style>.isx.booting > .wrap { visibility: visible; } .isx.booting::before, .isx.booting::after { display: none; }</style><p style="margin:16px;color:#cfd9e2;font:15px/1.5 system-ui,sans-serif">The interactive map needs JavaScript. The text below the map explains what it shows.</p></noscript>
 <div class="isx booting" id="isx-root"><div class="wrap">
@@ -6651,18 +6652,18 @@ function circBar() {
   const host = $('tabs'); if (!RT || !host) return;
   const n = STEPS.length - 1, s = STEPS[step], last = step === n, pv = step > 0 ? STEPS[step - 1] : null, nx = last ? STEPS[1] : STEPS[step + 1];
   const R = ringOn, loop = circMode === 'dollar', nm = t => t.n === '00' ? 'Overview' : t.n + ' ' + t.t, stt = i => i === step && !R ? 'cur' : VIS.has(i) ? 'done' : '';
-  const segs = [{ label: 'Start', colour: C.dollar, current: step === 0 && !R, lab: true, marks: [
+  const segs = [{ label: 'Start', colour: C.dollar, current: step === 0 && !R, lab: true, cls: 'circ', marks: [
     { kind: 'icon', icon: timer ? '❚❚' : '▶', id: 'isx-play', target: 'play', title: timer ? 'Pause' : 'Play the loop', state: timer ? 'on' : '' },
     { kind: 'step', n: '00', t: 'Overview', state: stt(0), target: '0', title: 'Overview' }] }];
   let cur = null;
   STEPS.forEach((t, i) => {
     if (t.act == null) return;
-    if (t.act !== cur) { cur = t.act; segs.push({ label: ROMAN[t.act] + ' · ' + A5[t.act], short: ROMAN[t.act], colour: ACOL[t.act], current: false, lab: true, marks: [] }); }
+    if (t.act !== cur) { cur = t.act; segs.push({ label: A5[t.act], short: ROMAN[t.act], colour: ACOL[t.act], current: false, lab: true, cls: 'circ act', marks: [] });   /* strip type C (5 Dec): the numeral is its own chip, the name beside it */ }
     const S = segs[segs.length - 1]; if (i === step && !R) S.current = true;
     S.marks.push({ kind: 'step', n: t.n, t: t.t, state: stt(i), target: String(i), title: t.n + ' · ' + t.t, sub: t.h });
   });
-  if (loop) segs.push({ label: 'Close', colour: '#ffd27a', current: R, lab: true, marks: [{ kind: 'step', n: '↻', t: 'Ring', state: R ? 'cur' : '', target: 'ring', title: 'The ring', sub: 'The loop in one picture, after step 10' }] });
-  segs.forEach(S => { S.grow = Math.max(S.marks.reduce((a, m) => a + (m.kind === 'icon' ? 30 : Math.max(6, String(m.t).length) * 6.5 + 10), 0), S.label.length * 6.9 + 12) / 60; });   /* room by the length of the names */
+  if (loop) segs.push({ label: 'Close', colour: '#ffd27a', current: R, lab: true, cls: 'circ', marks: [{ kind: 'step', n: '↻', t: 'Ring', state: R ? 'cur' : '', target: 'ring', title: 'The ring', sub: 'The loop in one picture, after step 10' }] });
+  segs.forEach(S => { S.grow = Math.max(S.marks.reduce((a, m) => a + (m.kind === 'icon' ? 30 : Math.max(6, String(m.t).length) * 6.5 + 10), 0), S.label.length * 8.8 + (S.short ? 36 : 14)) / 60; });   /* strip type C (5 Dec): wider letters and the numeral chip */   /* room by the length of the names */
   RT.render(host, { id: 'circuit', label: 'The dollar loop: steps', stage: $('scene-map'),
     back: R ? { enabled: true, label: 'Back: ' + nm(s) } : { enabled: !!pv, label: pv ? 'Back: ' + nm(pv) : 'Back' },
     next: R ? { kind: 'go', kicker: 'The loop', title: 'Start again', pkicker: 'Start', ptitle: 'Again' } : last && loop ? { kind: 'go', kicker: 'Close the loop', title: '↻ The ring', pkicker: 'Close', ptitle: 'The ring' } : { kind: 'go', kicker: step === 0 ? 'Start the loop' : last ? 'Close the loop' : 'Next', title: nm(nx), pkicker: step === 0 ? 'Start' : last ? 'Close' : 'Next', ptitle: 'Step ' + nx.n },

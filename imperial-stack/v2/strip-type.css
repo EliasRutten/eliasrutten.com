@@ -1,0 +1,11 @@
+/* Strip type C, “Nameplate” (Elias, 5 Dec 2026): the Circuit's act labels in Saira Condensed bold, the same family as the
+   step names, with the act's numeral as a small chip in Saira Wide; the step numbers in Saira Condensed too.
+   Scoped to the Circuit's segments (cls 'circ'), so the other strips keep their look. Type floor 10.5 px. */
+#isx-root .rt-host .rt .rt-s.circ .rt-sl { display: inline-flex; align-items: center; gap: 6px; font: 700 13.5px/1 var(--display); letter-spacing: .07em; text-transform: uppercase; padding-bottom: 3px; overflow: hidden; }
+#isx-root .rt-host .rt .rt-s.circ .rt-sl .lg { min-width: 0; font-size: inherit; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#isx-root .rt-host .rt .rt-s.act .rt-sl .sm { display: inline-grid; place-items: center; order: -1; flex: none; min-width: 19px; height: 18px; padding: 0 5px; border-radius: 6px; background: color-mix(in srgb, var(--sc) 20%, transparent); color: var(--sc); font: 600 10.5px/1 "Saira Wide", var(--display); letter-spacing: .02em; }
+#isx-root .rt-host .rt .rt-s.circ .rt-st small { font: 600 11px/1 var(--display); letter-spacing: .04em; }
+#isx-root .rt-host .rt .rt-s:has([data-rt-t="ring"]).circ .rt-sl { font-size: 13.5px; letter-spacing: .07em; }
+@media (max-width: 1439px) {
+  #isx-root .rt-host .rt .rt-s.circ:not(.cur) .rt-st small { font-size: 12px; }
+}
