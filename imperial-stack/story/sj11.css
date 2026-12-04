@@ -349,7 +349,8 @@ body:not(.rm) #tags .tag.on:not(.held):not(.title-tag) .p{animation:tag-settle15
    out of the window at 1160 x 727. On a phone it is the icon alone, 44 px square */
 #start .sgo{position:relative}
 #start .ssnd{position:absolute;top:9px;left:calc(50% + 124px);margin:0;white-space:nowrap}
-@media (max-width:640px){#start .ssnd{top:4px;left:auto;right:max(6px,calc(50% - 160px));width:44px;height:44px;padding:0;justify-content:center;margin:0}#start .ssnd b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#start .ssnd svg{width:18px;height:18px}}
+/* on a phone: just right of Begin's own block, never past the window's edge; the word is left out (the switch has its name and state for a screen reader) */
+@media (max-width:640px){#start .ssnd{top:4px;right:auto;left:min(calc(100% + 4px),calc(50% + 50vw - 50px));width:44px;height:44px;padding:0;justify-content:center;margin:0}#start .ssnd b{display:none}#start .ssnd svg{width:18px;height:18px}}
 /* a phone's end card: the dossier is one quiet line (the trays above it already carry the money), so the box does not grow over the
    source card; a phone's titles list keeps one row per title */
 @media (max-width:640px){
