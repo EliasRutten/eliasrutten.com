@@ -766,6 +766,10 @@ button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--dollar
 .box[hidden] { display: none; }
 footer { border-top: 1px solid var(--line); padding-top: 12px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--ink3); }
 footer .brandline { font-family: var(--display); font-size: 15px; letter-spacing: .1em; text-transform: uppercase; color: var(--dollar); }
+/* SJ-13 (c): a small, quiet Buy Me a Coffee link in the dashboard's footer, on phones only (the Circuit's own narrow layout, 760 px); a wider window is unchanged */
+footer .foot-bmc { display: none; }
+@media (max-width: 760px) { footer .foot-bmc { display: inline-flex; align-self: flex-start; margin: 2px 0 4px; padding: 5px 12px 5px 10px; border-color: rgba(160, 190, 230, .26); background: rgba(8, 16, 30, .5); color: var(--ink2); animation: none; text-decoration: none; }
+  footer .foot-bmc:hover { color: var(--ink); background: rgba(8, 16, 30, .7); border-color: rgba(160, 190, 230, .5); } }
 
 /* tour mode for screen recordings */
 &.tour .below, &.tour footer, &.tour .tb.play, &.tour .seg, &.tour .toggle, &.tour .sep, &.tour .hint { display: none; }
@@ -2537,7 +2541,7 @@ button.res:hover { transform: none; box-shadow: none; }
     </div>
   </section>
 
-  <footer><div id="isx-src"></div><div class="brandline">eliasrutten.substack.com</div><p class="rights">© 2026 Elias Rutten. Quotes are welcome with credit and a link. Other reuse of the text, analysis or graphics needs written permission. Training AI models on this material, and text-and-data mining, are reserved.</p></footer>
+  <footer><div id="isx-src"></div><div class="brandline">eliasrutten.substack.com</div><a class="bmc6 foot-bmc" href="https://www.buymeacoffee.com/ruttenelias" target="_blank" rel="noopener" aria-label="Buy me a coffee (opens Buy Me a Coffee in a new tab)"><span aria-hidden="true">☕</span> Buy me a coffee</a><p class="rights">© 2026 Elias Rutten. Quotes are welcome with credit and a link. Other reuse of the text, analysis or graphics needs written permission. Training AI models on this material, and text-and-data mining, are reserved.</p></footer>
 </div></div>
 
 <script src="/imperial-stack/v2/perf.js"></script>

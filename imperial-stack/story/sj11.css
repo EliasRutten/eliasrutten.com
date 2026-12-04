@@ -167,6 +167,39 @@ body:not(.rm) #pager i{transition:background .3s var(--ez),box-shadow .3s var(--
 @media (min-width:641px) and (max-height:859px){#bar #choices button{min-height:32px}}
 /* SJ-12: on a phone the dots share the controls row (the plea runs to five pages there): smaller and closer, so the row never overlaps */
 @media (max-width:640px){#pager{gap:3px;padding:4px 2px}#pager i{width:5px;height:5px}}
-@media (max-width:640px){#dtabs:has(#pager i:nth-child(5)) #ro-jets{display:none}}   /* five dots or more (the plea): the jets count steps aside for them */
+/* (SJ-13: the jets count moved to the top bar on phones, so it no longer steps aside for five page dots) */
 /* SJ-12 (the fresh design review): on a desktop the dots stood against the title meter's own dots and read as part of it: a little room and a little size */
 @media (min-width:641px){#pager{margin:0 4px 0 12px;gap:6px}#pager i{width:7px;height:7px}}
+
+/* ============================================================================================================================
+   SJ-13 · phone polish (Elias, 4 Dec 2026). Phones only, the narrow layout (max-width 640 px); a wider window is not changed by any rule below.
+   (a) the jets count and the sheet's chip (the character's build) sit in the TOP bar (45-topchips.js moves them), right of the brand and the Start key;
+   (b) the Auto key says what it does (“Auto-play”) and shows a switch, on or off; (c) a small, quiet Buy Me a Coffee link where the story is not:
+       the start screen's foot and, outside Max's box, just above it once the story has ended.
+   ============================================================================================================================ */
+.bmc-mini, #auto .asw, #auto .ap { display: none; }
+@media (max-width: 640px) {
+  /* (a) the top bar */
+  #top #chips { pointer-events: auto; margin-left: auto; flex: none; gap: 6px !important; }
+  #top #chips .ro.q { height: 32px; padding: 0 10px 0 9px; gap: 6px; }
+  #top #chips .ro.q:not([aria-expanded="true"]) { background: rgba(8, 16, 30, .72) !important; }
+  body.prestart #top #chips { display: none; }
+  body:has(#tostart.arm) #top #chips { visibility: hidden; }   /* the Start key's “Sure? Your place is lost” takes the room for its four seconds */
+  /* (b) the Auto key: a switch and its name, no play circle */
+  #ctl #auto { gap: 7px; padding: 0 11px 0 10px; min-width: 0; }
+  #ctl #auto svg, #ctl #auto span:not(.ap) { display: none; }
+  #ctl #auto .ap { display: inline; font: 600 10.5px/1 var(--lab); letter-spacing: .06em; white-space: nowrap; }
+  #ctl #auto .asw { display: inline-block; flex: none; position: relative; width: 26px; height: 15px; border-radius: 999px; background: rgba(150, 190, 235, .2); box-shadow: inset 0 0 0 1px rgba(150, 190, 235, .3); transition: background .25s var(--ez), box-shadow .25s var(--ez); }
+  #ctl #auto .asw::after { content: ""; position: absolute; left: 2px; top: 2px; width: 11px; height: 11px; border-radius: 50%; background: var(--ink3); transition: transform .25s var(--ez), background .25s var(--ez); }
+  #ctl #auto[aria-pressed="true"] .asw { background: var(--act); box-shadow: none; }
+  #ctl #auto[aria-pressed="true"] .asw::after { transform: translateX(11px); background: #0b1220; }
+  body.rm #ctl #auto .asw, body.rm #ctl #auto .asw::after { transition: none; }
+  /* (c) the small, quiet coffee link */
+  .bmc-mini { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px 0 10px; border-radius: 999px; border: 1px solid rgba(191, 224, 255, .22); background: rgba(8, 16, 30, .6); color: var(--ink2); font: 500 12px/1 var(--txt); letter-spacing: .01em; text-decoration: none; white-space: nowrap; }
+  .bmc-mini .cup { font-size: 13px; line-height: 1; }
+  .bmc-mini:hover { color: var(--ink); border-color: rgba(191, 224, 255, .5); }
+  .bmc-mini:focus-visible { outline: 2px solid #ffb547; outline-offset: 2px; }
+  #start .slinks { align-items: center; }
+  #endbmc { display: none; position: fixed; right: 12px; bottom: calc(var(--boxh, 420px) + 10px); z-index: 3; }
+  body:has(#endcard.on):not(.popped):not(.plea):not(.det) #endbmc { display: inline-flex; }
+}

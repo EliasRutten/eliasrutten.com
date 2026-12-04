@@ -1285,6 +1285,19 @@ function hudSync(ps, now) {
 function stampSet(e, t) { e.textContent = t.replace(/ \(/g, '\u00a0('); if (e.scrollWidth > e.clientWidth + 1) e.textContent = t; }
 /* SJ-6c: the tray's two gauges, eight segments each (In against all the rents; Out on the same scale) */
 document.querySelectorAll('#tray .gz').forEach(e => segs(e, 8));
+/* ===== 45-topchips.js ===== */
+/* SJ-13 (Elias, 4 Dec 2026): on a phone the jets count and the sheet's chip (the character's build, “gathered”) live in the TOP bar, right of the brand
+   and the Start screen key; that frees the bottom bar (the level pill, the page dots, the auto controls), where the dots and the jets used to overlap.
+   The chips keep their ids, their popups and their handlers: only their parent changes, and only in the narrow layout (max-width 640 px, the same
+   line the style sheets use). On a wider window nothing moves. Also: --boxh, the box's own height, read when it changes, for the one thing that
+   stands just above it (the coffee link at the end of the story, outside Max's box). */
+(() => {
+  const mq = matchMedia('(max-width:640px)'), chips = $('chips'), foot = $('foot'), top = $('top'), box = $('box');
+  const place = () => { if (mq.matches) { if (chips.parentNode !== top) top.appendChild(chips); } else if (chips.parentNode !== foot) foot.appendChild(chips); };
+  place(); (mq.addEventListener ? mq.addEventListener('change', place) : mq.addListener(place));
+  const root = document.documentElement; let last = -1;
+  new ResizeObserver(() => { const h = Math.round(box.getBoundingClientRect().height); if (h !== last) { last = h; root.style.setProperty('--boxh', h + 'px'); } }).observe(box);
+})();
 /* ===== 46-max.js ===== */
 /* ---------- SJ-7 (A4) · MAX MOVES. Elias's Gemini redraw cut into layers (scripts/max-rig.py → img/max-rig.png, data/max-rig.json):
    the body, the raised arm, the head in ten versions (eight faces, a blink, two three-quarter turns), and the little globe, which
@@ -2388,7 +2401,7 @@ function fillStart() { const s = STORY.start, more = tx(s.more), cut = more.inde
     <p class="sfoot">${esc(tx(s.foot))}</p>
     <p class="sbuilt">Built by one person: about ${COUNTS.hours} hours in the ${COUNTS.days} days to ${COUNTS.to}.${ONSITE ? ' Visits are counted without cookies, to see how many readers begin the story, how far they get, and whether they support or share the map.' : ''}</p>
     <p class="sback"><a class="sbk1 cta6b cta6-th" data-an="start-thesis" href="${COUNTS.thesis}" title="A preliminary version of the thesis. The full thesis is coming soon." target="_blank" rel="noopener">${SSL}<span>Read the preliminary thesis</span></a><a class="sbk2 cta6b cta-cup" data-an="start-bmc" href="${BMC}" target="_blank" rel="noopener"><span class="cup" aria-hidden="true">☕</span><span>Buy me a coffee</span></a></p>
-    <p class="slinks"><a href="${FX.links.mistake}" target="_blank" rel="noopener">Spotted a mistake? Tell me</a></p>`;
+    <p class="slinks"><a href="${FX.links.mistake}" target="_blank" rel="noopener">Spotted a mistake? Tell me</a><a class="bmc-mini sfbmc" data-an="start-bmc" href="${BMC}" target="_blank" rel="noopener" aria-label="Buy me a coffee (opens Buy Me a Coffee in a new tab)"><span class="cup" aria-hidden="true">☕</span><span>Buy me a coffee</span></a></p>`;   /* SJ-13 (c): the small, quiet one, on phones */
   /* the scroll room's foot fades while there is more below */
   { const sc = START.querySelector('.sscroll'), mk = () => sc.classList.toggle('more', sc.scrollHeight - sc.scrollTop - sc.clientHeight > 2); sc.addEventListener('scroll', mk, { passive: true }); START.querySelectorAll('.smore').forEach(d => d.addEventListener('toggle', () => requestAnimationFrame(mk))); addEventListener('resize', mk); requestAnimationFrame(mk); }
   /* an opened collapsible is brought into view inside the window's scroll room */
