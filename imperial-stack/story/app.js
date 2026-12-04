@@ -55,6 +55,81 @@ const calm = (() => {
 const COUNTS = { hours: 200, days: 30, worked: 29, from: '4 Nov', to: '3 Dec 2026', asOf: '3 Dec 2026', wage: '€14.99', work: '€3,000', ai: '€300',
   supporters: 151, supAsOf: '14 Nov 2026', readers: '4,000+', countries: 100, readAsOf: '3 Dec 2026',
   thesis: 'https://eliasrutten.substack.com/p/its-war-but-no-one-sees-it' };   /* the Circuit's “Read the preliminary thesis” (his 20 Nov wording, the same address) */
+/* ===== 01-has.js ===== */
+/* ---------- SJ-15 (speed) · NO :has() IN THE SHEETS. Twelve rules read “#box:has(#pane.spk)”, “body:has(.paper.on)” and the like. The
+   browser answers a :has() by restyling, on every change inside that element (a letter added, a readout's text, a class), everything
+   the rule could reach: with the passage in the box that was every letter, several times a second while Max types (the trace of 4 Dec:
+   about 2,000 letter restyles in six seconds, all from these rules). The same conditions are now plain classes, kept true by one
+   observer that looks only at class and hidden changes: h-spk (Max speaks), h-q (the question shows), h-susp, h-how, h-sup, h-ch
+   (choices shown), h-pg (the pager has pages), h-pap (a paper is out), h-hav, h-ord, h-amb, h-away. The sheets' rules keep their weight. ---------- */
+const HAS = (() => { const g = id => document.getElementById(id), set = (e, c, v) => { if (e && e.classList.contains(c) !== v) e.classList.toggle(c, v); }, cl = (id, c) => { const e = g(id); return !!e && e.classList.contains(c); };
+  let pgO = null; const sync = () => { const b = document.body, bx = g('box'), bar = g('bar'), ch = g('choices'), pg = g('pager');
+    if (pg && !pgO) { try { pgO = new MutationObserver(sync); pgO.observe(pg, { childList: true }); } catch (e) { pgO = 1; } }   /* the pager is made later (44-readouts) */
+    set(bx, 'h-spk', cl('pane', 'spk')); set(bx, 'h-q', cl('question', 'on')); set(g('says'), 'h-susp', cl('susp', 'on'));
+    set(bar, 'h-how', cl('howto', 'on')); set(bar, 'h-sup', cl('support', 'on')); set(bar, 'h-ch', !!ch && !ch.hidden); set(g('foot'), 'h-pg', !!pg && pg.childNodes.length > 0);
+    set(b, 'h-pap', !!document.querySelector('.paper.on')); set(b, 'h-hav', cl('haven', 'on')); set(g('paxp'), 'h-ord', cl('orderp', 'on')); set(g('case'), 'h-amb', cl('lic', 'amber')); set(g('sheet'), 'h-away', cl('box', 'away')); };
+  try { new MutationObserver(sync).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class', 'hidden'] }); } catch (e) { /* without an observer the classes are set once, below */ }
+  sync(); return { sync }; })();
+/* ===== 02-sfx.js ===== */
+/* ---------- SJ-15 · SOUND. Elias, 4 Dec: “if you are able to actually make suitable sounds that don't sound crap I'd say on by default …
+   just make sure it's good.” The model cannot hear, so the default stays OFF until his ears say yes: SOUND_DEFAULT is the one constant
+   to flip. Everything else is as the brief's §4b and SND1 ask:
+     · nothing is fetched and no audio is made before the reader's first press (Begin, or the Sound switch): browsers demand the gesture;
+     · the files (sound/*.m4a; .ogg where a browser cannot play AAC, which is the bench's own test browser) load lazily, only when sound is on;
+     · one master gain, one “duck” gain (SFX.duck / SFX.unduck: the voice-over of SJ-16 lowers every layer with one call), one bed gain;
+     · the bed fades in over 2 s and out over 1 s, never a cut; everything stops with one switch (in the bar, on the start screen, key S);
+     · the tab hidden: the audio clock is suspended; back: it resumes;
+     · reduced motion keeps sound but gets the quieter set (no seal thud, no shimmer);
+     · the choice is stored (sj-sound) in try/catch; with audio blocked or files missing every call is a silent no-op, never an error;
+     · every sound is started from the same line of code as the picture it belongs to (SFX.play(name) beside the visual cue), never from
+       the mouse's position or a scroll's speed;
+     · haptics on phones ride the same switch: a few very short pulses (navigator.vibrate; iOS has none, a silent no-op there).
+   The levels below are a mix, set from the measured files (REVIEW-15.md has the table); every file is normalised, so these are the only volumes. ---------- */
+const SOUND_DEFAULT = false;
+const SFX = (() => {
+  const TAKES = { tick: 3, back: 2, paper: 3 }, NOTES = 9, ONE = ['close', 'file', 'seal', 'down', 'up', 'land', 'insight', 'end'];
+  const GAIN = { tick: .6, back: .55, note: .7, close: .7, paper: .6, file: .65, seal: .85, down: .8, up: .7, land: .6, insight: .9, end: .9, bed: .6 };   /* the bed sits about 7 dB under the notes */
+  const QUIET_SKIP = new Set(['seal']), HAPT = { tick: 6, back: 6, close: 12, seal: [8, 40, 16], land: 10 };
+  const WALK = [0, 2, 1, 3, 2, 4, 3, 5, 4, 6, 5, 7, 4, 3, 1, 2];   /* a quiet line through the first eight notes; the ninth, the highest, is the insight's */
+  const TOUCH = (() => { try { return matchMedia('(pointer: coarse)').matches; } catch (e) { return false; } })();
+  let on = SOUND_DEFAULT, ctx = null, master = null, duckG = null, bedG = null, bedSrc = null, loading = null, begun = false, ni = 0, t0 = performance.now();
+  const bufs = {}, last = {}, LOG = Q.has('sfxlog') ? [] : null;
+  try { const v = localStorage.getItem('sj-sound'); if (v != null) on = v === '1'; } catch (e) { /* no storage: the default */ }
+  if (Q.has('sound')) on = Q.get('sound') === '1';
+  const ext = (() => { try { const a = document.createElement('audio'); return a.canPlayType('audio/mp4; codecs="mp4a.40.2"') ? 'm4a' : a.canPlayType('audio/ogg; codecs="opus"') ? 'ogg' : ''; } catch (e) { return ''; } })();
+  const names = () => { const n = []; Object.entries(TAKES).forEach(([k, c]) => { for (let i = 1; i <= c; i++) n.push(`${k}-${i}`); }); for (let i = 1; i <= NOTES; i++) n.push(`note-${i}`); return n.concat(ONE, ['bed']); };
+  const ensure = () => { if (ctx) return true; if (!ext) return false;
+    try { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false; ctx = new AC(); master = ctx.createGain(); duckG = ctx.createGain(); bedG = ctx.createGain(); master.gain.value = 0; bedG.gain.value = 0; duckG.connect(master); bedG.connect(duckG); master.connect(ctx.destination); } catch (e) { ctx = null; }
+    return !!ctx; };
+  const load = () => loading || (loading = Promise.all(names().map(n => fetch(`sound/${n}.${ext}`).then(r => r.ok ? r.arrayBuffer() : Promise.reject(new Error('missing'))).then(b => new Promise((res, rej) => ctx.decodeAudioData(b, res, rej))).then(b => { bufs[n] = b; }).catch(() => { /* a missing or undecodable file is a silent gap */ }))));
+  const ramp = (g, v, s) => { try { const t = ctx.currentTime; g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(g.gain.value, t); g.gain.linearRampToValueAtTime(v, t + s); } catch (e) { /* no audio */ } };
+  const bedStart = () => { if (bedSrc || !bufs.bed || !on || !begun || !ctx) return; try { bedSrc = ctx.createBufferSource(); bedSrc.buffer = bufs.bed; bedSrc.loop = true; bedSrc.loopStart = 1; bedSrc.loopEnd = 73; bedSrc.connect(bedG); bedSrc.start(0, 1);   /* the file carries a second of the loop before and after: the seam is exact */ ramp(bedG, GAIN.bed, 2); } catch (e) { bedSrc = null; } };
+  const wake = () => { if (!on || !begun || !ensure()) return; try { if (ctx.state === 'suspended' && !document.hidden) ctx.resume(); } catch (e) { /* stays silent */ } ramp(master, 1, .4); load().then(bedStart); };
+  const rest = () => { if (!ctx) return; ramp(master, 0, 1); ramp(bedG, 0, 1); const s = bedSrc; bedSrc = null; setTimeout(() => { try { if (s) s.stop(); if (!on && ctx.state === 'running') ctx.suspend(); } catch (e) { /* already stopped */ } }, 1100); };
+  document.addEventListener('visibilitychange', () => { if (!ctx) return; try { if (document.hidden) ctx.suspend(); else if (on && begun) ctx.resume(); } catch (e) { /* stays as it is */ } });
+  const paint = () => document.querySelectorAll('[data-snd]').forEach(b => { b.setAttribute('aria-checked', String(on)); b.title = on ? 'Sound is on: soft ticks, notes and a quiet room tone. Press to switch it off (S)' : 'Sound is off. Press for soft ticks, notes and a quiet room tone (S)'; const l = b.querySelector('b'); if (l) l.textContent = on ? 'Sound on' : 'Sound off'; });
+  const play = (name, o = {}) => { if (LOG) LOG.push([Math.round(performance.now() - t0 + (o.delay || 0) * 1000), name, o.gain || 1]); if (!on) return;
+    if (HAPT[name] && TOUCH && navigator.vibrate) { try { navigator.vibrate(HAPT[name]); } catch (e) { /* no haptics */ } }
+    if (!ctx || ctx.state !== 'running' || (ST.rm && QUIET_SKIP.has(name))) return;
+    let key = name; const c = TAKES[name]; if (c) { let i; do { i = 1 + Math.floor(Math.random() * c); } while (c > 1 && i === last[name]); last[name] = i; key = `${name}-${i}`; }
+    const b = bufs[key]; if (!b) return;
+    try { const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = b; g.gain.value = (GAIN[name.split('-')[0]] || .5) * (o.gain || 1); s.connect(g); g.connect(duckG); s.start(ctx.currentTime + (o.delay || 0)); } catch (e) { /* a sound that cannot start is skipped */ } };
+  return {
+    play, get on() { return on; },
+    /* the next note of the quiet line, as the reader commits to the next scene; the insight takes the ninth */
+    note() { play(`note-${WALK[ni++ % WALK.length] + 1}`); },
+    /* the first press of Begin: the gesture that lets audio start. Nothing is fetched unless sound is on */
+    begin() { begun = true; t0 = performance.now(); if (LOG) LOG.length = 0; wake(); },
+    set(v) { on = !!v; try { localStorage.setItem('sj-sound', on ? '1' : '0'); } catch (e) { /* no storage */ } paint(); if (on) wake(); else rest(); },
+    toggle() { this.set(!on); },
+    /* SJ-16's voice lowers every layer with one call, and lets them back up */
+    duck(v = .3, s = .25) { if (ctx) ramp(duckG, v, s); }, unduck(s = .6) { if (ctx) ramp(duckG, 1, s); },
+    /* the staged joke: real silence while the screen is dark */
+    hush(h) { if (ctx && bedSrc) ramp(bedG, h ? 0 : GAIN.bed, h ? .3 : 1.4); },
+    paint, stat: () => ({ on, ctx: !!ctx, state: ctx ? ctx.state : '', loaded: Object.keys(bufs).length, missing: ctx && loading ? names().filter(n => !bufs[n]) : [], begun, ext, def: SOUND_DEFAULT, log: LOG }),
+  };
+})();
+window.__sfx = () => SFX.stat();
 /* ===== 05-geo.js ===== */
 /* ---------- geometry on the sphere ---------- */
 const RAD = Math.PI / 180;
@@ -567,6 +642,9 @@ function flowWant(f) {
   return 0;
 }
 let flowKey = '', flowAnim = false, flowT = 0;
+/* SJ-15 (a trial for stills only, never on by default: Elias judges it first): ?dim=0.2 draws the flows that are not the current step's
+   own at a fifth of their strength, so the step's flows stand out. Which set belongs to which step: */
+const DIM15K = Q.has('dim') ? qn('dim', .2) : null, DIM15 = { rent: [1], capex: [2], tools: [3], chips: [4], hw: [5], save: [6, 7], camp: [10] };
 /* SJ-9 (P1 and the ending): two faults made the flows look broken where many are shown at once (the preview, the finale's callback).
    (1) The thin copies are chosen by the camera's height, but only when it is not flying: on a zoom-out (Taiwan to the pole) the hair-thin
    copies were carried all the way up, then on landing every flow was taken back and drawn again from its start as a thick one. Now a
@@ -587,6 +665,7 @@ function flowSync(now, alt) { if (WARMING) return;
     if (d.p < 0) d.p = want; if (d.p !== want) { d.p = want > d.p ? Math.min(want, d.p + Math.max(up, 1e-3)) : Math.max(want, d.p - Math.max(dn, 1e-3)); flowAnim = true; }
     const o = d.__threeObjArc, m = o && o.children[0]; if (!m || !m.geometry) { if (want) flowAnim = true; continue; }
     const vis = d.p > .001; if (o.visible !== vis) o.visible = vis; if (!vis) continue;
+    if (DIM15K != null) { const st = UL[U] ? UL[U].step : 0, act = !DIM15[f.set] || DIM15[f.set].includes(st), k = act ? 1 : DIM15K; if (m.__dim !== k) { const ca = m.geometry.attributes.color; if (ca && ca.itemSize === 4) { if (!m.__c0) m.__c0 = ca.array.slice(); for (let i = 3; i < ca.array.length; i += 4) ca.array[i] = m.__c0[i] * k; ca.needsUpdate = true; m.__dim = k; } } }
     const ix = m.geometry.index, n = ix ? ix.count : (m.geometry.attributes.position || { count: 0 }).count, pp = ease(d.p), cnt = pp >= 1 ? Infinity : ix ? Math.floor(clamp(pp) * 64) * (n / 64) : Math.floor(clamp(pp) * n);
     if (m.__dr !== cnt) { m.geometry.setDrawRange(0, cnt); m.__dr = cnt; } }
   if (flowAnim) { dirty = true; FR.mark('flows'); }
@@ -875,7 +954,10 @@ const EVS = {
 let detour = false, EVC = null, evOn = null;
 /* SJ-10 (Elias, 2 Dec: on a phone the case card ran under Max's box, its buttons hidden): on a phone the card keeps to the room above the
    device; what does not fit scrolls inside the card, and the row with “Open the case” and “Back to the story” stays pinned to its foot */
-function evFit(el) { if (!el) return; if (!PH) { el.style.maxHeight = ''; return; } const b = $('box').getBoundingClientRect(), top = el.getBoundingClientRect().top || 60; el.style.maxHeight = Math.max(180, Math.round((b.top > 0 ? b.top : innerHeight) - top - 10)) + 'px'; }
+/* SJ-15: on a low laptop window (1160 x 727 at 125%, one of Elias's own) the case card ran under Max's box too: the end of its text, its
+   source and both buttons were hidden behind the box. Where the card is taller than the room above the box it now keeps to that room, as
+   on a phone: the text scrolls inside the card and the row with “Open the case” and “Back to the story” stays pinned to its foot */
+function evFit(el) { if (!el) return; if (!PH) { el.style.maxHeight = ''; el.classList.remove('fit15'); const room = Math.round($('box').getBoundingClientRect().top - el.offsetTop - 12); if (room > 170 && el.scrollHeight > room) { el.style.maxHeight = room + 'px'; el.classList.add('fit15'); } return; } const b = $('box').getBoundingClientRect(), top = el.getBoundingClientRect().top || 60; el.style.maxHeight = Math.max(180, Math.round((b.top > 0 ? b.top : innerHeight) - top - 10)) + 'px'; }
 addEventListener('resize', () => { if (evOn) { evFit(evOn.el); RECT.ev = evOn.el.getBoundingClientRect(); } });
 Object.entries(EVS).forEach(([id, e]) => { const d = document.createElement('article'); d.className = 'ev'; d.style.top = '92px'; d.style.left = '34px'; e.id = id;
   d.innerHTML = `<span class="date">${esc(e.date)}</span><span class="stamp">CASE FILE · DETOUR</span>${ILLS[id]}<h3>${esc(e.title)}</h3><p>${esc(e.text)}</p><p class="src">${esc(e.src)}</p><div class="row"><a class="door" href="${DOOR(id)}" target="_blank" rel="noopener">Open the case <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg></a><span class="mins">${FX.detours[id] ? FX.detours[id].min : 2} min</span><button class="ack" type="button">Back to the story</button></div>`;
@@ -1085,6 +1167,7 @@ function swap(dir, fn) { const live = shownKey && !ST.rm && COL.typed && !box.cl
   if (live) { LINE.finish(); outing = true; LINE.out(dir).then(() => { outing = false; fn(); }); } else fn(); }
 function enterUnit(i, o = {}) {
   PLEA.drop(); i = clamp(i, 0, UL.length - 1); const dir = i >= U ? 1 : -1, u = UL[i]; if (i > 0) everOn = true; viaBack = !!o.back; casc = null; sil = null; camAt = null; if (detour) { detour = false; dirty = true; } hideTip();
+  if (started && i === U + 1 && !o.jump && !o.now && !o.whole && !INSTANT) SFX.note();   /* SJ-15: the next note, as the reader goes on to the next scene */
   U = i; PG = o.back ? Math.max(0, u.pages.length - 1) : 0; barKey = '';
   /* SJ-6b (bug 1): coming back to a scene, by Back, a moment or the start of a step, its drawings draw themselves in again. Before, the page
      kept the time a drawing had first come in, so a second visit showed it already whole, or (from a jump) nowhere near the camera */
@@ -1120,13 +1203,15 @@ function direct(dt) {
 }
 /* ---------- moving on. A press answers at once: while something is arriving it makes it whole; when all is whole it moves on ---------- */
 const easeOutC = t => 1 - Math.pow(1 - t, 3);
-const onward = () => { if (!started) { begin(ST.skin); return; } if (PAUSED) { setPaused(false); return; } if (PLEA.on()) { PLEA.next(); return; }   /* SJ-11: the spoken plea takes the press */ if (outing) { hurryNext = true; return; }
+/* SJ-15: a press is answered at once, before anything heavy: the key goes down for a moment and ticks (the tick only with sound on) */
+const pressFx = (b, s) => { SFX.play(s); if (ST.rm || !b) return; b.classList.add('dn15'); clearTimeout(b.__dn); b.__dn = setTimeout(() => b.classList.remove('dn15'), 120); };
+const onward = () => { if (!started) { begin(ST.skin); return; } pressFx(nextB, 'tick'); if (PAUSED) { setPaused(false); return; } if (PLEA.on()) { PLEA.next(); return; }   /* SJ-11: the spoken plea takes the press */ if (outing) { hurryNext = true; return; }
   const u = UL[U]; if (u.silent) { if (sil) { sil = null; if (tw) { yd = tw.to; tw = null; dirty = true; } } if (U < UL.length - 1) enterUnit(U + 1); return; }
   if (casc) { casc = null; onPageDone(true, false); return; }
   if (!pageDone) { hurry = true; if (!LINE.finish()) onPageDone(true, false); return; }
   if (PG < u.pages.length - 1) { nextPage(); return; }
   if (U < UL.length - 1) enterUnit(U + 1); else if (ONSITE) location.href = FX.links.map; else window.open(FX.links.map, '_blank', 'noopener'); };   /* SJ-8 (T11): the end hands over to the map */
-const backward = () => { if (!started) return; if (PAUSED) setPaused(false); if (PLEA.on()) { PLEA.back(); return; } hurryNext = false; if (PG > 0 && !UL[U].silent) { PG--; viaBack = true; swap(-1, () => showPage(true)); return; } let i = U - 1; while (i > 0 && UL[i].silent) i--; if (i >= 0 && i !== U) enterUnit(i, { back: true }); };
+const backward = () => { if (!started) return; pressFx(backB, 'back'); if (PAUSED) setPaused(false); if (PLEA.on()) { PLEA.back(); return; } hurryNext = false; if (PG > 0 && !UL[U].silent) { PG--; viaBack = true; swap(-1, () => showPage(true)); return; } let i = U - 1; while (i > 0 && UL[i].silent) i--; if (i >= 0 && i !== U) enterUnit(i, { back: true }); };
 /* go straight to a unit (moments, the dossier, the route, the tests): whole, the camera there at once */
 let jumpTold = false;
 function jumpTo(i, o = {}) { if (started && o.fly && !jumpTold && i > U + 1 && KR < i) { jumpTold = true; setTimeout(() => DEV.note('A tip', 'It reads best in order; skip anywhere you like.'), 400); }   /* SJ-8 (T3): once, at the first jump forward */
@@ -1138,7 +1223,7 @@ function setAuto(a) { ST.auto = a; document.body.classList.toggle('auto', a); $(
 function setSpeed(v) { ST.speed = SPEEDS.includes(v) ? v : 1; const b = $('speed'); if (b) { b.querySelector('b').textContent = String(ST.speed).replace(/^0/, '0') + '×'; b.setAttribute('aria-label', `Speed: ${ST.speed}×. Press to choose`); } try { localStorage.setItem('sj-speed', String(ST.speed)); } catch (e) { /* no storage */ } barKey = ''; }
 function setText(t) { ST.text = t; document.body.dataset.text = t; $('tsize').setAttribute('aria-pressed', String(t === 'big')); try { localStorage.setItem('sj-text', t); } catch (e) { /* no storage */ } layoutBox(); }
 /* the detour: a case file from the site's own imperial arm */
-function openDetour() { const u = UL[U], c = u && u.choice; if (!c || u.silent) return; if (!pageDone) { hurry = true; LINE.finish(); } const id = DETOUR[c.id]; detour = true; EVC = EVS[id]; CASES.add(id); choices.hidden = true; dirty = true; requestAnimationFrame(measure); }
+function openDetour() { const u = UL[U], c = u && u.choice; if (!c || u.silent) return; if (!pageDone) { hurry = true; LINE.finish(); } const id = DETOUR[c.id]; detour = true; EVC = EVS[id]; CASES.add(id); SFX.play('file'); choices.hidden = true; dirty = true; requestAnimationFrame(measure); }
 const moreWhat = () => !started || !UL[U] || detour ? '' : UL[U].choice && !UL[U].silent ? MOREW[DETOUR[UL[U].choice.id]] : (NOTE_NET.classList.contains('on') && !NOTE_NET.classList.contains('open')) ? 'the net' : '';
 function more() { if (detour || !started || PLEA.on()) return; if (UL[U].choice && !UL[U].silent) openDetour(); else if (NOTE_NET.classList.contains('on')) { NOTE_NET.classList.add('open'); NOTE_NET.setAttribute('aria-expanded', 'true'); } barKey = ''; }
 function less() { if (popOpen) closePops(); else if (PLEA.on()) PLEA.end(false); else if (detour) { detour = false; dirty = true; if (UL[U].choice && pageDone) choices.hidden = false; } else { NOTE_NET.classList.remove('open'); NOTE_NET.setAttribute('aria-expanded', 'false'); } barKey = ''; }
@@ -1238,7 +1323,7 @@ function toStepStart() { if (!started) return; const i = stepStart(); jumpTo(U =
 function fillMom() { const list = UL.filter(u => u.kind === 'scene'), open = list;   /* SJ-8 (T3): every moment is open; the story is a recommendation, never a lock */ let h = '<button class="x" type="button" aria-label="Close">×</button><h4>Menu</h4>', last = -1;
   h += `<div class="mq"><button type="button" class="mrow q" data-i="${started ? stepStart() : 0}">${RST}<span>Start of this step</span></button><button type="button" class="mrow q" data-i="0">${RST}<span>The very start</span></button><button type="button" class="mrow q" data-i="-1">${RST}<span>The start screen</span></button></div><ol class="mlist">`;
   open.forEach(u => { const sp = STEPS[u.step], here = started && (u.i === U || (UL[U].kind !== 'scene' && UL.slice(0, U).filter(q => q.kind === 'scene').pop() === u)); if (u.step !== last) { last = u.step; h += `<li class="mh" style="--c:${sp.c};--ct:${sp.ct}">${ic(sp.ic, 12)}<span>${sp.n ? sp.n + ' · ' : ''}${sp.t}</span></li>`; } h += `<li><button type="button" class="mrow${here ? ' cur' : ''}${started && u.i > KR + 1e-6 ? ' ahead' : ''}" data-i="${u.i}"><b>${esc(u.title)}</b><em>scene ${esc(u.u)}</em>${here ? '<u>you are here</u>' : ''}</button></li>`; });
-  h += `</ol><p>It reads best in order; skip anywhere you like. Moments further on are marked with a dot.</p>`; $('mom').innerHTML = h; }
+  h += `</ol><p>It reads best in order; skip anywhere you like. Moments further on are marked with a dot.</p>`; $('mom').innerHTML = MSND15 + h; SFX.paint(); }   /* SJ-15: on a phone the Sound switch lives here (the control row has no room at 360 px) */
 $('moments').addEventListener('click', () => openPop('mom'));   /* SJ-11b (Elias, 3 Dec: the start-of-step key beside Back “can be frustrating”): it lives only in the Menu now (and on Home) */
 $('more').addEventListener('click', () => openPop('titles')); ['in', 'out', 'jets', 'route', 'dos'].forEach(k => $('ro-' + k).addEventListener('click', e => { e.stopPropagation(); openPop(k); }));
 document.addEventListener('click', e => { const t = e.target; if (t.closest('.pop .x')) { closePops(); return; } const mr = t.closest('.mrow'); if (mr) { const k = +mr.dataset.i; closePops(); if (k < 0) toStart(); else jumpTo(k, { fly: true }); return; } const r = t.closest('.re'); if (r) { const k = +r.dataset.u; closePops(); jumpTo(k, { fly: true }); if (r.textContent === 'Reopen') setTimeout(openDetour, 80); return; }
@@ -1270,7 +1355,7 @@ const STAMP = (() => { const o = {}, put = (ids, v) => ids.split(' ').forEach(i 
 const LANDS = new Set(['dub', 'lcy', 'sjc', 'tpe', 'ein', 'rtm', 'hsin', 'szx', 'pole', 'icn', 'jfk', 'gcm', 'lux', 'dca', 'sjc2', 'mke', 'tpe2']);
 function hudSync(ps, now) {
   const s = ps.s, cc = `${deg(ps.lat, 'N', 'S')} ${deg(wrapLng(ps.lng), 'E', 'W')}`, t = STAMP[s.id] || STAMP.s0, key = t[0], a = t[1], b = t[2] === 0 ? cc : t[2] === 1 ? `${deg(ps.lat, 'N', 'S')} · looking down` : t[2], c = t[3];
-  if (key !== hud.key) { const land = hud.key && LANDS.has(key); hud.key = key; $('st-a').textContent = a; stampSet($('st-c'), String(c)); $('stamp').classList.toggle('landed', LANDS.has(key)); if (land) flash($('stamp'), 'land'); }   /* SJ-9 (P4): a lamp and an edge light when landed */
+  if (key !== hud.key) { const land = hud.key && LANDS.has(key); hud.key = key; $('st-a').textContent = a; stampSet($('st-c'), String(c)); $('stamp').classList.toggle('landed', LANDS.has(key)); if (land) { flash($('stamp'), 'land'); if (!INSTANT) SFX.play('land'); } }   /* SJ-9 (P4): a lamp and an edge light when landed */
   if (hud.b !== b) { hud.b = b; stampSet($('st-b'), String(b)); }   /* SJ-9 (reader 1): “(DUB)” never alone on a line */
   /* the tray: a figure rolls up as its words are typed; coins fly to or from it (57-coins.js) */
   [['in', TRAY_IN, 'ro-in', 'usd-in'], ['out', TRAY_OUT, 'ro-out', 'usd-out']].forEach(([k, L, ro, el]) => { const tgt = Math.max(0, trayNow(L) - (COINPEND[k] || 0)), V = k + 'V', F = k + 'From', T = k + 'To', TT = k + 'T', SS = k + 'S';
@@ -1294,7 +1379,13 @@ function hudSync(ps, now) {
 
 /* SJ-11 (F2): a stamp line keeps “(DUB)” with its name where it fits; where the stamp is too narrow for both (a long name at 1536 × 794),
    it may break there rather than be cut. Measured when the line changes, never while drawing */
-function stampSet(e, t) { e.textContent = t.replace(/ \(/g, '\u00a0('); if (e.scrollWidth > e.clientWidth + 1) e.textContent = t; }
+/* SJ-15 (speed): the stamp's text was measured the instant it was written, in the middle of a picture. That made the browser lay out
+   everything changed so far in that picture at once (a new passage, a label, a panel), inside the readouts' time, and then again at the
+   picture's end: the zoom to Europe's worst picture had exactly this in it. The text is still written at once; whether “(DUB)” fits on
+   the line with its word is now looked at when the next picture starts (stampChk, first thing in frame()), when nothing is pending */
+const STQ = [];
+function stampSet(e, t) { const nb = t.replace(/ \(/g, '\u00a0('); e.textContent = nb; e.__t = nb !== t ? t : null; if (nb !== t && !STQ.includes(e)) STQ.push(e); }
+function stampChk() { while (STQ.length) { const e = STQ.pop(); if (e.__t != null && e.scrollWidth > e.clientWidth + 1) e.textContent = e.__t; e.__t = null; } }
 /* SJ-6c: the tray's two gauges, eight segments each (In against all the rents; Out on the same scale) */
 document.querySelectorAll('#tray .gz').forEach(e => segs(e, 8));
 /* ===== 45-topchips.js ===== */
@@ -1438,12 +1529,12 @@ const DEV = (() => {
       /* achievements and the quest log, only when the story moves forward (not on Back or a jump) */
       /* SJ-8 (T3): titles are earned where they are seen (earnTick); a new one toasts when reading forward */
       const nw = earnTick(); lv = lvOf(LV());   /* SJ-11: in both views a title is announced by the level-up moment (49c), and logged */   /* SJ-9 (P3): in the Story a title is announced by the level-up moment (49c), and logged */
-      const s = UL[U] ? UL[U].step : 0; if (s > stp && stp > 0 && fwd && !STEPS[stp].skip) { show(`<i>Quest complete</i><b>${STEPS[stp].n} · ${STEPS[stp].t}</b>`, 'quest'); RWD.stepDone(); const tab = document.querySelector(`#steps .stp[data-i="${stp}"]`); if (tab) flash(tab, 'lvup'); } stp = s;
+      const s = UL[U] ? UL[U].step : 0; if (s > stp && stp > 0 && fwd && !STEPS[stp].skip) { show(`<i>Quest complete</i><b>${STEPS[stp].n} · ${STEPS[stp].t}</b>`, 'quest'); RWD.stepDone(); SFX.play('close'); const tab = document.querySelector(`#steps .stp[data-i="${stp}"]`); if (tab) flash(tab, 'lvup'); } stp = s;
       if (toastT && CLK > toastT) { toastT = 0; toast.classList.remove('on'); }
       /* A8: one calm line, between steps (standing on a step's last scene) and after the triangle; only while the guide is silent */
       const u = UL[U], quiet = u && pageDone && !LINE.typing() && !u.silent, nx = UL[U + 1], last = u && nx && nx.step !== u.step, tri = u && (u.u === 'I11' || (u.u === '31' && !PLEA.on()));   /* SJ-11: at the score the spoken plea's window carries the links */
-      const k = !quiet ? '' : tri ? 'tri' : '';   /* SJ-8 (T8): the end-of-step line is gone; the coffee pip on the quirks bar takes its place */ if (k !== supKey) { supKey = k; sup.className = k ? 'on' : '';
-        sup.innerHTML = k === 'tri' ? `<a href="${SUBX}" target="_blank" rel="noopener">Subscribe</a><i></i><a href="${BMC}" target="_blank" rel="noopener">Buy me a coffee</a>` : k === 'step' ? `The long reads behind this route: <a href="${SUB}" target="_blank" rel="noopener">Power · Profit · Politics</a>, on Substack` : ''; } RWD.tick(); },
+      const k = !quiet ? '' : tri ? 'tri' : (last && u.step === 5) ? 'half' : '';   /* SJ-15: the halfway line (draft), standing at the end of step 05 */   /* SJ-8 (T8): the end-of-step line is gone; the coffee pip on the quirks bar takes its place */ if (k !== supKey) { supKey = k; sup.className = k ? 'on' + (k === 'half' ? ' half15' : '') : ''; if (k === 'half') SJ15.half();
+        sup.innerHTML = k === 'tri' ? `<a href="${SUBX}" target="_blank" rel="noopener">Subscribe</a><i></i><a href="${BMC}" target="_blank" rel="noopener">Buy me a coffee</a>` : k === 'half' ? HALF15 : k === 'step' ? `The long reads behind this route: <a href="${SUB}" target="_blank" rel="noopener">Power · Profit · Politics</a>, on Substack` : ''; } RWD.tick(); },
     sig: () => [amber() ? 'amber' : 'lic', supKey].join(','),
     note: (t, h) => show(`<i>${t}</i><b>${h}</b>`, 'tip'),   /* SJ-8 (T3): a line once, at the first jump forward */
   };
@@ -1521,7 +1612,7 @@ function fillTitles() { const L = LV(), n = L.filter(l => got(l[1])).length, top
   const where = k => { const u = UL.find(q => q.u === keyUnit(k)); return u ? `scene ${u.u}${u.title ? ' · ' + u.title : ''}` : ''; };
   $('titlelist').innerHTML = `<button class="x" type="button" aria-label="Close">×</button><h4>Titles collected · <span>${n} of ${L.length}</span></h4><ol class="coll">${L.map((l, i) => got(l[1])
       ? `<li class="got"><b>${esc(l[0])}</b><small>${esc(TFACT[LEVELS[i][0]] || '')}</small>${i === top ? `<span class="tsup"><button type="button" class="supnow" data-sup="titles">Support this map</button></span>` : ''}</li>`
-      : `<li class="sil"><b>?</b><small>Earned at ${esc(where(l[1]))}</small></li>`).join('')}</ol>`
+      : `<li class="sil"><b class="red15" style="--w:${Math.min(30, Array.from(l[0]).length)}" role="img" aria-label="A title not yet earned"></b><small>${esc(stepOf15(l[1]))}Earned at ${esc(where(l[1]))}</small></li>`).join('')}</ol>`
     + (RWD.LOG.length ? `<h5>Unlocked lately</h5><ul class="tlog">${RWD.LOG.slice(0, 6).map(x => `<li>${esc(x.t)}</li>`).join('')}</ul>` : '')
     + `<details class="joke"><summary>… and 47 other titles, a joke in draft</summary><p>${TITLES.map(esc).join(' · ')}</p></details>`; }
 /* T7 (b) and T8: the end card. The reader's title, a card the browser can save, Substack beside it, the coffee beside the doors, and
@@ -1531,15 +1622,18 @@ const endEl = document.createElement('div'); endEl.id = 'endcard'; $('says').app
 function fillEnd() { const L = LV(), got1 = L.filter(l => got(l[1])), t = got1.length ? got1[got1.length - 1][0] : L[0][0];
   ANA('end-story');   /* SJ-10c: reached the end */
   try { localStorage.setItem('imperial-stack:story', JSON.stringify({ title: t, view: 'story', finished: new Date().toISOString(), earned: got1.length, of: L.length })); } catch (e) { /* no storage */ }
-  endEl.innerHTML = `<div class="ecard"><small>Your title</small><b>${esc(t)}</b><span>The Imperial Stack · eliasrutten.com</span></div>
-    <div class="eacts"><a class="emap" href="${FX.links.map}" target="${MAPT}" rel="noopener">Open the map ${ARW}</a><button type="button" id="esave">Save the card</button><a href="${SUBS}" target="_blank" rel="noopener">Subscribe</a><a href="${COFFEE}" target="_blank" rel="noopener">Buy me a coffee</a></div>`;
-  $('esave').addEventListener('click', () => saveCard(t)); }
+  const dz = dossier15(t);   /* SJ-15: what the reader gathered, before the support links (Elias, 4 Dec: yes) */
+  endEl.innerHTML = `<div class="ecard"><small>Your dossier · your title</small><b>${esc(t)}</b><em class="edos15">${dz.html}</em><span>The Imperial Stack · eliasrutten.com</span></div>
+    <div class="eacts"><a class="emap" href="${FX.links.map}" target="${MAPT}" rel="noopener">Open the map ${ARW}</a><button type="button" id="esave">Save the card</button><button type="button" id="ecopy">Copy my dossier</button><a href="${SUBS}" target="_blank" rel="noopener">Subscribe</a><a href="${COFFEE}" target="_blank" rel="noopener">Buy me a coffee</a></div>`;
+  $('esave').addEventListener('click', () => saveCard(t));
+  $('ecopy').addEventListener('click', async () => { const b = $('ecopy'); let ok = false; try { await navigator.clipboard.writeText(dossier15(t).text); ok = true; } catch (e) { try { const ta = document.createElement('textarea'); ta.value = dossier15(t).text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;left:-99px;top:0;opacity:0'; document.body.appendChild(ta); ta.select(); ok = document.execCommand('copy'); ta.remove(); } catch (e2) { ok = false; } } b.textContent = ok ? 'Copied' : 'Copy failed'; setTimeout(() => { b.textContent = 'Copy my dossier'; }, 1800); }); }
 function saveCard(t) { const c = document.createElement('canvas'), w = 1200, h = 630; c.width = w; c.height = h; const g = c.getContext('2d');
   const bg = g.createLinearGradient(0, 0, 0, h); bg.addColorStop(0, '#0b1420'); bg.addColorStop(1, SS.C.glass); g.fillStyle = bg; g.fillRect(0, 0, w, h);
   g.strokeStyle = rgba(SS.C.site, .5); g.lineWidth = 2.5; g.beginPath(); g.roundRect(40, 40, w - 80, h - 80, 24); g.stroke();
   g.fillStyle = SS.C.dim; g.font = '600 28px Saira, sans-serif'; g.fillText('MY TITLE ON THE IMPERIAL STACK', 90, 150);
   g.fillStyle = SS.C.gold; g.font = '700 64px Saira, sans-serif'; g.fillText(t, 90, 260, w - 180);
   g.fillStyle = SS.C.ink; g.font = '400 30px Saira, sans-serif'; g.fillText(`Ten steps round the dollar’s circuit, with Max Moat.`, 90, 340, w - 180);
+  g.fillStyle = SS.C.dim; g.font = '500 25px Saira, sans-serif'; g.fillText(dossier15(t).line, 90, 404, w - 180);
   g.fillStyle = SS.C.ice; g.font = '600 28px Saira, sans-serif'; g.fillText('eliasrutten.com · Power · Profit · Politics', 90, 520);
   c.toBlob(b => { if (!b) return; const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'imperial-stack-title.png'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }, 'image/png'); }
 window.__rwd = () => RWD.stat(); window.__closePops = () => closePops(); window.__rwdReset = () => RWD.reset();
@@ -1645,15 +1739,20 @@ const LEVELUP = (() => {
   return {
     get on() { return !!T; },
     /* the title plate and the level are set here, at the stamp, while the moment plays; hudSync sets them otherwise */
-    play(set) { n++; const B = box, lad = $('ladder'), tt = $('lad-t'), lv = $('lv');
-      if (ST.rm) { set(); return false; }
+    play(set) { const B = box, lad = $('ladder'), tt = $('lad-t'), lv = $('lv');
+      if (ST.rm) { n++; set(); return false; }
       if (T) { T.forEach(clearTimeout); B.classList.remove('lvl', 'lvl2'); }
+      /* SJ-15: never in the same moment as a camera flight: a title earned in the air waits for the landing, then plays */
+      if (tw && tw.dur > 500 && (tw.k || 0) < .98) { T = [setTimeout(() => { T = null; LEVELUP.play(set); }, tw.dur * (1 - (tw.k || 0)) + 140)]; return true; }
+      n++;
       { const pn = $('pane'); ring.style.left = pn.offsetLeft + 'px'; ring.style.top = pn.offsetTop + 'px'; ring.style.width = pn.offsetWidth + 'px'; ring.style.height = pn.offsetHeight + 'px'; }   /* read once, at the moment */
       segSet($('lad-bar'), 1); B.classList.add('lvl');
       /* SJ-9, after the readers: the bar holds full for a beat (anticipation) before the payoff; the payoff is in one place, the plate:
          the flash, the new title pressed into it and the level number ticking; the ring off the portrait stays, stronger, as its echo */
-      T = [setTimeout(() => { B.classList.add('lvl2'); flash(lad, 'lvflash'); flash(ring, 'go'); set(); flash(tt, 'stamp'); flash(lv, 'stamp'); }, 380 * K),
-        setTimeout(() => { TMETER.reveal(); }, 680 * K),
+      /* SJ-15: one tight sequence. 380 ms: the flash, the ring, the stamp and the level number together, with the seal's thud; 600 ms (it was
+         680): the segment lights and the count ticks, 220 ms after the stamp, inside the stagger of 180 to 250 ms */
+      T = [setTimeout(() => { B.classList.add('lvl2'); flash(lad, 'lvflash'); flash(ring, 'go'); set(); flash(tt, 'stamp'); flash(lv, 'stamp'); SFX.play('seal'); }, 380 * K),
+        setTimeout(() => { TMETER.reveal(); }, 600 * K),
         setTimeout(() => { B.classList.remove('lvl', 'lvl2'); T = null; hud.fr = ''; }, 1200 * K)];
       return true; },
     stat: () => ({ n, on: !!T }),
@@ -1696,7 +1795,7 @@ const GAG = (() => {
     if (rm) { ov.hidden = true; after(0); return; }
     stage('wake'); at(700, () => { ov.hidden = true; stage(''); }); after(620); }
   function after(d) {
-    at(d, () => { on = false; document.removeEventListener('keydown', block, true); kid.hidden = false; requestAnimationFrame(() => kid.classList.add('on')); });
+    at(d, () => { on = false; document.removeEventListener('keydown', block, true); SFX.hush(false); SFX.play('up'); kid.hidden = false; requestAnimationFrame(() => kid.classList.add('on')); });
     at(d + 1400, () => { if (!wasPaused) setPaused(false); });   /* the story moves again while he is still smiling */
     at(d + 4200, () => { kid.classList.remove('on'); at(400, () => { kid.hidden = true; }); }); }
   function play() { if (on) return; done = true; armed = false; on = true; clear(); const rm = ST.rm;
@@ -1707,9 +1806,10 @@ const GAG = (() => {
     let n = 0; const tick = () => { dots.textContent = '.'.repeat(n++ % 4); };
     if (rm) { stage('note still'); for (let i = 0; i < 8; i++) at(i * 500, tick); at(4200, wake); return; }
     stage('off');                                    /* 0 to 0.8 s: the picture closes to a line, the line to a dot */
-    at(900, () => stage('note'));                     /* the notice, with a small glitch as it arrives */
-    for (let i = 0; i < 9; i++) at(1300 + i * 450, tick);
-    at(5300, wake); }
+    SFX.play('down'); SFX.hush(true);                 /* SJ-15: the power-down, then real silence while the screen is dark */
+    at(1200, () => stage('note'));                    /* SJ-15: the dark is held 0.3 s longer (it was 900 ms) before the notice arrives */
+    for (let i = 0; i < 9; i++) at(1600 + i * 450, tick);
+    at(5600, wake); }
   ov.addEventListener('pointerdown', block);
   return { play, get done() { return done; }, get on() { return on; }, get armed() { return armed; }, again() { armed = true; }, stat: () => ({ on, done, armed, phase, kid: !kid.hidden }) };
 })();
@@ -2278,6 +2378,7 @@ PAPERS.forEach(p => { const d = FX.papers.find(q => q.id === p[0]), a = document
   paperBox.appendChild(a); p.el = a; p.on = false; });
 const POLY = ['polygon(0 0,34% 0,67% 0,100% 0,100% 33%,100% 67%,100% 100%,67% 100%,34% 100%,0 100%,0 67%,0 33%)', 'polygon(8% 6%,30% 12%,62% 3%,90% 10%,96% 36%,86% 62%,94% 92%,66% 86%,38% 96%,10% 88%,14% 60%,3% 34%)', 'polygon(22% 20%,38% 14%,60% 22%,78% 16%,84% 40%,74% 58%,82% 80%,62% 74%,44% 84%,24% 76%,28% 56%,16% 40%)', 'polygon(34% 32%,44% 28%,56% 34%,66% 30%,70% 44%,64% 54%,68% 68%,56% 64%,46% 70%,36% 66%,38% 54%,30% 44%)'];
 function paperIn(p) { FR.mark('sheet in'); const el = p.el, sh = el.firstElementChild, T = sh.querySelector('.t'), B = sh.querySelector('.b'); el.classList.add('on'); el.tabIndex = 0; el.getAnimations({ subtree: true }).forEach(a => a.cancel());
+  if (!INSTANT && started) SFX.play('paper', { delay: ST.rm || !ST.paper ? 0 : .25 });   /* SJ-15: as the fold opens */
   if (ST.rm || INSTANT || !ST.paper) return; const D = 980, rot = `rotate(${p[4] % 2 ? 2.2 : -1.6}deg)`;
   el.animate([{ opacity: 0, transform: `translate(0,70px) scale(.5) rotate(${p[3] === 'l' ? -14 : 14}deg)` }, { opacity: 1, transform: `translate(0,0) scale(1) ${rot}`, offset: .3, easing: 'cubic-bezier(.2,.8,.2,1)' }, { opacity: 1, transform: `translate(0,0) scale(1) ${rot}` }], { duration: D, easing: 'cubic-bezier(.2,.8,.2,1)' });
   T.animate([{ transform: 'rotateX(-178deg)' }, { transform: 'rotateX(-178deg)', offset: .26 }, { transform: 'rotateX(8deg)', offset: .6 }, { transform: 'rotateX(0deg)', offset: .68 }, { transform: 'rotateX(0deg)' }], { duration: D, easing: 'ease-in-out', fill: 'backwards' });
@@ -2377,6 +2478,39 @@ document.addEventListener('mouseout', e => { const t = e.target.closest && e.tar
 document.addEventListener('focusin', e => { const t = e.target.closest && e.target.closest('dfn.df'); if (t && !tipPinned) showTip(t, false); });
 document.addEventListener('focusout', e => { const t = e.target.closest && e.target.closest('dfn.df'); if (t && t === tipFor && !tipPinned) hideTip(); });
 document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('dfn.df'); if (t) { e.stopPropagation(); e.preventDefault(); if (tipFor === t && tipPinned) hideTip(); else showTip(t, true); return; } if (tipFor && !e.target.closest('#tip')) hideTip(); }, true);
+/* ===== 59-sj15.js ===== */
+/* ---------- SJ-15 · THE LAST POLISH. Small things along the reader's path, each tied to a moment the story already has; nothing here adds
+   a screen. Every new sentence is a draft (REVIEW-15.md lists them).
+     · the halfway line: standing at the end of step 05, the bar's one calm line reads HALF15 and the first five steps light in a run;
+     · a detour dims the globe a little while its case file is open (#dim15), and the file opens with a paper sound;
+     · the end card carries the reader's dossier (title, titles, case files, stops, the In and Out trays) and a copy button, before the
+       support links; no new visit-counter event (the counting sentence on the start screen stays true as it is);
+     · a locked title in the collection is a redacted bar with its step, not a “?”;
+     · the insight card and the end each have one sound, started here when their picture comes on;
+     · the Sound switch (in the bar, on the start screen): one handler for both. ---------- */
+const MSND15 = '<button type="button" class="msnd" data-snd role="switch" aria-checked="false"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="s-on" d="M15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="s-off" d="M16 9.500l5 5M21 9.500l-5 5"/></svg><b>Sound off</b></button>';
+const HALF15 = '<b>Max:</b> “Halfway. Five steps down, five to go.”';
+const stepOf15 = k => { const u = UL.find(q => q.u === keyUnit(k)); return u && STEPS[u.step] && STEPS[u.step].n ? `Step ${STEPS[u.step].n} · ` : ''; };
+function dossier15(title) { const L = LV(), n = L.filter(l => got(l[1])).length, cases = CASES.size, allC = Object.keys(EVS).length, stops = STOPS.filter(s => ever(s.at)).length, vin = trayNow(TRAY_IN), vout = trayNow(TRAY_OUT);
+  const rows = [[`${n} of ${L.length}`, 'titles'], [`${cases} of ${allC}`, 'case files opened'], [`${stops} of ${STOPS.length}`, 'stops']]; if (vin > 0) rows.push([bn(vin), 'rents followed, a year']); if (vout > 0) rows.push([bn(vout), 'orders followed, a year']);
+  const line = rows.map(r => `${r[0]} ${r[1]}`).join(' · ');
+  return { rows, line, html: rows.map(r => `<i><u>${esc(r[0])}</u> ${esc(r[1])}</i>`).join(''), text: `My dossier on The Imperial Stack: “${title}” · ${line} · https://eliasrutten.com/imperial-stack/story/` }; }
+const SJ15 = (() => {
+  const dim = document.createElement('i'); dim.id = 'dim15'; dim.setAttribute('aria-hidden', 'true'); { const f = $('fade'); f.parentNode.insertBefore(dim, f.nextSibling); }
+  const hp = document.createElement('p'); hp.id = 'half15'; hp.innerHTML = HALF15; hp.setAttribute('aria-hidden', 'true'); $('says').appendChild(hp);   /* a phone has no calm line in its bar: the halfway line stands at the foot of the box there */
+  let idea = false, ended = false, halfSeen = false, halfOn = false;
+  document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-snd]'); if (b) { e.stopPropagation(); SFX.toggle(); } });
+  SFX.paint();
+  return {
+    half() { if (halfSeen) return; halfSeen = true; flash($('steps'), 'half15'); SFX.play('close'); },
+    tick() { if (!started) return;
+      { const hf = $('support').classList.contains('half15'); if (hf !== halfOn) { halfOn = hf; hp.classList.toggle('on', hf); } }
+      const io = $('idea').classList.contains('on'); if (io !== idea) { idea = io; if (io && !INSTANT) { SFX.play('insight'); SFX.play('note-9', { delay: .12, gain: .8 }); } }
+      const en = $('endcard').classList.contains('on'); if (en !== ended) { ended = en; if (en && !INSTANT) SFX.play('end'); } },
+    stat: () => ({ idea, ended, halfSeen }),
+  };
+})();
+window.__sj15 = () => SJ15.stat();
 /* ===== 60-start.js ===== */
 /* ---------- the start screen (SJ-6, handoff §4.5): the blue globe turning, one window with Elias's own text and its collapsible,
    and one oval bar with the ways in. Story comes first and is the one selected (SJ-6b). SJ-12 (Elias, 3 Dec: “I’d vote for simply
@@ -2413,7 +2547,7 @@ function fillStart() { const s = STORY.start, more = tx(s.more), cut = more.inde
     <p class="stitle">${esc(tx(s.title))}</p>
     <div class="sbar" role="radiogroup" aria-label="Two ways in">${WAYS.map(([k, l]) => `<button type="button" role="radio" data-w="${k}" aria-checked="false"><span class="sp">${k === 'story' ? `<img src="img/max-${ST.pic}-face.jpg" alt="">` : ic('all', 20)}</span><b>${l}</b></button>`).join('')}</div>
     <p class="sdesc" id="sdesc" aria-live="polite"></p>
-    <div class="sgo"><a id="sopen" class="sbtn" href="${FX.links.map}" target="${MAPT}" rel="noopener" hidden><i class="glow" aria-hidden="true"></i><b>Open the map</b>${ARW}</a><button type="button" id="sbegin" class="sbtn"><i class="glow" aria-hidden="true"></i><b id="sbegin-l"></b><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.500 5.500L16 12l-6.500 6.500"/></svg></button><span class="smin" id="smin"></span></div>
+    <div class="sgo"><a id="sopen" class="sbtn" href="${FX.links.map}" target="${MAPT}" rel="noopener" hidden><i class="glow" aria-hidden="true"></i><b>Open the map</b>${ARW}</a><button type="button" id="sbegin" class="sbtn"><i class="glow" aria-hidden="true"></i><b id="sbegin-l"></b><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.500 5.500L16 12l-6.500 6.500"/></svg></button><span class="smin" id="smin"></span><button type="button" id="ssnd" class="ssnd" data-snd role="switch" aria-checked="false"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="s-on" d="M15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="s-off" d="M16 9.500l5 5M21 9.500l-5 5"/></svg><b>Sound off</b></button></div>
     ${(() => { try { return localStorage.getItem('sj-skiptip') === '0'; } catch (e) { return false; } })() ? '' : '<p class="sskip" id="sskip"><span>It reads best in order; skip anywhere you like with <b>Moments</b> or the step tabs.</span><button type="button" aria-label="Dismiss this tip">×</button></p>'}
     <p class="sfoot">${esc(tx(s.foot))}</p>
     <p class="sbuilt">Built by one person: about ${COUNTS.hours} hours in the ${COUNTS.days} days to ${COUNTS.to}.${ONSITE ? ' Visits are counted without cookies, to see how many readers begin the story, how far they get, and whether they support or share the map.' : ''}</p>
@@ -2435,7 +2569,7 @@ function fillStart() { const s = STORY.start, more = tx(s.more), cut = more.inde
    SJ-11: start-sub became start-thesis (the button now opens the preliminary thesis); plea-share added (the plea window's Share, no platform recorded) */
 const ANA = (() => { const s = new Set(); return k => { if (!ONSITE || s.has(k)) return; s.add(k); try { if (window.umami && typeof umami.track === 'function') umami.track('story', { step: k }); } catch (e) { /* counter blocked or failing */ } }; })();
 document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('#start [data-an]'); if (a) ANA(a.dataset.an); }, true);
-function begin(v, quiet) { wayNow = 'story'; started = true; if (!quiet) ANA('begin-story');   /* SJ-12: one guide; v (the old view) is ignored */ document.body.classList.remove('prestart'); START.inert = true; if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur();   /* the start screen is gone: nothing on it can still be pressed by a key */ everOn = false; seenU.clear(); KP = 0; KR = 0; INSTANT = true; instN = 4; hideTip(); closePops();
+function begin(v, quiet) { wayNow = 'story'; started = true; SFX.begin(); if (!quiet) ANA('begin-story');   /* SJ-12: one guide; v (the old view) is ignored */ document.body.classList.remove('prestart'); START.inert = true; if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur();   /* the start screen is gone: nothing on it can still be pressed by a key */ everOn = false; seenU.clear(); KP = 0; KR = 0; INSTANT = true; instN = 4; hideTip(); closePops();
   box.classList.remove('away'); if (quiet) return; enterUnit(0, { now: true }); const c = UL[0].cams[0]; if (c) flyTo(c.y - 6, ST.rm ? 0 : 1500, ease); }
 function toStart() { PLEA.drop(); started = false; START.inert = false; PAUSED = false; document.body.classList.remove('paused'); document.body.classList.add('prestart'); closePops(); hideTip(); detour = false; LINE.clear(); shownKey = ''; hold = null; casc = null; sil = null; U = 0; PG = 0; KP = 0; INSTANT = true; instN = 4;
   flyTo(0, ST.rm ? 0 : 1400, ease); box.classList.add('away'); dirty = true; barKey = ''; }
@@ -2521,7 +2655,12 @@ function setPose(y, now) {
 }
 function frame(now) {
   requestAnimationFrame(frame); LOOP.n++; const t0w = performance.now(); FR.begin(now);   /* SJ-9 (P5): the frame recorder */
+  if (STQ.length) stampChk();   /* SJ-15: last picture's stamp text, measured now that nothing is pending */
   const dt = Math.min(250, now - last); last = now; PERF.frame(dt, now); if (!PAUSED) CLK += dt;
+  /* SJ-15 (the landing): one late picture no longer makes the camera jump as it lands. In the last third of a flight the flight's own
+     clock takes at most 1.6 times the usual picture's time from a late picture (the usual time is a running average, so a machine that
+     is slow all the time flies at its normal length); the late picture costs its extra time instead of a visible step */
+  DTA += (Math.min(dt, 120) - DTA) * .08; if (tw && !PAUSED && tw.dur > 500 && (tw.k || 0) > .66 && dt > DTA * 1.6) tw.t0 += dt - DTA * 1.6;
   if (INSTANT && --instN <= 0) INSTANT = false;
   if (tw && !PAUSED) { const k = tw.dur ? clamp((CLK - tw.t0) / tw.dur) : 1; tw.k = k; yd = lerp(tw.from, tw.to, tw.fl ? tw.fl.at(k).p : tw.e(k)); if (k >= 1) { yd = tw.to; if (tw.glide) LANDED = { seg: tw.glide, t: CLK }; tw = null; } }
   if (!started && !ST.rm && yd < S.s0.y1) { turn += Math.min(50, dt) * .0011; dirty = true; }   /* the start screen: the globe turns slowly, as the live site's does */
@@ -2533,13 +2672,13 @@ function frame(now) {
   if (rest < 2) { dirty = false; prof('labels', () => setPose(y, now)); lastY = y; }
   if (rest < 2 || ripple || OVA) prof('overlay', () => { OVD = false; if (OFF.ov) g2.clearRect(0, 0, ov.width, ov.height); else drawOverlay(y, PS, now); ovShow(OVD); });
   prof('flows', () => { if (!OFF.flows) flowSync(now, PS.alt); });
-  prof('readouts', () => { GUIDE.tick(); hudSync(PS, now); HG(now); MAXR.tick(now); DEV.tick(); SHEET.tick(); VO.tick(); PLEA.tick(); });
+  prof('readouts', () => { GUIDE.tick(); hudSync(PS, now); HG(now); MAXR.tick(now); DEV.tick(); SHEET.tick(); VO.tick(); PLEA.tick(); SJ15.tick(); });
   if (LINE.typing() !== typingWas) { typingWas = !typingWas; barKey = ''; }
   prof('bar', barSync); if (PROF.on) PROF.n++;
   FR.end(t0w);   /* also draws the globe now if it asked to draw before our work in this picture (81-frames.js) */
   window.__state = { y, seg: PS.s.id, u: started && UL[U] ? UL[U].u : '', U, pg: PG, KP: +KP.toFixed(4), typing: typingWas, done: pageDone, hold: hold ? hold.kind : '', paused: PAUSED, auto: ST.auto, flying: !!tw, started, scale: PERF.scale, hz: PERF.hz };
 }
-let FORCE = null;
+let FORCE = null, DTA = 16.7;
 /* what stands beside the globe covers the labels under it: measured when the set of panels changes, never while drawing */
 const COVER = ['haven', 'lonp', 'paxp', 'sellp', 'notes', 'orderp', 'scorep', 'idea', 'ctx', 'mkey'].map($); let covSig = '';
 function coverSync() { let s = ''; COVER.forEach(e => { s += e && e.classList.contains('on') ? '1' + (e.dataset.n || '') : 0; });   /* SJ-6b: a panel that grows (the haven's blocks, one a scene) is measured again */ BUBS.forEach(B => { s += B.el.classList.contains('on') ? (B.el.classList.contains('all') ? 2 : 1) : 0; }); if (s === covSig) return; covSig = s;
@@ -2560,7 +2699,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape') { if (tipOpen()) hide
   if (!started) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); START.__go(); } return; }
   if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); onward(); } else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); backward(); }
   else if (e.key === 'ArrowDown') { e.preventDefault(); more(); } else if (e.key === 'ArrowUp') { e.preventDefault(); less(); } else if (e.key === 'Home') { e.preventDefault(); toStepStart(); }
-  else if (e.key === 'm' || e.key === 'M') { e.preventDefault(); openPop('mom'); } else if (e.key === 'p' || e.key === 'P') { e.preventDefault(); setPaused(!PAUSED); } else if (e.key === 'a' || e.key === 'A') { e.preventDefault(); setAuto(!ST.auto); } });
+  else if (e.key === 'm' || e.key === 'M') { e.preventDefault(); openPop('mom'); } else if (e.key === 'p' || e.key === 'P') { e.preventDefault(); setPaused(!PAUSED); } else if (e.key === 'a' || e.key === 'A') { e.preventDefault(); setAuto(!ST.auto); } else if (e.key === 's' || e.key === 'S') { e.preventDefault(); SFX.toggle(); } });
 { let acc = 0, busy = false, quiet = 0;                                          /* the wheel: one gesture, one press. A trackpad's long tail of small events is one gesture too */
   addEventListener('wheel', e => { if (!started || free || inSide(e.target)) return; e.preventDefault();
     clearTimeout(quiet); quiet = setTimeout(() => { busy = false; acc = 0; }, 170); if (busy) return; acc += e.deltaY || e.deltaX; if (Math.abs(acc) >= 40) { busy = true; (acc > 0 ? onward : backward)(); acc = 0; } }, { passive: false });
@@ -2620,9 +2759,10 @@ async function layers() {
   const out = $('chk-out'); $('lab').hidden = true; const wasAuto = ST.auto; if (wasAuto) setAuto(false); if (PAUSED) setPaused(false); if (!started) begin(ST.skin); await sleep(300);
   const wasSharp = ST.sharp, hide = h => ARCS.forEach(d => { const o = d.__threeObjArc; if (o) o.visible = h ? false : d.p > .001; });
   const runs = [['everything on', () => {}, () => {}], ['without the line drawings', () => { OFF.ov = true; }, () => { OFF.ov = false; }], ['without the labels', () => { OFF.tags = true; }, () => { OFF.tags = false; }], ['without the panels and papers', () => { OFF.panels = true; }, () => { OFF.panels = false; }],
-    ['without the flows', () => { OFF.flows = true; hide(true); }, () => { OFF.flows = false; hide(false); flowKey = ''; }], ['the globe at low sharpness', () => { ST.sharp = '1'; sharpInit(); }, () => { ST.sharp = wasSharp; sharpInit(); }], ['with the letters not typed', () => { ST.tin = 'none'; document.body.dataset.tin = 'none'; }, () => { ST.tin = 'glow'; document.body.dataset.tin = 'glow'; }]];
+    ['without the flows', () => { OFF.flows = true; hide(true); }, () => { OFF.flows = false; hide(false); flowKey = ''; }], ['the globe at low sharpness', () => { ST.sharp = '1'; sharpInit(); }, () => { ST.sharp = wasSharp; sharpInit(); }], ['with the letters not typed', () => { ST.tin = 'none'; document.body.dataset.tin = 'none'; }, () => { ST.tin = 'glow'; document.body.dataset.tin = 'glow'; }],
+    ['everything on, measured again last (the first run can be a cold one)', () => {}, () => {}]];
   const got = []; for (const [name, a, b] of runs) { out.textContent = `Measuring: ${name} (${got.length + 1} of ${runs.length}) …`; a(); dirty = true; await sleep(250); const m = await flightRun(4200); b(); dirty = true; got.push([name, m ? m.fps : 0, m ? m.late : 0, m ? m.worst : 0]); }
-  $('lab').hidden = false; const base = got[0][1], best = got.slice(1).sort((x, y) => y[1] - x[1])[0];
+  $('lab').hidden = false; const base = Math.max(got[0][1], got[got.length - 1][1]), best = got.slice(1, -1).sort((x, y) => y[1] - x[1])[0];
   const res = `SJ-6b layer test · ${PERF.hz} Hz · window ${W}×${H} at ${Math.round(DPR * 100)}% · ` + got.map(g => `${g[0]}: ${g[1]} pictures a second (late ${g[2]}%, longest wait ${g[3]} ms)`).join(' · ') + ` · ${best[1] > base * 1.12 ? `largest gain: ${best[0]}` : 'no single layer stands out: the globe itself is the load'}`;
   out.textContent = res; window.__layers = res; try { await navigator.clipboard.writeText(res); out.textContent = res + ' · copied, paste it into the chat'; } catch (e) { /* the text is on the page */ }
   if (wasAuto) setAuto(true);
@@ -2902,4 +3042,6 @@ window.__copy = () => { const tx2 = e => (e ? e.innerHTML : '').replace(/<svg[\s
 window.__pages12 = () => ({ room: ROOM.h, lead: ROOM.lead, sb: ROOM.sb, units: UL.filter(u => !u.silent).map(u => { const bk = LINE.breaks(u.text);
   return { u: u.u, len: u.text.length, pages: u.pages.map(p => ({ n: p.text.length, h: Math.round(pageH(p.text) * 10) / 10, sentences: LINE.breaks(p.text).length + 1, atSentence: p.e === u.text.length || bk.includes(p.e) })), figs: LINE.figs(u.text).map(([a, b]) => Array.from(u.text).slice(a, b).join('')) }; }) });
 window.__pageShow = (k, pg) => { jumpTo(uIx(String(k)), { whole: true }); const u = UL[U]; if (u.silent) return { pages: 0 }; PG = clamp(pg || 0, 0, u.pages.length - 1); shownKey = ''; showPage(true); return { pages: u.pages.length, pg: PG }; };
+
+HAS.sync();   /* SJ-15: the mirror classes, once more when everything is made */
 })();

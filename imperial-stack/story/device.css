@@ -67,10 +67,10 @@ body{--dl:calc(108px*var(--k));--dev-r:24px;--scr:rgba(9,20,35,.66);--scr-line:r
 #chips{flex:none}
 /* SJ-6b, after both second readers: the counters say what they count */
 @media (min-width:641px){#ro-jets::after,#ro-route::after,#ro-dos::after{font:500 10.5px/1 var(--txt);letter-spacing:.01em;color:var(--ink3);margin-left:-1px}#chips .ro.q{gap:5px;padding:0 7px}#keys:not(.more) .mk{display:none}#ro-jets::after{content:"landed"}#ro-route::after{content:"stops"}#ro-dos::after{content:"on file"}#route-dots{display:none}}
-#bar:has(#howto.on) #foot,#bar:has(#support.on) #foot{display:none}
+#bar.h-how:not(#_) #foot,#bar.h-sup:not(#_) #foot{display:none}
 body.paused #says::after{display:none}
 body.paused #pause{color:var(--act);border-color:color-mix(in srgb,var(--act) 55%,transparent);background:color-mix(in srgb,var(--act) 12%,transparent)}
-#box:has(#question.on) #more span{display:none}
+#box.h-q:not(#_) #more span{display:none}
 #box .pop{background:rgba(8,13,20,.985)}
 body.popped #lab-btn{visibility:hidden}
 /* an open list stands alone: what lies on the globe steps back while it is open */
@@ -87,7 +87,7 @@ body.popped #stage>:not(#box):not(#globe):not(#frame):not(#top):not(#ov):not(#fa
 /* a choice stands where the status line stands, in the same place every time (the box keeps one size) */
 #bar #choices{position:static;flex:1 1 auto;min-width:0;margin:0;flex-wrap:nowrap;gap:8px}
 #choices button{min-height:38px;white-space:nowrap}
-#bar:has(#choices:not([hidden])) #foot,#bar:has(#choices:not([hidden])) #keys{display:none}
+#bar.h-ch:not(#_) #foot,#bar.h-ch:not(#_) #keys{display:none}
 /* pop-ups open above the device; the record card (the site's own voice) stands on the stage above it */
 #titlelist{left:calc(var(--dl) + 24px);bottom:calc(100% + 14px)}
 #pop{right:12px;bottom:calc(100% + 14px)}
