@@ -29,6 +29,10 @@ L.fit = (lines, width, want, rows) => {
    36 px at the standard 22 px letters). lead0 is the old 1.42 spacing: the room's height is still counted in it, so the box keeps its size.
    sb: the gap after a sentence, about 0.4 of a row (14 px at the standard size), in whole screen pixels */
 L.leads = f => { const P = window.PERF, ld = k => (14 * f.n + 2 * Math.round((k * 11 * f.n - 14 * f.n) / 2)) / P.dpr; f.lead = ld(1.6); f.lead0 = ld(1.42); f.sb = Math.round(f.lead * .4 * P.dpr) / P.dpr; return f; };
+/* SJ-14: slight tighten (~1 px smaller letters, ~5–10% tighter spacing) used only on the few passages that overflow one page */
+L.tightOf = (f, width) => { const P = window.PERF, sn = v => Math.round(v * P.dpr) / P.dpr;
+  const px = sn(Math.max(11, f.px - 1)), lead = sn(Math.max(px * 1.44, f.lead0)), sb = sn(Math.max(4, lead * .28));
+  return { px, lead, sb, cols: Math.floor(width / (px * 7 / 11) - .2) }; };
 /* SJ-12 (look D: one sentence to a line): where a sentence ends inside a passage, the index of the space after it. A full stop, question
    mark, exclamation mark or ellipsis (closing quotes allowed) followed by a space and a word that starts like a sentence (a capital, a
    figure, an opening quote). Not after an abbreviation (“U.S.”, “Mr.”, “e.g.”): there no break is the safe side. The words never change */
@@ -71,13 +75,13 @@ L.show = (text, o = {}) => {
      code points, as T does */
   const brk = new Set(), figAt = i => fig.some(f => i >= f[0] && i < f[1]);
   if (o.sb) { const cp = []; let k = 0; for (const ch of text) { cp.push(k); k += ch.length; } const idx = new Map(cp.map((v, i) => [v, i])); L.breaks(text).forEach(j => { if (idx.has(j)) brk.add(idx.get(j)); }); }
-  const fr = document.createDocumentFragment(), cells = []; let w = null, df = null, dk = '', ln = null, pi = -1;
+  const fr = document.createDocumentFragment(), cells = []; let w = null, df = null, dk = '', ln = null, pi = -1, nonSp = 0;
   T.forEach((ch, i) => {
     while (pi < parts.length - 1 && i >= parts[pi + 1][0]) { pi++; ln = document.createElement('span'); ln.className = 'ln'; fr.appendChild(ln); w = null; df = null; }
     if (ch === ' ') { const box0 = i >= parts[pi][1] ? fr : ln; if (brk.has(i)) { const b = document.createElement('span'); b.className = 'sb'; b.setAttribute('aria-hidden', 'true'); box0.appendChild(b); } box0.appendChild(document.createTextNode(' ')); cells.push(null); w = null; df = null; return; }
     if (!w) { w = document.createElement('span'); w.className = 'w'; ln.appendChild(w); df = null; }
     const k = keyAt(i); if (k !== dk || (k && !df)) { dk = k; df = null; if (k) { df = document.createElement('dfn'); df.className = 'df'; df.dataset.d = k; df.tabIndex = 0; w.appendChild(df); } }
-    const c = document.createElement('span'); c.className = figAt(i) ? 'c g' : 'c'; c.textContent = ch; if (k) c.style.setProperty('--ph', (cells.filter(Boolean).length * 7) % 2 ? '1' : '0');
+    const c = document.createElement('span'); c.className = figAt(i) ? 'c g' : 'c'; c.textContent = ch; if (k) c.style.setProperty('--ph', (nonSp * 7) % 2 ? '1' : '0'); nonSp++;
     if (o.flare !== false && !o.whole) { const h = document.createElement('i'); h.className = 'h'; h.textContent = ch; c.appendChild(h); } (df || w).appendChild(c); cells.push(c); });
   el.textContent = ''; el.className = o.whole ? 'whole' : ''; el.appendChild(fr); if (sr) sr.textContent = text; car.style.opacity = '0';
   S = { id: o.id, done: !!o.whole, t0: clock(), end: 0, len: T.length, rests: [], times: [], paused: 0, pausedAt: null, timer: 0, total: 0, cells: [], next: 0, pumpT: 0 };

@@ -746,7 +746,7 @@ function buildTags() {
   tag({ ll: [56, -28], dx: -120, dy: -60, pdx: -120, pdy: -70, cls: 'big two', ...H0, nodot: 1, html: `<span>The picture from the start</span><small>every flow of this route, now named</small>`, show: () => btw('I15.call', '51') });
   /* SJ-6b · the introduction: Max at Palo Alto; the moat round Silicon Valley, then the Atlantic (SJ-12: Seigniora's desk in New York removed) */
   tag({ ll: [37.44, -122.14], dx: -250, dy: -70, pdx: -150, pdy: -80, cls: 'lm', ...H0, html: lm('campus', 'Palo Alto', 'home'), show: () => btw('0a.home', '1') });
-  tag({ ll: [37.44, -122.14], dx: 34, dy: 26, pdx: -60, pdy: 40, cls: 'big two', ...G0, html: `<span>Title 1 · <b>Count of Palo Alto</b></span><small>more to come along the way</small>`, show: () => btw('0a.title', '0b') });
+  tag({ ll: [37.44, -122.14], dx: 34, dy: 26, pdx: -60, pdy: 40, cls: 'big two title-tag', ...G0, html: `<span><svg class="crest" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17h16l1.5-9-5 3.5L12 5 7.5 11.5 2.5 8z"/></svg>Title 1 · <b>Count of Palo Alto</b></span><small>more to come along the way</small>`, show: () => btw('0a.title', '0b') });
   /* SJ-11 (F8; Elias, 3 Dec: the marker “dollar is issued here” “disappears as quickly as it appears and is thus unreadable. I wonder how relevant it is.”):
      it lived from “issuing money” to “monopolies”, two clauses of one passage, and Washington is off the close camera on Silicon Valley. Gone; the new
      opening carries the point. Her money label below now holds through the whole scene */
@@ -901,7 +901,7 @@ LINE.mount({ line: $('line'), inner: $('linner'), wrap: $('lwrap'), sr: $('line-
 let PROWS = 6, PROWSOF = null;   /* SJ-11: the box's rows and its measure, for the plea's pages (49g-plea.js) */
 /* SJ-12 (look D): the room the passage has (ROOM.h, in pixels: the old rows at the old spacing, so the box keeps its size on every passage),
    the new row height (ROOM.lead), the gap after a sentence (ROOM.sb) and the row count of a text (ROOM.rows) */
-const ROOM = { h: 0, lead: 0, sb: 0, rows: null };
+const ROOM = { h: 0, lead: 0, sb: 0, rows: null, tight: null };
 let U = 0, PG = 0, started = false, PAUSED = false, outing = false, hurry = false, hurryNext = false, FITTED = null, shownKey = '', KR = 0;
 let pageDone = false, viaBack = false, hold = null, casc = null, sil = null, camAt = null, CLK = 0, everOn = false, endSeen = false;
 const seenU = new Set(), RECT = { pn: null, ev: null }, CASES = new Set();
@@ -928,14 +928,17 @@ const rowsMono = cols => t => { let r = 1, x = 0; for (const w of t.split(' ')) 
 const rowsMeasured = (font, width) => { const c = document.createElement('canvas').getContext('2d'); c.font = font; const sp = c.measureText(' ').width; return t => { let r = 1, x = 0; for (const w of t.split(' ')) { const n = c.measureText(w).width; if (x && x + sp + n > width) { r++; x = n; } else x += (x ? sp : 0) + n; } return r; }; };
 /* SJ-12 (look D). How tall a text stands in the box: one sentence to a line, rows ROOM.lead apart, a gap of ROOM.sb after each sentence;
    the last sentence carries the ▼ that says the passage is whole (it is laid out always, shown only then, so nothing moves) */
-const pageH = t => { const b = LINE.breaks(t), seg = []; let s = 0; b.forEach(j => { seg.push(t.slice(s, j)); s = j + 1; }); seg.push(t.slice(s) + ' ▼');
-  return seg.reduce((a, x) => a + ROOM.rows(x) * ROOM.lead, 0) + (seg.length - 1) * ROOM.sb; };
+const pageH = (t, tight = false) => { const R = tight && ROOM.tight ? ROOM.tight : ROOM, b = LINE.breaks(t), seg = []; let s = 0;
+  b.forEach(j => { seg.push(t.slice(s, j)); s = j + 1; }); seg.push(t.slice(s) + ' ▼');
+  return seg.reduce((a, x) => a + R.rows(x) * R.lead, 0) + (seg.length - 1) * R.sb; };
 /* a passage as pages of the same box. SJ-12: the box never grows; a passage taller than the room turns over, always at a sentence's end.
    Of the ways to cut it, the page turns are as few as possible, then no page holds more than three sentences where that can be had,
    then the pages are as even as they can be, then a cut falls where a script line starts. Only a single sentence taller than the whole
    room is broken at a word (none at the sizes the checks use; scripts/pages12.js reports any). The words are the script's */
 function mkPages(u, room = ROOM.h, lastRoom = room) {   /* lastRoom: the last page's room (on a phone a detour's choice stands under it) */
   if (u.silent) return []; const t = u.text; if (!ROOM.rows || pageH(t) <= lastRoom) return [{ s: 0, e: t.length, text: t }];
+  /* SJ-14: if the passage only slightly overflows one page, tighten letter size (~1 px) and spacing slightly for this passage only */
+  if (ROOM.tight && pageH(t, true) <= lastRoom - 2) return [{ s: 0, e: t.length, text: t, tight: true }];
   const br = LINE.breaks(t), st = [0, ...br.map(j => j + 1)], n = st.length, en = k => k < n - 1 ? br[k] : t.length, ls = new Set((u.lines || []).map(l => l.s));
   const page = (a, b) => ({ s: st[a], e: en(b - 1), text: t.slice(st[a], en(b - 1)) });
   /* the safe way: whole sentences while they fit, a word break only inside a sentence taller than the room */
@@ -965,8 +968,10 @@ function mkPages(u, room = ROOM.h, lastRoom = room) {   /* lastRoom: the last pa
    one within a row of the full height stays at the top. room: the height it may use (the plea's last page leaves its window room).
    Only a passage on one page is centred: the pages of a longer one all start at the top, so the first line does not jump as they turn
    (the fresh design review, SJ-12) */
-function centreLine(room = ROOM.h, one = true) { const w = $('lwrap'); if (!w) return; w.style.paddingTop = ''; if (!ROOM.rows || !room || !one) return; const free = room - $('line').offsetHeight;
-  if (free >= ROOM.lead) w.style.paddingTop = Math.floor(free / 2 * PERF.dpr) / PERF.dpr + 'px'; }
+function centreLine(room = ROOM.h, one = true) { const w = $('lwrap'), l = $('lines'), ln = $('line'); if (!w || !l || !ln) return; w.style.paddingTop = '';
+  if (!ROOM.rows || !room || !one) return;
+  const avail = l.clientHeight ? Math.min(room, l.clientHeight) : room, usedH = Math.max(ln.offsetHeight, ln.getBoundingClientRect().height), free = avail - usedH;
+  if (free > 2) w.style.paddingTop = Math.floor((free / 2) * PERF.dpr) / PERF.dpr + 'px'; }
 /* SJ-12 (look D): dots in place of “page 1/3”; they fill as the pages go, so the box does not announce how much is left. The name for a
    screen reader keeps the count. Under reduced motion they change without a transition (the stylesheet) */
 function setPager(n, i) { const p = $('pager'); if (!p) return; p.dataset.p = n > 1 ? `${i + 1}/${n}` : '';
@@ -994,15 +999,19 @@ function layoutBox() {
     /* larger letters: the next size up on the screen's pixel grid; where the grid has none within reach (a plain 100% screen), a third larger, off the grid */
     if (big) { const dp = PERF.dpr; let n = 0; for (let k = reg.n + 1; k <= reg.n + 3 && !n; k++) { const px = 11 * k / dp; if (px > reg.px * 1.14 && px <= reg.px * 1.5) n = k; }
       const px = n ? 11 * n / dp : Math.round(reg.px * 1.3); f = n ? LINE.leads({ px, n, rows, cols: Math.floor(wS / (px * 7 / 11) + .01) }) : { px, n, lead: Math.round(px * 1.6), lead0: Math.round(px * 1.42), sb: Math.round(px * .64), rows, cols: Math.floor(wS / (px * 7 / 11) + .01) }; }
-    FITTED = f; box.style.setProperty('--say-s', f.px + 'px'); box.style.setProperty('--say-lh', f.lead + 'px'); rowsOf = rowsMono(f.cols); Object.assign(ROOM, { h: rows * f.lead0, lead: f.lead, sb: f.sb }); }
+    FITTED = f; box.style.setProperty('--say-s', f.px + 'px'); box.style.setProperty('--say-lh', f.lead + 'px'); rowsOf = rowsMono(f.cols);
+    const tf = LINE.tightOf(f, wS); box.style.setProperty('--say-s-t', tf.px + 'px'); box.style.setProperty('--say-lh-t', tf.lead + 'px'); box.style.setProperty('--sb-t', tf.sb + 'px');
+    Object.assign(ROOM, { h: rows * f.lead0, lead: f.lead, sb: f.sb, tight: { lead: tf.lead, sb: tf.sb, rows: rowsMono(tf.cols) } }); }
   else { FITTED = null; const sz = PH ? (big ? 19 : 16) : (big ? 23 : 19), r = v => Math.round(v * PERF.dpr) / PERF.dpr; box.style.setProperty('--say-s', sz + 'px'); box.style.setProperty('--say-lh', r(sz * 1.6) + 'px'); const cs = getComputedStyle($('line')); rowsOf = rowsMeasured(`${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`, wS - 8);
-    Object.assign(ROOM, { h: rows * r(sz * (parseFloat(getComputedStyle(document.body).getPropertyValue('--say-l')) || 1.42)), lead: r(sz * 1.6), sb: r(sz * .64) }); }
+    const h0 = rows * r(sz * (parseFloat(getComputedStyle(document.body).getPropertyValue('--say-l')) || 1.42)), tsz = sz - 1, tld = r(tsz * 1.48), tsb = r(tld * .28);
+    box.style.setProperty('--say-s-t', tsz + 'px'); box.style.setProperty('--say-lh-t', tld + 'px'); box.style.setProperty('--sb-t', tsb + 'px');
+    Object.assign(ROOM, { h: h0, lead: r(sz * 1.6), sb: r(sz * .64), tight: { lead: tld, sb: tsb, rows: rowsMeasured(`${cs.fontWeight} ${tsz}px ${cs.fontFamily}`, wS - 8) } }); }
   ROOM.rows = rowsOf; box.style.setProperty('--room', ROOM.h + 'px'); box.style.setProperty('--sb', ROOM.sb + 'px');
   /* SJ-12: the room takes the height the box already has beside the portrait column. On a desktop the column on the left (portrait,
      place, case) is the taller one, so the passage had empty room under it (Elias: “often now a lot of unused space in the box”): the
      slack is measured (how much taller the room can be before the box grows) and given to the passage. The box does not change */
-  stampFit(); $('lines').style.minHeight = ''; if (!PH && box.offsetWidth) { const h1 = box.offsetHeight; box.style.setProperty('--room', ROOM.h + 400 + 'px'); const slack = 400 - (box.offsetHeight - h1);
-    if (slack > 0) ROOM.h += Math.floor(slack * PERF.dpr) / PERF.dpr; box.style.setProperty('--room', ROOM.h + 'px'); }
+  /* SJ-14: keep #box at the live baseline height (ROOM.h = rows * lead0); do not inflate ROOM.h from #dleft slack */
+  stampFit(); $('lines').style.minHeight = '';
   /* SJ-12: on a phone a detour's choice stands under the passage, inside the box; its height (each choice's own) is taken from the last
      page's room, so the box keeps its size there too */
   ROOM.ch = 0; UL.forEach(u => { u.chH = 0; }); if (PH) { const says = $('says'), keep = [choices.innerHTML, choices.hidden]; $('lines').style.minHeight = ''; choices.hidden = true; const h0 = says.offsetHeight;
@@ -1019,17 +1028,20 @@ function layoutBox() {
 }
 /* SJ-9 (reader 1): what the name plate gives up when the rail is full: first “Political Influencer”, then “CEO · Chairman”. Measured on
    layout and when a tray figure changes width, never while drawing */
-function railFit() { const r = $('rail'), sp = $('more').querySelector('span'); if (!r || !sp || PH) return; r.classList.remove('np1', 'np2'); if (sp.scrollWidth > sp.clientWidth + 1) { r.classList.add('np1'); if (sp.scrollWidth > sp.clientWidth + 1) r.classList.add('np2'); } }
+let lastRailW = -1;
+function railFit(force = false) { const r = $('rail'), sp = $('more').querySelector('span'); if (!r || !sp || PH) return;
+  const rw = r.clientWidth; if (!force && rw === lastRailW) return; lastRailW = rw;
+  r.classList.remove('np1', 'np2'); if (sp.scrollWidth > sp.clientWidth + 1) { r.classList.add('np1'); if (sp.scrollWidth > sp.clientWidth + 1) r.classList.add('np2'); } }
 /* SJ-12: the place stamp holds the height of its tallest place at every window (it used to below 900 px tall, where the stamp's lines,
    one to three, made the whole box 306 to 347 px tall at 1366 × 768 from passage to passage). A fixed height, so no place can push it */
 function stampFit() { const s = $('stamp'), b = $('st-b'), c = $('st-c'), a = $('st-a'); if (!s) return; s.style.minHeight = ''; s.style.height = ''; if (PH || !s.offsetWidth) return; const o = [a.textContent, b.textContent, c.textContent]; let h = 0;
   const seen = new Set(); Object.values(STAMP).forEach(t => { const k = t[1] + '|' + t[2] + '|' + t[3]; if (seen.has(k)) return; seen.add(k); a.textContent = t[1]; b.textContent = t[2] === 0 ? '50.6°N 15.5°W' : t[2] === 1 ? '89.9°N · looking down' : String(t[2]).replace(/ \(/g, '\u00a0('); c.textContent = String(t[3]).replace(/ \(/g, '\u00a0('); h = Math.max(h, s.offsetHeight); });
   a.textContent = o[0]; b.textContent = o[1]; c.textContent = o[2]; s.style.height = h + 'px';
   /* SJ-12: the licence card under it too: “Under review” wraps where “Licensed” does not (a narrow window), so it holds its taller state */
-  const cs = $('case'), lb = cs && cs.querySelector('#lic b'); if (lb) { const t = lb.textContent; cs.style.height = ''; let ch = 0; ['Licensed', 'Under review'].forEach(x => { lb.textContent = x; ch = Math.max(ch, cs.offsetHeight); }); lb.textContent = t; cs.style.height = ch + 'px'; } }
+  const cs = $('case'); if (cs) cs.style.height = ''; }
 function measureBox() { if (box.classList.contains('away')) { RECT.pn = null; return; } const bb = box.getBoundingClientRect();   /* SJ-6b: one device; nothing of it stands above its frame */
   RECT.pn = { left: bb.left - 10 - SHEET.wing(), right: bb.right + 10, top: bb.top - 10, boxTop: bb.top }; RECT.tray = $('tray').getBoundingClientRect(); dirty = true;
-  document.body.style.setProperty('--devh', Math.round(H - bb.top) + 'px'); SHEET.align(); railFit();
+  const dh = Math.round(H - bb.top); if (dh !== measureBox.dh) { measureBox.dh = dh; document.body.style.setProperty('--devh', dh + 'px'); } SHEET.align(); railFit();
   /* SJ-6c: the keynote's slide is scaled to the room above the device, so it is whole on a laptop (it was cut by the device at 1366 × 768) */
   { const k = $('keynote'), sl = k && k.querySelector('.kslide'); if (sl) { const h = sl.offsetHeight, top = parseFloat(getComputedStyle(k).paddingTop) || 74, room = bb.top - top - (PH ? 8 : H < 900 ? 46 : 64), ks = h ? clamp(room / h, H < 700 ? .5 : H < 820 ? .66 : .72, 1)   /* SJ-12: .5 below 700 px (was .55): the box now keeps one height there, the place stamp no longer shrinking it on the keynote */   /* SJ-9: 1536 × 864 at 150% had the slide 8 px under the device at the old floor */ : 1; k.style.setProperty('--ks', ks.toFixed(3)); k.style.setProperty('--kh', h + 'px'); } } }
 function measure() { TAGS.forEach(t => { t.w = t.el.offsetWidth; t.h = t.el.offsetHeight; }); netTags.concat(colTags).forEach(e => { e.__w = e.offsetWidth; }); RECT.netW = Math.max(240, ...netTags.map(e => e.__w)); measureBox(); RECT.ev = evOn ? evOn.el.getBoundingClientRect() : null; RECT.stampTop = $('stamp').getBoundingClientRect().top; RECT.noteH = NOTE_NET.offsetHeight; RECT.noteW = NOTE_NET.offsetWidth; dirty = true; }
@@ -1042,8 +1054,9 @@ function showPage(whole) {
   choices.hidden = true; choices.innerHTML = '';
   if (u.choice && PG === u.pages.length - 1) { const c = u.choice; choices.innerHTML = `<button type="button" id="ch-ask">${esc(tx(c.ask))} <em>Detour · ${esc(c.mins)}</em></button><button type="button" id="ch-go">${esc(tx(c.go))}</button>`;
     $('ch-ask').addEventListener('click', e => { e.stopPropagation(); openDetour(); }); $('ch-go').addEventListener('click', e => { e.stopPropagation(); onward(); }); }
+  $('lines').classList.toggle('tight', !!pg.tight);
   LINE.show(pg.text, { id: shownKey, whole: whole || !typed, flare: ST.tin === 'glow', fade: !typed && !ST.rm && !whole, cps: CPS(), breath: ST.pace === 'brisk' ? 0 : 1, parts, dfn, sb: true, fig: LINE.figs(pg.text) });
-  { const rm = u.chH && PG === u.pages.length - 1 && pageH(pg.text) <= ROOM.h - u.chH ? ROOM.h - u.chH : ROOM.h; $('lines').style.minHeight = rm < ROOM.h ? rm + 'px' : ''; centreLine(rm, u.pages.length === 1); }
+  { const rm = u.chH && PG === u.pages.length - 1 && pageH(pg.text, !!pg.tight) <= ROOM.h - u.chH ? ROOM.h - u.chH : ROOM.h; $('lines').style.minHeight = rm < ROOM.h ? rm + 'px' : ''; centreLine(rm, u.pages.length === 1); }
   if (PAUSED) LINE.pause();   /* SJ-9: a pause pressed during the change-over holds the next line too (it started typing behind the pause) */
   setPager(u.pages.length, PG);
   /* SJ-6b: under reduced motion a passage stands whole at once, but an interlude still goes on by itself after its reading time; before,
@@ -1263,7 +1276,7 @@ function hudSync(ps, now) {
   /* the tray: a figure rolls up as its words are typed; coins fly to or from it (57-coins.js) */
   [['in', TRAY_IN, 'ro-in', 'usd-in'], ['out', TRAY_OUT, 'ro-out', 'usd-out']].forEach(([k, L, ro, el]) => { const tgt = Math.max(0, trayNow(L) - (COINPEND[k] || 0)), V = k + 'V', F = k + 'From', T = k + 'To', TT = k + 'T', SS = k + 'S';
     if (tgt !== hud[T]) { hud[F] = hud[V]; hud[T] = tgt; hud[TT] = now; if (tgt > 0) flash($(ro), 'bump'); }
-    const kk = ST.rm ? 1 : easeOut((now - hud[TT]) / 900), v = lerp(hud[F], hud[T], kk); if (v !== hud[V] || hud[SS] == null) { hud[V] = v; const txt = v <= 0 ? '$0' : bn(v); if (txt !== hud[SS]) { if ((hud[SS] || '').length !== txt.length) requestAnimationFrame(railFit); hud[SS] = txt; $(el).textContent = txt; $(ro).style.setProperty('--fill', clamp(v / J.rent.tot).toFixed(3)); } segSet($(ro).querySelector('.gz'), v / J.rent.tot); $(ro).classList.toggle('zero', v <= 0); } });
+    const kk = ST.rm ? 1 : easeOut((now - hud[TT]) / 900), v = lerp(hud[F], hud[T], kk); if (v !== hud[V] || hud[SS] == null) { hud[V] = v; const txt = v <= 0 ? '$0' : bn(v); if (txt !== hud[SS]) { if ((hud[SS] || '').length !== txt.length) requestAnimationFrame(() => railFit(true)); hud[SS] = txt; $(el).textContent = txt; $(ro).style.setProperty('--fill', clamp(v / J.rent.tot).toFixed(3)); } segSet($(ro).querySelector('.gz'), v / J.rent.tot); $(ro).classList.toggle('zero', v <= 0); } });
   /* WHO: a title is earned by reaching its place; the bar is the real way to the next one */
   const LL2 = LV(); const lv = lvOf(LL2);   /* SJ-8 (T3): the highest title earned where it was seen */
   if (lv !== hud.lv) { const up = hud.lv >= 0 && lv > hud.lv; hud.lv = lv; const nG = LL2.filter(l => got(l[1])).length;
@@ -1292,11 +1305,9 @@ document.querySelectorAll('#tray .gz').forEach(e => segs(e, 8));
    line the style sheets use). On a wider window nothing moves. Also: --boxh, the box's own height, read when it changes, for the one thing that
    stands just above it (the coffee link at the end of the story, outside Max's box). */
 (() => {
-  const mq = matchMedia('(max-width:640px)'), chips = $('chips'), foot = $('foot'), top = $('top'), box = $('box');
-  const place = () => { if (mq.matches) { if (chips.parentNode !== top) top.appendChild(chips); } else if (chips.parentNode !== foot) foot.appendChild(chips); };
+  const mq = matchMedia('(max-width:640px)'), chips = $('chips'), foot = $('foot'), top = $('top');
+  const place = () => { if (mq.matches) { if (chips.parentNode !== top) top.appendChild(chips); document.body.classList.add('sheetfold'); } else if (chips.parentNode !== foot) foot.appendChild(chips); };
   place(); (mq.addEventListener ? mq.addEventListener('change', place) : mq.addListener(place));
-  const root = document.documentElement; let last = -1;
-  new ResizeObserver(() => { const h = Math.round(box.getBoundingClientRect().height); if (h !== last) { last = h; root.style.setProperty('--boxh', h + 'px'); } }).observe(box);
 })();
 /* ===== 46-max.js ===== */
 /* ---------- SJ-7 (A4) · MAX MOVES. Elias's Gemini redraw cut into layers (scripts/max-rig.py → img/max-rig.png, data/max-rig.json):
@@ -1410,16 +1421,20 @@ const DEV = (() => {
   const toast = document.createElement('div'); toast.id = 'toast'; toast.className = 'px'; toast.setAttribute('role', 'status'); dl.appendChild(toast);
   const susp = document.createElement('div'); susp.id = 'susp'; susp.setAttribute('aria-hidden', 'true'); susp.innerHTML = '<b class="px">Service suspended</b><small class="px">licence under review</small>'; $('says').appendChild(susp);
   const sup = document.createElement('p'); sup.id = 'support'; $('bar').insertBefore(sup, $('keys'));
-  let lv = -1, stp = 0, kr = 0, toastT = 0, suspT = 0, wasDark = false, supKey = '';
+  let lv = -1, stp = 0, kr = 0, prevKP = 0, toastT = 0, suspT = 0, wasDark = false, wasAmber = false, supKey = '';
   const show = (html, cls) => { try { RWD.logged(html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()); } catch (e) { /* not yet */ } toast.innerHTML = html; toast.className = 'px on ' + (cls || ''); toastT = CLK + 2600; if (!ST.rm) flash(toast, 'pop'); };
   /* the switch-off scenes: the court (from the moment the account goes dark) and the tap */
   const amber = () => started && (btw('6b.dark', 'I3') || btw('30.tap', 'I11'));
   return {
     amber,
-    tick() { if (!started) return; if (KR < kr) kr = KR;   /* a new reading starts from nothing */ const ahead = KR > kr + 1e-6, fwd = ahead && !INSTANT;   /* under reduced motion every line arrives whole (INSTANT), so the joke reads “ahead” there */ kr = Math.max(kr, KR);
-      $('lic').classList.toggle('amber', amber()); $('lic').querySelector('b').textContent = amber() ? 'Under review' : 'Licensed';
+    tick() { if (!started) return; if (KR < kr) kr = KR;   /* a new reading starts from nothing */
+      const ahead = KR > kr + 1e-6, fwd = ahead && !INSTANT, kpFwd = KP > prevKP + 1e-6 && !viaBack;
+      kr = Math.max(kr, KR); prevKP = KP;
+      /* SJ-14: keep the lamp turning amber, keep the word “Licensed”, and only touch the DOM when the state changes */
+      const am = amber(); if (am !== wasAmber) { wasAmber = am; $('lic').classList.toggle('amber', am); }
       /* SERVICE SUSPENDED: one second, as the court's account goes dark */
-      const dark = on('6b.dark') && !on('I3'); if (dark && !wasDark && (fwd || GAG.armed || (ST.rm && ahead))) { if (!GAG.done || GAG.armed) GAG.play(); else { suspT = CLK + 1000; susp.classList.add('on'); if (!ST.rm) flash(susp, 'flick'); } } wasDark = dark;
+      const dark = on('6b.dark') && !on('I3');
+      if (dark && !wasDark && ((kpFwd && !INSTANT) || GAG.armed || (ST.rm && kpFwd))) { if (!GAG.done || GAG.armed) GAG.play(); else { suspT = CLK + 1000; susp.classList.add('on'); if (!ST.rm) flash(susp, 'flick'); } } wasDark = dark;
       if (suspT && CLK > suspT) { suspT = 0; susp.classList.remove('on'); }
       /* achievements and the quest log, only when the story moves forward (not on Back or a jump) */
       /* SJ-8 (T3): titles are earned where they are seen (earnTick); a new one toasts when reading forward */
@@ -1558,7 +1573,7 @@ const SHEET = (() => {
      and it has the guide say the plea (49g-plea.js) rather than leaving the page */
   const cap = pop => `<button type="button" class="cap supnow"${pop ? '' : ' id="sh-cof"'} data-sup="sheet"><b>Support this map</b></button>`;
   const html = pop => `<h6><span>Gathered</span><em><b class="px" data-t>0</b> pts</em></h6><ul>${defs().map(row).join('')}</ul>${cap(pop)}`;
-  let built = '', sig = '', fold = false, WG = 0;
+  let built = '', sig = '', fold = false, WG = 0, lastShH = -1;
   const was = {};
   const paint = root => { let tot = 0; const out = [];
     root.querySelectorAll('li[data-g]').forEach(li => { const d = defs().find(x => x.id === li.dataset.g); if (!d) return; const [n, m] = val(d); tot += n; out.push(n);
@@ -1584,7 +1599,7 @@ const SHEET = (() => {
     /* where the sheet stands: beside the device when the window has room (the device and the sheet centred as one, the device narrowed by
        at most 14%), folded into the chip otherwise. Called from layoutBox(), never while drawing */
     /* the sheet's top meets the Arrived stamp's top (both readers): measured with the device, never while drawing */
-    align() { if (fold) return; const st = $('stamp').getBoundingClientRect(), bb = box.getBoundingClientRect(); if (st.height) document.body.style.setProperty('--sheet-h', Math.round(bb.bottom - st.top + 1) + 'px'); },
+    align() { if (fold) return; const st = $('stamp').getBoundingClientRect(), bb = box.getBoundingClientRect(); const sh = st.height ? Math.round(bb.bottom - st.top + 1) : 0; if (sh && sh !== lastShH) { lastShH = sh; document.body.style.setProperty('--sheet-h', sh + 'px'); } },
     place() { const B = document.body.style; B.setProperty('--wing', '0px'); if (PH) { fold = true; WG = 0; document.body.classList.add('sheetfold'); return 0; }
       const nat = box.offsetWidth, wg = nat >= 1100 ? 156 : 142, avail = W - 44 - wg; fold = avail < nat * .86; WG = fold ? 0 : wg; document.body.classList.toggle('sheetfold', fold);
       B.setProperty('--wing', WG + 'px'); return WG; },
@@ -1617,7 +1632,7 @@ const TMETER = (() => {
       if (prev && prev.length === g.length) g.forEach((v, i) => { if (v && !prev[i]) { newest = i; if (!ST.rm && !INSTANT && started) { pend = i; clearTimeout(pendT); pendT = setTimeout(() => TMETER.reveal(), 1600); } } }); prev = g; try { localStorage.setItem('sj-newest', String(newest)); } catch (e) { /* none */ }
       /* SJ-9, after reader 2 (G16): a segment just earned stays dark, and the count unchanged, until the level-up's fourth beat lights it */
       [...m.children].forEach((c, i) => { const cls = g[i] ? (i === pend ? 'pending' : fresh && i === newest ? 'on new' : 'on') : ''; if (c.className !== cls) c.className = cls; });
-      const shown = g.filter((v, i) => v && i !== pend).length; $('more-n').textContent = `${shown}/${L.length}`;
+      const shown = g.filter((v, i) => v && i !== pend).length; $('more-n').textContent = `${shown}/${L.length} titles`;
       $('more').classList.toggle('fresh', !!fresh);
       $('more').setAttribute('aria-label', `Max Moat’s titles: ${g.filter(Boolean).length} of ${L.length} earned${fresh ? ', a new one' : ''}. Open the list`); },
     /* the level-up's fourth beat: the newest segment lights */
@@ -1676,7 +1691,7 @@ const GAG = (() => {
   const at = (ms, f) => T.push(setTimeout(f, ms));
   const clear = () => { T.forEach(clearTimeout); T = []; };
   const stage = s => { phase = s; ov.className = s ? s.split(' ').map(x => 'g-' + x).join(' ') : ''; };   /* prefixed: a bare “note” class is styled elsewhere on the page */
-  const block = e => { if (!on) return; e.preventDefault(); e.stopPropagation(); if (phase === 'note' || phase === 'off') wake(); };
+  const block = e => { if (!on) return; e.preventDefault(); e.stopPropagation(); if (phase.startsWith('note')) wake(); };
   function wake() { clear(); const rm = ST.rm;
     st.textContent = 'Connection restored'; dots.textContent = '';
     if (rm) { ov.hidden = true; after(0); return; }
@@ -2093,8 +2108,10 @@ const IDEA = (() => { const el = $('idea'), u = STORY.units.find(q => q.u === 'I
 /* the record: the site's own dated lines under a scene (never the guide's voice) */
 const RECS = {}; STORY.units.forEach(u => { const L = (u.site || []).filter(s => !/^(O\.|T\d)/.test(s.id)); if (L.length) RECS[u.u] = L.map(s => tx(s.text)); });
 RECS.I11 = STORY.units.find(q => q.u === 'I11').site.map(s => tx(s.text));   /* on a phone the triangle's two lines stand under the globe, not over it */
-let qOn = '', hagAll = null, recOn = '', lsSig = '', wallsTo = 0, ordWas = false;
+const PAX_NO_US = FX.pax.map(p => p.iso).filter(k => k && k !== 'USA');
+let qOn = '', hagAll = null, recOn = '', lsSig = '', wallsTo = 0, ordWas = false, hiSig = '', sceneCue = -1;
 function sceneSync(now) {
+  const cueChanged = CUEI !== sceneCue; sceneCue = CUEI;
   HAV.set(!btw('7.msft', 'I4.thread') ? 0 : on('8.cay') ? 3 : on('7b.shift') ? 2 : 1);
   LONP.set(btw('9b.web', 'I5')); SELLP.set(btw('20.four', '20b.home'));
   /* the signatories light gold: fully at the pull-back (I9), and once before, when the club is first mentioned (scene 10) */
@@ -2111,7 +2128,7 @@ function sceneSync(now) {
   { const e = false && on('31$') && U >= UL.length - 1;   /* SJ-7: the build now runs to the end; the “end of this build” note is retired */ if (e !== BNOTE.classList.contains('on')) BNOTE.classList.toggle('on', e); }
   /* SJ-6c · the key for the Ukraine stretch (Elias: Ukraine “in another shade of blue” and “add it to the key”): one row for each colour on
      the map, each arriving at the cue that brings its colour; desk only (on a phone the labels name everything) */
-  MKEY.set(PH || !started ? 0 : btw('I1.nato', 'I2b.back') ? 1 + on('I1.front') + on('I1.east') + on('I2.us') + on('I2.china') : 0, btw('I1.front', 'I2.out'));
+  MKEY.set(PH || !started ? 0 : btw('I1.nato', 'I2b.back') ? 5 : 0, btw('I1.front', 'I2.out'));
   /* the land's lights */
   wallsTo = btw('2.eu', 'I1.nato') ? (on('2b.walls') ? NEUR : on('2.q') ? Math.ceil(NEUR * .5) : 0) : 0;   /* SJ-6b: Seigniora has no question chip (2.q), so her walls light at “The feudal lord” alone */
   if (LS.walls !== wallsTo) { LS.walls = ST.rm || INSTANT || wallsTo === 0 ? wallsTo : Math.min(wallsTo, LS.walls + 1); dirty = true; }
@@ -2119,16 +2136,17 @@ function sceneSync(now) {
   LS.nato = btw('I1.nato', 'I2b.back') ? ((btw('I2.nato2', 'I2b.back') ? ramp('I2.nato2', 1400) : ramp('I1.nato', 1600)) < 1 ? 2 : 1) : 0; LS.east = btw('I1.east', 'I2b.back') ? (on('I2.china') ? 2 : 1) : 0;
   LS.us = +(btw('0d.us', '2') || btw('I2.us', 'I2b.back') || btw('10b.wash', 'I6') || btw('25.deal', 'I9.w1')); LS.allies = +btw('1.allies', '2b.walls'); LS.ukr = +btw('I1.front', 'I2b.back'); LS.waico = +btw('10b.waico', 'I6'); LS.four = +btw('20.four', '21');
   /* SJ-7 (R3): the countries steps 05 to 10 light */
-  { const h = {}, put = (ks, c) => ks.forEach(k => { h[k] = c; }), G = SS.C, P0 = FX.pax.map(p => p.iso).filter(Boolean);
+  if (cueChanged) { const h = {}, put = (ks, c) => ks.forEach(k => { h[k] = c; }), G = SS.C;
     if (btw('32.svr', '34')) put(['TWN'], G.chips); if (btw('32b.mex', '34')) put(['MEX'], G.chips);
-    if (btw('33.bloc', '34')) put(P0.filter(k => k !== 'USA'), G.gold); if (btw('33.twn', '34')) { put(['TWN'], G.ice); h.faint = 1; } if (btw('33b.mid', '34')) put(['MEX', 'THA'], G.ice);
+    if (btw('33.bloc', '34')) put(PAX_NO_US, G.gold); if (btw('33.twn', '34')) { put(['TWN'], G.ice); h.faint = 1; } if (btw('33b.mid', '34')) put(['MEX', 'THA'], G.ice);
     if (btw('34.boom', '35')) put(['TWN', 'KOR'], G.capex); if (btw('35.tall', '36b')) put(['CHN'], G.capex); if (btw('35.ger', '36b')) put(['DEU', 'JPN'], G.capex); if (btw('35.usd', '36b')) put(['USA'], G.rent);
     if (btw('36b.arrows', 'I12')) put(['CHN', 'TWN', 'KOR', 'DEU', 'JPN'], G.capex); if (btw('38b.ru', '39')) put(['RUS'], G.east); if (btw('40.dub', 'I13')) put(['IRL'], G.gold); if (btw('40.lux', 'I13')) put(['LUX'], G.gold);
     if (btw('45.us', 'I14')) put(['USA'], G.gold); if (btw('52.state', '53$')) { put(['USA'], G.gold); put(['NLD', 'JPN', 'KOR', 'TWN', 'DEU'], G.ice); }
-    const k = Object.keys(h).length ? h : null; if (JSON.stringify(k) !== JSON.stringify(LS.hi)) { LS.hi = k; dirty = true; } LS.waico = LS.waico || +btw('33b.waico', '34'); }
+    const k = Object.keys(h).length ? h : null, hs = k ? JSON.stringify(k) : ''; if (hs !== hiSig) { hiSig = hs; LS.hi = k; dirty = true; } }
+  LS.waico = LS.waico || +btw('33b.waico', '34');
   r3Sync();   /* SJ-7 (R3): the figure panel */
   focus = !started ? 'rent' : on('32') ? '' : on('I11.above') ? 'sides' : on('28') ? 'chips' : on('I8') ? 'tools' : on('17') ? 'capex' : on('I2b.back') ? 'rent' : '';
-  const sg = [LS.ukr, LS.walls, LS.nato, LS.east, LS.us, LS.waico, LS.four, LS.allies, paxN, focus, JSON.stringify(LS.hi)].join(); if (sg !== lsSig) { lsSig = sg; if (!roles) repaintLand(); }
+  const sg = [LS.ukr, LS.walls, LS.nato, LS.east, LS.us, LS.waico, LS.four, LS.allies, paxN, focus, hiSig].join(); if (sg !== lsSig) { lsSig = sg; if (!roles) repaintLand(); }
   /* the distance counts up while the machine flies */
   { const e = $('kmn'); if (e) { const v = PS && PS.s.id === 't8' && PS.u < .995 ? `about ${(Math.round(KM * clamp(PS.u) / 100) * 100).toLocaleString('en-GB')} km` : `about ${KM.toLocaleString('en-GB')} km`; if (e.textContent !== v) e.textContent = v; } }
 }
@@ -2401,7 +2419,8 @@ function fillStart() { const s = STORY.start, more = tx(s.more), cut = more.inde
     <p class="sfoot">${esc(tx(s.foot))}</p>
     <p class="sbuilt">Built by one person: about ${COUNTS.hours} hours in the ${COUNTS.days} days to ${COUNTS.to}.${ONSITE ? ' Visits are counted without cookies, to see how many readers begin the story, how far they get, and whether they support or share the map.' : ''}</p>
     <p class="sback"><a class="sbk1 cta6b cta6-th" data-an="start-thesis" href="${COUNTS.thesis}" title="A preliminary version of the thesis. The full thesis is coming soon." target="_blank" rel="noopener">${SSL}<span>Read the preliminary thesis</span></a><a class="sbk2 cta6b cta-cup" data-an="start-bmc" href="${BMC}" target="_blank" rel="noopener"><span class="cup" aria-hidden="true">☕</span><span>Buy me a coffee</span></a></p>
-    <p class="slinks"><a href="${FX.links.mistake}" target="_blank" rel="noopener">Spotted a mistake? Tell me</a></p>`;
+    <p class="slinks"><a href="${FX.links.mistake}" target="_blank" rel="noopener">Spotted a mistake? Tell me</a></p>
+    <p class="srights">© 2026 Elias Rutten. To reuse any part of this, ask Elias first: <a href="https://eliasrutten.com/#contact" target="_blank" rel="noopener">eliasrutten.com/#contact</a>.</p>`;
   /* the scroll room's foot fades while there is more below */
   { const sc = START.querySelector('.sscroll'), mk = () => sc.classList.toggle('more', sc.scrollHeight - sc.scrollTop - sc.clientHeight > 2); sc.addEventListener('scroll', mk, { passive: true }); START.querySelectorAll('.smore').forEach(d => d.addEventListener('toggle', () => requestAnimationFrame(mk))); addEventListener('resize', mk); requestAnimationFrame(mk); }
   /* an opened collapsible is brought into view inside the window's scroll room */
@@ -2423,8 +2442,8 @@ function toStart() { PLEA.drop(); started = false; START.inert = false; PAUSED =
   flyTo(0, ST.rm ? 0 : 1400, ease); box.classList.add('away'); dirty = true; barKey = ''; }
 /* SJ-11b (Elias, 3 Dec): the top bar's “Start screen” key. It wipes the reader's place (toStart sets the story back to its first scene), so the first press asks, the second within four seconds goes; one press never loses a visit */
 { const b = $('tostart'), sp = b.querySelector('span'); let armed = 0;
-  const disarm = () => { armed = 0; clearTimeout(disarm.t); b.classList.remove('arm'); sp.textContent = 'Start screen'; b.setAttribute('aria-label', 'Back to the start screen'); };
-  b.addEventListener('click', e => { e.stopPropagation(); b.blur(); if (armed) { disarm(); toStart(); return; } armed = 1; b.classList.add('arm'); sp.textContent = 'Sure? Your place is lost'; b.setAttribute('aria-label', 'Press again to go back to the start screen; your place in the story is lost'); disarm.t = setTimeout(disarm, 4000); });
+  const disarm = () => { armed = 0; clearTimeout(disarm.t); b.classList.remove('arm'); document.body.classList.remove('tostart-arm'); sp.textContent = 'Start screen'; b.setAttribute('aria-label', 'Back to the start screen'); };
+  b.addEventListener('click', e => { e.stopPropagation(); b.blur(); if (armed) { disarm(); toStart(); return; } armed = 1; b.classList.add('arm'); document.body.classList.add('tostart-arm'); sp.textContent = 'Sure? Your place is lost'; b.setAttribute('aria-label', 'Press again to go back to the start screen; your place in the story is lost'); disarm.t = setTimeout(disarm, 4000); });
   window.__tostart = () => b.click(); }
 
 /* SJ-8 (T3): the start screen's tip can be dismissed, and stays dismissed */

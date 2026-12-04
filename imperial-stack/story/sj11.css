@@ -152,11 +152,13 @@ body:not(.prestart) #tostart{display:inline-flex}
    each (.sb), figures in gold (the story's one glow), a short passage in the middle of the room, dots in place of “page 1/3”.
    The room keeps the old height (--room: the old rows at the old spacing), so the box is the same size on every passage ---------- */
 #lines{min-height:var(--room,calc(var(--say-lh,calc(var(--say-s)*var(--say-l)))*var(--rows,6)))}
+#lines.tight{--say-s:var(--say-s-t);--say-lh:var(--say-lh-t);--sb:var(--sb-t)}
 #line .sb{display:block;height:var(--sb,14px)}
-#line .c.g{color:var(--gold);text-shadow:0 0 calc(9px*var(--glow)) color-mix(in srgb,var(--gold) 38%,transparent)}
-#line .ln.past .c.g{color:color-mix(in srgb,var(--gold) 72%,var(--ink3))}
+#line .c.g{color:var(--gold)}
+#line.whole .c.g{text-shadow:0 0 calc(7px*var(--glow)) rgba(255,210,122,.32)}
+#line .ln.past .c.g{color:rgba(255,210,122,.74)}
 /* the ▼ that says the passage is whole is laid out always and only shown then, so the lines never move when it appears */
-#line::after{content:"▼";display:inline-block;margin-left:.45em;font-size:.62em;vertical-align:.12em;color:#ffd27a;text-shadow:0 0 6px rgba(255,210,122,.6);visibility:hidden}
+#line::after{content:"▼";display:inline-block;margin-left:.45em;font-size:.62em;line-height:0;vertical-align:.08em;color:#ffd27a;text-shadow:0 0 6px rgba(255,210,122,.6);visibility:hidden}
 #line.whole::after{visibility:visible}
 #pager{display:inline-flex;align-items:center;gap:5px;padding:4px 6px;border:0;background:none}
 #pager::before{content:none!important}
@@ -178,13 +180,19 @@ body:not(.rm) #pager i{transition:background .3s var(--ez),box-shadow .3s var(--
        the start screen's foot and, outside Max's box, just above it once the story has ended.
    ============================================================================================================================ */
 .bmc-mini, #auto .asw, #auto .ap { display: none; }
+#more-n { white-space: nowrap; }
+.srights { margin: 4px 0 0; font: 400 11px/1.4 var(--txt); color: var(--ink3, #6b7d8b); text-align: center; }
+.srights a { color: var(--ink2, #8295a3); text-decoration: underline; text-underline-offset: 2px; }
+.srights a:hover { color: var(--ink, #e4ecf3); }
 @media (max-width: 640px) {
   /* (a) the top bar */
-  #top #chips { pointer-events: auto; margin-left: auto; flex: none; gap: 6px !important; }
-  #top #chips .ro.q { height: 32px; padding: 0 10px 0 9px; gap: 6px; }
+  body:not(.prestart) #top #chips { display: inline-flex !important; align-items: center; pointer-events: auto; margin-left: auto; flex: 0 0 auto; gap: 6px !important; opacity: 1; }
+  body:not(.prestart) #top #ro-jets, body:not(.prestart) #top #ro-sheet { display: inline-flex !important; align-items: center; opacity: 1; }
+  body:not(.prestart) #top #ro-route, body:not(.prestart) #top #ro-dos { display: none !important; }
+  #top #chips .ro.q { height: 32px; padding: 0 9px 0 8px; gap: 5px; }
   #top #chips .ro.q:not([aria-expanded="true"]) { background: rgba(8, 16, 30, .72) !important; }
-  body.prestart #top #chips { display: none; }
-  body:has(#tostart.arm) #top #chips { visibility: hidden; }   /* the Start key's “Sure? Your place is lost” takes the room for its four seconds */
+  body.prestart #top #chips { display: none !important; }
+  body.tostart-arm #top #chips { visibility: hidden !important; }   /* the Start key's “Sure? Your place is lost” takes the room for its four seconds */
   /* (b) the Auto key: a switch and its name, no play circle */
   #ctl #auto { gap: 7px; padding: 0 11px 0 10px; min-width: 0; margin-right: 6px; }
   #ctl #auto { position: relative; }
@@ -203,3 +211,78 @@ body:not(.rm) #pager i{transition:background .3s var(--ez),box-shadow .3s var(--
   .bmc-mini:focus-visible { outline: 2px solid #ffb547; outline-offset: 2px; }
   #start .slinks { align-items: center; }
 }
+
+@media (max-width: 380px) {
+  #top #chips { gap: 4px !important; }
+  #top #chips .ro.q { height: 30px; padding: 0 7px 0 6px; gap: 4px; }
+}
+
+/* SJ-14 · Map labels & key polish (1A pin ping + 3D unfold, 2A restrained quirky held-off barrier check,
+   3A gold foil crest stamp synced with title counter, 4B whole-card key fade, 5A 180 ms quiet tuck exit, 6A dark-glass cards) */
+#tags .tag { transition: opacity .18s cubic-bezier(.2,.8,.2,1); }
+#tags .tag .p {
+  position: relative;
+  border-radius: var(--rm, 12px);
+  background: linear-gradient(180deg, rgba(11, 21, 36, .89), rgba(6, 11, 19, .94));
+  box-shadow: inset 0 1px 0 rgba(190, 224, 255, .08), inset 0 0 0 var(--s1, 1px) color-mix(in srgb, var(--c, #8ccaff) 38%, rgba(150, 190, 235, .16)), 0 8px 22px -6px rgba(0, 0, 0, .68);
+  transform-origin: 0% 50%;
+  transform: translateY(3px) scale(.985);
+  transition: transform .18s cubic-bezier(.2,.8,.2,1), box-shadow .25s var(--ez);
+}
+#tags .tag.on .p { transform: none; animation: tag-unfold .34s .06s cubic-bezier(.2,.8,.2,1) both; }
+#tags .tag.on .dot { animation: tag-dot .28s cubic-bezier(.2,.8,.2,1) both; }
+#tags .tag.on .dot::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1.5px solid var(--c, #8ccaff);
+  pointer-events: none;
+  animation: tag-ping .44s cubic-bezier(.2,.8,.2,1) both;
+}
+#tags .tag.held .p {
+  overflow: hidden;
+  padding-left: 13px;
+  box-shadow: inset 0 1px 0 rgba(255, 196, 168, .09), inset 0 0 0 var(--s1, 1px) rgba(255, 143, 94, .44), 0 8px 22px -6px rgba(0, 0, 0, .68);
+}
+#tags .tag.held .p::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0; bottom: 0; width: 5px;
+  background: repeating-linear-gradient(-45deg, rgba(255, 143, 94, .75) 0 2px, rgba(255, 143, 94, .18) 2px 4px);
+  border-right: 1px solid rgba(255, 143, 94, .55);
+}
+#tags .tag.held.on .p { animation: tag-held .38s cubic-bezier(.2,.8,.2,1) both; }
+#tags .tag.title-tag .p {
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(26, 21, 11, .93), rgba(10, 13, 20, .95));
+  box-shadow: inset 0 1px 0 rgba(255, 226, 160, .2), inset 0 0 0 var(--s1, 1px) rgba(255, 210, 122, .65), 0 0 22px -6px rgba(255, 210, 122, .48), 0 10px 24px -6px rgba(0, 0, 0, .72);
+}
+#tags .tag.title-tag .crest { display: inline-block; vertical-align: -2px; margin-right: 5px; color: var(--gold, #ffd27a); }
+#tags .tag.title-tag.on .p { animation: tag-title .42s cubic-bezier(.2,.8,.2,1) both; }
+#tags .tag.title-tag.on .p::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 20%, rgba(255, 232, 170, .28) 50%, transparent 80%);
+  animation: tag-sheen .62s .16s cubic-bezier(.2,.8,.2,1) both;
+}
+#mkey {
+  border-radius: var(--rm, 12px);
+  background: linear-gradient(180deg, rgba(11, 21, 36, .89), rgba(6, 11, 19, .94));
+  box-shadow: inset 0 1px 0 rgba(190, 224, 255, .08), inset 0 0 0 var(--s1, 1px) rgba(150, 190, 235, .18), 0 10px 26px -8px rgba(0, 0, 0, .68);
+  transition: opacity .24s cubic-bezier(.2,.8,.2,1), transform .24s cubic-bezier(.2,.8,.2,1);
+}
+#mkey:not(.on) { transform: translateY(4px); }
+#mkey li.in { transition: none; animation: none; }
+
+@keyframes tag-dot { 0% { opacity: 0; transform: scale(.35); } 55% { opacity: 1; transform: scale(1.3); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes tag-ping { 0% { opacity: .85; transform: scale(.6); } 100% { opacity: 0; transform: scale(2.4); } }
+@keyframes tag-unfold { 0% { opacity: 0; transform: perspective(500px) rotateX(-14deg) translateY(5px) scale(.96); } 72% { opacity: 1; transform: perspective(500px) rotateX(2deg) translateY(-1px) scale(1.005); } 100% { opacity: 1; transform: none; } }
+@keyframes tag-held { 0% { opacity: 0; transform: translateX(10px) scale(.97); } 62% { opacity: 1; transform: translateX(-2.5px) scale(1); } 82% { transform: translateX(1px); } 100% { opacity: 1; transform: none; } }
+@keyframes tag-title { 0% { opacity: 0; transform: translateY(-5px) scale(1.045); } 60% { opacity: 1; transform: translateY(1px) scale(.996); } 100% { opacity: 1; transform: none; } }
+@keyframes tag-sheen { 0% { opacity: 0; transform: translateX(-110%); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateX(110%); } }
+
+body.rm #tags .tag, body.rm #tags .tag .p, body.rm #tags .tag .dot, body.rm #tags .tag .dot::after, body.rm #tags .tag .p::after, body.rm #mkey { animation: none !important; transform: none !important; transition: opacity .15s linear !important; }
+@media (prefers-reduced-motion: reduce) { #tags .tag, #tags .tag .p, #tags .tag .dot, #tags .tag .dot::after, #tags .tag .p::after, #mkey { animation: none !important; transform: none !important; transition: opacity .15s linear !important; } }
