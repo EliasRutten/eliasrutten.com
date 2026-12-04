@@ -2401,7 +2401,7 @@ function fillStart() { const s = STORY.start, more = tx(s.more), cut = more.inde
     <p class="sfoot">${esc(tx(s.foot))}</p>
     <p class="sbuilt">Built by one person: about ${COUNTS.hours} hours in the ${COUNTS.days} days to ${COUNTS.to}.${ONSITE ? ' Visits are counted without cookies, to see how many readers begin the story, how far they get, and whether they support or share the map.' : ''}</p>
     <p class="sback"><a class="sbk1 cta6b cta6-th" data-an="start-thesis" href="${COUNTS.thesis}" title="A preliminary version of the thesis. The full thesis is coming soon." target="_blank" rel="noopener">${SSL}<span>Read the preliminary thesis</span></a><a class="sbk2 cta6b cta-cup" data-an="start-bmc" href="${BMC}" target="_blank" rel="noopener"><span class="cup" aria-hidden="true">☕</span><span>Buy me a coffee</span></a></p>
-    <p class="slinks"><a href="${FX.links.mistake}" target="_blank" rel="noopener">Spotted a mistake? Tell me</a><a class="bmc-mini sfbmc" data-an="start-bmc" href="${BMC}" target="_blank" rel="noopener" aria-label="Buy me a coffee (opens Buy Me a Coffee in a new tab)"><span class="cup" aria-hidden="true">☕</span><span>Buy me a coffee</span></a></p>`;   /* SJ-13 (c): the small, quiet one, on phones */
+    <p class="slinks"><a href="${FX.links.mistake}" target="_blank" rel="noopener">Spotted a mistake? Tell me</a></p>`;
   /* the scroll room's foot fades while there is more below */
   { const sc = START.querySelector('.sscroll'), mk = () => sc.classList.toggle('more', sc.scrollHeight - sc.scrollTop - sc.clientHeight > 2); sc.addEventListener('scroll', mk, { passive: true }); START.querySelectorAll('.smore').forEach(d => d.addEventListener('toggle', () => requestAnimationFrame(mk))); addEventListener('resize', mk); requestAnimationFrame(mk); }
   /* an opened collapsible is brought into view inside the window's scroll room */
@@ -2778,9 +2778,9 @@ function resetAll() { try { Object.keys(localStorage).filter(k => /^sj-|^imperia
    cut off. A control inside a scroll room counts where it can be scrolled to. ---------- */
 const HIT = (() => {
   const POPS = '#pshare:not([hidden]), .pop:not([hidden]), #spm:not([hidden]), #turn';   /* an open menu or panel lies over the controls under it, by design */
-  const ROOTS = '#turn, #start, #box, #sheet, #orderp.on, #sellp.on, #pop:not([hidden]), #titlelist:not([hidden]), #mom:not([hidden]), #endcard, #pwin, #scorep, #events .ev.on, #keynote.on, #idea.on, #lab-btn, #spm:not([hidden]), #notes.on, #paxp.on, #lonp.on, #haven.on';
+  const ROOTS = '#turn, #top, #start, #box, #sheet, #orderp.on, #sellp.on, #pop:not([hidden]), #titlelist:not([hidden]), #mom:not([hidden]), #endcard, #pwin, #scorep, #events .ev.on, #keynote.on, #idea.on, #lab-btn, #spm:not([hidden]), #notes.on, #paxp.on, #lonp.on, #haven.on';
   const CTRL = 'button, a[href], summary, [role="button"], [role="radio"], [role="menuitem"], input, select, dfn[tabindex]';
-  const LABELS = '#lic b, #lad-t, #st-a, #st-b, #st-c, #name, #more > span, #more > u, #sheet h6 span, #sheet li b, #role, .sbar b, #next-l, #tray .ro b';
+  const LABELS = '#lic b, #lad-t, #st-a, #st-b, #st-c, #name, #more > span, #more > u, #sheet h6 span, #sheet li b, #role, .sbar b, #next-l, #tray .ro b, #auto .ap';
   const vis = e => { if (!e || !e.isConnected || e.closest('[hidden], [inert]')) return false; let o = 1; for (let x = e; x && x.nodeType === 1; x = x.parentElement) { const s = getComputedStyle(x); if (s.display === 'none' || s.visibility === 'hidden') return false; o *= +s.opacity; } const r = e.getBoundingClientRect(); return o > .2 && r.width > 1 && r.height > 1; };
   const name = e => { const t = String(e.getAttribute('aria-label') || e.textContent || e.id || e.tagName).replace(/\s+/g, ' ').trim(); return `${e.id ? '#' + e.id : e.tagName.toLowerCase()} “${t.slice(0, 26)}”`; };
   /* the scroll room a control sits in, if any, and whether it is scrolled out of it */
