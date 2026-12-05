@@ -276,3 +276,4 @@ html, body { margin: 0 !important; padding: 0 !important; background: #02040a !i
   #isx-root .rd-read { display: none; }
 }
 @media (min-width: 761px) and (max-width: 1500px) { #isx-root #isx-dk-es { width: auto !important; max-width: none !important; flex: none; } #isx-root #isx-dk-es .et { overflow: visible !important; } #isx-root #isx-dk-es .tt { font-size: 10px !important; } }
+@media (min-width: 761px) { #isx-root.v-map #isx-t-mb, #isx-root.v-map #isx-t-mb p, #isx-root.v-map #isx-t-mb li { color: #b9c6d3 !important; } }

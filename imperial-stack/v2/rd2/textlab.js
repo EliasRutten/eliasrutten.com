@@ -1,7 +1,7 @@
 /* RD-2 · the text lab (test build only): six ways for the step's title, its figures and its caption to appear, to try together with each
    look. Rules kept: reduced motion shows text whole; the full text stays in the page for screen readers (aria-label on the element, the
-   per-letter pieces hidden from them); motion is opacity, transform and filter only (the scramble and the counter change text in small
-   fixed-width cells); a line already shown stays whole on a second visit; a figure's effect ends within 0.9 s and a title's within 1.5 s
+   per-letter pieces hidden from them); motion is opacity, transform and filter only (the typewriter and the scramble run on one clock each and
+   change opacity or the letter in a fixed-width cell, never the layout); a line already shown stays whole on a second visit; a figure's effect ends within 0.9 s and a title's within 1.5 s
    at speed 1; a click or any key finishes everything at once. The effect is a setting apart from the look; each look has a default. */
 (function () {
   const FX = [['off', 'Off (whole at once)'], ['type', '1 · Typewriter, rests at punctuation'], ['fade', '2 · Letters fade in, soft blur'], ['scramble', '3 · Scramble to text'], ['scan', '4 · Line scan'], ['words', '5 · Word cascade'], ['roll', '6 · Digits roll (figures)']];
@@ -13,7 +13,7 @@
   const css = document.createElement('style'); css.textContent = `
   .tl-w { display: inline-block; white-space: nowrap; } .tl-c { display: inline-block; white-space: pre; }
   .tl-run .tl-c, .tl-run .tl-w.tl-a { animation-duration: var(--tl-d, .4s); animation-delay: var(--tl-t, 0s); animation-fill-mode: both; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
-  .tl-type .tl-c { animation-name: tl-pop; animation-timing-function: steps(1, end); --tl-d: .01s; }
+  .tl-type .tl-c { opacity: 0; } .tl-type .tl-c.tl-on { opacity: 1; }
   .tl-fade .tl-c { animation-name: tl-fade; --tl-d: .42s; } .tl-words .tl-w.tl-a { animation-name: tl-rise; --tl-d: .46s; } .tl-scanx .tl-w.tl-a { animation-name: tl-pop; animation-timing-function: steps(1, end); --tl-d: .01s; }
   .tl-scramble .tl-c { text-align: center; overflow: hidden; vertical-align: bottom; } .tl-scramble .tl-c.tl-x { opacity: .55; }
   .tl-bar { position: absolute; width: 3px; border-radius: 2px; background: currentColor; box-shadow: 0 0 12px 2px currentColor; opacity: 0; pointer-events: none; animation: tl-bar var(--tl-d) linear var(--tl-t) both; }
@@ -52,8 +52,10 @@
           else { const u = document.createElement('span'); u.className = 'tl-unit'; u.setAttribute('aria-hidden', 'true'); u.textContent = ch; u.style.setProperty('--tl-t', (/[a-z%]/i.test(ch) ? Math.max(0, cap - .32) : 0) + 's'); f.appendChild(u); } }); n.parentNode.replaceChild(f, n); });
       return; }
     const { words, chars } = split(el), n = chars.length;
-    if (fx === 'type') { el.classList.add('tl-type'); let t = 0; const per = 1 / (35 * sp), rests = chars.reduce((a, c) => a + (/[,;]/.test(c.textContent) ? .12 : /[.:?!]/.test(c.textContent) ? .26 : 0), 0) / sp, k = Math.min(1, cap / (n * per + rests));
-      chars.forEach(c => { c.style.setProperty('--tl-t', t + 's'); t += per * k + (/[,;]/.test(c.textContent) ? .12 : /[.:?!]/.test(c.textContent) ? .26 : 0) / sp * k; }); }
+    if (fx === 'type') { /* one clock for the whole line (letters never arrive out of order, even when a frame is late) */
+      el.classList.add('tl-type'); let t = 0; const per = 1 / (35 * sp), rest = c => (/[,;]/.test(c.textContent) ? .12 : /[.:?!]/.test(c.textContent) ? .26 : 0) / sp, total = chars.reduce((a, c) => a + per + rest(c), 0), k = Math.min(1, cap / total), at = [];
+      chars.forEach(c => { at.push(t); t += (per + rest(c)) * k; }); let i = 0; const t0 = performance.now();
+      const tick = now => { const e = (now - t0) / 1000; while (i < n && at[i] <= e) chars[i++].classList.add('tl-on'); if (i < n && !el.classList.contains('tl-skip')) rafs.push(requestAnimationFrame(tick)); }; rafs.push(requestAnimationFrame(tick)); }
     else if (fx === 'fade') { el.classList.add('tl-fade'); const st = Math.min(.028 / sp, Math.max(0, cap - .42) / Math.max(1, n)); chars.forEach((c, i) => c.style.setProperty('--tl-t', (i * st) + 's')); }
     else if (fx === 'words') { el.classList.add('tl-words'); const st = Math.min(.06 / sp, Math.max(0, cap - .46) / Math.max(1, words.length)); words.forEach((w, i) => { w.classList.add('tl-a'); w.style.setProperty('--tl-t', (i * st) + 's'); }); }
     else if (fx === 'scan') { el.classList.add('tl-scanx'); if (getComputedStyle(el).position === 'static') el.style.position = 'relative'; const er = el.getBoundingClientRect(), lines = []; words.forEach(w => { const r = w.getBoundingClientRect(); let L = lines.find(l => Math.abs(l.y - r.top) < r.height * .5); if (!L) { L = { y: r.top, h: r.height, x0: r.left, x1: r.right, w: [] }; lines.push(L); } L.w.push([w, r]); L.x0 = Math.min(L.x0, r.left); L.x1 = Math.max(L.x1, r.right); });

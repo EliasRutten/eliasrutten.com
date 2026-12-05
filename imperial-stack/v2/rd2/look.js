@@ -9,15 +9,17 @@
   const q = new URLSearchParams(location.search);
   let cur = null, link = null;
   const root = () => document.getElementById('isx-root');
-  const load = src => new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  const BUN = window.RD2BUNDLE || null;   /* the single-file test build carries the looks inside the page */
+  const load = src => { const f = src.replace(BASE, '').replace(/\?.*$/, ''); if (BUN && BUN[f] != null) { const s = document.createElement('script'); s.textContent = BUN[f]; document.head.appendChild(s); return Promise.resolve(); }
+    return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); };
   const ready = () => new Promise(res => { const t = setInterval(() => { if (window.ISX && ISX.globe && ISX.booted !== false) { clearInterval(t); res(); } }, 120); });
   let base = null;
   async function apply(name) {
     if (name === 'live') { set('rd2-look', 'live'); if (cur && cur !== 'live') location.reload(); cur = 'live'; return; }
     await ready(); if (!base) base = (async () => { await load(BASE + 'globe.js'); await load(BASE + 'hud.js'); })(); await base;
     const n = name[0], pal = name.slice(1);
-    const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = BASE + 'd' + n + '.css';
-    await new Promise(res => { l.onload = res; l.onerror = res; document.head.appendChild(l); });
+    let l; if (BUN && BUN['d' + n + '.css'] != null) { l = document.createElement('style'); l.textContent = BUN['d' + n + '.css']; document.head.appendChild(l); }
+    else { l = document.createElement('link'); l.rel = 'stylesheet'; l.href = BASE + 'd' + n + '.css'; await new Promise(res => { l.onload = res; l.onerror = res; document.head.appendChild(l); }); }
     if (link) link.remove(); link = l;
     root().setAttribute('data-look', name); root().setAttribute('data-pal', pal);
     await load(BASE + 'd' + n + '.js?' + Date.now());

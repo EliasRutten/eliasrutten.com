@@ -267,3 +267,13 @@ html, body { margin: 0 !important; padding: 0 !important; background: #04070b !i
   #isx-root #isx-t-h { font: 600 20px/1.15 "Chakra Petch", "Saira", sans-serif !important; letter-spacing: .02em !important; text-transform: none !important; color: #fff !important; }
   #isx-root #isx-t-v { color: #ffdc9a !important; }
 }
+@media (min-width: 761px) { #isx-root.v-map #isx-t-mb, #isx-root.v-map #isx-t-mb p, #isx-root.v-map #isx-t-mb li { color: #b9c6d3 !important; } }
+/* the thesis, the coffee and the share buttons: in the bar, before Next (in the first pass they stood in the key's panel, which is gone) */
+@media (min-width: 761px) {
+  #isx-root #isx-dock { position: static !important; order: 8; width: auto !important; flex: none; display: flex !important; margin: 0 0 0 10px !important; gap: 6px; }
+  #isx-root #isx-dk-es { flex: none; } #isx-root #isx-dk-es .et { max-width: none !important; } #isx-root #isx-dk-es .tt, #isx-root #isx-dk-es .rel { white-space: nowrap; }
+  #isx-root #isx-dk-es .rel { max-width: 210px; overflow: hidden; text-overflow: ellipsis; display: block; }
+}
+@media (min-width: 761px) and (max-width: 1500px) { #isx-root #isx-dk-es .rel { display: none !important; } #isx-root #isx-dk-es .et { display: block !important; } #isx-root #isx-dk-es .tt { font-size: 10px !important; } }
+@media (min-width: 761px) and (max-width: 1000px), (min-width: 761px) and (max-height: 640px) { #isx-root #isx-dk-es .et { display: none !important; } #isx-root #isx-dk-es { width: 42px !important; padding: 0 !important; justify-content: center; } }
+@media (min-width: 761px) and (max-width: 1500px) { #isx-root #isx-dk-es { width: auto !important; max-width: none !important; overflow: visible !important; } #isx-root #isx-dk-es .et { overflow: visible !important; width: auto !important; } }
