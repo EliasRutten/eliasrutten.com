@@ -5,7 +5,7 @@
     blocFill: 0, subjectFill: .26, subjectStroke: 1, usStroke: 'rgba(255,255,255,.9)', alt: .005, tex: [1.5, 1.5, 1.6], emissive: ['#0b1d3a', .85], atmo: ['#4f9dff', .3], grat: ['#9fc4ff', .05], spin: false,
     arc: f => ({ track: { color: [f.rgba(.34), f.rgba(.85)], stroke: .1 + .6 * f.k },
       streams: [0, 1, 2].slice(0, f.k > .3 ? 3 : 2).map(i => ({ color: [f.rgba(.9), 'rgba(255,255,255,1)'], stroke: .13 + .64 * f.k, dl: .09 + .05 * f.k, dg: .42, ig: i * .17, time: 3800 })) }),
-    pov: window.__rdPov || (innerWidth < 761 ? { lat: 30, lng: -42, altitude: ISX.stepPov().altitude } : { lat: 20, lng: -42, altitude: 1.62 }),
+    pov: window.__rdPov || (innerWidth < 761 ? { lat: 30, lng: -42, altitude: ISX.stepPov().altitude } : { lat: 17, lng: -42, altitude: 1.55 }),
   });
   const sw = () => { document.getElementById('isx-root').style.setProperty('--rd-step', (ISX.steps[ISX.step] || {}).c || '#eef3f8');
     document.querySelectorAll('#isx-leg6 i.bar').forEach(i => { const c = getComputedStyle(i).backgroundColor; if (/255, 95, 126/.test(c)) i.style.background = '#ff8f5e'; if (/63, 155, 255/.test(c)) i.style.background = '#afd7ff'; }); };

@@ -148,9 +148,9 @@ html, body { margin: 0 !important; padding: 0 !important; background: #04070b !i
 #isx-root .glab.val { font: 400 11px/1 var(--pix) !important; }
 #isx-root .glab:empty { display: none; }
 
-@media (max-width: 1500px) { #isx-root { --side: 236px; --devh: 258px; }
+@media (max-width: 1500px) { #isx-root { --side: 258px; --devh: 258px; }
   #isx-root .hud-top { inset: 20px 22px auto 26px !important; gap: 10px; } #isx-root .kicker .b4mis { padding: 0 7px !important; }
-  #isx-root.v-map #isx-resbar .res .k { font-size: 10px !important; letter-spacing: .02em !important; } #isx-root.v-map #isx-resbar .res .rd6 { font-size: 11px !important; }
+  #isx-root.v-map #isx-resbar .res .k { font-size: 10px !important; letter-spacing: .02em !important; } #isx-root.v-map #isx-resbar .res .rd6 { font-size: 10.5px !important; } #isx-root.v-map #isx-resbar .res { column-gap: 6px; }
   #isx-root #isx-dk-es .tt { font-size: 10.5px !important; } #isx-root #isx-strip .tp { padding: 0 9px !important; }
   #isx-root .kicker .kv, #isx-root #isx-strip .tp small, #isx-root .wipk .wipw { display: none !important; }
   #isx-root .wipk .wips { display: inline !important; }

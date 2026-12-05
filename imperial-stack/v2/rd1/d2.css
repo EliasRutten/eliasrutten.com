@@ -77,9 +77,10 @@ html, body { margin: 0 !important; padding: 0 !important; background: #090c10 !i
 #isx-root.v-map #isx-t-fold { color: var(--ink3) !important; }
 #isx-root.v-map #isx-t-h { font: 600 21px/1.2 "Saira", sans-serif !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--ink) !important; margin: 10px 0 6px !important; }
 #isx-root.v-map #isx-t-p { font: 400 14.5px/1.55 "Saira", sans-serif !important; color: #cfd7df !important; display: block !important; -webkit-line-clamp: unset !important; max-height: none !important; overflow: visible !important; }
-#isx-root.v-map #isx-tournarr .tfig { border-top: 1px solid var(--line) !important; border-style: solid none none !important; padding-top: 12px !important; margin-top: 12px !important; align-items: center !important; }
-#isx-root.v-map #isx-t-v { font: 500 26px/1 "Martian Mono", monospace !important; letter-spacing: -.03em !important; color: var(--ink) !important; display: flex; align-items: center; gap: 9px; }
-#isx-root.v-map #isx-t-v::before { content: ""; width: 4px; height: 24px; border-radius: 2px; background: var(--rd-step, #ff5d8f); flex: none; }
+#isx-root.v-map #isx-tournarr .tfig { border-top: 1px solid var(--line) !important; border-style: solid none none !important; padding-top: 14px !important; margin-top: 12px !important; display: block !important; }
+#isx-root.v-map #isx-t-c { margin-top: 8px !important; }
+#isx-root.v-map #isx-t-v { font: 500 34px/1 "Martian Mono", monospace !important; letter-spacing: -.03em !important; color: var(--ink) !important; display: flex; align-items: center; gap: 9px; }
+#isx-root.v-map #isx-t-v::before { content: ""; width: 4px; height: 32px; border-radius: 2px; background: var(--rd-step, #ff5d8f); flex: none; }
 #isx-root.v-map #isx-t-c { font: 400 12.5px/1.4 "Saira", sans-serif !important; color: var(--ink2) !important; }
 #isx-root.v-map #isx-tournarr .howc, #isx-root.v-map #isx-t-more { font: 500 12px/1 "Saira", sans-serif !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--ink2) !important; border: 1px solid var(--line) !important; background: none !important; height: 28px !important; }
 #isx-root.v-map #isx-t-mech { border-top: 1px solid var(--line) !important; border-style: solid none none !important; }

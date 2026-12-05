@@ -16,7 +16,7 @@ html, body { margin: 0 !important; padding: 0 !important; background: #02040a !i
 #isx-root.v-map #isx-frame::after { inset: 0 !important; border-radius: 0 !important; z-index: 4; pointer-events: none; box-shadow: none !important;
   background: linear-gradient(90deg, rgba(2, 4, 10, .88) 0%, rgba(2, 4, 10, .55) 22%, rgba(2, 4, 10, 0) 40%), linear-gradient(0deg, rgba(2, 4, 10, .94) 0%, rgba(2, 4, 10, .6) 7%, rgba(2, 4, 10, 0) 14%), linear-gradient(180deg, rgba(2, 4, 10, .6) 0%, rgba(2, 4, 10, 0) 12%), linear-gradient(270deg, rgba(2, 4, 10, .7) 0%, rgba(2, 4, 10, 0) 20%) !important; }
 #isx-root.v-map .globebox, #isx-root.v-map #isx-scene-map { height: 100dvh !important; }
-#isx-root.v-map #isx-globe { inset: 16px -4% -11% 4% !important; width: auto !important; height: auto !important; transform: none !important; }
+#isx-root.v-map #isx-globe { inset: 16px -4% -3% 4% !important; width: auto !important; height: auto !important; transform: none !important; }
 #isx-root.v-map .gskel { display: none !important; }
 
 /* ---- top: lettering only ---- */
