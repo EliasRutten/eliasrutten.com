@@ -1,0 +1,181 @@
+/* RD-1 · direction 3 · “Cinematic: the globe as the hero” (stills only, 5 Dec 2026). The globe fills the screen and runs off its foot;
+   the chrome has no boxes at all: thin Jost lettering laid over the picture, a caption at the lower left, the figures as a quiet column at
+   the right, the route as one hairline. One accent, the globe's own light (ice blue); warm colours only where they are data. */
+@font-face { font-family: "Jost"; font-weight: 300; font-display: block; src: url(fonts/jost-latin-300-normal.woff2) format("woff2"); }
+@font-face { font-family: "Jost"; font-weight: 400; font-display: block; src: url(fonts/jost-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Jost"; font-weight: 500; font-display: block; src: url(fonts/jost-latin-500-normal.woff2) format("woff2"); }
+@font-face { font-family: "Jost"; font-weight: 600; font-display: block; src: url(fonts/jost-latin-600-normal.woff2) format("woff2"); }
+html, body { margin: 0 !important; padding: 0 !important; background: #02040a !important; }
+@media (min-width: 761px) {
+#isx-root { --mono: "Jost", "Saira", sans-serif; --display: "Jost", "Saira", sans-serif; --serif: "Jost", "Saira", sans-serif; --sans: "Jost", "Saira", sans-serif; --title: "Jost", "Saira", sans-serif;  --ink: #eef3f8; --ink2: #aebccb; --ink3: #8496a8; --ice: #bfe0ff; --hair: rgba(190, 220, 255, .22); --j: "Jost", "Saira", sans-serif; --px: 56px; padding: 0 !important; background: #02040a !important; }
+#isx-root .wrap { max-width: none !important; padding-top: 0 !important; }
+#isx-root.v-map #isx-frame { height: 100dvh !important; }
+#isx-root #isx-frame { border: 0 !important; border-radius: 0 !important; background: radial-gradient(60% 70% at 52% 55%, #071a36 0%, #040b18 55%, #02040a 100%) !important; }
+/* the scrim: dark at the left and the foot, where words lie over the picture */
+#isx-root:not(.v-map) #isx-frame::after { box-shadow: none !important; }
+#isx-root.v-map #isx-frame::after { inset: 0 !important; border-radius: 0 !important; z-index: 4; pointer-events: none; box-shadow: none !important;
+  background: linear-gradient(90deg, rgba(2, 4, 10, .88) 0%, rgba(2, 4, 10, .55) 22%, rgba(2, 4, 10, 0) 40%), linear-gradient(0deg, rgba(2, 4, 10, .94) 0%, rgba(2, 4, 10, .6) 7%, rgba(2, 4, 10, 0) 14%), linear-gradient(180deg, rgba(2, 4, 10, .6) 0%, rgba(2, 4, 10, 0) 12%), linear-gradient(270deg, rgba(2, 4, 10, .7) 0%, rgba(2, 4, 10, 0) 20%) !important; }
+#isx-root.v-map .globebox, #isx-root.v-map #isx-scene-map { height: 100dvh !important; }
+#isx-root.v-map #isx-globe { inset: 16px -4% -11% 4% !important; width: auto !important; height: auto !important; transform: none !important; }
+#isx-root.v-map .gskel { display: none !important; }
+
+/* ---- top: lettering only ---- */
+#isx-root .hud-top { inset: 26px var(--px) auto var(--px) !important; height: 32px !important; display: flex !important; align-items: center; gap: 22px; background: none !important; z-index: 8 !important; }
+#isx-root .brand { display: flex !important; align-items: center; gap: 18px; width: auto !important; flex: none; }
+#isx-root .brand h1 { order: -1; margin: 0 !important; font: 500 14px/1 var(--j) !important; letter-spacing: .34em !important; text-transform: uppercase; color: var(--ink) !important; white-space: nowrap; }
+#isx-root .brand h1 span { color: var(--ink) !important; font-weight: 300; }
+#isx-root .kicker { display: flex !important; align-items: center; gap: 14px; margin: 0 !important; height: auto !important; font: 400 11px/1 var(--j) !important; letter-spacing: .2em !important; text-transform: uppercase !important; color: var(--ink3) !important; }
+#isx-root .kicker a.er-home { color: var(--ink3) !important; font: inherit !important; letter-spacing: inherit !important; }
+#isx-root .kicker .er-ps { display: none !important; }
+#isx-root .kicker .kv { font: 400 11px/1 var(--j) !important; letter-spacing: .12em !important; color: var(--ink3) !important; }
+#isx-root .kicker .kl { display: inline-flex; align-items: center; gap: 12px; }
+#isx-root .wipk, #isx-root .hlpb, #isx-root .kicker .wl-tb, #isx-root .kicker .b4mis { height: 24px !important; min-width: 0; padding: 0 !important; border: 0 !important; background: none !important; color: var(--ink2) !important; box-shadow: none !important;
+  font: 400 11px/1 var(--j) !important; letter-spacing: .2em !important; text-transform: uppercase !important; border-radius: 0 !important; gap: 7px; }
+#isx-root .wipk i { background: #ffb547 !important; width: 5px !important; height: 5px !important; }
+#isx-root .wipk .wipw { display: none !important; } #isx-root .wipk .wips { display: inline !important; }
+#isx-root .kicker .wl-tb svg, #isx-root .kicker .b4mis svg, #isx-root .hlpb svg { color: var(--ink3) !important; display: block !important; }
+#isx-root .kicker .wl-tb span, #isx-root .kicker .b4mis span, #isx-root .wipk span { font: inherit !important; letter-spacing: inherit !important; text-transform: uppercase !important; color: inherit !important; }
+#isx-root #isx-help { margin: 0 !important; }
+#isx-root #isx-strip { margin-left: auto !important; height: 32px !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; backdrop-filter: none !important; max-width: none !important; }
+#isx-root #isx-strip .seg { height: 32px !important; gap: 4px; }
+#isx-root #isx-strip .seg button { height: 32px !important; padding: 0 14px !important; font: 400 12px/1 var(--j) !important; letter-spacing: .24em !important; text-transform: uppercase !important; color: var(--ink3) !important; border-radius: 0 !important; background: none !important; }
+#isx-root #isx-strip .seg button .lg { display: none !important; } #isx-root #isx-strip .seg button .sm { display: inline !important; }
+#isx-root #isx-strip .seg button span { font: inherit !important; letter-spacing: inherit !important; text-transform: uppercase !important; color: inherit !important; }
+#isx-root #isx-strip .seg button[aria-pressed="true"] { color: #fff !important; font-weight: 500 !important; }
+#isx-root #isx-strip .seg button::before, #isx-root #isx-strip .seg button::after { display: none !important; }
+#isx-root #isx-strip .st-ind { top: auto !important; bottom: 0 !important; height: 1px !important; background: var(--ice) !important; box-shadow: 0 0 10px 1px rgba(120, 180, 255, .9) !important; border: 0 !important; border-radius: 0 !important; }
+#isx-root #isx-strip .seg button em { font: 400 9.5px/1 var(--j) !important; letter-spacing: .14em !important; color: var(--ink3) !important; border: 0 !important; padding: 0 0 0 6px !important; background: none !important; }
+#isx-root #isx-strip .st-div { background: var(--hair) !important; margin: 0 10px !important; }
+#isx-root #isx-strip .tp { height: 32px !important; padding: 0 10px !important; border-radius: 0 !important; font: 400 12px/1 var(--j) !important; letter-spacing: .24em !important; text-transform: uppercase !important; color: var(--ink2) !important; background: none !important; }
+#isx-root #isx-strip .tp span { font: inherit !important; letter-spacing: inherit !important; color: inherit !important; }
+#isx-root #isx-strip .tp small { font: 400 10.5px/1 var(--j) !important; letter-spacing: .06em !important; text-transform: none !important; color: var(--ink3) !important; }
+#isx-root #isx-strip .tp i { background: var(--ink2) !important; box-shadow: none !important; width: 5px !important; height: 5px !important; }
+#isx-root #isx-strip .tp svg { color: var(--ink2) !important; }
+#isx-root #isx-st-ctx, #isx-root #isx-tgl, #isx-root #isx-trays { display: flex !important; align-items: center; height: auto !important; }
+
+/* ---- the caption, lower left: no box ---- */
+#isx-root.v-map #isx-cmd { inset: auto auto 118px var(--px) !important; width: 430px !important; height: auto !important; display: block !important; z-index: 6 !important; }
+#isx-root.v-map #isx-cmd > .bigbtn { display: none !important; }
+#isx-root.v-map #isx-tournarr { width: auto !important; height: auto !important; padding: 0 0 0 22px !important; background: none !important; border: 0 !important; border-left: 1px solid var(--hair) !important; border-radius: 0 !important; box-shadow: none !important; }
+#isx-root.v-map #isx-tournarr::before { content: "" !important; display: block !important; position: absolute !important; inset: 0 auto auto -2px !important; width: 3px !important; height: 44px !important; border: 0 !important; border-radius: 2px !important; background: var(--rd-step, #ff5d8f) !important; box-shadow: 0 0 12px var(--rd-step, #ff5d8f); }
+#isx-root.v-map #isx-tournarr::after { display: none !important; }
+#isx-root.v-map #isx-t-fold { color: var(--ink3) !important; top: -6px !important; right: -4px !important; }
+#isx-root.v-map #isx-t-k { padding-right: 26px; }
+#isx-root.v-map #isx-t-k { font: 500 10.5px/1 var(--j) !important; letter-spacing: .26em !important; text-transform: uppercase !important; color: var(--ink2) !important; }
+#isx-root.v-map #isx-t-k > span { font: inherit !important; letter-spacing: inherit !important; color: var(--ink2) !important; }
+#isx-root.v-map #isx-t-k .ki { background: none !important; width: 16px !important; height: 16px !important; }
+#isx-root.v-map #isx-t-k .ks { color: var(--ink3) !important; }
+#isx-root.v-map #isx-t-h { font: 400 27px/1.15 var(--j) !important; letter-spacing: .01em !important; text-transform: none !important; color: #fff !important; margin: 14px 0 10px !important; }
+#isx-root.v-map #isx-t-p { font: 400 15.5px/1.6 var(--j) !important; color: #d3dde7 !important; display: block !important; -webkit-line-clamp: unset !important; max-height: none !important; overflow: visible !important; }
+#isx-root.v-map #isx-tournarr .tfig { display: flex !important; align-items: flex-end; gap: 16px; border: 0 !important; padding: 0 !important; margin: 18px 0 0 !important; }
+#isx-root.v-map #isx-t-v { font: 300 46px/.95 var(--j) !important; letter-spacing: -.01em !important; color: var(--rd-step, #ff5d8f) !important; text-shadow: 0 0 28px color-mix(in srgb, var(--rd-step, #ff5d8f) 45%, transparent); white-space: nowrap; }
+#isx-root.v-map #isx-t-c { font: 400 12.5px/1.45 var(--j) !important; color: var(--ink2) !important; padding-bottom: 3px; }
+#isx-root.v-map #isx-tournarr .tnav { margin: 14px 0 0 !important; justify-content: flex-start !important; display: flex !important; }
+#isx-root.v-map #isx-tournarr .howc, #isx-root.v-map #isx-t-more { font: 500 10.5px/1 var(--j) !important; letter-spacing: .22em !important; text-transform: uppercase !important; color: var(--ice) !important; border: 0 !important; border-bottom: 1px solid var(--hair) !important; border-radius: 0 !important; background: none !important; height: 22px !important; padding: 0 !important; }
+#isx-root.v-map #isx-t-mech { border: 0 !important; margin: 12px 0 0 !important; }
+#isx-root.v-map #isx-t-mech summary { font: 500 10.5px/1 var(--j) !important; letter-spacing: .22em !important; text-transform: uppercase !important; color: var(--ink2) !important; height: 24px !important; }
+#isx-root.v-map #isx-t-mb, #isx-root.v-map #isx-t-mb p { font-family: var(--j) !important; }
+
+/* ---- the figures: a quiet column at the right ---- */
+#isx-root.v-map #isx-resbar { inset: 96px var(--px) auto auto !important; width: 230px !important; height: auto !important; display: flex !important; flex-direction: column; gap: 18px !important; z-index: 6 !important; }
+#isx-root.v-map #isx-resbar .res { display: flex !important; flex-direction: column; align-items: flex-end; gap: 5px; width: auto !important; max-width: none !important; align-self: stretch; height: auto !important; min-height: 0 !important; padding: 0 14px 0 0 !important; text-align: right;
+  background: none !important; border: 0 !important; border-right: 1px solid var(--hair) !important; border-radius: 0 !important; box-shadow: none !important; backdrop-filter: none !important; }
+#isx-root.v-map #isx-resbar .res .k { order: 2; position: static !important; font: 500 10px/1.2 var(--j) !important; letter-spacing: .18em !important; text-transform: uppercase !important; color: var(--ink2) !important; white-space: nowrap; width: auto !important; height: auto !important; overflow: visible !important; display: block !important; }
+#isx-root.v-map #isx-resbar .res .v { order: 1; position: static !important; font: 300 27px/1 var(--j) !important; letter-spacing: 0 !important; color: #fff !important; }
+#isx-root.v-map #isx-resbar .res .rd6 { order: 3; position: static !important; font: 400 11px/1.1 var(--j) !important; letter-spacing: .04em !important; color: var(--ink3) !important; white-space: nowrap; width: auto !important; max-width: none !important; overflow: visible !important; }
+#isx-root.v-map #isx-resbar .res .dir { font-size: 9px !important; margin-left: 4px; vertical-align: 6px; }
+
+/* ---- the key and the zoom, lower right: lettering only ---- */
+#isx-root.v-map #isx-edge { inset: auto var(--px) 118px auto !important; width: 230px !important; height: auto !important; display: flex !important; flex-direction: column; align-items: flex-end; gap: 12px; z-index: 6 !important; }
+#isx-root.v-map #isx-zoom { display: flex !important; gap: 14px; margin: 0 !important; }
+#isx-root.v-map #isx-zoom button { height: 28px !important; min-width: 20px; padding: 0 !important; border: 0 !important; background: none !important; color: var(--ink2) !important; border-radius: 0 !important; font: 400 11px/1 var(--j) !important; letter-spacing: .2em !important; text-transform: uppercase !important; box-shadow: none !important; }
+#isx-root.v-map #isx-zoom button svg { color: var(--ink2) !important; }
+#isx-root.v-map #isx-zoom .fsl { font: inherit !important; letter-spacing: inherit !important; color: var(--ink2) !important; }
+#isx-root.v-map #isx-legbox { width: 230px !important; box-sizing: border-box; margin: 0 !important; padding: 0 14px 0 0 !important; background: none !important; border: 0 !important; border-right: 1px solid var(--hair) !important; border-radius: 0 !important; box-shadow: none !important; backdrop-filter: none !important; }
+#isx-root.v-map #isx-legtog { justify-content: flex-end !important; gap: 10px; padding: 0 !important; height: 24px !important; }
+#isx-root.v-map #isx-legtog, #isx-root.v-map #isx-legtog span { font: 500 10px/1 var(--j) !important; letter-spacing: .22em !important; text-transform: uppercase !important; color: var(--ink3) !important; }
+#isx-root.v-map #isx-leg6 .lr { font: 400 12px/1.3 var(--j) !important; color: var(--ink2) !important; flex-direction: row-reverse; justify-content: flex-start; border: 0 !important; padding-top: 0 !important; margin-top: 4px !important; text-align: right; }
+#isx-root.v-map #isx-leg6 .lr span { flex: none !important; width: auto !important; }
+#isx-root.v-map #isx-leg6 .lr { display: flex !important; gap: 9px; }
+#isx-root.v-map #isx-leg6 .lw { font: 400 11px/1.4 var(--j) !important; color: var(--ink3) !important; text-align: right; }
+#isx-root.v-map #isx-leg6 .lfull { font: 500 10px/1 var(--j) !important; letter-spacing: .2em !important; color: var(--ice) !important; float: right; }
+
+/* ---- the route: one hairline along the foot ---- */
+#isx-root #isx-tabs { inset: auto var(--px) 26px var(--px) !important; height: 62px !important; z-index: 8 !important; }
+#isx-root #isx-tabs .rt { height: 62px !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; backdrop-filter: none !important; align-items: flex-end; gap: 0; }
+#isx-root .rt-bk { width: 44px !important; height: 44px !important; border: 1px solid var(--hair) !important; color: var(--ink2) !important; border-radius: 999px !important; flex: none; background: rgba(2, 4, 10, .5) !important; }
+#isx-root .rt-nx { order: 9; width: auto !important; min-width: 210px; height: 44px !important; margin: 0 0 0 26px !important; padding: 0 16px 0 22px !important; border-radius: 999px !important; flex: none; background: rgba(120, 180, 255, .1) !important; border: 1px solid var(--ice) !important; box-shadow: 0 0 22px -4px rgba(90, 160, 255, .95), inset 0 0 14px -6px rgba(150, 200, 255, .8) !important; }
+#isx-root .rt-nx::before, #isx-root .rt-nx::after { display: none !important; }
+#isx-root .rt-nx > span { display: flex !important; align-items: baseline; gap: 10px; }
+#isx-root .rt-nx small { font: 400 10.5px/1 var(--j) !important; letter-spacing: .26em !important; text-transform: uppercase !important; color: var(--ice) !important; }
+#isx-root .rt-nx b { font: 500 13px/1 var(--j) !important; letter-spacing: .2em !important; text-transform: uppercase !important; color: #fff !important; }
+#isx-root .rt-nx svg { color: #fff !important; }
+#isx-root .rt-route { flex: 1 1 auto !important; min-width: 0 !important; margin: 0 0 0 26px !important; height: 100% !important; }
+#isx-root .rt-here, #isx-root .rt-flow { display: none !important; }
+#isx-root .rt-segs { height: 100% !important; display: flex !important; justify-content: space-between; align-items: flex-end; width: 100% !important; border-bottom: 1px solid var(--hair); box-sizing: border-box; }
+#isx-root .rt-s { flex: 1 1 auto !important; width: auto !important; height: auto !important; padding: 0 !important; display: flex !important; flex-direction: column; gap: 8px; }
+#isx-root .rt-s::before, #isx-root .rt-s::after { display: none !important; }
+#isx-root .rt-sl { position: static !important; transform: none !important; height: auto !important; padding: 0 !important; font: 400 9.5px/1 var(--j) !important; letter-spacing: .24em !important; text-transform: uppercase !important; color: var(--ink3) !important; display: flex !important; gap: 7px; white-space: nowrap; overflow: visible !important; max-width: none !important; width: auto !important; }
+#isx-root .rt-sl span { overflow: visible !important; text-overflow: clip !important; max-width: none !important; font: inherit !important; letter-spacing: inherit !important; color: inherit !important; background: none !important; padding: 0 !important; position: static !important; }
+#isx-root .rt-ms { position: static !important; height: auto !important; display: flex !important; gap: 0; }
+#isx-root .rt-st { position: relative; height: 34px !important; padding: 0 16px 12px 0 !important; min-width: 0 !important; width: auto !important; display: inline-flex !important; flex-direction: row !important; align-items: baseline !important; gap: 7px; border-radius: 0 !important; background: none !important; border: 0 !important; box-shadow: none !important; flex: 1 1 auto !important; justify-content: flex-start !important; }
+#isx-root .rt-st::after { content: "" !important; display: block !important; position: absolute; left: 0; bottom: -4px; width: 1px; height: 7px; background: rgba(190, 220, 255, .5); }
+#isx-root .rt-st small { font: 400 10.5px/1 var(--j) !important; letter-spacing: .1em !important; color: var(--ink3) !important; }
+#isx-root .rt-st b { font: 400 11px/1 var(--j) !important; letter-spacing: .18em !important; text-transform: uppercase !important; color: var(--ink2) !important; overflow: visible !important; white-space: nowrap !important; max-width: none !important; }
+#isx-root .rt-st.c b { color: #fff !important; font-weight: 500 !important; }
+#isx-root .rt-st.c small { color: #fff !important; }
+#isx-root .rt-st.c::after { left: -3px; bottom: -4px; width: 7px; height: 7px; border-radius: 50%; background: var(--rd-step, #ff5d8f); box-shadow: 0 0 12px 2px var(--rd-step, #ff5d8f); }
+#isx-root #isx-play b { color: var(--ice) !important; }
+#isx-root #isx-dock { border: 0 !important; padding: 0 0 0 22px !important; gap: 14px; align-items: center; height: 44px !important; }
+#isx-root #isx-dk-es { height: 44px !important; background: none !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; padding: 0 !important; width: auto !important; }
+#isx-root #isx-dk-es svg { color: #ff6719 !important; }
+#isx-root #isx-dk-es .et { max-width: 190px; }
+#isx-root #isx-dk-es .tt { font: 500 10.5px/1.3 var(--j) !important; letter-spacing: .18em !important; text-transform: uppercase; color: var(--ink) !important; }
+#isx-root #isx-dk-es .rel { font: 400 10.5px/1.2 var(--j) !important; letter-spacing: .02em; color: var(--ink3) !important; }
+#isx-root #isx-dock .dk-bmc, #isx-root #isx-dock .dk-sh { width: 28px !important; height: 44px !important; border: 0 !important; border-radius: 0 !important; color: var(--ink2) !important; background: none !important; }
+#isx-root #isx-dock .dk-bmc .cup { filter: grayscale(1) brightness(1.5); }
+
+/* ---- call-outs on the globe: a name, a light figure, a thin stem down to the place ---- */
+#isx-root .glab { font: 500 10.5px/1 var(--j) !important; letter-spacing: .22em !important; text-transform: uppercase !important; color: var(--ice) !important; text-shadow: 0 0 6px #02040a, 0 0 12px #02040a, 0 1px 2px #02040a !important; translate: 0 -34px; text-align: center; padding-bottom: 4px; }
+#isx-root .glab b { display: block; font: 300 24px/1.05 var(--j) !important; letter-spacing: 0 !important; color: #fff !important; margin: 5px 0 0 !important; }
+#isx-root .glab::after { content: ""; position: absolute; left: 50%; top: 100%; width: 1px; height: 20px; background: linear-gradient(180deg, rgba(190, 220, 255, .9), rgba(190, 220, 255, .1)); }
+#isx-root .glab.hub { font-weight: 500 !important; font-size: 11.5px !important; letter-spacing: .3em !important; color: #fff !important; }
+#isx-root .glab.val { font: 300 16px/1 var(--j) !important; }
+#isx-root .glab:empty { display: none; }
+
+@media (max-width: 1500px) { #isx-root { --px: 36px; }
+  #isx-root .hud-top { gap: 14px; } #isx-root .brand h1 { font-size: 13px !important; letter-spacing: .28em !important; }
+  #isx-root .kicker a.er-home, #isx-root .kicker .kv, #isx-root #isx-strip .tp small, #isx-root .kicker .wl-tb span, #isx-root .kicker .b4mis span { display: none !important; }
+  #isx-root #isx-strip .seg button { padding: 0 9px !important; font-size: 11px !important; letter-spacing: .2em !important; }
+  #isx-root.v-map #isx-cmd { width: 372px !important; bottom: 104px !important; }
+  #isx-root.v-map #isx-t-h { font-size: 23px !important; } #isx-root.v-map #isx-t-p { font-size: 14.5px !important; } #isx-root.v-map #isx-t-v { font-size: 38px !important; }
+  #isx-root.v-map #isx-resbar { width: 200px !important; gap: 12px !important; top: 84px !important; } #isx-root.v-map #isx-resbar .res .v { font-size: 22px !important; }
+  #isx-root .rt-s:not(.cur) .rt-st b, #isx-root .rt-sl .lg, #isx-root #isx-dk-es .et { display: none !important; }
+  #isx-root .rt-st { padding-right: 8px !important; } #isx-root .rt-nx { min-width: 170px; margin-left: 16px !important; }
+  #isx-root.v-map #isx-leg6 .lw { display: none !important; } #isx-root.v-map #isx-edge { bottom: 104px !important; } }
+}
+@media (max-width: 760px) {
+  #isx-root { --ink: #eef3f8; --ink2: #aebccb; --ink3: #8496a8; --ice: #bfe0ff; --hair: rgba(190, 220, 255, .22); --j: "Jost", "Saira", sans-serif; background: #02040a !important; }
+  #isx-root #isx-frame { background: radial-gradient(90% 60% at 50% 36%, #071a36 0%, #040b18 60%, #02040a 100%) !important; }
+  #isx-root .hud-top { background: none !important; border: 0 !important; }
+  #isx-root .brand h1 { font: 500 12.5px/1 var(--j) !important; letter-spacing: .28em !important; } #isx-root .brand h1 span { color: var(--ink) !important; font-weight: 300; }
+  #isx-root #isx-ph-pickb { background: none !important; border: 0 !important; border-bottom: 1px solid var(--ice) !important; border-radius: 0 !important; box-shadow: 0 8px 10px -8px rgba(120, 180, 255, .9) !important; }
+  #isx-root #isx-ph-pickb span { font: 500 11.5px/1 var(--j) !important; letter-spacing: .24em !important; }
+  #isx-root #isx-trays .tp, #isx-root #isx-trays .ph-ib { background: rgba(2, 4, 10, .4) !important; border: 1px solid var(--hair) !important; border-radius: 999px !important; }
+  #isx-root #isx-trays .tp i { background: var(--ink2) !important; box-shadow: none !important; } #isx-root #isx-trays svg { color: var(--ink2) !important; }
+  #isx-root #isx-cmd { background: linear-gradient(180deg, rgba(2, 4, 10, 0) 0, rgba(2, 4, 10, .9) 56px, #02040a 100%) !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
+  #isx-root #isx-cmd::before { display: none !important; } #isx-root #isx-tournarr { background: none !important; }
+  #isx-root #isx-t-k, #isx-root #isx-t-k > span { font: 500 10px/1 var(--j) !important; letter-spacing: .24em !important; color: var(--ink2) !important; }
+  #isx-root #isx-t-k .ki { background: none !important; } #isx-root #isx-t-k .ks { color: var(--ink3) !important; }
+  #isx-root #isx-t-h { font: 400 21px/1.15 var(--j) !important; letter-spacing: .01em !important; text-transform: none !important; color: #fff !important; }
+  #isx-root #isx-t-p, #isx-root #isx-t-c { font-family: var(--j) !important; }
+  #isx-root #isx-t-v { font: 300 30px/1 var(--j) !important; color: var(--rd-step, #ff5d8f) !important; }
+  #isx-root .ph-more { font: 500 10.5px/1 var(--j) !important; letter-spacing: .2em !important; text-transform: uppercase; color: var(--ice) !important; }
+  #isx-root #isx-tabs .rt { background: rgba(2, 4, 10, .6) !important; border-radius: 999px !important; box-shadow: inset 0 0 0 1px var(--hair) !important; }
+  #isx-root .rt-nx { background: rgba(120, 180, 255, .12) !important; box-shadow: inset 0 0 0 1px var(--ice), 0 0 20px -4px rgba(90, 160, 255, .95) !important; }
+  #isx-root .rt-nx small { font: 400 9.5px/1 var(--j) !important; letter-spacing: .24em !important; color: var(--ice) !important; } #isx-root .rt-nx b { font: 500 12px/1 var(--j) !important; letter-spacing: .08em !important; color: #fff !important; overflow: visible !important; } #isx-root .rt-nx svg { color: #fff !important; }
+  #isx-root .rt-pl { font: 500 9.5px/1 var(--j) !important; letter-spacing: .2em !important; color: var(--ink2) !important; }
+  #isx-root .glab { font: 500 9.5px/1 var(--j) !important; letter-spacing: .2em !important; color: var(--ice) !important; text-shadow: 0 0 6px #02040a, 0 0 12px #02040a, 0 1px 2px #02040a !important; text-align: center; }
+  #isx-root .glab b { display: block; font: 300 18px/1.05 var(--j) !important; letter-spacing: 0 !important; color: #fff !important; margin: 3px 0 0 !important; }
+  #isx-root .glab.hub { color: #fff !important; letter-spacing: .26em !important; }
+}
