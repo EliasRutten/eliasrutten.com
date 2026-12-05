@@ -62,11 +62,14 @@ function clear() { anims.forEach(a => { try { a.cancel(); } catch (e) { /* ignor
    page (the trace of 4 Dec: 1.7 ms each time, the largest part of the browser's own work while Max types). Now a finished letter keeps
    its (invisible, finished) animation until the next pump, 150 ms at most, and the pump takes away everything that is over in one go:
    one rebuild every 150 ms. What the reader sees is unchanged: a letter still appears at its planned picture, on the browser's clock. */
+/* 5 Dec fix: a letter whose animation ended during a stall of the page could be drawn invisible until the next pump (up to 150 ms) while later letters were
+   already there: gaps, then a burst. The end of a 'steps(1, end)' fill was the cause (reproduced with the page stalled 350 ms every 900 ms); the letter's own
+   animation now ends at full opacity (linear, 0 until its last 2%), so a finished letter is always drawn, and batching stays. */
 function pump(tk) { if (tk !== token || !S || S.done || S.pausedAt != null) return; const O = S.t0 + S.paused, now = tNow(), lim = now + 500, cells = S.cells, at = S.times, A = S.A, B = S.B, fl = S.hold + S.decay;
   while (S.fin < S.next && at[S.fin] + 34 <= now) { const i = S.fin++, a = A[i]; if (!a) continue; cells[i].style.opacity = '1'; live.delete(a); A[i] = null; try { a.cancel(); } catch (e) { /* ignore */ } }
   while (S.finB < S.next && at[S.finB] + fl + 34 <= now) { const i = S.finB++, b = B[i]; if (!b) continue; live.delete(b); B[i] = null; try { b.cancel(); } catch (e) { /* ignore */ } }
   while (S.next < cells.length && at[S.next] <= lim) { const i = S.next++, c = cells[i]; if (!c) continue;
-    const a = c.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 1, delay: Math.max(0, at[i]), easing: 'steps(1, end)', fill: 'forwards' }); a.startTime = O; live.add(a); A[i] = a;
+    const a = c.animate([{ opacity: 0 }, { opacity: 0, offset: .98 }, { opacity: 1 }], { duration: 1, delay: Math.max(0, at[i]), easing: 'linear', fill: 'forwards' }); a.startTime = O; live.add(a); A[i] = a;
     const h = c.lastElementChild; if (h && h.className === 'h') { const b = h.animate([{ opacity: 1 }, { opacity: 1, offset: S.hold / fl, easing: 'cubic-bezier(.25,.6,.3,1)' }, { opacity: 0 }], { duration: fl, delay: Math.max(0, at[i]), fill: 'forwards' }); b.startTime = O; live.add(b); B[i] = b; } }
   if (S.fin < cells.length || S.finB < cells.length) S.pumpT = setTimeout(() => pump(tk), 150); }
 function settle(tk) { if (tk !== token || !S || S.done) return; S.done = true; clear(); el.classList.add('whole'); car.style.opacity = '0'; if (L.onDone) L.onDone(S.id); }
