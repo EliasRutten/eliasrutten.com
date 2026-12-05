@@ -1,0 +1,96 @@
+/* RD-2 · direction 5 · “Bridge” (new, 5 Dec 2026; stills and the text lab only). Route taken: one continuous console round a viewscreen.
+   The globe is a screen with a bezel; the chrome is docked on three sides of it (a briefing console at the left, instruments at the right,
+   the helm along the foot) and every group of information sits in a labelled panel with one accent: ice blue for the briefing and the
+   helm, amber for the instruments. An original design: the idea of a ship's console, no existing interface's shapes, names or colours.
+   Built on direction 3's type (rd2/d3.css is loaded first). Draft copy: the panel labels “Briefing”, “Key numbers”, “Key”, “Route”. */
+@import url(d3.css);
+@media (min-width: 761px) {
+#isx-root { --px: 18px; --top: 58px; --lw: 396px; --rw: 304px; --bh: 92px; --gap: 14px; --pan: #0a1526; --pan2: #070f1c; --edge: rgba(150, 205, 255, .32); --amb: #ffc266; background: #03060c !important; }
+html, body { background: #03060c !important; }
+#isx-root #isx-frame { background: #03060c !important; }
+#isx-root.v-map #isx-frame::after { background: none !important; }
+#isx-root.v-map #isx-resbar::before, #isx-root.v-map #isx-cmd::before, #isx-root.v-map #isx-edge::before, #isx-root .hud-top::before, #isx-root #isx-tabs::before { content: none !important; }
+/* the viewscreen */
+#isx-root.v-map #isx-globe { inset: calc(var(--top) + var(--gap)) calc(var(--rw) + var(--px) + var(--gap)) calc(var(--bh) + var(--gap)) calc(var(--lw) + var(--px) + var(--gap)) !important; border-radius: 30px; overflow: hidden;
+  background: radial-gradient(1px 1px at 12% 18%, rgba(200,225,255,.7) 50%, transparent 51%), radial-gradient(1px 1px at 81% 12%, rgba(200,225,255,.6) 50%, transparent 51%), radial-gradient(1.2px 1.2px at 90% 78%, rgba(200,225,255,.5) 50%, transparent 51%), radial-gradient(1px 1px at 7% 84%, rgba(200,225,255,.5) 50%, transparent 51%), radial-gradient(1px 1px at 47% 6%, rgba(200,225,255,.45) 50%, transparent 51%), radial-gradient(1px 1px at 30% 93%, rgba(200,225,255,.4) 50%, transparent 51%),
+  radial-gradient(70% 80% at 50% 50%, #0a2247 0%, #050d1c 60%, #03070f 100%);
+  box-shadow: 0 0 0 2px rgba(150, 205, 255, .55), 0 0 0 7px #0a1526, 0 0 0 8px rgba(150, 205, 255, .22), 0 0 40px -6px rgba(80, 150, 255, .55), inset 0 0 60px -10px rgba(0, 0, 0, .9); }
+/* corner pieces: thick rounded strokes that tie the screen to its consoles (ice at the left, amber at the right) */
+#isx-root.v-map .globebox::before, #isx-root.v-map .globebox::after { content: ""; position: absolute; z-index: 5; pointer-events: none; width: 54px; top: calc(var(--top) + var(--gap) - 12px); bottom: calc(var(--bh) + var(--gap) - 12px); border: 5px solid transparent; }
+#isx-root.v-map .globebox::before { left: calc(var(--lw) + var(--px) + var(--gap) - 12px); border-left-color: rgba(190, 225, 255, .9); border-radius: 40px 0 0 40px; -webkit-mask: linear-gradient(180deg, #000 0 70px, transparent 70px calc(100% - 70px), #000 calc(100% - 70px)); mask: linear-gradient(180deg, #000 0 70px, transparent 70px calc(100% - 70px), #000 calc(100% - 70px)); }
+#isx-root.v-map .globebox::after { right: calc(var(--rw) + var(--px) + var(--gap) - 12px); border-right-color: var(--amb); border-radius: 0 40px 40px 0; -webkit-mask: linear-gradient(180deg, #000 0 70px, transparent 70px calc(100% - 70px), #000 calc(100% - 70px)); mask: linear-gradient(180deg, #000 0 70px, transparent 70px calc(100% - 70px), #000 calc(100% - 70px)); }
+/* top rail */
+#isx-root .hud-top { inset: 0 0 auto 0 !important; height: var(--top) !important; padding: 0 22px; box-sizing: border-box; background: linear-gradient(180deg, var(--pan), var(--pan2)) !important; border-bottom: 2px solid var(--edge); }
+#isx-root #isx-strip .seg button { height: 34px !important; padding: 0 16px !important; border-radius: 999px !important; }
+#isx-root #isx-strip .seg button[aria-pressed="true"] { background: #bfe0ff !important; color: #06101e !important; font-weight: 600 !important; }
+#isx-root #isx-strip .seg button[aria-pressed="true"] span { color: #06101e !important; }
+#isx-root #isx-strip .st-ind { display: none !important; }
+/* panels */
+#isx-root.v-map #isx-tournarr, #isx-root.v-map #isx-resbar, #isx-root.v-map #isx-edge { background: linear-gradient(180deg, var(--pan), var(--pan2)) !important; border: 1px solid var(--edge) !important; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .03) !important; }
+#isx-root.v-map #isx-cmd { inset: calc(var(--top) + var(--gap)) auto calc(var(--bh) + var(--gap)) var(--px) !important; width: var(--lw) !important; height: auto !important; }
+#isx-root.v-map #isx-tournarr { height: 100% !important; box-sizing: border-box; padding: 52px 24px 18px !important; border-radius: 30px 8px 8px 30px !important; display: flex !important; flex-direction: column; }
+#isx-root.v-map #isx-tournarr::before { content: "Briefing" !important; display: block !important; position: absolute !important; inset: 14px auto auto 22px !important; width: auto !important; height: 24px !important; padding: 0 14px; border-radius: 999px !important; background: #bfe0ff !important; box-shadow: none !important; font: 600 10.5px/24px var(--j); letter-spacing: .18em; text-transform: uppercase; color: #06101e; }
+#isx-root.v-map #isx-tournarr::after { content: "" !important; display: block !important; position: absolute; inset: 25px 22px auto 128px; height: 2px; background: linear-gradient(90deg, rgba(190, 225, 255, .7), rgba(190, 225, 255, .08)); border: 0 !important; }
+#isx-root.v-map #isx-t-fold { top: 14px !important; right: 18px !important; }
+#isx-root.v-map #isx-t-h { font-size: 25px !important; margin: 14px 0 12px !important; }
+#isx-root.v-map #isx-t-mech { margin-top: auto !important; }
+#isx-root.v-map #isx-tournarr .tfig { margin-top: 22px !important; padding-top: 18px !important; border-top: 1px solid var(--edge) !important; flex-direction: column; align-items: flex-start !important; gap: 8px; }
+#isx-root.v-map #isx-t-v { font-size: 46px !important; }
+#isx-root.v-map #isx-tournarr .tnav { margin-top: 12px !important; }
+#isx-root.v-map #isx-tournarr .howc, #isx-root.v-map #isx-t-more { height: 30px !important; padding: 0 14px !important; border: 1px solid var(--edge) !important; border-radius: 999px !important; }
+#isx-root.v-map #isx-t-mech summary { height: 30px !important; }
+/* instruments */
+#isx-root.v-map #isx-resbar { inset: calc(var(--top) + var(--gap)) var(--px) auto auto !important; width: var(--rw) !important; box-sizing: border-box; padding: 50px 18px 12px !important; gap: 0 !important; border-radius: 8px 30px 8px 8px !important; }
+#isx-root.v-map #isx-resbar::before { content: "Key numbers" !important; position: absolute; inset: 14px 20px auto auto !important; height: 24px; padding: 0 14px; border-radius: 999px; background: var(--amb) !important; font: 600 10.5px/24px var(--j); letter-spacing: .18em; text-transform: uppercase; color: #1c1002; z-index: 1 !important; }
+#isx-root.v-map #isx-resbar::after { content: ""; position: absolute; inset: 25px 150px auto 18px; height: 2px; background: linear-gradient(270deg, rgba(255, 194, 102, .7), rgba(255, 194, 102, .08)); }
+#isx-root.v-map #isx-resbar .res { display: grid !important; grid-template: "k v" auto "d v" auto / 1fr auto; column-gap: 12px; row-gap: 3px; align-items: center; justify-items: start; text-align: left; padding: 10px 2px !important; border: 0 !important; border-top: 1px solid rgba(150, 205, 255, .14) !important; }
+#isx-root.v-map #isx-resbar .res:first-child { border-top: 0 !important; }
+#isx-root.v-map #isx-resbar .res .k { grid-area: k; white-space: normal !important; } #isx-root.v-map #isx-resbar .res .rd6 { grid-area: d; }
+#isx-root.v-map #isx-resbar .res .v { grid-area: v; font-size: 23px !important; color: var(--amb) !important; }
+/* the key */
+#isx-root.v-map #isx-edge { inset: auto var(--px) calc(var(--bh) + var(--gap)) auto !important; width: var(--rw) !important; box-sizing: border-box; padding: 50px 18px 14px !important; border-radius: 8px 8px 30px 8px !important; align-items: stretch !important; gap: 8px; }
+#isx-root.v-map #isx-edge::before { content: "Key" !important; position: absolute; inset: 14px 20px auto auto !important; height: 24px; padding: 0 14px; border-radius: 999px; background: #bfe0ff !important; font: 600 10.5px/24px var(--j); letter-spacing: .18em; text-transform: uppercase; color: #06101e; z-index: 1 !important; }
+#isx-root.v-map #isx-zoom { position: absolute !important; left: 16px; top: 11px; gap: 6px !important; }
+#isx-root.v-map #isx-zoom button { height: 30px !important; min-width: 30px; padding: 0 8px !important; border: 1px solid var(--edge) !important; border-radius: 999px !important; }
+#isx-root.v-map #isx-zoom .fsl { display: none !important; }
+#isx-root.v-map #isx-legbox { width: auto !important; border: 0 !important; padding: 0 !important; }
+#isx-root.v-map #isx-legtog { display: none !important; }
+#isx-root.v-map #isx-leg6 .lr { flex-direction: row !important; text-align: left; } #isx-root.v-map #isx-leg6 .lr span { text-align: left; max-width: none; }
+#isx-root.v-map #isx-leg6 .lw { text-align: left; } #isx-root.v-map #isx-leg6 .lfull { float: none; }
+/* the helm */
+#isx-root #isx-tabs { inset: auto 0 0 0 !important; height: var(--bh) !important; padding: 0 22px; box-sizing: border-box; background: linear-gradient(180deg, var(--pan), var(--pan2)) !important; border-top: 2px solid var(--edge); }
+#isx-root #isx-tabs .rt { height: var(--bh) !important; align-items: center !important; }
+#isx-root .rt-segs { border-bottom: 0 !important; align-items: center !important; }
+#isx-root .rt-st { height: 40px !important; padding: 0 12px !important; margin-right: 6px; border: 1px solid rgba(150, 205, 255, .2) !important; border-radius: 999px !important; align-items: center !important; flex: 0 1 auto !important; }
+#isx-root .rt-st::after { display: none !important; }
+#isx-root .rt-st.c { background: color-mix(in srgb, var(--rd-step, #ff5d8f) 22%, transparent) !important; border-color: var(--rd-step, #ff5d8f) !important; }
+#isx-root .rt-nx { height: 52px !important; min-width: 236px; background: #bfe0ff !important; border: 0 !important; box-shadow: 0 0 26px -6px rgba(120, 190, 255, .95) !important; }
+#isx-root .rt-nx small { color: #20405f !important; } #isx-root .rt-nx b, #isx-root .rt-nx svg { color: #06101e !important; }
+#isx-root .rt-bk { background: none !important; }
+/* the screen's own marks */
+#isx-root .rd-read { color: var(--ink2); }
+}
+@media (min-width: 761px) and (max-width: 1500px) { #isx-root { --lw: 318px; --rw: 268px; --bh: 78px; --top: 52px; --px: 12px; --gap: 12px; }
+  #isx-root.v-map #isx-tournarr { padding: 48px 18px 14px !important; } #isx-root.v-map #isx-t-h { font-size: 21px !important; } #isx-root.v-map #isx-t-p { font-size: 14px !important; } #isx-root.v-map #isx-t-v { font-size: 36px !important; }
+  #isx-root.v-map #isx-resbar { padding: 46px 14px 8px !important; top: calc(var(--top) + var(--gap)) !important; width: var(--rw) !important; } #isx-root.v-map #isx-resbar .res { padding: 6px 2px !important; } #isx-root.v-map #isx-resbar .res .v { font-size: 20px !important; }
+  #isx-root.v-map #isx-edge { padding: 46px 14px 10px !important; bottom: calc(var(--bh) + var(--gap)) !important; width: var(--rw) !important; }
+  #isx-root .rt-st { padding: 0 8px !important; margin-right: 3px; } #isx-root .rt-nx { height: 46px !important; min-width: 180px; } }
+@media (min-width: 761px) and (max-width: 1000px), (min-width: 761px) and (max-height: 640px) { #isx-root { --lw: 262px; --rw: 232px; --bh: 64px; --top: 46px; --px: 8px; --gap: 9px; }
+  #isx-root .hud-top { top: 0 !important; } #isx-root #isx-tabs { bottom: 0 !important; }
+  #isx-root.v-map #isx-cmd { width: var(--lw) !important; bottom: calc(var(--bh) + var(--gap)) !important; }
+  #isx-root.v-map #isx-tournarr { padding: 42px 14px 10px !important; border-radius: 22px 6px 6px 22px !important; } #isx-root.v-map #isx-tournarr::before { inset: 10px auto auto 14px !important; } #isx-root.v-map #isx-tournarr::after { inset: 21px 14px auto 118px; }
+  #isx-root.v-map #isx-t-h { font-size: 17px !important; margin: 8px 0 6px !important; } #isx-root.v-map #isx-t-p { font-size: 12.5px !important; line-height: 1.4 !important; } #isx-root.v-map #isx-t-v { font-size: 28px !important; }
+  #isx-root.v-map #isx-tournarr .tfig { padding-top: 8px !important; gap: 4px; } #isx-root.v-map #isx-tournarr .tnav { margin-top: 4px !important; }
+  #isx-root.v-map #isx-resbar { padding: 40px 10px 4px !important; border-radius: 6px 22px 6px 6px !important; } #isx-root.v-map #isx-resbar::before { inset: 10px 12px auto auto !important; } #isx-root.v-map #isx-resbar::after { inset: 21px 140px auto 10px; }
+  #isx-root.v-map #isx-resbar .res { padding: 3px 2px !important; row-gap: 1px; } #isx-root.v-map #isx-resbar .res .v { font-size: 16px !important; } #isx-root.v-map #isx-resbar .res .k { font-size: 9px !important; } #isx-root.v-map #isx-resbar .res .rd6 { font-size: 10px !important; }
+  #isx-root.v-map #isx-edge { padding: 40px 10px 6px !important; border-radius: 6px 6px 22px 6px !important; } #isx-root.v-map #isx-edge::before { inset: 10px 12px auto auto !important; } #isx-root.v-map #isx-zoom { left: 10px; top: 8px; }
+  #isx-root.v-map #isx-zoom button { height: 26px !important; min-width: 26px; } #isx-root.v-map #isx-leg6 .lfull { display: none; }
+  #isx-root.v-map #isx-globe { border-radius: 22px; } #isx-root .rt-nx { height: 42px !important; }
+}
+@media (max-width: 760px) { #isx-root #isx-frame { background: #03060c !important; }
+  #isx-root .hud-top { background: linear-gradient(180deg, #0a1526, #070f1c) !important; border-bottom: 2px solid rgba(150, 205, 255, .32) !important; }
+  #isx-root #isx-cmd { background: linear-gradient(180deg, #0a1526, #070f1c) !important; border-top: 2px solid rgba(150, 205, 255, .32) !important; border-radius: 22px 22px 0 0 !important; }
+  #isx-root #isx-tabs .rt { background: #0a1526 !important; }
+  #isx-root .rt-nx { background: #bfe0ff !important; box-shadow: 0 0 20px -4px rgba(120, 190, 255, .95) !important; } #isx-root .rt-nx small { color: #20405f !important; } #isx-root .rt-nx b, #isx-root .rt-nx svg { color: #06101e !important; }
+  #isx-root #isx-t-v { color: #ffc266 !important; }
+}

@@ -1,0 +1,142 @@
+/* RD-2 · direction 6 · “Strategy table” (new, 5 Dec 2026; stills and the text lab only). Route taken: a grand-strategy game's own screen.
+   A resource bar across the top carries the key figures as icon-and-number chips; an outliner at the left lists the route, act by act;
+   the step's facts open as an event window over the map; the key and the zoom sit together as the map's controls; one large button at the
+   lower right moves on. The map is political: blocs are filled, borders are crisp. The structure of the genre, not its parchment and
+   serif look: the site's digital type and colours. Built on direction 3's type (rd2/d3.css is loaded first).
+   Draft copy: the outliner's heading “Route” and the map panel's heading “Map key”. */
+@import url(d3.css);
+@media (min-width: 761px) {
+#isx-root { --t1: 46px; --t2: 60px; --ow: 252px; --m: 14px; --pan: #0e1723; --pan2: #0a111b; --edge: #2c3e52; --gold: #ffd27a; background: #05080d !important; }
+html, body { background: #05080d !important; }
+#isx-root #isx-frame { background: radial-gradient(70% 80% at 56% 56%, #0b1a30 0%, #070d17 60%, #05080d 100%) !important; }
+#isx-root.v-map #isx-frame::after { background: none !important; }
+#isx-root.v-map #isx-resbar::before, #isx-root.v-map #isx-cmd::before, #isx-root.v-map #isx-edge::before, #isx-root .hud-top::before, #isx-root #isx-tabs::before { content: none !important; }
+#isx-root.v-map #isx-globe { inset: calc(var(--t1) + var(--t2)) 0 0 var(--ow) !important; }
+/* menu row */
+#isx-root .hud-top { inset: 0 0 auto 0 !important; height: var(--t1) !important; padding: 0 16px; box-sizing: border-box; background: var(--pan2) !important; border-bottom: 1px solid var(--edge); }
+#isx-root #isx-strip .seg button { height: 30px !important; border-radius: 8px !important; padding: 0 12px !important; }
+#isx-root #isx-strip .seg button[aria-pressed="true"] { background: rgba(255, 210, 122, .14) !important; box-shadow: inset 0 -2px 0 var(--gold); color: #fff !important; }
+#isx-root #isx-strip .st-ind { display: none !important; }
+/* the resource bar: each key figure a chip with its sign, its number, its name and its date */
+#isx-root.v-map #isx-resbar { inset: var(--t1) 0 auto 0 !important; width: auto !important; height: var(--t2) !important; box-sizing: border-box; flex-direction: row !important; align-items: center; gap: 8px !important; padding: 0 var(--m) !important; background: linear-gradient(180deg, var(--pan), var(--pan2)) !important; border-bottom: 2px solid var(--edge) !important; z-index: 8 !important; }
+#isx-root.v-map #isx-resbar .res { flex: 1 1 0; display: grid !important; grid-template: "i v k" auto "i v d" auto / 30px auto minmax(0, 1fr); column-gap: 10px; row-gap: 2px; align-items: center; justify-items: start; text-align: left; height: 44px !important; padding: 0 12px 0 8px !important; border: 1px solid var(--edge) !important; border-radius: 12px !important; background: rgba(255, 255, 255, .025) !important; }
+#isx-root.v-map #isx-resbar .res::before { content: ""; grid-area: i; width: 30px; height: 30px; border-radius: 9px; background: var(--gold); -webkit-mask: var(--ic) center / 18px 18px no-repeat, linear-gradient(#000, #000); -webkit-mask-composite: xor; mask: var(--ic) center / 18px 18px no-repeat, linear-gradient(#000, #000); mask-composite: exclude; }
+#isx-root.v-map #isx-resbar .res .v { grid-area: v; font: 600 21px/1 var(--j) !important; color: #fff !important; }
+#isx-root.v-map #isx-resbar .res .k { grid-area: k; align-self: end; font-size: 10px !important; letter-spacing: .08em !important; white-space: nowrap; overflow: hidden !important; text-overflow: ellipsis; max-width: 100%; }
+#isx-root.v-map #isx-resbar .res .rd6 { grid-area: d; align-self: start; font-size: 11px !important; }
+#isx-root.v-map #isx-resbar .res:nth-child(1) { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 7h10v10H7zM9 2h2v3H9zM13 2h2v3h-2zM9 19h2v3H9zM13 19h2v3h-2zM2 9h3v2H2zM2 13h3v2H2zM19 9h3v2h-3zM19 13h3v2h-3z'/%3E%3C/svg%3E"); }
+#isx-root.v-map #isx-resbar .res:nth-child(2) { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M11 3h2v11l4-4 1.5 1.5L12 18l-6.500-6.500L7 10l4 4zM4 20h16v2H4z'/%3E%3C/svg%3E"); }
+#isx-root.v-map #isx-resbar .res:nth-child(3) { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 17l6-6 4 4 6-7v4h2V5h-7v2h4l-5 6-4-4-7.500 7.500z'/%3E%3C/svg%3E"); }
+#isx-root.v-map #isx-resbar .res:nth-child(4) { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l9 5v2H3V7zM5 11h2v7H5zM9 11h2v7H9zM13 11h2v7h-2zM17 11h2v7h-2zM3 20h18v2H3z'/%3E%3C/svg%3E"); }
+#isx-root.v-map #isx-resbar .res:nth-child(5) { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M18 4l2 1.500L6 20l-2-1.500zM7 4a3 3 0 110 6 3 3 0 010-6zM17 14a3 3 0 110 6 3 3 0 010-6z'/%3E%3C/svg%3E"); }
+#isx-root.v-map #isx-resbar .res:nth-child(6) { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M11 2v11H22a11 11 0 11-11-11zM13 2a9 9 0 019 9h-9z'/%3E%3C/svg%3E"); }
+/* the outliner: the route, act by act */
+#isx-root #isx-tabs, #isx-root #isx-tabs .rt { display: contents !important; }
+#isx-root .rt-route { position: absolute !important; inset: calc(var(--t1) + var(--t2) + var(--m)) auto var(--m) var(--m) !important; width: var(--ow) !important; height: auto !important; margin: 0 !important; box-sizing: border-box; padding: 40px 8px 8px; background: linear-gradient(180deg, var(--pan), var(--pan2)); border: 1px solid var(--edge); border-radius: 14px; z-index: 7; overflow: hidden; }
+#isx-root .rt-route::before { content: "Route"; position: absolute; inset: 0 0 auto 0; height: 32px; padding: 0 14px; font: 600 11px/32px var(--j); letter-spacing: .18em; text-transform: uppercase; color: var(--gold); background: rgba(255, 210, 122, .08); border-bottom: 1px solid var(--edge); }
+#isx-root .rt-segs { flex-direction: column !important; justify-content: flex-start !important; align-items: stretch !important; border: 0 !important; height: 100% !important; gap: 2px; }
+#isx-root .rt-s { flex: 0 0 auto !important; gap: 0 !important; }
+#isx-root .rt-sl { height: 22px !important; align-items: center; padding: 0 8px !important; color: var(--ink3) !important; font-size: 9.5px !important; }
+#isx-root .rt-ms { flex-direction: column !important; }
+#isx-root .rt-st { height: 40px !important; flex: none !important; width: 100% !important; box-sizing: border-box; padding: 0 10px !important; border-radius: 9px !important; align-items: center !important; gap: 10px !important; }
+#isx-root .rt-st::after { display: none !important; }
+#isx-root .rt-st small { width: 20px; color: var(--ink3) !important; font-variant-numeric: tabular-nums; }
+#isx-root .rt-st b { display: inline !important; font-size: 12px !important; letter-spacing: .1em !important; color: #cbd6e0 !important; }
+#isx-root .rt-st.c { background: color-mix(in srgb, var(--rd-step, #ff5d8f) 18%, transparent) !important; box-shadow: inset 3px 0 0 var(--rd-step, #ff5d8f); }
+#isx-root .rt-st.c b { color: #fff !important; }
+/* the event window */
+#isx-root.v-map #isx-cmd { inset: auto auto var(--m) calc(var(--ow) + 2 * var(--m)) !important; width: 468px !important; }
+#isx-root.v-map #isx-tournarr { padding: 0 0 12px !important; background: linear-gradient(180deg, #111c2a, #0b131e) !important; border: 1px solid #3a4f67 !important; border-left: 1px solid #3a4f67 !important; border-radius: 16px !important; box-shadow: 0 24px 60px -20px rgba(0, 0, 0, .9), 0 0 0 4px rgba(5, 8, 13, .5) !important; overflow: hidden; }
+#isx-root.v-map #isx-tournarr::before { display: none !important; }
+#isx-root.v-map #isx-t-k { height: 38px; padding: 0 44px 0 16px !important; display: flex; align-items: center; background: color-mix(in srgb, var(--rd-step, #ff5d8f) 20%, #0e1723); border-bottom: 1px solid #3a4f67; color: #fff !important; }
+#isx-root.v-map #isx-t-k > span { color: #fff !important; } #isx-root.v-map #isx-t-k .ks { color: #d5dee7 !important; margin-left: auto; }
+#isx-root.v-map #isx-t-fold { top: 8px !important; right: 12px !important; color: #fff !important; }
+#isx-root.v-map #isx-t-h, #isx-root.v-map #isx-t-p, #isx-root.v-map #isx-tournarr .tfig, #isx-root.v-map #isx-tournarr .tnav, #isx-root.v-map #isx-t-mech { margin-left: 18px !important; margin-right: 18px !important; }
+#isx-root.v-map #isx-t-h { font-size: 22px !important; margin-top: 14px !important; }
+#isx-root.v-map #isx-t-p { font-size: 14.5px !important; line-height: 1.5 !important; }
+#isx-root.v-map #isx-tournarr .tfig { margin-top: 12px !important; padding: 10px 12px !important; border: 1px solid var(--edge) !important; border-radius: 10px; background: rgba(0, 0, 0, .25); align-items: center !important; }
+#isx-root.v-map #isx-t-v { font-size: 32px !important; }
+#isx-root.v-map #isx-tournarr .tnav { margin-top: 10px !important; }
+#isx-root.v-map #isx-tournarr .howc, #isx-root.v-map #isx-t-more { width: 100%; height: 36px !important; padding: 0 12px !important; justify-content: flex-start; text-align: left; border: 1px solid var(--edge) !important; border-radius: 9px !important; background: rgba(255, 255, 255, .03) !important; color: #dbe4ec !important; }
+#isx-root.v-map #isx-t-mech { margin-top: 6px !important; border: 1px solid var(--edge) !important; border-radius: 9px; padding: 0 12px; background: rgba(255, 255, 255, .03); }
+#isx-root.v-map #isx-t-mech summary { height: 36px !important; color: #dbe4ec !important; }
+/* the map's controls: zoom and key together, top right of the map */
+#isx-root.v-map #isx-edge { inset: calc(var(--t1) + var(--t2) + var(--m)) var(--m) auto auto !important; width: 262px !important; box-sizing: border-box; padding: 40px 12px 10px !important; align-items: stretch !important; background: linear-gradient(180deg, var(--pan), var(--pan2)) !important; border: 1px solid var(--edge) !important; border-radius: 14px !important; gap: 6px; }
+#isx-root.v-map #isx-edge::after { content: "Map key"; position: absolute; inset: 0 0 auto 0; height: 32px; padding: 0 14px; font: 600 11px/32px var(--j); letter-spacing: .18em; text-transform: uppercase; color: var(--gold); background: rgba(255, 210, 122, .08); border-bottom: 1px solid var(--edge); border-radius: 14px 14px 0 0; }
+#isx-root.v-map #isx-zoom { position: absolute !important; right: 8px; top: 3px; z-index: 2; gap: 4px !important; }
+#isx-root.v-map #isx-zoom button { height: 26px !important; min-width: 26px; border: 1px solid var(--edge) !important; border-radius: 7px !important; background: var(--pan2) !important; }
+#isx-root.v-map #isx-zoom .fsl { display: none !important; }
+#isx-root.v-map #isx-legbox { width: auto !important; border: 0 !important; padding: 0 !important; } #isx-root.v-map #isx-legtog { display: none !important; }
+#isx-root.v-map #isx-leg6 .lr { flex-direction: row !important; text-align: left; } #isx-root.v-map #isx-leg6 .lr span { text-align: left; max-width: none; }
+#isx-root.v-map #isx-leg6 .lw { text-align: left; } #isx-root.v-map #isx-leg6 .lfull { float: none; }
+/* moving on: one large button at the lower right; the thesis above it */
+#isx-root .rt-nx { position: absolute !important; right: var(--m); bottom: var(--m); width: 300px !important; height: 58px !important; margin: 0 !important; border-radius: 14px !important; background: linear-gradient(180deg, #ffe2a6, #f0b95a) !important; border: 1px solid #fff1cf !important; box-shadow: 0 0 28px -6px rgba(255, 200, 100, .9) !important; z-index: 8; }
+#isx-root .rt-nx small { color: #4a3208 !important; } #isx-root .rt-nx b, #isx-root .rt-nx svg { color: #1c1202 !important; }
+#isx-root .rt-bk { position: absolute !important; right: calc(var(--m) + 310px); bottom: var(--m); width: 58px !important; height: 58px !important; border-radius: 14px !important; background: var(--pan) !important; border: 1px solid var(--edge) !important; z-index: 8; }
+#isx-root #isx-dock { position: absolute !important; right: var(--m); bottom: calc(var(--m) + 70px); width: 300px; height: 44px !important; padding: 0 !important; justify-content: space-between; z-index: 8; }
+#isx-root #isx-dk-es { border-radius: 12px !important; flex: 1; }
+#isx-root #isx-dock .dk-bmc, #isx-root #isx-dock .dk-sh { width: 44px !important; border: 1px solid var(--edge) !important; border-radius: 12px !important; background: var(--pan) !important; }
+#isx-root #isx-play { position: absolute !important; right: calc(var(--m) + 378px); bottom: var(--m); height: 58px !important; z-index: 8; }
+/* labels on the map: plates, as on a strategy map */
+#isx-root .glab { padding: 5px 9px 5px !important; border-radius: 8px; background: rgba(8, 13, 21, .88) !important; box-shadow: inset 0 0 0 1px #3a4f67; translate: 0 -30px; text-shadow: none !important; color: #dbe4ec !important; }
+#isx-root .glab::before { display: none !important; }
+#isx-root .glab b { font-size: 19px !important; }
+}
+@media (min-width: 761px) and (max-width: 1500px) { #isx-root { --ow: 208px; --t2: 56px; --m: 10px; }
+  #isx-root.v-map #isx-resbar { top: var(--t1) !important; width: auto !important; gap: 6px !important; }
+  #isx-root.v-map #isx-resbar .res { grid-template: "i v" auto "i k" auto / 26px minmax(0, 1fr); padding: 0 8px 0 6px !important; column-gap: 8px; }
+  #isx-root.v-map #isx-resbar .res::before { width: 26px; height: 26px; } #isx-root.v-map #isx-resbar .res .v { font-size: 17px !important; } #isx-root.v-map #isx-resbar .res .k { font-size: 9px !important; letter-spacing: .04em !important; }
+  #isx-root.v-map #isx-resbar .res .rd6 { display: none !important; }
+  #isx-root .rt-s:not(.cur) .rt-st b { display: inline !important; } #isx-root .rt-st b { font-size: 11px !important; } #isx-root .rt-sl .lg { display: inline !important; }
+  #isx-root .rt-st { height: 36px !important; } #isx-root .rt-sl { height: 18px !important; }
+  #isx-root.v-map #isx-cmd { width: 400px !important; bottom: var(--m) !important; } #isx-root.v-map #isx-t-h { font-size: 19px !important; } #isx-root.v-map #isx-t-p { font-size: 13.5px !important; } #isx-root.v-map #isx-t-v { font-size: 27px !important; }
+  #isx-root.v-map #isx-edge { width: 232px !important; bottom: auto !important; }
+  #isx-root .rt-nx { width: 240px !important; height: 52px !important; min-width: 0; margin: 0 !important; } #isx-root .rt-bk { right: calc(var(--m) + 250px); width: 52px !important; height: 52px !important; } #isx-root #isx-dock { width: 240px; bottom: calc(var(--m) + 62px); } #isx-root #isx-play { right: calc(var(--m) + 312px); height: 52px !important; }
+}
+@media (min-width: 761px) and (max-width: 1000px), (min-width: 761px) and (max-height: 640px) { #isx-root { --ow: 168px; --t1: 40px; --t2: 46px; --m: 8px; }
+  #isx-root .hud-top { top: 0 !important; }
+  #isx-root.v-map #isx-resbar .res { height: 36px !important; grid-template: "v" auto "k" auto / minmax(0, 1fr); padding: 0 8px !important; } #isx-root.v-map #isx-resbar .res::before { display: none; }
+  #isx-root.v-map #isx-resbar .res .v { font-size: 15px !important; } #isx-root.v-map #isx-resbar .res .k { font-size: 8.5px !important; }
+  #isx-root .rt-route { padding: 30px 5px 5px; } #isx-root .rt-route::before { height: 26px; line-height: 26px; }
+  #isx-root .rt-st { height: 29px !important; padding: 0 6px !important; gap: 6px !important; } #isx-root .rt-st b { font-size: 10px !important; letter-spacing: .05em !important; } #isx-root .rt-sl { height: 13px !important; font-size: 8.5px !important; }
+  #isx-root.v-map #isx-cmd { width: 318px !important; bottom: var(--m) !important; left: calc(var(--ow) + 2 * var(--m)) !important; }
+  #isx-root.v-map #isx-tournarr { padding: 0 0 8px !important; }
+  #isx-root.v-map #isx-t-k { height: 30px; } #isx-root.v-map #isx-t-h { font-size: 16px !important; margin-top: 8px !important; margin-bottom: 4px !important; } #isx-root.v-map #isx-t-p { font-size: 12px !important; line-height: 1.36 !important; }
+  #isx-root.v-map #isx-t-h, #isx-root.v-map #isx-t-p, #isx-root.v-map #isx-tournarr .tfig, #isx-root.v-map #isx-tournarr .tnav, #isx-root.v-map #isx-t-mech { margin-left: 12px !important; margin-right: 12px !important; }
+  #isx-root.v-map #isx-tournarr .tfig { margin-top: 6px !important; padding: 6px 10px !important; } #isx-root.v-map #isx-t-v { font-size: 22px !important; }
+  #isx-root.v-map #isx-tournarr .howc, #isx-root.v-map #isx-t-more, #isx-root.v-map #isx-t-mech summary { height: 28px !important; } #isx-root.v-map #isx-tournarr .tnav { margin-top: 6px !important; } #isx-root.v-map #isx-t-mech { margin-top: 4px !important; }
+  #isx-root.v-map #isx-edge { width: 206px !important; padding: 34px 9px 6px !important; bottom: auto !important; } #isx-root.v-map #isx-edge::after { height: 28px; line-height: 28px; } #isx-root.v-map #isx-leg6 .lfull { display: none; }
+  #isx-root .rt-nx { width: 196px !important; height: 44px !important; } #isx-root .rt-bk { right: calc(var(--m) + 204px); width: 44px !important; height: 44px !important; } #isx-root #isx-dock { width: 196px; bottom: calc(var(--m) + 52px); height: 40px !important; } #isx-root #isx-play { right: calc(var(--m) + 256px); height: 44px !important; }
+}
+@media (max-width: 760px) { #isx-root #isx-frame { background: #05080d !important; }
+  #isx-root .hud-top { background: #0a111b !important; border-bottom: 2px solid #2c3e52 !important; }
+  #isx-root #isx-cmd { background: linear-gradient(180deg, #111c2a, #0b131e) !important; border-top: 1px solid #3a4f67 !important; border-radius: 16px 16px 0 0 !important; }
+  #isx-root #isx-tabs .rt { background: #0e1723 !important; border-radius: 14px !important; }
+  #isx-root .rt-nx { background: linear-gradient(180deg, #ffe2a6, #f0b95a) !important; box-shadow: 0 0 20px -4px rgba(255, 200, 100, .9) !important; border-radius: 12px !important; } #isx-root .rt-nx small { color: #4a3208 !important; } #isx-root .rt-nx b, #isx-root .rt-nx svg { color: #1c1202 !important; }
+  #isx-root .glab { padding: 4px 7px !important; border-radius: 7px; background: rgba(8, 13, 21, .88) !important; box-shadow: inset 0 0 0 1px #3a4f67; text-shadow: none !important; }
+}
+@media (min-width: 761px) {
+#isx-root.v-map #isx-resbar { align-items: center !important; }
+#isx-root.v-map #isx-resbar .res::before { content: "" !important; display: block !important; position: static !important; opacity: 1 !important; }
+#isx-root .rt-sl { justify-content: flex-start !important; text-align: left !important; margin-top: 4px; }
+#isx-root .rt-s:first-child .rt-sl { margin-top: 0; }
+#isx-root #isx-dock { width: 420px; } #isx-root #isx-dk-es .et { max-width: none !important; overflow: hidden; } #isx-root #isx-dk-es .tt { white-space: nowrap; } #isx-root #isx-dk-es .rel { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+}
+@media (min-width: 1501px) { #isx-root.v-map #isx-globe { left: calc(var(--ow) + 330px) !important; right: 120px !important; } }
+@media (min-width: 761px) and (max-width: 1500px) { #isx-root #isx-dock { width: 240px; } #isx-root #isx-dk-es .rel { display: none !important; } #isx-root #isx-dk-es .et { display: block !important; } #isx-root #isx-dk-es .tt { font-size: 9.5px !important; letter-spacing: .06em !important; } #isx-root.v-map #isx-globe { left: calc(var(--ow) + 150px) !important; } }
+@media (min-width: 761px) and (max-width: 1000px), (min-width: 761px) and (max-height: 640px) { #isx-root #isx-dock { width: 196px; } #isx-root #isx-dk-es .et { display: none !important; } #isx-root #isx-dk-es { flex: none; width: 44px !important; } #isx-root #isx-dock { justify-content: flex-end; gap: 6px; } #isx-root.v-map #isx-globe { left: calc(var(--ow) + 200px) !important; } }
+@media (min-width: 761px) and (max-width: 1500px) { #isx-root { --t2: 64px; }
+  #isx-root.v-map #isx-resbar .res { height: 52px !important; grid-template: "i v" auto "i k" auto "i d" auto / 26px minmax(0, 1fr) !important; row-gap: 1px; }
+  #isx-root.v-map #isx-resbar .res .rd6 { display: block !important; font-size: 9.5px !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  #isx-root.v-map #isx-resbar .res .v { font-size: 16px !important; } }
+@media (min-width: 761px) and (max-width: 1000px), (min-width: 761px) and (max-height: 640px) { #isx-root { --t2: 54px; }
+  #isx-root.v-map #isx-resbar .res { height: 46px !important; grid-template: "v" auto "k" auto "d" auto / minmax(0, 1fr) !important; padding: 0 7px !important; }
+  #isx-root.v-map #isx-resbar .res::before { display: none !important; }
+  #isx-root.v-map #isx-resbar .res .v { font-size: 14px !important; } #isx-root.v-map #isx-resbar .res .rd6 { font-size: 8.5px !important; }
+  /* the page's own compact route (a bar of segments) takes the outliner's place as a slim strip at the foot */
+  #isx-root .rt.cp .rt-route { inset: auto auto var(--m) var(--m) !important; width: 318px !important; height: 44px !important; padding: 4px 10px; border-radius: 12px; }
+  #isx-root .rt.cp .rt-route::before { display: none; }
+  #isx-root .rt.cp ~ * {}
+  #isx-root.v-map #isx-cmd { left: var(--m) !important; bottom: calc(var(--m) + 52px) !important; }
+  #isx-root.v-map #isx-globe { left: 240px !important; }
+}
