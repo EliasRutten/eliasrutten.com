@@ -299,3 +299,21 @@ html:has(#isx-root[data-pal="b0"]), html:has(#isx-root[data-pal="b0"]) body { --
 /* WAICO's mark in the key is dashed, as its coast on the globe */
 #isx-root #isx-leg6 .lr i.o-dash { display: inline-block; width: 16px !important; height: 0 !important; border-top: 2px dashed currentColor; background: none !important; color: #c41e56; }
 #isx-root:not([data-pal="e"]):not([data-pal="a"]) #isx-leg6 .lr i.o-dash { color: #ff5f7e; }
+/* fresh-eyes fixes (6 Dec): WAICO's dashed mark wins over the key's own swatch rules; the small window's key sits at the map's upper
+   right as a small card (it neither covers South America nor runs behind the column's text); Substack on phones: icons and the progress
+   marks in the palette's own colours */
+#isx-root.v-map #isx-leg6 .lr i.o-dash { display: inline-block !important; width: 16px !important; height: 0 !important; border-top: 2px dashed #ff5f7e !important; background: none !important; box-shadow: none !important; }
+#isx-root.v-map[data-pal="e"] #isx-leg6 .lr i.o-dash { border-top-color: #a82850 !important; }
+@media (min-width: 761px) and (max-width: 1000px), (min-width: 761px) and (max-height: 640px) {
+  #isx-root.v-map #isx-legbox { left: calc(var(--mx) + var(--col) + 24px) !important; right: var(--mx) !important; top: auto !important; bottom: calc(var(--bot) + 8px) !important; width: auto !important; padding: 6px 10px !important; display: flex !important; align-items: baseline; gap: 10px; background: color-mix(in srgb, var(--bg) 86%, transparent) !important; border: 0 !important; border-top: 1px solid var(--rule) !important; border-radius: 0 !important; }
+  #isx-root.v-map #isx-leg6 { flex-direction: row !important; flex-wrap: wrap !important; gap: 2px 14px !important; }
+  #isx-root.v-map #isx-legtog { margin: 0 !important; }
+  #isx-root.v-map #isx-legbox.shut #isx-leg6 { display: none !important; }
+}
+@media (max-width: 760px) {
+  #isx-root[data-pal="e"] .hud-top svg, #isx-root[data-pal="e"] .hud-top button, #isx-root[data-pal="e"] .hud-top a { color: var(--ink) !important; }
+  #isx-root[data-pal="e"] .rt-host .rt.ph .tk-seg, #isx-root[data-pal="e"] .rt-host .rt.ph .rt-cp i { background: var(--peach) !important; box-shadow: none !important; }
+  #isx-root[data-pal="e"] .rt-host .rt.ph .tk-seg.on, #isx-root[data-pal="e"] .rt-host .rt.ph .rt-cp i.on, #isx-root[data-pal="e"] .rt-host .rt.ph .rt-cp i.c { background: var(--terra) !important; }
+  #isx-root[data-pal="e"] .rt-host .rt.ph small, #isx-root[data-pal="e"] .rt-host .rt.ph .rt-pl span { color: var(--ink2) !important; }
+  #isx-root[data-pal="e"] #isx-tabs::before, #isx-root[data-pal="e"] #isx-tabs::after { background: none !important; box-shadow: none !important; }
+}

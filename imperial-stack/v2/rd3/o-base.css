@@ -246,3 +246,16 @@
 @media (max-width: 760px) {
   #isx-root .rt-host .rt.ph .rt-nx b { letter-spacing: .03em !important; font-size: 12.5px !important; }
   #isx-root .brand h1 { letter-spacing: .1em !important; font-size: 13px !important; } }
+/* fresh-eyes fixes (6 Dec): the chips keep their icon when their word goes; the strip fits the small window (Firms and Layers as icons);
+   on other tabs the author line gives way so the tab's own switches are never cut */
+@media (min-width: 761px) {
+  #isx-root .kicker .b4mis svg, #isx-root .kicker .wl-tb svg, #isx-root .hlpb svg { display: block !important; width: 13px; height: 13px; }
+  #isx-root:not(.v-map) .kicker a.er-home, #isx-root:not(.v-map) .kicker .kv { display: none !important; }
+}
+@media (min-width: 761px) and (max-width: 1000px), (min-width: 761px) and (max-height: 640px) {
+  #isx-root #isx-strip .seg button { padding: 0 6px !important; letter-spacing: .08em !important; font-size: 11px !important; }
+  #isx-root #isx-strip .seg button em, #isx-root #isx-strip .tp span { display: none !important; }
+  #isx-root #isx-strip .tp { padding: 0 6px !important; }
+  #isx-root #isx-strip .st-div { margin: 0 4px !important; }
+  #isx-root .brand h1 { font-size: 14px !important; letter-spacing: .14em !important; }
+}
