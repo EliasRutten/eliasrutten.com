@@ -107,6 +107,13 @@ const SFX = (() => {
   const ramp = (g, v, s) => { try { const t = ctx.currentTime; g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(g.gain.value, t); g.gain.linearRampToValueAtTime(v, t + s); } catch (e) { /* no audio */ } };
   const wake = () => { if (!on || !begun || !ensure()) return; try { if (ctx.state === 'suspended' && !document.hidden) ctx.resume(); } catch (e) { /* stays silent */ } ramp(master, 1, .4); load(); };
   const rest = () => { if (!ctx) return; ramp(master, 0, 1); setTimeout(() => { try { if (!on && ctx.state === 'running') ctx.suspend(); } catch (e) { /* already stopped */ } }, 1100); };
+  /* 5 Dec, after Elias saw the story “bug” when he entered with sound on: with sound on, everything audio used to start at the instant of Begin
+     (the audio device opened, twelve files fetched and decoded) in the same moment as the first camera flight and the first typing, which
+     can stall a real laptop for a second. A reader who has switched sound on (stored from an earlier visit, or the switch on the start
+     screen) has asked for it, so the context and the files are now got ready while the start screen stands, as soon as the page is
+     ready; Begin then only resumes the clock. With sound off nothing is fetched or opened, as before. */
+  const prewarm = () => { if (!on || ctx || !ext) return; if (ensure()) load(); };
+  if (on) { let n = 0; const iv = setInterval(() => { if (window.__ready || ++n > 60) { clearInterval(iv); setTimeout(prewarm, 600); } }, 500); }
   document.addEventListener('visibilitychange', () => { if (!ctx) return; try { if (document.hidden) ctx.suspend(); else if (on && begun) ctx.resume(); } catch (e) { /* stays as it is */ } });
   const paint = () => document.querySelectorAll('[data-snd]').forEach(b => { b.setAttribute('aria-checked', String(on)); b.title = on ? 'Sound is on: a few soft sounds at the big moments. Press to switch it off (S)' : 'Sound is off. Press for a few soft sounds at the big moments (S)'; const l = b.querySelector('b'); if (l) l.textContent = on ? 'Sound on' : 'Sound off'; });
   const play = (name, o = {}) => { if (LOG) LOG.push([Math.round(performance.now() - t0 + (o.delay || 0) * 1000), name, o.gain || 1]); if (!on) return;
@@ -119,7 +126,7 @@ const SFX = (() => {
     play, get on() { return on; },
     /* the first press of Begin: the gesture that lets audio start. Nothing is fetched unless sound is on */
     begin() { begun = true; t0 = performance.now(); if (LOG) LOG.length = 0; wake(); },
-    set(v) { on = !!v; try { localStorage.setItem('sj-sound', on ? '1' : '0'); } catch (e) { /* no storage */ } paint(); if (on) wake(); else rest(); },
+    set(v) { on = !!v; try { localStorage.setItem('sj-sound', on ? '1' : '0'); } catch (e) { /* no storage */ } paint(); if (on) { wake(); prewarm(); } else rest(); },
     toggle() { this.set(!on); },
     /* SJ-16's voice lowers every layer with one call, and lets them back up */
     duck(v = .3, s = .25) { if (ctx) ramp(duckG, v, s); }, unduck(s = .6) { if (ctx) ramp(duckG, 1, s); },

@@ -57,18 +57,11 @@ function clear() { anims.forEach(a => { try { a.cancel(); } catch (e) { /* ignor
 /* SJ-9 (P5): the look-ahead is half a second (it was one and a half): each letter's animation makes the browser keep the letter as a
    layer of its own from the moment the animation is made, so about forty letters were layers at any time while a line was typed; now
    about fifteen. Half a second is still far more than any stall of the page, and the pump runs every 150 ms to keep the window full */
-/* SJ-15 (speed): the animations are also TAKEN AWAY in batches. Until now each letter's animation was cancelled the instant it finished and
-   each flare's layer fell away when it ended: about sixty times a second the browser had to rebuild its list of layers for the whole
-   page (the trace of 4 Dec: 1.7 ms each time, the largest part of the browser's own work while Max types). Now a finished letter keeps
-   its (invisible, finished) animation until the next pump, 150 ms at most, and the pump takes away everything that is over in one go:
-   one rebuild every 150 ms. What the reader sees is unchanged: a letter still appears at its planned picture, on the browser's clock. */
-function pump(tk) { if (tk !== token || !S || S.done || S.pausedAt != null) return; const O = S.t0 + S.paused, now = tNow(), lim = now + 500, cells = S.cells, at = S.times, A = S.A, B = S.B, fl = S.hold + S.decay;
-  while (S.fin < S.next && at[S.fin] + 34 <= now) { const i = S.fin++, a = A[i]; if (!a) continue; cells[i].style.opacity = '1'; live.delete(a); A[i] = null; try { a.cancel(); } catch (e) { /* ignore */ } }
-  while (S.finB < S.next && at[S.finB] + fl + 34 <= now) { const i = S.finB++, b = B[i]; if (!b) continue; live.delete(b); B[i] = null; try { b.cancel(); } catch (e) { /* ignore */ } }
+function pump(tk) { if (tk !== token || !S || S.done || S.pausedAt != null) return; const O = S.t0 + S.paused, lim = tNow() + 500, cells = S.cells, at = S.times;
   while (S.next < cells.length && at[S.next] <= lim) { const i = S.next++, c = cells[i]; if (!c) continue;
-    const a = c.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 1, delay: Math.max(0, at[i]), easing: 'steps(1, end)', fill: 'forwards' }); a.startTime = O; live.add(a); A[i] = a;
-    const h = c.lastElementChild; if (h && h.className === 'h') { const b = h.animate([{ opacity: 1 }, { opacity: 1, offset: S.hold / fl, easing: 'cubic-bezier(.25,.6,.3,1)' }, { opacity: 0 }], { duration: fl, delay: Math.max(0, at[i]), fill: 'forwards' }); b.startTime = O; live.add(b); B[i] = b; } }
-  if (S.fin < cells.length || S.finB < cells.length) S.pumpT = setTimeout(() => pump(tk), 150); }
+    const a = c.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 1, delay: Math.max(0, at[i]), easing: 'steps(1, end)', fill: 'forwards' }); a.startTime = O; live.add(a); a.onfinish = () => { c.style.opacity = '1'; live.delete(a); try { a.cancel(); } catch (e) { /* ignore */ } };
+    const h = c.lastElementChild; if (h && h.className === 'h') { const b = h.animate([{ opacity: 1 }, { opacity: 1, offset: S.hold / (S.hold + S.decay), easing: 'cubic-bezier(.25,.6,.3,1)' }, { opacity: 0 }], { duration: S.hold + S.decay, delay: Math.max(0, at[i]) }); b.startTime = O; live.add(b); b.onfinish = () => live.delete(b); } }
+  if (S.next < cells.length) S.pumpT = setTimeout(() => pump(tk), 150); }
 function settle(tk) { if (tk !== token || !S || S.done) return; S.done = true; clear(); el.classList.add('whole'); car.style.opacity = '0'; if (L.onDone) L.onDone(S.id); }
 
 /* show a passage. o: id, cps, breath, whole (no typing), flare, fade, parts: [[start, end], …] one for each script line in it,
@@ -91,7 +84,7 @@ L.show = (text, o = {}) => {
     const c = document.createElement('span'); c.className = figAt(i) ? 'c g' : 'c'; c.textContent = ch; if (k) c.style.setProperty('--ph', (nonSp * 7) % 2 ? '1' : '0'); nonSp++;
     if (o.flare !== false && !o.whole) { const h = document.createElement('i'); h.className = 'h'; h.textContent = ch; c.appendChild(h); } (df || w).appendChild(c); cells.push(c); });
   el.textContent = ''; el.className = o.whole ? 'whole' : ''; el.appendChild(fr); if (sr) sr.textContent = text; car.style.opacity = '0';
-  S = { id: o.id, done: !!o.whole, t0: clock(), end: 0, len: T.length, rests: [], times: [], paused: 0, pausedAt: null, timer: 0, total: 0, cells: [], next: 0, pumpT: 0, fin: 0, finB: 0, A: [], B: [] };
+  S = { id: o.id, done: !!o.whole, t0: clock(), end: 0, len: T.length, rests: [], times: [], paused: 0, pausedAt: null, timer: 0, total: 0, cells: [], next: 0, pumpT: 0 };
   if (o.whole) { if (o.fade) { const a = inner.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: 'ease-out' }); anims.push(a); a.onfinish = () => { anims = anims.filter(x => x !== a); }; } return S; }   /* SJ-9: a finished fade is not counted as alive */
   /* the plan: one letter every F pictures; a rest after a comma, a longer one after a full stop; all in whole pictures */
   /* SJ-6b: any rate (40 a second is one letter every 1.5 pictures at 60 Hz): the plan is exact, and each letter is put on the whole picture nearest its time */
