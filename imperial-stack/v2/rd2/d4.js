@@ -1,6 +1,5 @@
-/* RD-2 · direction 4 · editorial, three palettes (data-pal on #isx-root: a warm paper, b claret and ink, c cool grey-blue). The globe keeps
-   RD-1's form (a map, not a planet: flat land on a flat sea, hairline coasts, almost no glow); only its tones change. On the two light
-   grounds every flow colour is darkened until it holds 4.5:1 against the page (rd2/globe.js cfg.hue). */
+/* RD-2 · direction 4 · editorial, three palettes, (data-pal on #isx-root: a warm paper, b claret and ink, c slate teal, d ink and salmon; the pale grey-blue one was dropped on his word, 5 Dec). The globe keeps
+   RD-1's form (a map, not a planet: flat land on a flat sea, hairline coasts, almost no glow); only its tones change. On the light ground (a) every flow colour is darkened until it holds 4.5:1 against the page (cfg.hue). */
 (function () {
   const lum = c => { const f = v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }; return .2126 * f(c[0]) + .7152 * f(c[1]) + .0722 * f(c[2]); };
   const cr = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
@@ -8,8 +7,9 @@
   const rgb = (h, s, l) => { const f = (p, q, t) => { t = (t + 1) % 1; return t < 1 / 6 ? p + (q - p) * 6 * t : t < .5 ? q : t < 2 / 3 ? p + (q - p) * (2 / 3 - t) * 6 : p; }; const q = l < .5 ? l * (1 + s) : l + s - l * s, p = 2 * l - q; return [f(p, q, h + 1 / 3), f(p, q, h), f(p, q, h - 1 / 3)].map(v => Math.round(v * 255)); };
   const P = {
     a: { light: 1, bg: [246, 236, 223], ink: '29,26,23', sea: '#cfdbdd', land: 'rgba(253,249,242,.97)', landUS: 'rgba(240,229,212,.98)', coast: 'rgba(29,26,23,.34)', pax: 'rgba(22,82,160,.9)', endorse: 'rgba(22,82,160,.55)', waico: 'rgba(196,30,86,.9)', both: 'rgba(104,60,170,.9)', ai: 'rgba(122,88,0,.75)', us: 'rgba(29,26,23,.9)', grat: ['#1d1a17', .09] },
-    b: { light: 0, bg: [28, 17, 22], ink: '255,248,239', sea: '#120a0e', land: 'rgba(244,234,223,.11)', landUS: 'rgba(244,234,223,.19)', coast: 'rgba(244,234,223,.26)', pax: 'rgba(125,180,250,.75)', endorse: 'rgba(125,180,250,.45)', waico: 'rgba(255,95,126,.85)', both: 'rgba(190,160,240,.85)', ai: 'rgba(240,200,140,.6)', us: 'rgba(244,234,223,.9)', grat: ['#f4eadf', .05] },
-    c: { light: 1, bg: [229, 235, 239], ink: '19,32,42', sea: '#b3c4cf', land: 'rgba(246,249,251,.97)', landUS: 'rgba(226,234,240,.98)', coast: 'rgba(19,32,42,.36)', pax: 'rgba(18,78,158,.9)', endorse: 'rgba(18,78,158,.55)', waico: 'rgba(196,30,86,.9)', both: 'rgba(104,60,170,.9)', ai: 'rgba(122,88,0,.75)', us: 'rgba(19,32,42,.9)', grat: ['#13202a', .1] },
+    d: { light: 0, bg: [16, 25, 36], ink: '255,248,239', sea: '#0a111a', land: 'rgba(246,234,221,.1)', landUS: 'rgba(246,234,221,.18)', coast: 'rgba(214,224,234,.26)', pax: 'rgba(125,180,250,.78)', endorse: 'rgba(125,180,250,.45)', waico: 'rgba(255,95,126,.85)', both: 'rgba(190,160,240,.85)', ai: 'rgba(240,200,140,.6)', us: 'rgba(246,234,221,.9)', grat: ['#d6e0ea', .05] },
+    b: { light: 0, warm: 1, bg: [28, 17, 22], ink: '255,248,239', sea: '#150b10', land: 'rgba(92,58,62,.78)', landUS: 'rgba(150,104,98,.82)', coast: 'rgba(244,220,205,.4)', pax: 'rgba(125,180,250,.75)', endorse: 'rgba(125,180,250,.45)', waico: 'rgba(255,95,126,.85)', both: 'rgba(190,160,240,.85)', ai: 'rgba(240,200,140,.6)', us: 'rgba(244,234,223,.9)', grat: ['#f4eadf', .05] },
+    c: { light: 0, bg: [20, 42, 50], ink: '255,255,255', sea: '#0c1c22', land: 'rgba(238,245,244,.11)', landUS: 'rgba(238,245,244,.2)', coast: 'rgba(210,230,230,.28)', pax: 'rgba(130,185,255,.8)', endorse: 'rgba(130,185,255,.45)', waico: 'rgba(255,105,135,.88)', both: 'rgba(195,165,245,.85)', ai: 'rgba(241,205,140,.65)', us: 'rgba(238,245,244,.9)', grat: ['#d2e6e6', .06] },
   };
   const pal = () => P[document.getElementById('isx-root').getAttribute('data-pal')] || P.b;
   const memo = {};
@@ -19,15 +19,16 @@
     if (f.trunk) { o.push({ track: 1, color: [f.rgba(.95), f.rgba(.95)], stroke: .13 + .82 * f.k }); o.push({ color: [mark, mark], stroke: .15 + .84 * f.k, dl: .018, dg: f.near ? .23 : .48, ig: (f.i * .37) % 1, time: t }); }
     else o.push({ track: 1, color: [f.rgba(.8), f.rgba(.8)], stroke: .08 + .5 * f.k, dl: .46, dg: .04, ig: (f.i * .23) % 1, time: t * 1.6 });
     return o; };
+  const pov = () => { if (window.__rdPov) return window.__rdPov; const p = ISX.stepPov(); if (innerWidth < 761) return p; return { lat: p.lat, lng: p.lng + 2, altitude: Math.min(1.8, Math.max(1.2, p.altitude * .74)) }; };
   const go = () => { const p = pal(); return window.RD2({
     land: p.land, landUS: p.landUS, coast: p.coast, pax: p.pax, endorse: p.endorse, waico: p.waico, both: p.both, ai: p.ai,
-    blocFill: p.light ? 0 : .07, subjectFill: p.light ? .5 : .4, subjectStroke: 1, usStroke: p.us, alt: .004, tex: p.light ? [0, 0, 0] : [.02, .02, .025], emissive: [p.sea, 1], atmo: p.light ? false : ['#c9a9a0', .05], grat: p.grat, spin: false,
+    blocFill: p.light || p.warm ? 0 : .07, subjectFill: p.light ? .5 : .4, subjectStroke: 1, usStroke: p.us, alt: .004, tex: p.light ? [0, 0, 0] : [.02, .02, .025], emissive: [p.sea, 1], atmo: p.light ? false : ['#b9c4d0', .05], grat: p.grat, spin: false,
     hue, flow, altK: .8,
     ring: r => Object.assign({}, r, { r: r.r * .5, period: 2600, color: /255,\s*255,\s*255|#fff/i.test(r.color) ? (p.light ? `rgb(${p.ink})` : r.color) : hue(r.color) }),
     point: pt => { if (p.light && /255,\s*255,\s*255|#fff/i.test(pt.color)) pt.color = /\.2\)/.test(pt.color) ? `rgba(${p.ink},.25)` : `rgb(${p.ink})`; },
-    pov: window.__rdPov || (innerWidth < 761 ? { lat: 30, lng: -42, altitude: ISX.stepPov().altitude } : { lat: 30, lng: -38, altitude: 1.62 }),
+    pov,
   }); };
   const sw = () => { document.getElementById('isx-root').style.setProperty('--rd-step', hue((ISX.steps[ISX.step] || {}).c || '#f1efea'));
     if (pal().light) document.querySelectorAll('#isx-leg6 i.bar, #isx-leg6 i').forEach(i => { const c = getComputedStyle(i).backgroundColor; if (c && c !== 'rgba(0, 0, 0, 0)' && !i.dataset.rd) { i.dataset.rd = 1; i.style.background = hue(c); } }); };
-  window.__rdGo = () => { const r = go(); sw(); return r; };
+  window.__rdGo = () => { const r = go(); sw(); return r; }; window.__rdStep = sw; window.__rdPovFn = typeof pov === 'function' ? pov : null;
 })();

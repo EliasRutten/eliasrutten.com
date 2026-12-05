@@ -259,3 +259,11 @@ html, body { margin: 0 !important; padding: 0 !important; background: #04070b !i
   #isx-root.v-map #isx-resbar .res .v { font: 400 16.5px/1 var(--pix) !important; }
   #isx-root.v-map #isx-resbar .res .rd6 { font-size: 9.5px !important; }
 }
+/* phones, second pass: tags without boxes, the title in the story's label face, amber only on the figure and on Next */
+@media (max-width: 760px) {
+  #isx-root .glab { background: none !important; box-shadow: none !important; padding: 0 !important; text-align: center; color: #dbe4ec !important; text-shadow: 0 0 4px #04070b, 0 0 8px #04070b, 0 0 14px #04070b !important; }
+  #isx-root .glab b { display: block; margin: 3px 0 0 !important; font: 400 16.5px/1 "Departure Mono", monospace !important; color: #fff !important; }
+  #isx-root .glab.hub { color: #fff !important; box-shadow: none !important; }
+  #isx-root #isx-t-h { font: 600 20px/1.15 "Chakra Petch", "Saira", sans-serif !important; letter-spacing: .02em !important; text-transform: none !important; color: #fff !important; }
+  #isx-root #isx-t-v { color: #ffdc9a !important; }
+}

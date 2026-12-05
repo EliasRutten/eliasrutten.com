@@ -13,5 +13,5 @@
     flow, pov, altK: .8,
   });
   const sw = () => { document.getElementById('isx-root').style.setProperty('--rd-step', (ISX.steps[ISX.step] || {}).c || '#e4ecf3'); };
-  window.__rdGo = () => { const r = go(); sw(); return r; };
+  window.__rdGo = () => { const r = go(); sw(); return r; }; window.__rdStep = sw; window.__rdPovFn = typeof pov === 'function' ? pov : null;
 })();
