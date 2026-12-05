@@ -1,0 +1,110 @@
+/* RD-3 · Original, version O3 · “Rail” (6 Dec 2026). Statistics on top and wide (his standing rule): the six figures run as a rail under
+   the top bar, each with its name and date, split by fading hairlines. The step's words stand at the left, mid-height, without a box,
+   with the step's figure large; the key at the lower right as lettering; the route is a lit track along the foot with Next at its
+   right end. The top bar is lettering with a slim strip of tabs, as in O1. Read with o-base.css. */
+@media (min-width: 761px) {
+#isx-root[data-ov="3"] { --px: 32px; --rail: 84px; padding: 0 !important; }
+#isx-root[data-ov="3"] .wrap { max-width: none !important; padding: 10px 12px !important; }
+#isx-root[data-ov="3"].v-map #isx-frame { height: calc(100dvh - 20px) !important; }
+#isx-root[data-ov="3"] #isx-frame { background: radial-gradient(1px 1px at 12% 38%, rgba(200,225,255,.5) 50%, transparent 51%), radial-gradient(1px 1px at 73% 33%, rgba(200,225,255,.5) 50%, transparent 51%), radial-gradient(1px 1px at 94% 72%, rgba(200,225,255,.45) 50%, transparent 51%), radial-gradient(1px 1px at 46% 92%, rgba(200,225,255,.4) 50%, transparent 51%), radial-gradient(62% 66% at 56% 58%, #0a1a31 0%, #050b15 60%, #03060b 100%) !important; }
+#isx-root[data-ov="3"].v-map #isx-frame::after { inset: 0 !important; border-radius: inherit !important; z-index: 4; pointer-events: none; box-shadow: none !important;
+  background: linear-gradient(90deg, rgba(3,6,11,.78) 0%, rgba(3,6,11,.4) 22%, rgba(3,6,11,0) 36%), linear-gradient(0deg, rgba(3,6,11,.85) 0%, rgba(3,6,11,0) 14%) !important; }
+#isx-root[data-ov="3"].v-map .globebox, #isx-root[data-ov="3"].v-map #isx-scene-map { height: 100% !important; }
+#isx-root[data-ov="3"].v-map #isx-globe { inset: calc(var(--rail) + 60px) 0 50px 16% !important; width: auto !important; height: auto !important; transform: none !important; }
+#isx-root[data-ov="3"].v-map .gskel { display: none !important; }
+
+/* the top bar: lettering and a slim strip, as O1 */
+#isx-root[data-ov="3"] .hud-top { inset: 20px var(--px) auto var(--px) !important; height: 40px !important; display: flex !important; align-items: center; gap: 24px; z-index: 8 !important; }
+#isx-root[data-ov="3"] .brand { display: flex !important; align-items: center; gap: 22px; width: auto !important; flex: none; }
+#isx-root[data-ov="3"] .brand h1 { order: -1; margin: 0 !important; font-size: 16px !important; letter-spacing: .3em !important; white-space: nowrap; }
+#isx-root[data-ov="3"] .kicker { margin: 0 !important; height: auto !important; gap: 8px !important; }
+#isx-root[data-ov="3"] .kicker .er-ps { display: none !important; }
+#isx-root[data-ov="3"] .kicker .kl { display: inline-flex; align-items: center; gap: 8px; }
+#isx-root[data-ov="3"] .wipk .wipw { display: none !important; } #isx-root[data-ov="3"] .wipk .wips { display: inline !important; }
+#isx-root[data-ov="3"] #isx-strip { margin-left: auto !important; height: 40px !important; padding: 0 4px !important; }
+#isx-root[data-ov="3"] #isx-strip .seg { height: 32px !important; }
+#isx-root[data-ov="3"] #isx-strip .seg button { height: 32px !important; padding: 0 14px !important; font-size: 12px !important; }
+#isx-root[data-ov="3"] #isx-strip .seg button .lg { display: none !important; } #isx-root[data-ov="3"] #isx-strip .seg button .sm { display: inline !important; }
+#isx-root[data-ov="3"] #isx-strip .st-ind { height: 32px !important; }
+#isx-root[data-ov="3"] #isx-strip .tp { height: 32px !important; padding: 0 10px !important; font-size: 12px !important; }
+#isx-root[data-ov="3"] #isx-st-ctx, #isx-root[data-ov="3"] #isx-tgl { display: flex !important; align-items: center; height: 32px !important; }
+
+/* the rail of figures */
+#isx-root[data-ov="3"].v-map #isx-resbar { inset: 80px var(--px) auto var(--px) !important; width: auto !important; height: var(--rail) !important; display: grid !important; grid-template-columns: repeat(6, 1fr) !important; gap: 0 !important; z-index: 6;
+  border-top: 1px solid var(--o-line); border-bottom: 1px solid var(--o-line); background: linear-gradient(180deg, rgba(6,10,16,.7), rgba(6,10,16,.35)) !important; border-radius: 0; }
+#isx-root[data-ov="3"].v-map #isx-resbar::before { display: none; }
+#isx-root[data-ov="3"].v-map #isx-resbar .res { width: auto !important; align-content: center; padding: 0 18px !important; border: 0 !important; border-left: 1px solid transparent !important; border-image: linear-gradient(180deg, transparent 18%, var(--o-line2) 40%, var(--o-line2) 60%, transparent 82%) 1 !important; }
+#isx-root[data-ov="3"].v-map #isx-resbar .res:first-child { border-image: none !important; border-left: 0 !important; padding-left: 4px !important; }
+#isx-root[data-ov="3"].v-map #isx-resbar .res .v { font-size: 24px !important; }
+#isx-root[data-ov="3"].v-map #isx-resbar .res .k { white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis; }
+#isx-root[data-ov="3"].v-map #isx-resbar .res:hover { background: linear-gradient(180deg, rgba(255,255,255,.04), transparent) !important; }
+
+/* the step's words: the left column, mid-height, no box */
+#isx-root[data-ov="3"].v-map #isx-cmd { inset: calc(80px + var(--rail) + 44px) auto auto var(--px) !important; width: 430px !important; height: auto !important; display: block !important; z-index: 6 !important; }
+#isx-root[data-ov="3"].v-map #isx-cmd > .bigbtn { display: none !important; }
+#isx-root[data-ov="3"].v-map #isx-tournarr { width: auto !important; height: auto !important; padding: 0 !important; background: none !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; backdrop-filter: none !important; }
+#isx-root[data-ov="3"].v-map #isx-tournarr::before { left: 0 !important; top: -18px !important; width: 64px !important; height: 3px !important; }
+#isx-root[data-ov="3"].v-map #isx-t-fold { top: -6px !important; right: 0 !important; }
+#isx-root[data-ov="3"].v-map #isx-t-k { padding-right: 28px; }
+#isx-root[data-ov="3"].v-map #isx-t-h { font-size: 34px !important; line-height: 1.06 !important; margin: 14px 0 12px !important; }
+#isx-root[data-ov="3"].v-map #isx-t-p { font-size: 16px !important; display: block !important; -webkit-line-clamp: unset !important; max-height: none !important; overflow: visible !important; }
+#isx-root[data-ov="3"].v-map #isx-tournarr .tfig { display: block !important; border: 0 !important; border-top: 1px solid var(--o-line) !important; padding: 16px 0 0 !important; margin: 20px 0 0 !important; }
+#isx-root[data-ov="3"].v-map #isx-t-v { font-size: 50px !important; }
+#isx-root[data-ov="3"].v-map #isx-t-c { margin-top: 8px !important; max-width: 380px; }
+#isx-root[data-ov="3"].v-map #isx-tournarr .tnav { margin: 14px 0 0 !important; justify-content: flex-start !important; display: flex !important; }
+#isx-root[data-ov="3"].v-map #isx-t-mech { margin: 10px 0 0 !important; }
+
+/* the key and the zoom: lower right, lettering */
+#isx-root[data-ov="3"].v-map #isx-edge { inset: auto var(--px) 112px auto !important; width: 236px !important; height: auto !important; display: flex !important; flex-direction: column; align-items: flex-end; gap: 12px; z-index: 6 !important; }
+#isx-root[data-ov="3"].v-map #isx-edge::before { content: ""; position: absolute; inset: -26px -40px -30px -80px; z-index: -1; pointer-events: none; background: radial-gradient(ellipse 76% 66% at 66% 52%, rgba(3,6,11,.84) 0%, rgba(3,6,11,.56) 55%, rgba(3,6,11,0) 100%); }
+#isx-root[data-ov="3"].v-map #isx-zoom { display: flex !important; gap: 8px; margin: 0 !important; }
+#isx-root[data-ov="3"].v-map #isx-zoom button { height: 34px !important; min-width: 34px; }
+#isx-root[data-ov="3"].v-map #isx-legbox { width: 236px !important; box-sizing: border-box; margin: 0 !important; padding: 0 14px 0 0 !important; background: none !important; border: 0 !important; border-right: 1px solid var(--o-line2) !important; border-radius: 0 !important; box-shadow: none !important; backdrop-filter: none !important; }
+#isx-root[data-ov="3"].v-map #isx-legtog { justify-content: flex-end !important; gap: 10px; padding: 0 !important; height: 24px !important; }
+#isx-root[data-ov="3"].v-map #isx-leg6 .lr { flex-direction: row-reverse; justify-content: flex-start; text-align: right; display: flex !important; gap: 9px; border: 0 !important; padding-top: 0 !important; margin-top: 5px !important; align-items: center; }
+#isx-root[data-ov="3"].v-map #isx-leg6 .lr span { flex: none !important; width: auto !important; white-space: normal !important; max-width: 200px; }
+#isx-root[data-ov="3"].v-map #isx-leg6 .lw { text-align: right; } #isx-root[data-ov="3"].v-map #isx-leg6 .lfull { float: right; }
+
+/* the route: a lit track; no bar behind it, a ground that fades up from the foot */
+#isx-root[data-ov="3"] #isx-tabs { inset: auto var(--px) 18px var(--px) !important; height: 66px !important; z-index: 8 !important; }
+#isx-root[data-ov="3"] #isx-tabs::before { content: ""; position: absolute; inset: -46px calc(-1 * var(--px)) -18px; z-index: -1; pointer-events: none; background: linear-gradient(0deg, rgba(3,6,11,.94) 0%, rgba(3,6,11,.6) 55%, rgba(3,6,11,0) 100%); border-radius: 0 0 26px 26px; }
+#isx-root[data-ov="3"] #isx-tabs .rt { height: 66px !important; background: none !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; }
+#isx-root[data-ov="3"] #isx-tabs .rt > .rt-route { border-bottom: 1px solid var(--o-line2); }
+#isx-root[data-ov="3"] .rt-host .rt .rt-bk { border: 1px solid var(--o-line2) !important; height: 46px !important; width: 46px !important; }
+#isx-root[data-ov="3"] .rt-host .rt .rt-nx { min-width: 220px; height: 50px !important; }
+}
+@media (min-width: 761px) and (max-width: 1500px) {
+  #isx-root[data-ov="3"] { --px: 22px; --rail: 76px; }
+  #isx-root[data-ov="3"] .hud-top { gap: 14px; } #isx-root[data-ov="3"] .brand { gap: 14px; } #isx-root[data-ov="3"] .brand h1 { font-size: 14px !important; letter-spacing: .22em !important; }
+  #isx-root[data-ov="3"] .kicker a.er-home, #isx-root[data-ov="3"] .kicker .kv, #isx-root[data-ov="3"] #isx-strip .tp small, #isx-root[data-ov="3"] .kicker .b4mis span, #isx-root[data-ov="3"] .kicker .wl-tb span { display: none !important; }
+  #isx-root[data-ov="3"] #isx-strip .seg button { padding: 0 9px !important; font-size: 11px !important; letter-spacing: .12em !important; }
+  #isx-root[data-ov="3"].v-map #isx-resbar { top: 72px !important; } #isx-root[data-ov="3"].v-map #isx-resbar .res { padding: 0 12px !important; } #isx-root[data-ov="3"].v-map #isx-resbar .res .v { font-size: 19px !important; } #isx-root[data-ov="3"].v-map #isx-resbar .res .k { font-size: 9.5px !important; letter-spacing: .07em !important; }
+  #isx-root[data-ov="3"].v-map #isx-cmd { width: 360px !important; top: calc(72px + var(--rail) + 34px) !important; }
+  #isx-root[data-ov="3"].v-map #isx-t-h { font-size: 26px !important; } #isx-root[data-ov="3"].v-map #isx-t-p { font-size: 14px !important; } #isx-root[data-ov="3"].v-map #isx-t-v { font-size: 36px !important; }
+  #isx-root[data-ov="3"] .rt-host .rt .rt-sl .lg, #isx-root[data-ov="3"] #isx-dk-es .rel { display: none !important; }
+  #isx-root[data-ov="3"] .rt-host .rt .rt-nx { min-width: 170px; }
+  #isx-root[data-ov="3"].v-map #isx-leg6 .lw { display: none !important; } #isx-root[data-ov="3"].v-map #isx-edge { bottom: 100px !important; }
+}
+@media (min-width: 761px) and (max-height: 830px) {
+  #isx-root[data-ov="3"].v-map #isx-t-h { font-size: 23px !important; margin: 8px 0 8px !important; } #isx-root[data-ov="3"].v-map #isx-t-p { font-size: 13.5px !important; line-height: 1.48 !important; } #isx-root[data-ov="3"].v-map #isx-t-v { font-size: 32px !important; }
+  #isx-root[data-ov="3"].v-map #isx-tournarr .tfig { margin-top: 12px !important; padding-top: 10px !important; }
+}
+@media (min-width: 761px) and (max-width: 1000px), (min-width: 761px) and (max-height: 640px) {
+  #isx-root[data-ov="3"] { --px: 16px; --rail: 62px; }
+  #isx-root[data-ov="3"] .hud-top { top: 12px !important; height: 34px !important; }
+  #isx-root[data-ov="3"] .wipk span, #isx-root[data-ov="3"] .hlpb { display: none !important; }
+  #isx-root[data-ov="3"].v-map #isx-resbar { top: 56px !important; grid-template-columns: repeat(3, 1fr) !important; height: auto !important; row-gap: 4px !important; padding: 4px 0; }
+  #isx-root[data-ov="3"].v-map #isx-resbar .res { padding: 0 8px !important; grid-template-areas: "v d" "k k"; grid-template-columns: auto 1fr; column-gap: 8px; row-gap: 0; }
+  #isx-root[data-ov="3"].v-map #isx-resbar .res:nth-child(4) { border-image: none !important; border-left: 0 !important; padding-left: 4px !important; }
+  #isx-root[data-ov="3"].v-map #isx-resbar .res .v { font-size: 15px !important; } #isx-root[data-ov="3"].v-map #isx-resbar .res .k { font-size: 8.5px !important; } #isx-root[data-ov="3"].v-map #isx-resbar .res .rd6 { font-size: 9.5px !important; align-self: center; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; }
+  #isx-root[data-ov="3"].v-map #isx-cmd { width: 300px !important; top: 170px !important; }
+  #isx-root[data-ov="3"].v-map #isx-tournarr::before { top: -10px !important; }
+  #isx-root[data-ov="3"].v-map #isx-t-h { font-size: 18px !important; margin: 4px 0 4px !important; } #isx-root[data-ov="3"].v-map #isx-t-p { font-size: 12.5px !important; line-height: 1.4 !important; }
+  #isx-root[data-ov="3"].v-map #isx-t-v { font-size: 24px !important; } #isx-root[data-ov="3"].v-map #isx-t-c { font-size: 11px !important; }
+  #isx-root[data-ov="3"].v-map #isx-tournarr .tfig { margin-top: 6px !important; padding-top: 6px !important; } #isx-root[data-ov="3"].v-map #isx-tournarr .tnav { margin-top: 4px !important; }
+  #isx-root[data-ov="3"].v-map #isx-globe { inset: 150px 0 60px 22% !important; }
+  #isx-root[data-ov="3"].v-map #isx-edge { bottom: 80px !important; width: 230px !important; } #isx-root[data-ov="3"].v-map #isx-legbox { width: 230px !important; }
+  #isx-root[data-ov="3"] #isx-tabs { bottom: 10px !important; height: 56px !important; } #isx-root[data-ov="3"] #isx-tabs .rt { height: 56px !important; }
+  #isx-root[data-ov="3"] .rt-host .rt .rt-nx { min-width: 130px; height: 44px !important; }
+  #isx-root[data-ov="3"] #isx-dk-es .et { display: none !important; }
+}

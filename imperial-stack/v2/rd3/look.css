@@ -1,0 +1,33 @@
+/* RD-3 · the look toggle's own styles, for both looks (loaded always; small). */
+#isx-root .rd3-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+#isx-root .rd3-lk { display: inline-flex; align-items: center; gap: 8px; height: 28px; margin-left: 2px; font: 500 11px/1 "Chakra Petch", "Saira", sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #8597a6; white-space: nowrap; }
+#isx-root .rd3-lk .lk-seg { display: inline-flex; height: 28px; padding: 2px; border-radius: 999px; box-shadow: inset 0 0 0 1px rgba(173, 189, 201, .26); background: rgba(5, 9, 15, .35); }
+#isx-root .rd3-lk .lk-seg button { all: unset; box-sizing: border-box; height: 24px; padding: 0 11px; border-radius: 999px; cursor: pointer; font: inherit; letter-spacing: inherit; color: #b2c1cd; display: inline-flex; align-items: center; }
+#isx-root .rd3-lk .lk-seg button:hover { color: #e8eef4; }
+#isx-root .rd3-lk .lk-seg button[aria-pressed="true"] { color: #ffdc9a; background: rgba(235, 205, 144, .1); box-shadow: inset 0 0 0 1px rgba(235, 205, 144, .55); }
+#isx-root .rd3-lk button:focus-visible { outline: 2px solid #ffdc9a; outline-offset: 2px; }
+#isx-root .rd3-lk .lk-pal { display: inline-flex; gap: 4px; }
+#isx-root .rd3-lk .lk-pal button { all: unset; box-sizing: border-box; width: 24px; height: 24px; border-radius: 999px; cursor: pointer; display: inline-grid; place-items: center; }
+#isx-root .rd3-lk .lk-pal button[hidden] { display: none; }
+#isx-root .rd3-lk .lk-pal i { display: block; width: 18px; height: 18px; border-radius: 999px; }
+#isx-root .rd3-lk .lk-pal button[aria-checked="true"] { box-shadow: 0 0 0 2px currentColor; }
+/* in Editorial the control speaks the look's own language: plain words, the chosen one underlined */
+#isx-root[data-look="editorial"] .rd3-lk { font: 500 12.5px/1 "Schibsted Grotesk", "Saira", sans-serif; letter-spacing: 0; text-transform: none; color: var(--ink3); }
+#isx-root[data-look="editorial"] .rd3-lk .lk-seg { box-shadow: inset 0 0 0 1px var(--rule); background: none; }
+#isx-root[data-look="editorial"] .rd3-lk .lk-seg button { color: var(--ink2); }
+#isx-root[data-look="editorial"] .rd3-lk .lk-seg button[aria-pressed="true"] { color: var(--ink); font-weight: 700; background: color-mix(in srgb, var(--ink) 8%, transparent); box-shadow: none; }
+#isx-root[data-look="editorial"] .rd3-lk .lk-pal button[aria-checked="true"] { color: var(--ink); }
+#isx-root[data-look="editorial"] .rd3-lk button:focus-visible { outline-color: var(--ink); }
+@media (min-width: 761px) and (max-width: 1500px) { #isx-root .rd3-lk .lk-l { display: none; } #isx-root .rd3-lk .lk-seg button { padding: 0 8px; } }
+@media (min-width: 761px) and (max-width: 1000px), (min-width: 761px) and (max-height: 640px) { #isx-root .rd3-lk .lk-seg button { padding: 0 6px; letter-spacing: .06em; } #isx-root[data-look="editorial"] .rd3-lk .lk-seg button { padding: 0 6px; } }
+/* phones: a round button in the side tray, the same choices in a small sheet beside it, every target 44 px */
+@media (max-width: 760px) { #isx-root .kicker .rd3-lk:not(.ph) { display: none !important; } }
+#isx-root .rd3-lk.ph { position: fixed; z-index: 60; height: auto; flex-direction: column; align-items: stretch; gap: 8px; padding: 12px; border-radius: 22px; background: rgba(7, 12, 19, .96); box-shadow: inset 0 0 0 1px rgba(173, 189, 201, .26), 0 20px 40px -20px #000; }
+#isx-root .rd3-lk.ph[hidden] { display: none; }
+#isx-root .rd3-lk.ph .lk-seg { height: 48px; } #isx-root .rd3-lk.ph .lk-seg button { height: 44px; padding: 0 16px; font-size: 12px; }
+#isx-root .rd3-lk.ph .lk-pal { justify-content: space-between; } #isx-root .rd3-lk.ph .lk-pal button { width: 44px; height: 44px; } #isx-root .rd3-lk.ph .lk-pal i { width: 28px; height: 28px; }
+#isx-root[data-look="editorial"] .rd3-lk.ph { background: var(--bg); box-shadow: inset 0 0 0 1px var(--rule), 0 20px 40px -20px rgba(0, 0, 0, .6); }
+#isx-root .rd3-phb { color: #b2c1cd; }
+#isx-root[data-look="editorial"] .rd3-phb { color: var(--ink); }
+@media (min-width: 761px) { #isx-root .rd3-phb, #isx-root .rd3-lk.ph { display: none !important; } }
+@media (prefers-reduced-motion: reduce) { #isx-root .rd3-lk * { transition: none !important; } }
