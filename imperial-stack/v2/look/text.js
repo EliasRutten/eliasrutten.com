@@ -41,19 +41,19 @@
   const els = () => ({ title: [document.getElementById('isx-t-h')], fig: [document.getElementById('isx-t-v'), ...document.querySelectorAll('#isx-resbar .res .v')], cap: [document.getElementById('isx-t-p')] });
   const clear = () => { timers.forEach(clearTimeout); rafs.forEach(cancelAnimationFrame); timers = []; rafs = []; };
   /* split an element's text into words and letters, keeping its own markup (links, terms) in place */
-  function split(el) { const words = [], chars = []; const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); const nodes = []; while (tw.nextNode()) nodes.push(tw.currentNode);
+  function split(el) { const hide = /^H[1-6]$/.test(el.tagName), words = [], chars = []; const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); const nodes = []; while (tw.nextNode()) nodes.push(tw.currentNode);
     nodes.forEach(n => { if (!n.nodeValue) return; const f = document.createDocumentFragment(); n.nodeValue.split(/(\s+)/).forEach(tok => { if (!tok) return; if (/^\s+$/.test(tok)) { f.appendChild(document.createTextNode(tok)); return; }
-        const w = document.createElement('span'); w.className = 'tl-w'; w.setAttribute('aria-hidden', 'true'); [...tok].forEach(ch => { const c = document.createElement('span'); c.className = 'tl-c'; c.textContent = ch; w.appendChild(c); chars.push(c); }); f.appendChild(w); words.push(w); });
+        const w = document.createElement('span'); w.className = 'tl-w'; if (hide) w.setAttribute('aria-hidden', 'true'); [...tok].forEach(ch => { const c = document.createElement('span'); c.className = 'tl-c'; c.textContent = ch; w.appendChild(c); chars.push(c); }); f.appendChild(w); words.push(w); });
       n.parentNode.replaceChild(f, n); });
     return { words, chars }; }
   function run(el, fx, kind) { if (!el || !fx || fx === 'off') return; const text = el.textContent; if (!text.trim()) return;
     const cap = (kind === 'fig' ? .9 : kind === 'title' ? 1.5 : 3.2) / S.speed, sp = S.speed;
-    el.setAttribute('aria-label', text.replace(/\s+/g, ' ').trim()); el.classList.remove('tl-type', 'tl-fade', 'tl-words', 'tl-scanx', 'tl-scramble', 'tl-skip'); el.classList.add('tl-run');
+    const named = /^H[1-6]$/.test(el.tagName); if (named) el.setAttribute('aria-label', text.replace(/\s+/g, ' ').trim());   /* (RD-3 build) only a heading takes a name; a paragraph or a figure keeps its own text, which the pieces never change */ el.classList.remove('tl-type', 'tl-fade', 'tl-words', 'tl-scanx', 'tl-scramble', 'tl-skip'); el.classList.add('tl-run');
     if (fx === 'roll' && !/\d/.test(text)) fx = 'fade';
     if (fx === 'roll') { /* a counter: each digit is a strip that rolls to its number (drawn by ::before, so the element's own text never changes); the sign and the unit settle last */
       const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = []; while (tw.nextNode()) nodes.push(tw.currentNode); let di = 0; const nd = (text.match(/\d/g) || []).length, d = Math.min(.62, cap * .7), st = nd > 1 ? Math.min(.07, (cap - d - .05) / (nd - 1)) : 0;
-      nodes.forEach(n => { const f = document.createDocumentFragment(); [...n.nodeValue].forEach(ch => { if (/\d/.test(ch)) { const r = document.createElement('span'); r.className = 'tl-roll'; r.setAttribute('aria-hidden', 'true'); const seq = []; for (let k = 0; k <= 10 + (+ch); k++) seq.push((k + di * 3) % 10); seq[seq.length - 1] = +ch; r.setAttribute('data-seq', seq.join('\n')); r.textContent = ch; r.style.setProperty('--tl-y', '-' + (seq.length - 1) + 'em'); r.style.setProperty('--tl-d', d + 's'); r.style.setProperty('--tl-t', (di * st) + 's'); f.appendChild(r); di++; }
-          else { const u = document.createElement('span'); u.className = 'tl-unit'; u.setAttribute('aria-hidden', 'true'); u.textContent = ch; u.style.setProperty('--tl-t', (/[a-z%]/i.test(ch) ? Math.max(0, cap - .32) : 0) + 's'); f.appendChild(u); } }); n.parentNode.replaceChild(f, n); });
+      nodes.forEach(n => { const f = document.createDocumentFragment(); [...n.nodeValue].forEach(ch => { if (/\d/.test(ch)) { const r = document.createElement('span'); r.className = 'tl-roll'; const seq = []; for (let k = 0; k <= 10 + (+ch); k++) seq.push((k + di * 3) % 10); seq[seq.length - 1] = +ch; r.setAttribute('data-seq', seq.join('\n')); r.textContent = ch; r.style.setProperty('--tl-y', '-' + (seq.length - 1) + 'em'); r.style.setProperty('--tl-d', d + 's'); r.style.setProperty('--tl-t', (di * st) + 's'); f.appendChild(r); di++; }
+          else { const u = document.createElement('span'); u.className = 'tl-unit'; u.textContent = ch; u.style.setProperty('--tl-t', (/[a-z%]/i.test(ch) ? Math.max(0, cap - .32) : 0) + 's'); f.appendChild(u); } }); n.parentNode.replaceChild(f, n); });
       return; }
     const { words, chars } = split(el), n = chars.length;
     if (fx === 'type') { /* one clock for the whole line (letters never arrive out of order, even when a frame is late) */

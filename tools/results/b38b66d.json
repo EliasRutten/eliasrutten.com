@@ -1,0 +1,220 @@
+{
+ "commit": "b38b66d",
+ "started": "2026-12-06T01:26:24.712Z",
+ "base": "http://127.0.0.1:8731/imperial-stack/?map",
+ "checks": [
+  {
+   "check": "b4",
+   "exit": 0,
+   "pass": 88,
+   "fail": 0,
+   "failed": [],
+   "seconds": 224,
+   "commit": "b38b66d"
+  },
+  {
+   "check": "b6",
+   "exit": 0,
+   "pass": 24,
+   "fail": 0,
+   "failed": [],
+   "seconds": 98,
+   "commit": "b38b66d"
+  },
+  {
+   "check": "content",
+   "exit": 1,
+   "pass": 67,
+   "fail": 4,
+   "failed": [
+    "FAIL  no page errors (full view)  Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+    "FAIL  no page errors (phone)  Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+    "FAIL  no page errors (guide)  Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+    "FAIL  no page errors (rules)  Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "seconds": 46,
+   "commit": "b38b66d"
+  },
+  {
+   "check": "entry",
+   "exit": 0,
+   "pass": 138,
+   "fail": 0,
+   "failed": [],
+   "seconds": 121,
+   "commit": "b38b66d"
+  },
+  {
+   "check": "thesis",
+   "exit": 0,
+   "pass": 129,
+   "fail": 0,
+   "failed": [],
+   "seconds": 65,
+   "commit": "b38b66d"
+  },
+  {
+   "check": "fix",
+   "exit": 0,
+   "pass": 67,
+   "fail": 0,
+   "failed": [],
+   "seconds": 26,
+   "commit": "b38b66d"
+  },
+  {
+   "check": "onboard",
+   "exit": 1,
+   "pass": 69,
+   "fail": 1,
+   "failed": [
+    "FAIL it runs about 5 s (its 6.6 s clock starts 1.6 s in, where the title used to give way) :: 3.896"
+   ],
+   "seconds": 147,
+   "commit": "b38b66d"
+  },
+  {
+   "check": "welcome",
+   "exit": 0,
+   "pass": 74,
+   "fail": 0,
+   "failed": [],
+   "seconds": 230,
+   "commit": "b38b66d"
+  },
+  {
+   "check": "stage1",
+   "exit": 0,
+   "pass": 40,
+   "fail": 0,
+   "failed": [],
+   "seconds": 65,
+   "commit": "b38b66d"
+  },
+  {
+   "check": "stage2",
+   "exit": 0,
+   "pass": 61,
+   "fail": 0,
+   "failed": [],
+   "seconds": 116,
+   "commit": "b38b66d"
+  },
+  {
+   "check": "stage3",
+   "exit": 0,
+   "pass": 54,
+   "fail": 0,
+   "failed": [],
+   "seconds": 72,
+   "commit": "b38b66d"
+  },
+  {
+   "check": "profit",
+   "exit": 0,
+   "pass": 152,
+   "fail": 0,
+   "failed": [],
+   "seconds": 42,
+   "commit": "b38b66d"
+  },
+  {
+   "check": "arc",
+   "exit": 0,
+   "pass": 247,
+   "fail": 0,
+   "failed": [],
+   "seconds": 119,
+   "commit": "b38b66d"
+  },
+  {
+   "check": "b1",
+   "exit": 1,
+   "pass": 171,
+   "fail": 4,
+   "failed": [
+    "FAIL bar (Circuit): Back, Next, the route and the dock, in that order, in one bar  → {\"strip\":false,\"sp\":0,\"xs\":[35,1205,75],\"cur\":0,\"bars\":1,\"mine\":1,\"parts\":true,\"order\":false,\"inBar\":true,\"docks\":1",
+    "FAIL bar (Simulator): Back, Next, the route and the dock, in that order, in one bar  → {\"strip\":false,\"sp\":0,\"xs\":[50,1194,280],\"cur\":0,\"bars\":1,\"mine\":1,\"parts\":true,\"order\":false,\"inBar\":true,\"docks",
+    "FAIL swipe: on a setup page a swipe turns the page; on the call itself it does not choose and does not leave  → [\"ask\",0,1,2,\"ask\",2,9]",
+    "FAIL swipe: right turns the pages back, and from the first page goes back to the step before  → [null,9]"
+   ],
+   "seconds": 244,
+   "commit": "b38b66d"
+  },
+  {
+   "check": "b3",
+   "exit": 1,
+   "pass": 52,
+   "fail": 1,
+   "failed": [
+    "FAIL one screen 1280×720: gallery, every step, every switch step and the close of all 14 cases fit; the page does not scroll, the card does not scroll inside itself  → [\"ukr gallery of the next case 1"
+   ],
+   "seconds": 147,
+   "commit": "b38b66d"
+  },
+  {
+   "check": "interface",
+   "exit": 0,
+   "pass": 141,
+   "fail": 0,
+   "failed": [],
+   "seconds": 297,
+   "commit": "b38b66d"
+  },
+  {
+   "check": "firms",
+   "exit": 1,
+   "pass": 109,
+   "fail": 1,
+   "failed": [
+    "FAIL  the marker is the header pill’s amber, in the control that opens the view (so its spoken name contains “WIP”); the header pill’s spoken name now contains “WIP” too; the data says status: prelimi"
+   ],
+   "seconds": 99,
+   "commit": "b38b66d"
+  },
+  {
+   "check": "clarity",
+   "exit": 1,
+   "pass": 107,
+   "fail": 1,
+   "failed": [
+    "FAIL  type: Saira Wide for the logo and the call titles, Martian Mono for the labels  [\"\\\"Chakra Petch\\\", Saira, system-ui, sans-serif\",\"\\\"Chakra Petch\\\", Saira, system-ui, sans-serif\",\"\\\"Chakra Petch"
+   ],
+   "seconds": 248,
+   "commit": "b38b66d"
+  },
+  {
+   "check": "tiers",
+   "exit": 1,
+   "pass": 105,
+   "fail": 1,
+   "failed": [
+    "FAIL  390 px: a tap on a term shows its tip"
+   ],
+   "seconds": 72,
+   "commit": "b38b66d"
+  },
+  {
+   "check": "stage5",
+   "exit": 1,
+   "pass": 113,
+   "fail": 1,
+   "failed": [
+    "FAIL 390 px, step 10: one chip per indicator the step moves (name, value, role), then “All 7 of 24”; one row under the map; the page does not scroll sideways  → {\"shown\":true,\"chips\":[[\"off\",\"$3.76tn\""
+   ],
+   "seconds": 1019,
+   "commit": "b38b66d"
+  },
+  {
+   "check": "axe",
+   "exit": 1,
+   "pass": 315,
+   "fail": 38,
+   "failed": [],
+   "seconds": 2074,
+   "commit": "b38b66d"
+  }
+ ],
+ "finished": "2026-12-06T02:59:15.590Z",
+ "clean": false
+}

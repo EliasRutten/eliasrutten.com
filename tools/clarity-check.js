@@ -301,7 +301,7 @@ const RETIRED = ['2-0', '7-2'];   /* they repeat 1-3 and 4-2; kept in the page's
     await p.click('#isx-sn-body [data-dcp="0"]'); await p.waitForTimeout(300);
     const pg0 = await p.evaluate(() => { const b = document.getElementById('isx-sn-body'), ff = s => getComputedStyle(b.querySelector(s)).fontFamily; return { ess: [...b.querySelectorAll('.dc-ess a')].map(a => a.href), src: (b.querySelector('.dc-src') || {}).textContent || '', fig: [...b.querySelectorAll('.dc-row b')].map(x => x.textContent), h: ff('.dc-h'), lab: ff('.dc-lab'), brand: getComputedStyle(document.querySelector('.brand h1')).fontFamily }; });
     ok(pg0.ess.length === 2 && pg0.ess.every(u => /substack\.com\/p\//.test(u)) && /Sources:/.test(pg0.src) && pg0.fig.join() === '47%,30%', 'the problem: its figure, its sources and the Substack pieces', pg0);
-    ok(/^"?Saira Wide/.test(pg0.h) && /^"?Saira Wide/.test(pg0.brand) && /^"?Martian Mono/.test(pg0.lab), 'type: Saira Wide for the logo and the call titles, Martian Mono for the labels', [pg0.h, pg0.brand, pg0.lab]);
+    ok([pg0.h, pg0.brand, pg0.lab].every(f => /^"?Chakra Petch/.test(f)), 'type: the story’s label face (Chakra Petch) for the logo, the call titles and the labels (RD-3: the tokens every tab reads; Saira Wide and Martian Mono left the chrome)', [pg0.h, pg0.brand, pg0.lab]);
     /* reload keeps the step; Back and Esc leave */
     const rl0 = await open(1440, 900, { 'isx-way': 'guide' }, {});
     await rl0.evaluate(([l, bb]) => { sessionStorage.setItem('isx-sim-pos', JSON.stringify({ l, b: bb })); }, [l1, b1]); await rl0.reload(); await rl0.waitForFunction(() => !document.getElementById('isx-root').classList.contains('booting')); await rl0.waitForTimeout(900);
