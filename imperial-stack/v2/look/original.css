@@ -465,12 +465,12 @@
 /* the link home (“← Elias Rutten”) stays in every window: where the bar is tight it folds to a round arrow, its name kept for screen
    readers (the text is still the link's own) */
 @media (min-width: 761px) and (max-width: 1500px) {
-  #isx-root .kicker a.er-home { display: inline-grid !important; place-items: center; width: 24px; height: 24px; border-radius: 999px; border: 1px solid var(--o-line2); background: rgba(5, 9, 15, .35); font-size: 0 !important; letter-spacing: 0 !important; color: var(--o-ink2) !important; text-decoration: none; }
-  #isx-root .kicker a.er-home::before { content: "←"; font: 500 13px/1 var(--o-txt); }
+  #isx-root .kicker a.er-home { display: inline-grid !important; place-items: center; width: 24px; height: 24px; border-radius: 999px; border: 1px solid var(--o-line2); background: rgba(5, 9, 15, .35); font-size: 12px !important; letter-spacing: 0 !important; color: var(--o-ink2) !important; text-decoration: none; position: relative; overflow: hidden; white-space: nowrap; text-indent: 200%; box-sizing: border-box; }
+  #isx-root .kicker a.er-home::before { content: "←"; position: absolute; inset: 0; display: grid; place-items: center; text-indent: 0; font: 500 13px/1 var(--o-txt); }
   #isx-root .kicker a.er-home:hover { color: var(--o-ink) !important; border-color: var(--o-line3); }
 }
-@media (min-width: 761px) { #isx-root:not(.v-map) .kicker a.er-home { display: inline-grid !important; place-items: center; width: 24px; height: 24px; border-radius: 999px; border: 1px solid var(--o-line2); background: rgba(5, 9, 15, .35); font-size: 0 !important; letter-spacing: 0 !important; color: var(--o-ink2) !important; text-decoration: none; }
-  #isx-root:not(.v-map) .kicker a.er-home::before { content: "←"; font: 500 13px/1 var(--o-txt); } }
+@media (min-width: 761px) { #isx-root:not(.v-map) .kicker a.er-home { display: inline-grid !important; place-items: center; width: 24px; height: 24px; border-radius: 999px; border: 1px solid var(--o-line2); background: rgba(5, 9, 15, .35); font-size: 12px !important; letter-spacing: 0 !important; color: var(--o-ink2) !important; text-decoration: none; position: relative; overflow: hidden; white-space: nowrap; text-indent: 200%; box-sizing: border-box; }
+  #isx-root:not(.v-map) .kicker a.er-home::before { content: "←"; position: absolute; inset: 0; display: grid; place-items: center; text-indent: 0; font: 500 13px/1 var(--o-txt); } }
 /* other tabs bring their own switches into the bar: the chips fold to their icons there (their names stay for screen readers) */
 @media (min-width: 761px) and (max-width: 1500px) {
   #isx-root:not(.v-map) .wipk .wips, #isx-root:not(.v-map) .wipk .wipw { display: none !important; } #isx-root:not(.v-map) .wipk { width: 24px; padding: 0 !important; justify-content: center; }

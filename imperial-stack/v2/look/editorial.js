@@ -40,3 +40,14 @@
     if (pal().light) document.querySelectorAll('#isx-leg6 i.bar, #isx-leg6 i').forEach(i => { const c = getComputedStyle(i).backgroundColor; if (c && c !== 'rgba(0, 0, 0, 0)' && !i.dataset.rd) { i.dataset.rd = 1; i.style.background = hue(c); } }); };
   window.__rdGo = () => { const r = go(); sw(); return r; }; window.__rdStep = sw; window.__rdPovFn = typeof pov === 'function' ? pov : null;
 })();
+/* RD-3 build: the key sits at the foot of the column; on a step with a long key (07) in a laptop window it would run up under the step's
+   words, so it folds there by itself (the reader can open it again; nothing is stored by this) */
+(function () {
+  let folded = '';
+  setInterval(() => { const R = document.getElementById('isx-root'); if (!R || R.getAttribute('data-look') !== 'editorial' || !window.ISX || ISX.view !== 'map' || innerWidth < 761) return;
+    const lb = document.getElementById('isx-legbox'), t = document.getElementById('isx-legtog'), c = document.getElementById('isx-tournarr'); if (!lb || !t || !c || lb.hidden) return;
+    const k = ISX.step + ':' + innerWidth + 'x' + innerHeight; if (folded === k || t.getAttribute('aria-expanded') !== 'true') return;
+    let cb = 0; [...c.children].forEach(e => { if (e.getClientRects().length) cb = Math.max(cb, e.getBoundingClientRect().bottom); });
+    if (lb.getBoundingClientRect().top < cb + 10) { folded = k; let s = null; try { s = localStorage.getItem('isx-leg'); } catch (e) {} t.click(); if (s === null) { try { localStorage.removeItem('isx-leg'); } catch (e) {} } }
+  }, 700);
+})();

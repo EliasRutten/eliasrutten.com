@@ -346,3 +346,7 @@ html:has(#isx-root[data-pal="e"][data-sub="dusk"]), html:has(#isx-root[data-pal=
 @media (min-width: 761px) and (max-width: 1500px) { #isx-root #isx-dk-es .et { max-width: 190px !important; } }
 /* (RD-3 build) the act headers sit over their own steps, from the first one (they were pushed to the right end of their group) */
 @media (min-width: 761px) { #isx-root .rt-s { align-items: flex-start !important; } #isx-root .rt-sl { justify-content: flex-start !important; align-self: flex-start !important; text-align: left !important; margin: 0 !important; } }
+/* (RD-3 build) phones: Next's small word reads on its own light button */
+@media (max-width: 760px) { #isx-root .rt-host .rt.ph .rt-nx small { color: var(--onacc) !important; opacity: .8; } }
+/* (RD-3 build) a folded key stays folded (the column's key forced its rows open) */
+#isx-root.v-map #isx-legbox.shut #isx-leg6 { display: none !important; }
