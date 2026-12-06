@@ -1,5 +1,5 @@
 {
- "commit": "b38b66d",
+ "commit": "6e18821",
  "started": "2026-12-06T01:26:24.712Z",
  "base": "http://127.0.0.1:8731/imperial-stack/?map",
  "checks": [
@@ -64,14 +64,12 @@
   },
   {
    "check": "onboard",
-   "exit": 1,
-   "pass": 69,
-   "fail": 1,
-   "failed": [
-    "FAIL it runs about 5 s (its 6.6 s clock starts 1.6 s in, where the title used to give way) :: 3.896"
-   ],
-   "seconds": 147,
-   "commit": "b38b66d"
+   "exit": 0,
+   "pass": 70,
+   "fail": 0,
+   "failed": [],
+   "seconds": 143,
+   "commit": "7d04ea5"
   },
   {
    "check": "welcome",
@@ -130,27 +128,23 @@
   {
    "check": "b1",
    "exit": 1,
-   "pass": 171,
-   "fail": 4,
+   "pass": 173,
+   "fail": 2,
    "failed": [
-    "FAIL bar (Circuit): Back, Next, the route and the dock, in that order, in one bar  → {\"strip\":false,\"sp\":0,\"xs\":[35,1205,75],\"cur\":0,\"bars\":1,\"mine\":1,\"parts\":true,\"order\":false,\"inBar\":true,\"docks\":1",
-    "FAIL bar (Simulator): Back, Next, the route and the dock, in that order, in one bar  → {\"strip\":false,\"sp\":0,\"xs\":[50,1194,280],\"cur\":0,\"bars\":1,\"mine\":1,\"parts\":true,\"order\":false,\"inBar\":true,\"docks",
     "FAIL swipe: on a setup page a swipe turns the page; on the call itself it does not choose and does not leave  → [\"ask\",0,1,2,\"ask\",2,9]",
     "FAIL swipe: right turns the pages back, and from the first page goes back to the step before  → [null,9]"
    ],
-   "seconds": 244,
-   "commit": "b38b66d"
+   "seconds": 242,
+   "commit": "7d04ea5"
   },
   {
    "check": "b3",
-   "exit": 1,
-   "pass": 52,
-   "fail": 1,
-   "failed": [
-    "FAIL one screen 1280×720: gallery, every step, every switch step and the close of all 14 cases fit; the page does not scroll, the card does not scroll inside itself  → [\"ukr gallery of the next case 1"
-   ],
-   "seconds": 147,
-   "commit": "b38b66d"
+   "exit": 0,
+   "pass": 53,
+   "fail": 0,
+   "failed": [],
+   "seconds": 145,
+   "commit": "76c78af"
   },
   {
    "check": "interface",
@@ -163,25 +157,21 @@
   },
   {
    "check": "firms",
-   "exit": 1,
-   "pass": 109,
-   "fail": 1,
-   "failed": [
-    "FAIL  the marker is the header pill’s amber, in the control that opens the view (so its spoken name contains “WIP”); the header pill’s spoken name now contains “WIP” too; the data says status: prelimi"
-   ],
-   "seconds": 99,
-   "commit": "b38b66d"
+   "exit": 0,
+   "pass": 110,
+   "fail": 0,
+   "failed": [],
+   "seconds": 95,
+   "commit": "7d04ea5"
   },
   {
    "check": "clarity",
-   "exit": 1,
-   "pass": 107,
-   "fail": 1,
-   "failed": [
-    "FAIL  type: Saira Wide for the logo and the call titles, Martian Mono for the labels  [\"\\\"Chakra Petch\\\", Saira, system-ui, sans-serif\",\"\\\"Chakra Petch\\\", Saira, system-ui, sans-serif\",\"\\\"Chakra Petch"
-   ],
+   "exit": 0,
+   "pass": 108,
+   "fail": 0,
+   "failed": [],
    "seconds": 248,
-   "commit": "b38b66d"
+   "commit": "7d04ea5"
   },
   {
    "check": "tiers",
@@ -192,29 +182,28 @@
     "FAIL  390 px: a tap on a term shows its tip"
    ],
    "seconds": 72,
-   "commit": "b38b66d"
+   "commit": "7d04ea5"
   },
   {
    "check": "stage5",
-   "exit": 1,
-   "pass": 113,
-   "fail": 1,
-   "failed": [
-    "FAIL 390 px, step 10: one chip per indicator the step moves (name, value, role), then “All 7 of 24”; one row under the map; the page does not scroll sideways  → {\"shown\":true,\"chips\":[[\"off\",\"$3.76tn\""
-   ],
-   "seconds": 1019,
-   "commit": "b38b66d"
+   "exit": 0,
+   "pass": 114,
+   "fail": 0,
+   "failed": [],
+   "seconds": 1020,
+   "commit": "f3bc1a5"
   },
   {
    "check": "axe",
-   "exit": 1,
-   "pass": 315,
-   "fail": 38,
+   "exit": 0,
+   "pass": 353,
+   "fail": 0,
    "failed": [],
-   "seconds": 2074,
-   "commit": "b38b66d"
+   "seconds": 2060,
+   "commit": "7d04ea5"
   }
  ],
  "finished": "2026-12-06T02:59:15.590Z",
- "clean": false
+ "clean": false,
+ "note": "RD-3 build, 6 Dec 2026. Full suite on b38b66d; the checks that failed were fixed and re-run alone on later commits (each check carries its commit): onboard, b1, b3, firms, clarity, tiers, stage5, axe on 7d04ea5, b3 on 76c78af, stage5 on f3bc1a5, b1 on 6e18821. Left failing, as on live (main b3ab86e, run the same night): b1 two Machinery swipe tests; tiers “390 px: a tap on a term shows its tip”; content four sandbox-only failures (the counter’s host refused). Orrery checks beside the suite (not in it): mobile 46/47, or7 70/72 (H fails on live too), or8 55/56, or9 32/33; the single failure in each is the counter’s host refused in the sandbox. smoke-check: local and the single-file build pass; ana1 passes."
 }
