@@ -33,8 +33,19 @@ rep('src="/assets/img/globe-1000.webp"', 'src="data:image/webp;base64,' + base64
 # 5. the site's favicons and touch icon: the artifact has its own icon
 s = re.sub(r'<link rel="(?:icon|apple-touch-icon)" href="/[^"]+"[^>]*>\n', '', s)
 # 6. v2: the stylesheet, the scripts and the data files, inline and in the same order
-for m in re.findall(r'<link rel="stylesheet" href="/imperial-stack/(v2/[^"]+\.css)">', s):
-    rep(f'<link rel="stylesheet" href="/imperial-stack/{m}">', '<style>\n' + read(*m.split('/')) + '</style>')
+# (RD-3 build) a stylesheet may carry an id (the look's own sheet, which the toggle switches off); its fonts become data URIs
+def css_inline(path):
+    txt = read(*path.split('/')); base = os.path.dirname(path)
+    def font(m):
+        u = m.group(1).strip('"\'')
+        p = u[len('/imperial-stack/'):] if u.startswith('/imperial-stack/') else base + '/' + u
+        return 'url(data:font/woff2;base64,' + base64.b64encode(open(os.path.join(site, *p.split('/')), 'rb').read()).decode() + ')'
+    return re.sub(r'url\(([^)]+\.woff2)\)', font, txt)
+for lid, m in re.findall(r'<link rel="stylesheet"(?: id="([^"]+)")? href="/imperial-stack/(v2/[^"]+\.css)">', s):
+    rep(f'<link rel="stylesheet"{(" id=%s" % chr(34) + lid + chr(34)) if lid else ""} href="/imperial-stack/{m}">', '<style' + (f' id="{lid}"' if lid else '') + '>\n' + css_inline(m) + '</style>')
+# (RD-3 build) Editorial loads only when chosen: in the artifact its sheet and script ride along in one bundle the toggle reads
+BUN = {'editorial.css': css_inline('v2/look/editorial.css'), 'editorial.js': read('v2', 'look', 'editorial.js')}
+rep('<script defer src="/imperial-stack/v2/look/look.js"></script>', '<script>window.RD3BUNDLE = ' + json.dumps(BUN, ensure_ascii=False).replace('</', '<\\/') + ';</script>\n<script defer src="/imperial-stack/v2/look/look.js"></script>')
 data = ''
 for f in sorted(os.listdir(os.path.join(site, 'data'))):
     if f.endswith('.json'):
@@ -51,6 +62,9 @@ assert not first, 'data files were not placed'
 
 # 7. links to the site: the artifact is not on the site, so the header's link home (it would be a dead link there) goes,
 #    and the About box links to the site by its full address
+# (RD-3 build) the story lives on the site: its links open it there; the plain address's redirect to the story (SJ-10b) does not apply here
+s = s.replace('href="/imperial-stack/story/"', 'href="https://eliasrutten.com/imperial-stack/story/" target="_blank" rel="noopener"')
+s, n = re.subn(r'<script>/\* SJ-10b.*?</script>\n?', '', s, count=1, flags=re.S); assert n == 1, 'SJ-10b redirect not found'
 rep('<a class="er-home" href="/">← Elias Rutten</a><span class="er-ps"> · Pax Silica · </span>', '<span class="er-ps">Pax Silica · </span>')
 rep('<a class="b b2" href="/">More work by Elias Rutten</a>', '<a class="b b2" href="https://eliasrutten.com/" target="_blank" rel="noopener">More work by Elias Rutten</a>')
 

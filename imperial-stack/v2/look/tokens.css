@@ -1,0 +1,19 @@
+/* RD-3 build (6 Dec 2026) · the design tokens, one file read by every tab of the dashboard (it replaces v2/strip-type.css).
+   Original (the default look) and Editorial (behind the toggle) both read these names; Editorial redefines the colours it needs in its own
+   sheet. The story's page (imperial-stack/story/) does not load this file: its look is unchanged. */
+@font-face { font-family: "Chakra Petch"; font-weight: 500; font-display: swap; src: url(/imperial-stack/v2/look/fonts/chakra-petch-latin-500-normal.woff2) format("woff2"); }
+@font-face { font-family: "Chakra Petch"; font-weight: 600; font-display: swap; src: url(/imperial-stack/v2/look/fonts/chakra-petch-latin-600-normal.woff2) format("woff2"); }
+
+
+#isx-root {
+  --o-ink: #e8eef4; --o-ink2: #b2c1cd; --o-ink3: #8597a6; --o-body: #d3dde6;
+  --o-line: rgba(173, 189, 201, .13); --o-line2: rgba(173, 189, 201, .26); --o-line3: rgba(173, 189, 201, .4);
+  --o-glass: rgba(5, 9, 15, .46); --o-glass2: rgba(7, 12, 19, .74); --o-ground: #04070b;
+  --o-gold: #ecd08f; --o-gold-hi: #ffe2a3; --o-on-gold: #1a1408;
+  --o-thesis: #ff6719; --o-on-thesis: #1a0d05;
+  --o-act: var(--rd-step, #ebcd90);
+  --o-lab: "Chakra Petch", "Saira", system-ui, sans-serif; --o-txt: "Saira", system-ui, sans-serif; --o-hd: "Saira Condensed", "Saira", system-ui, sans-serif;
+  --o-r: 22px; --o-r-s: 14px;
+}
+/* the page's own type tokens, read by every tab, in Original (Editorial sets its own) */
+#isx-root:not([data-look="editorial"]) { --mono: var(--o-lab); --title: var(--o-lab); }
