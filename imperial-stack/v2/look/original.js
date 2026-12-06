@@ -72,7 +72,14 @@
       if (kept.some(k => r.left < k.right + M && r.right > k.left - M && r.top < k.bottom + M * .6 && r.bottom > k.top - M * .6)) { hide.add(e); return; }
       kept.push(r); });
     els.forEach(e => { const h = hide.has(e); if (h !== e.classList.contains('o-hide')) e.classList.toggle('o-hide', h); }); };
-  const start = () => { if (lt) return; lt = setInterval(declutter, 260); };
+  /* PERF-1 (6 Dec): the second pass runs only when something it reads has changed (the camera, the step, the window, which labels the page
+     shows) and never in a hidden tab; reading every label's box forces the browser to lay the page out, four times a second, for nothing */
+  let dk = '';
+  const dkKey = () => { const g = ISX.globe, p = g ? g.pointOfView() : {}, box = document.getElementById('isx-globe'); let v = '';
+    if (box) box.querySelectorAll('.glab').forEach(e => { v += (e.style.visibility === 'hidden' || e.style.opacity === '0' ? '0' : '1'); });
+    return [ISX.view, ISX.step, innerWidth, innerHeight, (+p.lat || 0).toFixed(2), (+p.lng || 0).toFixed(2), (+p.altitude || 0).toFixed(3), v].join('|'); };
+  const tick = () => { if (document.hidden || !root().classList.contains('v-map')) return; const k = dkKey(); if (k === dk) return; dk = k; declutter(); };
+  const start = () => { if (lt) return; lt = setInterval(tick, 260); };
   /* ---- Relief: one merged mesh for every member's walls (one draw call), built once and kept; hidden when Relief is off ---- */
   let walls = null;
   const buildWalls = () => { const g = ISX.globe; if (!g || walls) return walls; let Mesh = null, Geo = null, Attr = null, Mat = null;
@@ -109,7 +116,7 @@
   const keep = () => { mountRelief(); mountMore(); foldKey(); const rb = document.getElementById('isx-resbar'); const m = rb && rb.querySelector('.o-more'); if (m && m !== rb.lastElementChild) rb.appendChild(m);
     if (walls) walls.visible = relief() && ISX.view === 'map' && (!window.RD3LOOK || RD3LOOK.look === 'original'); };
   try { if (localStorage.getItem('o-relief') === 'on' && !root().getAttribute('data-relief')) root().setAttribute('data-relief', 'on'); } catch (e) {}
-  setInterval(keep, 700);
+  setInterval(() => { if (!document.hidden) keep(); }, 700);
   window.RD3O = { go: () => { const r = go(); sw(); start(); keep(); if (relief()) buildWalls(); return r; }, step: sw, relief: setRelief, off: () => { if (walls) walls.visible = false; }, alg: x => { root().setAttribute('data-alg', x); try { localStorage.setItem('rd3-alg', x); } catch (e) {} go(); } };
   window.__rdGo = window.RD3O.go; window.__rdStep = sw; window.__rdPovFn = pov;
 })();
