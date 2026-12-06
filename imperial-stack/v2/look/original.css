@@ -260,7 +260,7 @@
    the stage would fall under 420 px.
    =================================================================================================================================== */
 @media (min-width: 761px) {
-#isx-root { --tb: 50px; --rail: 64px; --bb: 56px; --px: 24px; --dock: linear-gradient(180deg, rgba(10, 16, 25, .94), rgba(6, 10, 16, .9)); padding: 0 !important; }
+#isx-root { --tb: 50px; --rail: 64px; --bb: 56px; --px: 24px; --dock: linear-gradient(180deg, rgba(10, 16, 25, .975), rgba(6, 10, 16, .95)); padding: 0 !important; }
 #isx-root .wrap { max-width: none !important; padding: 10px 12px !important; }
 #isx-root.v-map #isx-frame { height: calc(100dvh - 20px) !important; overflow: hidden; }
 #isx-root #isx-frame { background: radial-gradient(1px 1px at 12% 38%, rgba(200,225,255,.5) 50%, transparent 51%), radial-gradient(1px 1px at 73% 33%, rgba(200,225,255,.5) 50%, transparent 51%), radial-gradient(1px 1px at 94% 72%, rgba(200,225,255,.45) 50%, transparent 51%), radial-gradient(1px 1px at 46% 92%, rgba(200,225,255,.4) 50%, transparent 51%), radial-gradient(62% 66% at 56% 56%, #0a1a31 0%, #050b15 60%, #03060b 100%) !important; }
@@ -272,11 +272,11 @@
 
 /* ---- the top dock, tier 1: the bar ---- */
 #isx-root .hud-top { inset: 0 0 auto 0 !important; height: var(--tb) !important; padding: 0 var(--px) !important; display: flex !important; align-items: center; gap: 22px; z-index: 8 !important;
-  background: var(--dock) !important; border-bottom: 1px solid var(--o-line) !important; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-radius: 0 !important; }
+  background: var(--dock) !important; border-bottom: 1px solid var(--o-line) !important; backdrop-filter: none; -webkit-backdrop-filter: none; border-radius: 0 !important; }
 #isx-root:not(.v-map) .hud-top { border-bottom-color: var(--o-line2) !important; box-shadow: 0 10px 30px -20px rgba(0,0,0,.9); }
 /* O1's gold light: a short lit stretch that runs along the seam once in a while (motion is transform and opacity only) */
-#isx-root .hud-top::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; pointer-events: none; background: linear-gradient(90deg, transparent 0%, rgba(235,205,144,0) 40%, rgba(235,205,144,.55) 50%, rgba(235,205,144,0) 60%, transparent 100%); background-size: 40% 100%; background-repeat: no-repeat; animation: o-seam 9s linear infinite; opacity: .9; }
-@keyframes o-seam { from { background-position: -40% 0; } to { background-position: 140% 0; } }
+#isx-root .hud-top::after { content: ""; position: absolute; left: 0; width: 40%; bottom: -1px; height: 1px; pointer-events: none; background: linear-gradient(90deg, rgba(235,205,144,0) 40%, rgba(235,205,144,.55) 50%, rgba(235,205,144,0) 60%); animation: o-seam 9s linear infinite; opacity: .9; will-change: transform; transform: translateX(-60%); }
+@keyframes o-seam { from { transform: translateX(-60%); } to { transform: translateX(210%); } }
 #isx-root .brand { display: flex !important; align-items: center; gap: 18px; width: auto !important; flex: none; }
 #isx-root .brand h1 { order: -1; margin: 0 !important; font-size: 15px !important; letter-spacing: .3em !important; white-space: nowrap; padding-right: 20px; border-right: 1px solid var(--o-line2); }
 #isx-root .kicker { margin: 0 !important; height: auto !important; gap: 8px !important; }
@@ -295,7 +295,7 @@
 
 /* ---- the top dock, tier 2: the rail of the six figures (the Circuit) ---- */
 #isx-root.v-map #isx-resbar { inset: var(--tb) 0 auto 0 !important; width: auto !important; height: var(--rail) !important; display: grid !important; grid-template-columns: repeat(6, minmax(0, 1fr)) !important; gap: 0 !important; z-index: 7 !important;
-  padding: 0 var(--px) !important; background: var(--dock) !important; border: 0 !important; border-bottom: 1px solid var(--o-line2) !important; border-radius: 0 !important; box-shadow: 0 12px 30px -22px rgba(0,0,0,.95) !important; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  padding: 0 var(--px) !important; background: var(--dock) !important; border: 0 !important; border-bottom: 1px solid var(--o-line2) !important; border-radius: 0 !important; box-shadow: 0 12px 30px -22px rgba(0,0,0,.95) !important; backdrop-filter: none; -webkit-backdrop-filter: none; }
 #isx-root.v-map #isx-resbar::before { display: none !important; }
 #isx-root.v-map #isx-resbar .res { width: auto !important; min-width: 0; display: flex !important; flex-direction: column; justify-content: center; gap: 3px; padding: 0 16px !important; border: 0 !important; border-left: 1px solid transparent !important;
   border-image: linear-gradient(180deg, transparent 18%, var(--o-line2) 40%, var(--o-line2) 60%, transparent 82%) 1 !important; text-align: left; }
@@ -352,7 +352,7 @@
 #isx-root #isx-tabs { inset: auto 0 0 0 !important; height: var(--bb) !important; z-index: 8 !important; }
 #isx-root #isx-tabs::before { display: none !important; }
 #isx-root #isx-tabs .rt { height: var(--bb) !important; padding: 0 calc(var(--px) - 10px) 0 calc(var(--px) - 14px) !important; border: 0 !important; border-top: 1px solid var(--o-line2) !important; border-radius: 0 !important;
-  background: var(--dock) !important; box-shadow: 0 -10px 30px -20px rgba(0,0,0,.9) !important; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  background: var(--dock) !important; box-shadow: 0 -10px 30px -20px rgba(0,0,0,.9) !important; backdrop-filter: none; -webkit-backdrop-filter: none; }
 #isx-root .rt-host .rt .rt-nx { min-width: 210px; height: 44px !important; }
 #isx-root .rt-host .rt .rt-bk { height: 40px !important; width: 40px !important; }
 #isx-root .rt-host .rt .rt-st { min-height: 40px !important; }
