@@ -487,3 +487,9 @@
 }
 /* laptops: the rail a little taller, so a name on two lines keeps its date clear of the rail's edge */
 @media (min-width: 1001px) and (max-width: 1500px) and (min-height: 641px) { #isx-root { --rail: 70px; } }
+/* (after the fresh-eyes review) the rail 70 px on every desktop wider than the small window, so a cell's third line (its date) keeps
+   clear of the lit line under the figure in focus; the opened rail in the small window keeps name and date together */
+@media (min-width: 1001px) and (min-height: 641px) { #isx-root { --rail: 70px; } }
+#isx-root.v-map #isx-resbar .res .k, #isx-root.v-map #isx-resbar .res .rd6 { flex: 0 1 auto !important; }
+@media (min-width: 761px) { #isx-root.v-map #isx-resbar .res .k { text-wrap: balance; } }
+@media (min-width: 761px) and (max-width: 1000px), (min-width: 761px) and (max-height: 640px) { #isx-root.v-map #isx-resbar.o-open .res { justify-content: flex-start !important; column-gap: 0; } }

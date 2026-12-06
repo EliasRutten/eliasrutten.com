@@ -350,3 +350,8 @@ html:has(#isx-root[data-pal="e"][data-sub="dusk"]), html:has(#isx-root[data-pal=
 @media (max-width: 760px) { #isx-root .rt-host .rt.ph .rt-nx small { color: var(--onacc) !important; opacity: .8; } }
 /* (RD-3 build) a folded key stays folded (the column's key forced its rows open) */
 #isx-root.v-map #isx-legbox.shut #isx-leg6 { display: none !important; }
+/* (after the fresh-eyes review) phones: the route's progress marks and counts in the palette's own ink */
+@media (max-width: 760px) {
+  #isx-root .rt-host .rt.ph .tk-seg, #isx-root .rt-host .rt.ph .rt-cp i { background: color-mix(in srgb, var(--ink) 20%, transparent) !important; box-shadow: none !important; }
+  #isx-root .rt-host .rt.ph small, #isx-root .rt-host .rt.ph .rt-pl span, #isx-root .rt-host .rt.ph .rt-pl em { color: var(--ink2) !important; }
+}
