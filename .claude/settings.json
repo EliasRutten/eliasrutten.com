@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./imperial-stack/index.html)",
+      "Read(./imperial-stack/story/app.js)",
+      "Read(./imperial-stack/vendor/**)"
+    ]
+  }
+}

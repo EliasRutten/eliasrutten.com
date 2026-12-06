@@ -1142,7 +1142,8 @@ function showPage(whole) {
   if (u.choice && PG === u.pages.length - 1) { const c = u.choice; choices.innerHTML = `<button type="button" id="ch-ask">${esc(tx(c.ask))} <em>Detour · ${esc(c.mins)}</em></button><button type="button" id="ch-go">${esc(tx(c.go))}</button>`;
     $('ch-ask').addEventListener('click', e => { e.stopPropagation(); openDetour(); }); $('ch-go').addEventListener('click', e => { e.stopPropagation(); onward(); }); }
   $('lines').classList.toggle('tight', !!pg.tight);
-  LINE.show(pg.text, { id: shownKey, whole: whole || !typed, flare: ST.tin === 'glow', fade: !typed && !ST.rm && !whole, cps: CPS(), breath: ST.pace === 'brisk' ? 0 : 1, parts, dfn, sb: true, fig: LINE.figs(pg.text) });
+  LINE.show(pg.text, { id: shownKey, whole: whole || !typed, flare: ST.tin === 'glow', fade: !typed && !ST.rm && !whole, cps: VO.cps(u, pg) || CPS(),   /* SJ-16: with Max's voice on, the letters keep his pace */
+    breath: ST.pace === 'brisk' ? 0 : 1, parts, dfn, sb: true, fig: LINE.figs(pg.text) });
   { const rm = u.chH && PG === u.pages.length - 1 && pageH(pg.text, !!pg.tight) <= ROOM.h - u.chH ? ROOM.h - u.chH : ROOM.h; $('lines').style.minHeight = rm < ROOM.h ? rm + 'px' : ''; centreLine(rm, u.pages.length === 1); }
   if (PAUSED) LINE.pause();   /* SJ-9: a pause pressed during the change-over holds the next line too (it started typing behind the pause) */
   setPager(u.pages.length, PG);
@@ -1328,7 +1329,7 @@ function toStepStart() { if (!started) return; const i = stepStart(); jumpTo(U =
 function fillMom() { const list = UL.filter(u => u.kind === 'scene'), open = list;   /* SJ-8 (T3): every moment is open; the story is a recommendation, never a lock */ let h = '<button class="x" type="button" aria-label="Close">×</button><h4>Menu</h4>', last = -1;
   h += `<div class="mq"><button type="button" class="mrow q" data-i="${started ? stepStart() : 0}">${RST}<span>Start of this step</span></button><button type="button" class="mrow q" data-i="0">${RST}<span>The very start</span></button><button type="button" class="mrow q" data-i="-1">${RST}<span>The start screen</span></button></div><ol class="mlist">`;
   open.forEach(u => { const sp = STEPS[u.step], here = started && (u.i === U || (UL[U].kind !== 'scene' && UL.slice(0, U).filter(q => q.kind === 'scene').pop() === u)); if (u.step !== last) { last = u.step; h += `<li class="mh" style="--c:${sp.c};--ct:${sp.ct}">${ic(sp.ic, 12)}<span>${sp.n ? sp.n + ' · ' : ''}${sp.t}</span></li>`; } h += `<li><button type="button" class="mrow${here ? ' cur' : ''}${started && u.i > KR + 1e-6 ? ' ahead' : ''}" data-i="${u.i}"><b>${esc(u.title)}</b><em>scene ${esc(u.u)}</em>${here ? '<u>you are here</u>' : ''}</button></li>`; });
-  h += `</ol><p>It reads best in order; skip anywhere you like. Moments further on are marked with a dot.</p>`; $('mom').innerHTML = MSND15 + h; SFX.paint(); }   /* SJ-15: on a phone the Sound switch lives here (the control row has no room at 360 px) */
+  h += `</ol><p>It reads best in order; skip anywhere you like. Moments further on are marked with a dot.</p>`; $('mom').innerHTML = MSND15 + MVO16 + h; SFX.paint(); VO.paint(); }   /* SJ-15: on a phone the Sound switch lives here (the control row has no room at 360 px) */
 $('moments').addEventListener('click', () => openPop('mom'));   /* SJ-11b (Elias, 3 Dec: the start-of-step key beside Back “can be frustrating”): it lives only in the Menu now (and on Home) */
 $('more').addEventListener('click', () => openPop('titles')); ['in', 'out', 'jets', 'route', 'dos'].forEach(k => $('ro-' + k).addEventListener('click', e => { e.stopPropagation(); openPop(k); }));
 document.addEventListener('click', e => { const t = e.target; if (t.closest('.pop .x')) { closePops(); return; } const mr = t.closest('.mrow'); if (mr) { const k = +mr.dataset.i; closePops(); if (k < 0) toStart(); else jumpTo(k, { fly: true }); return; } const r = t.closest('.re'); if (r) { const k = +r.dataset.u; closePops(); jumpTo(k, { fly: true }); if (r.textContent === 'Reopen') setTimeout(openDetour, 80); return; }
@@ -1548,22 +1549,79 @@ const DEV = (() => {
 /* SJ-10: the voice follows the speed control with its pitch kept; below 0.75× recorded speech smears, so at 0.5× the voice plays at 0.75×
    and the slower pace comes from the letters and the pauses between lines (auto already waits for the voice and for the line) */
 const VRATE = () => Math.max(.75, Math.min(2, ST.speed || 1));
-/* ---------- SJ-7 (A9) · AN OPTIONAL VOICE. If voiceover/<id>.mp3 exists (listed in voiceover/manifest.json, which make-page.py writes,
-   empty when there is no audio), the line is spoken as it is typed: the clips of a passage play one after another, auto mode waits
-   for the voice to finish (its length sets the hold), the speed buttons (0.75× to 2×) set the playback rate, Pause pauses it,
-   and Back or a jump stops it. With no audio the bench behaves exactly as before (tests.js 14 checks it). Never autoplays a
-   sound the reader did not start: the first press of the story is the gesture that allows it. ---------- */
-const VO = (() => { let ids = new Set(), au = null, q = [], key = '', played = 0, made = 0;
-  fetch('voiceover/manifest.json').then(r => r.ok ? r.json() : { ids: [] }).then(j => { ids = new Set(j.ids || []); }).catch(() => {});
-  const stop = () => { q = []; if (au) { au.pause(); au.src = ''; au = null; } };
-  const next = () => { if (!q.length) { au = null; return; } const id = q.shift(); au = new Audio(`voiceover/${id}.mp3`); made++; au.preservesPitch = true; au.playbackRate = VRATE(); au.onended = next; au.onerror = next; au.play().then(() => { played++; }).catch(next); };
+/* ---------- SJ-16 · MAX'S VOICE (brief claude/handoffs/sj-16-voice-over-5-dec.md; Max only, Seigniora was cut on 6 Dec).
+   · voiceover/manifest.json lists the lines that have audio and each clip's length; with none listed nothing of the voice shows and the
+     story is exactly as before (so the page can carry this code before the audio exists);
+   · OFF on a first visit (VOICE_DEFAULT, the same rule as the sound), with a visible invitation on the start screen (“Hear Max”), a
+     switch in the bar and the Menu, and the key V; the choice is stored (sj-voice); ?voice=1 or 0 overrides;
+   · no voice file is asked for until the voice is on; then only the clips of the scene being read (and the next scene's first lines);
+   · .m4a (AAC) where the browser plays it, else .ogg (Opus); a host without the .m4a files gets the .ogg ones;
+   · while he speaks, every sound is ducked (SFX.duck) and let back up 300 ms after his last clip ends (SFX.unduck);
+   · the letters keep pace with him: a page's typing speed is set from its clips' lengths at the chosen speed (0.75× to 2×, pitch kept);
+   · two ways to show the words while he speaks (Elias picks; VTYPE_DEFAULT is the one constant to change): 'type', the letters typed with
+     his voice, or 'whole', each sentence standing whole from the moment he starts it. Both use the same timing; 'whole' only changes the
+     look (#line.vow), so the camera's cues still follow his words;
+   · auto mode waits for him to finish; Pause pauses him; a press that makes the page whole lets him finish his sentence; Next, Back or a
+     jump stops him; with audio blocked or a file missing the line is simply silent, never an error.
+   One <audio> element plays every clip: it is unlocked by the press that starts the story or switches the voice on (phones demand it). */
+const VOICE_DEFAULT = false, VTYPE_DEFAULT = 'type';
+const VO = (() => {
+  let ids = new Set(), ms = {}, on = VOICE_DEFAULT, el = null, unlocked = false, q = [], key = '', cur = null, gapT = 0, undT = 0, made = 0, played = 0, blocked = 0, missing = 0, ducks = 0, cut = 0, warm = new Set();
+  let vtype = VTYPE_DEFAULT; const asked = [];
+  try { const v = localStorage.getItem('sj-voice'); if (v != null) on = v === '1'; } catch (e) { /* no storage: the default */ }
+  if (Q.has('voice')) on = Q.get('voice') === '1';
+  if (Q.has('vtype') && /^(type|whole)$/.test(Q.get('vtype'))) vtype = Q.get('vtype');
+  const can = t => { try { return !!document.createElement('audio').canPlayType(t); } catch (e) { return false; } };
+  let ext = can('audio/mp4; codecs="mp4a.40.2"') ? 'm4a' : can('audio/ogg; codecs="opus"') ? 'ogg' : '';
+  const url = id => `voiceover/${id}.${ext}`;
+  fetch('voiceover/manifest.json').then(r => r.ok ? r.json() : { ids: [] }).then(j => { ids = new Set(j.ids || []); ms = j.ms || {}; paint(); }).catch(() => {});
+  /* a host that does not carry the .m4a files (the private preview's) gets the .ogg ones */
+  let picked = null; const pick = () => picked || (picked = ext !== 'm4a' || !ids.size ? Promise.resolve() : fetch(url([...ids][0]), { method: 'HEAD' }).then(r => { if (!r.ok) ext = can('audio/ogg; codecs="opus"') ? 'ogg' : ''; }).catch(() => {}));
+  const live = () => on && ids.size > 0 && !!ext;
+  const SILENT = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
+  /* the press that starts the story or turns the voice on: make the one element and let it play once, silently */
+  const unlock = () => { if (unlocked || !live()) return; unlocked = true; try { el = el || new Audio(); el.preload = 'auto'; el.src = SILENT; const p = el.play(); if (p) p.catch(() => {}); } catch (e) { /* stays silent */ } };
+  const warmUnit = i => { const u = UL[i]; if (!u || !u.lines) return; pick().then(() => u.lines.forEach(l => { if (!ids.has(l.id) || warm.has(l.id)) return; warm.add(l.id); asked.push(l.id); fetch(url(l.id)).catch(() => {}); })); };
+  const unduckSoon = () => { clearTimeout(undT); undT = setTimeout(() => { if (!cur) SFX.unduck(); }, 300); };
+  const markSpoken = () => { const ln = $('line'); if (!ln) return; const k = cur ? cur.k : -1; let i = 0; for (const e of ln.children) { if (e.classList && e.classList.contains('ln')) { e.classList.toggle('vs', cur ? i <= k : true); i++; } } };
+  const stop = () => { if (cur && el && !el.paused && !el.ended) cut++; q = []; cur = null; clearTimeout(gapT); if (el) { try { el.pause(); el.removeAttribute('src'); el.load(); } catch (e) { /* ignore */ } } unduckSoon(); };
+  const next = () => { clearTimeout(gapT); if (!q.length) { cur = null; markSpoken(); unduckSoon(); return; }
+    cur = q.shift(); markSpoken(); if (!el) { cur = null; return; } made++; clearTimeout(undT); SFX.duck(); ducks++;
+    try { el.src = url(cur.id); el.preservesPitch = true; el.playbackRate = VRATE(); el.onended = () => { gapT = setTimeout(next, 180 / VRATE()); }; el.onerror = () => { missing++; next(); };
+      const p = el.play(); if (p) p.then(() => { played++; }).catch(() => { blocked++; cur = null; q = []; markSpoken(); unduckSoon(); }); } catch (e) { next(); } };
+  /* the clips of a page, in order, with their place among the page's .ln spans */
+  const pageQ = (u, pg, from = 0) => { const out = []; let k = -1; u.lines.forEach(l => { if (Math.min(l.e, pg.e) <= Math.max(l.s, pg.s)) return; k++; if (k >= from && ids.has(l.id)) out.push({ id: l.id, k }); }); return out; };
+  const paint = () => { const has = ids.size > 0 && !!ext; document.body.classList.toggle('vo-has', has); document.body.classList.toggle('vo-on', has && on); const ln = $('line'); if (ln) ln.classList.toggle('vow', has && on && vtype === 'whole');
+    document.querySelectorAll('[data-vo]').forEach(b => { b.hidden = !has; b.setAttribute('aria-checked', String(on)); b.title = on ? 'Max’s voice is on. Press to switch it off (V)' : 'Hear Max: turn on the voice (V)'; const l = b.querySelector('b'); if (l) l.textContent = b.dataset.vo === 'start' ? (on ? 'Max’s voice on' : 'Hear Max') : on ? 'Voice on' : 'Voice off'; });
+    /* the AI line stands in for the minutes line under Begin while the voice is on (no extra row: the start screen has none to spare at 1160 × 727) */
+    const n = $('svnote'), m = $('smin'); if (n) { const show = has && on && !(m && m.dataset.way === 'dash'); n.hidden = !show; if (m) m.hidden = show; } };
   return {
-    has: () => ids.size > 0, playing: () => !!au && !au.paused,
-    tick() { if (!ids.size || !started) return; const u = UL[U]; if (!u || u.silent || !u.pages) { if (key) { key = ''; stop(); } return; }
-      const k = U + '|' + PG + '|' + ST.skin; if (k !== key) { key = k; stop(); if (INSTANT) return; const pg = u.pages[PG], a = pg.s, b = pg.s + pg.text.length; q = u.lines.filter(l => l.s >= a - 1 && l.s < b && ids.has(l.id)).map(l => l.id); next(); }
-      if (au) { if (PAUSED && !au.paused) au.pause(); else if (!PAUSED && au.paused && au.currentTime > 0 && !au.ended) au.play().catch(() => {}); const r = VRATE(); if (au.playbackRate !== r) au.playbackRate = r; } },
-    stat: () => ({ n: ids.size, made, played }),
+    has: () => ids.size > 0 && !!ext, get on() { return on; }, vtype: () => vtype,
+    playing: () => !!cur || q.length > 0,
+    begin() { unlock(); },
+    set(v) { on = !!v; try { localStorage.setItem('sj-voice', on ? '1' : '0'); } catch (e) { /* no storage */ } paint(); if (on) { unlock(); key = ''; } else stop(); },
+    toggle() { this.set(!on); }, paint,
+    /* the letters' pace while he speaks: the page's letters spread over his clips' length at the chosen speed, less the rests line.js adds */
+    cps(u, pg) { if (!live() || !u || !pg || INSTANT) return 0; const list = pageQ(u, pg); if (!list.length) return 0;
+      const t = list.reduce((a, c) => a + (ms[c.id] || 0), 0) / VRATE() + (list.length - 1) * 180 / VRATE(); if (!t) return 0;
+      const rests = (pg.text.match(/[,;] /g) || []).length * 170 + (pg.text.match(/[.!?:] /g) || []).length * 380;
+      return clamp(pg.text.length / Math.max(400, t - rests) * 1000, 8, 90); },
+    tick() { if (!live() || !started) { if (key) { key = ''; stop(); } return; }
+      const u = UL[U]; if (!u || u.silent || !u.pages || !shownKey) { if (key && (!u || u.silent)) { key = ''; stop(); } return; }
+      const k = U + '|' + PG + '|' + ST.skin;
+      if (k !== key && INSTANT) { markSpoken(); return; }   /* the first pictures after Begin or a jump: wait until the page is really shown */
+      if (k !== key) { const fresh = !key || !key.startsWith(U + '|'); key = k; stop(); if (fresh) { warmUnit(U); let j = U + 1; while (UL[j] && UL[j].silent) j++; warmUnit(j); }
+        const pg = u.pages[PG];
+        /* turned on mid-page: start from the line being typed */
+        let from = 0; if (!pageDone) { const st = LINE.state(); if (st.on) pg.parts.forEach((p, j) => { if (st.n > p[0]) from = j; }); }
+        q = pageQ(u, pg, pageDone ? 99 : from); pick().then(() => { if (key === k) next(); }); }
+      if (el && cur) { if (PAUSED && !el.paused) el.pause(); else if (!PAUSED && el.paused && el.currentTime > 0 && !el.ended) el.play().catch(() => {}); const r = VRATE(); if (el.playbackRate !== r) el.playbackRate = r; } },
+    stat: () => ({ n: ids.size, on, ext, vtype, made, played, blocked, missing, ducks, cut, rate: el ? el.playbackRate : 0, paused: el ? el.paused : null, at: U + ':' + PG, asked: asked.slice(), cur: cur ? cur.id : '', unlocked, def: VOICE_DEFAULT }),
   }; })();
+window.__voice = () => VO.stat();
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-vo]'); if (b) { e.stopPropagation(); VO.toggle(); } });
+document.addEventListener('keydown', e => { if ((e.key === 'v' || e.key === 'V') && !e.ctrlKey && !e.metaKey && !e.altKey && VO.has() && !/INPUT|TEXTAREA/.test((e.target && e.target.tagName) || '')) { e.preventDefault(); VO.toggle(); } });
+window.__voUnits = (a) => { let b = a + 1; while (UL[b] && UL[b].silent) b++; return [a, b]; }; window.__voIds = (a) => window.__voUnits(a).flatMap(i => (UL[i] && UL[i].lines || []).map(l => l.id));
 /* ===== 49-rewards.js ===== */
 /* ---------- SJ-8 · T5–T8, T11 · REWARDS: the “!” badge, the quirks bar, the titles collection, the end card, and support where a
    reward has just landed. Elias, 2 Dec: achievements “like a little game feature with an exclamation mark … flow into the titles
@@ -2494,6 +2552,8 @@ document.addEventListener('click', e => { const t = e.target.closest && e.target
      · the insight card and the end each have one sound, started here when their picture comes on;
      · the Sound switch (in the bar, on the start screen): one handler for both. ---------- */
 const MSND15 = '<button type="button" class="msnd" data-snd role="switch" aria-checked="false"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="s-on" d="M15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="s-off" d="M16 9.500l5 5M21 9.500l-5 5"/></svg><b>Sound off</b></button>';
+/* SJ-16: Max's voice has the same three places as the sound: the bar, the Menu on a phone, the start screen */
+const MVO16 = '<button type="button" class="msnd mvo" data-vo="menu" role="switch" aria-checked="false" hidden><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="3.200"/><path d="M3.500 20c.8-3.200 3-5 5.500-5s4.700 1.800 5.500 5"/><path class="v-on" d="M16.500 7.500a4.500 4.500 0 0 1 0 6M19 5a8 8 0 0 1 0 11"/><path class="v-off" d="M17 8.500l4 4M21 8.500l-4 4"/></svg><b>Voice off</b></button>';
 const HALF15 = '<b>Max:</b> “Halfway. Five steps down, five to go.”';
 const stepOf15 = k => { const u = UL.find(q => q.u === keyUnit(k)); return u && STEPS[u.step] && STEPS[u.step].n ? `Step ${STEPS[u.step].n} · ` : ''; };
 function dossier15(title) { const L = LV(), n = L.filter(l => got(l[1])).length, cases = CASES.size, allC = Object.keys(EVS).length, stops = STOPS.filter(s => ever(s.at)).length, vin = trayNow(TRAY_IN), vout = trayNow(TRAY_OUT);
@@ -2552,7 +2612,8 @@ function fillStart() { const s = STORY.start, more = tx(s.more), cut = more.inde
     <p class="stitle">${esc(tx(s.title))}</p>
     <div class="sbar" role="radiogroup" aria-label="Two ways in">${WAYS.map(([k, l]) => `<button type="button" role="radio" data-w="${k}" aria-checked="false"><span class="sp">${k === 'story' ? `<img src="img/max-${ST.pic}-face.jpg" alt="">` : ic('all', 20)}</span><b>${l}</b></button>`).join('')}</div>
     <p class="sdesc" id="sdesc" aria-live="polite"></p>
-    <div class="sgo"><a id="sopen" class="sbtn" href="${FX.links.map}" target="${MAPT}" rel="noopener" hidden><i class="glow" aria-hidden="true"></i><b>Open the map</b>${ARW}</a><button type="button" id="sbegin" class="sbtn"><i class="glow" aria-hidden="true"></i><b id="sbegin-l"></b><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.500 5.500L16 12l-6.500 6.500"/></svg></button><span class="smin" id="smin"></span><button type="button" id="ssnd" class="ssnd" data-snd role="switch" aria-checked="false" aria-label="Sound"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="s-on" d="M15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="s-off" d="M16 9.500l5 5M21 9.500l-5 5"/></svg><b>Sound off</b></button></div>
+    <div class="sgo"><a id="sopen" class="sbtn" href="${FX.links.map}" target="${MAPT}" rel="noopener" hidden><i class="glow" aria-hidden="true"></i><b>Open the map</b>${ARW}</a><button type="button" id="sbegin" class="sbtn"><i class="glow" aria-hidden="true"></i><b id="sbegin-l"></b><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.500 5.500L16 12l-6.500 6.500"/></svg></button><span class="smin" id="smin"></span><button type="button" id="ssnd" class="ssnd" data-snd role="switch" aria-checked="false" aria-label="Sound"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="s-on" d="M15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="s-off" d="M16 9.500l5 5M21 9.500l-5 5"/></svg><b>Sound off</b></button><button type="button" id="svo" class="ssnd svo" data-vo="start" role="switch" aria-checked="false" aria-label="Max’s voice" hidden><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="3.200"/><path d="M3.500 20c.8-3.200 3-5 5.500-5s4.700 1.800 5.500 5"/><path class="v-on" d="M16.500 7.500a4.500 4.500 0 0 1 0 6M19 5a8 8 0 0 1 0 11"/><path class="v-off" d="M17 8.500l4 4M21 8.500l-4 4"/></svg><b>Hear Max</b></button></div>
+    <p class="svnote" id="svnote" hidden>Max’s voice is made with AI. Max is fictional; the words and figures are the author’s.</p>
     ${(() => { try { return localStorage.getItem('sj-skiptip') === '0'; } catch (e) { return false; } })() ? '' : '<p class="sskip" id="sskip"><span>It reads best in order; skip anywhere you like with <b>Moments</b> or the step tabs.</span><button type="button" aria-label="Dismiss this tip">×</button></p>'}
     <p class="sfoot">${esc(tx(s.foot))}</p>
     <p class="sbuilt">Built by one person: about ${COUNTS.hours} hours in the ${COUNTS.days} days to ${COUNTS.to}.${ONSITE ? ' Visits are counted without cookies, to see how many readers begin the story, how far they get, and whether they support or share the map.' : ''}</p>
@@ -2564,17 +2625,17 @@ function fillStart() { const s = STORY.start, more = tx(s.more), cut = more.inde
   /* an opened collapsible is brought into view inside the window's scroll room */
   START.querySelectorAll('.smore').forEach(d => d.addEventListener('toggle', () => { if (!d.open) return; const sc = START.querySelector('.sscroll'); if (!sc || sc.scrollHeight <= sc.clientHeight) return; const top = d.offsetTop - sc.offsetTop; if (top < sc.scrollTop || top > sc.scrollTop + sc.clientHeight - 60) sc.scrollTo({ top: Math.max(0, top - 4), behavior: ST.rm ? 'auto' : 'smooth' }); }));
   const set = k => { wayNow = k; START.querySelectorAll('.sbar button').forEach(b => { const o = b.dataset.w === k; b.setAttribute('aria-checked', String(o)); b.tabIndex = o ? 0 : -1; });
-    $('sdesc').innerHTML = md(tx(s[k])); $('sbegin-l').textContent = 'Begin'; $('sbegin').hidden = k === 'dash'; $('sopen').hidden = k !== 'dash'; $('smin').textContent = k === 'dash' ? (ONSITE ? 'the map itself, on this page' : 'opens the live map in a new tab') : `all ten steps · about ${mins(STORY.words.max)} minutes`; };
+    $('sdesc').innerHTML = md(tx(s[k])); $('sbegin-l').textContent = 'Begin'; $('sbegin').hidden = k === 'dash'; $('sopen').hidden = k !== 'dash'; $('smin').dataset.way = k; VO.paint(); $('smin').textContent = k === 'dash' ? (ONSITE ? 'the map itself, on this page' : 'opens the live map in a new tab') : `all ten steps · about ${mins(STORY.words.max)} minutes`; };
   START.querySelectorAll('.sbar button').forEach(b => { b.addEventListener('click', e => { e.stopPropagation(); set(b.dataset.w); }); b.addEventListener('dblclick', () => go()); });
   START.querySelector('.sbar').addEventListener('keydown', e => { const i = WAYS.findIndex(w => w[0] === wayNow); if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); e.stopPropagation(); set(WAYS[(i + 1) % WAYS.length][0]); START.querySelector('.sbar [aria-checked="true"]').focus(); } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); e.stopPropagation(); set(WAYS[(i + WAYS.length - 1) % WAYS.length][0]); START.querySelector('.sbar [aria-checked="true"]').focus(); } });
   const go = () => { if (wayNow === 'dash') $('sopen').click(); else { FS.enter(); begin(); } };   /* SJ-9: Begin asks for full screen, inside the press (the browser allows it only there) */   /* the map opens by a plain link: a page in a frame may not open windows by script */
-  $('sbegin').addEventListener('click', e => { e.stopPropagation(); go(); }); START.__go = go; set(wayNow); }
+  $('sbegin').addEventListener('click', e => { e.stopPropagation(); go(); }); START.__go = go; set(wayNow); VO.paint(); }
 /* SJ-10c: what the story counts, once per visit each, only on the site and only if the counter's script loaded (the page works without
    it): which way in was taken, reaching the score, reaching the end, and the plea's two buttons. One event name, story, one property, step.
    SJ-11: start-sub became start-thesis (the button now opens the preliminary thesis); plea-share added (the plea window's Share, no platform recorded) */
 const ANA = (() => { const s = new Set(); return k => { if (!ONSITE || s.has(k)) return; s.add(k); try { if (window.umami && typeof umami.track === 'function') umami.track('story', { step: k }); } catch (e) { /* counter blocked or failing */ } }; })();
 document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('#start [data-an]'); if (a) ANA(a.dataset.an); }, true);
-function begin(v, quiet) { wayNow = 'story'; started = true; SFX.begin(); if (!quiet) ANA('begin-story');   /* SJ-12: one guide; v (the old view) is ignored */ document.body.classList.remove('prestart'); START.inert = true; if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur();   /* the start screen is gone: nothing on it can still be pressed by a key */ everOn = false; seenU.clear(); KP = 0; KR = 0; INSTANT = true; instN = 4; hideTip(); closePops();
+function begin(v, quiet) { wayNow = 'story'; started = true; SFX.begin(); VO.begin(); if (!quiet) ANA('begin-story');   /* SJ-12: one guide; v (the old view) is ignored */ document.body.classList.remove('prestart'); START.inert = true; if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur();   /* the start screen is gone: nothing on it can still be pressed by a key */ everOn = false; seenU.clear(); KP = 0; KR = 0; INSTANT = true; instN = 4; hideTip(); closePops();
   box.classList.remove('away'); if (quiet) return; enterUnit(0, { now: true }); const c = UL[0].cams[0]; if (c) flyTo(c.y - 6, ST.rm ? 0 : 1500, ease); }
 function toStart() { PLEA.drop(); started = false; START.inert = false; PAUSED = false; document.body.classList.remove('paused'); document.body.classList.add('prestart'); closePops(); hideTip(); detour = false; LINE.clear(); shownKey = ''; hold = null; casc = null; sil = null; U = 0; PG = 0; KP = 0; INSTANT = true; instN = 4;
   flyTo(0, ST.rm ? 0 : 1400, ease); box.classList.add('away'); dirty = true; barKey = ''; }

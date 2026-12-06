@@ -363,3 +363,23 @@ body:not(.rm) #tags .tag.on:not(.held):not(.title-tag) .p{animation:tag-settle15
 }
 /* a case card that scrolls says so: its text fades into the pinned row */
 .ev.fit15 .row::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:22px;pointer-events:none;background:linear-gradient(180deg,transparent,var(--glass,#080e16))}
+/* SJ-16 · Max's voice. Its switches show only once there is audio (body.vo-has); the start screen's pill mirrors the Sound pill on the
+   other side of Begin; the AI line sits under the Begin row, small. In 'whole' mode (#line.vow) a sentence stands whole from the moment
+   Max starts it; the ones he has not reached yet wait, invisible, in their places (nothing moves); a press that makes the page whole shows all */
+[data-vo] .v-on{display:none}
+[data-vo][aria-checked="true"] .v-on{display:inline}
+[data-vo][aria-checked="true"] .v-off{display:none}
+#ctl #vo[aria-checked="true"]{color:var(--gold)}
+#start .svo{left:auto;right:calc(50% + 124px)}
+#start .svnote{margin:4px auto 0;text-align:center;font:400 11px/1.35 var(--txt);color:var(--ink2);opacity:.85}
+#line.vow:not(.whole) .ln:not(.vs) .c{opacity:0!important}
+#line.vow .ln.vs .c{opacity:1!important}
+#line.vow .h{display:none}
+body.vo-on #line.vow ~ #car{visibility:hidden}
+@media (max-width:640px){
+  #start .svo{left:auto;right:min(calc(100% + 4px),calc(50% + 50vw - 50px))}
+  #ctl #vo{display:none}
+  #start .svnote{font-size:10.5px;margin-top:4px;padding:0 12px}
+}
+#start .svo[hidden],#mom .mvo[hidden],#ctl #vo[hidden],#start .svnote[hidden]{display:none!important}
+#start .smin[hidden]{display:none!important}
