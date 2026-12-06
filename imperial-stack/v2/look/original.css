@@ -497,3 +497,5 @@
 @media (min-width: 761px) { #isx-root .wipk { color: #ffd27a !important; border-color: rgba(255, 181, 71, .55) !important; } }
 /* Scenarios' gallery on short laptops: the rail of cases is a little taller in the label face, so the case's title sits a little higher */
 @media (min-width: 901px) and (max-height: 800px) { #isx-root .b3 .b3hero { bottom: 222px !important; } }
+/* phones: the machinery's strip of indicators keeps its height in the label face (one row under the map, at most 66 px) */
+@media (max-width: 760px) { #isx-root #isx-b1play .ipc > * { line-height: 1.12 !important; } }
