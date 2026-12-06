@@ -46,7 +46,10 @@
         /* 1. the flows, once each (the page draws a track and up to three marks per flow) */
         const fl = [], seen = new Set();
         G.arcs.forEach(a => { if (!a.track) return; const id = a.from + '>' + a.to; if (seen.has(id)) return; seen.add(id);
-          fl.push({ a, id, k: ks[id] != null ? ks[id] : Math.max(0, (a.stroke / .8 - .12) / .95), col: hue(A(a.color[0], 1)), d: dist(a.s, a.e) }); });
+          fl.push({ a, id, care: !!a.care, k: ks[id] != null ? ks[id] : Math.max(0, (a.stroke / .8 - .12) / .95), col: hue(A(a.color[0], 1)), d: dist(a.s, a.e) }); });
+        /* (RD-3 build) a flow the page marked “read with care” (insight.js) keeps its broken track; reduced motion: nothing moves */
+        G.arcs.forEach(a => { if (a.care) { const f = fl.find(x => x.id === a.from + '>' + a.to); if (f) f.care = true; } });
+        const still = !!(ISX.reduce || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches));
         if (!fl.length) return;
         /* 2. corridors: at each hub, flows whose far ends lie in the same direction (within 16 degrees of the next) */
         const deg = {}; fl.forEach(f => { deg[f.a.from] = (deg[f.a.from] || 0) + 1; deg[f.a.to] = (deg[f.a.to] || 0) + 1; });
@@ -64,7 +67,7 @@
           const sp = cfg.spread == null ? .26 : cfg.spread, sc2 = f.n > 1 ? .2 + sp * (1 - f.rank / (f.n - 1)) : .3; const alt = Math.max(.012, f.d / 2 * sc2 * (cfg.altK || 1));
           const mk = o => Object.assign({ s: a.s, e: a.e, label: a.label, from: a.from, to: a.to, on: a.on, dl: 1, dg: 0, ig: 0, time: 0, alt }, o);
           const list = cfg.flow({ k: f.k, rel: f.k / kmax, col: f.col, lead: f.k >= .45, on: a.on, trunk: f.trunk, rank: f.rank, n: f.n, sum: f.sum, near, cap, i, d: f.d, rgba: al => A(f.col, a.on ? al : al * .22) }) || [];
-          list.forEach(o => out.push(mk(o))); });
+          list.forEach(o => { const m = mk(o); if (f.care) { m.care = 1; if (o.track) { m.dl = .016; m.dg = .011; m.time = 0; } } if (still) m.time = 0; out.push(m); }); });
         G.arcs.splice(0, G.arcs.length, ...out);
         if (cfg.ring) { const r2 = G.rings.map(cfg.ring).filter(Boolean); G.rings.splice(0, G.rings.length, ...r2); }
         if (cfg.point) G.points.forEach(cfg.point);

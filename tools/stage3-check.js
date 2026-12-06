@@ -32,10 +32,11 @@ const ok = (name, cond, extra) => { if (!cond) fails++; console.log((cond ? 'PAS
   await p.click('#isx-st-fin [data-stfin="plumb"]'); await p.waitForTimeout(600);
   await p.click('#isx-v-map'); await p.waitForTimeout(700);
   ok('circuit: WAICO is on at first view, and the legend on the stage names both blocs', await p.evaluate(() => document.getElementById('isx-waico').getAttribute('aria-checked') === 'true' && /WAICO/.test(document.getElementById('isx-leg6').textContent) && /Pax Silica/.test(document.getElementById('isx-leg6').textContent)));
-  ok('circuit: readings on the left edge, legend and zoom on the right edge, the middle free', await p.evaluate(() => {
+  ok('circuit: readings in the rail along the top (RD-3: the dock-rail), legend and zoom on the right edge, the middle free', await p.evaluate(() => {
     const fr = document.getElementById('isx-frame').getBoundingClientRect(), r = document.getElementById('isx-resbar').getBoundingClientRect(), e = document.getElementById('isx-edge').getBoundingClientRect();
     const mid = document.elementsFromPoint(fr.left + fr.width * .6, fr.top + fr.height * .45).some(x => x.closest && x.closest('.resbar, .edge3, .cmd6, .tray2'));
-    return r.right < fr.left + fr.width * .4 && e.left > fr.left + fr.width * .7 && Math.abs(fr.right - e.right - 18) < 4 && !mid && document.querySelectorAll('#isx-resbar .res').length === 6;
+    const hb = document.querySelector('#isx-root .hud-top').getBoundingClientRect();
+    return r.top >= hb.bottom - 1 && r.bottom < fr.top + fr.height * .2 && r.width > fr.width * .9 && e.left > fr.left + fr.width * .7 && fr.right - e.right < 40 && !mid && document.querySelectorAll('#isx-resbar .res').length === 6;
   }));
   await p.click('#isx-tp-layers'); await p.waitForTimeout(250);
   await p.evaluate(() => document.querySelectorAll('#isx-tray-layers .mm')[2].click()); await p.waitForTimeout(300);

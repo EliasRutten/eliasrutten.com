@@ -260,7 +260,7 @@
    the stage would fall under 420 px.
    =================================================================================================================================== */
 @media (min-width: 761px) {
-#isx-root { --tb: 52px; --rail: 64px; --bb: 56px; --px: 24px; --dock: linear-gradient(180deg, rgba(10, 16, 25, .94), rgba(6, 10, 16, .9)); padding: 0 !important; }
+#isx-root { --tb: 50px; --rail: 64px; --bb: 56px; --px: 24px; --dock: linear-gradient(180deg, rgba(10, 16, 25, .94), rgba(6, 10, 16, .9)); padding: 0 !important; }
 #isx-root .wrap { max-width: none !important; padding: 10px 12px !important; }
 #isx-root.v-map #isx-frame { height: calc(100dvh - 20px) !important; overflow: hidden; }
 #isx-root #isx-frame { background: radial-gradient(1px 1px at 12% 38%, rgba(200,225,255,.5) 50%, transparent 51%), radial-gradient(1px 1px at 73% 33%, rgba(200,225,255,.5) 50%, transparent 51%), radial-gradient(1px 1px at 94% 72%, rgba(200,225,255,.45) 50%, transparent 51%), radial-gradient(1px 1px at 46% 92%, rgba(200,225,255,.4) 50%, transparent 51%), radial-gradient(62% 66% at 56% 56%, #0a1a31 0%, #050b15 60%, #03060b 100%) !important; }
@@ -461,3 +461,29 @@
 #isx-root .rt-host .rt .rt-s.act .rt-sl .sm { display: inline-grid !important; place-items: center; order: -1; flex: none; padding: 0 5px; }
 /* laptops: the stops' names a touch tighter, so fewer of them are cut */
 @media (min-width: 1001px) and (max-width: 1500px) { #isx-root .rt-host .rt .rt-st b { letter-spacing: .02em !important; font-size: 11px !important; } }
+@media (min-width: 761px) { #isx-root.v-map #isx-resbar .res .v .dir { font-size: 10.5px !important; } }
+/* the link home (“← Elias Rutten”) stays in every window: where the bar is tight it folds to a round arrow, its name kept for screen
+   readers (the text is still the link's own) */
+@media (min-width: 761px) and (max-width: 1500px) {
+  #isx-root .kicker a.er-home { display: inline-grid !important; place-items: center; width: 24px; height: 24px; border-radius: 999px; border: 1px solid var(--o-line2); background: rgba(5, 9, 15, .35); font-size: 0 !important; letter-spacing: 0 !important; color: var(--o-ink2) !important; text-decoration: none; }
+  #isx-root .kicker a.er-home::before { content: "←"; font: 500 13px/1 var(--o-txt); }
+  #isx-root .kicker a.er-home:hover { color: var(--o-ink) !important; border-color: var(--o-line3); }
+}
+@media (min-width: 761px) { #isx-root:not(.v-map) .kicker a.er-home { display: inline-grid !important; place-items: center; width: 24px; height: 24px; border-radius: 999px; border: 1px solid var(--o-line2); background: rgba(5, 9, 15, .35); font-size: 0 !important; letter-spacing: 0 !important; color: var(--o-ink2) !important; text-decoration: none; }
+  #isx-root:not(.v-map) .kicker a.er-home::before { content: "←"; font: 500 13px/1 var(--o-txt); } }
+/* other tabs bring their own switches into the bar: the chips fold to their icons there (their names stay for screen readers) */
+@media (min-width: 761px) and (max-width: 1500px) {
+  #isx-root:not(.v-map) .wipk .wips, #isx-root:not(.v-map) .wipk .wipw { display: none !important; } #isx-root:not(.v-map) .wipk { width: 24px; padding: 0 !important; justify-content: center; }
+  #isx-root:not(.v-map) .rd3-lkb span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } #isx-root:not(.v-map) .rd3-lkb { width: 24px; padding: 0 !important; justify-content: center; }
+  #isx-root:not(.v-map) #isx-strip .seg button { padding: 0 7px !important; letter-spacing: .08em !important; }
+}
+/* up to 1100 px wide (1024 and the like): the bar as in the small window */
+@media (min-width: 761px) and (max-width: 1100px) {
+  #isx-root .wipk .wips, #isx-root .wipk .wipw { display: none !important; } #isx-root .wipk { width: 24px; padding: 0 !important; justify-content: center; }
+  #isx-root .rd3-lkb span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } #isx-root .rd3-lkb { width: 24px; padding: 0 !important; justify-content: center; }
+  #isx-root .brand h1 { font-size: 13px !important; letter-spacing: .12em !important; padding-right: 10px; } #isx-root .brand { gap: 10px !important; } #isx-root .hud-top { gap: 10px !important; }
+  #isx-root #isx-strip .seg button, #isx-root:not(.v-map) #isx-strip .seg button { padding: 0 6px !important; font-size: 10.5px !important; letter-spacing: .05em !important; }
+  #isx-root .hlpb { display: none !important; }
+}
+/* laptops: the rail a little taller, so a name on two lines keeps its date clear of the rail's edge */
+@media (min-width: 1001px) and (max-width: 1500px) and (min-height: 641px) { #isx-root { --rail: 70px; } }

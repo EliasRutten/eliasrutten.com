@@ -6760,8 +6760,9 @@ function ringDraw(keep) {
   if (!ringOn) { host.innerHTML = ''; list.innerHTML = ''; host.classList.remove('go', 'lit', 'fl'); clearTimeout(ringLT); return; }
   list.innerHTML = ringListHTML();
   const r = sc.getBoundingClientRect(), cr = cmd.getBoundingClientRect(), hud = ROOT.querySelector('.hud-top'), bar = $('tabs');
-  const top = Math.max(18, (hud ? hud.getBoundingClientRect().bottom : r.top) - r.top + 12), bot = Math.min(r.height - 12, (bar && bar.getClientRects().length ? bar.getBoundingClientRect().top : r.bottom - 80) - r.top - 14);
-  const rb = $('resbar'), rbr = rb && rb.getClientRects().length ? rb.getBoundingClientRect().right : 0;
+  /* RD-3: the figures may run as a rail along the top (the dock-rail): then the ring sits under it, not beside it */
+  const rb = $('resbar'), rbR = rb && rb.getClientRects().length ? rb.getBoundingClientRect() : null, rail = !!rbR && rbR.width > r.width * .6, rbr = rbR && !rail ? rbR.right : 0;
+  const top = Math.max(18, Math.max(hud ? hud.getBoundingClientRect().bottom : r.top, rail ? rbR.bottom : 0) - r.top + 12), bot = Math.min(r.height - 12, (bar && bar.getClientRects().length ? bar.getBoundingClientRect().top : r.bottom - 80) - r.top - 14);
   const left = Math.max(20, Math.max(cr.right, rbr) - r.left + 24), F = { x: left, y: top, w: r.width - 20 - left, h: bot - top };
   /* a redraw (the window or the layout around the ring changed size) keeps the stations lit; only opening the ring lights them in turn.
      If nothing around the ring has changed size there is nothing to redraw: the observer also reports once when it starts, and a
