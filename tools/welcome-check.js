@@ -1,4 +1,4 @@
-/* First-visit welcome (18 Nov 2026): checks for the bare map, the fly-in, the welcome card, the six stops of the tour, the key, the
+/* First-visit welcome (18 Nov 2026; SJ-17, 7 Dec: the card is gone, a first visit goes straight into the tour): checks for the bare map, the fly-in, the tour’s start, the six stops of the tour, the key, the
    header's Tour, the deep link's offer, phones, reduced motion, no WebGL and blocked storage.
    Spec: claude/specs/first-visit-welcome-18-nov.md §8. Elias, 18 Nov: the tour stops once it has been taken (isx-intro 'toured').
    Usage: node tools/welcome-check.js [baseUrl] [--only=1,2,…]   (1 bare map and fly-in, 2 welcome, 3 the stops, 4 leaving and the key,
@@ -8,6 +8,8 @@ const { chromium } = require('playwright');
 const base = (process.argv.slice(2).find(a => !a.startsWith('--')) || 'http://127.0.0.1:8731/imperial-stack/');
 const only = (process.argv.find(a => a.startsWith('--only=')) || '').slice(7).split(',').filter(Boolean).map(Number);
 const want = n => !only.length || only.includes(n);
+/* SJ-17 (7 Dec): the plain address sends a first visitor to the story's start screen (SJ-10), so a first visit to the Circuit is opened at
+   #circuit, which counts as its front door; these checks had stalled on the plain address since then */
 let pass = 0, fail = 0;
 const ok = (name, cond, info) => { if (cond) { pass++; console.log('  ok   ' + name); } else { fail++; console.log('  FAIL ' + name + (info !== undefined ? ' :: ' + JSON.stringify(info).slice(0, 500) : '')); } };
 /* keep everything else on the page quiet; the welcome's own key stays unset */
@@ -35,7 +37,8 @@ const PHONE_PARTS = [['#isx-cmd', '#isx-tabs'], ['#isx-globe'],   /* SJ-10b: the
     return p;
   };
   const done = p => p.context().close();
-  const welcomeUp = p => p.waitForFunction(() => !!document.querySelector('#isx-wl') && !(ISX.opening && ISX.opening.on), null, { timeout: 30000 });
+  /* SJ-17 (Elias, 7 Dec): no welcome card; after the fly-in the tour runs from stop 1 */
+  const tourUp = p => p.waitForFunction(() => ISX.tour.on && !(ISX.opening && ISX.opening.on) && !document.getElementById('isx-wltip').hidden, null, { timeout: 30000 });
   const settle = p => p.waitForFunction(() => !document.querySelector('#isx-frame .wl-pop, #isx-frame .wl-fade'), null, { timeout: 8000 }).catch(() => {}).then(() => p.waitForTimeout(150));
   /* what shows: visible, not held back by the stage, not inert */
   const vis = (p, sels) => p.evaluate(S => S.map(s => { const e = document.querySelector(s); if (!e) return [s, 'missing']; const c = getComputedStyle(e); let n = e, inert = false; while (n) { if (n.inert) { inert = true; break; } n = n.parentElement; } return [s, e.getClientRects().length > 0 && c.visibility === 'visible' && +c.opacity > .5 && !inert]; }), sels);
@@ -45,7 +48,7 @@ const PHONE_PARTS = [['#isx-cmd', '#isx-tabs'], ['#isx-globe'],   /* SJ-10b: the
   /* ---------- 1. the bare map and the fly-in ---------- */
   if (want(1)) {
     console.log('1 · the bare map and the fly-in');
-    let p = await page('', { wait: 0 });
+    let p = await page('#circuit', { wait: 0 });
     let r = await p.evaluate(() => ({ stage: document.getElementById('isx-root').classList.contains('wl-stage'), on: ISX.opening.on, text: document.querySelectorAll('.op-ttl, .op-skip').length, mode: window.__isxWelcome }));
     ok('a first visit opens on the bare map, and the fly-in plays without its title or Skip', r.stage && r.on === 'circuit' && r.text === 0 && r.mode === 'stage', r);
     const ALL = PARTS.flat().filter(s => s !== '#isx-insight');
@@ -54,41 +57,37 @@ const PHONE_PARTS = [['#isx-cmd', '#isx-tabs'], ['#isx-globe'],   /* SJ-10b: the
     r = await p.evaluate(() => { const fr = document.getElementById('isx-frame').getBoundingClientRect(); return document.elementsFromPoint(fr.left + 200, fr.top + 200).some(e => e.closest && e.closest('#isx-resbar')); });
     ok('nothing held back takes a press', !r, r);
     await p.mouse.click(700, 450); const t0 = Date.now();
-    await welcomeUp(p);
-    ok('a press during the fly-in goes straight to the welcome', Date.now() - t0 < 2500, Date.now() - t0);
+    await tourUp(p);
+    ok('a press during the fly-in goes straight to the tour', Date.now() - t0 < 2500, Date.now() - t0);
     await done(p);
-    p = await page('#circuit', { wait: 0 }); await welcomeUp(p);
-    ok('#circuit counts as the Circuit’s front door: the welcome too', await p.evaluate(() => !!document.querySelector('#isx-wl')));
+    p = await page('#circuit', { wait: 0 }); await tourUp(p);
+    ok('#circuit counts as the Circuit’s front door: the tour too, no card', await p.evaluate(() => ISX.welcome.at === 1 && !document.querySelector('#isx-wl')));
     await done(p);
   }
 
-  /* ---------- 2. the welcome card ---------- */
+  /* ---------- 2. straight into the tour (SJ-17) ---------- */
   if (want(2)) {
-    console.log('2 · the welcome card');
-    const p = await page('', { wait: 0 }); await welcomeUp(p); await p.waitForTimeout(900);
-    const r = await p.evaluate(() => { const c = document.getElementById('isx-wl'), g = document.getElementById('isx-globe').getBoundingClientRect(), cr = c.getBoundingClientRect();
-      return { k: c.querySelector('.wl-k').textContent.replace(/\s+/g, ' '), h: c.querySelector('h2').textContent, l: c.querySelector('.wl-l').textContent, go: c.querySelector('.wl-go').textContent.trim(), skip: c.querySelector('.wl-skip').textContent, box: !!c.querySelector('input[data-wl-off]'), role: c.getAttribute('role'), lab: c.getAttribute('aria-labelledby'), focus: document.activeElement === c,
-        dx: Math.abs(cr.left + cr.width / 2 - (g.left + g.width / 2)), stage: document.getElementById('isx-root').classList.contains('wl-stage'), blur: getComputedStyle(c).backdropFilter }; });
-    ok('kicker “The Imperial Stack · 01 of 05”', /The Imperial Stack\s*·\s*01 of 05/i.test(r.k), r.k);
-    ok('the thesis and the one line, as in the spec', /^This is how America finances its imperial stack – and how the imperial stack keeps the dollar afloat\.\*?$/.test(r.h) && /^Follow the money on one globe/.test(r.l), [r.h, r.l]);
-    ok('“Show me around →”, “Skip to the map”, “Don’t show this again”', /^Show me around/.test(r.go) && r.skip === 'Skip to the map' && r.box, r);
-    ok('a dialog labelled by its thesis, with focus; centred on the globe, glass behind it; the map still bare', r.role === 'dialog' && r.lab === 'isx-wl-h' && r.focus && r.dx < 4 && /blur/.test(r.blur) && r.stage, r);
-    await p.keyboard.press('ArrowRight'); await p.waitForTimeout(200);
-    ok('→ does not step the map behind the card', await p.evaluate(() => ISX.step === 0 && !!document.querySelector('#isx-wl')));
+    console.log('2 · straight into the tour (SJ-17)');
+    const p = await page('#circuit', { wait: 0 }); await tourUp(p); await p.waitForTimeout(600);
+    const r = await p.evaluate(() => { const t = document.getElementById('isx-wltip');
+      return { card: !!document.querySelector('#isx-wl, .wl-story, [data-wl-story]'), n: t.querySelector('.wl-n').textContent, th: (t.querySelector('.wl-th') || {}).textContent || '', fn: (t.querySelector('.wl-fn') || {}).textContent || '', h: t.querySelector('h3').textContent,
+        focus: t === document.activeElement || t.contains(document.activeElement), skip: !t.querySelector('[data-wt="skip"]').hidden, live: t.querySelector('[aria-live="polite"]').textContent, stage: document.getElementById('isx-root').classList.contains('wl-stage') }; });
+    ok('no card to answer and no door back to the story: stop 1 of 6 at once, with focus, “Skip the tour” in reach', !r.card && r.n === '1 of 6' && r.focus && r.skip && r.stage, r);
+    ok('stop 1 leads with the thesis and its footnote, and announces both', /^This is how America finances its imperial stack – and how the imperial stack keeps the dollar afloat\.\*$/.test(r.th) && /Work in progress/.test(r.fn) && r.h === 'Follow the money, one step at a time.' && r.live.startsWith('This is how America'), r);
+    await p.keyboard.press('ArrowRight'); await settle(p);
+    ok('→ is Next, and the thesis stays on stop 1', await p.evaluate(() => ISX.welcome.at === 2 && ISX.step === 0 && !document.querySelector('#isx-wltip .wl-th')));
     await p.keyboard.press('Escape'); await settle(p);
     const v = await vis(p, PARTS.flat());
-    ok('Esc is “Skip to the map”: everything comes in together, on step 00', allOn(v) && await p.evaluate(() => ISX.step === 0 && !document.querySelector('#isx-wl') && !document.getElementById('isx-root').classList.contains('wl-stage')), v.filter(x => x[1] !== true));
-    ok('skipping the welcome does not count as taking the tour: the key stays unset', await p.evaluate(() => localStorage.getItem('isx-intro') === null));
-    await p.reload({ waitUntil: 'load' }); await p.waitForFunction(() => ISX.booted); await welcomeUp(p);
-    ok('…so the next visit opens on the welcome again', await p.evaluate(() => !!document.querySelector('#isx-wl')));
+    ok('Esc is “Skip the tour”: everything comes in together, on step 00, and the tour counts as taken', allOn(v) && await p.evaluate(() => ISX.step === 0 && !ISX.tour.on && !document.getElementById('isx-root').classList.contains('wl-stage') && localStorage.getItem('isx-intro') === 'toured'), v.filter(x => x[1] !== true));
+    await p.reload({ waitUntil: 'load' }); await p.waitForFunction(() => ISX.booted); await p.waitForTimeout(1500);
+    ok('…so the next visit opens on the map, with no tour', await p.evaluate(() => !ISX.tour.on && !document.getElementById('isx-root').classList.contains('wl-stage')));
     await done(p);
   }
 
   /* ---------- 3. the six stops ---------- */
   if (want(3)) {
     console.log('3 · the six stops');
-    const p = await page('', { wait: 0 }); await welcomeUp(p);
-    await p.click('#isx-wl .wl-go'); await settle(p);
+    const p = await page('#circuit', { wait: 0 }); await tourUp(p); await settle(p);
     const heads = [];
     for (let i = 0; i < 6; i++) {
       if (i) { await next(p); await settle(p); }
@@ -96,7 +95,7 @@ const PHONE_PARTS = [['#isx-cmd', '#isx-tabs'], ['#isx-globe'],   /* SJ-10b: the
       const t = await p.evaluate(() => { const t = document.getElementById('isx-wltip'); return { n: t.querySelector('.wl-n').textContent, h: t.querySelector('h3').textContent, focus: t.contains(document.activeElement) || document.activeElement === t, live: t.querySelector('[aria-live="polite"]').textContent, nx: t.querySelector('[data-wt="next"]').textContent.trim(), bk: !t.querySelector('[data-wt="back"]').hidden, side: t.dataset.side, mark: [...document.querySelectorAll('.wl-on')].map(e => e.id || e.className.split(' ')[0]) }; });
       heads.push(t.h);
       ok(`stop ${i + 1}: “${t.h}” – its parts in, the rest still held back, “${i + 1} of 6”`, allOn(on) && allOff(off) && t.n === `${i + 1} of 6`, { on: on.filter(x => x[1] !== true), off: off.filter(x => x[1] !== false), t });
-      ok(`stop ${i + 1}: focus on the tip, its text announced, Back ${i ? 'shown' : 'hidden'}, marks ${t.mark.join(', ')}`, t.focus && t.live.startsWith(t.h) && t.bk === !!i && t.mark.length > 0 && (i < 5 ? /^Next/.test(t.nx) : /^Start the loop/.test(t.nx)), t);
+      ok(`stop ${i + 1}: focus on the tip, its text announced, Back ${i ? 'shown' : 'hidden'}, marks ${t.mark.join(', ')}`, t.focus && t.live.includes(t.h) && t.bk === !!i && t.mark.length > 0 && (i < 5 ? /^Next/.test(t.nx) : /^Start the loop/.test(t.nx)), t);
       if (i === 2) { await p.click('#isx-wltip [data-wt="back"]'); await settle(p);
         const bk = await p.evaluate(() => [document.querySelector('#isx-wltip .wl-n').textContent, getComputedStyle(document.getElementById('isx-resbar')).visibility]);
         ok('Back returns to stop 2 and keeps what has come in', bk[0] === '2 of 6' && bk[1] === 'visible', bk);
@@ -112,41 +111,34 @@ const PHONE_PARTS = [['#isx-cmd', '#isx-tabs'], ['#isx-globe'],   /* SJ-10b: the
     ok('“Start the loop” goes to step 01, ends the tour, and the tour counts as taken (isx-intro “toured”)', e.step === 1 && !e.on && e.key === 'toured' && !e.stage && e.tip, e);
     ok('everything is in', allOn(await vis(p, PARTS.flat().filter(s => s !== '#isx-insight'))));
     await p.reload({ waitUntil: 'load' }); await p.waitForFunction(() => ISX.booted); await p.waitForTimeout(2500);
-    ok('the next visit: no welcome, no fly-in, no tour (Elias: it stops once taken)', await p.evaluate(() => !document.querySelector('#isx-wl') && !ISX.opening.on && !ISX.tour.on && !document.getElementById('isx-root').classList.contains('wl-stage')));
+    ok('the next visit: no fly-in, no tour (Elias: it stops once taken)', await p.evaluate(() => !ISX.opening.on && !ISX.tour.on && !document.getElementById('isx-root').classList.contains('wl-stage')));
     await done(p);
   }
 
   /* ---------- 4. leaving the tour, and the key ---------- */
   if (want(4)) {
     console.log('4 · leaving, and the key');
-    let p = await page('', { wait: 0 }); await welcomeUp(p);
-    await p.click('#isx-wl .wl-go'); await settle(p); await next(p); await settle(p); await next(p); await settle(p);
+    let p = await page('#circuit', { wait: 0 }); await tourUp(p); await settle(p); await next(p); await settle(p); await next(p); await settle(p);
     await p.click('#isx-wltip [data-wt="skip"]'); await settle(p);
     let v = await vis(p, PARTS.flat());
     let r = await p.evaluate(() => ({ step: ISX.step, on: ISX.tour.on, key: localStorage.getItem('isx-intro') }));
     ok('“Skip the tour” at stop 3 brings in the rest together, on step 00; the tour counts as taken', allOn(v) && r.step === 0 && !r.on && r.key === 'toured', [r, v.filter(x => x[1] !== true)]);
     await done(p);
-    p = await page('', { wait: 0 }); await welcomeUp(p);
-    await p.click('#isx-wl .wl-go'); await settle(p); await p.keyboard.press('Escape'); await settle(p);
+    p = await page('#circuit', { wait: 0 }); await tourUp(p); await settle(p); await p.keyboard.press('Escape'); await settle(p);
     ok('Esc in the tour is “Skip the tour”', await p.evaluate(() => !ISX.tour.on && ISX.step === 0 && localStorage.getItem('isx-intro') === 'toured'));
     await done(p);
-    p = await page('', { wait: 0 }); await welcomeUp(p);
-    await p.click('#isx-wl input[data-wl-off]');
-    ok('ticking the box on the welcome writes isx-intro “off”', await p.evaluate(() => localStorage.getItem('isx-intro') === 'off'));
-    await p.click('#isx-wl input[data-wl-off]');
-    ok('unticking it gives the key back', await p.evaluate(() => localStorage.getItem('isx-intro') === null));
-    await p.click('#isx-wl input[data-wl-off]'); await p.click('#isx-wl .wl-skip'); await settle(p);
-    await p.reload({ waitUntil: 'load' }); await p.waitForFunction(() => ISX.booted); await p.waitForTimeout(1500);
-    ok('ticked: the next visit has no welcome', await p.evaluate(() => !document.querySelector('#isx-wl') && !document.getElementById('isx-root').classList.contains('wl-stage')));
-    await p.evaluate(() => document.getElementById('isx-v-profit').click()); await p.waitForTimeout(800);
-    ok('one tick turns off the tabs’ entry screens too', await p.evaluate(() => !document.getElementById('isx-enter')));
-    await done(p);
-    p = await page('', { wait: 0 }); await welcomeUp(p);
-    await p.click('#isx-wl .wl-go'); for (let i = 0; i < 5; i++) { await settle(p); await next(p); } await settle(p);
+    p = await page('#circuit', { wait: 0 }); await tourUp(p); for (let i = 0; i < 5; i++) { await settle(p); await next(p); } await settle(p);
     await p.click('#isx-wltip input[data-wl-off]');
-    ok('the last stop’s box writes the same key', await p.evaluate(() => localStorage.getItem('isx-intro') === 'off'));
+    ok('the last stop’s box writes isx-intro “off”', await p.evaluate(() => localStorage.getItem('isx-intro') === 'off'));
+    await p.click('#isx-wltip input[data-wl-off]');
+    ok('unticking it gives the key back', await p.evaluate(() => localStorage.getItem('isx-intro') !== 'off'));
+    await p.click('#isx-wltip input[data-wl-off]');
     await next(p); await settle(p);
     ok('…and finishing the tour keeps “off” (the stronger choice)', await p.evaluate(() => localStorage.getItem('isx-intro') === 'off' && ISX.step === 1));
+    await p.reload({ waitUntil: 'load' }); await p.waitForFunction(() => ISX.booted); await p.waitForTimeout(1500);
+    ok('ticked: the next visit has no tour', await p.evaluate(() => !ISX.tour.on && !document.getElementById('isx-root').classList.contains('wl-stage')));
+    await p.evaluate(() => document.getElementById('isx-v-profit').click()); await p.waitForTimeout(800);
+    ok('one tick turns off the tabs’ entry screens too', await p.evaluate(() => !document.getElementById('isx-enter')));
     await done(p);
     p = await page('#profit', { ls: { 'isx-enter': null } }); await p.waitForFunction(() => !!document.getElementById('isx-enter'), null, { timeout: 10000 }).catch(() => {});
     r = await p.evaluate(() => { const i = document.querySelector('#isx-enter input[data-en-off]'); return { box: !!i, k: document.querySelector('#isx-enter .en-k').textContent.replace(/\s+/g, ' ') }; });
@@ -154,12 +146,12 @@ const PHONE_PARTS = [['#isx-cmd', '#isx-tabs'], ['#isx-globe'],   /* SJ-10b: the
     await p.waitForTimeout(5000);   /* the screen's slow arrival: a first press shows the rest at once, and moves what is under the pointer */
     await p.click('#isx-enter input[data-en-off]');
     ok('its box writes the same key', await p.evaluate(() => localStorage.getItem('isx-intro') === 'off' && !!document.getElementById('isx-enter')));
-    await p.goto('about:blank'); await p.goto(base, { waitUntil: 'load' }); await p.waitForFunction(() => ISX.booted); await p.waitForTimeout(1200);
-    ok('…which keeps the Circuit’s welcome away as well', await p.evaluate(() => !document.querySelector('#isx-wl')));
+    await p.goto('about:blank'); await p.goto(base + '#circuit', { waitUntil: 'load' }); await p.waitForFunction(() => ISX.booted); await p.waitForTimeout(1200);
+    ok('…which keeps the Circuit’s tour away as well', await p.evaluate(() => !ISX.tour.on && !document.getElementById('isx-root').classList.contains('wl-stage')));
     await p.goto('about:blank'); await p.goto(base + '#replay', { waitUntil: 'load' }); await p.waitForFunction(() => ISX.booted);
-    ok('“#replay” clears the key: the welcome is back', await p.evaluate(() => localStorage.getItem('isx-intro') === null && window.__isxWelcome === 'stage'));
+    ok('“#replay” clears the key: the first visit (and its tour) is back', await p.evaluate(() => localStorage.getItem('isx-intro') === null && window.__isxWelcome === 'stage'));
     await done(p);
-    p = await page('', { ls: { 'isx-tour': 'off' }, wait: 800 });
+    p = await page('#circuit', { ls: { 'isx-tour': 'off' }, wait: 800 });
     ok('the old key folds in once: the old Circuit tour taken counts as this one taken', await p.evaluate(() => localStorage.getItem('isx-intro') === 'toured' && !document.querySelector('#isx-wl')));
     await done(p);
   }
@@ -190,7 +182,7 @@ const PHONE_PARTS = [['#isx-cmd', '#isx-tabs'], ['#isx-globe'],   /* SJ-10b: the
     p = await page('#circuit/07', { wait: 1500 });
     ok('#circuit/07: the step, no welcome, the offer', await p.evaluate(() => ISX.step === 7 && !document.querySelector('#isx-wl') && !!document.getElementById('isx-wlban')));
     await done(p);
-    p = await page('', { ls: { 'isx-intro': 'toured' }, wait: 1200 });
+    p = await page('#circuit', { ls: { 'isx-intro': 'toured' }, wait: 1200 });
     await p.evaluate(() => document.querySelector('#isx-hint [data-tips="globe"], #isx-tray-layers [data-tips="globe"], [data-tips="globe"]').click()); await p.waitForTimeout(600);
     ok('“Take the tour” under the globe runs it from stop 2', await p.evaluate(() => ISX.tour.on && ISX.welcome.at === 2));
     await done(p);
@@ -199,19 +191,18 @@ const PHONE_PARTS = [['#isx-cmd', '#isx-tabs'], ['#isx-globe'],   /* SJ-10b: the
   /* ---------- 6. phones ---------- */
   if (want(6)) {
     console.log('6 · phones (390 × 844)');
-    const p = await page('', { w: 390, h: 844, touch: true, wait: 0 }); await welcomeUp(p); await p.waitForFunction(() => !document.getElementById('isx-wl').getAnimations().length, null, { timeout: 8000 }).catch(() => {});
-    let r = await p.evaluate(() => { const c = document.getElementById('isx-wl').getBoundingClientRect(); return { bottom: Math.round(innerHeight - c.bottom), w: Math.round(c.width), h: c.height / innerHeight, side: document.documentElement.scrollWidth - innerWidth }; });
-    ok('the welcome is a bottom sheet, no taller than 55% of the screen, no sideways scroll', Math.abs(r.bottom) <= 1 && r.w === 390 && r.h <= .56 && r.side <= 0, r);
+    const p = await page('#circuit', { w: 390, h: 844, touch: true, wait: 0 }); await tourUp(p); await settle(p); await p.waitForTimeout(700);
+    let r = await p.evaluate(() => ({ side: document.documentElement.scrollWidth - innerWidth }));
+    ok('no sideways scroll', r.side <= 0, r);
     await p.mouse.click(195, 120); await p.waitForTimeout(400);
-    ok('a tap outside the sheet does nothing', await p.evaluate(() => !!document.querySelector('#isx-wl') && !ISX.tour.on));
-    await p.click('#isx-wl .wl-go'); await settle(p); await p.waitForTimeout(700);
+    ok('a tap outside the tip does nothing', await p.evaluate(() => ISX.tour.on && ISX.welcome.at === 1));
     r = await p.evaluate(() => { const t = document.getElementById('isx-wltip').getBoundingClientRect(), c = document.getElementById('isx-cmd').getBoundingClientRect(); return { sheet: document.getElementById('isx-wltip').dataset.side, bottom: Math.round(innerHeight - t.bottom), h: t.height / innerHeight, cardTop: Math.round(c.top), cardAbove: c.top >= 0 && c.top < t.top }; });
     ok('stop 1: the tip is a sheet, the story card scrolled into view above it', r.sheet === 'sheet' && Math.abs(r.bottom) <= 1 && r.h <= .56 && r.cardAbove, r);
     const heads = [];
     for (let i = 0; i < 6; i++) {
       if (i) { await next(p); await settle(p); await p.waitForTimeout(500); }
       const on = await vis(p, PHONE_PARTS[i]);
-      const t = await p.evaluate(() => { const t = document.getElementById('isx-wltip'), tr = t.getBoundingClientRect(); return { h: t.querySelector('h3').textContent, p: t.querySelector('p').textContent, inView: tr.top >= 0 && tr.bottom <= innerHeight + 1 }; });
+      const t = await p.evaluate(() => { const t = document.getElementById('isx-wltip'), tr = t.getBoundingClientRect(); return { h: t.querySelector('h3').textContent, p: t.querySelector('h3 + p').textContent, inView: tr.top >= 0 && tr.bottom <= innerHeight + 1 }; });
       heads.push(t.h);
       ok(`phone stop ${i + 1}: its parts in, the tip on screen`, allOn(on) && t.inView, { on, t });
       if (i === 2) ok('phone stop 3: the figures, found under Layers › Figures', /Layers<\/em>, in <em>Figures|Layers, in Figures/.test(t.p), t.p);
@@ -225,10 +216,9 @@ const PHONE_PARTS = [['#isx-cmd', '#isx-tabs'], ['#isx-globe'],   /* SJ-10b: the
   /* ---------- 7. reduced motion, no WebGL, blocked storage ---------- */
   if (want(7)) {
     console.log('7 · reduced motion, no WebGL, blocked storage');
-    let p = await page('', { rm: true, wait: 400 });
-    let r = await p.evaluate(() => ({ on: ISX.opening.on, opc: document.getElementById('isx-root').classList.contains('op-c'), wl: !!document.querySelector('#isx-wl'), anim: getComputedStyle(document.getElementById('isx-wl')).animationName }));
-    ok('reduced motion: no fly-in; the welcome is there at once, still', !r.on && !r.opc && r.wl && r.anim === 'none', r);
-    await p.click('#isx-wl .wl-go'); await p.waitForTimeout(80);
+    let p = await page('#circuit', { rm: true, wait: 400 });
+    let r = await p.evaluate(() => ({ on: ISX.opening.on, opc: document.getElementById('isx-root').classList.contains('op-c'), tour: ISX.tour.on, at: ISX.welcome.at }));
+    ok('reduced motion: no fly-in; the tour is there at once', !r.on && !r.opc && r.tour && r.at === 1, r);
     r = await p.evaluate(() => ({ pop: document.querySelectorAll('.wl-pop, .wl-fade').length, vis: getComputedStyle(document.getElementById('isx-cmd')).visibility, tip: getComputedStyle(document.getElementById('isx-wltip')).transitionDuration }));
     ok('reduced motion: each stop comes in at once', r.pop === 0 && r.vis === 'visible' && /^0s/.test(r.tip), r);
     await p.keyboard.press('Enter'); await p.waitForTimeout(80);
@@ -236,15 +226,14 @@ const PHONE_PARTS = [['#isx-cmd', '#isx-tabs'], ['#isx-globe'],   /* SJ-10b: the
     await p.keyboard.press('ArrowLeft'); await p.waitForTimeout(80);
     ok('← is Back', await p.evaluate(() => ISX.welcome.at === 1));
     await done(p);
-    p = await page('', { nogl: true, wait: 400 }); await welcomeUp(p);
-    await p.click('#isx-wl .wl-go'); await next(p); await settle(p);
-    r = await p.evaluate(() => ({ nogl: document.getElementById('isx-root').classList.contains('no-gl'), p: document.querySelector('#isx-wltip p').textContent, at: ISX.welcome.at }));
-    ok('no WebGL: the welcome and the tips work; stop 2 drops “drag to turn it”', r.nogl && r.at === 2 && !/drag|swipe/i.test(r.p) && /^Click a country/.test(r.p), r);
+    p = await page('#circuit', { nogl: true, wait: 400 }); await tourUp(p); await next(p); await settle(p);
+    r = await p.evaluate(() => ({ nogl: document.getElementById('isx-root').classList.contains('no-gl'), p: document.querySelector('#isx-wltip h3 + p').textContent, at: ISX.welcome.at }));
+    ok('no WebGL: the tour works; stop 2 drops “drag to turn it”', r.nogl && r.at === 2 && !/drag|swipe/i.test(r.p) && /^Click a country/.test(r.p), r);
     await done(p);
-    p = await page('', { block: true, wait: 0 }); await welcomeUp(p);
-    ok('storage blocked: the welcome shows', await p.evaluate(() => !!document.querySelector('#isx-wl')));
-    await p.click('#isx-wl input[data-wl-off]'); await settle(p);
-    ok('storage blocked: the box simply closes it', await p.evaluate(() => !document.querySelector('#isx-wl') && !document.getElementById('isx-root').classList.contains('wl-stage')));
+    p = await page('#circuit', { block: true, wait: 0 }); await tourUp(p);
+    ok('storage blocked: the tour starts', await p.evaluate(() => ISX.tour.on));
+    await p.click('#isx-wltip [data-wt="skip"]'); await settle(p);
+    ok('storage blocked: “Skip the tour” simply closes it', await p.evaluate(() => !ISX.tour.on && !document.getElementById('isx-root').classList.contains('wl-stage')));
     await done(p);
   }
 

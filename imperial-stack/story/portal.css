@@ -1,0 +1,82 @@
+/* Story mode · SJ-17 (7 Dec 2026): the start screen's two ways in as preview boxes, the dive into the one pressed, and the text's
+   arrival. Elias, 7 Dec: “Rather than these small buttons, there should be a small preview, where you can feel like you "enter" the world”.
+   Loaded after sj11.css. Only opacity, transform and the dive's clip move. */
+
+/* ---------- the two boxes ---------- */
+/* a wider column where the window allows: the boxes get their width, and the intro and the texts under the boxes a line less each,
+   so the window above keeps both collapsibles in view at 1366 × 768 */
+@media (min-width: 1100px) { #start { width: min(860px, calc(100% - 48px)); } }
+#start .sports { align-self: stretch; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 2px 0 0; }
+#start .sway { display: flex; flex-direction: column; min-width: 0; text-align: left; }
+#start .sport { position: relative; display: block; width: 100%; aspect-ratio: 2 / 1; padding: 0; border: 1px solid var(--line2); border-radius: 16px; overflow: hidden;
+  background: #060c14; color: var(--ink); text-decoration: none; cursor: pointer; isolation: isolate; box-shadow: 0 18px 44px rgba(0, 0, 0, .5);
+  transition: border-color .35s var(--ease, cubic-bezier(.2,.8,.2,1)), box-shadow .35s var(--ease, cubic-bezier(.2,.8,.2,1)); }
+#start .spic { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; }
+#start .spic picture { display: contents; }
+#start .spic img { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1); transition: transform 1.8s cubic-bezier(.2,.8,.2,1); }
+#start .sport[data-w="story"] .spic img { object-position: 50% 92%; }   /* on the device and Max */
+#start .sport[data-w="dash"] .spic img { object-position: 62% 38%; }    /* on the globe */
+#start .sport::after { content: ""; position: absolute; inset: 0; z-index: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(180deg, rgba(5, 8, 13, 0) 45%, rgba(5, 8, 13, .72)); box-shadow: inset 0 0 0 1px rgba(191, 224, 255, .06); }
+#start .sport:hover, #start .sport:focus-visible { border-color: color-mix(in srgb, var(--act, #ffd27a) 62%, transparent); box-shadow: 0 18px 44px rgba(0, 0, 0, .5), 0 0 26px color-mix(in srgb, var(--act, #ffd27a) 18%, transparent); }
+#start .sport:hover .spic img, #start .sport:focus-visible .spic img { transform: scale(1.04); }
+#start .sport:focus-visible { outline: 2px solid #ffb547; outline-offset: 3px; }
+
+/* the chip naming the way in, and “Enter ›” */
+#start .schip { position: absolute; left: 10px; bottom: 10px; z-index: 1; display: inline-flex; align-items: center; gap: 0; max-width: calc(100% - 20px); height: 32px; padding: 0 13px 0 3px; border-radius: 999px;
+  border: 1px solid var(--line2); background: rgba(7, 12, 18, .88); font: 500 11px/1 var(--lab); letter-spacing: .12em; text-transform: uppercase; color: var(--ink2); white-space: nowrap; }
+#start .schip .sp { flex: none; display: grid; place-items: center; width: 26px; height: 26px; margin-right: 8px; border-radius: 50%; overflow: hidden; border: 1px solid var(--line2); background: #0b141b; color: var(--ink2); }
+#start .schip .sp img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; }
+#start .schip b { font-weight: 600; color: var(--ink); }
+#start .schip .sx { overflow: hidden; text-overflow: ellipsis; white-space: pre; }
+#start .senter { position: absolute; right: 10px; bottom: 10px; z-index: 1; display: inline-flex; align-items: center; gap: 4px; height: 32px; padding: 0 10px 0 14px; border-radius: 999px;
+  background: color-mix(in srgb, var(--act, #ffd27a) 16%, #0b131b); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--act, #ffd27a) 60%, transparent);
+  color: var(--act-t, #ffe3a6); font: 600 11px/1 var(--lab); letter-spacing: .14em; text-transform: uppercase;
+  opacity: 0; transform: translateX(-6px); transition: opacity .3s var(--ease, cubic-bezier(.2,.8,.2,1)), transform .3s var(--ease, cubic-bezier(.2,.8,.2,1)); }
+#start .sport:hover .senter, #start .sport:focus-visible .senter { opacity: 1; transform: none; }
+@media (hover: none) { #start .senter { opacity: 1; transform: none; } }
+
+/* what to expect, under each box */
+#start .sdx { margin: 9px 2px 0; text-shadow: 0 2px 10px #000; }
+#start .sdx p { margin: 0; font: 400 13.5px/1.42 var(--txt); color: var(--ink2); text-wrap: pretty; }
+#start .smrow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; margin-top: 6px; }
+#start .smeta { font: 500 10.5px/1.2 var(--lab); letter-spacing: .12em; text-transform: uppercase; color: var(--ink3); }
+/* the sound switch, on the story's line (it is the story's sound) */
+#start .smrow .ssnd { position: static; flex: none; height: 26px; margin: 0; padding: 0 10px; font-size: 10px; }
+/* the tip, a row of its own under the boxes (none once dismissed) */
+#start .srow { display: flex; justify-content: center; margin: 12px 0 0; }
+#start .srow:empty { display: none; }
+#start .srow .sskip { margin: 0; }
+/* the boxes give way to the window above on shorter screens (Elias's laptop sizes): about 2.4:1 under 960 px, 2.8:1 under 900 px,
+   and the tip waits for a tall window; both collapsibles stay in view at 1366 × 768 and 1536 × 864 */
+@media (min-width: 641px) and (max-height: 960px) { #start .sport { aspect-ratio: 2.4 / 1; } #start .srow { display: none; } }
+@media (min-width: 641px) and (max-height: 900px) {
+  #start .sports { gap: 14px; } #start .sport { aspect-ratio: 2.8 / 1; }
+  #start .sdx { margin-top: 7px; } #start .sdx p { font-size: 13px; line-height: 1.38; } #start .smrow { margin-top: 4px; }
+  #start .smrow .ssnd { height: 22px; }
+  #start .stitle { margin: 6px 0 7px; } #start .sfoot { margin-top: 8px; } #start .sback { margin-top: 6px; }
+}
+@media (max-width: 640px) {
+  #start .sports { gap: 10px; }
+  #start .sport { aspect-ratio: 1.12 / 1; border-radius: 14px; }
+  #start .sport[data-w="story"] .spic img { object-position: 50% 66%; }
+  #start .sport[data-w="dash"] .spic img { object-position: 50% 26%; }
+  #start .schip { left: 6px; bottom: 6px; height: 30px; padding-right: 10px; font-size: 10.5px; letter-spacing: .1em; }
+  #start .schip .sp { width: 24px; height: 24px; margin-right: 6px; }
+  #start .schip .sx { display: none; }
+  #start .senter { right: 6px; bottom: 6px; width: 30px; height: 30px; padding: 0; justify-content: center; }
+  #start .senter span { display: none; }
+  #start .sdx { margin-top: 7px; } #start .sdx p { font-size: 13px; line-height: 1.4; }
+  #start .smeta { font-size: 10px; letter-spacing: .08em; }
+  #start .smrow .ssnd { width: 40px; height: 40px; padding: 0; justify-content: center; }
+}
+
+/* ---------- the dive ---------- */
+#sdive { position: fixed; inset: 0; z-index: 60; overflow: hidden; pointer-events: none; contain: strict; will-change: clip-path; }
+#sdive img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; transform-origin: 0 0; will-change: transform; }
+body.diving #box, body.diving #bar, body.diving #sheet, body.diving #top #chips { opacity: 0 !important; transition: none !important; }
+
+/* ---------- the text's arrival (the pieces are unwrapped again once in) ---------- */
+#start h1 .am { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .14em; margin-bottom: -.14em; }
+#start h1 .am > span { display: inline-block; }
+#start .sintro .aw { display: inline-block; }
