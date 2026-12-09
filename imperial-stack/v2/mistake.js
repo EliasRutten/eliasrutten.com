@@ -13,7 +13,7 @@
 
   X.refNow = function (src) {
     var w = X.whereNow ? X.whereNow(src || null) : { tab: '', where: '', slug: '' };
-    return 'The Imperial Stack v3 nwo · ' + w.tab + '\nWhere: ' + w.where + '\nRef: ' + w.slug + '\nLink: ' + SITE + w.slug + '\nWhat I saw: ';
+    return 'The Imperial Stack v3.0 · ' + w.tab + '\nWhere: ' + w.where + '\nRef: ' + w.slug + '\nLink: ' + SITE + w.slug + '\nWhat I saw: ';
   };
   function openers() { return root.querySelectorAll('[data-mis]'); }
   function place() {
