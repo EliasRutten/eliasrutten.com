@@ -512,3 +512,9 @@
 #isx-root .orr.stg.b1 .orr-info.lft { right: auto; left: 16px; top: calc(var(--hudtop) + 6px); bottom: auto; z-index: 6; }
 /* OR-B1: a stage that was wide (1180 × 740 and up) keeps the flows' caption under the counters, as it had it */
 #isx-root .orr.stg.b1.tall .orr-fcap { display: block; margin: 0; font-size: 11.5px; line-height: 1.4; }
+
+/* OR-B2 (10 Dec 2026): full screen laid out as a laptop's page (.b1), keeping its own parts. Its key stands under the toolbar at the right
+   and ends above the door; as on a wide stage, the card of a body picked takes the key's place (the two never overlap). */
+#isx-root .orr-fs .orr.stg.b1 .orr-key { right: 16px; top: 62px; width: 260px; max-width: none; max-height: calc(100% - 62px - var(--dock) - 74px); z-index: 5; }
+#isx-root .orr-fs .orr.stg.b1.has-sel .orr-key { display: none; }
+#isx-root .orr-fs .orr.stg.b1 .orr-tr.has-own { padding-bottom: 30px; }

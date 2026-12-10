@@ -755,6 +755,7 @@
     ['orb', 'ord', 'pos'].forEach(id => { const v = V[id]; if (!v || v.__b) return; const c0 = v.chips; v.__b = 1; v.chips = function () { back(); if (c0) c0.call(this); }; });
     /* the year chips of the figures view */
     K.host.addEventListener('click', ev => { const b = ev.target.closest('[data-oy]'); if (!b) return; OZ.y = +b.dataset.oy; K.board(true); K.emit('year'); });
-    return { stop: () => cur && cur.stop(), get cur() { return cur; }, tension: yf => OD ? tension(yf) : 0, ready: () => !!OD };
+    return { stop: () => cur && cur.stop(), get cur() { return cur; }, get fs() { return FS && FS.o; },   /* OR-B2: the full screen's picture, for the checks */
+      tension: yf => OD ? tension(yf) : 0, ready: () => !!OD };
   };
 })();

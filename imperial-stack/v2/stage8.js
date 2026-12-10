@@ -40,8 +40,11 @@
     /* OR-B1 (10 Dec 2026, direction B of OR-D1): on a laptop's page the picture is the page. It is laid out on the whole stage, the narrator floats
        at the lower left in the family of Max's box in the story, the chapters and the timeline are one slim bar, and the light (v2/orrlight.js) lies
        under the picture. A wide stage is laid out the same way (its right column is gone; the key, the card and the door float at the right).
-       Full screen and phones keep their layouts, with the light and the narrator's new box. */
-    const B1 = !compact && !full; let LT = null;   /* LT: the light layer (v2/orrlight.js), made on the first drawing */
+       Phones keep their layouts, with the light and the narrator's new box.
+       OR-B2 (10 Dec 2026): full screen is laid out the same way, keeping what it had: its toolbar (zoom, Reset, Pause motion, Key, Close) in
+       place of the page's row of buttons, its key under the toolbar, zoom and pan, China's own institutions named under the timeline, the door;
+       no jumps into the text (there is no text under it). */
+    const B1 = !compact; let LT = null;   /* LT: the light layer (v2/orrlight.js), made on the first drawing */
     const wide = !B1 && !compact && W >= 1180 && H >= 740, land = compact && !ph;   /* land: a phone held sideways */
     wrap.classList.add('stg', wide ? 'wide' : land ? 'land' : ph ? 'port' : 'mid'); if (full) wrap.classList.add('fs'); if (B1) wrap.classList.add('b1'); if (B1 && W >= 1180 && H >= 740) wrap.classList.add('tall');   /* tall: what was a wide stage keeps the flows' caption under the counters */
     const yix = y => clamp(Math.round(y) - 1995, 0, 31), val = (a, y) => a ? a[yix(y)] : null;
@@ -283,7 +286,7 @@
       stage.style.setProperty('--narw', NARW() + 'px');
       const R_ = e => { const r = e.getBoundingClientRect(); return { l: r.left - sr.left, t: r.top - sr.top, r: r.right - sr.left, b: r.bottom - sr.top, w: r.width, h: r.height }; };
       const hb0 = R_(hud), barT0 = H - dh + 10; nar.style.maxHeight = Math.max(124, Math.round(barT0 - 10 - (hb0.b + 10))) + 'px';   /* the narrator ends under the counters */
-      const hb = hb0, nb_ = R_(nar), rcb = C.rc ? Math.round(C.rc.getBoundingClientRect().bottom - sr.top) : top;
+      const hb = hb0, nb_ = R_(nar), rcE = C.rc || (full && stage.querySelector('.orr-tb')), rcb = rcE ? Math.round(rcE.getBoundingClientRect().bottom - sr.top) : top;   /* OR-B2: in full screen its toolbar stands where the page's row of buttons does */
       const ox = Math.round(Math.max(MIDL - 6, hb.r + 6)), oxr = 16, oy = Math.max(top, ht - 24, rcb) + 6, wp = W - ox - oxr;
       const barT = H - dh + 10, narT = nb_.h > 20 ? nb_.t : barT - 160, narR = nb_.h > 20 ? nb_.r : 16 + NARW();
       /* the rim's size for a given height, as orrery.js lays the rings out (tilt .4 unless the visitor tilted) */
