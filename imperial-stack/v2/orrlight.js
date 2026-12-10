@@ -15,8 +15,8 @@
   /* the strengths, one constant each, so that each can be halved */
   const SHADE = .75;      /* how dark the shadow side of a sphere goes (0 to 1) */
   const BLOOM = 1;        /* the suns' glow */
-  const DUST = 0;         /* the dust in the ring plane: 1 as mocked, .5 half, 0 none (step 3 turns it on) */
-  const PARALLAX = 0;     /* the pointer's parallax on the stars and the dust (step 3 turns it on) */
+  const DUST = 1;         /* the dust in the ring plane: 1 as mocked, .5 half, 0 none */
+  const PARALLAX = 1;     /* the pointer's parallax on the stars and the dust: 1 as mocked, .5 half, 0 none */
   X.orrLightK = { SHADE, BLOOM, DUST, PARALLAX };
   const NS = 'http://www.w3.org/2000/svg';
   const sv = (tag, a) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); return e; };

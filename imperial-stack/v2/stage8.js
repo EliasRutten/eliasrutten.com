@@ -549,6 +549,23 @@
       if (!r.ans.length) end(); else Promise.all(r.ans.map(a => a.finished)).then(end, end);
     }
 
+    /* ---------- OR-B1 step 3: the camera's fly-in. On each chapter the picture and its light come in from a tilt and a little zoom and ease
+       out to rest in 1.5 s (as the Circuit's flights do). It ends exactly at rest, so names and cards that the page places over the picture
+       line up again. Transform only (the compositor's work); none under reduced motion or Pause motion. FLY is its one strength constant. */
+    const FLY = 1;   /* 1 as mocked (11° of tilt, 10 % zoom, 14 px rise); .5 half; 0 none */
+    let flyRaf = 0;
+    function flyIn() {
+      cancelAnimationFrame(flyRaf); const els = [svg].concat(LT && LT.canvases ? LT.canvases : []);
+      const clear = () => els.forEach(e => { e.style.transform = ''; e.style.transformOrigin = ''; });
+      if (!FLY || reduce() || X.orrPaused || !svg.animate) { clear(); return; }
+      const U = C.posAt('USA', st.yf), ox = Vw.x + U[0] * Vw.k, oy = Vw.y + U[1] * Vw.k, t0 = performance.now();
+      els.forEach(e => { e.style.transformOrigin = ox.toFixed(0) + 'px ' + oy.toFixed(0) + 'px'; });
+      const f = now => { const q = Math.min(1, (now - t0) / 1500), e = 1 - Math.pow(1 - q, 3), r = 1 - e;
+        const tf = 'perspective(1300px) rotateX(' + (11 * FLY * r).toFixed(3) + 'deg) translateY(' + (-14 * FLY * r).toFixed(2) + 'px) scale(' + (1 + .1 * FLY * r).toFixed(4) + ')';
+        els.forEach(el => { el.style.transform = tf; }); if (q < 1 && wrap.isConnected) flyRaf = requestAnimationFrame(f); else clear(); };
+      flyRaf = requestAnimationFrame(f);
+    }
+
     /* ---------- the title card ---------- */
     let tcT = 0;
     const CARD = 1.8;   /* seconds a chapter's card holds before its first beat */
@@ -639,7 +656,7 @@
       const c = CH[i]; run.i = i; run.b = -1; run.t = 0; run.ph = 'card'; st.pin = false;
       if (st.sel && i === 0 && run.first) C.unpick();   /* OR10: the card picked in the prologue closes as chapter 1 begins */
       if (c.step) C.setStep(c.step); else { if (st.step) C.setStep(null); if (c.layer) st.layer = c.layer; }
-      setBeat(i, -1, 0); card(i, CARD * 1000);
+      setBeat(i, -1, 0); card(i, CARD * 1000); flyIn();
       if (!c.step && Math.abs(st.yf - c.y0) > .01) tween(c.y0, run.film ? 1.1 : .8);
       if (st.cam !== 'user') st.cam = c.cam; camTo(c.step ? 'all' : c.cam, 850, c.y1);
     }
