@@ -15,14 +15,24 @@
   /* the strengths, one constant each, so that each can be halved */
   const SHADE = .75;      /* how dark the shadow side of a sphere goes (0 to 1) */
   const BLOOM = 1;        /* the suns' glow */
-  const DUST = 1;         /* the dust in the ring plane: 1 as mocked, .5 half, 0 none */
-  const PARALLAX = 1;     /* the pointer's parallax on the stars and the dust */
+  const DUST = 0;         /* the dust in the ring plane: 1 as mocked, .5 half, 0 none (step 3 turns it on) */
+  const PARALLAX = 0;     /* the pointer's parallax on the stars and the dust (step 3 turns it on) */
   X.orrLightK = { SHADE, BLOOM, DUST, PARALLAX };
   const NS = 'http://www.w3.org/2000/svg';
   const sv = (tag, a) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); return e; };
   const num = (e, a) => (e ? +e.getAttribute(a) || 0 : 0);
 
-  X.orrLight = function (C, SG) {
+  /* one loop for every light on the page (the page and its full screen), in the site's registry (v2/perf.js): paused when the tab is
+     hidden or the order is not shown. It runs under reduced motion too (still: true), but then it only redraws when the picture moves */
+  const layers = new Set(); let raf = 0;
+  const tickAll = now => { raf = 0; layers.forEach(L => L.frame(now)); if (layers.size) raf = requestAnimationFrame(tickAll); };
+  const start = () => { if (!raf && layers.size) raf = requestAnimationFrame(tickAll); }, stop = () => { cancelAnimationFrame(raf); raf = 0; };
+  const PF = window.ISXP, want = () => layers.size > 0 && (X.view === 'profit' || !!document.querySelector('#isx-root .orr-fs .orr.stg'));
+  if (PF && PF.loop) PF.loop({ name: 'orrery-light', want, start, stop, still: true });
+  const sync = () => { if (PF && PF.sync) PF.sync(); else if (want() && !document.hidden) start(); else stop(); };
+  if (X.on) X.on('view', sync);
+
+  X.orrLight = function (C) {
     const { stage, svg, defs, Vw, wrap } = C, st = C.st;
     const cv = document.createElement('canvas'); if (!cv.getContext) return null;
     const g = cv.getContext('2d'); if (!g) return null;
@@ -99,7 +109,7 @@
     /* what moves on its own: the events, the dust (fx canvas, cleared when nothing runs) */
     let fxOn = false;
     function drawFx(Gm, w, h, now) {
-      const rm = reduce(), dustOn = ND > 0 && !rm && X.orrMotion !== false;
+      const rm = reduce(), dustOn = ND > 0 && !rm && !X.orrPaused;
       if (!dustOn && !wave && !sweep) { if (fxOn) { gf.clearRect(0, 0, w, h); fxOn = false; } return; }
       fxOn = true; gf.clearRect(0, 0, w, h);
       const { U, Cn, A, B, P } = Gm;
@@ -129,7 +139,7 @@
       if (document.hidden || (X.view && X.view !== 'profit' && !C.full)) { lastNow = now; return; }
       const rm = reduce();
       /* the parallax on the stars (step 3) */
-      if (PARALLAX > 0 && !rm && X.orrMotion !== false) { par.x += (par.tx - par.x) * .06; par.y += (par.ty - par.y) * .06; if (stars && (Math.abs(par.x - (stars.__px || 0)) > .002 || Math.abs(par.y - (stars.__py || 0)) > .002)) { stars.__px = par.x; stars.__py = par.y; stars.style.transform = `translate(${(par.x * 16 * PARALLAX).toFixed(2)}px, ${(par.y * 11 * PARALLAX).toFixed(2)}px)`; } }
+      if (PARALLAX > 0 && !rm && !X.orrPaused) { par.x += (par.tx - par.x) * .06; par.y += (par.ty - par.y) * .06; if (stars && (Math.abs(par.x - (stars.__px || 0)) > .002 || Math.abs(par.y - (stars.__py || 0)) > .002)) { stars.__px = par.x; stars.__py = par.y; stars.style.transform = `translate(${(par.x * 16 * PARALLAX).toFixed(2)}px, ${(par.y * 11 * PARALLAX).toFixed(2)}px)`; } }
       else if (stars && stars.style.transform) { stars.style.transform = ''; stars.__px = stars.__py = 0; }
       const w = svg.clientWidth || C.W, h = svg.clientHeight || C.H, dpr = Math.min(2, devicePixelRatio || 1), sz = w + 'x' + h + '@' + dpr;
       if (sz !== size) { size = sz; fit(cv, w, h, dpr); fit(fx, w, h, dpr); key = ''; }
@@ -139,7 +149,8 @@
       gf.setTransform(dpr, 0, 0, dpr, 0, 0); drawFx(Gm, w, h, now); lastNow = now;
     }
     function event(kind) { if (reduce() || X.orrMotion === false) return; const t0 = performance.now(); if (kind === 'wave') wave = { t0: t0 + 150 }; if (kind === 'sweep') sweep = { t0: t0 + 200 }; }
-    function destroy() { if (gone) return; gone = true; stage.removeEventListener('pointermove', onMove); cv.remove(); fx.remove(); made.forEach(e => e.remove()); if (gRings) gRings.removeAttribute('mask'); C.list.forEach(q => { if (q.__sh) { q.__sh.remove(); q.__sh = null; } if (q.g) delete q.g.dataset.orlz; }); if (stars) stars.style.transform = ''; }
-    return { frame, event, destroy, canvases: [cv, fx] };
+    function destroy() { if (gone) return; gone = true; layers.delete(api); stage.removeEventListener('pointermove', onMove); cv.remove(); fx.remove(); made.forEach(e => e.remove()); if (gRings) gRings.removeAttribute('mask'); C.list.forEach(q => { if (q.__sh) { q.__sh.remove(); q.__sh = null; } if (q.g) delete q.g.dataset.orlz; }); if (stars) stars.style.transform = ''; }
+    const api = { frame, event, destroy, canvases: [cv, fx] }; layers.add(api); sync(); start();
+    return api;
   };
 })();

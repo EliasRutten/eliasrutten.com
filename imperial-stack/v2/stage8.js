@@ -277,11 +277,12 @@
        what keeps the rim and its words clear of the narrator's corner and of the slim bar. The rings are as wide as the stage allows (orrery.js
        layout(): .31 of the box's width for the outer ring), so the height only places them. The rim stays inside the picture on a laptop, so that
        the institutions named on it can be read. */
-    const NARW = () => Math.round(clamp(W * .34, 372, 480));
+    const NARW = () => Math.round(clamp(W * .34, 380, 480));
     function boxB1(sr, top, ht, dh) {
       stage.style.setProperty('--narw', NARW() + 'px');
       const R_ = e => { const r = e.getBoundingClientRect(); return { l: r.left - sr.left, t: r.top - sr.top, r: r.right - sr.left, b: r.bottom - sr.top, w: r.width, h: r.height }; };
-      const hb = R_(hud), nb_ = R_(nar), rcb = C.rc ? Math.round(C.rc.getBoundingClientRect().bottom - sr.top) : top;
+      const hb0 = R_(hud), barT0 = H - dh + 10; nar.style.maxHeight = Math.max(124, Math.round(barT0 - 10 - (hb0.b + 10))) + 'px';   /* the narrator ends under the counters */
+      const hb = hb0, nb_ = R_(nar), rcb = C.rc ? Math.round(C.rc.getBoundingClientRect().bottom - sr.top) : top;
       const ox = Math.round(Math.max(MIDL - 6, hb.r + 6)), oxr = 16, oy = Math.max(top, ht - 24, rcb) + 6, wp = W - ox - oxr;
       const barT = H - dh + 10, narT = nb_.h > 20 ? nb_.t : barT - 160, narR = nb_.h > 20 ? nb_.r : 16 + NARW();
       /* the rim's size for a given height, as orrery.js lays the rings out (tilt .4 unless the visitor tilted) */
@@ -747,9 +748,8 @@
 
     /* OR-B1: the light under the picture (v2/orrlight.js), one swappable layer; started on the first drawing and stopped when the stage goes */
     let LT = null;
-    const lightLoop = now => { if (!LT) return; if (!wrap.isConnected) { LT.destroy(); LT = null; return; } LT.frame(now); requestAnimationFrame(lightLoop); };
     function draw(g) { chSync(); maskSync(); drawRim(g); drawFx(g); if (cue) cueAt(); if (askTag) tagAt();
-      if (!LT && X.orrLight && !draw.tried) { draw.tried = true; LT = X.orrLight(C); if (LT) requestAnimationFrame(lightLoop); } }
+      if (!LT && X.orrLight && !draw.tried) { draw.tried = true; LT = X.orrLight(C); } }
     function onSel(q) { wrap.classList.toggle('has-sel', !!q); if (q && !C.info.contains(ix)) C.info.append(ix);
       clearTimeout(dwell); if (q && isAsked(q.id)) dwell = setTimeout(() => { if (st.sel === q.id && isAsked(q.id)) answer('hand'); }, 900); }   /* OR10: a mouse resting on the body asked for picks it */
     function onStep() { chSync(); navSync(); capKey = ''; C.render(st.yf); }   /* the picture is drawn again so that its layer, its starred line and its names are the step's (or the chapter's) own */
