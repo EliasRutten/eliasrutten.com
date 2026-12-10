@@ -109,6 +109,7 @@ const LAUNCH = ['AUS', 'GBR', 'ISR', 'JPN', 'KOR', 'SGP'];   /* with the United 
     ok('C · #profit/order/profit-and-production opens step 1 at 2026: chapter 9 of 10, after the story', r.step === 'pp' && r.yr === '2026' && r.title === 'Profit gathers at the centre; production moves to China' && /^9Profit and production \| Chapter 9 of 10 · after the story$/.test(r.cur), r);
     ok('C · step 1: the United States and China lit, the rest dimmed', r.keep.sort().join() === 'China,US, United States' && r.dim < .3, [r.keep, r.dim]);
     ok('C · step 1: two separate charts, one line and one axis each (never two axes on one chart)', r.ch.length === 2 && r.ch.every(c => c.lines === 1 && c.axes === 1), r.ch);
+    await p.waitForTimeout(600);   /* OR-B1: the counters fade out over .4 s once the step is set; a heavier first load set it a little later */
     const cp = await p.evaluate(() => ({ ct: +getComputedStyle(document.querySelector('.orr-hud')).opacity, cap: (document.querySelector('.orr-sc') || {}).textContent, vn: document.getElementById('isx-pf-vn').textContent }));
     ok('C · step 1: the year’s counters step back; a caption and the kicker say “After the story · step 1 of 2”', cp.ct < .1 && /Two shares of the world’s total/.test(cp.cap) && /After the story · step 1 of 2/.test(cp.vn), cp);
     ok('C · step 1: one figure at each end: 32.1% (2011 list) and 42.2% (2026 list); 8.5% (2004) and 27.4% (2025)', r.ch[0].vl.join(' | ') === '32.1% · 2011 list | 42.2% · 2026 list' && r.ch[1].vl.join(' | ') === '8.5% · 2004 | 27.4% · 2025', r.ch.map(c => c.vl));

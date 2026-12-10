@@ -266,7 +266,7 @@
       if (B1) return boxB1(sr, top, ht, dh);
       /* a wide stage has its columns; elsewhere the picture starts under the tab's title line (a phone upright: under its row of buttons) */
       const rcb = !full && !wide && (!compact || land) && C.rc ? Math.round(C.rc.getBoundingClientRect().bottom - sr.top) + 4 : 0;   /* a middle-sized stage: the picture and the rim's words start under the row of buttons */
-      const rcP = !full && ph && compact && C.rc ? Math.round(C.rc.getBoundingClientRect().bottom - sr.top) + 6 : 0;   /* OR-B1: a phone upright starts its picture under its row of buttons, so that 2026's lists never run under them */
+      const rcP = !full && ph && compact && C.rc ? Math.round(C.rc.getBoundingClientRect().bottom - sr.top) - 22 : 0;   /* OR-B1: a phone upright starts its picture just above the foot of its row of buttons: 2026's lists start under them, and the two steps keep the height they need */
       const mid = !wide && !land && !ph, ox = wide ? COL : mid ? MIDL : land ? LANDL : 0, oxr = wide ? COL : 0, oy = full ? (ph ? 100 : compact ? 44 : 58) : wide ? top + 4 : ph ? Math.max(46, rcP) : Math.max(top, ht, rcb) + 2, hl = Math.max(120, H - oy - dh - (compact ? (ph ? 20 : 4) : mid ? 36 : 22));   /* a large stage keeps a strip under the picture for the footnote of a starred line */
       stage.style.setProperty('--boxw', (W - ox - oxr - 16) + 'px'); stage.style.setProperty('--boxc', (ox + (W - ox - oxr) / 2) + 'px');
       const m = 'linear-gradient(to right, transparent ' + Math.max(0, ox - 26) + 'px, #000 ' + (ox + 6) + 'px, #000 ' + (W - oxr - 6) + 'px, transparent ' + Math.min(W, W - oxr + 26) + 'px), linear-gradient(to bottom, transparent ' + Math.max(0, oy - 12) + 'px, #000 ' + (oy + 4) + 'px, #000 ' + (oy + hl) + 'px, transparent ' + (oy + hl + 22) + 'px)';
@@ -569,7 +569,7 @@
     /* ---------- the title card ---------- */
     let tcT = 0;
     const CARD = 1.8;   /* seconds a chapter's card holds before its first beat */
-    const CARD_U = .9;   /* OR-B1: a chapter the visitor picked: its sentence starts rising as the card resolves (OR-D1's review: it came about 2 s after) */
+
     function card(i, ms) {
       clearTimeout(tcT); tcard.classList.remove('in'); stage.classList.remove('tc'); if (reduce()) return;
       tcard.textContent = ''; tcard.append(h('span', 'k', i < 0 ? IN.k : 'Chapter ' + (i + 1) + ' of ' + NCH), h('b', '', i < 0 ? IN.t : chTitle(i)));   /* OR9: the tab's line moved from this card to chapter 1's “Read” · OR10: the prologue has its own card */
@@ -592,6 +592,7 @@
     function sayLine() {   /* the sentence on the stage: the beat's; a chapter reached by the years (no beat running) shows its sentences together */
       const B = st.bt; let s = '';
       if (B && B.b >= 0) { const L = beatsOf(B.ch); if (L[B.b]) s = B.t >= 1e9 ? L.map(x => x.s).join(' ') : L[B.b].s; }
+      else if (B && st.pre && st.pre.ch === B.ch) s = st.pre.s;   /* OR-B1: under the chapter's card the narrator already tells its first sentence; the parts of the picture it names still come with its beat */
       if (st.say) s = st.say;   /* OR10: the story asks for the visitor's hand, or answers it */
       if (s === btKey) return; btKey = s; arClear(bt); bt.classList.remove('in'); void bt.offsetWidth; bt.textContent = s; bt.classList.toggle('all', !!B && B.t >= 1e9); if (s) bt.classList.add('in'); requestAnimationFrame(more);
       if (s && (run || st.intro) && !(B && B.t >= 1e9)) requestAnimationFrame(() => { if (bt.textContent === s) riseWords(bt, 25, 380, 0, 900); });   /* OR-B1: ~25 ms a word, done within 0.9 s */
@@ -632,7 +633,8 @@
       /* the ten chapters are never squeezed: where the row is too narrow, “Back” and then “Next” take their short forms (their full names stay in the labels read aloud) */
       const cut = () => chs.scrollWidth > chs.clientWidth + 1 || (p && bk.scrollWidth > bk.clientWidth + 1) || fw.scrollWidth > fw.clientWidth + 1;
       chs.classList.remove('tight');
-      if (!compact && cut()) { if (p) bk.textContent = '← Back'; if (cut()) fw.textContent = 'Next: ' + (n ? n.s : 'The full statistics') + ' →'; if (cut()) chs.classList.add('tight'); }   /* last: the chip of the chapter you are in shows its number only (its title is the heading right under it) */
+      if (B1 && cut()) { fw.textContent = 'Next: ' + (n ? n.s : 'The full statistics') + ' →'; if (cut() && p) bk.textContent = '← Back: ' + p.s; if (cut() && p) bk.textContent = '← Back'; }   /* OR-B1: the narrator's foot is narrow: Next takes the chapter's short name first, then Back; both keep naming where they go as long as they can */
+      else if (!compact && cut()) { if (p) bk.textContent = '← Back'; if (cut()) fw.textContent = 'Next: ' + (n ? n.s : 'The full statistics') + ' →'; if (cut()) chs.classList.add('tight'); }   /* last: the chip of the chapter you are in shows its number only (its title is the heading right under it) */
     }
     /* go to a chapter (a chip, Back, Next, a key): it is told beat by beat, then rests; the film is not started */
     function go(i, how) {
@@ -656,7 +658,7 @@
       const c = CH[i]; run.i = i; run.b = -1; run.t = 0; run.ph = 'card'; st.pin = false;
       if (st.sel && i === 0 && run.first) C.unpick();   /* OR10: the card picked in the prologue closes as chapter 1 begins */
       if (c.step) C.setStep(c.step); else { if (st.step) C.setStep(null); if (c.layer) st.layer = c.layer; }
-      setBeat(i, -1, 0); card(i, CARD * 1000); flyIn();
+      st.pre = c.step ? null : { ch: i, s: (beatsOf(i)[0] || {}).s || '' }; setBeat(i, -1, 0); card(i, CARD * 1000); flyIn();
       if (!c.step && Math.abs(st.yf - c.y0) > .01) tween(c.y0, run.film ? 1.1 : .8);
       if (st.cam !== 'user') st.cam = c.cam; camTo(c.step ? 'all' : c.cam, 850, c.y1);
     }
@@ -675,7 +677,7 @@
       const dt = Math.min(.1, (now - run.last) / 1000); run.last = now; const rm = reduce();
       if (run.tw) { const T = run.tw; T.t += dt; const q = T.d ? clamp(T.t / T.d, 0, 1) : 1; C.stepTo(lerp(T.a, T.b, rm ? 1 : q * q * (3 - 2 * q))); if (q >= 1) { run.tw = null; C.settle(); } }
       const t0 = run.t; run.t += dt;
-      if (run.ph === 'card') { if (run.t >= (rm ? .6 : run.film ? CARD : CARD_U) && !run.tw) beatIn(run.i, 0, 0); }
+      if (run.ph === 'card') { if (run.t >= (rm ? .6 : CARD) && !run.tw) beatIn(run.i, 0, 0); }
       else if (run.ph === 'ask') { if (run.tw === null && run.auto) { run.auto = false; answer(); } }   /* OR10: the film waits for the visitor's hand */
       else if (run.ph === 'reply') { if (run.t >= run.rh && !run.tw && !next()) return; }
       else { const B = beatsOf(run.i)[run.b]; st.bt.t = run.t;

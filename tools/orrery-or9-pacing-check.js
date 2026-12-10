@@ -172,7 +172,7 @@ const LATER = [[4, s => s.items.some(([k]) => /^mk\.orr-a(l|hd):/.test(k)), 'Chi
     const wf = await W(p), card = await p.evaluate(() => (document.querySelector('.orr-info b') || {}).textContent || '');
     ok('F · at the ask, “Let the film do it ›” does it (China’s card opens) and the story answers', /Let the film do it/.test(lt) && wf.run && wf.run.ph === 'reply' && card === 'China', [lt, wf.run, card]);
     await p.waitForFunction(() => { const w = ISX.profit.orrery.cur.SG.where(); return w.bt && w.bt.ch === 0 && w.bt.b >= 0; }, null, { timeout: 15000, polling: 200 });
-    const sel0 = await p.evaluate(() => ISX.profit.orrery.cur.st.sel);
+    const sel0 = await p.evaluate(() => { const o = ISX.profit.orrery.cur, cn = o.list.find(x => x.iso === 'CHN'); return o.st.sel && cn && o.st.sel === cn.id ? o.st.sel : null; });   /* OR-B1: the prologue's card is China's; a body that the larger picture brings under the still pointer may show its own */
     ok('F · chapter 1 starts clean: the card picked in the prologue has closed', !sel0, sel0);
     /* on to chapter 3 by Continue, in the same film: the years are handed over after its first beat */
     let wy = null; for (let i = 0; i < 40; i++) { wy = await W(p); if (wy.ask) break; await cont(p); await p.waitForTimeout(wy.bt && wy.bt.ch === 2 ? 2200 : 250); }
