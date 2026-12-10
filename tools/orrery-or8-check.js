@@ -68,7 +68,7 @@ const FIRST = [1995, 1996, 2001, 2008, 2013, 2017, 2025, 2026];
     await p.click('.orr-chp[data-ch="2"]'); await p.waitForTimeout(1500); await p.focus('.orr-chp[data-ch="2"]'); await p.keyboard.press('ArrowRight'); await p.waitForTimeout(1500); const k1 = await S(p);
     await p.keyboard.press('ArrowLeft'); await p.waitForTimeout(400); await p.keyboard.press('ArrowLeft'); await p.waitForTimeout(1500); const k2 = await S(p);
     const nav = await p.evaluate(() => [...document.querySelectorAll(':is(.orr-chs, .orr-nav) .orr-nx')].map(b => [b.textContent, b.hidden]));
-    ok('B · keys: → goes to the next chapter, ← ← two back; “Back” and “Next” name the chapters they go to', k1.ch === 3 && k2.ch === 1 && nav[0][0] === '← Back: The WTO order' && nav[1][0] === 'Next: 2001 · China joins on the assembly ring →', [k1.ch, k2.ch, nav]);
+    ok('B · keys: → goes to the next chapter, ← ← two back; “Back” and “Next” name the chapters they go to', k1.ch === 3 && k2.ch === 1 && nav[0][0] === '← Back: The WTO order' && /^Next: (2001 · )?China joins( on the assembly ring)? →$/.test(nav[1][0]), [k1.ch, k2.ch, nav]);   /* OR-B1: in the narrator's narrow foot Next may take the chapter's short name */
     await p.click(':is(.orr-chs, .orr-nav) .orr-nx.fw'); await p.waitForTimeout(1500); const n1 = await S(p);
     await p.click('.orr-chp[data-ch="0"]'); await p.waitForTimeout(1500); const bkHidden = await p.evaluate(() => document.querySelector(':is(.orr-chs, .orr-nav) .orr-nx.bk').hidden);
     ok('B · “Next” goes one chapter on; the first chapter has no “Back”', n1.ch === 2 && bkHidden === true, [n1.ch, bkHidden]);
