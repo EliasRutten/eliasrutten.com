@@ -41,7 +41,7 @@
        at the lower left in the family of Max's box in the story, the chapters and the timeline are one slim bar, and the light (v2/orrlight.js) lies
        under the picture. A wide stage is laid out the same way (its right column is gone; the key, the card and the door float at the right).
        Full screen and phones keep their layouts, with the light and the narrator's new box. */
-    const B1 = !compact && !full;
+    const B1 = !compact && !full; let LT = null;   /* LT: the light layer (v2/orrlight.js), made on the first drawing */
     const wide = !B1 && !compact && W >= 1180 && H >= 740, land = compact && !ph;   /* land: a phone held sideways */
     wrap.classList.add('stg', wide ? 'wide' : land ? 'land' : ph ? 'port' : 'mid'); if (full) wrap.classList.add('fs'); if (B1) wrap.classList.add('b1');
     const yix = y => clamp(Math.round(y) - 1995, 0, 31), val = (a, y) => a ? a[yix(y)] : null;
@@ -500,13 +500,70 @@
       camRaf = requestAnimationFrame(f);
     }
 
+    /* ---------- OR-B1 step 2: the text's arrival, in SJ-17's vocabulary (the story's start screen, src/parts/60-start.js arrive()) ----------
+       Words rise out of their masks (an inline-block with overflow hidden; the inner word from translateY(105%) to its place), with the
+       Web Animations API and fill: 'backwards', so a finished animation leaves nothing behind. A sentence the screen reader hears (bt is
+       aria-live) keeps its own text untouched: the words that rise are an aria-hidden copy laid over it, removed when they have landed.
+       Any press, key or wheel on the stage finishes every arrival at once. Reduced motion: the text stands whole at once. */
+    const EO = 'cubic-bezier(.2, .8, .2, 1)'; let ARV = [];
+    const escH = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+    const arvAdd = (el, kf, delay, dur) => { const an = el.animate(kf, { duration: dur, delay, easing: EO, fill: 'backwards' }); ARV.push(an); return an; };
+    const arvDone = () => { const a = ARV; ARV = []; a.forEach(x => { try { x.finish(); } catch (e) { /* gone */ } }); rollStop(); };
+    ['pointerdown', 'keydown', 'wheel'].forEach(k => stage.addEventListener(k, arvDone, { capture: true, passive: true }));
+    const arClear = el => { if (el && el.__ar) { el.__ar.remove(); el.__ar = null; el.classList.remove('orr-arh'); } };
+    function riseWords(el, per, dur, delay, maxT) {
+      arClear(el); if (!el || reduce() || !el.animate || !el.isConnected || !el.offsetWidth) return; const t = el.textContent; if (!t.trim()) return;
+      const cp = el.cloneNode(false); ['aria-live', 'id', 'tabindex', 'role', 'aria-label'].forEach(a => cp.removeAttribute(a)); cp.setAttribute('aria-hidden', 'true'); cp.classList.remove('in'); cp.classList.add('orr-ar');
+      cp.innerHTML = t.split(/(\s+)/).map(w => /^\s*$/.test(w) ? w : '<span class="am"><span>' + escH(w) + '</span></span>').join('');
+      cp.style.left = el.offsetLeft + 'px'; cp.style.top = el.offsetTop + 'px'; cp.style.width = el.offsetWidth + 'px';
+      el.after(cp); el.classList.add('orr-arh'); el.__ar = cp;
+      const ws = [...cp.querySelectorAll('.am > span')], n = ws.length, step = Math.min(per, Math.max(6, (maxT - dur - delay) / Math.max(1, n - 1)));
+      const ans = ws.map((w, i) => arvAdd(w, [{ transform: 'translateY(105%)', opacity: 0 }, { transform: 'translateY(0)', opacity: 1, offset: .55 }, { transform: 'none', opacity: 1 }], delay + i * step, dur));
+      const back = () => { if (el.__ar === cp) arClear(el); };
+      Promise.all(ans.map(a => a.finished)).then(back, back);
+    }
+    /* the figures roll on a chapter change picked by the visitor (never during the year scrub or the film): while the years glide, the
+       counters keep their old figures (a copy laid over them); when the glide ends, each digit that changed rises into place, right to left */
+    let roll = null;
+    function rollStop() { if (!roll) return; const r = roll; roll = null; cancelAnimationFrame(r.raf); r.ans.forEach(a => { try { a.cancel(); } catch (e) { /* gone */ } }); r.ov.remove(); C.counters.classList.remove('orr-cth'); }
+    function rollArm() {
+      rollStop(); const ct = C.counters; if (reduce() || !ct.animate || !ct.offsetWidth || st.playing) return;
+      const ov = ct.cloneNode(true); ov.classList.add('orr-ctr'); ov.setAttribute('aria-hidden', 'true');
+      ov.style.left = ct.offsetLeft + 'px'; ov.style.top = ct.offsetTop + 'px'; ov.style.width = ct.offsetWidth + 'px';
+      ct.after(ov); ct.classList.add('orr-cth');
+      roll = { ov, ans: [], raf: 0, t0: performance.now(), seen: false };
+      const wait = now => { if (!roll) return; const r = roll; const busy = run && run.tw; if (busy) r.seen = true;
+        if ((!busy && (r.seen || now - r.t0 > 300)) || now - r.t0 > 2400) rollGo(); else r.raf = requestAnimationFrame(wait); };
+      roll.raf = requestAnimationFrame(wait);
+    }
+    function rollGo() {
+      const r = roll; if (!r) return; const src = [...C.counters.children], dst = [...r.ov.children];
+      src.forEach((a, i) => { const b = dst[i]; if (!b) return;
+        const tgt = [a.matches('.orr-yr') ? a : a.querySelector('b'), b.matches('.orr-yr') ? b : b.querySelector('b')]; const oldT = tgt[1] ? tgt[1].textContent : '';
+        b.innerHTML = a.innerHTML; const nb2 = b.matches('.orr-yr') ? b : b.querySelector('b'); if (!nb2) return; const nt2 = nb2.textContent; if (nt2 === oldT) return;
+        const pad = Math.max(0, oldT.length - nt2.length), O = oldT.slice(pad); let k = 0;   /* digits compared from the right */
+        nb2.innerHTML = [...nt2].map((c, j) => { const o = O[j - (nt2.length - O.length)]; return /\d/.test(c) && o !== c ? '<span class="am"><span data-k="' + (k++) + '">' + escH(c) + '</span></span>' : escH(c); }).join('');
+        const ds = [...nb2.querySelectorAll('.am > span')], n = ds.length;
+        ds.forEach((d, j) => r.ans.push(arvAdd(d, [{ transform: 'translateY(105%)', opacity: 0 }, { transform: 'none', opacity: 1 }], (n - 1 - j) * 32, 340))); });
+      const end = () => { if (roll === r) rollStop(); };
+      if (!r.ans.length) end(); else Promise.all(r.ans.map(a => a.finished)).then(end, end);
+    }
+
     /* ---------- the title card ---------- */
     let tcT = 0;
     const CARD = 1.8;   /* seconds a chapter's card holds before its first beat */
+    const CARD_U = .9;   /* OR-B1: a chapter the visitor picked: its sentence starts rising as the card resolves (OR-D1's review: it came about 2 s after) */
     function card(i, ms) {
       clearTimeout(tcT); tcard.classList.remove('in'); stage.classList.remove('tc'); if (reduce()) return;
       tcard.textContent = ''; tcard.append(h('span', 'k', i < 0 ? IN.k : 'Chapter ' + (i + 1) + ' of ' + NCH), h('b', '', i < 0 ? IN.t : chTitle(i)));   /* OR9: the tab's line moved from this card to chapter 1's “Read” · OR10: the prologue has its own card */
       void tcard.offsetWidth; tcard.style.setProperty('--tcd', (ms || 2200) + 'ms'); tcard.classList.add('in'); stage.classList.add('tc'); tcT = setTimeout(() => { tcard.classList.remove('in'); stage.classList.remove('tc'); }, ms || 2200);
+      /* OR-B1: the card as a cinematic sweep (its own fade stays the CSS animation orrtc) */
+      if (tcard.animate) { const k = tcard.querySelector('.k'), b = tcard.querySelector('b'), ln = h('i', 'orr-tcl'); tcard.insertBefore(ln, k);
+        arvAdd(ln, [{ transform: 'scaleX(0)', opacity: 0 }, { transform: 'scaleX(1)', opacity: 1 }], 0, 560);
+        if (k) arvAdd(k, [{ transform: 'translateY(6px)', opacity: 0 }, { transform: 'none', opacity: 1 }], 140, 520);
+        if (b) { const t = b.textContent; b.innerHTML = t.split(/(\s+)/).map(w => /^\s*$/.test(w) ? w : '<span class="am"><span>' + escH(w) + '</span></span>').join('');
+          const ans = [...b.querySelectorAll('.am > span')].map((w, j) => arvAdd(w, [{ transform: 'translateY(105%)' }, { transform: 'none' }], 220 + j * 55, 640));
+          const back = () => { if (b.isConnected) b.textContent = t; }; Promise.all(ans.map(a => a.finished)).then(back, back); } }
     }
 
     /* ---------- OR9: the flags in force, and what they light ---------- */
@@ -519,7 +576,8 @@
       const B = st.bt; let s = '';
       if (B && B.b >= 0) { const L = beatsOf(B.ch); if (L[B.b]) s = B.t >= 1e9 ? L.map(x => x.s).join(' ') : L[B.b].s; }
       if (st.say) s = st.say;   /* OR10: the story asks for the visitor's hand, or answers it */
-      if (s === btKey) return; btKey = s; bt.classList.remove('in'); void bt.offsetWidth; bt.textContent = s; bt.classList.toggle('all', !!B && B.t >= 1e9); if (s) bt.classList.add('in'); requestAnimationFrame(more);
+      if (s === btKey) return; btKey = s; arClear(bt); bt.classList.remove('in'); void bt.offsetWidth; bt.textContent = s; bt.classList.toggle('all', !!B && B.t >= 1e9); if (s) bt.classList.add('in'); requestAnimationFrame(more);
+      if (s && (run || st.intro) && !(B && B.t >= 1e9)) requestAnimationFrame(() => { if (bt.textContent === s) riseWords(bt, 25, 380, 0, 900); });   /* OR-B1: ~25 ms a word, done within 0.9 s */
     }
     function setBeat(i, b, t, quiet) {
       const chg = !st.bt || st.bt.ch !== i; st.bt = { ch: i, b, t };
@@ -562,6 +620,7 @@
     /* go to a chapter (a chip, Back, Next, a key): it is told beat by beat, then rests; the film is not started */
     function go(i, how) {
       i = clamp(i, 0, NCH - 1); filmStop(); st.chT = i; st.chAt = performance.now();   /* the chapter being glided to: the next press counts from it */
+      if (how !== 'film' && i !== st.ch) rollArm();
       st.reach = true; startRun(how === 'film', i, -1);
     }
     chl.addEventListener('click', ev => { const b = ev.target.closest('[data-ch]'); if (b) go(+b.dataset.ch, 'user'); });
@@ -584,7 +643,8 @@
       if (!c.step && Math.abs(st.yf - c.y0) > .01) tween(c.y0, run.film ? 1.1 : .8);
       if (st.cam !== 'user') st.cam = c.cam; camTo(c.step ? 'all' : c.cam, 850, c.y1);
     }
-    function beatIn(i, b, t) { run.i = i; run.b = b; run.t = t; run.ph = 'beat'; st.say = null; const B = beatsOf(i)[b]; setBeat(i, b, t); if (B.y != null && Math.abs(B.y - st.yf) > .01) tween(B.y, Math.max(.7, Math.abs(B.y - st.yf) * .85)); if (B.cam) camTo(B.cam, B.camMs || 900, st.yf); contSync(); }   /* OR10: a beat may move the camera (the prologue's) */
+    function beatIn(i, b, t) { run.i = i; run.b = b; run.t = t; run.ph = 'beat'; st.say = null; const B = beatsOf(i)[b]; setBeat(i, b, t);
+      if (LT && !t) { if (i >= 0 && CH[i].id === 'paper' && b === 0) LT.event('wave'); if ((B.on || []).indexOf('curt') >= 0) LT.event('sweep'); }   /* OR-B1: moments as events */ if (B.y != null && Math.abs(B.y - st.yf) > .01) tween(B.y, Math.max(.7, Math.abs(B.y - st.yf) * .85)); if (B.cam) camTo(B.cam, B.camMs || 900, st.yf); contSync(); }   /* OR10: a beat may move the camera (the prologue's) */
     function startRun(film, i, b, t) {
       C.stopYear(); if (run) cancelAnimationFrame(run.raf);
       run = { film, i, b, t: t || 0, raf: 0, last: performance.now(), tw: null, ph: 'beat', first: i < 0 || !!st.resumeFirst }; st.resumeFirst = false;   /* first: the film that began at the prologue (OR10: only it asks for the visitor's hand) */
@@ -598,7 +658,7 @@
       const dt = Math.min(.1, (now - run.last) / 1000); run.last = now; const rm = reduce();
       if (run.tw) { const T = run.tw; T.t += dt; const q = T.d ? clamp(T.t / T.d, 0, 1) : 1; C.stepTo(lerp(T.a, T.b, rm ? 1 : q * q * (3 - 2 * q))); if (q >= 1) { run.tw = null; C.settle(); } }
       const t0 = run.t; run.t += dt;
-      if (run.ph === 'card') { if (run.t >= (rm ? .6 : CARD) && !run.tw) beatIn(run.i, 0, 0); }
+      if (run.ph === 'card') { if (run.t >= (rm ? .6 : run.film ? CARD : CARD_U) && !run.tw) beatIn(run.i, 0, 0); }
       else if (run.ph === 'ask') { if (run.tw === null && run.auto) { run.auto = false; answer(); } }   /* OR10: the film waits for the visitor's hand */
       else if (run.ph === 'reply') { if (run.t >= run.rh && !run.tw && !next()) return; }
       else { const B = beatsOf(run.i)[run.b]; st.bt.t = run.t;
@@ -723,7 +783,8 @@
       if (st.ins && st.ins !== st.insShown && !nar.classList.contains('open')) openNar(true); st.insShown = st.ins;
       nar.dataset.step = c.step || ''; fullT.textContent = ''; navSync();
       kick.textContent = I ? IN.k : 'Chapter ' + (i + 1) + ' of ' + NCH + (c.step && !(compact && ph) ? ' · after the story' : '');   /* a phone held upright: the row keeps room for Back and Next */
-      nt.textContent = I ? IN.t : chTitle(i) + (c.step ? '.' : '');
+      const ntWas = nt.textContent; arClear(nt); nt.textContent = I ? IN.t : chTitle(i) + (c.step ? '.' : '');
+      if (run && nt.textContent !== ntWas) requestAnimationFrame(() => riseWords(nt, 25, 420, 0, 900));
       fullT.append(h('p', 'sum', c.b.map(x => x.s).join(' ')));
       if (I) { fullT.append(h('p', 'd', IN.p().join(' '))); ne.textContent = ''; ni.textContent = ''; return; }   /* OR10: the prologue's dates and sources, in “Read” */
       if (c.step) {
@@ -750,7 +811,6 @@
     }
 
     /* OR-B1: the light under the picture (v2/orrlight.js), one swappable layer; started on the first drawing and stopped when the stage goes */
-    let LT = null;
     function draw(g) { chSync(); maskSync(); drawRim(g); drawFx(g); if (cue) cueAt(); if (askTag) tagAt();
       if (!LT && X.orrLight && !draw.tried) { draw.tried = true; LT = X.orrLight(C); } }
     function onSel(q) { wrap.classList.toggle('has-sel', !!q); if (q && !C.info.contains(ix)) C.info.append(ix);

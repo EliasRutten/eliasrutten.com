@@ -496,3 +496,15 @@
 #isx-root .orr.stg.b1 .orr-hud { width: 240px; }
 #isx-root .orr.stg.b1 .orr-fsel { flex-wrap: nowrap; gap: 4px; }
 #isx-root .orr.stg.b1 .orr-fb { gap: 4px; padding: 0 7px; white-space: nowrap; }
+
+/* OR-B1 step 2: the text's arrival (stage8.js riseWords, the card, the rolling figures) and the quicker, brighter packets */
+#isx-root .orr-stage .orr-ar { position: absolute; z-index: 1; margin: 0; pointer-events: none; }
+#isx-root .orr-stage .orr-arh { color: transparent !important; text-shadow: none !important; }
+#isx-root .orr-stage :is(.orr-ar, .orr-tc b, .orr-ctr) .am { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: .14em; margin-bottom: -.14em; }
+#isx-root .orr-stage :is(.orr-ar, .orr-tc b, .orr-ctr) .am > span { display: inline-block; }
+#isx-root .orr-stage .orr-ctr { position: absolute; z-index: 1; margin: 0; pointer-events: none; }
+#isx-root .orr-stage .orr-ct.orr-cth { visibility: hidden; }
+#isx-root .orr-tc .orr-tcl { display: block; width: min(520px, 70%); height: 1px; margin: 0 auto 6px; background: linear-gradient(90deg, rgba(255, 220, 160, 0), #fff3d6 50%, rgba(255, 220, 160, 0)); box-shadow: 0 0 12px rgba(255, 210, 140, .9); transform-origin: 50% 50%; }
+#isx-root .orr.stg .orr-svg .pls { stroke: #fff4da; animation-duration: 2.4s; }
+#isx-root .orr.stg.run .orr-svg .pls { opacity: .62; }
+@media (prefers-reduced-motion: reduce) { #isx-root .orr-tc .orr-tcl { display: none; } }
