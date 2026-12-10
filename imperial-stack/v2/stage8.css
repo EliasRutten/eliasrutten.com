@@ -492,3 +492,7 @@
 #isx-root .orr.stg.b1 .orr-fn { left: calc(var(--narw, 440px) + 34px); right: 264px; transform: none; width: auto; max-width: none; text-align: center; bottom: calc(var(--dock) - 4px); }
 /* the ring names on the glow: a dark halo under each, so they read on the light */
 #isx-root .orr.stg :is(.b1, .port) .orr-svg :is(.orr-rl, .orr-lt), #isx-root .orr.stg:is(.b1, .port) .orr-svg :is(.orr-rl, .orr-lt) { paint-order: stroke; stroke: rgba(3, 6, 10, .88); stroke-width: 3.5px; stroke-linejoin: round; }
+/* OR-B1: the counters' column a little wider, so the three flows sit on one row and the column ends well above the narrator */
+#isx-root .orr.stg.b1 .orr-hud { width: 240px; }
+#isx-root .orr.stg.b1 .orr-fsel { flex-wrap: nowrap; gap: 4px; }
+#isx-root .orr.stg.b1 .orr-fb { gap: 4px; padding: 0 7px; white-space: nowrap; }

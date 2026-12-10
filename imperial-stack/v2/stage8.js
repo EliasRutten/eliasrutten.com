@@ -266,7 +266,8 @@
       if (B1) return boxB1(sr, top, ht, dh);
       /* a wide stage has its columns; elsewhere the picture starts under the tab's title line (a phone upright: under its row of buttons) */
       const rcb = !full && !wide && (!compact || land) && C.rc ? Math.round(C.rc.getBoundingClientRect().bottom - sr.top) + 4 : 0;   /* a middle-sized stage: the picture and the rim's words start under the row of buttons */
-      const mid = !wide && !land && !ph, ox = wide ? COL : mid ? MIDL : land ? LANDL : 0, oxr = wide ? COL : 0, oy = full ? (ph ? 100 : compact ? 44 : 58) : wide ? top + 4 : ph ? 46 : Math.max(top, ht, rcb) + 2, hl = Math.max(120, H - oy - dh - (compact ? (ph ? 20 : 4) : mid ? 36 : 22));   /* a large stage keeps a strip under the picture for the footnote of a starred line */
+      const rcP = !full && ph && compact && C.rc ? Math.round(C.rc.getBoundingClientRect().bottom - sr.top) + 6 : 0;   /* OR-B1: a phone upright starts its picture under its row of buttons, so that 2026's lists never run under them */
+      const mid = !wide && !land && !ph, ox = wide ? COL : mid ? MIDL : land ? LANDL : 0, oxr = wide ? COL : 0, oy = full ? (ph ? 100 : compact ? 44 : 58) : wide ? top + 4 : ph ? Math.max(46, rcP) : Math.max(top, ht, rcb) + 2, hl = Math.max(120, H - oy - dh - (compact ? (ph ? 20 : 4) : mid ? 36 : 22));   /* a large stage keeps a strip under the picture for the footnote of a starred line */
       stage.style.setProperty('--boxw', (W - ox - oxr - 16) + 'px'); stage.style.setProperty('--boxc', (ox + (W - ox - oxr) / 2) + 'px');
       const m = 'linear-gradient(to right, transparent ' + Math.max(0, ox - 26) + 'px, #000 ' + (ox + 6) + 'px, #000 ' + (W - oxr - 6) + 'px, transparent ' + Math.min(W, W - oxr + 26) + 'px), linear-gradient(to bottom, transparent ' + Math.max(0, oy - 12) + 'px, #000 ' + (oy + 4) + 'px, #000 ' + (oy + hl) + 'px, transparent ' + (oy + hl + 22) + 'px)';
       boxMask = m; maskOn = null; maskSync();
@@ -460,7 +461,9 @@
         if (fc1.textContent !== tx) fc1.textContent = tx; fc1.hidden = !tx; }
       /* after the split, the dark lane between the two systems carries its name */
       if (!st.step && g.e >= .9 && st.fl.has('curt')) { const PB = C.pbox(), t = word('curt', 'ctn'); t.textContent = 'Silicon curtain';
-        if (!L.ph) { const x = Sx(L.cx), y = Sy(PB.oy + PB.hl * (compact ? .7 : .5));   /* phones: below the names of China's arcs */ t.setAttribute('x', x.toFixed(1)); t.setAttribute('y', (y + 4).toFixed(1)); t.setAttribute('text-anchor', 'middle'); t.setAttribute('transform', 'rotate(-90 ' + x.toFixed(1) + ' ' + y.toFixed(1) + ')'); st.curtLab = [x - 8, y - 64, x + 8, y + 64]; }
+        const yW = Sy(PB.oy + PB.hl * (compact ? .7 : .5)), short = compact && !L.ph && yW > Sy(PB.oy + PB.hl) - 96;   /* OR-B1: a short phone (360 × 740) has no room for the name upright between China's arcs and the rim's foot: it lies across the lane, just above the foot */
+        if (short) { const x = Sx(L.cx), y = Sy(PB.oy + PB.hl) - 34; t.removeAttribute('transform'); t.setAttribute('x', x.toFixed(1)); t.setAttribute('y', y.toFixed(1)); t.setAttribute('text-anchor', 'middle'); st.curtLab = [x - 62, y - 10, x + 62, y + 4]; }
+        else if (!L.ph) { const x = Sx(L.cx), y = yW;   /* phones: below the names of China's arcs */ t.setAttribute('x', x.toFixed(1)); t.setAttribute('y', (y + 4).toFixed(1)); t.setAttribute('text-anchor', 'middle'); t.setAttribute('transform', 'rotate(-90 ' + x.toFixed(1) + ' ' + y.toFixed(1) + ')'); st.curtLab = [x - 8, y - 64, x + 8, y + 64]; }
         else { const x = Sx(PB.ox) + 12, y = Sy(PB.oy + PB.hl * .5) + 4; t.removeAttribute('transform'); t.setAttribute('x', x.toFixed(1)); t.setAttribute('y', y.toFixed(1)); t.setAttribute('text-anchor', 'start'); st.curtLab = [x - 4, y - 10, x + 124, y + 4]; }
         t.style.opacity = clamp((g.e - .9) / .1, 0, 1).toFixed(2); t.style.display = ''; } else st.curtLab = null;
       /* OR9: the band's two names (“on both lists”, “on neither list”) come with chapter 8's sentence about them; till then it is the band between the two systems */
