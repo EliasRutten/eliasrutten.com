@@ -2602,21 +2602,24 @@ function dive(k) {
   const d = document.createElement('div'); d.id = 'sdive'; d.setAttribute('aria-hidden', 'true');
   const im = document.createElement('img'); im.alt = ''; im.src = im0.currentSrc || im0.src; d.appendChild(im); document.body.appendChild(d);
   const pc = (v, of) => (100 * v / of).toFixed(3) + '%', ins = `inset(${pc(win.top, H)} ${pc(W - win.right, W)} ${pc(H - win.bottom, H)} ${pc(win.left, W)} round 16px)`;
-  const T = 1600;   /* one continuous plunge (Elias, 10 Dec: “as if you're briefly going into something deep and then landing somewhere”): the window opens over 1000 ms, the still pushes in past full size (the deepest point at about 930 ms, a vignette closing in), then eases back out and lands at 1600 ms; the crossfade starts at 1100 ms, before the landing has stopped, so nothing holds */
-  const clip = d.animate([{ clipPath: ins }, { clipPath: 'inset(0% 0% 0% 0% round 0px)' }], { duration: 1000, easing: 'cubic-bezier(.6,0,.2,1)', fill: 'forwards' });
-  const pic = im.animate([{ transform: `translate(${tx0}px,${ty0}px) scale(${z})`, easing: 'cubic-bezier(.55,0,.25,1)' }, { transform: `translate(${-W * .07}px,${-H * .07}px) scale(1.14)`, offset: .58, easing: 'cubic-bezier(.2,.7,.2,1)' }, { transform: 'translate(0px,0px) scale(1)' }], { duration: T, easing: 'linear', fill: 'forwards' });
-  const vg = document.createElement('i'); vg.className = 'svig'; d.appendChild(vg);
-  const vga = vg.animate([{ opacity: 0, easing: 'ease-in' }, { opacity: .7, offset: .55, easing: 'ease-out' }, { opacity: 0 }], { duration: T, fill: 'forwards' });
-  const kids = [...START.children].map(e => e.animate([{ opacity: 1, scale: '1' }, { opacity: 0, scale: '.96' }], { duration: 520, easing: 'cubic-bezier(.4,0,.6,1)', fill: 'forwards' }));
-  document.body.classList.add('diving'); DIVEA = [clip, pic, vga, ...kids];
-  const done = () => { d.remove(); kids.forEach(a => a.cancel()); DIVEA = []; diving = false; document.body.classList.remove('diving'); };   /* the start screen is hidden by then; its pieces are whole again for a return to it */
-  const fade = d.animate([{ opacity: 1 }, { opacity: 0 }], { duration: story ? 500 : 0, delay: 1100, easing: 'ease-in-out', fill: 'forwards' }); DIVEA.push(fade);
-  if (story) { go();
-    const rev = document.body.animate([{ opacity: 1 }, { opacity: 1 }], { duration: 1, delay: 1100 }); DIVEA.push(rev);   /* the scene under is shown as the crossfade begins (same clock as the dive) */
-    rev.finished.then(() => document.body.classList.remove('diving'), () => {}); fade.finished.then(done, done); }
-  else pic.finished.then(go, go); }
+  /* Elias, 10 Dec: a zoom-through (Material's container transform, Apple's App Store card). Going in (0–900 ms): the box's window opens to
+     the screen while the still inside keeps falling forward past full size, blurring and dimming; the start screen shrinks back and blurs.
+     Landing (520–1500 ms): the scene's still comes up from too close and out of focus and settles sharp; then it fades onto the live scene. */
+  const IN = 'cubic-bezier(.65,0,.35,1)', OUT = 'cubic-bezier(.16,1,.3,1)', A = [], an = (el, kf, o) => { const x = el.animate(kf, { fill: 'both', ...o }); A.push(x); return x; };
+  const land = document.createElement('div'); land.id = 'sland'; land.setAttribute('aria-hidden', 'true'); const li = document.createElement('img'); li.alt = ''; li.src = im.src; land.appendChild(li);
+  document.body.insertBefore(land, d);
+  an(d, [{ clipPath: ins }, { clipPath: 'inset(0% 0% 0% 0% round 0px)' }], { duration: 620, easing: IN });
+  an(im, [{ transform: `translate(${tx0}px,${ty0}px) scale(${z})`, filter: 'blur(0px) brightness(1)' }, { transform: `translate(${-W * .2}px,${-H * .2}px) scale(1.4)`, filter: 'blur(14px) brightness(.55)' }], { duration: 900, easing: 'cubic-bezier(.5,0,.75,0)' });
+  an(d, [{ opacity: 1 }, { opacity: 0 }], { duration: 380, delay: 560, easing: 'ease-in' });
+  [...START.children].forEach(e => an(e, [{ opacity: 1, transform: 'scale(1)', filter: 'blur(0px)' }, { opacity: 0, transform: 'scale(.92)', filter: 'blur(6px)' }], { duration: 520, easing: IN }));
+  an(land, [{ opacity: 0 }, { opacity: 1 }], { duration: 420, delay: 520, easing: 'ease-out' });
+  const settle = an(li, [{ transform: 'scale(1.18)', filter: 'blur(12px) brightness(.7)' }, { transform: 'scale(1)', filter: 'blur(0px) brightness(1)' }], { duration: 980, delay: 520, easing: OUT });
+  document.body.classList.add('diving'); DIVEA = A;
+  const done = () => { d.remove(); land.remove(); A.forEach(x => { try { x.cancel(); } catch (e) { /* gone */ } }); DIVEA = []; diving = false; document.body.classList.remove('diving'); };
+  if (story) { go(); settle.finished.then(() => { document.body.classList.remove('diving'); d.remove(); const f = land.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 360, easing: 'ease-out', fill: 'forwards' }); A.push(f); f.finished.then(done, done); }, done); }
+  else settle.finished.then(go, go); }
 /* back from the map by the browser's Back: a page kept whole in its memory comes back with the dive still over it */
-addEventListener('pageshow', e => { if (!e.persisted) return; DIVEA.forEach(a => a.cancel()); DIVEA = []; const d = $('sdive'); if (d) d.remove(); diving = false; document.body.classList.remove('diving'); });
+addEventListener('pageshow', e => { if (!e.persisted) return; DIVEA.forEach(a => a.cancel()); DIVEA = []; ['sdive', 'sland'].forEach(x => { const d = $(x); if (d) d.remove(); }); diving = false; document.body.classList.remove('diving'); });
 
 /* SJ-17 (Elias, 7 Dec: “The text on the initial screen should also come in with an aesthetically pleasing and elegant manner”): on the first
    fill only, about two seconds. The kicker fades and rises; the heading's words rise out of a mask, 55 ms apart; the intro comes in line by

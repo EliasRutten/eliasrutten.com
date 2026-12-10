@@ -74,6 +74,8 @@
 /* ---------- the dive ---------- */
 #sdive { position: fixed; inset: 0; z-index: 60; overflow: hidden; pointer-events: none; contain: strict; will-change: clip-path; }
 #sdive .svig { position: absolute; inset: 0; opacity: 0; pointer-events: none; background: radial-gradient(ellipse at center, rgba(5, 8, 13, 0) 30%, rgba(5, 8, 13, .85) 100%); }
+#sland { position: fixed; inset: 0; z-index: 59; overflow: hidden; pointer-events: none; background: #05080d; }
+#sland img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; will-change: transform, filter; }
 #sdive img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; transform-origin: 0 0; will-change: transform; }
 body.diving #box, body.diving #bar, body.diving #sheet, body.diving #top #chips { opacity: 0 !important; transition: none !important; }
 
