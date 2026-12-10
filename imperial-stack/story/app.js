@@ -2521,7 +2521,7 @@ window.__sj15 = () => SJ15.stat();
    and one oval bar with the ways in. Story comes first and is the one selected (SJ-6b). SJ-12 (Elias, 3 Dec: “I’d vote for simply
    gutting it and removing the “recommended” thing for max, since it looks ugly anyway”; “I agree with removing the analyst completely”):
    two ways in, the story and the Dashboard (the Circuit), and no Recommended tag.
-   The bar chooses; the gold button under it starts (so a phone can read what a choice is before taking it). ---------- */
+   SJ-17 (7 Dec): the bar, its line and Begin became two preview boxes, each a way in by itself (below). ---------- */
 const START = $('start');
 const WAYS = [['story', 'Story'], ['dash', 'Dashboard']];
 /* SJ-10b (Elias, 3 Dec: the start screen “should also explain that there's more beyond just the story … what is to be found where”):
@@ -2550,10 +2550,8 @@ function fillStart() { const s = STORY.start, more = tx(s.more), cut = more.inde
       </div>
     </div>
     <p class="stitle">${esc(tx(s.title))}</p>
-    <div class="sbar" role="radiogroup" aria-label="Two ways in">${WAYS.map(([k, l]) => `<button type="button" role="radio" data-w="${k}" aria-checked="false"><span class="sp">${k === 'story' ? `<img src="img/max-${ST.pic}-face.jpg" alt="">` : ic('all', 20)}</span><b>${l}</b></button>`).join('')}</div>
-    <p class="sdesc" id="sdesc" aria-live="polite"></p>
-    <div class="sgo"><a id="sopen" class="sbtn" href="${FX.links.map}" target="${MAPT}" rel="noopener" hidden><i class="glow" aria-hidden="true"></i><b>Open the map</b>${ARW}</a><button type="button" id="sbegin" class="sbtn"><i class="glow" aria-hidden="true"></i><b id="sbegin-l"></b><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.500 5.500L16 12l-6.500 6.500"/></svg></button><span class="smin" id="smin"></span><button type="button" id="ssnd" class="ssnd" data-snd role="switch" aria-checked="false" aria-label="Sound"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="s-on" d="M15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="s-off" d="M16 9.500l5 5M21 9.500l-5 5"/></svg><b>Sound off</b></button></div>
-    ${(() => { try { return localStorage.getItem('sj-skiptip') === '0'; } catch (e) { return false; } })() ? '' : '<p class="sskip" id="sskip"><span>It reads best in order; skip anywhere you like with <b>Moments</b> or the step tabs.</span><button type="button" aria-label="Dismiss this tip">×</button></p>'}
+    <div class="sports" role="group" aria-label="Two ways in">${WAYS.map(([k, l]) => portal(k, l, s, mins, k === 'story' ? SND : '')).join('')}</div>
+    <div class="srow">${(() => { try { return localStorage.getItem('sj-skiptip') === '0'; } catch (e) { return false; } })() ? '' : '<p class="sskip" id="sskip"><span>It reads best in order; skip anywhere you like with <b>Moments</b> or the step tabs.</span><button type="button" aria-label="Dismiss this tip">×</button></p>'}</div>
     <p class="sfoot">${esc(tx(s.foot))}</p>
     <p class="sbuilt">Built by one person: about ${COUNTS.hours} hours in the ${COUNTS.days} days to ${COUNTS.to}.${ONSITE ? ' Visits are counted without cookies, to see how many readers begin the story, how far they get, and whether they support or share the map.' : ''}</p>
     <p class="sback"><a class="sbk1 cta6b cta6-th" data-an="start-thesis" href="${COUNTS.thesis}" title="A preliminary version of the thesis. The full thesis is coming soon." target="_blank" rel="noopener">${SSL}<span>Read the preliminary thesis</span></a><a class="sbk2 cta6b cta-cup" data-an="start-bmc" href="${BMC}" target="_blank" rel="noopener"><span class="cup" aria-hidden="true">☕</span><span>Buy me a coffee</span></a></p>
@@ -2563,12 +2561,93 @@ function fillStart() { const s = STORY.start, more = tx(s.more), cut = more.inde
   { const sc = START.querySelector('.sscroll'), mk = () => sc.classList.toggle('more', sc.scrollHeight - sc.scrollTop - sc.clientHeight > 2); sc.addEventListener('scroll', mk, { passive: true }); START.querySelectorAll('.smore').forEach(d => d.addEventListener('toggle', () => requestAnimationFrame(mk))); addEventListener('resize', mk); requestAnimationFrame(mk); }
   /* an opened collapsible is brought into view inside the window's scroll room */
   START.querySelectorAll('.smore').forEach(d => d.addEventListener('toggle', () => { if (!d.open) return; const sc = START.querySelector('.sscroll'); if (!sc || sc.scrollHeight <= sc.clientHeight) return; const top = d.offsetTop - sc.offsetTop; if (top < sc.scrollTop || top > sc.scrollTop + sc.clientHeight - 60) sc.scrollTo({ top: Math.max(0, top - 4), behavior: ST.rm ? 'auto' : 'smooth' }); }));
-  const set = k => { wayNow = k; START.querySelectorAll('.sbar button').forEach(b => { const o = b.dataset.w === k; b.setAttribute('aria-checked', String(o)); b.tabIndex = o ? 0 : -1; });
-    $('sdesc').innerHTML = md(tx(s[k])); $('sbegin-l').textContent = 'Begin'; $('sbegin').hidden = k === 'dash'; $('sopen').hidden = k !== 'dash'; $('smin').textContent = k === 'dash' ? (ONSITE ? 'the map itself, on this page' : 'opens the live map in a new tab') : `all ten steps · about ${mins(STORY.words.max)} minutes`; };
-  START.querySelectorAll('.sbar button').forEach(b => { b.addEventListener('click', e => { e.stopPropagation(); set(b.dataset.w); }); b.addEventListener('dblclick', () => go()); });
-  START.querySelector('.sbar').addEventListener('keydown', e => { const i = WAYS.findIndex(w => w[0] === wayNow); if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); e.stopPropagation(); set(WAYS[(i + 1) % WAYS.length][0]); START.querySelector('.sbar [aria-checked="true"]').focus(); } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); e.stopPropagation(); set(WAYS[(i + WAYS.length - 1) % WAYS.length][0]); START.querySelector('.sbar [aria-checked="true"]').focus(); } });
-  const go = () => { if (wayNow === 'dash') $('sopen').click(); else { FS.enter(); begin(); } };   /* SJ-9: Begin asks for full screen, inside the press (the browser allows it only there) */   /* the map opens by a plain link: a page in a frame may not open windows by script */
-  $('sbegin').addEventListener('click', e => { e.stopPropagation(); go(); }); START.__go = go; set(wayNow); }
+  /* SJ-17: a box is pressed: the story dives in and begins; the Dashboard dives in and the map opens on this page. A new tab or window
+     asked for by the reader (a middle click, Ctrl or Cmd) is left to the browser; off the site the map opens by its plain link (a page in
+     a frame may not open windows by script). */
+  $('sbegin').addEventListener('click', e => { e.stopPropagation(); dive('story'); });
+  $('sopen').addEventListener('click', e => { e.stopPropagation(); if (!ONSITE || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); dive('dash'); });
+  START.__go = () => dive('story');   /* Enter or Space on the start screen, with nothing focused: the story */
+  arrive(); }
+/* SJ-17 (Elias, 7 Dec: “there should be a small preview, where you can feel like you "enter" the world … when you click the box the
+   transition 'dives' you into this world. The same for the dashboard. Beneath the boxes should be a small amount of text explaining what
+   they should expect”): one box a way in, its still taken from the live page (scripts/portal-stills.js), the chip naming it, “Enter ›”
+   on hover or focus; under it the text (B2, B3: drafts) and what it costs. The ids stay: #sbegin is the story, #sopen the map. */
+/* the sound switch belongs to the story: it sits on the story's own line of what it costs (a row of its own pushed the collapsibles out of the window at 1366 × 768) */
+const SND = '<button type="button" id="ssnd" class="ssnd" data-snd role="switch" aria-checked="false" aria-label="Sound"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="s-on" d="M15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="s-off" d="M16 9.500l5 5M21 9.500l-5 5"/></svg><b>Sound off</b></button>';
+function portal(k, l, s, mins, extra) { const st = k === 'story', id = 'sd-' + k, img = st ? 'portal-story' : 'portal-dash';
+  const txt = tx(s[k]).replace(/^\*\*[^*]+\*\*\s*·\s*/, ''), meta = st ? `All ten steps · about ${mins(STORY.words.max)} minutes` : ONSITE ? 'The full map, on this page' : 'Opens the live map in a new tab';
+  const inner = `<span class="spic"><picture><source media="(max-width: 640px)" srcset="img/${img}-ph.jpg"><img src="img/${img}.jpg" alt="" width="880" height="495" decoding="async"></picture></span>`
+    + `<span class="schip"><span class="sp">${st ? `<img src="img/max-${ST.pic}-face.jpg" alt="">` : ic('all', 16)}</span><b>${l}</b><span class="sx"> · ${st ? 'with Max Moat' : 'the Circuit, live'}</span></span>`
+    + `<span class="senter" aria-hidden="true"><span>Enter</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.500 5.500L16 12l-6.500 6.500"/></svg></span>`;
+  return `<div class="sway">${st ? `<button type="button" id="sbegin" class="sport" data-w="story" aria-describedby="${id} ${id}-m">${inner}</button>`
+    : `<a id="sopen" class="sport" data-w="dash" href="${FX.links.map}" target="${MAPT}" rel="noopener" aria-describedby="${id} ${id}-m">${inner}</a>`}<div class="sdx"><p id="${id}">${esc(txt)}</p><div class="smrow"><span class="smeta" id="${id}-m">${esc(meta)}</span>${extra}</div></div></div>`; }
+
+/* SJ-17, the dive: a copy of the pressed box's still is laid over the whole screen, clipped to the box's own window, and the window
+   opens to the full screen while the still inside grows from the box's picture to the screen's (900 ms, cubic-bezier(.7,0,.2,1)); the
+   rest of the start screen fades and recedes. The story begins inside the press (full screen is only granted there), so its first scene
+   and the camera's flight build under the still, which then fades (from about 960 ms, over 420 ms). The Dashboard's dive ends on the
+   map's address. Only the window's clip, transform and opacity move. Reduced motion: no dive. */
+let diving = false, DIVEA = [];
+function dive(k) {
+  if (diving || started) return; const box = START.querySelector(`.sport[data-w="${k}"]`), story = k === 'story';
+  if (story) FS.enter();   /* inside the press */
+  const go = () => { if (story) begin(); else location.href = FX.links.map; };
+  if (ST.rm || !box || !box.animate) { go(); return; }
+  diving = true; finishArrival();
+  const win = box.querySelector('.spic').getBoundingClientRect(), im0 = box.querySelector('.spic img'), r0 = im0.getBoundingClientRect(), W = innerWidth, H = innerHeight;
+  const cover = (w, h, nw, nh, px, py) => { const z = Math.max(w / nw, h / nh), cw = nw * z, ch = nh * z; return { x: (w - cw) * px, y: (h - ch) * py, w: cw }; };
+  const nw = im0.naturalWidth || 880, nh = im0.naturalHeight || 495, pos = getComputedStyle(im0).objectPosition.split(' ').map(v => parseFloat(v) / 100);
+  const a = cover(r0.width, r0.height, nw, nh, pos[0], pos[1]), b = cover(W, H, nw, nh, .5, .5), z = a.w / b.w;
+  const tx0 = r0.left + a.x - b.x * z, ty0 = r0.top + a.y - b.y * z;
+  const d = document.createElement('div'); d.id = 'sdive'; d.setAttribute('aria-hidden', 'true');
+  const im = document.createElement('img'); im.alt = ''; im.src = im0.currentSrc || im0.src; d.appendChild(im); document.body.appendChild(d);
+  const pc = (v, of) => (100 * v / of).toFixed(3) + '%', ins = `inset(${pc(win.top, H)} ${pc(W - win.right, W)} ${pc(H - win.bottom, H)} ${pc(win.left, W)} round 16px)`;
+  /* Elias, 10 Dec: a zoom-through (Material's container transform, Apple's App Store card). Going in (0–900 ms): the box's window opens to
+     the screen while the still inside keeps falling forward past full size, blurring and dimming; the start screen shrinks back and blurs.
+     Landing (520–1500 ms): the scene's still comes up from too close and out of focus and settles sharp; then it fades onto the live scene. */
+  const IN = 'cubic-bezier(.65,0,.35,1)', OUT = 'cubic-bezier(.16,1,.3,1)', A = [], an = (el, kf, o) => { const x = el.animate(kf, { fill: 'both', ...o }); A.push(x); return x; };
+  const land = document.createElement('div'); land.id = 'sland'; land.setAttribute('aria-hidden', 'true'); const li = document.createElement('img'); li.alt = ''; li.src = im.src; land.appendChild(li);
+  document.body.insertBefore(land, d);
+  an(d, [{ clipPath: ins }, { clipPath: 'inset(0% 0% 0% 0% round 0px)' }], { duration: 620, easing: IN });
+  an(im, [{ transform: `translate(${tx0}px,${ty0}px) scale(${z})`, filter: 'blur(0px) brightness(1)' }, { transform: `translate(${-W * .2}px,${-H * .2}px) scale(1.4)`, filter: 'blur(14px) brightness(.55)' }], { duration: 900, easing: 'cubic-bezier(.5,0,.75,0)' });
+  an(d, [{ opacity: 1 }, { opacity: 0 }], { duration: 380, delay: 560, easing: 'ease-in' });
+  [...START.children].forEach(e => an(e, [{ opacity: 1, transform: 'scale(1)', filter: 'blur(0px)' }, { opacity: 0, transform: 'scale(.92)', filter: 'blur(6px)' }], { duration: 520, easing: IN }));
+  an(land, [{ opacity: 0 }, { opacity: 1 }], { duration: 420, delay: 520, easing: 'ease-out' });
+  const settle = an(li, [{ transform: 'scale(1.18)', filter: 'blur(12px) brightness(.7)' }, { transform: 'scale(1)', filter: 'blur(0px) brightness(1)' }], { duration: 980, delay: 520, easing: OUT });
+  document.body.classList.add('diving'); DIVEA = A;
+  const done = () => { d.remove(); land.remove(); A.forEach(x => { try { x.cancel(); } catch (e) { /* gone */ } }); DIVEA = []; diving = false; document.body.classList.remove('diving'); };
+  if (story) { go(); settle.finished.then(() => { document.body.classList.remove('diving'); d.remove(); const f = land.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 360, easing: 'ease-out', fill: 'forwards' }); A.push(f); f.finished.then(done, done); }, done); }
+  else settle.finished.then(go, go); }
+/* back from the map by the browser's Back: a page kept whole in its memory comes back with the dive still over it */
+addEventListener('pageshow', e => { if (!e.persisted) return; DIVEA.forEach(a => a.cancel()); DIVEA = []; ['sdive', 'sland'].forEach(x => { const d = $(x); if (d) d.remove(); }); diving = false; document.body.classList.remove('diving'); });
+
+/* SJ-17 (Elias, 7 Dec: “The text on the initial screen should also come in with an aesthetically pleasing and elegant manner”): on the first
+   fill only, about two seconds. The kicker fades and rises; the heading's words rise out of a mask, 55 ms apart; the intro comes in line by
+   line (its words grouped by their line, 80 ms a line, then unwrapped back to plain text); then the collapsibles, the title line, the two
+   boxes, their texts and the foot. Any press, key or scroll finishes it at once; reduced motion shows it whole. Opacity and transform
+   only; the words stay in the page for a screen reader throughout. */
+let arrived = false, ARR = [];
+const finishArrival = () => { const a = ARR; ARR = []; a.forEach(x => { try { x.finish(); } catch (e) { /* gone */ } }); };
+function arrive() {
+  if (arrived) return; arrived = true; if (ST.rm || !START.animate) return;
+  const EO = 'cubic-bezier(.2,.8,.2,1)', q = s => START.querySelector(s), qa = s => [...START.querySelectorAll(s)];
+  const add = (el, kf, delay, dur) => { if (!el) return null; const an = el.animate(kf, { duration: dur, delay, easing: EO, fill: 'backwards' }); ARR.push(an); return an; };
+  const up = (px, sc) => [{ opacity: 0, transform: `translateY(${px}px)${sc ? ` scale(${sc})` : ''}` }, { opacity: 1, transform: 'none' }];
+  const wrap = (el, cls) => { const t = el.textContent; el.innerHTML = t.split(/(\s+)/).map(w => /^\s*$/.test(w) ? w : cls === 'am' ? `<span class="am"><span>${esc(w)}</span></span>` : `<span class="aw">${esc(w)}</span>`).join(''); return t; };
+  const back = (el, t, ans) => Promise.all(ans.map(x => x.finished)).then(() => { el.textContent = t; }, () => { el.textContent = t; });
+  add(q('.skick'), up(6), 0, 420);
+  const h = q('#start h1'); if (h) { const t = wrap(h, 'am'); back(h, t, [...h.querySelectorAll('.am > span')].map((w, i) => add(w, [{ transform: 'translateY(105%)' }, { transform: 'none' }], 120 + i * 55, 640))); }
+  const it = q('.sintro'); if (it) { const t = wrap(it, 'aw'); let top = null, line = -1;
+    back(it, t, [...it.querySelectorAll('.aw')].map(w => { if (w.offsetTop !== top) { top = w.offsetTop; line++; } return add(w, up(8), 420 + line * 80, 520); })); }
+  qa('.swin .smore').forEach((e, i) => add(e, up(6), 820 + i * 90, 460));
+  add(q('.stitle'), up(6), 1000, 460);
+  qa('.sway .sport').forEach((e, i) => add(e, up(16, .985), 1120 + i * 100, 680));
+  qa('.sway .sdx').forEach((e, i) => add(e, up(6), 1380 + i * 100, 460));
+  qa('#start > .srow, #start > .sfoot, #start > .sbuilt, #start > .sback, #start > .slinks, #start > .srights').forEach((e, i) => add(e, up(4), 1620 + i * 40, 440));
+  let done = false; const stop = () => { if (done) return; done = true; ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(k => removeEventListener(k, stop, true)); START.removeEventListener('scroll', stop, true);
+    finishArrival(); const sc = q('.sscroll'); if (sc) sc.dispatchEvent(new Event('scroll')); };   /* the scroll room's fade, measured on the settled text */
+  ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(k => addEventListener(k, stop, { capture: true, passive: true })); START.addEventListener('scroll', stop, { capture: true, passive: true });
+  Promise.all(ARR.map(x => x.finished)).then(stop, stop); }
 /* SJ-10c: what the story counts, once per visit each, only on the site and only if the counter's script loaded (the page works without
    it): which way in was taken, reaching the score, reaching the end, and the plea's two buttons. One event name, story, one property, step.
    SJ-11: start-sub became start-thesis (the button now opens the preliminary thesis); plea-share added (the plea window's Share, no platform recorded) */
@@ -2948,7 +3027,8 @@ const HIT = (() => {
   const name = e => { const t = String(e.getAttribute('aria-label') || e.textContent || e.id || e.tagName).replace(/\s+/g, ' ').trim(); return `${e.id ? '#' + e.id : e.tagName.toLowerCase()} “${t.slice(0, 26)}”`; };
   /* the scroll room a control sits in, if any, and whether it is scrolled out of it */
   const room = e => { for (let x = e.parentElement; x && x !== document.body; x = x.parentElement) { const s = getComputedStyle(x); if (/(auto|scroll)/.test(s.overflowY + s.overflowX) && (x.scrollHeight > x.clientHeight + 1 || x.scrollWidth > x.clientWidth + 1)) return x; } return null; };
-  const clipped = e => { if (!(e instanceof HTMLElement) || !e.clientWidth) return false; const s = getComputedStyle(e); if (s.display === 'inline') return false; return e.scrollWidth > e.clientWidth + 1 && (s.overflowX !== 'visible' || s.textOverflow === 'ellipsis' || e.scrollWidth > e.clientWidth + 3); };
+  const clipped = e => { if (!(e instanceof HTMLElement) || !e.clientWidth || !e.textContent.trim()) return false;   /* SJ-17: a box with no text (a preview's picture, clipped on purpose as it zooms) has no text to cut */
+    const s = getComputedStyle(e); if (s.display === 'inline') return false; return e.scrollWidth > e.clientWidth + 1 && (s.overflowX !== 'visible' || s.textOverflow === 'ellipsis' || e.scrollWidth > e.clientWidth + 3); };
   function run(where) { const W = innerWidth, H = innerHeight, out = [], ctl = [];
     const turn = vis(document.getElementById('turn'));   /* a phone on its side: only the request to turn it stands */
     document.querySelectorAll(turn ? '#turn' : ROOTS).forEach(r => { if (!vis(r)) return; r.querySelectorAll(CTRL).forEach(c => { if (!vis(c) || ctl.includes(c) || c.closest('#tags') || c.getAttribute('aria-hidden') === 'true' || getComputedStyle(c).pointerEvents === 'none' || c.closest('details:not([open]) > :not(summary)')) return;   /* a switched-off control (Back on the first scene) and the inside of a closed collapsible are not controls on screen */ if (c.tagName === 'DFN' && !c.closest('#line, .smore, .ev, #pop')) return; ctl.push(c); }); if (r.matches(CTRL) && vis(r) && !ctl.includes(r)) ctl.push(r); });

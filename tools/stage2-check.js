@@ -51,9 +51,10 @@ const ok = (name, cond, extra) => { if (!cond) fails++; console.log((cond ? 'PAS
 
   /* ---------- 2. the tour (first-visit welcome, 18 Nov: six stops from the welcome card (19 Nov: the stop for the first card is gone); tools/welcome-check.js has the rest) ---------- */
   p = await page('', { 'isx-tour': null, 'isx-tips-sim': null, 'isx-enter': 'off' }, { wait: 1200 });
-  ok('tour: a first visit opens on the welcome card over the bare map', await p.evaluate(() => !!document.querySelector('#isx-wl') && document.getElementById('isx-root').classList.contains('wl-stage') && !ISX.tour.on));
-  await p.click('#isx-wl .wl-go'); await p.waitForTimeout(400);
-  ok('tour: “Show me around” starts it at 1 of 6, focus on the tip, which is not modal', await p.evaluate(() => ISX.tour.on && /1 of 6/.test(document.querySelector('#isx-wltip .wl-n').textContent) && document.getElementById('isx-wltip').contains(document.activeElement) && document.getElementById('isx-wltip').getAttribute('aria-modal') === 'false'));
+  /* SJ-17 (Elias, 7 Dec): no welcome card; the first visit goes straight into the tour */
+  await p.waitForFunction(() => ISX.tour.on, null, { timeout: 30000 }).catch(() => {}); await p.waitForTimeout(400);
+  ok('tour: a first visit goes straight into the tour, over the bare map, with no card', await p.evaluate(() => !document.querySelector('#isx-wl') && document.getElementById('isx-root').classList.contains('wl-stage') && ISX.tour.on));
+  ok('tour: it starts at 1 of 6, focus on the tip, which is not modal', await p.evaluate(() => ISX.tour.on && /1 of 6/.test(document.querySelector('#isx-wltip .wl-n').textContent) && document.getElementById('isx-wltip').contains(document.activeElement) && document.getElementById('isx-wltip').getAttribute('aria-modal') === 'false'));
   ok('tour: stop 1 marks the card', await p.evaluate(() => document.getElementById('isx-cmd').classList.contains('wl-on')));
   const seen = [];
   for (let i = 0; i < 5; i++) { seen.push(await p.evaluate(() => document.querySelector('#isx-wltip h3').textContent)); await p.click('#isx-wltip [data-wt="next"]'); await p.waitForTimeout(250); }

@@ -119,12 +119,12 @@ const url = hash => base.replace(/#.*$/, '') + hash;
     await close(p);
 
     /* 6: first visits (an empty store) */
-    p = await open('', false, false);
+    p = await open('#circuit', false, false);   /* SJ-17: the plain address sends a first visitor to the story (SJ-10); #circuit is the Circuit's front door */
     await p.waitForFunction(() => window.ISX && ISX.booted, null, { timeout: 60000 });
     const wl = await p.evaluate(() => document.getElementById('isx-root').classList.contains('wl-stage'));
-    await p.mouse.click(Math.round(w / 2), Math.round(h / 2));   /* a press during the fly-in goes straight to the welcome */
-    const w1 = await p.waitForFunction(() => !!document.querySelector('#isx-wl'), null, { timeout: 30000 }).then(() => true).catch(() => false);
-    ok(`6 · ${tag}: a first visit to the bare page gets the welcome`, wl && w1, { stage: wl, welcome: w1 });
+    await p.mouse.click(Math.round(w / 2), Math.round(h / 2));   /* a press during the fly-in goes straight to the tour (SJ-17: no welcome card) */
+    const w1 = await p.waitForFunction(() => ISX.tour && ISX.tour.on && !document.querySelector('#isx-wl'), null, { timeout: 30000 }).then(() => true).catch(() => false);
+    ok(`6 · ${tag}: a first visit to the bare page goes straight into the tour`, wl && w1, { stage: wl, tour: w1 });
     await close(p);
     p = await open('#profit', false, false);
     await p.waitForFunction(() => window.ISX && ISX.booted, null, { timeout: 60000 });

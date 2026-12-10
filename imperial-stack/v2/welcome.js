@@ -14,7 +14,12 @@
    tips are bottom sheets and a tap outside does nothing. Under reduced motion nothing fades or rises. With storage blocked the welcome
    shows every time and the checkbox simply closes it.
    Seam: ISX.welcome { state, at, start(stop), skip(), welcome(), stops, copy() }; ISX.tour (the old tour's seam) runs this tour.
-   Bus event: welcome { act, at }. */
+   Bus event: welcome { act, at }.
+   SJ-17 (Elias, 7 Dec: “I think you shouldn't even ask whether they want to be showed around … the ‘show me around’ should just start
+   right away, since there is a ‘skip the tour’ button anyway”; the card also offered the story again to visitors who had just left it):
+   the welcome card is gone. A first visit goes from the fly-in straight into the tour; its first stop carries the thesis and its
+   footnote as a lead line, so the thesis is shown without a screen to answer. The card's “Take the story” door and its second line
+   went with it. “Skip the tour” (or Esc) leaves, and counts as the tour taken, so it does not come back. */
 (function () {
   'use strict';
   var X = window.ISX; if (!X) return;
@@ -43,18 +48,12 @@
     h: 'This is how America finances its imperial stack – and how the imperial stack keeps the dollar afloat.',
     l: 'Follow the money on one globe: from the rents US platforms collect abroad, through the chips and the factories, back into US shares and bonds.',
     go: 'Show me around', skip: 'Skip to the map', off: 'Don’t show this again',
-    fn: 'Work in progress: small mistakes and bugs may still be there, but the general thesis holds.',
-    /* SJ-10 (drafts): the door to the story (imperial-stack/story/), and what it says once the story has been finished in this browser */
-    st: 'Take the story', stS: 'The same loop, told as a story by Max Moat, the man who collects the rent. About 20 minutes.', stA: 'Take the story again', stD: 'You finished it as {title}.'
+    fn: 'Work in progress: small mistakes and bugs may still be there, but the general thesis holds.'
   };
-  /* SJ-10 (T12 P5): the story's hand-over key, written at its end: { title, view, finished, earned, of } */
-  function storyDone() { try { var v = JSON.parse(localStorage.getItem('imperial-stack:story') || 'null'); return v && v.finished && v.title ? v : null; } catch (e) { return null; } }
-  function storyDoor() { var d = storyDone();
-    return '<a class="wl-story" href="/imperial-stack/story/" data-wl-story><span class="wl-st">' + esc(d ? WL.stA : WL.st) + ' <span aria-hidden="true">→</span></span><small>' + esc(d ? WL.stD.replace('{title}', d.title) : WL.stS) + '</small></a>'; }
   function stops() {
     var co = U.COARSE, gl = !root.classList.contains('no-gl'), ph = sheet(), PS = !!(X.phone && X.phone.on && X.view === 'map'), mis = [].some.call(root.querySelectorAll('[data-mis]'), shown);
     return [
-      { at: ['#isx-cmd'], side: 'right', h: 'Follow the money, one step at a time.', p: 'This card tells the story; the bar below is the route. Press <em>Next</em>' + (co ? '' : ', or →,') + ' to move the money one step. Ten steps, five acts.' },
+      { at: ['#isx-cmd'], side: 'right', th: true, h: 'Follow the money, one step at a time.', p: 'This card tells the story; the bar below is the route. Press <em>Next</em>' + (co ? '' : ', or →,') + ' to move the money one step. Ten steps, five acts.' },
       { at: PS ? ['#isx-globe'] : ['#isx-legbox', '#isx-zoom', '#isx-globe'], side: PS ? 'bottom' : 'left', h: 'The globe is live.', p: (gl ? (co ? 'Swipe to turn it, tap a country for its figures.' : 'Drag to turn it, click a country for its figures.') : (co ? 'Tap a country for its figures.' : 'Click a country for its figures.')) + ' Each colour is a flow; the thicker the arc, the more money it carries.' },
       { at: PS ? ['#isx-trays'] : ['#isx-resbar', '#isx-vchip'], side: PS ? 'left' : 'right', h: 'The machine’s vital signs.', p: 'Six dated figures that move with the markets: Big Tech spending, the US deficit, who buys US shares and bonds. ' + (PS ? 'They sit under <em>Layers</em>, in <em>Figures</em>. Select one for the source.' : 'Select one for the source.' + (ph ? ' Swipe for more.' : '')) },
       { at: PS ? ['#isx-ph-pickb'] : ['.hud-top .seg'], side: 'bottom', h: 'Six views of the same machine.', p: 'The Circuit shows the money moving; Machinery shows how Washington manages it; The order shows what it pays and to whom; Arm and Network show how it is enforced and who stands behind it. Crisis is coming.' },
@@ -100,24 +99,12 @@
   var offBox = function () { return '<label class="wl-off"><input type="checkbox" data-wl-off' + (key() === 'off' ? ' checked' : '') + '> <span>' + esc(WL.off) + '</span></label>'; };
 
   /* ---------- the welcome card ---------- */
+  /* SJ-17: no card to answer; the tour starts at once (from the bare map, which the first visit is already on) */
   function welcome() {
-    if (card || X.view !== 'map') return false;
-    if (!stage.on()) stage();
+    if (X.view !== 'map' || state === 'tour') return false;
     if (X.tray && X.tray.close) X.tray.close();
-    state = 'welcome'; back = null;
-    card = document.createElement('div'); card.className = 'wl-card'; card.id = 'isx-wl'; card.tabIndex = -1;
-    card.setAttribute('role', 'dialog'); card.setAttribute('aria-modal', 'false'); card.setAttribute('aria-labelledby', 'isx-wl-h'); card.setAttribute('aria-describedby', 'isx-wl-l');
-    card.innerHTML = '<p class="wl-k"><i class="dia" aria-hidden="true"></i><span>' + esc(WL.k) + '</span><span aria-hidden="true">·</span><span>' + WL.n + ' <em>of 05</em></span></p>'
-      + '<h2 id="isx-wl-h">' + esc(WL.h) + '<span class="wl-ast" aria-hidden="true">*</span></h2><i class="wl-rule" aria-hidden="true"></i><p class="wl-l" id="isx-wl-l">' + esc(WL.l) + '</p>'
-      + storyDoor()
-      + '<div class="wl-acts"><button type="button" class="wl-go" data-wl="go">' + esc(WL.go) + ' <span aria-hidden="true">→</span></button><button type="button" class="wl-skip" data-wl="skip">' + esc(WL.skip) + '</button></div>'
-      + '<p class="wl-fn"><b aria-hidden="true">*</b>' + esc(WL.fn) + '</p>'
-      + offBox();
-    frame.appendChild(card); placeCard();
-    card.addEventListener('click', function (e) { var b = e.target.closest('[data-wl]'); if (!b) return; if (b.dataset.wl === 'go') { closeCard(); start(1, true); } else leaveAll(); });
-    card.focus({ preventScroll: true });
     X.emit('welcome', { act: 'open', at: 0 });
-    return true;
+    return start(1, stage.on());
   }
   function placeCard() {   /* on the globe's own centre (a bottom sheet on phones: CSS) */
     if (!card || sheet()) { if (card) card.style.left = card.style.top = ''; return; }
@@ -140,7 +127,7 @@
   function buildTip() {
     tip = document.createElement('div'); tip.className = 'wl-tip coach6'; tip.id = 'isx-wltip'; tip.tabIndex = -1; tip.hidden = true;
     tip.setAttribute('role', 'dialog'); tip.setAttribute('aria-modal', 'false'); tip.setAttribute('aria-labelledby', 'isx-wltip-h');
-    tip.innerHTML = '<span class="wl-pt" aria-hidden="true"></span><div class="ck"><span>The tour</span></div><h3 id="isx-wltip-h"></h3><p></p><div class="wl-x"></div>'
+    tip.innerHTML = '<span class="wl-pt" aria-hidden="true"></span><div class="ck"><span>The tour</span></div><div class="wl-thx"></div><h3 id="isx-wltip-h"></h3><p></p><div class="wl-x"></div>'
       + '<div class="cfoot"><span class="wl-n"></span><div class="cacts"><button type="button" class="cq" data-wt="skip">Skip the tour</button><button type="button" class="cq" data-wt="back">Back</button><button type="button" class="cgo" data-wt="next"></button></div></div>'
       + '<div class="wl-live" aria-live="polite"></div>';
     frame.appendChild(tip);
@@ -180,13 +167,15 @@
   }
   function render(focus) {
     var T = stops(), S = T[at]; if (!tip || !S) return;
-    tip.querySelector('h3').textContent = S.h; tip.querySelector('p').innerHTML = S.p;
+    tip.querySelector('h3').textContent = S.h; tip.querySelector('h3 + p').innerHTML = S.p;
     tip.querySelector('.wl-n').textContent = (at + 1) + ' of ' + T.length;
-    tip.querySelector('.wl-x').innerHTML = S.last ? offBox() : '';
+    tip.classList.toggle('wl-th1', !!S.th);
+    tip.querySelector('.wl-thx').innerHTML = S.th ? '<p class="wl-th">' + esc(WL.h) + '<span class="wl-ast" aria-hidden="true">*</span></p>' : '';
+    tip.querySelector('.wl-x').innerHTML = S.last ? offBox() : S.th ? '<p class="wl-fn"><b aria-hidden="true">*</b>' + esc(WL.fn) + '</p>' : '';
     tip.querySelector('[data-wt="next"]').innerHTML = S.last ? 'Start the loop <span aria-hidden="true">→</span>' : 'Next <span aria-hidden="true">→</span>';
     tip.querySelector('[data-wt="back"]').hidden = at === 0;
     tip.querySelector('[data-wt="skip"]').hidden = !!S.last;
-    tip.querySelector('.wl-live').textContent = S.h + ' ' + tip.querySelector('p').textContent;
+    tip.querySelector('.wl-live').textContent = (S.th ? WL.h + ' ' : '') + S.h + ' ' + tip.querySelector('h3 + p').textContent;
     root.querySelectorAll('.wl-on').forEach(function (e) { e.classList.remove('wl-on'); });
     var tgt = target(S); live = tgt;
     if (tgt && tgt.id !== 'isx-globe') tgt.classList.add('wl-on');

@@ -200,7 +200,7 @@ const SEEN = { 'isx-open-circuit': '1', 'isx-open-sim': '1' };
       a.effect.getKeyframes().forEach(k => Object.keys(k).forEach(n => { if (!['offset', 'easing', 'composite', 'computedOffset'].includes(n) && !P.includes(n)) bad.add(n); })); }); return [...bad]; }, PROPS);
     /* first-visit welcome (18 Nov): the Circuit's opening is the welcome's fly-in now, so it plays on a visit that will show the welcome
        (isx-intro unset; the old switch isx-tour 'off' counts as the tour taken) */
-    let p = await page('', { ls: { 'isx-simtour': 'off', 'isx-insights': 'off' }, wait: 0 });
+    let p = await page('#circuit', { ls: { 'isx-simtour': 'off', 'isx-insights': 'off' }, wait: 0 });   /* SJ-17: the plain address sends a first visitor to the story (SJ-10); #circuit is the Circuit's front door */
     const t0 = Date.now();
     let r = await p.evaluate(() => ({ on: ISX.opening.on, opc: document.getElementById('isx-root').classList.contains('op-c'), inst: ['.resbar', '.cmd6', '.tabs-bottom'].map(s => +getComputedStyle(document.querySelector('#isx-frame ' + s)).opacity), head: +getComputedStyle(document.querySelector('#isx-frame .hud-top')).opacity, loops: ISXP.loops() }));
     ok('a first visit without a link opens on the Circuit’s opening; the header stays, the instruments wait', r.on === 'circuit' && r.opc && r.inst.every(v => v === 0) && r.head === 1, r);
@@ -216,12 +216,12 @@ const SEEN = { 'isx-open-circuit': '1', 'isx-open-sim': '1' };
     await p.waitForFunction(() => !ISX.opening.on, null, { timeout: 30000 }); const took = (Date.now() - t0) / 1000;
     ok('it runs about 5 s (its 6.6 s clock starts 1.6 s in, where the title used to give way)', took > 4.0 && took < 8.0, took);   /* the page booted a moment before the clock here started; headless frames are slow */
     await p.waitForTimeout(1600);
-    r = await p.evaluate(() => ({ left: document.querySelectorAll('.op-ttl, .op-svg, .op-dark, .op-gl, .op-skip').length, cls: document.getElementById('isx-root').className, inst: ['.resbar', '.cmd6', '.tabs-bottom', '.legbox2'].map(s => +getComputedStyle(document.querySelector('#isx-frame ' + s)).opacity), seen: localStorage.getItem('isx-open-circuit'), first: !!document.querySelector('#isx-insight.in.first'), wl: !!document.querySelector('#isx-wl'), quiet: document.getElementById('isx-root').classList.contains('isx-quiet'), scale: getComputedStyle(document.querySelector('.globebox')).scale + getComputedStyle(document.querySelector('.globebox')).transform }));
+    r = await p.evaluate(() => ({ left: document.querySelectorAll('.op-ttl, .op-svg, .op-dark, .op-gl, .op-skip').length, cls: document.getElementById('isx-root').className, inst: ['.resbar', '.cmd6', '.tabs-bottom', '.legbox2'].map(s => +getComputedStyle(document.querySelector('#isx-frame ' + s)).opacity), seen: localStorage.getItem('isx-open-circuit'), first: !!document.querySelector('#isx-insight.in.first'), wl: !document.querySelector('#isx-wl') && ISX.tour.on && ISX.welcome.at === 1, rb: +getComputedStyle(document.querySelector('#isx-frame .resbar')).opacity, quiet: document.getElementById('isx-root').classList.contains('isx-quiet'), scale: getComputedStyle(document.querySelector('.globebox')).scale + getComputedStyle(document.querySelector('.globebox')).transform }));
     ok('after it: nothing of it is left, and it is stored (isx-open-circuit)', r.left === 0 && !/\bop-/.test(r.cls) && r.seen === '1' && r.scale === 'nonenone', r);
-    ok('the welcome card follows it; the instruments and the first line wait for the tour', r.wl && /\bwl-stage\b/.test(r.cls) && r.inst.every(v => v === 0) && !r.first && !r.quiet, r);
-    await p.evaluate(() => document.querySelector('#isx-wl [data-wl="skip"]').click()); await p.waitForFunction(() => !document.querySelector('#isx-frame .wl-fade'), null, { timeout: 8000 }).catch(() => {}); await p.waitForTimeout(300);
+    ok('the tour follows it at stop 1 (SJ-17: no card); the figures and the first line wait for their stops', r.wl && /\bwl-stage\b/.test(r.cls) && r.rb === 0 && !r.first && !r.quiet, r);
+    await p.evaluate(() => document.querySelector('#isx-wltip [data-wt="skip"]').click()); await p.waitForFunction(() => !document.querySelector('#isx-frame .wl-fade'), null, { timeout: 8000 }).catch(() => {}); await p.waitForTimeout(300);
     r = await p.evaluate(() => ({ inst: ['.resbar', '.cmd6', '.tabs-bottom', '.legbox2'].map(s => +getComputedStyle(document.querySelector('#isx-frame ' + s)).opacity), first: !!document.querySelector('#isx-insight.in.first'), quiet: document.getElementById('isx-root').classList.contains('isx-quiet') }));
-    ok('“Skip to the map”: the instruments are in, no first card (gone 19 Nov), nothing hidden again', r.inst.every(v => v === 1) && !r.first && !r.quiet, r);
+    ok('“Skip the tour”: the instruments are in, no first card (gone 19 Nov), nothing hidden again', r.inst.every(v => v === 1) && !r.first && !r.quiet, r);
     /* machinery entry round (19 Nov 2026): the Simulator's opening animated the old in-page entry card and went with it; the tab's
        entry screen (v2/enter.js) is its start. Checked on purpose: the first entry into the tab plays no opening */
     await p.evaluate(() => document.getElementById('isx-v-fin').click()); await p.waitForTimeout(400);
@@ -229,7 +229,7 @@ const SEEN = { 'isx-open-circuit': '1', 'isx-open-sim': '1' };
     ok('the first entry into the Simulator plays no opening of its own and shows no old entry card', !r.on && !r.card, r);
     await done(p);
     /* when they do not play */
-    p = await page('', { ls: { 'isx-enter': 'off', 'isx-insights': 'off', 'isx-simtour': 'off' }, wait: 600 }); await p.keyboard.press('Escape'); const ts = Date.now(); await p.waitForFunction(() => !ISX.opening.on, null, { timeout: 5000 }).catch(() => {});
+    p = await page('#circuit', { ls: { 'isx-enter': 'off', 'isx-insights': 'off', 'isx-simtour': 'off' }, wait: 600 }); await p.keyboard.press('Escape'); const ts = Date.now(); await p.waitForFunction(() => !ISX.opening.on, null, { timeout: 5000 }).catch(() => {});
     ok('any key skips: the rest resolves in about a quarter of a second', Date.now() - ts < 900 && !(await p.evaluate(() => ISX.opening.on)), Date.now() - ts);
     await p.goto('about:blank'); await p.goto(base, { waitUntil: 'load' }); await p.waitForFunction(() => window.ISX && ISX.booted);
     r = await p.evaluate(() => ({ on: ISX.opening.on, opc: document.getElementById('isx-root').classList.contains('op-c') })); ok('a second visit before the tour is taken: it plays again, with the welcome', r.on === 'circuit' && r.opc, r);
@@ -243,15 +243,15 @@ const SEEN = { 'isx-open-circuit': '1', 'isx-open-sim': '1' };
     await done(p);
     p = await page('#simulator', { ls: { 'isx-simtour': 'off' }, wait: 300 }); ok('a link straight to the Simulator: no opening', !(await p.evaluate(() => ISX.opening.on)));
     await done(p);
-    p = await page('', { rm: true, ls: { 'isx-insights': 'off' }, wait: 300 });
+    p = await page('#circuit', { rm: true, ls: { 'isx-insights': 'off' }, wait: 300 });
     r = await p.evaluate(() => ({ on: ISX.opening.on, opc: document.getElementById('isx-root').classList.contains('op-c') })); await p.evaluate(() => document.getElementById('isx-v-fin').click());
     ok('reduced motion: the Circuit’s does not play; the page is simply there', !r.on && !r.opc && !(await p.evaluate(() => ISX.opening.on)), r);
     await done(p);
-    p = await page('', { ls: { 'isx-tips-sim': 'off', 'isx-tour': 'off', 'isx-insights': 'off' }, wait: 300 });
+    p = await page('#circuit', { ls: { 'isx-tips-sim': 'off', 'isx-tour': 'off', 'isx-insights': 'off' }, wait: 300 });
     r = await p.evaluate(() => ({ on: ISX.opening.on, opc: document.getElementById('isx-root').classList.contains('op-c') })); await p.evaluate(() => document.getElementById('isx-v-fin').click());
     ok('the check scripts’ switch (isx-tips-sim off) keeps it away', !r.on && !r.opc && !(await p.evaluate(() => ISX.opening.on)), r);
     await done(p);
-    p = await page('', { w: 390, h: 844, touch: true, ls: { 'isx-simtour': 'off', 'isx-insights': 'off' }, wait: 1200 });
+    p = await page('#circuit', { w: 390, h: 844, touch: true, ls: { 'isx-simtour': 'off', 'isx-insights': 'off' }, wait: 1200 });
     r = await p.evaluate(() => ({ on: ISX.opening.on, ttl: document.querySelectorAll('.op-ttl, .op-skip').length, page: document.documentElement.scrollWidth - innerWidth }));
     ok('phone: the Circuit’s opening plays, no title, no sideways scroll', r.on === 'circuit' && !r.ttl && r.page <= 0, r);
     await done(p);
