@@ -552,7 +552,7 @@
     /* ---------- OR-B1 step 3: the camera's fly-in. On each chapter the picture and its light come in from a tilt and a little zoom and ease
        out to rest in 1.5 s (as the Circuit's flights do). It ends exactly at rest, so names and cards that the page places over the picture
        line up again. Transform only (the compositor's work); none under reduced motion or Pause motion. FLY is its one strength constant. */
-    const FLY = 1;   /* 1 as mocked (11° of tilt, 10 % zoom, 14 px rise); .5 half; 0 none */
+    const FLY = X.orrLightK && typeof X.orrLightK.FLY === 'number' ? X.orrLightK.FLY : 1;   /* 1 as mocked (11° of tilt, 10 % zoom, 14 px rise); .5 half; 0 none. Set in v2/orrlight.js */
     let flyRaf = 0;
     function flyIn() {
       cancelAnimationFrame(flyRaf); const els = [svg].concat(LT && LT.canvases ? LT.canvases : []);

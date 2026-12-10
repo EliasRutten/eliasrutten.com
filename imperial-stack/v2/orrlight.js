@@ -7,17 +7,22 @@
    · China as a second light whose glow grows with its share (faint in 1995, a second centre by 2026);
    · every body shaded as a lit sphere from its own light (an SVG circle over it, the dark side at SHADE), the far half of each ring dimmer;
    · step 2: the 2008 double shockwave and the silicon curtain's sweep (event('wave'), event('sweep'));
-   · step 3: dust drifting in the ring plane and pointer parallax on the stars and the dust (DUST, PARALLAX below).
+   · step 3: dust drifting in the ring plane, moving a little with the pointer (DUST, PARALLAX below).
    Nothing here moves a body, a name or a figure; it only lights what orrery.js has placed. Reduced motion: the light stands still and
    no event plays; the shading stays (it is not motion). */
 (function () {
   const X = window.ISX; if (!X) return;
-  /* the strengths, one constant each, so that each can be halved */
-  const SHADE = .75;      /* how dark the shadow side of a sphere goes (0 to 1) */
-  const BLOOM = 1;        /* the suns' glow */
-  const DUST = 1;         /* the dust in the ring plane: 1 as mocked, .5 half, 0 none */
-  const PARALLAX = 1;     /* the pointer's parallax on the stars and the dust: 1 as mocked, .5 half, 0 none */
-  X.orrLightK = { SHADE, BLOOM, DUST, PARALLAX };
+  /* the strengths, one constant each, so that each can be halved. For a measurement on a real GPU each can be set for one browser without
+     a build: localStorage 'isx-orl' = JSON, e.g. {"DUST":0,"PARALLAX":0,"MASK":0,"OFF":1} (OFF: no light layer at all, as live) */
+  const OV = (() => { try { return JSON.parse(localStorage.getItem('isx-orl') || '{}') || {}; } catch (e) { return {}; } })(), K = (k, d) => (typeof OV[k] === 'number' ? OV[k] : d);
+  const SHADE = K('SHADE', .75);      /* how dark the shadow side of a sphere goes (0 to 1) */
+  const BLOOM = K('BLOOM', 1);        /* the suns' glow */
+  const DUST = K('DUST', 1);          /* the dust in the ring plane: 1 as mocked, .5 half, 0 none */
+  const PARALLAX = K('PARALLAX', 1);  /* the pointer's parallax on the dust and the light: 1 as mocked, .5 half, 0 none */
+  const MASK = K('MASK', 1);
+  const LRES = K('LRES', .5);         /* the light's canvas: pixels per CSS pixel (it is all soft gradients) */          /* the rings' far half dimmer (a mask on the rings) */
+  const FLY = K('FLY', 1);            /* the camera's fly-in on each chapter (stage8.js reads it): 1 as mocked, .5 half, 0 none */
+  X.orrLightK = { SHADE, BLOOM, DUST, PARALLAX, MASK, FLY };
   const NS = 'http://www.w3.org/2000/svg';
   const sv = (tag, a) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); return e; };
   const num = (e, a) => (e ? +e.getAttribute(a) || 0 : 0);
@@ -33,6 +38,7 @@
   if (X.on) X.on('view', sync);
 
   X.orrLight = function (C) {
+    if (OV.OFF) return null;
     const { stage, svg, defs, Vw, wrap } = C, st = C.st;
     const cv = document.createElement('canvas'); if (!cv.getContext) return null;
     const g = cv.getContext('2d'); if (!g) return null;
@@ -51,7 +57,7 @@
     /* the rings: their far half (the top) dimmer than their near half; a mask on the group keeps every ring's own colour and its lit state.
        A phone's picture stands upright (one system above the other), so there the rings are left as they are */
     const gRings = svg.querySelector('.orr-rings'), rings = [...svg.querySelectorAll('.orr-rings ellipse.rg')];
-    if (gRings && !(C.L && C.L.ph)) {
+    if (MASK && gRings && !(C.L && C.L.ph)) {
       const gid = 'orl-fg' + C.gid, mid = 'orl-fm' + C.gid;
       const lg = sv('linearGradient', { id: gid, x1: 0, y1: 0, x2: 0, y2: 1 }); [[0, .32], [.45, .58], [.62, 1], [1, 1]].forEach(([o, op]) => lg.append(sv('stop', { offset: o, 'stop-color': '#fff', 'stop-opacity': op })));
       const mk = sv('mask', { id: mid, maskContentUnits: 'objectBoundingBox', x: '-5%', y: '-10%', width: '110%', height: '120%' }); mk.append(sv('rect', { x: -.05, y: -.1, width: 1.1, height: 1.2, fill: 'url(#' + gid + ')' }));
@@ -60,14 +66,13 @@
     /* a shade circle over every body; it never takes a press */
     C.list.forEach(q => { if (q.core || !q.c2) return; const s = sv('circle', { class: 'orl-sh', r: 3 }); s.setAttribute('aria-hidden', 'true'); q.c2.after(s); q.__sh = s; });
     const sunU = svg.querySelector('.orr-sun.u .co'), sunC = svg.querySelector('.orr-sun.c .co'), sunCg = svg.querySelector('.orr-sun.c');
-    const stars = svg.querySelector('.orr-stars');
     /* dust: drifting in the ring plane of each system (step 3) */
     const dust = []; let sd = 11; const rnd = () => { sd = (sd * 16807) % 2147483647; return sd / 2147483647; };
     const ND = Math.round(220 * DUST); for (let i = 0; i < ND; i++) dust.push({ t: .14 + Math.pow(rnd(), .8) * 1.06, a: rnd() * Math.PI * 2, w: .012 + rnd() * .02, s: .6 + rnd() * 1.1, sys: rnd() < .5 ? 0 : 1 });
     const par = { x: 0, y: 0, tx: 0, ty: 0 };
     const onMove = e => { const r = stage.getBoundingClientRect(); par.tx = (e.clientX - r.left) / r.width * 2 - 1; par.ty = (e.clientY - r.top) / r.height * 2 - 1; };
     if (PARALLAX > 0) stage.addEventListener('pointermove', onMove, { passive: true });
-    let wave = null, sweep = null, key = '', lastNow = 0, gone = false, size = '';
+    let wave = null, sweep = null, key = '', lastNow = 0, gone = false, size = '', fxN = 0;
 
     function geom() {
       const k = Vw.k, P = (x, y) => [Vw.x + x * k, Vw.y + y * k];
@@ -114,7 +119,7 @@
       fxOn = true; gf.clearRect(0, 0, w, h);
       const { U, Cn, A, B, P } = Gm;
       if (dustOn) {
-        const dt = Math.min(.05, (now - lastNow) / 1000 || 1 / 60); gf.save(); gf.translate(par.x * 9 * PARALLAX, par.y * 6 * PARALLAX);
+        const dt = Math.min(.05, (now - lastNow) / 1000 || 1 / 60); gf.save(); gf.translate(par.x * 14 * PARALLAX, par.y * 9 * PARALLAX);
         dust.forEach(d => { d.a += d.w * dt * 6; const G = d.sys && B ? B : A; if (!G) return; const c = d.sys && B ? Cn : U, x = c[0] + G.rx * d.t * Math.cos(d.a), y = c[1] + G.ry * d.t * Math.sin(d.a), near = Math.sin(d.a) > 0;
           gf.fillStyle = d.sys && B ? `rgba(170,235,240,${near ? .5 : .2})` : `rgba(255,226,170,${near ? .5 : .18})`; gf.fillRect(x, y, d.s, d.s); });
         gf.restore();
@@ -138,18 +143,21 @@
       if (gone) return; if (!wrap.isConnected) { destroy(); return; }
       if (document.hidden || (X.view && X.view !== 'profit' && !C.full)) { lastNow = now; return; }
       const rm = reduce();
-      /* the parallax on the stars (step 3) */
-      if (PARALLAX > 0 && !rm && !X.orrPaused) { par.x += (par.tx - par.x) * .06; par.y += (par.ty - par.y) * .06; if (stars && (Math.abs(par.x - (stars.__px || 0)) > .002 || Math.abs(par.y - (stars.__py || 0)) > .002)) { stars.__px = par.x; stars.__py = par.y; stars.style.transform = `translate(${(par.x * 16 * PARALLAX).toFixed(2)}px, ${(par.y * 11 * PARALLAX).toFixed(2)}px)`; } }
-      else if (stars && stars.style.transform) { stars.style.transform = ''; stars.__px = stars.__py = 0; }
-      const w = svg.clientWidth || C.W, h = svg.clientHeight || C.H, dpr = Math.min(2, devicePixelRatio || 1), sz = w + 'x' + h + '@' + dpr;
-      if (sz !== size) { size = sz; fit(cv, w, h, dpr); fit(fx, w, h, dpr); key = ''; }
+      /* the pointer's parallax (step 3): on the dust only, which is drawn on its own canvas. Moving the SVG's stars made the browser paint the
+         whole picture again on every frame (in this sandbox 25 ms a frame became 100 ms), so the stars stay where they are */
+      if (PARALLAX > 0 && !rm && !X.orrPaused) { par.x += (par.tx - par.x) * .06; par.y += (par.ty - par.y) * .06; }
+      /* the light is soft (gradients only), so its canvas is drawn at half the CSS pixels and scaled up; the dust's at one pixel a CSS pixel.
+         Both cost the same on every screen, whatever its pixel ratio (measured: the full-resolution light made a chapter change 70 % slower here) */
+      const w = svg.clientWidth || C.W, h = svg.clientHeight || C.H, dpr = LRES, dpf = Math.min(1, devicePixelRatio || 1), sz = w + 'x' + h;
+      if (sz !== size) { size = sz; fit(cv, w, h, dpr); fit(fx, w, h, dpf); key = ''; }
       const Gm = geom();
       const k2 = [Vw.k, Vw.x, Vw.y, Gm.U, Gm.rU, Gm.Cn, Gm.rC, Gm.oC.toFixed(2), Gm.A && [Gm.A.rx, Gm.A.ry], Gm.B && [Gm.B.c, Gm.B.rx], st.yf].join('|');
       if (k2 !== key) { key = k2; g.setTransform(dpr, 0, 0, dpr, 0, 0); drawLight(Gm, w, h); shade(); }
-      gf.setTransform(dpr, 0, 0, dpr, 0, 0); drawFx(Gm, w, h, now); lastNow = now;
+      /* the dust drifts slowly: drawn every third frame (20 a second) unless an event is running */
+      fxN = (fxN + 1) % 3; if (fxN === 0 || wave || sweep || !fxOn) { gf.setTransform(dpf, 0, 0, dpf, 0, 0); drawFx(Gm, w, h, now); lastNow = now; }
     }
     function event(kind) { if (reduce() || X.orrMotion === false) return; const t0 = performance.now(); if (kind === 'wave') wave = { t0: t0 + 150 }; if (kind === 'sweep') sweep = { t0: t0 + 200 }; }
-    function destroy() { if (gone) return; gone = true; layers.delete(api); stage.removeEventListener('pointermove', onMove); cv.remove(); fx.remove(); made.forEach(e => e.remove()); if (gRings) gRings.removeAttribute('mask'); C.list.forEach(q => { if (q.__sh) { q.__sh.remove(); q.__sh = null; } if (q.g) delete q.g.dataset.orlz; }); if (stars) stars.style.transform = ''; }
+    function destroy() { if (gone) return; gone = true; layers.delete(api); stage.removeEventListener('pointermove', onMove); cv.remove(); fx.remove(); made.forEach(e => e.remove()); if (gRings) gRings.removeAttribute('mask'); C.list.forEach(q => { if (q.__sh) { q.__sh.remove(); q.__sh = null; } if (q.g) delete q.g.dataset.orlz; }); }
     const api = { frame, event, destroy, canvases: [cv, fx] }; layers.add(api); sync(); start();
     return api;
   };
