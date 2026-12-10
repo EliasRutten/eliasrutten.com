@@ -37,8 +37,13 @@
   X.orrStage = function (C) {
     const { h, el, OD, st, L, Vw, Sx, Sy, W, H, full, ph, compact, wrap, stage, svg, gV, gT, isoB, at, f1, bn, clamp, lerp, reduce, R, STEPS, maxY } = C;
     const F = OD.flows, ORD = OD.order, EVS = OD.events, OWN = ORD.own, LW = ORD.lists.waico;
-    const wide = !compact && W >= 1180 && H >= 740, land = compact && !ph;   /* land: a phone held sideways */
-    wrap.classList.add('stg', wide ? 'wide' : land ? 'land' : ph ? 'port' : 'mid'); if (full) wrap.classList.add('fs');
+    /* OR-B1 (10 Dec 2026, direction B of OR-D1): on a laptop's page the picture is the page. It is laid out on the whole stage, the narrator floats
+       at the lower left in the family of Max's box in the story, the chapters and the timeline are one slim bar, and the light (v2/orrlight.js) lies
+       under the picture. A wide stage is laid out the same way (its right column is gone; the key, the card and the door float at the right).
+       Full screen and phones keep their layouts, with the light and the narrator's new box. */
+    const B1 = !compact && !full;
+    const wide = !B1 && !compact && W >= 1180 && H >= 740, land = compact && !ph;   /* land: a phone held sideways */
+    wrap.classList.add('stg', wide ? 'wide' : land ? 'land' : ph ? 'port' : 'mid'); if (full) wrap.classList.add('fs'); if (B1) wrap.classList.add('b1');
     const yix = y => clamp(Math.round(y) - 1995, 0, 31), val = (a, y) => a ? a[yix(y)] : null;
     const bnI = v => '$' + Math.round(Math.abs(v)).toLocaleString('en-US') + 'bn', bn1 = v => '$' + (Math.abs(v) / 1000).toFixed(1) + 'bn';   /* bn1: from US$ million */
     const pc1 = v => v.toFixed(1) + '%';
@@ -207,7 +212,10 @@
     stage.append(hud, C.info, side, fnote, tcard, dock); if (compact) (ph ? stage : hud).append(fc1);
     /* a wide stage's right column: the key (or the card of the body picked), then the door; they share the column and never overlap */
     const col = wide ? h('div', 'orr-col') : null;
-    if (col) { stage.append(col); if (C.keyP) col.append(C.keyP); col.append(C.info, side); } else if (ph) dock.append(side); else C.slider.append(side);
+    if (col) { stage.append(col); if (C.keyP) col.append(C.keyP); col.append(C.info, side); } else if (ph) dock.append(side); else if (B1) stage.append(side); else C.slider.append(side);
+    /* OR-B1: the narrator's head is its kicker; Read, Continue, Back and Next are its foot; the chapter chips join the timeline in the slim bar */
+    let navB = null;
+    if (B1) { navB = h('div', 'orr-nav'); navB.append(nx, h('span', 'sp'), cont, bk, fw); nar.textContent = ''; nar.append(kick, nb, navB); C.slider.insertBefore(chs, C.track); chs.textContent = ''; chs.append(chl, cnt); }
 
     /* ---------- the key on the picture ---------- */
     function fillKey(box) {
@@ -255,6 +263,7 @@
       stage.style.setProperty('--hudtop', ht + 'px');
       const dh = Math.round(dock.getBoundingClientRect().height) + (ph ? 4 : 10);
       stage.style.setProperty('--dock', dh + 'px');
+      if (B1) return boxB1(sr, top, ht, dh);
       /* a wide stage has its columns; elsewhere the picture starts under the tab's title line (a phone upright: under its row of buttons) */
       const rcb = !full && !wide && (!compact || land) && C.rc ? Math.round(C.rc.getBoundingClientRect().bottom - sr.top) + 4 : 0;   /* a middle-sized stage: the picture and the rim's words start under the row of buttons */
       const mid = !wide && !land && !ph, ox = wide ? COL : mid ? MIDL : land ? LANDL : 0, oxr = wide ? COL : 0, oy = full ? (ph ? 100 : compact ? 44 : 58) : wide ? top + 4 : ph ? 46 : Math.max(top, ht, rcb) + 2, hl = Math.max(120, H - oy - dh - (compact ? (ph ? 20 : 4) : mid ? 36 : 22));   /* a large stage keeps a strip under the picture for the footnote of a starred line */
@@ -262,6 +271,32 @@
       const m = 'linear-gradient(to right, transparent ' + Math.max(0, ox - 26) + 'px, #000 ' + (ox + 6) + 'px, #000 ' + (W - oxr - 6) + 'px, transparent ' + Math.min(W, W - oxr + 26) + 'px), linear-gradient(to bottom, transparent ' + Math.max(0, oy - 12) + 'px, #000 ' + (oy + 4) + 'px, #000 ' + (oy + hl) + 'px, transparent ' + (oy + hl + 22) + 'px)';
       boxMask = m; maskOn = null; maskSync();
       return { ox, oy, wp: W - ox - oxr, hl, dock: dh, top };
+    }
+
+    /* OR-B1: the picture on the whole stage. It starts right of the counters and under the row of buttons, and runs to the right edge; its height is
+       what keeps the rim and its words clear of the narrator's corner and of the slim bar. The rings are as wide as the stage allows (orrery.js
+       layout(): .31 of the box's width for the outer ring), so the height only places them. The rim stays inside the picture on a laptop, so that
+       the institutions named on it can be read. */
+    const NARW = () => Math.round(clamp(W * .34, 372, 480));
+    function boxB1(sr, top, ht, dh) {
+      stage.style.setProperty('--narw', NARW() + 'px');
+      const R_ = e => { const r = e.getBoundingClientRect(); return { l: r.left - sr.left, t: r.top - sr.top, r: r.right - sr.left, b: r.bottom - sr.top, w: r.width, h: r.height }; };
+      const hb = R_(hud), nb_ = R_(nar), rcb = C.rc ? Math.round(C.rc.getBoundingClientRect().bottom - sr.top) : top;
+      const ox = Math.round(Math.max(MIDL - 6, hb.r + 6)), oxr = 16, oy = Math.max(top, ht - 24, rcb) + 6, wp = W - ox - oxr;
+      const barT = H - dh + 10, narT = nb_.h > 20 ? nb_.t : barT - 160, narR = nb_.h > 20 ? nb_.r : 16 + NARW();
+      /* the rim's size for a given height, as orrery.js lays the rings out (tilt .4 unless the visitor tilted) */
+      const tilt = clamp(L.tilt || .4, .2, .7), cx = ox + wp / 2;
+      const rim = hl => { const fit = Math.min(1, (hl / 2 - 16) / (.31 * wp * tilt)), rx = .31 * wp * fit, ry = rx * tilt; return [Math.min(wp / 2 - 6, rx * 1.2 + wp * .095 + 16) + 8, ry + 16 + 18]; };   /* + the room of its words */
+      let hl = barT - 12 - oy;
+      for (let k = 0; k < 3; k++) {
+        const [a, b] = rim(hl), dx = (cx - narR) / a;
+        const cyN = dx < 1 ? narT - 8 - b * Math.sqrt(Math.max(0, 1 - dx * dx)) : 1e9, cyB = barT - 8 - b, cy = Math.min(oy + hl / 2, cyN, cyB);
+        hl = Math.max(160, Math.round(2 * (cy - oy)));
+      }
+      stage.style.setProperty('--boxw', wp + 'px'); stage.style.setProperty('--boxc', (ox + wp / 2) + 'px');
+      const m = 'linear-gradient(to right, transparent ' + Math.max(0, ox - 26) + 'px, #000 ' + (ox + 6) + 'px, #000 ' + (W - oxr - 6) + 'px, transparent ' + Math.min(W, W - oxr + 26) + 'px), linear-gradient(to bottom, transparent ' + Math.max(0, oy - 12) + 'px, #000 ' + (oy + 4) + 'px, #000 ' + (oy + hl) + 'px, transparent ' + (oy + hl + 22) + 'px)';
+      boxMask = m; maskOn = null; maskSync();
+      return { ox, oy, wp, hl, dock: dh, top };
     }
 
     /* ---------- the rim: the WTO order, named on the picture ---------- */
@@ -530,7 +565,7 @@
     fw.addEventListener('click', ev => { if (st.ch < NCH - 1) { ev.stopPropagation(); go(st.ch + 1, 'user'); } else filmStop(); });
     const keyNav = ev => { if (ev.target.closest('input, .orr-fsel, .orr-svg')) return; const d = ev.key === 'ArrowRight' ? 1 : ev.key === 'ArrowLeft' ? -1 : ev.key === 'Home' ? -99 : ev.key === 'End' ? 99 : 0; if (!d || ev.ctrlKey || ev.metaKey || ev.altKey) return; const from = st.chT != null && performance.now() - st.chAt < 1500 ? st.chT : st.ch, j = clamp(from + d, 0, NCH - 1);   /* Home and End: the first and the last chapter */
       if (j === from) { if (ev.target.closest('.orr-chs')) { ev.preventDefault(); ev.stopPropagation(); } return; }   /* at the ends the row keeps the key: it never leaves the station from under the visitor's focus */
-      ev.preventDefault(); go(j, 'user'); if (ev.target.closest('.orr-chs')) (ev.target.closest('.orr-nx') || chb[j]).focus({ preventScroll: true }); };
+      ev.preventDefault(); go(j, 'user'); if (ev.target.closest('.orr-chs, .orr-nav')) { const b = ev.target.closest('.orr-nx'); (b && !b.hidden ? b : chb[j]).focus({ preventScroll: true }); } };
     dock.addEventListener('keydown', keyNav);
 
     /* ---------- OR9: the runner. It tells one chapter beat by beat (a visitor's pick), or the whole film (Play): the introduction, eight chapters, the two steps ---------- */
@@ -710,7 +745,11 @@
       if (st.poolLab) out.push(st.poolLab); if (st.whyLab) out.push(st.whyLab); if (st.curtLab) out.push(st.curtLab); if (st.rimLabs) st.rimLabs.forEach(r => out.push(r));
     }
 
-    function draw(g) { chSync(); maskSync(); drawRim(g); drawFx(g); if (cue) cueAt(); if (askTag) tagAt(); }
+    /* OR-B1: the light under the picture (v2/orrlight.js), one swappable layer; started on the first drawing and stopped when the stage goes */
+    let LT = null;
+    const lightLoop = now => { if (!LT) return; if (!wrap.isConnected) { LT.destroy(); LT = null; return; } LT.frame(now); requestAnimationFrame(lightLoop); };
+    function draw(g) { chSync(); maskSync(); drawRim(g); drawFx(g); if (cue) cueAt(); if (askTag) tagAt();
+      if (!LT && X.orrLight && !draw.tried) { draw.tried = true; LT = X.orrLight(C); if (LT) requestAnimationFrame(lightLoop); } }
     function onSel(q) { wrap.classList.toggle('has-sel', !!q); if (q && !C.info.contains(ix)) C.info.append(ix);
       clearTimeout(dwell); if (q && isAsked(q.id)) dwell = setTimeout(() => { if (st.sel === q.id && isAsked(q.id)) answer('hand'); }, 900); }   /* OR10: a mouse resting on the body asked for picks it */
     function onStep() { chSync(); navSync(); capKey = ''; C.render(st.yf); }   /* the picture is drawn again so that its layer, its starred line and its names are the step's (or the chapter's) own */
@@ -718,6 +757,6 @@
     return { box, draw, narr, obstacles, inc, half, playToggle, filmStop, go, chTitle: () => chTitle(st.ch < 0 ? idx() : st.ch), idx, onSel, onStep, fillKey, camTo, dock, chs, nar, hud, wide, land, CH, setLayer, card,
       IN, streamOn, nameMode, arcOk, opening, beats: () => ({ IN, CH: CH.map(c => ({ id: c.id, b: c.b })), asks: [IN].concat(CH).flatMap(c => c.b.filter(x => x.ask).map(x => ({ id: x.ask.id, kind: x.ask.kind, s: x.ask.s(), r: x.ask.r ? x.ask.r() : '', rh: x.ask.rh || 0 }))) }),
       where: () => ({ bt: st.bt, run: run ? { film: run.film, i: run.i, b: run.b, ph: run.ph, first: run.first } : null, intro: st.intro, fl: [...st.fl], ask: st.ask ? st.ask.id : null, say: st.say || '' }), skip: skipIntro, handY, yearDone, answer,
-      userView: () => { st.cam = 'user'; cancelAnimationFrame(camRaf); }, resetCam: () => { st.cam = CH[st.ch < 0 ? 0 : st.ch].cam; } };
+      light: () => LT, userView: () => { st.cam = 'user'; cancelAnimationFrame(camRaf); }, resetCam: () => { st.cam = CH[st.ch < 0 ? 0 : st.ch].cam; } };
   };
 })();

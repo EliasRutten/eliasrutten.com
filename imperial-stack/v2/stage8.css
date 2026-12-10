@@ -426,3 +426,68 @@
 @media (prefers-reduced-motion: reduce) { #isx-root .orr-svg .orr-cue.go { animation: none; } #isx-root .orr.stg .orr-svg :is(.orr-rings, .orr-bodies .ob:not(.ctr)) { transition: none; } }
 /* a phone held sideways: the story’s sentence may take up to three lines (the prologue's are longer than one line can hold; a cut sentence cannot be read) */
 #isx-root .orr.stg.land .orr-nar .nz .bt { white-space: normal; display: -webkit-box; -webkit-line-clamp: 3; font-size: 12px; -webkit-box-orient: vertical; overflow: hidden; text-overflow: clip; line-height: 1.3; }
+
+/* ---------- OR-B1 (10 Dec 2026): the order's immersion, direction B of OR-D1 (imperial-stack-work prototypes/or-d1/REVIEW-OR-D1.md) ----------
+   A laptop's page (.b1): the picture on the whole stage, the light under it (v2/orrlight.js), the narrator floating at the lower left in the
+   family of Max's box in the story (story/device.css and polish.css: the same radius, border, ground, rings of shadow and top light), the
+   chapters and the timeline one slim bar. Phones keep their layout and take the narrator's new box and the light. No blur anywhere (PERF-1). */
+#isx-root .orr.stg .orr-stage { --mx-r: 24px; --mx-line: rgba(61, 142, 255, .24); }
+#isx-root .orr.stg .orr-stage .orr-light { position: absolute; left: 0; top: 0; z-index: 0; pointer-events: none; }
+#isx-root .orr.stg .orr-stage > svg { position: relative; z-index: 1; }
+#isx-root .orr.stg.b1 .orr-stage { background: radial-gradient(ellipse 80% 70% at 52% 44%, #0b1626 0%, #060b13 55%, #03060a 100%); overflow: hidden; }
+/* the bodies: the shade circle never takes a press; the far side a little dimmer; behind the sun, nearly gone */
+#isx-root .orl-sh { pointer-events: none; }
+#isx-root .ob[data-orlz="f"] :is(.c, .c2, .orl-sh) { opacity: .78; }
+#isx-root .ob[data-orlz="b"] :is(.c, .c2, .orl-sh, .dm) { opacity: .12; }
+#isx-root .orr-sun.u .co { filter: drop-shadow(0 0 6px rgba(255, 220, 150, .9)); }
+
+/* the narrator's box, in Max's family */
+#isx-root .orr.stg:is(.b1, .port) .orr-nar { position: relative; border-radius: var(--mx-r); border: 1px solid var(--mx-line);
+  background: radial-gradient(120% 160% at 18% -10%, rgba(40, 86, 150, .22), transparent 55%), linear-gradient(180deg, rgba(13, 23, 37, .97), rgba(7, 12, 20, .98));
+  box-shadow: 0 0 0 5px rgba(5, 9, 15, .94), 0 0 0 6px rgba(61, 142, 255, .16), 0 0 46px -18px rgba(61, 142, 255, .5), 0 30px 70px rgba(0, 0, 0, .6), inset 0 1px 0 rgba(190, 224, 255, .08); }
+#isx-root .orr.stg:is(.b1, .port) .orr-nar::before { content: ""; position: absolute; left: 22px; right: var(--mx-r); top: -1px; height: 1px; background: linear-gradient(90deg, transparent, rgba(255, 181, 71, .8) 14%, rgba(255, 181, 71, .3) 62%, transparent); pointer-events: none; }
+#isx-root .orr.stg.opened:is(.b1, .port) .orr-nar { animation: orrnar .45s cubic-bezier(.2, .8, .2, 1) backwards; }
+@keyframes orrnar { from { opacity: 0; transform: translateY(26px); } }
+
+/* a laptop's page: the narrator at the lower left, compact */
+#isx-root .orr.stg.b1 .orr-dock { padding: 0 16px 8px; gap: 0; background: linear-gradient(to top, rgba(3, 6, 10, .92) 0%, rgba(3, 6, 10, .6) 60%, rgba(3, 6, 10, 0) 100%); }
+#isx-root .orr.stg.b1 .orr-nar { position: absolute; left: 16px; bottom: calc(100% + 10px); width: var(--narw, 440px); justify-self: auto; padding: 12px 16px 10px 18px; }
+#isx-root .orr.stg.b1 .orr-nar > .k.nk { display: block; margin: 0 0 4px; font: 10.5px/1.3 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: #ffb547; }
+#isx-root .orr.stg.b1 .orr-nar .nb { display: block; height: 104px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #2b3a49 transparent; }
+#isx-root .orr.stg.b1 .orr-nar .nb.more { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 22px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 22px), transparent); }
+#isx-root .orr.stg.b1 .orr-nar .nz { overflow: visible; }
+#isx-root .orr.stg.b1 .orr-nar .nt { margin: 0 0 4px; font-size: 16.5px; line-height: 1.15; }
+#isx-root .orr.stg.b1 .orr-nar .nz .bt { margin: 0; padding-right: 0 !important; max-width: none; font: 400 14.5px/1.45 var(--sans); color: #e3eaf1; }
+#isx-root .orr.stg.b1 .orr-nar .nn { margin-top: 8px; padding-top: 6px; border-top: 1px solid #1e3040; }
+#isx-root .orr.stg.b1 .orr-nar .nn .ne, #isx-root .orr.stg.b1 .orr-nar .nn .ni { padding-left: 0; border-left: 0; }
+#isx-root .orr.stg.b1 .orr-nar.open { z-index: 7; }
+#isx-root .orr.stg.b1 .orr-nar.open .nb { height: auto; max-height: calc(100vh - 320px); max-height: min(52vh, 440px); }
+#isx-root .orr.stg.b1 .orr-nav { display: flex; align-items: center; gap: 8px; margin-top: 8px; min-width: 0; }
+#isx-root .orr.stg.b1 .orr-nav .sp { flex: 1 1 0; min-width: 0; }
+#isx-root .orr.stg.b1 .orr-nav :is(.orr-nexp, .orr-cont) { position: static; flex: none; height: 30px; }
+#isx-root .orr.stg.b1 .orr-nav .orr-nx { flex: 0 1 auto; min-width: 0; min-height: 30px; margin: 0; padding: 0 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; background: rgba(8, 13, 19, .7); font-size: 12.5px; }
+#isx-root .orr.stg.b1 .orr-nav .orr-nx.fw { flex-shrink: 1; background: rgba(255, 181, 71, .16); border-color: rgba(255, 181, 71, .75); color: #ffd27a; box-shadow: 0 0 18px -6px rgba(255, 181, 71, .6); }
+#isx-root .orr.stg.b1 .orr-nav .orr-nx.fw:hover { background: rgba(255, 181, 71, .26); color: #fff; }
+#isx-root .orr.stg.b1 .orr-nav .orr-nx.bk { flex-shrink: 2; }
+#isx-root .orr.stg.b1 .orr-nav .orr-nx[hidden] { display: none; }
+#isx-root .orr.stg.b1 .orr-nav:has(.orr-cont:not([hidden])) .orr-nx.bk { display: none; }   /* while the film tells a chapter, Continue stands where Back was (Back is one key away: the left arrow) */
+/* the slim bar: Play, the chapters, the timeline */
+#isx-root .orr.stg.b1 .orr-sl { align-items: center; gap: 14px; padding: 0; }
+#isx-root .orr.stg.b1 .orr-sl .orr-chs { flex: 0 1 auto; min-width: 0; min-height: 0; margin: 0; padding: 0; border: 0; gap: 0; }
+#isx-root .orr.stg.b1 .orr-sl .orr-chs .chl { margin: 0; gap: 4px; }
+#isx-root .orr.stg.b1 .orr-sl .orr-chs .chl > span:nth-child(9) { margin-left: 4px; padding-left: 8px; }
+#isx-root .orr.stg.b1 .orr-sl .orr-chp { min-width: 26px; height: 26px; padding: 0 7px; }
+#isx-root .orr.stg.b1 .orr-sl .orr-cnt { display: none; }
+#isx-root .orr.stg.b1 .orr-tr { flex: 1 1 auto; min-width: 240px; }
+/* the counters: small tiles, as in the story */
+#isx-root .orr.stg.b1 .orr-hud .orr-c { padding: 6px 10px 7px; border-radius: 10px; background: rgba(9, 16, 25, .72); border: 1px solid rgba(255, 255, 255, .07); }
+#isx-root .orr.stg.b1 .orr-hud .orr-yr, #isx-root .orr.stg.port .orr-hud .orr-yr { text-shadow: 0 0 22px rgba(255, 210, 140, .35); }
+/* the right side: the key, the card of the body picked and the door float there, outside the rim */
+#isx-root .orr.stg.b1 .orr-stage > .orr-side { position: absolute; z-index: 3; right: 16px; bottom: calc(var(--dock) + 2px); width: 232px; }
+#isx-root .orr.stg.b1 .orr-side .orr-deep { padding: 7px 12px; }
+#isx-root .orr.stg.b1 .orr-side .orr-deep small { display: none; }
+#isx-root .orr.stg.b1 .orr-info { left: auto; right: 16px; bottom: calc(var(--dock) + 78px); width: 300px; max-height: calc(100% - var(--top) - var(--dock) - 140px); }
+#isx-root .orr.stg.b1.has-sel .orr-kin { display: none; }
+#isx-root .orr.stg.b1 .orr-fn { left: calc(var(--narw, 440px) + 34px); right: 264px; transform: none; width: auto; max-width: none; text-align: center; bottom: calc(var(--dock) - 4px); }
+/* the ring names on the glow: a dark halo under each, so they read on the light */
+#isx-root .orr.stg :is(.b1, .port) .orr-svg :is(.orr-rl, .orr-lt), #isx-root .orr.stg:is(.b1, .port) .orr-svg :is(.orr-rl, .orr-lt) { paint-order: stroke; stroke: rgba(3, 6, 10, .88); stroke-width: 3.5px; stroke-linejoin: round; }
