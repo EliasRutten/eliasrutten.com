@@ -2602,15 +2602,19 @@ function dive(k) {
   const d = document.createElement('div'); d.id = 'sdive'; d.setAttribute('aria-hidden', 'true');
   const im = document.createElement('img'); im.alt = ''; im.src = im0.currentSrc || im0.src; d.appendChild(im); document.body.appendChild(d);
   const pc = (v, of) => (100 * v / of).toFixed(3) + '%', ins = `inset(${pc(win.top, H)} ${pc(W - win.right, W)} ${pc(H - win.bottom, H)} ${pc(win.left, W)} round 16px)`;
-  const EZ = 'cubic-bezier(.7,0,.2,1)', T = 900;
-  const clip = d.animate([{ clipPath: ins }, { clipPath: 'inset(0% 0% 0% 0% round 0px)' }], { duration: T, easing: EZ, fill: 'forwards' });
-  const pic = im.animate([{ transform: `translate(${tx0}px,${ty0}px) scale(${z})` }, { transform: `translate(${-W * .015}px,${-H * .015}px) scale(1.03)`, offset: .78 }, { transform: 'translate(0px,0px) scale(1)' }], { duration: T, easing: EZ, fill: 'forwards' });
-  const kids = [...START.children].map(e => e.animate([{ opacity: 1, scale: '1' }, { opacity: 0, scale: '.97' }], { duration: 600, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'forwards' }));
-  document.body.classList.add('diving'); DIVEA = [clip, pic, ...kids];
+  const T = 1600;   /* one continuous plunge (Elias, 10 Dec: “as if you're briefly going into something deep and then landing somewhere”): the window opens over 1000 ms, the still pushes in past full size (the deepest point at about 930 ms, a vignette closing in), then eases back out and lands at 1600 ms; the crossfade starts at 1100 ms, before the landing has stopped, so nothing holds */
+  const clip = d.animate([{ clipPath: ins }, { clipPath: 'inset(0% 0% 0% 0% round 0px)' }], { duration: 1000, easing: 'cubic-bezier(.6,0,.2,1)', fill: 'forwards' });
+  const pic = im.animate([{ transform: `translate(${tx0}px,${ty0}px) scale(${z})`, easing: 'cubic-bezier(.55,0,.25,1)' }, { transform: `translate(${-W * .07}px,${-H * .07}px) scale(1.14)`, offset: .58, easing: 'cubic-bezier(.2,.7,.2,1)' }, { transform: 'translate(0px,0px) scale(1)' }], { duration: T, easing: 'linear', fill: 'forwards' });
+  const vg = document.createElement('i'); vg.className = 'svig'; d.appendChild(vg);
+  const vga = vg.animate([{ opacity: 0, easing: 'ease-in' }, { opacity: .7, offset: .55, easing: 'ease-out' }, { opacity: 0 }], { duration: T, fill: 'forwards' });
+  const kids = [...START.children].map(e => e.animate([{ opacity: 1, scale: '1' }, { opacity: 0, scale: '.96' }], { duration: 520, easing: 'cubic-bezier(.4,0,.6,1)', fill: 'forwards' }));
+  document.body.classList.add('diving'); DIVEA = [clip, pic, vga, ...kids];
   const done = () => { d.remove(); kids.forEach(a => a.cancel()); DIVEA = []; diving = false; document.body.classList.remove('diving'); };   /* the start screen is hidden by then; its pieces are whole again for a return to it */
+  const fade = d.animate([{ opacity: 1 }, { opacity: 0 }], { duration: story ? 500 : 0, delay: 1100, easing: 'ease-in-out', fill: 'forwards' }); DIVEA.push(fade);
   if (story) { go();
-    clip.finished.then(() => { document.body.classList.remove('diving'); const f = d.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 420, delay: 60, easing: 'ease-out', fill: 'forwards' }); DIVEA.push(f); f.finished.then(done, done); }, done); }
-  else clip.finished.then(go, go); }
+    const rev = document.body.animate([{ opacity: 1 }, { opacity: 1 }], { duration: 1, delay: 1100 }); DIVEA.push(rev);   /* the scene under is shown as the crossfade begins (same clock as the dive) */
+    rev.finished.then(() => document.body.classList.remove('diving'), () => {}); fade.finished.then(done, done); }
+  else pic.finished.then(go, go); }
 /* back from the map by the browser's Back: a page kept whole in its memory comes back with the dive still over it */
 addEventListener('pageshow', e => { if (!e.persisted) return; DIVEA.forEach(a => a.cancel()); DIVEA = []; const d = $('sdive'); if (d) d.remove(); diving = false; document.body.classList.remove('diving'); });
 
