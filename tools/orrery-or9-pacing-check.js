@@ -32,7 +32,7 @@ const SAMPLE = () => {
   const own = el => [...el.childNodes].filter(x => x.nodeType === 3).map(x => x.textContent).join('').replace(/\s+/g, ' ').trim();
   const items = [], ctl = [], seen = new Set();
   const kind = el => el.closest('.orr-tc, .orr-sc') || el.matches('.nt') || el.closest('.nk') ? 'title' : el.closest('.orr-yr, .orr-c, .orr-info, .orr-fcap, .orr-fc1, .orr-fsel, .orr-hud .ku, .orr-tkey, .orr-side, .orr-jump, .orr-kin, .orr-key') ? 'standing' : 'item';
-  root.querySelectorAll('*').forEach(el => { if (el.closest('svg')) return; const t = own(el); if (!t || !/[A-Za-z0-9]/.test(t) || !vis(el)) return; const ch = el.closest('.orr-ch');
+  root.querySelectorAll('*').forEach(el => { if (el.closest('svg') || el.closest('.orr-ar, .orr-ctr')) return;   /* OR-B1: the rising words are an aria-hidden copy of a sentence already counted */ const t = own(el); if (!t || !/[A-Za-z0-9]/.test(t) || !vis(el)) return; const ch = el.closest('.orr-ch');
     const key = ch ? 'chart:' + (ch.classList.contains('u') ? 'u' : 'c') : (el.className && typeof el.className === 'string' ? el.className.split(' ')[0] : el.tagName) + ':' + t.slice(0, 60);
     if (el.closest('button, a, input, [role=button], [role=radio]')) { ctl.push(key); return; } if (seen.has(key)) return; seen.add(key); items.push([key, kind(el)]); });
   root.querySelectorAll('svg text').forEach(el => { const t = el.textContent.replace(/\s+/g, ' ').trim(); if (!t || !vis(el)) return; const cls = el.getAttribute('class') || '', ch = el.closest('.orr-ch'); if (/\bfg\b/.test(cls) && !ch) return;

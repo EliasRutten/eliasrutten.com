@@ -43,7 +43,7 @@
        Full screen and phones keep their layouts, with the light and the narrator's new box. */
     const B1 = !compact && !full; let LT = null;   /* LT: the light layer (v2/orrlight.js), made on the first drawing */
     const wide = !B1 && !compact && W >= 1180 && H >= 740, land = compact && !ph;   /* land: a phone held sideways */
-    wrap.classList.add('stg', wide ? 'wide' : land ? 'land' : ph ? 'port' : 'mid'); if (full) wrap.classList.add('fs'); if (B1) wrap.classList.add('b1');
+    wrap.classList.add('stg', wide ? 'wide' : land ? 'land' : ph ? 'port' : 'mid'); if (full) wrap.classList.add('fs'); if (B1) wrap.classList.add('b1'); if (B1 && W >= 1180 && H >= 740) wrap.classList.add('tall');   /* tall: what was a wide stage keeps the flows' caption under the counters */
     const yix = y => clamp(Math.round(y) - 1995, 0, 31), val = (a, y) => a ? a[yix(y)] : null;
     const bnI = v => '$' + Math.round(Math.abs(v)).toLocaleString('en-US') + 'bn', bn1 = v => '$' + (Math.abs(v) / 1000).toFixed(1) + 'bn';   /* bn1: from US$ million */
     const pc1 = v => v.toFixed(1) + '%';
@@ -830,7 +830,12 @@
     /* OR-B1: the light under the picture (v2/orrlight.js), one swappable layer; started on the first drawing and stopped when the stage goes */
     function draw(g) { chSync(); maskSync(); drawRim(g); drawFx(g); if (cue) cueAt(); if (askTag) tagAt();
       if (!LT && X.orrLight && !draw.tried) { draw.tried = true; LT = X.orrLight(C); } }
-    function onSel(q) { wrap.classList.toggle('has-sel', !!q); if (q && !C.info.contains(ix)) C.info.append(ix);
+    /* OR-B1: on a laptop the card of the body picked floats at the right; where it would cover that very body (China in the prologue's close-up,
+       say), it moves to the left, over the counters, so the body stays in reach of the pointer */
+    function cardSide(q) { if (!B1) return; C.info.classList.remove('lft'); if (!q || !q.c) return;
+      const b = q.c.getBoundingClientRect(), r = C.info.getBoundingClientRect(), pad = 14;
+      if (r.width && b.right + pad > r.left && b.left - pad < r.right && b.bottom + pad > r.top && b.top - pad < r.bottom) C.info.classList.add('lft'); }
+    function onSel(q) { wrap.classList.toggle('has-sel', !!q); if (q && !C.info.contains(ix)) C.info.append(ix); cardSide(q); requestAnimationFrame(() => cardSide(q));
       clearTimeout(dwell); if (q && isAsked(q.id)) dwell = setTimeout(() => { if (st.sel === q.id && isAsked(q.id)) answer('hand'); }, 900); }   /* OR10: a mouse resting on the body asked for picks it */
     function onStep() { chSync(); navSync(); capKey = ''; C.render(st.yf); }   /* the picture is drawn again so that its layer, its starred line and its names are the step's (or the chapter's) own */
     wrap.dataset.layer = st.layer;

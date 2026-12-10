@@ -508,3 +508,7 @@
 #isx-root .orr.stg .orr-svg .pls { stroke: #fff4da; animation-duration: 2.4s; }
 #isx-root .orr.stg.run .orr-svg .pls { opacity: .62; }
 @media (prefers-reduced-motion: reduce) { #isx-root .orr-tc .orr-tcl { display: none; } }
+/* OR-B1: the card moves to the left where at the right it would cover the body it is about (stage8.js cardSide) */
+#isx-root .orr.stg.b1 .orr-info.lft { right: auto; left: 16px; top: calc(var(--hudtop) + 6px); bottom: auto; z-index: 6; }
+/* OR-B1: a stage that was wide (1180 × 740 and up) keeps the flows' caption under the counters, as it had it */
+#isx-root .orr.stg.b1.tall .orr-fcap { display: block; margin: 0; font-size: 11.5px; line-height: 1.4; }
