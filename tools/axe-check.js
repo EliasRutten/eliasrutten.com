@@ -44,13 +44,13 @@ const base = process.argv[2] || 'http://127.0.0.1:8731/imperial-stack/';
   /* first-visit welcome (18 Nov 2026): the welcome card, each of the tour's seven stops at desktop and phone width, and the deep link's offer
      (the old four-stop tour is gone). The key and the switches that keep it away are cleared for these states. */
   const wlFresh = { ...seen, 'isx-tips-sim': null, 'isx-tour': null, 'isx-intro': null, 'isx-enter': 'off' };
-  const wlUp = async p => { await p.waitForFunction(() => !!document.querySelector('#isx-wl') && !ISX.opening.on, null, { timeout: 20000 }).catch(() => {}); await p.waitForTimeout(900); };
+  const wlUp = async p => { await p.waitForFunction(() => ISX.tour.on && !ISX.opening.on, null, { timeout: 20000 }).catch(() => {}); await p.waitForTimeout(900); };   /* SJ-17: no card; the first visit's tour at stop 1, with the thesis */
   const wlStop = n => async p => { await p.evaluate(k => ISX.welcome.start(k), n); await p.waitForTimeout(900); };
-  await run('welcome: the card', '', wlFresh, 1440, 900, wlUp);
+  await run('welcome: the first visit (tour, stop 1, with the thesis)', '', wlFresh, 1440, 900, wlUp);
   for (let n = 1; n <= 7; n++) await run('welcome: tour, stop ' + n, '#circuit', wlFresh, 1440, 900, wlStop(n));
   await run('welcome: the deep link’s offer', '#circuit/04', wlFresh, 1440, 900, async p => { await p.waitForSelector('#isx-wlban', { timeout: 5000 }).catch(() => {}); });
   await run('phone: Firms tray open', '#circuit/04', seen, 390, 844, click('#isx-tp-firms'));
-  await run('phone: welcome, the card', '', wlFresh, 390, 844, wlUp);
+  await run('phone: welcome, the first visit (tour, stop 1)', '', wlFresh, 390, 844, wlUp);
   for (let n = 1; n <= 7; n++) await run('phone: welcome, tour, stop ' + n, '#circuit', wlFresh, 390, 844, wlStop(n));
   await run('phone: welcome, the deep link’s offer', '#profit', wlFresh, 390, 844, async p => { await p.waitForSelector('#isx-wlban', { timeout: 5000 }).catch(() => {}); });
   await run('simulator, guide: opening card', '#simulator', sim(-1), 1440, 900);
