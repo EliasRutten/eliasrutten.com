@@ -49,8 +49,8 @@ const LATER = [[4, s => s.items.some(([k]) => /^mk\.orr-a(l|hd):/.test(k)), 'Chi
   const b = await chromium.launch(); const errs = [];
   const ctx = async (w, h, { cold = false, rm = false } = {}) => {
     const touch = w < 700 || h < 500, c = await b.newContext({ viewport: { width: w, height: h }, hasTouch: touch, isMobile: touch, deviceScaleFactor: 1, reducedMotion: rm ? 'reduce' : 'no-preference' });
-    if (!cold) await c.addInitScript(() => { ['isx-tips-globe', 'isx-tour', 'isx-tips-sim', 'isx-first', 'isx-insights', 'isx-simtour'].forEach(k => localStorage.setItem(k, 'off')); localStorage.setItem('isx-intro-off', '1'); localStorage.setItem('isx-stack', 'open'); localStorage.setItem('isx-orint', '1'); });
-    else await c.addInitScript(() => { localStorage.setItem('isx-orint', '1'); });   /* OR-B5: a cold visit still meets the entry screen and the prologue; the OR-B4 introduction card has its own check (prototypes/or-b5/scripts/card.js) */
+    if (!cold) await c.addInitScript(() => { ['isx-tips-globe', 'isx-tour', 'isx-tips-sim', 'isx-first', 'isx-insights', 'isx-simtour'].forEach(k => localStorage.setItem(k, 'off')); localStorage.setItem('isx-intro-off', '1'); localStorage.setItem('isx-stack', 'open'); try { localStorage.setItem('isx-orint', '1'); } catch (e) { /* an opaque frame */ } });
+    else await c.addInitScript(() => { try { localStorage.setItem('isx-orint', '1'); } catch (e) { /* an opaque frame */ } });   /* OR-B5: a cold visit still meets the entry screen and the prologue; the OR-B4 introduction card has its own check (prototypes/or-b5/scripts/card.js) */
     const p = await c.newPage(); p._c = c;
     p.on('pageerror', e => errs.push('PAGE ' + String(e).slice(0, 200))); p.on('console', m => { if (m.type() === 'error' && !/favicon/i.test(m.text())) errs.push('CON ' + m.text().slice(0, 200)); });
     await p.goto(base + '#profit/order', { waitUntil: 'load', timeout: 90000 });
@@ -195,7 +195,7 @@ const LATER = [[4, s => s.items.some(([k]) => /^mk\.orr-a(l|hd):/.test(k)), 'Chi
     await q.waitForFunction(() => { const w = ISX.profit.orrery.cur.SG.where(); return w.bt && w.bt.ch === -1 && w.bt.b === 1; }, null, { timeout: 20000, polling: 100 });
     await q.keyboard.press('Escape'); await q.waitForTimeout(900);
     const sk = await q.evaluate(() => ({ w: ISX.profit.orrery.cur.SG.where(), bt: document.querySelector('.orr-nar .bt').textContent, k: ISX.profit.orrery.cur.view.k, skip: !!document.querySelector('.orr-skip') }));
-    ok('F · Esc (or “Skip the prologue”) at any beat lands on chapter 1 told to its end, the camera back on the whole picture', !sk.w.intro && !sk.w.run && sk.w.bt && sk.w.bt.ch === 0 && /In 1995 the world economy/.test(sk.bt) && Math.abs(sk.k - 1) < .02 && !sk.skip, sk);
+    ok('F · Esc (or “Skip the prologue”) at any beat lands on chapter 1 told to its end (OR-B3: its last page, a sentence a page), the camera back on the whole picture', !sk.w.intro && !sk.w.run && sk.w.bt && sk.w.bt.ch === 0 && /rim of the picture, from the IMF in 1944 to the WTO in 1995/.test(sk.bt) && Math.abs(sk.k - 1) < .02 && !sk.skip, sk);
     await q.evaluate(() => document.querySelector('.orr-chp[data-ch="2"]').click());
     let asked = false; for (let i = 0; i < 70; i++) { const w = await W(q); if (w.ask) { asked = true; break; } if (!w.run) break; await q.waitForTimeout(300); }
     ok('F · chapter 3 picked by its chip is told without asking', !asked, asked);
