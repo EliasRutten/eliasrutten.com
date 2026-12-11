@@ -47,6 +47,9 @@
     const B1 = !compact; let LT = null;   /* LT: the light layer (v2/orrlight.js), made on the first drawing */
     const wide = !B1 && !compact && W >= 1180 && H >= 740, land = compact && !ph;   /* land: a phone held sideways */
     wrap.classList.add('stg', wide ? 'wide' : land ? 'land' : ph ? 'port' : 'mid'); if (full) wrap.classList.add('fs'); if (B1) wrap.classList.add('b1'); if (B1 && W >= 1180 && H >= 740) wrap.classList.add('tall');   /* tall: what was a wide stage keeps the flows' caption under the counters */
+    /* OR-B4 (11 Dec 2026): on a laptop's page and in full screen the narrator stands centred at the foot of the picture, wider, and the rim
+       is laid out above it (boxB1). Tried beside it: the narrator kept at the left with larger words, a stronger plate and a pointer; not kept. */
+    const NV = 'a'; if (B1) wrap.classList.add('nc');
     const yix = y => clamp(Math.round(y) - 1995, 0, 31), val = (a, y) => a ? a[yix(y)] : null;
     const bnI = v => '$' + Math.round(Math.abs(v)).toLocaleString('en-US') + 'bn', bn1 = v => '$' + (Math.abs(v) / 1000).toFixed(1) + 'bn';   /* bn1: from US$ million */
     const pc1 = v => v.toFixed(1) + '%';
@@ -281,23 +284,26 @@
        what keeps the rim and its words clear of the narrator's corner and of the slim bar. The rings are as wide as the stage allows (orrery.js
        layout(): .31 of the box's width for the outer ring), so the height only places them. The rim stays inside the picture on a laptop, so that
        the institutions named on it can be read. */
-    const NARW = () => Math.round(clamp(W * .34, 380, 480));
+    const NARW = () => NV === 'a' ? Math.round(clamp(W * .44, 520, 620)) : Math.round(clamp(W * .34, 380, 480));   /* OR-B4: 'a' is wider */
     function boxB1(sr, top, ht, dh) {
-      stage.style.setProperty('--narw', NARW() + 'px');
+      const nw = NARW(); stage.style.setProperty('--narw', nw + 'px');
+      const nl = NV === 'a' ? Math.round(clamp(W / 2 - nw / 2, 16, W - 264 - nw)) : 16; if (NV === 'a') stage.style.setProperty('--narl', nl + 'px');   /* OR-B4: centred on the stage, and always clear of the door at the right (232 px and its margins) */
       const R_ = e => { const r = e.getBoundingClientRect(); return { l: r.left - sr.left, t: r.top - sr.top, r: r.right - sr.left, b: r.bottom - sr.top, w: r.width, h: r.height }; };
       const hb0 = R_(hud), barT0 = H - dh + 10; nar.style.maxHeight = Math.max(124, Math.round(barT0 - 10 - (hb0.b + 10))) + 'px';   /* the narrator ends under the counters */
       const hb = hb0, nb_ = R_(nar), rcE = C.rc || (full && stage.querySelector('.orr-tb')), rcb = rcE ? Math.round(rcE.getBoundingClientRect().bottom - sr.top) : top;   /* OR-B2: in full screen its toolbar stands where the page's row of buttons does */
       const ox = Math.round(Math.max(MIDL - 6, hb.r + 6)), oxr = 16, oy = Math.max(top, ht - 24, rcb) + 6, wp = W - ox - oxr;
-      const barT = H - dh + 10, narT = nb_.h > 20 ? nb_.t : barT - 160, narR = nb_.h > 20 ? nb_.r : 16 + NARW();
+      const barT = H - dh + 10, narT = nb_.h > 20 ? nb_.t : barT - 160, narR = nb_.h > 20 ? nb_.r : nl + nw, narL = nb_.h > 20 ? nb_.l : nl;   /* OR-B4: before the narrator is laid out (full screen opening), where it will stand */
       /* the rim's size for a given height, as orrery.js lays the rings out (tilt .4 unless the visitor tilted) */
       const tilt = clamp(L.tilt || .4, .2, .7), cx = ox + wp / 2;
-      const rim = hl => { const fit = Math.min(1, (hl / 2 - 16) / (.31 * wp * tilt)), rx = .31 * wp * fit, ry = rx * tilt; return [Math.min(wp / 2 - 6, rx * 1.2 + wp * .095 + 16) + 8, ry + 16 + 18]; };   /* + the room of its words */
-      let hl = barT - 12 - oy;
-      for (let k = 0; k < 3; k++) {
-        const [a, b] = rim(hl), dx = (cx - narR) / a;
-        const cyN = dx < 1 ? narT - 8 - b * Math.sqrt(Math.max(0, 1 - dx * dx)) : 1e9, cyB = barT - 8 - b, cy = Math.min(oy + hl / 2, cyN, cyB);
-        hl = Math.max(160, Math.round(2 * (cy - oy)));
-      }
+      const tiltAt = hl => clamp((hl / 2 - (hl < 250 ? 28 : Math.min(W, H) < 560 ? 22 : 38)) / (.31 * wp), .32, .66);   /* OR-B4: as orrery.js tilts a stage's rings for its box (tilt0), not the last layout's tilt: full screen's tall box has rounder rings than .4 */
+      const rim = hl => { const tilt = tiltAt(hl), fit = Math.min(1, (hl / 2 - 16) / (.31 * wp * tilt)), rx = .31 * wp * fit, ry = rx * tilt; return [Math.min(wp / 2 - 6, rx * 1.2 + wp * .095 + 16) + 8, ry + 16 + 18]; };   /* + the room of its words */
+      /* OR-B4: the tallest picture whose rim (and its words) ends above the narrator and the bar, found by halving (three rounds of the
+         old fixed-point step undershot when the narrator stands right under the rim's centre) */
+      const fits = hl => { const [a, b] = rim(hl), dx = (cx < narL ? narL - cx : cx > narR ? cx - narR : 0) / a;   /* how far the rim's centre stands from the narrator, on either side (0: under it) */
+        const cyN = dx < 1 ? Math.min(narT, NV === 'a' ? barT - 10 - 146 : 1e9) - 8 - (NV === 'a' ? 30 : 0) - b * Math.sqrt(Math.max(0, 1 - dx * dx)) : 1e9,   /* OR-B4: 'a' keeps a two-line box's height and a margin for the rim's lower words and for the flows' push (orrery.js widens the rim by f · v) */ cyB = barT - 8 - b; return oy + hl / 2 <= Math.min(cyN, cyB) + .5; };
+      let lo = 160, hi = Math.max(160, barT - 12 - oy);
+      if (fits(hi)) lo = hi; else for (let k = 0; k < 18; k++) { const m = (lo + hi) / 2; if (fits(m)) lo = m; else hi = m; }
+      const hl = Math.round(lo);
       stage.style.setProperty('--boxw', wp + 'px'); stage.style.setProperty('--boxc', (ox + wp / 2) + 'px');
       const m = 'linear-gradient(to right, transparent ' + Math.max(0, ox - 26) + 'px, #000 ' + (ox + 6) + 'px, #000 ' + (W - oxr - 6) + 'px, transparent ' + Math.min(W, W - oxr + 26) + 'px), linear-gradient(to bottom, transparent ' + Math.max(0, oy - 12) + 'px, #000 ' + (oy + 4) + 'px, #000 ' + (oy + hl) + 'px, transparent ' + (oy + hl + 22) + 'px)';
       boxMask = m; maskOn = null; maskSync();
@@ -614,7 +620,18 @@
       st.pgN = rest; const turn = st.pgT; st.pgT = false;
       if (s === btKey) { if (ready) contSync(); return; } btKey = s; arClear(bt); bt.__ty = false; bt.classList.remove('in', 'all'); void bt.offsetWidth; bt.textContent = s; if (s) bt.classList.add('in'); requestAnimationFrame(more); if (ready) contSync();
       if (s && (turn || ((run || st.intro) && !(B && B.t >= 1e9)))) requestAnimationFrame(() => { if (bt.textContent === s) typeLetters(bt, 16, 1400); });   /* OR-B3: letter by letter, done within 1.4 s (OR-B1 had the words rise) */
+      nudgeArm();
     }
+    /* OR-B4: the gold button is the way on. When the story waits for the visitor (no film, no chapter being told) and the line has finished
+       arriving, it pulses once, gently, after about 6 s in which nothing was pressed; once a line. Not under reduced motion */
+    let ndT = 0, ndAt = 0, ndDone = true;
+    const ndReset = () => { if (!wrap.isConnected) { ['pointerdown', 'keydown'].forEach(k => document.removeEventListener(k, ndReset, true)); return; } ndAt = performance.now(); cont.classList.remove('nudge'); };
+    ['pointerdown', 'keydown'].forEach(k => document.addEventListener(k, ndReset, true));
+    function nudgeArm() { clearTimeout(ndT); cont.classList.remove('nudge'); ndDone = false; ndAt = performance.now(); if (!B1 || reduce()) return;
+      const f = () => { if (!wrap.isConnected || ndDone) return; const busy = bt.__ty || cont.hidden || !!run || nar.classList.contains('open');
+        if (busy) ndAt = performance.now(); else if (performance.now() - ndAt >= 6000) { ndDone = true; void cont.offsetWidth; cont.classList.add('nudge'); setTimeout(() => cont.classList.remove('nudge'), 1600); return; }
+        ndT = setTimeout(f, 400); };
+      ndT = setTimeout(f, 400); }
     function setBeat(i, b, t, quiet) {
       const chg = !st.bt || st.bt.ch !== i; st.bt = { ch: i, b, t }; if (b >= 0 && t < 1e9) st.pg = b;   /* a chapter told to its end rests on its last page */
       const F = new Set(flagsAt(i, b, t)), was = [...st.fl].sort().join(), now = [...F].sort().join(); st.fl = F;
@@ -848,7 +865,7 @@
 
     /* ---------- what a name on the picture must keep clear of ---------- */
     function obstacles(add, out) {
-      add(hud); add(fnote.hidden ? null : fnote); if (wide) { add(side); } if (!tcard.classList.contains('in')) { /* the card passes */ }
+      add(hud); add(fnote.hidden ? null : fnote); if (B1) add(nar);   /* OR-B4: no name under the narrator */ if (wide) { add(side); } if (!tcard.classList.contains('in')) { /* the card passes */ }
       if (C.info.dataset.idle !== '1' || wide) add(C.info);
       if (st.poolLab) out.push(st.poolLab); if (st.whyLab) out.push(st.whyLab); if (st.curtLab) out.push(st.curtLab); if (st.rimLabs) st.rimLabs.forEach(r => out.push(r));
     }

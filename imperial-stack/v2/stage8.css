@@ -556,3 +556,18 @@
 #isx-root .orr.stg :is(.orr-play, .orr-pm, .orr-kyb, .orr-fsb, .orr-nx, .orr-nexp, .orr-cont), #isx-root .orr-tb .orr-tbb { transition: background .2s, border-color .2s, color .2s, transform .12s; }
 #isx-root .orr.stg :is(.orr-play, .orr-pm, .orr-kyb, .orr-fsb, .orr-nx, .orr-nexp, .orr-cont):active, #isx-root .orr-tb .orr-tbb:active { transform: scale(.96); }
 @media (prefers-reduced-motion: reduce) { #isx-root .orr.stg :is(.orr-chp, .orr-play, .orr-pm, .orr-kyb, .orr-fsb, .orr-nx, .orr-nexp, .orr-cont), #isx-root .orr-tb .orr-tbb { transition: none; } #isx-root .orr.stg :is(.orr-chp, .orr-play, .orr-pm, .orr-kyb, .orr-fsb, .orr-nx, .orr-nexp, .orr-cont):active, #isx-root .orr-tb .orr-tbb:active { transform: none; } #isx-root .orr.stg .orr-chp.just { animation: none; } }
+
+/* ---------- OR-B4 (11 Dec 2026), part 1: the narrator, more central (stage8.js: NV, boxB1, nudgeArm) ---------- */
+/* centred at the foot of the picture, wider, larger words; the rim is laid out above it, the door keeps the right */
+#isx-root .orr.stg.b1.nc .orr-nar { left: var(--narl, 16px); padding: 12px 20px 10px 22px; min-height: 146px; justify-content: flex-end; }
+#isx-root .orr.stg.b1.nc .orr-nar .nt { font-size: 17.5px; }
+#isx-root .orr.stg.b1.nc .orr-nar .nz .bt { font-size: 15.5px; line-height: 1.45; }
+#isx-root .orr.stg.b1.nc .orr-fn { left: 16px; right: auto; width: max(170px, calc(var(--narl, 300px) - 40px)); text-align: left; }
+/* the way on is the one gold button in the box, with its ring at rest; Next is plain while it shows */
+#isx-root .orr.stg.b1 .orr-nav .orr-cont, #isx-root .orr.stg.b1 .orr-nav .orr-cont.pg { background: rgba(255, 181, 71, .16); border-color: rgba(255, 181, 71, .8); color: #ffd27a;
+  box-shadow: 0 0 0 2px rgba(5, 9, 15, .95), 0 0 0 3.5px rgba(255, 210, 122, .7), 0 0 18px -6px rgba(255, 181, 71, .6); }
+#isx-root .orr.stg.b1 .orr-nav .orr-cont:hover { background: rgba(255, 181, 71, .28); color: #fff3d6; }
+#isx-root .orr.stg.b1 .orr-nav:has(.orr-cont:not([hidden])) .orr-nx.fw { background: rgba(8, 13, 19, .7); border-color: #33475a; color: #cbd8e2; box-shadow: none; font-weight: 400; }
+#isx-root .orr.stg.b1 .orr-nav .orr-cont.nudge { animation: orrnudge 1.5s cubic-bezier(.2, .8, .2, 1) 1; }
+@keyframes orrnudge { 0% { box-shadow: 0 0 0 2px rgba(5, 9, 15, .95), 0 0 0 3.5px rgba(255, 210, 122, .7), 0 0 0 3.5px rgba(255, 181, 71, .7); } 40% { transform: scale(1.05); } 100% { transform: none; box-shadow: 0 0 0 2px rgba(5, 9, 15, .95), 0 0 0 3.5px rgba(255, 210, 122, .7), 0 0 0 16px rgba(255, 181, 71, 0); } }
+@media (prefers-reduced-motion: reduce) { #isx-root .orr.stg.b1 .orr-nav .orr-cont.nudge { animation: none; } }
