@@ -1,6 +1,6 @@
-/* Story mode · SJ-17 (7 Dec 2026): the start screen's two ways in as preview boxes, the dive into the one pressed, and the text's
+/* Story mode · SJ-17 (7 Dec 2026): the start screen's two ways in as preview boxes, the fade into the one pressed, and the text's
    arrival. Elias, 7 Dec: “Rather than these small buttons, there should be a small preview, where you can feel like you "enter" the world”.
-   Loaded after sj11.css. Only opacity, transform and the dive's clip move. */
+   Loaded after sj11.css. Only opacity and transform move. */
 
 /* ---------- the two boxes ---------- */
 /* a wider column where the window allows: the boxes get their width, and the intro and the texts under the boxes a line less each,
@@ -71,13 +71,7 @@
   #start .smrow .ssnd { width: 40px; height: 40px; padding: 0; justify-content: center; }
 }
 
-/* ---------- the dive ---------- */
-#sdive { position: fixed; inset: 0; z-index: 60; overflow: hidden; pointer-events: none; contain: strict; will-change: clip-path; }
-#sdive .svig { position: absolute; inset: 0; opacity: 0; pointer-events: none; background: radial-gradient(ellipse at center, rgba(5, 8, 13, 0) 30%, rgba(5, 8, 13, .85) 100%); }
-#sland { position: fixed; inset: 0; z-index: 59; overflow: hidden; pointer-events: none; background: #05080d; }
-#sland img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; will-change: transform, filter; }
-#sdive img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; transform-origin: 0 0; will-change: transform; }
-body.diving #box, body.diving #bar, body.diving #sheet, body.diving #top #chips { opacity: 0 !important; transition: none !important; }
+/* ---------- the way in (OR-B3: the dive is gone; the start screen fades out over the live scene, in 60-start.js) ---------- */
 
 /* ---------- the text's arrival (the pieces are unwrapped again once in) ---------- */
 #start h1 .am { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .14em; margin-bottom: -.14em; }

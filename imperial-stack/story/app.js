@@ -2582,44 +2582,23 @@ function portal(k, l, s, mins, extra) { const st = k === 'story', id = 'sd-' + k
   return `<div class="sway">${st ? `<button type="button" id="sbegin" class="sport" data-w="story" aria-describedby="${id} ${id}-m">${inner}</button>`
     : `<a id="sopen" class="sport" data-w="dash" href="${FX.links.map}" target="${MAPT}" rel="noopener" aria-describedby="${id} ${id}-m">${inner}</a>`}<div class="sdx"><p id="${id}">${esc(txt)}</p><div class="smrow"><span class="smeta" id="${id}-m">${esc(meta)}</span>${extra}</div></div></div>`; }
 
-/* SJ-17, the dive: a copy of the pressed box's still is laid over the whole screen, clipped to the box's own window, and the window
-   opens to the full screen while the still inside grows from the box's picture to the screen's (900 ms, cubic-bezier(.7,0,.2,1)); the
-   rest of the start screen fades and recedes. The story begins inside the press (full screen is only granted there), so its first scene
-   and the camera's flight build under the still, which then fades (from about 960 ms, over 420 ms). The Dashboard's dive ends on the
-   map's address. Only the window's clip, transform and opacity move. Reduced motion: no dive. */
+/* OR-B3 (11 Dec 2026), replacing SJ-17's dive. Elias saw it “first look pixelated, then jump to the screen”: the dive laid the box's
+   small still (880 px wide) over the whole screen and scaled it to 1.4× under a blur, hid the live scene until it had landed, then
+   swapped a second copy of the still for it. Now nothing is copied or scaled: the story begins inside the press (full screen is only
+   granted there), so its first scene builds under the start screen, which holds for a moment and then fades out as it is (one opacity
+   animation, about 420 ms). The Dashboard box fades the start screen out and opens the map's address. Reduced motion: at once. */
 let diving = false, DIVEA = [];
 function dive(k) {
-  if (diving || started) return; const box = START.querySelector(`.sport[data-w="${k}"]`), story = k === 'story';
+  if (diving || started) return; const story = k === 'story';
   if (story) FS.enter();   /* inside the press */
   const go = () => { if (story) begin(); else location.href = FX.links.map; };
-  if (ST.rm || !box || !box.animate) { go(); return; }
+  if (ST.rm || !START.animate) { go(); return; }
   diving = true; finishArrival();
-  const win = box.querySelector('.spic').getBoundingClientRect(), im0 = box.querySelector('.spic img'), r0 = im0.getBoundingClientRect(), W = innerWidth, H = innerHeight;
-  const cover = (w, h, nw, nh, px, py) => { const z = Math.max(w / nw, h / nh), cw = nw * z, ch = nh * z; return { x: (w - cw) * px, y: (h - ch) * py, w: cw }; };
-  const nw = im0.naturalWidth || 880, nh = im0.naturalHeight || 495, pos = getComputedStyle(im0).objectPosition.split(' ').map(v => parseFloat(v) / 100);
-  const a = cover(r0.width, r0.height, nw, nh, pos[0], pos[1]), b = cover(W, H, nw, nh, .5, .5), z = a.w / b.w;
-  const tx0 = r0.left + a.x - b.x * z, ty0 = r0.top + a.y - b.y * z;
-  const d = document.createElement('div'); d.id = 'sdive'; d.setAttribute('aria-hidden', 'true');
-  const im = document.createElement('img'); im.alt = ''; im.src = im0.currentSrc || im0.src; d.appendChild(im); document.body.appendChild(d);
-  const pc = (v, of) => (100 * v / of).toFixed(3) + '%', ins = `inset(${pc(win.top, H)} ${pc(W - win.right, W)} ${pc(H - win.bottom, H)} ${pc(win.left, W)} round 16px)`;
-  /* Elias, 10 Dec: a zoom-through (Material's container transform, Apple's App Store card). Going in (0–900 ms): the box's window opens to
-     the screen while the still inside keeps falling forward past full size, blurring and dimming; the start screen shrinks back and blurs.
-     Landing (520–1500 ms): the scene's still comes up from too close and out of focus and settles sharp; then it fades onto the live scene. */
-  const IN = 'cubic-bezier(.65,0,.35,1)', OUT = 'cubic-bezier(.16,1,.3,1)', A = [], an = (el, kf, o) => { const x = el.animate(kf, { fill: 'both', ...o }); A.push(x); return x; };
-  const land = document.createElement('div'); land.id = 'sland'; land.setAttribute('aria-hidden', 'true'); const li = document.createElement('img'); li.alt = ''; li.src = im.src; land.appendChild(li);
-  document.body.insertBefore(land, d);
-  an(d, [{ clipPath: ins }, { clipPath: 'inset(0% 0% 0% 0% round 0px)' }], { duration: 620, easing: IN });
-  an(im, [{ transform: `translate(${tx0}px,${ty0}px) scale(${z})`, filter: 'blur(0px) brightness(1)' }, { transform: `translate(${-W * .2}px,${-H * .2}px) scale(1.4)`, filter: 'blur(14px) brightness(.55)' }], { duration: 900, easing: 'cubic-bezier(.5,0,.75,0)' });
-  an(d, [{ opacity: 1 }, { opacity: 0 }], { duration: 380, delay: 560, easing: 'ease-in' });
-  [...START.children].forEach(e => an(e, [{ opacity: 1, transform: 'scale(1)', filter: 'blur(0px)' }, { opacity: 0, transform: 'scale(.92)', filter: 'blur(6px)' }], { duration: 520, easing: IN }));
-  an(land, [{ opacity: 0 }, { opacity: 1 }], { duration: 420, delay: 520, easing: 'ease-out' });
-  const settle = an(li, [{ transform: 'scale(1.18)', filter: 'blur(12px) brightness(.7)' }, { transform: 'scale(1)', filter: 'blur(0px) brightness(1)' }], { duration: 980, delay: 520, easing: OUT });
-  document.body.classList.add('diving'); DIVEA = A;
-  const done = () => { d.remove(); land.remove(); A.forEach(x => { try { x.cancel(); } catch (e) { /* gone */ } }); DIVEA = []; diving = false; document.body.classList.remove('diving'); };
-  if (story) { go(); settle.finished.then(() => { document.body.classList.remove('diving'); d.remove(); const f = land.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 360, easing: 'ease-out', fill: 'forwards' }); A.push(f); f.finished.then(done, done); }, done); }
-  else settle.finished.then(go, go); }
-/* back from the map by the browser's Back: a page kept whole in its memory comes back with the dive still over it */
-addEventListener('pageshow', e => { if (!e.persisted) return; DIVEA.forEach(a => a.cancel()); DIVEA = []; ['sdive', 'sland'].forEach(x => { const d = $(x); if (d) d.remove(); }); diving = false; document.body.classList.remove('diving'); });
+  const done = () => { DIVEA.forEach(x => { try { x.cancel(); } catch (e) { /* gone */ } }); DIVEA = []; diving = false; };
+  if (story) { go(); const f = START.animate([{ opacity: 1 }, { opacity: 1, offset: .14 }, { opacity: 0 }], { duration: 480, easing: 'ease-out', fill: 'both' }); DIVEA = [f]; f.finished.then(done, done); }
+  else { const f = START.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, easing: 'ease-out', fill: 'both' }); DIVEA = [f]; f.finished.then(go, go); } }
+/* back from the map by the browser's Back: a page kept whole in its memory comes back with the start screen still faded out */
+addEventListener('pageshow', e => { if (!e.persisted) return; DIVEA.forEach(a => a.cancel()); DIVEA = []; diving = false; });
 
 /* SJ-17 (Elias, 7 Dec: “The text on the initial screen should also come in with an aesthetically pleasing and elegant manner”): on the first
    fill only, about two seconds. The kicker fades and rises; the heading's words rise out of a mask, 55 ms apart; the intro comes in line by
