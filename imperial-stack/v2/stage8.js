@@ -904,7 +904,7 @@
     /* OR-B1: the light under the picture (v2/orrlight.js), one swappable layer; started on the first drawing and stopped when the stage goes */
     function draw(g) { const pp = Math.round(clamp((st.yf - 1995) / (maxY - 1995), 0, 1) * 1000) / 10; if (pp !== draw.pp) { draw.pp = pp; C.track.style.setProperty('--p', pp + '%'); }   /* OR-B3 */
       chSync(); maskSync(); drawRim(g); drawFx(g); if (cue) cueAt(); if (askTag) tagAt();
-      if (!LT && X.orrLight && !draw.tried) { draw.tried = true; LT = X.orrLight(C); } }
+      if (!LT && X.orrLight && !draw.tried) { draw.tried = true; LT = (X.orrLightGL || X.orrLight)(C); } else if (LT && LT.poke) LT.poke(); }   /* OR-D2: the WebGL light where it works (v2/orrlight-gl.js falls back to orrlight.js), poked on every drawing */
     /* OR-B1: on a laptop the card of the body picked floats at the right; where it would cover that very body (China in the prologue's close-up,
        say), it moves to the left, over the counters, so the body stays in reach of the pointer */
     function cardSide(q) { if (!B1) return; C.info.classList.remove('lft'); if (!q || !q.c) return;
