@@ -237,6 +237,7 @@
       const an = h('button', 'orr-alln'); an.type = 'button'; an.setAttribute('aria-pressed', String(st.allNames)); an.textContent = 'Show every name';
       an.addEventListener('click', () => { st.allNames = !st.allNames; X.orrAllNames = st.allNames; an.setAttribute('aria-pressed', String(st.allNames)); C.render(st.yf); }); box.append(an);
       if (!wide && !compact) { const k = h('p', 'kf'); box.append(k); box.__cap = k; }
+      const ag = h('button', 'orr-alln orr-ocag', 'Show the introduction again'); ag.type = 'button'; ag.addEventListener('click', () => ocAgain()); box.append(ag);   /* OR-B4 */
     }
     const oldTxt = () => { const o = []; ORD.old.forEach(([n, y]) => { const l = o[o.length - 1]; if (l && l[1] === y) l[0] += ' and ' + n; else o.push([n, y]); }); return o.map(x => x[0] + ' ' + x[1]).join(' · '); };
     if (C.keyP) fillKey(C.keyP);
@@ -613,6 +614,7 @@
     gT.querySelectorAll('.orr-rl').forEach((t, j) => { t.dataset.k = String(j); });
     let btKey = '', ready = false;
     function sayLine() {   /* the sentence on the stage: the beat's; a chapter reached by the years (no beat running) shows its sentences together */
+      if (st.oc) { if (ready) contSync(); return; }   /* OR-B4 */
       const B = st.bt; let s = '', rest = 0;
       if (B && B.b >= 0) { const L = beatsOf(B.ch); if (L[B.b]) { if (B.t >= 1e9) { rest = L.length; st.pg = clamp(st.pg || 0, 0, rest - 1); s = L[st.pg].s; } else s = L[B.b].s; } }   /* OR-B3: a chapter at rest is read a page (a sentence) at a time; they stood together */
       else if (B && st.pre && st.pre.ch === B.ch) s = st.pre.s;   /* OR-B1: under the chapter's card the narrator already tells its first sentence; the parts of the picture it names still come with its beat */
@@ -674,7 +676,7 @@
     }
     /* go to a chapter (a chip, Back, Next, a key): it is told beat by beat, then rests; the film is not started */
     function go(i, how) {
-      i = clamp(i, 0, NCH - 1); filmStop(); st.chT = i; st.chAt = performance.now();   /* the chapter being glided to: the next press counts from it */
+      i = clamp(i, 0, NCH - 1); if (st.oc) ocEnd(true, true); filmStop();   /* OR-B4: a chapter picked: the introduction makes way */ st.chT = i; st.chAt = performance.now();   /* the chapter being glided to: the next press counts from it */
       if (how !== 'film' && i !== st.ch) rollArm();
       st.reach = true; startRun(how === 'film', i, -1);
     }
@@ -759,6 +761,7 @@
     function pause() { if (!run) return; cancelAnimationFrame(run.raf); const f = run.film; st.resumeFirst = run.first; if (run.ph === 'ask' || run.ph === 'reply') { askClear(); if (run.ph === 'reply') { st.bt && (st.bt.t = 0); } } run = null; if (f || st.playing) { st.playing = false; C.play.textContent = '▶ Play'; C.play.setAttribute('aria-pressed', 'false'); } calmSync(); }
     function filmStop() { const had = !!run || st.intro; pause(); st.resumeFirst = false; if (st.intro) endIntro(); if (had) { st.bt = null; C.hl(-1, false); st.hk = -1; requestAnimationFrame(() => { if (wrap.isConnected && !run) C.render(st.yf); }); } }
     function playToggle() {
+      if (st.oc) { ocEnd(true, true); intro(true); return; }   /* OR-B4: Play during the introduction: the prologue, as a film */
       if (run && run.film) { pause(); return; }
       const B = st.bt;
       if (run) { const r = run; pause(); startRun(true, r.i, r.ph === 'card' ? -1 : r.b, r.t); return; }   /* a chapter being told becomes the film from where it is */
@@ -770,11 +773,13 @@
 
     /* ---------- OR10: every beat can be skipped. “Continue ›” moves on to the next beat (at an ask: “Let the film do it ›”) ---------- */
     function contSync() { const on = !!run;
+      if (st.oc) { const a = st.oc.pg + 1, n = OC.length, t = a < n ? 'Next ' + a + '/' + n + ' ›' : 'Begin ›'; cont.hidden = false; cont.classList.remove('pg'); if (cont.textContent !== t) cont.textContent = t; cont.title = a < n ? 'The next page of the introduction' : 'Start the prologue'; return; }   /* OR-B4 */
       if (!on) { const n = st.intro ? 0 : (st.pgN || 0), pg = n > 1, a = (st.pg || 0) + 1; cont.hidden = !pg; cont.classList.toggle('pg', pg);   /* OR-B3: at rest it turns the chapter's pages */
         if (pg) { const t = a < n ? 'More ' + a + '/' + n + ' ›' : 'Again ' + a + '/' + n + ' ↺'; if (cont.textContent !== t) cont.textContent = t; cont.title = a < n ? 'The next page of this chapter' : 'Back to this chapter’s first page'; } return; }
       cont.hidden = false; cont.classList.remove('pg'); const t = run.ph === 'ask' ? 'Let the film do it ›' : 'Continue ›'; if (cont.textContent !== t) cont.textContent = t;
       cont.title = run.ph === 'ask' ? 'The film does it for you, and goes on' : 'The next line of the story'; }
-    cont.addEventListener('click', () => { if (!run) { if ((st.pgN || 0) > 1) { st.pg = ((st.pg || 0) + 1) % st.pgN; st.pgT = true; sayLine(); } return; }
+    cont.addEventListener('click', () => { if (st.oc) { if (st.oc.pg < OC.length - 1) { st.oc.pg++; ocPage(); } else ocEnd(false); return; }   /* OR-B4: the introduction's pages, then Begin */
+      if (!run) { if ((st.pgN || 0) > 1) { st.pg = ((st.pg || 0) + 1) % st.pgN; st.pgT = true; sayLine(); } return; }
       if (run.ph === 'ask') { answer('film'); return; }
       if (run.ph === 'card') { beatIn(run.i, 0, 0); return; }
       if (run.ph === 'reply') { if (run.tw) return; next(); return; }
@@ -822,10 +827,35 @@
         if (X.enter && X.enter.on) { X.orrEntrySeen = true; setTimeout(poll, 250); return; }   /* the screen is up */
         if (!X.orrEntrySeen && !seen() && performance.now() - t0 < 4000) { setTimeout(poll, 250); return; }   /* the screen is still to come */
         if (X.view !== 'profit' || document.hidden) { setTimeout(poll, 500); return; }
-        X.orrOpened = true; intro(false); };
+        X.orrOpened = true; if (!ocSeen()) ocShow(() => intro(false)); else intro(false); };   /* OR-B4: the introduction first, once */
       setTimeout(poll, X.orrEntrySeen ? (reduce() ? 0 : 450) : 100);   /* after the screen has gone: start as it fades */
       return true;
     }
+
+    /* ---------- OR-B4 part 2: an introduction before the order starts. Once, on a first visit to the tab (localStorage 'isx-orint'), just
+       before the prologue: one card in the narrator's own box, three pages turned with its gold button (or the words, or the arrow keys);
+       “Begin” starts the prologue. Escape and “Skip” go straight to the prologue. It stands in front of the stage and changes nothing on it.
+       “Show the introduction again” (in the key) brings it back. Every sentence is a draft for Elias. */
+    const OC = [{ t: 'What the order is', s: 'The order is the world economy drawn as rings round the United States: one chain of production, whose profit flows to the centre.' },
+      { t: 'What you will see', s: 'Who sits on which ring, the years from 1995 to 2026, China joining and then building institutions of its own, and the split into two poles. About five minutes.' },
+      { t: 'How to use it', s: 'The gold button or the arrow keys take you on. Drag the timeline through the years; Key explains the lines. “Skip the prologue” goes straight to chapter 1.' }];
+    const ocSeen = () => { try { return localStorage.getItem('isx-orint') === '1'; } catch (e) { return false; } };
+    let ocDone = null, ocSkip = null;
+    const ocKey = ev => { if (!st.oc) return; const t = ev.target, typing = t && t.closest && t.closest('input, textarea, select, [contenteditable]');
+      if (ev.key === 'Escape') { ev.preventDefault(); ev.stopPropagation(); ocEnd(true); return; }
+      if (typing || ev.ctrlKey || ev.metaKey || ev.altKey) return;
+      if (ev.key === 'ArrowRight') { ev.preventDefault(); ev.stopPropagation(); cont.click(); } else if (ev.key === 'ArrowLeft') { ev.preventDefault(); ev.stopPropagation(); if (st.oc.pg > 0) { st.oc.pg--; ocPage(); } } };
+    function ocShow(done) {
+      st.oc = { pg: 0 }; ocDone = done; wrap.classList.add('oc'); try { localStorage.setItem('isx-orint', '1'); } catch (e) { /* storage refused: it may show again */ }
+      if (!ocSkip) { ocSkip = h('button', 'orr-nexp orr-ocsk', 'Skip'); ocSkip.type = 'button'; ocSkip.title = 'Skip the introduction and start the prologue'; ocSkip.addEventListener('click', () => ocEnd(true)); (navB || nar).insertBefore(ocSkip, nx); }
+      document.addEventListener('keydown', ocKey, true); ocPage();
+    }
+    function ocPage() { const P = OC[st.oc.pg]; kick.textContent = 'Before you begin · ' + (st.oc.pg + 1) + '/' + OC.length; arClear(nt); nt.textContent = P.t;
+      btKey = '\u0000oc'; arClear(bt); bt.__ty = false; bt.textContent = P.s; bt.classList.add('in'); requestAnimationFrame(() => { if (st.oc && bt.textContent === P.s) typeLetters(bt, 16, 1400); requestAnimationFrame(more); }); contSync(); nudgeArm(); }
+    function ocEnd(skipped, quiet) { if (!st.oc) return; st.oc = null; wrap.classList.remove('oc'); if (ocSkip) { ocSkip.remove(); ocSkip = null; } document.removeEventListener('keydown', ocKey, true);
+      arClear(bt); btKey = ''; st.nk = ''; const d = ocDone; ocDone = null; if (!quiet && d) d(skipped); else { narr(Math.round(st.yf)); sayLine(); } }
+    /* from the key: back to 1995, the stage as a first visit finds it, and the card in front */
+    function ocAgain() { if (st.oc) return; filmStop(); if (st.step) C.setStep(null); C.stepTo(1995); st.bt = null; st.intro = true; wrap.classList.add('intro'); setBeat(-1, -1, 0, true); calmSync(); camTo(IN.cam, reduce() ? 0 : 700, 1995); C.render(st.yf); ocShow(() => intro(false)); }
 
     /* ---------- the narrator ---------- */
     /* where a sheet scrolls (a phone's narrator, a middle-sized stage's notices), a soft lower edge says there is more */
@@ -837,6 +867,7 @@
     if (C.keyP) C.keyP.tabIndex = 0;
     function notice(box, k, cls, line, src, extra) { box.textContent = ''; box.append(h('span', 'k ' + cls, k), h('p', '', line), h('small', '', 'Source: ' + src)); if (extra) extra.forEach(e => box.append(e)); }
     function narr(yr) {
+      if (st.oc) { chSync(); return; }   /* OR-B4: the introduction holds the box */
       chSync(); const I = st.intro && st.bt && st.bt.ch < 0, i = st.ch, c = I ? IN : CH[i], key = (I ? 'in' : i) + '|' + yr + '|' + (st.ins || ''); if (key === st.nk) return; st.nk = key;
       const who = I ? 'in' : String(i); if (st.nch !== who) { st.nch = who; nb.scrollTop = 0; nn.scrollTop = 0; } requestAnimationFrame(more);
       /* a body's or an arc's card asked for: the narrator opens on its notice */
@@ -885,7 +916,7 @@
     wrap.dataset.layer = st.layer; ready = true;
     return { box, draw, narr, obstacles, inc, half, playToggle, filmStop, go, chTitle: () => chTitle(st.ch < 0 ? idx() : st.ch), idx, onSel, onStep, fillKey, camTo, dock, chs, nar, hud, wide, land, CH, setLayer, card,
       IN, streamOn, nameMode, arcOk, opening, beats: () => ({ IN, CH: CH.map(c => ({ id: c.id, b: c.b })), asks: [IN].concat(CH).flatMap(c => c.b.filter(x => x.ask).map(x => ({ id: x.ask.id, kind: x.ask.kind, s: x.ask.s(), r: x.ask.r ? x.ask.r() : '', rh: x.ask.rh || 0 }))) }),
-      where: () => ({ bt: st.bt, run: run ? { film: run.film, i: run.i, b: run.b, ph: run.ph, first: run.first } : null, intro: st.intro, fl: [...st.fl], ask: st.ask ? st.ask.id : null, say: st.say || '' }), skip: skipIntro, handY, yearDone, answer,
+      where: () => ({ bt: st.bt, run: run ? { film: run.film, i: run.i, b: run.b, ph: run.ph, first: run.first } : null, intro: st.intro, oc: st.oc ? st.oc.pg : null, fl: [...st.fl], ask: st.ask ? st.ask.id : null, say: st.say || '' }), skip: skipIntro, handY, yearDone, answer,
       light: () => LT, userView: () => { st.cam = 'user'; cancelAnimationFrame(camRaf); }, resetCam: () => { st.cam = CH[st.ch < 0 ? 0 : st.ch].cam; } };
   };
 })();
