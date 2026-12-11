@@ -49,7 +49,8 @@ const LATER = [[4, s => s.items.some(([k]) => /^mk\.orr-a(l|hd):/.test(k)), 'Chi
   const b = await chromium.launch(); const errs = [];
   const ctx = async (w, h, { cold = false, rm = false } = {}) => {
     const touch = w < 700 || h < 500, c = await b.newContext({ viewport: { width: w, height: h }, hasTouch: touch, isMobile: touch, deviceScaleFactor: 1, reducedMotion: rm ? 'reduce' : 'no-preference' });
-    if (!cold) await c.addInitScript(() => { ['isx-tips-globe', 'isx-tour', 'isx-tips-sim', 'isx-first', 'isx-insights', 'isx-simtour'].forEach(k => localStorage.setItem(k, 'off')); localStorage.setItem('isx-intro-off', '1'); localStorage.setItem('isx-stack', 'open'); });
+    if (!cold) await c.addInitScript(() => { ['isx-tips-globe', 'isx-tour', 'isx-tips-sim', 'isx-first', 'isx-insights', 'isx-simtour'].forEach(k => localStorage.setItem(k, 'off')); localStorage.setItem('isx-intro-off', '1'); localStorage.setItem('isx-stack', 'open'); localStorage.setItem('isx-orint', '1'); });
+    else await c.addInitScript(() => { localStorage.setItem('isx-orint', '1'); });   /* OR-B5: a cold visit still meets the entry screen and the prologue; the OR-B4 introduction card has its own check (prototypes/or-b5/scripts/card.js) */
     const p = await c.newPage(); p._c = c;
     p.on('pageerror', e => errs.push('PAGE ' + String(e).slice(0, 200))); p.on('console', m => { if (m.type() === 'error' && !/favicon/i.test(m.text())) errs.push('CON ' + m.text().slice(0, 200)); });
     await p.goto(base + '#profit/order', { waitUntil: 'load', timeout: 90000 });
