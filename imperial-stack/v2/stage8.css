@@ -471,7 +471,7 @@
 #isx-root .orr.stg.b1 .orr-nav .orr-nx.fw:hover { background: rgba(255, 181, 71, .26); color: #fff; }
 #isx-root .orr.stg.b1 .orr-nav .orr-nx.bk { flex-shrink: 2; }
 #isx-root .orr.stg.b1 .orr-nav .orr-nx[hidden] { display: none; }
-#isx-root .orr.stg.b1 .orr-nav:has(.orr-cont:not([hidden])) .orr-nx.bk { display: none; }   /* while the film tells a chapter, Continue stands where Back was (Back is one key away: the left arrow) */
+#isx-root .orr.stg.b1 .orr-nav:has(.orr-cont:not([hidden]):not(.pg)) .orr-nx.bk { display: none; }   /* while the film tells a chapter, Continue stands where Back was (Back is one key away: the left arrow) */
 /* the slim bar: Play, the chapters, the timeline */
 #isx-root .orr.stg.b1 .orr-sl { align-items: center; gap: 14px; padding: 0; }
 #isx-root .orr.stg.b1 .orr-sl .orr-chs { flex: 0 1 auto; min-width: 0; min-height: 0; margin: 0; padding: 0; border: 0; gap: 0; }
@@ -518,3 +518,41 @@
 #isx-root .orr-fs .orr.stg.b1 .orr-key { right: 16px; top: 62px; width: 260px; max-width: none; max-height: calc(100% - 62px - var(--dock) - 74px); z-index: 5; }
 #isx-root .orr-fs .orr.stg.b1.has-sel .orr-key { display: none; }
 #isx-root .orr-fs .orr.stg.b1 .orr-tr.has-own { padding-bottom: 30px; }
+
+/* ---------- OR-B3 (11 Dec 2026), part 2: the narrator's box as the story's box with Max. Values copied from the story's sheets
+   (story/polish.css, device.css: the plate, the box, the letters); the story's files are not touched. ---------- */
+/* the speaker's plate (the story's #plate): the kicker, on a laptop's page and in full screen */
+#isx-root .orr.stg.b1 .orr-nar > .k.nk { display: inline-flex; align-items: center; align-self: flex-start; height: 22px; margin: 0 0 6px -4px; padding: 0 10px; border-radius: 999px;
+  background: rgba(4, 9, 16, .62); border: 1px solid rgba(150, 190, 235, .14); box-shadow: 0 6px 16px rgba(0, 0, 0, .4); font: 10.5px/1 var(--mono); letter-spacing: .14em; white-space: nowrap; }
+/* the letters arrive (stage8.js: typeLetters); a word is never broken */
+#isx-root .orr-stage .orr-ty .tw { white-space: nowrap; }
+/* the words are the way on: a tap on them is “Continue” (or the next page) */
+#isx-root .orr.stg .orr-nar:not(.open):has(.orr-cont:not([hidden])) .nz .bt { cursor: pointer; }
+#isx-root .orr.stg .orr-cont.pg { background: rgba(120, 190, 255, .1); border-color: rgba(143, 196, 240, .6); color: #dbeaf6; font-variant-numeric: tabular-nums; }
+#isx-root .orr.stg .orr-cont.pg:hover { background: rgba(120, 190, 255, .2); color: #fff; }
+
+/* ---------- OR-B3, part 3: the bar and the buttons in the story's look, with its small rewards ---------- */
+/* chapter chips: done ones are filled in, the one you are in is lit and carries the story's tick under it */
+#isx-root .orr.stg .orr-chp { position: relative; transition: border-color .18s, background .18s, box-shadow .18s, transform .12s; }
+#isx-root .orr.stg .orr-chp:active { transform: scale(.94); }
+#isx-root .orr.stg .orr-chp.done { background: rgba(255, 181, 71, .08); border-color: rgba(255, 181, 71, .34); } #isx-root .orr.stg .orr-chp.done small { color: #ffd27a; }
+#isx-root .orr.stg .orr-chp[aria-current] { background: linear-gradient(180deg, rgba(255, 181, 71, .26), rgba(255, 181, 71, .09)); border-color: rgba(255, 181, 71, .82); box-shadow: inset 0 0 0 1px rgba(255, 210, 122, .2), 0 0 14px -4px rgba(255, 181, 71, .65); }
+#isx-root .orr.stg .orr-chp[aria-current]::before { content: ""; position: absolute; left: 9px; right: 9px; bottom: 2px; height: 2px; border-radius: 2px; background: #ffb547; }
+/* a chapter completed: its chip takes one step */
+#isx-root .orr.stg .orr-chp.just { animation: orrstep .62s cubic-bezier(.2, .8, .2, 1); }
+@keyframes orrstep { 0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 181, 71, .75); } 38% { transform: scale(1.16); } 100% { transform: scale(1); box-shadow: 0 0 0 9px rgba(255, 181, 71, 0); } }
+/* the timeline: the years gone by are filled in gold (--p is set by stage8.js when the year changes) */
+#isx-root .orr.stg .orr-tr input[type=range] { -webkit-appearance: none; appearance: none; background: transparent; cursor: pointer; }
+#isx-root .orr.stg .orr-tr input[type=range]::-webkit-slider-runnable-track { height: 6px; border-radius: 999px; background: linear-gradient(90deg, #ffb547 0, #ffd27a var(--p, 0%), rgba(150, 190, 235, .16) var(--p, 0%)); box-shadow: inset 0 0 0 1px rgba(150, 190, 235, .14); }
+#isx-root .orr.stg .orr-tr input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; margin-top: -5px; border-radius: 50%; background: #ffd27a; border: 2px solid #0a121d; box-shadow: 0 0 0 1px rgba(255, 181, 71, .85), 0 0 12px rgba(255, 181, 71, .6); }
+#isx-root .orr.stg .orr-tr input[type=range]::-moz-range-track { height: 6px; border-radius: 999px; background: rgba(150, 190, 235, .16); box-shadow: inset 0 0 0 1px rgba(150, 190, 235, .14); }
+#isx-root .orr.stg .orr-tr input[type=range]::-moz-range-progress { height: 6px; border-radius: 999px; background: linear-gradient(90deg, #ffb547, #ffd27a); }
+#isx-root .orr.stg .orr-tr input[type=range]::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: #ffd27a; border: 2px solid #0a121d; box-shadow: 0 0 0 1px rgba(255, 181, 71, .85), 0 0 12px rgba(255, 181, 71, .6); }
+/* Play: the story's lit button (its .sbtn: the glow from below) */
+#isx-root .orr.stg .orr-play { background: radial-gradient(120% 150% at 50% 118%, rgba(255, 181, 71, .34) 0%, rgba(255, 181, 71, .1) 52%, transparent 78%), rgba(255, 255, 255, .04); border-color: rgba(255, 181, 71, .62); box-shadow: 0 0 18px -6px rgba(255, 181, 71, .6); }
+#isx-root .orr.stg .orr-play:hover { background: radial-gradient(120% 150% at 50% 118%, rgba(255, 181, 71, .5) 0%, rgba(255, 181, 71, .18) 52%, transparent 78%), rgba(255, 255, 255, .06); color: #fff3d6; }
+/* every button: the plate's soft shadow, and it gives a little under the press */
+#isx-root .orr.stg :is(.orr-pm, .orr-kyb, .orr-fsb, .orr-rc .pf-tbtn), #isx-root .orr-tb .orr-tbb { border-radius: 999px; box-shadow: 0 6px 16px rgba(0, 0, 0, .4); }
+#isx-root .orr.stg :is(.orr-play, .orr-pm, .orr-kyb, .orr-fsb, .orr-nx, .orr-nexp, .orr-cont), #isx-root .orr-tb .orr-tbb { transition: background .2s, border-color .2s, color .2s, transform .12s; }
+#isx-root .orr.stg :is(.orr-play, .orr-pm, .orr-kyb, .orr-fsb, .orr-nx, .orr-nexp, .orr-cont):active, #isx-root .orr-tb .orr-tbb:active { transform: scale(.96); }
+@media (prefers-reduced-motion: reduce) { #isx-root .orr.stg :is(.orr-chp, .orr-play, .orr-pm, .orr-kyb, .orr-fsb, .orr-nx, .orr-nexp, .orr-cont), #isx-root .orr-tb .orr-tbb { transition: none; } #isx-root .orr.stg :is(.orr-chp, .orr-play, .orr-pm, .orr-kyb, .orr-fsb, .orr-nx, .orr-nexp, .orr-cont):active, #isx-root .orr-tb .orr-tbb:active { transform: none; } #isx-root .orr.stg .orr-chp.just { animation: none; } }

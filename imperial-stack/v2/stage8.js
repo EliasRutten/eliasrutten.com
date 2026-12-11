@@ -512,6 +512,7 @@
     const escH = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
     const arvAdd = (el, kf, delay, dur) => { const an = el.animate(kf, { duration: dur, delay, easing: EO, fill: 'backwards' }); ARV.push(an); return an; };
     const arvDone = () => { const a = ARV; ARV = []; a.forEach(x => { try { x.finish(); } catch (e) { /* gone */ } }); rollStop(); };
+    let tyDown = false; stage.addEventListener('pointerdown', () => { tyDown = !!bt.__ty; }, { capture: true, passive: true });   /* OR-B3: a tap on a line still arriving only finishes it, as in the story */
     ['pointerdown', 'keydown', 'wheel'].forEach(k => stage.addEventListener(k, arvDone, { capture: true, passive: true }));
     const arClear = el => { if (el && el.__ar) { el.__ar.remove(); el.__ar = null; el.classList.remove('orr-arh'); } };
     function riseWords(el, per, dur, delay, maxT) {
@@ -523,6 +524,19 @@
       const ws = [...cp.querySelectorAll('.am > span')], n = ws.length, step = Math.min(per, Math.max(6, (maxT - dur - delay) / Math.max(1, n - 1)));
       const ans = ws.map((w, i) => arvAdd(w, [{ transform: 'translateY(105%)', opacity: 0 }, { transform: 'translateY(0)', opacity: 1, offset: .55 }, { transform: 'none', opacity: 1 }], delay + i * step, dur));
       const back = () => { if (el.__ar === cp) arClear(el); };
+      Promise.all(ans.map(a => a.finished)).then(back, back);
+    }
+    /* OR-B3: the narrator's line arrives letter by letter, the way Max's does: a copy over the line (the line itself stays whole for a screen
+       reader), one opacity animation a letter, about 16 ms apart and never longer than maxT; any press or key finishes it; reduced motion: at once */
+    function typeLetters(el, per, maxT) {
+      arClear(el); if (el) el.__ty = false; if (!el || reduce() || !el.animate || !el.isConnected || !el.offsetWidth) return; const t = el.textContent; if (!t.trim()) return;
+      const cp = el.cloneNode(false); ['aria-live', 'id', 'tabindex', 'role', 'aria-label'].forEach(a => cp.removeAttribute(a)); cp.setAttribute('aria-hidden', 'true'); cp.classList.remove('in'); cp.classList.add('orr-ar', 'orr-ty');
+      cp.innerHTML = t.split(/(\s+)/).map(w => /^\s*$/.test(w) ? w : '<span class="tw">' + [...w].map(c => '<span>' + escH(c) + '</span>').join('') + '</span>').join('');
+      cp.style.left = el.offsetLeft + 'px'; cp.style.top = el.offsetTop + 'px'; cp.style.width = el.offsetWidth + 'px';
+      el.after(cp); el.classList.add('orr-arh'); el.__ar = cp; el.__ty = true;
+      const ls = [...cp.querySelectorAll('.tw > span')], n = ls.length, dur = 90, step = Math.min(per, Math.max(4, (maxT - dur) / Math.max(1, n - 1)));
+      const ans = ls.map((l, i) => arvAdd(l, [{ opacity: 0 }, { opacity: 1 }], i * step, dur));
+      const back = () => { if (el.__ar === cp) { arClear(el); el.__ty = false; } };
       Promise.all(ans.map(a => a.finished)).then(back, back);
     }
     /* the figures roll on a chapter change picked by the visitor (never during the year scrub or the film): while the years glide, the
@@ -591,17 +605,18 @@
     C.list.forEach(q => { if (q.core) q.g.classList.add('ctr', q.china ? 'cn' : 'us'); });
     svg.querySelectorAll('.orr-rings ellipse').forEach((e, j) => { e.dataset.k = String(Math.floor(j / 3)); });
     gT.querySelectorAll('.orr-rl').forEach((t, j) => { t.dataset.k = String(j); });
-    let btKey = '';
+    let btKey = '', ready = false;
     function sayLine() {   /* the sentence on the stage: the beat's; a chapter reached by the years (no beat running) shows its sentences together */
-      const B = st.bt; let s = '';
-      if (B && B.b >= 0) { const L = beatsOf(B.ch); if (L[B.b]) s = B.t >= 1e9 ? L.map(x => x.s).join(' ') : L[B.b].s; }
+      const B = st.bt; let s = '', rest = 0;
+      if (B && B.b >= 0) { const L = beatsOf(B.ch); if (L[B.b]) { if (B.t >= 1e9) { rest = L.length; st.pg = clamp(st.pg || 0, 0, rest - 1); s = L[st.pg].s; } else s = L[B.b].s; } }   /* OR-B3: a chapter at rest is read a page (a sentence) at a time; they stood together */
       else if (B && st.pre && st.pre.ch === B.ch) s = st.pre.s;   /* OR-B1: under the chapter's card the narrator already tells its first sentence; the parts of the picture it names still come with its beat */
-      if (st.say) s = st.say;   /* OR10: the story asks for the visitor's hand, or answers it */
-      if (s === btKey) return; btKey = s; arClear(bt); bt.classList.remove('in'); void bt.offsetWidth; bt.textContent = s; bt.classList.toggle('all', !!B && B.t >= 1e9); if (s) bt.classList.add('in'); requestAnimationFrame(more);
-      if (s && (run || st.intro) && !(B && B.t >= 1e9)) requestAnimationFrame(() => { if (bt.textContent === s) riseWords(bt, 25, 380, 0, 900); });   /* OR-B1: ~25 ms a word, done within 0.9 s */
+      if (st.say) { s = st.say; rest = 0; }   /* OR10: the story asks for the visitor's hand, or answers it */
+      st.pgN = rest; const turn = st.pgT; st.pgT = false;
+      if (s === btKey) { if (ready) contSync(); return; } btKey = s; arClear(bt); bt.__ty = false; bt.classList.remove('in', 'all'); void bt.offsetWidth; bt.textContent = s; if (s) bt.classList.add('in'); requestAnimationFrame(more); if (ready) contSync();
+      if (s && (turn || ((run || st.intro) && !(B && B.t >= 1e9)))) requestAnimationFrame(() => { if (bt.textContent === s) typeLetters(bt, 16, 1400); });   /* OR-B3: letter by letter, done within 1.4 s (OR-B1 had the words rise) */
     }
     function setBeat(i, b, t, quiet) {
-      const chg = !st.bt || st.bt.ch !== i; st.bt = { ch: i, b, t };
+      const chg = !st.bt || st.bt.ch !== i; st.bt = { ch: i, b, t }; if (b >= 0 && t < 1e9) st.pg = b;   /* a chapter told to its end rests on its last page */
       const F = new Set(flagsAt(i, b, t)), was = [...st.fl].sort().join(), now = [...F].sort().join(); st.fl = F;
       FLAGS.forEach(f => wrap.classList.toggle('b-' + f, F.has(f)));
       const B = b >= 0 ? beatsOf(i)[b] : null; let hk = -1;   /* the ring the sentence names, lit */
@@ -618,8 +633,9 @@
     /* ---------- chapters: by the film, by the strip, by the keys, or by the year under the slider ---------- */
     function chSync() {
       const i = idx(); let moved = false;
-      if (i !== st.ch) { moved = true; st.ch = i; wrap.dataset.ch = CH[i].id;
-        chb.forEach((b, j) => { if (j === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); b.classList.toggle('done', j < i); });
+      if (i !== st.ch) { moved = true; const prev = st.ch; st.ch = i; st.pg = 0; wrap.dataset.ch = CH[i].id;
+        chb.forEach((b, j) => { if (j === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); b.classList.toggle('done', j < i);
+          if (j === prev && j === i - 1 && !reduce()) { b.classList.add('just'); setTimeout(() => b.classList.remove('just'), 800); } });   /* OR-B3: a chapter completed: its chip takes a visible step */
         cnt.textContent = 'Chapter ' + (i + 1) + ' / ' + NCH;   /* a phone held sideways: named, so that it is not read as the bar's count of stations */
         if (!st.pin && CH[i].layer) st.layer = CH[i].layer;
         st.ins = null; st.nk = ''; }
@@ -736,13 +752,18 @@
     }
 
     /* ---------- OR10: every beat can be skipped. “Continue ›” moves on to the next beat (at an ask: “Let the film do it ›”) ---------- */
-    function contSync() { const on = !!run; cont.hidden = !on; if (!on) return; const t = run.ph === 'ask' ? 'Let the film do it ›' : 'Continue ›'; if (cont.textContent !== t) cont.textContent = t;
+    function contSync() { const on = !!run;
+      if (!on) { const n = st.intro ? 0 : (st.pgN || 0), pg = n > 1, a = (st.pg || 0) + 1; cont.hidden = !pg; cont.classList.toggle('pg', pg);   /* OR-B3: at rest it turns the chapter's pages */
+        if (pg) { const t = a < n ? 'More ' + a + '/' + n + ' ›' : 'Again ' + a + '/' + n + ' ↺'; if (cont.textContent !== t) cont.textContent = t; cont.title = a < n ? 'The next page of this chapter' : 'Back to this chapter’s first page'; } return; }
+      cont.hidden = false; cont.classList.remove('pg'); const t = run.ph === 'ask' ? 'Let the film do it ›' : 'Continue ›'; if (cont.textContent !== t) cont.textContent = t;
       cont.title = run.ph === 'ask' ? 'The film does it for you, and goes on' : 'The next line of the story'; }
-    cont.addEventListener('click', () => { if (!run) return;
+    cont.addEventListener('click', () => { if (!run) { if ((st.pgN || 0) > 1) { st.pg = ((st.pg || 0) + 1) % st.pgN; st.pgT = true; sayLine(); } return; }
       if (run.ph === 'ask') { answer('film'); return; }
       if (run.ph === 'card') { beatIn(run.i, 0, 0); return; }
       if (run.ph === 'reply') { if (run.tw) return; next(); return; }
       const B = beatsOf(run.i)[run.b]; if (B) { setBeat(run.i, run.b, B.h); st.bt.t = B.h; } beatEnd(); });   /* the beat's parts all show before the story moves on */
+    /* OR-B3: a tap on the narrator's words goes on, as in the story (a line still arriving is only finished; a question waits for its answer) */
+    nb.addEventListener('click', ev => { if (tyDown || cont.hidden || nar.classList.contains('open') || (run && run.ph === 'ask') || ev.target.closest('button, a, input, .full, .nn')) return; if (window.getSelection && String(window.getSelection())) return; cont.click(); });
     /* the years handed over: orrery.js asks while the slider moves. handY() says whether the years are the visitor's (and keeps them inside the ask's span) */
     function handY(v) { const A = run && run.ph === 'ask' && st.ask && st.ask.kind === 'years' ? st.ask : null; if (!A) return null; if (v == null) return A.from; return clamp(v, A.from, A.to); }
     function yearDone(y) { tagAt(); const A = run && run.ph === 'ask' && st.ask && st.ask.kind === 'years' ? st.ask : null; if (A && y >= A.to) answer('hand'); }
@@ -833,7 +854,8 @@
     }
 
     /* OR-B1: the light under the picture (v2/orrlight.js), one swappable layer; started on the first drawing and stopped when the stage goes */
-    function draw(g) { chSync(); maskSync(); drawRim(g); drawFx(g); if (cue) cueAt(); if (askTag) tagAt();
+    function draw(g) { const pp = Math.round(clamp((st.yf - 1995) / (maxY - 1995), 0, 1) * 1000) / 10; if (pp !== draw.pp) { draw.pp = pp; C.track.style.setProperty('--p', pp + '%'); }   /* OR-B3 */
+      chSync(); maskSync(); drawRim(g); drawFx(g); if (cue) cueAt(); if (askTag) tagAt();
       if (!LT && X.orrLight && !draw.tried) { draw.tried = true; LT = X.orrLight(C); } }
     /* OR-B1: on a laptop the card of the body picked floats at the right; where it would cover that very body (China in the prologue's close-up,
        say), it moves to the left, over the counters, so the body stays in reach of the pointer */
@@ -843,7 +865,7 @@
     function onSel(q) { wrap.classList.toggle('has-sel', !!q); if (q && !C.info.contains(ix)) C.info.append(ix); cardSide(q); requestAnimationFrame(() => cardSide(q));
       clearTimeout(dwell); if (q && isAsked(q.id)) dwell = setTimeout(() => { if (st.sel === q.id && isAsked(q.id)) answer('hand'); }, 900); }   /* OR10: a mouse resting on the body asked for picks it */
     function onStep() { chSync(); navSync(); capKey = ''; C.render(st.yf); }   /* the picture is drawn again so that its layer, its starred line and its names are the step's (or the chapter's) own */
-    wrap.dataset.layer = st.layer;
+    wrap.dataset.layer = st.layer; ready = true;
     return { box, draw, narr, obstacles, inc, half, playToggle, filmStop, go, chTitle: () => chTitle(st.ch < 0 ? idx() : st.ch), idx, onSel, onStep, fillKey, camTo, dock, chs, nar, hud, wide, land, CH, setLayer, card,
       IN, streamOn, nameMode, arcOk, opening, beats: () => ({ IN, CH: CH.map(c => ({ id: c.id, b: c.b })), asks: [IN].concat(CH).flatMap(c => c.b.filter(x => x.ask).map(x => ({ id: x.ask.id, kind: x.ask.kind, s: x.ask.s(), r: x.ask.r ? x.ask.r() : '', rh: x.ask.rh || 0 }))) }),
       where: () => ({ bt: st.bt, run: run ? { film: run.film, i: run.i, b: run.b, ph: run.ph, first: run.first } : null, intro: st.intro, fl: [...st.fl], ask: st.ask ? st.ask.id : null, say: st.say || '' }), skip: skipIntro, handY, yearDone, answer,
