@@ -63,19 +63,10 @@
        ask: where the story needs the visitor's hand. The film stops and waits, in the story's words; “Let the film do it” does it for them. Once a visit, in the film that began at the prologue.
        r: what the story says once the hand has acted (held rh seconds). Every sentence is a draft for Elias to edit (change note claude/imperial-stack-orrery-or10-27-nov.md §3). */
     const sh0 = (iso, y) => { const q = isoB(iso); return q && q.d && q.d.share ? val(q.d.share, y) : null; };
-    const IN = { id: 'prologue', k: 'Prologue', t: '1991 · The end of history', s: 'Prologue', cam: 'us',
-      b: [{ s: 'December 1991: the Soviet Union dissolves. The United States has won the Cold War.', on: ['us'], h: 5.4 },
-        { s: 'Liberal hubris is at its zenith. The end of history is declared.', cam: 'al', camMs: 2600, h: 5 },
-        { s: 'Around the victor stand the winners: its allies in NATO and across the Pacific.', on: ['al'], at: [[1.8, 'alp'], [3.2, 'aln']], h: 7 },   /* NATO first, then the Pacific, then the largest named (the time-strip reviewers saw all thirteen arrive at once) */
-        { s: 'The world market would henceforth be ruled from here, as one chain of production round the centre.', cam: 'all', camMs: 2200, on: ['r0'], at: [[1.2, 'r1'], [2.4, 'r2'], [3.6, 'r3'], [4.8, 'r4'], [6.4, 'szN']], h: 8.8 },   /* a ring at a time, slower than OR9's: the reviewers saw rings, bodies and the footnote land together */
-        { s: 'Every economy was expected to converge on it: the nearer the centre, the higher the place in the chain.', on: ['szN', 'hl3'], at: [[1.4, 'hl2'], [2.8, 'hl1'], [4.2, 'hl0']], h: 7.6 },
-        { s: 'Russia and China were expected to follow. They had no interest in joining on those terms.', cam: 'cnru', camMs: 1600, on: ['ru', 'ruN', 'cnru'], at: [[1.6, 'cn']], h: 7,
-          ask: { id: 'pickCN', kind: 'pick', iso: 'CHN', s: () => (compact ? 'Tap' : 'Pick') + ' China to see where it stands.',
-            r: () => 'A body’s card holds its figures. China in 1995: ' + pc1(sh0('CHN', 1995)) + ' of world GDP (IMF).', rh: 6 } }],
-      p: () => ['The Soviet Union dissolved on 26 December 1991 (Supreme Soviet, Declaration 142-N). “The end of history”: Francis Fukuyama, “The End of History?”, The National Interest, summer 1989; the book, 1992.',
-        'The allies lit are the sixteen members of NATO in 1991, of which eight stand on the picture as economies (Canada, France, Germany, Greece, Italy, the Netherlands, Norway and the United Kingdom), and the treaty allies of the Pacific on it: Japan, South Korea, the Philippines, Australia and Thailand (NATO, member countries; State Department, U.S. Collective Defense Arrangements). The Rio Treaty’s signatories in the Americas are not lit.',
-        'Russia joined the IMF on 1 June 1992 and the WTO on 22 August 2012 (IMF; WTO). China joined the WTO on 11 December 2001 (WTO).',
-        'The sizes on the picture are each economy’s share of world GDP in 1995, the first year it draws (IMF).'] };
+    /* EN-1 (12 Dec 2026): the prologue is no longer a film of its own. Its beats became the first beats of the tab's entrance, told in the
+       shared narrator's box (v2/orderin.js; the lines are in v2/lines.js). IN stays as the name of “before chapter 1” (the stage's flags and
+       its camera still know it); it has no beats to play. Its dated notes moved to the entrance's sources, in chapter 1's “Read”. */
+    const IN = { id: 'prologue', k: 'Introduction', t: 'The order', s: 'Introduction', cam: 'us', b: [], p: () => [] };
     /* OR10: the allies the prologue lights (NATO's sixteen members in 1991; the treaty allies of the Pacific). Booking points are not lit */
     const NATO = new Set(['CAN', 'FRA', 'DEU', 'GRC', 'ITA', 'NLD', 'NOR', 'GBR']), PAC = new Set(['JPN', 'KOR', 'PHL', 'AUS', 'THA']), ALLY = new Set([...NATO, ...PAC]);
     C.list.forEach(q => { if (q.bk || q.core) return; if (NATO.has(q.iso)) q.g.classList.add('al'); if (PAC.has(q.iso)) q.g.classList.add('alp'); if (q.iso === 'RUS') q.g.classList.add('ru'); });
@@ -162,7 +153,8 @@
     const idx = () => st.step === 'pp' ? 8 : st.step === 'cl' ? 9 : byYear(Math.round(st.yf));
     const chTitle = i => (CH[i].k && !CH[i].step ? CH[i].k + ' · ' : '') + CH[i].t;
     st.layer = 'earn'; st.pin = false; st.ch = -1; st.cam = 'all';
-    st.bt = null; st.fl = new Set(); st.intro = false; st.allNames = !!X.orrAllNames;   /* OR9: where the story stands (chapter, beat, seconds into it) and the flags in force */
+    st.bt = null; st.fl = new Set(); st.intro = false; st.allNames = !!X.orrAllNames;
+    let EN = null;   /* EN-1: the tab's entrance (v2/orderin.js), made at the end of this function */   /* OR9: where the story stands (chapter, beat, seconds into it) and the flags in force */
 
     /* ---------- the stage's parts ---------- */
     const hud = h('div', 'orr-hud'), dock = h('div', 'orr-dock'), side = h('div', 'orr-side'), tcard = h('div', 'orr-tc'); tcard.setAttribute('aria-hidden', 'true');
@@ -457,6 +449,7 @@
       st.sfx = sfx;
       if (!st.step && st.fl.has('szN')) note = 'Sizes: each economy’s share of world GDP in 1995, the first year the picture draws (IMF).';   /* OR10: the prologue speaks of 1991; the picture's figures begin in 1995 */
       if (st.step === 'cl' && st.fl.has('clS')) note = '* No pair of countries settles alone: surpluses meet deficits in one pool, and the pool buys dollar assets. Lines between the poles show a direction only.';   /* OR9: with the first line into the pool */   /* step 2's own starred lines */
+      if (EN && EN.on()) note = EN.note();   /* EN-1: a drawn scene says that it is drawn */
       if (note !== fnote.textContent) { fnote.textContent = note; st.nk = ''; } fnote.hidden = !note || compact; st.note = note;
       if (compact) { const tx = st.step ? '' : lay === 'earn' ? 'Grey lines: US firms’ affiliates’ income there, ' + (half(st.yf) ? 'first half of 2026' : yr) + ' (BEA)'
           : lay === 'paper' ? (yr < 2000 ? 'Gold lines: US Treasuries held abroad; none by country before 2000' : 'Gold lines: US Treasuries held there, ' + (yr >= 2026 ? 'Sep 2026' : 'end ' + yr) + ' (TIC)')
@@ -621,7 +614,7 @@
       if (i !== st.ch) { moved = true; st.ch = i; wrap.dataset.ch = CH[i].id;
         chb.forEach((b, j) => { if (j === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); b.classList.toggle('done', j < i); });
         cnt.textContent = 'Chapter ' + (i + 1) + ' / ' + NCH;   /* a phone held sideways: named, so that it is not read as the bar's count of stations */
-        if (!st.pin && CH[i].layer) st.layer = CH[i].layer;
+        if (!st.pin && CH[i].layer && !st.intro) st.layer = CH[i].layer;   /* EN-1: the entrance picks its own layer while the years move */
         st.ins = null; st.nk = ''; }
       /* OR9: a chapter reached by the years, with no beat running, stands as told to its end; the picture is drawn again with its flags */
       if (!run && !st.intro && (!st.bt || st.bt.ch !== i)) { setBeat(i, CH[i].b.length - 1, 1e9, true); requestAnimationFrame(() => { if (wrap.isConnected) C.render(st.yf); }); }
@@ -724,13 +717,14 @@
     }
     /* Pause keeps the picture as it is, mid-beat; navigation (the years, a chip, a key, full screen) ends the run and the chapter stands as told to its end */
     function pause() { if (!run) return; cancelAnimationFrame(run.raf); const f = run.film; st.resumeFirst = run.first; if (run.ph === 'ask' || run.ph === 'reply') { askClear(); if (run.ph === 'reply') { st.bt && (st.bt.t = 0); } } run = null; if (f || st.playing) { st.playing = false; C.play.textContent = '▶ Play'; C.play.setAttribute('aria-pressed', 'false'); } calmSync(); }
-    function filmStop() { const had = !!run || st.intro; pause(); st.resumeFirst = false; if (st.intro) endIntro(); if (had) { st.bt = null; C.hl(-1, false); st.hk = -1; requestAnimationFrame(() => { if (wrap.isConnected && !run) C.render(st.yf); }); } }
+    function filmStop() { if (EN && EN.on()) EN.end('skip');   /* EN-1: taking the years or a chapter in hand ends the entrance */ const had = !!run || st.intro; pause(); st.resumeFirst = false; if (st.intro) endIntro(); if (had) { st.bt = null; C.hl(-1, false); st.hk = -1; requestAnimationFrame(() => { if (wrap.isConnected && !run) C.render(st.yf); }); } }
     function playToggle() {
+      if (EN && EN.on()) EN.end('skip');   /* EN-1: Play during the entrance takes over: the film from chapter 1 */
       if (run && run.film) { pause(); return; }
       const B = st.bt;
       if (run) { const r = run; pause(); startRun(true, r.i, r.ph === 'card' ? -1 : r.b, r.t); return; }   /* a chapter being told becomes the film from where it is */
       if (B && !B.done && B.t < 1e9 && (B.b >= 0 || B.ch < 0)) { if (B.ch < 0) st.intro = true; startRun(true, B.ch, B.b, B.t); return; }   /* paused mid-beat: on from there */
-      if (B && B.done && B.ch === NCH - 1) { C.setStep(null); C.stepTo(1995); st.bt = null; chSync(); camTo('all', 0); intro(true); return; }   /* the end: again, from the introduction */
+      if (B && B.done && B.ch === NCH - 1) { C.setStep(null); C.stepTo(1995); st.bt = null; chSync(); camTo('all', 0); startRun(true, 0, -1); return; }   /* the end: again, from chapter 1 (EN-1: the entrance is not part of the film; the chip plays it) */
       if (B && B.done) { startRun(true, st.ch + 1, -1); return; }   /* a chapter told to its end: the film goes on with the next */
       startRun(true, st.ch, -1);   /* a chapter reached by the years: told from its start */
     }
@@ -752,42 +746,15 @@
     svg.addEventListener('click', ev => { const g = ev.target.closest && ev.target.closest('[data-b]'); if (g && isAsked(g.dataset.b)) setTimeout(() => answer('hand'), 0); });
     svg.addEventListener('keydown', ev => { if (ev.key !== 'Enter' && ev.key !== ' ') return; const g = ev.target.closest && ev.target.closest('[data-b]'); if (g && isAsked(g.dataset.b)) setTimeout(() => answer('hand'), 0); });
 
-    /* ---------- OR9: the introduction, once a visit, after the tab's entry screen has gone ---------- */
-    let skipB = null;
-    const esc = ev => { if (ev.key === 'Escape' && st.intro) { ev.preventDefault(); skipIntro(); } };
-    function endIntro() { st.intro = false; wrap.classList.remove('intro'); if (skipB) { skipB.remove(); skipB = null; } document.removeEventListener('keydown', esc); }
-    function skipIntro() { filmStop(); st.reach = true; camTo('all', reduce() ? 0 : 700); calmSync(); }   /* OR10: the camera comes back to the whole picture */
-    function intro(replay) {
-      if (st.step) C.setStep(null); st.intro = true; wrap.classList.add('intro'); setBeat(-1, -1, 0);
-      if (!skipB) { skipB = h('button', 'orr-skip', 'Skip the prologue'); skipB.type = 'button'; skipB.addEventListener('click', skipIntro); stage.append(skipB); document.addEventListener('keydown', esc); }
-      const film = replay || X.orrEnterAct === 'go';   /* “Start at the beginning” on the entry screen: the film runs on after the prologue */
-      startRun(film, -1, -1, 0);   /* OR10: from the prologue's card */
-    }
-    /* the orrery asks for the introduction on its first drawing at 1995 (orrery.js opening()). It is wanted once a visit, when the tab's entry screen
-       is due (a first visit as the site counts it); while that screen covers the tab, or is about to open, the stage stands empty and waits.
-       A visitor who has met the tab before, or switched the entry screens off, finds chapter 1 told to its end, with Play. */
-    function opening() {
-      if (full || X.orrOpened) return false;
-      const U = X.util, K_ = () => (X.enter && X.enter.key) || 'isx-enter-', seen = () => !!U && U.stGet(K_() + 'profit') === '1';
-      /* whether this visit wants the introduction; null while the entry screen's script has not run yet (the single-file build draws the stage first) */
-      const decide = () => { const E = X.enter; if (X.orrIntroWant !== undefined) return X.orrIntroWant; if (!E) return null;
-        const off = !U || U.stGet('isx-tips-sim') === 'off' || U.stGet('isx-enter') === 'off' || U.stGet('isx-intro') === 'off';
-        X.orrIntroWant = E.on === 'profit' || (!off && !seen() && (E.tabs || []).indexOf('profit') >= 0); return X.orrIntroWant; };
-      if (decide() === false) return false;
-      st.intro = true; wrap.classList.add('intro'); setBeat(-1, -1, 0, true); calmSync(); camTo(IN.cam, 0, 1995);   /* OR10: the prologue opens close on the centre */
-      const t0 = performance.now();
-      const poll = () => {
-        if (!wrap.isConnected || !st.intro || X.orrOpened || st.bt && st.bt.ch >= 0) return;
-        const w = decide();
-        if (w === null && performance.now() - t0 < 3000) { setTimeout(poll, 100); return; }
-        if (!w) { st.intro = false; wrap.classList.remove('intro'); st.bt = null; camTo('all', 0); calmSync(); C.render(st.yf); return; }   /* not wanted after all: chapter 1 as told to its end */
-        if (X.enter && X.enter.on) { X.orrEntrySeen = true; setTimeout(poll, 250); return; }   /* the screen is up */
-        if (!X.orrEntrySeen && !seen() && performance.now() - t0 < 4000) { setTimeout(poll, 250); return; }   /* the screen is still to come */
-        if (X.view !== 'profit' || document.hidden) { setTimeout(poll, 500); return; }
-        X.orrOpened = true; intro(false); };
-      setTimeout(poll, X.orrEntrySeen ? (reduce() ? 0 : 450) : 100);   /* after the screen has gone: start as it fades */
-      return true;
-    }
+    /* ---------- EN-1: the introduction is the tab's entrance (v2/orderin.js). The orrery asks for it on its first drawing at 1995 ---------- */
+    function endIntro() { st.intro = false; wrap.classList.remove('intro'); }
+    function skipIntro() { if (EN && EN.on()) EN.end('skip'); }
+    function opening() { return !full && EN ? EN.opening() : false; }
+    /* what the entrance asks of the stage: set the flags in force (and the ring lit, the layer), and hand the stage back */
+    function enSet(F, hk, lay) { st.bt = { ch: -1, b: 0, t: 0 }; st.fl = F; FLAGS.forEach(f => wrap.classList.toggle('b-' + f, F.has(f))); if (hk !== st.hk) { st.hk = hk; C.hl(hk, hk >= 0); } st.layer = lay; st.pin = false; st.say = null; capKey = ''; btKey = ''; st.ob = null; st.nk = ''; }
+    function enDone(how) { st.intro = false; wrap.classList.remove('intro'); st.reach = true; st.bt = null; st.resumeFirst = true; C.hl(-1, false); st.hk = -1; st.cam = 'all';
+      if (how !== 'done' && Math.abs(st.yf - 1995) > .01) C.stepTo(1995);   /* Skip lands where a returning reader lands: chapter 1, told to its end */
+      camTo('all', reduce() ? 0 : 700); calmSync(); chSync(); C.settle(); requestAnimationFrame(() => { if (wrap.isConnected && !run) C.render(st.yf); }); }
 
     /* ---------- the narrator ---------- */
     /* where a sheet scrolls (a phone's narrator, a middle-sized stage's notices), a soft lower edge says there is more */
@@ -815,7 +782,8 @@
         fullT.append(h('small', '', S.src)); return;
       }
       if (i === 0 && R.q && R.q.textContent) fullT.append(h('p', 'epi', R.q.textContent));
-      fullT.append(h('p', 'd', c.p().join(' '))); if (st.note) fullT.append(h('p', 'ast', st.note));   /* OR8's dated sentences and the footnote: the detail, read when asked */
+      fullT.append(h('p', 'd', c.p().join(' '))); if (st.note) fullT.append(h('p', 'ast', st.note));
+      if (i === 0 && EN) fullT.append(EN.srcNode(h));   /* EN-1: the dated facts and sources of the introduction */   /* OR8's dated sentences and the footnote: the detail, read when asked */
       const ev = C.evAt(yr), blocks = [];
       if (yr >= LW) { ne.textContent = ''; notice(ne, '2026 · Pax Silica grows', 'e now', 'More governments sign through the year.', 'State Department, Pax Silica page, list read 21 Nov 2026'); }   /* 2025's own notice, Pax Silica, is the chapter before */
       else if (ev) notice(ne, ev.year + ' · ' + ev.label, 'e' + (ev.year === yr ? ' now' : ''), ev.line, ev.src, blocks); else ne.textContent = '';
@@ -833,7 +801,7 @@
     }
 
     /* OR-B1: the light under the picture (v2/orrlight.js), one swappable layer; started on the first drawing and stopped when the stage goes */
-    function draw(g) { chSync(); maskSync(); drawRim(g); drawFx(g); if (cue) cueAt(); if (askTag) tagAt();
+    function draw(g) { chSync(); maskSync(); drawRim(g); drawFx(g); if (EN) EN.draw(g); if (cue) cueAt(); if (askTag) tagAt();
       if (!LT && X.orrLight && !draw.tried) { draw.tried = true; LT = X.orrLight(C); } }
     /* OR-B1: on a laptop the card of the body picked floats at the right; where it would cover that very body (China in the prologue's close-up,
        say), it moves to the left, over the counters, so the body stays in reach of the pointer */
@@ -844,7 +812,8 @@
       clearTimeout(dwell); if (q && isAsked(q.id)) dwell = setTimeout(() => { if (st.sel === q.id && isAsked(q.id)) answer('hand'); }, 900); }   /* OR10: a mouse resting on the body asked for picks it */
     function onStep() { chSync(); navSync(); capKey = ''; C.render(st.yf); }   /* the picture is drawn again so that its layer, its starred line and its names are the step's (or the chapter's) own */
     wrap.dataset.layer = st.layer;
-    return { box, draw, narr, obstacles, inc, half, playToggle, filmStop, go, chTitle: () => chTitle(st.ch < 0 ? idx() : st.ch), idx, onSel, onStep, fillKey, camTo, dock, chs, nar, hud, wide, land, CH, setLayer, card,
+    EN = X.orrEntrance ? X.orrEntrance({ C, st, L, Vw, Sx, Sy, el, h, wrap, stage, svg, hud, compact, ph, gV, gT, isoB, clamp, lerp, reduce, full, set: enSet, camTo, filmStop: () => { pause(); st.resumeFirst = false; }, calm: calmSync, endIntro: enDone, chapter: () => CH[st.ch < 0 ? idx() : st.ch].id }) : null;
+    return { en: EN, box, draw, narr, obstacles, inc, half, playToggle, filmStop, go, chTitle: () => chTitle(st.ch < 0 ? idx() : st.ch), idx, onSel, onStep, fillKey, camTo, dock, chs, nar, hud, wide, land, CH, setLayer, card,
       IN, streamOn, nameMode, arcOk, opening, beats: () => ({ IN, CH: CH.map(c => ({ id: c.id, b: c.b })), asks: [IN].concat(CH).flatMap(c => c.b.filter(x => x.ask).map(x => ({ id: x.ask.id, kind: x.ask.kind, s: x.ask.s(), r: x.ask.r ? x.ask.r() : '', rh: x.ask.rh || 0 }))) }),
       where: () => ({ bt: st.bt, run: run ? { film: run.film, i: run.i, b: run.b, ph: run.ph, first: run.first } : null, intro: st.intro, fl: [...st.fl], ask: st.ask ? st.ask.id : null, say: st.say || '' }), skip: skipIntro, handY, yearDone, answer,
       light: () => LT, userView: () => { st.cam = 'user'; cancelAnimationFrame(camRaf); }, resetCam: () => { st.cam = CH[st.ch < 0 ? 0 : st.ch].cam; } };

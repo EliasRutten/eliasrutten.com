@@ -1,0 +1,244 @@
+/* The Imperial Stack v2 · orderin.js (round EN-1, 12 Dec 2026; handoff claude/handoffs/en-1-entrance-build-12-dec.md §2.4 and §2.5)
+   THE ORDER'S ENTRANCE. It replaces the tab's entry screen (v2/enter.js, 'profit') and the prologue (IN in v2/stage8.js): the order's own
+   stage comes to life beat by beat while Elias tells it in the shared box (v2/narrator.js), in his own sentences (v2/lines.js, 'profit').
+   Nothing stands in front of the stage; Skip is always there; a reader who has seen it lands on the working view, and the chip
+   (“Elias Rutten · the introduction”) brings back the beat that belongs to the chapter they are in.
+   The stage (v2/stage8.js) hands this file its tools once per instance (X.orrEntrance(ctx)) and asks it three things: opening() when the
+   picture is first drawn, draw(g) on every drawing, and note() for the footnote under the picture.
+   A beat's picture is a pure function of the beat and of the cues fired so far: its flags (the stage's own: us, al, r0–r4, cn, rim, fx,
+   def, tic, a2016, curt … and this file's: the drawn scenes), the year the picture stands in, its flow layer and its camera. So Back
+   gives the beat before whole, a redraw of the stage (a resize) changes nothing, and tools/entrance-check.js can ask every beat what it
+   shows. The new drawings Elias approved on 12 Dec: the British order (sepia, an illustration), the two camps of the Cold War, the three
+   pillars, the worker counter; also the royalty line, the iPhone's two tags and two dated tags. Each carries its name on the picture.
+   Seam: stage.en { on(), k, start(k), end(how), sig(), beats, flagsOf(k, fired) }; X.orrEn (state that survives a redraw). */
+(function () {
+  'use strict';
+  var X = window.ISX; if (!X) return;
+  var KEY = 'isx-enter-profit';   /* the tab's one browser key: the same one the entry screen used, so nobody who has met the tab is made to sit through it */
+  var S0 = X.orrEn = X.orrEn || { on: false, k: 0, fired: [], seen: false };
+  var SHORT = { full: ['us', 'al', 'alp', 'ru', 'cn', 'r0', 'r1', 'r2', 'r3', 'r4', 'rim', 'rimI', 'rimF'], names: ['rn0', 'rn1', 'rn2', 'rn3', 'nm0', 'nm1', 'nm2', 'nm3'], pilAll: ['pil', 'pil1', 'pil2', 'pil3', 'pilB', 'pilX1', 'pilX3'] };
+  /* this file's own parts of the picture (the stage's flags are in stage8.js FLAGS) */
+  var ENF = ['gbSun', 'gbRing', 'gbIn', 'gbOut', 'gbLoan', 'gbLoop', 'gbPulse', 'gbRiv', 'gbSteel', 'gbFin', 'gbFence', 'gbPref', 'gbSter', 'cw44', 'cwPole', 'cwBloc', 'cwGone', 'conv', 'ghost', 'count', 'roy', 'iph',
+    'pil', 'pil1', 'pil2', 'pil3', 'pilB', 'pilX1', 'pilX3', 'pilBr3', 'pilH', 'cap', 'xi', 'life', 'hand'];
+  var expand = function (a) { var o = []; (a || []).forEach(function (f) { if (SHORT[f]) SHORT[f].forEach(function (x) { o.push(x); }); else o.push(f); }); return o; };
+  var off = function () { var U = X.util; return !U || U.stGet('isx-tips-sim') === 'off' || U.stGet('isx-enter') === 'off' || U.stGet('isx-intro') === 'off'; };
+  var seen = function () { return !!X.util && X.util.stGet(KEY) === '1'; };
+  if (window.__isxReplay && X.util) X.util.stSet(KEY, null);
+
+  X.orrEntrance = function (T) {
+    var C = T.C, st = T.st, L = T.L, Vw = T.Vw, Sx = T.Sx, Sy = T.Sy, el = T.el, wrap = T.wrap, stage = T.stage, gV = T.gV, gT = T.gT, isoB = T.isoB, clamp = T.clamp, lerp = T.lerp, reduce = T.reduce;
+    var D = X.LINES && X.LINES.profit; if (!D || T.full) return null;
+    var B = D.intro, N = B.length, tw = 0, chip = null, litT = 0;
+
+    /* ---------- what a beat shows ---------- */
+    function stateOf(k, fired) {
+      var b = B[k], F = [], y = b.y || 1995, lay = b.lay || 'earn', cam = b.cam || 'all';
+      expand(b.on).concat(expand(fired)).forEach(function (f) { var m = /^([YLC]):(.+)$/.exec(f); if (!m) { if (F.indexOf(f) < 0) F.push(f); return; } if (m[1] === 'Y') y = +m[2]; else if (m[1] === 'L') lay = m[2]; else cam = m[2]; });
+      return { F: F, y: y, lay: lay, cam: cam, scene: b.scene || '', data: !!b.y };
+    }
+    function year(y, jump) {
+      cancelAnimationFrame(tw); tw = 0; if (Math.abs(st.yf - y) < .01) return;
+      if (jump || reduce()) { C.stepTo(y); return; }
+      var a = st.yf, d = Math.max(700, Math.min(2600, Math.abs(y - a) * 420)), t0 = performance.now();
+      var f = function (now) { if (!wrap.isConnected || !S0.on) return; var q = clamp((now - t0) / d, 0, 1); C.stepTo(lerp(a, y, q * q * (3 - 2 * q))); tw = q < 1 ? requestAnimationFrame(f) : 0; };
+      tw = requestAnimationFrame(f);
+    }
+    function apply(jump) {
+      var s = stateOf(S0.k, S0.fired), hk = -1;
+      s.F.forEach(function (f) { if (/^hl\d$/.test(f)) hk = +f.charAt(2); });
+      wrap.classList.add('intro', 'en'); wrap.dataset.scene = s.scene; wrap.classList.toggle('en-yr', s.data); wrap.dataset.en = B[S0.k].id; X.root.classList.add('orr-en-on');
+      ENF.forEach(function (f) { wrap.classList.toggle('b-' + f, s.F.indexOf(f) >= 0); });
+      T.set(new Set(s.F), hk, s.lay);
+      var yr = C.counters && C.counters.querySelector('.orr-yr'), sr = stage.getBoundingClientRect(), r = yr ? yr.getBoundingClientRect() : null;
+      if (r && r.width) { HP = [Math.round(r.left - sr.left), Math.round(r.bottom - sr.top) + 12]; stage.style.setProperty('--enfn', (HP[1] - 4) + 'px'); }
+      year(s.y, jump); T.camTo(s.cam, jump || reduce() ? 0 : 1100, s.y);
+      C.render(st.yf);
+      if (s.F.indexOf('hand') >= 0) lit(true);
+    }
+    function lit(on) { clearTimeout(litT); if (C.play) C.play.classList.toggle('nrb-lit', !!on); if (on) litT = setTimeout(function () { lit(false); }, 6000); }
+
+    /* ---------- the telling ---------- */
+    function place(ph) { var r = stage.getBoundingClientRect(), b = Math.max(ph ? 8 : 12, Math.round(window.innerHeight - r.bottom) + (ph ? 8 : 12)); return ph ? { b: b } : { b: b, x: Math.round(r.left + r.width / 2 - Math.min(1000, r.width - 40) / 2), w: Math.round(Math.min(1000, r.width - 40)) }; }
+    function meta(b, i) { return '<b>' + D.n + ' of 05</b> · ' + X.util.esc(D.tab) + ' · ' + X.util.esc(b.t); }
+    function start(k) {
+      if (!X.narrator) return false;
+      T.filmStop(); S0.on = true; S0.k = clamp(k || 0, 0, N - 1); S0.fired = []; S0.seen = true; X.orrOpened = true;
+      if (X.util) X.util.stSet(KEY, '1');
+      st.intro = true; st.reach = false; if (st.step) C.setStep(null); if (st.sel) C.unpick();
+      if (chip) X.narrator.chipOff('profit');
+      apply(true); T.calm();
+      X.narrator.open({ id: 'profit', who: D.who, beats: B, at: S0.k, meta: meta, place: place, skip: 'Skip the introduction', endLabel: D.end,
+        onBeat: function (i, dir) { S0.k = i; S0.fired = []; apply(dir <= 0); },
+        onCue: function (i, names, pi, all) { S0.fired = all; apply(false); },
+        onEnd: function (how) { end(how, true); } });
+      X.emit('enter', { tab: 'profit', act: 'open' });
+      return true;
+    }
+    /* the hand-over: the order as it stands in the year the telling reached (Skip: 2026, the whole picture), the working controls back */
+    function end(how, fromBox) {
+      if (!S0.on) return; S0.on = false; cancelAnimationFrame(tw); tw = 0;
+      if (!fromBox && X.narrator && X.narrator.on === 'profit') X.narrator.close('skip');
+      X.root.classList.remove('orr-en-on'); wrap.classList.remove('en', 'en-yr'); delete wrap.dataset.scene; delete wrap.dataset.en; ENF.forEach(function (f) { wrap.classList.remove('b-' + f); });
+      T.endIntro(how === 'done' ? 2026 : 2026);
+      if (how === 'done') lit(true);
+      showChip();
+      X.emit('enter', { tab: 'profit', act: how === 'done' ? 'go' : 'skip' });
+    }
+    function showChip() {
+      if (!X.narrator) return;
+      chip = X.narrator.chip({ id: 'profit', who: D.who, host: stage, label: D.chip, title: 'What the introduction said about this chapter; or play it again',
+        onPress: function () { var ch = T.chapter(), id = D.steps[ch] || B[0].id, b = B.filter(function (x) { return x.id === id; })[0] || B[0];
+          X.narrator.say({ id: 'profit', who: D.who, pages: b.pages.map(function (p) { return { s: p.s }; }), meta: function () { return '<b>' + X.util.esc(b.t) + '</b> · from the introduction'; }, place: place, next: 'Close', keepFocus: false,
+            alt: { label: 'Play the introduction', fn: function () { start(0); } } }); } });
+    }
+    /* the picture's first drawing: a first visit to the tab gets the entrance; anyone else the working view and the chip */
+    function opening() {
+      if (S0.on) { resume(); return true; }
+      if (X.orrOpened) { if (S0.seen || seen()) showChip(); return false; }
+      if (off() || seen() || !X.narrator) { X.orrOpened = true; if (!off()) showChip(); return false; }
+      X.orrOpened = true; st.intro = true; wrap.classList.add('intro', 'en'); wrap.dataset.scene = 'gb'; T.set(new Set(), -1, 'earn'); T.calm();
+      var t0 = performance.now(), poll = function () {
+        if (!wrap.isConnected || S0.on) return;
+        if (X.view !== 'profit' || document.hidden || (X.enter && X.enter.on) || X.root.classList.contains('op-on')) { if (performance.now() - t0 < 120000) setTimeout(poll, 300); return; }
+        start(0); };
+      setTimeout(poll, reduce() ? 0 : 350);
+      return true;
+    }
+    function resume() { if (!S0.on) return; st.intro = true; apply(true); T.calm(); if (X.narrator && X.narrator.on === 'profit') X.narrator.relay(); }
+    if (X.on && !X.orrEnBound) { X.orrEnBound = true;
+      X.on('view', function (v) { if (v !== 'profit' && S0.on && X.orrEnLive) X.orrEnLive.end('skip'); if (v !== 'profit' && X.narrator && X.narrator.on === 'profit') X.narrator.close('close'); }); }
+    X.orrEnLive = { end: end, start: start };
+
+    /* ---------- the drawings ---------- */
+    var NS = 'en-', gE = el('g', { class: 'orr-en', 'aria-hidden': 'true' }), gH = el('g', { class: 'orr-enh', 'aria-hidden': 'true' }), made = false, P = {}, TX = {}, H = {}, HP = [16, 200];
+    var PW = T.compact ? 236 : 262, PX = [PW * .2, PW * .5, PW * .8];
+    gV.appendChild(gE); T.svg.appendChild(gH);
+    var pre = function (cls, p) { return cls.split(' ').map(function (c) { return p + c; }).join(' '); };
+    var mk = function (id, tag, cls, a) { var n = el(tag, Object.assign({ class: pre(cls, NS) }, a || {})); gE.appendChild(n); P[id] = n; return n; };
+    var tx = function (id, cls, t, anchor) { var n = el('text', { class: 'orr-ent ' + pre(cls, 'ent-'), 'text-anchor': anchor || 'middle' }, t); gT.appendChild(n); TX[id] = n; return n; };
+    var at = function (id, x, y) { var n = TX[id]; n.setAttribute('x', Sx(x).toFixed(1)); n.setAttribute('y', Sy(y).toFixed(1)); };
+    var atS = function (id, sx, sy) { var n = TX[id]; n.setAttribute('x', sx.toFixed(1)); n.setAttribute('y', sy.toFixed(1)); };
+    var GB = [['arg', 'Argentina', 158, 0], ['ind', 'India', 22, 0], ['aus', 'Australia', 62, 0], ['can', 'Canada', 232, 0], ['ger', 'Germany', 318, 1], ['usa', 'United States', 196, 1], ['jpn', 'Japan', 272, 1]];
+    function make() {
+      made = true;
+      var defs = C.defs, gid = C.gid || '';
+      var g1 = el('radialGradient', { id: 'en-gb' + gid }); g1.append(el('stop', { offset: '0', 'stop-color': '#fff1d6' }), el('stop', { offset: '.4', 'stop-color': '#d9a765', 'stop-opacity': .6 }), el('stop', { offset: '1', 'stop-color': '#b9833f', 'stop-opacity': 0 })); defs.append(g1);
+      var g2 = el('radialGradient', { id: 'en-su' + gid }); g2.append(el('stop', { offset: '0', 'stop-color': '#ffe9de' }), el('stop', { offset: '.4', 'stop-color': '#f08a5d', 'stop-opacity': .62 }), el('stop', { offset: '1', 'stop-color': '#b23a1c', 'stop-opacity': 0 })); defs.append(g2);
+      ['s', 'l'].forEach(function (k) { var m = el('marker', { id: 'en-m' + k + gid, viewBox: '0 0 10 10', refX: 8.5, refY: 5, markerWidth: 8, markerHeight: 8, orient: 'auto-start-reverse', markerUnits: 'userSpaceOnUse' }); m.append(el('path', { d: 'M1 1.5L9 5L1 8.5z', class: 'en-mk' + k })); defs.append(m); });
+      /* the British order */
+      mk('gbRingA', 'ellipse', 'gb ring a'); mk('gbRingB', 'ellipse', 'gb ring b');
+      mk('gbFence', 'ellipse', 'gb fence');
+      GB.forEach(function (b) { mk('in' + b[0], 'path', 'gb fl in' + (b[3] ? ' riv' : ''), { fill: 'none', 'marker-end': 'url(#en-ms' + gid + ')' }); mk('ln' + b[0], 'path', 'gb fl loan' + (b[3] ? ' riv' : ''), { fill: 'none', 'marker-end': 'url(#en-ml' + gid + ')' }); });
+      mk('gbOutP', 'path', 'gb fl out', { fill: 'none', 'marker-end': 'url(#en-ms' + gid + ')' });
+      mk('gbLoopP', 'path', 'gb loop', { fill: 'none', pathLength: 1 });
+      mk('gbGl', 'circle', 'gb glow', { fill: 'url(#en-gb' + gid + ')' }); mk('gbCity', 'circle', 'gb city', { fill: 'none' }); mk('gbCo', 'circle', 'gb core');
+      GB.forEach(function (b) { mk('b' + b[0], 'circle', 'gb bd' + (b[3] ? ' riv' : '')); tx('b' + b[0], 'gb nm' + (b[3] ? ' riv' : ''), b[1].toUpperCase()); });
+      tx('gbName', 'gb hd', 'BRITAIN'); tx('gbSub', 'gb sm', 'London'); tx('gbInT', 'gb fl in', 'food and raw materials'); tx('gbOutT', 'gb fl out', 'manufactures'); tx('gbLoanT', 'gb fl loan', 'loans from the City');
+      tx('gbLoopT', 'gb loopt', 'one machine: the market guarantees the loans'); tx('gbSteelT', 'gb steel', 'Steel, 1913: United States about 31m tons · Germany 17.3m · Britain 7.7m');
+      tx('gbFinT', 'gb fin', 'THE CITY · FINANCE'); tx('gbPrefT', 'gb fence', 'IMPERIAL PREFERENCE · 1932'); tx('gbSterT', 'gb fence', 'THE STERLING AREA · 1931');
+      /* the two camps */
+      tx('cw44T', 'cw tag', '1944 · BRETTON WOODS'); tx('cwUsT', 'cw sm', 'Washington');
+      mk('cwGl', 'circle', 'cw glow', { fill: 'url(#en-su' + gid + ')' }); mk('cwCo', 'circle', 'cw core'); mk('cwRu', 'circle', 'cw frag'); mk('cwKz', 'circle', 'cw frag');
+      mk('cwCn', 'circle', 'cw bloc'); mk('cwVn', 'circle', 'cw bloc');
+      tx('cwName', 'cw hd', 'SOVIET UNION'); tx('cwSub', 'cw sm', 'Moscow'); tx('cwCnT', 'cw bloct', 'CHINA'); tx('cwVnT', 'cw bloct', 'VIETNAM'); tx('cwRuT', 'cw fragt', 'RUSSIA'); tx('cwKzT', 'cw fragt', 'KAZAKHSTAN'); tx('cwDate', 'cw date', '26 Dec 1991');
+      /* on the stage itself */
+      mk('convR', 'path', 'conv', { fill: 'none' }); mk('convC', 'path', 'conv', { fill: 'none' }); tx('convT', 'conv', 'expected to converge');
+      mk('royP', 'path', 'roy', { fill: 'none', 'marker-end': 'url(#en-ml' + gid + ')' }); tx('royT', 'roy', 'fees for patents, brands and software*');
+      mk('lifeP', 'path', 'life', { fill: 'none' }); tx('lifeT', 'life', 'the lifeline');
+      tx('capT', 'tag', '6 Jan 2021 · the Capitol'); tx('xiT', 'tag', 'Xi to Putin · Moscow, 21 March 2023');
+      /* two panels in the stage's own left column, under the year (they are not on the picture, so the camera never moves them):
+         the worker counter, and the three pillars, which stay to the end */
+      var hx = function (par, tag, cls, a, t) { var n = el(tag, Object.assign({ class: pre(cls, 'enh-') }, a || {}), t); par.appendChild(n); return n; };
+      H.cnt = hx(gH, 'g', 'cnt'); hx(H.cnt, 'rect', 'plate', { x: 0, y: 0, width: PW, height: 78, rx: 14 });
+      hx(H.cnt, 'text', 'num', { x: 14, y: 31 }, '1.46bn → 2.93bn'); hx(H.cnt, 'text', 'sm', { x: 14, y: 50 }, 'WORKERS IN THE WORLD ECONOMY, BEFORE AND AFTER'); hx(H.cnt, 'text', 'sm', { x: 14, y: 64 }, 'CHINA, INDIA AND THE SOVIET BLOC JOINED · FREEMAN, 2006');
+      H.gh = hx(gH, 'g', 'gh'); hx(H.gh, 'rect', 'plate', { x: 0, y: 0, width: PW, height: 92, rx: 14 }); hx(H.gh, 'text', 'hd', { x: 14, y: 22 }, 'BRITAIN’S MACHINE, A CENTURY EARLIER');
+      hx(H.gh, 'path', 'lens', { d: 'M52 58Q' + (PW / 2) + ' 34 ' + (PW - 62) + ' 58Q' + (PW / 2) + ' 82 52 58Z' }); hx(H.gh, 'circle', 'sup', { cx: 46, cy: 58, r: 5 }); hx(H.gh, 'circle', 'lon', { cx: PW - 54, cy: 58, r: 9 });
+      hx(H.gh, 'text', 'sm', { x: PW / 2, y: 43, 'text-anchor': 'middle' }, 'goods in →'); hx(H.gh, 'text', 'sm go', { x: PW / 2, y: 82, 'text-anchor': 'middle' }, '← loans out'); hx(H.gh, 'text', 'sm', { x: 14, y: 82 }, 'suppliers'); hx(H.gh, 'text', 'sm', { x: PW - 14, y: 82, 'text-anchor': 'end' }, 'London');
+      H.iph = hx(gH, 'g', 'iph'); hx(H.iph, 'rect', 'plate', { x: 0, y: 0, width: PW, height: 78, rx: 14 }); hx(H.iph, 'text', 'hd', { x: 14, y: 22 }, 'THE iPHONE 4 · WHO KEEPS THE PRICE');
+      hx(H.iph, 'text', 'num', { x: 14, y: 48 }, 'Apple ≈58%'); hx(H.iph, 'text', 'sm', { x: 14, y: 66 }, 'LABOUR IN CHINA 1.8% · KRAEMER ET AL., 2011');
+      H.pil = hx(gH, 'g', 'pil'); hx(H.pil, 'rect', 'plate', { x: 0, y: 0, width: PW, height: 150, rx: 14 });
+      hx(H.pil, 'text', 'hd', { x: 14, y: 22 }, 'THE PAX AMERICANA · THREE PILLARS'); hx(H.pil, 'text', 'ill', { x: 14, y: 141 }, 'an illustration');
+      hx(H.pil, 'path', 'roof', { d: 'M18 38H' + (PW - 18) }); hx(H.pil, 'path', 'floor', { d: 'M18 104H' + (PW - 18) });
+      [1, 2, 3].forEach(function (i) { var x = PX[i - 1]; H['p' + i] = hx(H.pil, 'rect', 'p p' + i, { rx: 3 }); H['c' + i] = hx(H.pil, 'path', 'crack c' + i, { fill: 'none' });
+        H['t' + i] = hx(H.pil, 'text', 'lb t' + i, { x: x, y: 118, 'text-anchor': 'middle' }); [['POWER', ''], ['DOLLAR AND', 'MARKET'], ['SOCIAL', 'CONTRACT']][i - 1].forEach(function (w, j) { if (w) H['t' + i].appendChild(el('tspan', { x: x, dy: j ? 12 : 0 }, w)); }); });
+      gE.querySelectorAll('*').forEach(function (n) { n.classList.add('en-x'); n.style.opacity = '0'; }); Object.keys(TX).forEach(function (k) { TX[k].style.opacity = '0'; }); [H.cnt, H.pil, H.gh, H.iph].forEach(function (n) { n.style.opacity = '0'; });
+    }
+    var has = function (f) { return st.fl.has(f); };
+    /* what is on the picture: each drawing by the scene it belongs to and the flag that brings it (a number is its strength) */
+    function vis(sc) {
+      var gb = function (f) { return sc === 'gb' && has(f); }, cw = function (f) { return sc === 'cw' && has(f); }, gone = has('cwGone'), loop = has('gbLoop'), V = {};
+      ['gbRingA', 'gbRingB'].forEach(function (k) { V[k] = gb('gbRing'); }); V.gbFence = gb('gbFence') ? .95 : 0; V.gbOutP = gb('gbOut') ? (loop ? .2 : 1) : 0; V.gbLoopP = gb('gbLoop'); V.gbGl = V.gbCo = gb('gbSun'); V.gbCity = gb('gbFin');
+      GB.forEach(function (b) { V['b' + b[0]] = gb('gbRing'); V['in' + b[0]] = !b[3] && gb('gbIn') ? (loop ? .2 : 1) : 0; V['ln' + b[0]] = !b[3] && gb('gbLoan') ? (loop ? .2 : 1) : 0; });
+      var T2 = {}; GB.forEach(function (b) { T2['b' + b[0]] = gb('gbRing'); });
+      T2.gbName = T2.gbSub = gb('gbSun'); T2.gbInT = gb('gbIn') && !loop; T2.gbOutT = gb('gbOut') && !loop; T2.gbLoanT = gb('gbLoan') && !loop; T2.gbLoopT = gb('gbLoop') && !has('gbRiv'); T2.gbSteelT = gb('gbSteel');
+      T2.gbFinT = gb('gbFin'); T2.gbPrefT = gb('gbPref'); T2.gbSterT = gb('gbSter');
+      T2.cw44T = T2.cwUsT = cw('cw44'); V.cwGl = V.cwCo = cw('cwPole') && !gone; T2.cwName = T2.cwSub = cw('cwPole') && !gone; V.cwCn = V.cwVn = T2.cwCnT = T2.cwVnT = cw('cwBloc'); V.cwRu = V.cwKz = T2.cwRuT = T2.cwKzT = T2.cwDate = cw('cwGone');
+      V.convR = V.convC = T2.convT = has('conv'); V.royP = T2.royT = has('roy'); V.lifeP = T2.lifeT = has('life'); T2.capT = has('cap'); T2.xiT = has('xi');
+      var so = function (n, on) { var o = on ? '1' : '0'; if (n.style.opacity !== o) n.style.opacity = o; };
+      so(H.cnt, has('count')); so(H.pil, has('pil')); so(H.gh, has('ghost')); so(H.iph, has('iph')); [1, 2, 3].forEach(function (i) { so(H['p' + i], has('pil' + i)); so(H['t' + i], has('pil' + i)); });
+      so(H.c1, has('pilX1') && !has('pilH')); so(H.c2, false); so(H.c3, has('pilX3'));
+      Object.keys(P).forEach(function (k) { var o = String(+V[k] || 0); if (P[k].style.opacity !== o) P[k].style.opacity = o; });
+      Object.keys(TX).forEach(function (k) { var o = String(+T2[k] || 0); if (TX[k].style.opacity !== o) TX[k].style.opacity = o; });
+    }
+    var bow = function (A, Bp, k) { var dx = Bp[0] - A[0], dy = Bp[1] - A[1], d = Math.hypot(dx, dy) || 1, mx = (A[0] + Bp[0]) / 2 - dy / d * k, my = (A[1] + Bp[1]) / 2 + dx / d * k; return 'M' + A[0].toFixed(1) + ' ' + A[1].toFixed(1) + 'Q' + mx.toFixed(1) + ' ' + my.toFixed(1) + ' ' + Bp[0].toFixed(1) + ' ' + Bp[1].toFixed(1); };
+    var cut = function (A, Bp, ra, rb) { var dx = Bp[0] - A[0], dy = Bp[1] - A[1], d = Math.hypot(dx, dy) || 1; return [[A[0] + dx / d * ra, A[1] + dy / d * ra], [Bp[0] - dx / d * rb, Bp[1] - dy / d * rb]]; };
+    function draw(g) {
+      if (!S0.on) { if (made && gE.style.display !== 'none') { gE.style.display = 'none'; gH.style.display = 'none'; Object.keys(TX).forEach(function (k) { TX[k].style.opacity = '0'; }); } return; }
+      if (!made) make(); gE.style.display = ''; gH.style.display = '';
+      vis(wrap.dataset.scene || '');
+      var sc = wrap.dataset.scene || '', cx = L.cx, cy = L.cy, PB = C.pbox(), set = function (id, a) { var n = P[id]; Object.keys(a).forEach(function (k) { n.setAttribute(k, typeof a[k] === 'number' ? a[k].toFixed(1) : a[k]); }); };
+      var ph = !!L.ph, rxA = L.rx[4] * .9, ryA = L.ry[4] * .9, rxB = L.rx[4] * 1.42, ryB = L.ry[4] * 1.42;   /* the drawn order has the stage to itself: as wide as the rim will be */
+      if (sc === 'gb') {
+        var pos = {}, pt = function (deg, ring) { var t = deg * Math.PI / 180; return [cx + (ring ? rxB : rxA) * Math.cos(t), cy + (ring ? ryB : ryA) * Math.sin(t)]; };
+        set('gbRingA', { cx: cx, cy: cy, rx: rxA, ry: ryA }); set('gbRingB', { cx: cx, cy: cy, rx: rxB, ry: ryB });
+        set('gbFence', { cx: cx, cy: cy, rx: (rxA + rxB) / 2, ry: (ryA + ryB) / 2 });
+        set('gbGl', { cx: cx, cy: cy, r: has('gbFin') ? 104 : 76 }); set('gbCo', { cx: cx, cy: cy, r: 16 }); set('gbCity', { cx: cx, cy: cy, r: 30 });
+        GB.forEach(function (b) { var p = pos[b[0]] = pt(b[2], b[3]), big = b[3] && has('gbRiv'); set('b' + b[0], { cx: p[0], cy: p[1], r: big ? (b[0] === 'usa' ? 15 : b[0] === 'ger' ? 12 : 9) : 6 });
+          var up = p[1] < cy; at('b' + b[0], p[0], p[1] + (up ? -1 : 1) * ((big ? 15 : 6) + 9) / Vw.k + (up ? 0 : 7 / Vw.k));
+          var c1 = cut(p, [cx, cy], 9, 26), c2 = cut([cx, cy], p, 26, 10); set('in' + b[0], { d: bow(c1[0], c1[1], 14) }); set('ln' + b[0], { d: bow(c2[0], c2[1], 14) }); });
+        var o1 = cut([cx, cy], pos.ind, 26, 10); set('gbOutP', { d: bow(o1[0], o1[1], -16) });
+        /* one loop: Argentina's goods in and the City's loan out, closed */
+        var a1 = cut(pos.arg, [cx, cy], 9, 26), a2 = cut([cx, cy], pos.arg, 26, 9); set('gbLoopP', { d: bow(a1[0], a1[1], 14) + ' ' + bow(a2[0], a2[1], 14).replace(/^M[^Q]+/, 'L' + a2[0][0].toFixed(1) + ' ' + a2[0][1].toFixed(1)) + 'Z' });
+        at('gbName', cx, cy + 46 / Vw.k); at('gbSub', cx, cy + 60 / Vw.k); at('gbFinT', cx, cy - 42 / Vw.k);
+        var mid = function (A, Bp, k, f) { var dx = Bp[0] - A[0], dy = Bp[1] - A[1], d = Math.hypot(dx, dy) || 1; return [A[0] + dx * f - dy / d * k, A[1] + dy * f + dx / d * k]; };
+        var m1 = mid(pos.arg, [cx, cy], 24, .42), m2 = mid([cx, cy], pos.ind, -30, .6), m3 = mid([cx, cy], pos.can, 26, .62);
+        at('gbInT', m1[0], m1[1]); at('gbOutT', m2[0], m2[1]); at('gbLoanT', m3[0], m3[1]);
+        at('gbLoopT', cx, cy + ryA + 26 / Vw.k); at('gbSteelT', cx, cy + ryA + 26 / Vw.k);
+        at('gbPrefT', cx, cy - (ryA + ryB) / 2 - 9 / Vw.k); at('gbSterT', cx, cy + (ryA + ryB) / 2 + 18 / Vw.k);
+      }
+      if (sc === 'cw') {
+        var U = g.Uc || [cx, cy], S = [cx + (ph ? 0 : L.rx[4] * .86), cy + (ph ? L.ry[4] * 1.5 : 0)], gone = has('cwGone');
+        at('cw44T', U[0], U[1] - 46 / Vw.k); at('cwUsT', U[0], U[1] + 44 / Vw.k);
+        set('cwGl', { cx: S[0], cy: S[1], r: 52 }); set('cwCo', { cx: S[0], cy: S[1], r: gone ? 7 : 12 });
+        set('cwRu', { cx: S[0] + 4, cy: S[1], r: 8 }); set('cwKz', { cx: S[0] + 30, cy: S[1] + 22, r: 4.5 });
+        set('cwCn', { cx: S[0] - 58, cy: S[1] + 54, r: 8 }); set('cwVn', { cx: S[0] - 16, cy: S[1] + 82, r: 4 });
+        at('cwName', S[0], S[1] + 38 / Vw.k); at('cwSub', S[0], S[1] + 52 / Vw.k); at('cwCnT', S[0] - 58, S[1] + 54 + 22 / Vw.k); at('cwVnT', S[0] - 16, S[1] + 82 + 18 / Vw.k);
+        at('cwRuT', S[0] + 4, S[1] - 16 / Vw.k); at('cwKzT', S[0] + 30, S[1] + 22 + 18 / Vw.k); at('cwDate', S[0], S[1] - 36 / Vw.k);
+      }
+      var us = isoB('USA'), cn = isoB('CHN'), ru = isoB('RUS'), Uc = g.Uc || [cx, cy], Cp = cn && cn.p ? cn.p : (g.Cc || [cx + L.rx[4], cy]);
+      if (has('conv')) { [['convR', ru], ['convC', cn]].forEach(function (x) { var q = x[1]; if (!q || !q.p) { P[x[0]].setAttribute('d', ''); return; } var c = cut(q.p, Uc, 10, L.rx[1] * .9); set(x[0], { d: 'M' + c[0][0].toFixed(1) + ' ' + c[0][1].toFixed(1) + 'L' + c[1][0].toFixed(1) + ' ' + c[1][1].toFixed(1) }); });
+        at('convT', Uc[0], cy - L.ry[4] - 12 / Vw.k); }
+      if (has('roy') && cn && cn.p) { var r1 = cut(cn.p, Uc, (cn.r || 8) + 5, 26); set('royP', { d: bow(r1[0], r1[1], -34) }); var rm = [(r1[0][0] + r1[1][0]) / 2, (r1[0][1] + r1[1][1]) / 2 - 30]; at('royT', rm[0], rm[1]); }
+      if (has('life') && ru && ru.p && cn && cn.p) { var l1 = cut(ru.p, cn.p, (ru.r || 6) + 4, (cn.r || 8) + 6); set('lifeP', { d: bow(l1[0], l1[1], 10) }); at('lifeT', (l1[0][0] + l1[1][0]) / 2, (l1[0][1] + l1[1][1]) / 2 - 12 / Vw.k); }
+      if (has('cap')) atS('capT', Sx(Uc[0]), Sy(Uc[1]) - 44);
+      if (has('xi') && ru && ru.p) atS('xiT', clamp(Sx(ru.p[0]), PB.ox + 130, PB.ox + PB.wp - 130), Sy(ru.p[1]) - 22);
+      /* the panels: under the year, in the left column */
+      gH.setAttribute('transform', 'translate(' + HP[0] + ' ' + HP[1] + ')'); var nt = note() && !has('pil') && !has('count') ? 46 : 0; H.pil.setAttribute('transform', 'translate(0 ' + (has('count') ? 90 : 0) + ')'); H.gh.setAttribute('transform', 'translate(0 ' + nt + ')'); H.iph.setAttribute('transform', 'translate(0 ' + nt + ')');
+      if (has('pil')) { var hB = has('pilB');
+        [1, 2, 3].forEach(function (i) { var mid2 = i === 2, wd = hB ? (mid2 ? 40 : 13) : 26, hh = hB ? (mid2 ? 62 : 46) : 56, br = i === 3 && has('pilBr3'), x = PX[i - 1], n = H['p' + i];
+          n.setAttribute('x', (x - wd / 2).toFixed(1)); n.setAttribute('width', wd); n.setAttribute('y', (104 - hh + (br ? hh * .5 : 0)).toFixed(1)); n.setAttribute('height', (br ? hh * .5 : hh).toFixed(1));
+          H['c' + i].setAttribute('d', 'M' + (x - wd / 2 - 1).toFixed(1) + ' ' + (104 - hh * .55).toFixed(1) + 'l' + (wd * .4).toFixed(1) + ' 5l' + (wd * .25).toFixed(1) + ' -6l' + (wd * .37).toFixed(1) + ' 5'); }); }
+    }
+    function note() {
+      if (!S0.on) return ''; var sc = wrap.dataset.scene || '';
+      if (sc === 'gb') return '* An illustration: the British order is drawn, not measured. The picture’s figures begin in 1995.';
+      if (sc === 'cw') return '* An illustration: the two camps are drawn in. The picture’s figures begin in 1995.';
+      if (has('roy')) return '* Illustrative: the direction in which fees for patents and brands are paid. It carries no figure.';
+      return '';
+    }
+    function srcNode(h) { var d = h('div', 'orr-ensrc'); d.append(h('p', 'k', 'Sources of the introduction')); D.src.forEach(function (t) { d.append(h('p', 'd', t)); }); return d; }
+    if (S0.on) setTimeout(resume, 0);
+    return { opening: opening, draw: draw, note: note, srcNode: srcNode, start: start, end: end, on: function () { return S0.on; }, get k() { return S0.k; }, beats: B,
+      flagsOf: function (k, fired) { return stateOf(k, fired || []); }, sig: function () { var s = stateOf(S0.k, S0.fired); return s.scene + '|' + s.y + '|' + s.lay + '|' + s.cam + '|' + s.F.slice().sort().join(','); }, chip: function () { return chip; } };
+  };
+})();

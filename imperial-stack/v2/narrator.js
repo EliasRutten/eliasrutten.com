@@ -1,0 +1,248 @@
+/* The Imperial Stack v2 · narrator.js (round EN-1, 12 Dec 2026; handoff claude/handoffs/en-1-entrance-build-12-dec.md §2.1 and §2.2)
+   THE SHARED BOX. One narrator's box for every tab of the dashboard, in the story's grammar: a name plate, the line typed at 40 letters
+   a second by the story's own typing engine (v2/line.js: the same file as story/line.js, built from one source in imperial-stack-work,
+   prototypes/sj-feel/src/line.js), pages that turn at full sentences, one bar (Back · the keys · Skip · Continue), Space and the arrow
+   keys, and a sheet on a phone. A press never skips: the first press makes the page whole, the second moves on; Back gives the page
+   before, whole. Under reduced motion every page stands whole at once.
+   Two uses, one box:
+   · open(o): an INTRODUCTION, a list of beats. Each beat is one picture and one to three pages; a page's cues fire as the typing reaches
+     the words that name them (o.onCue), so the picture changes at the word. The last beat hands over: its button names the control to
+     press, and o.onEnd('done') lights it. Skip (and Escape) is there from the first beat to the last.
+   · say(o): ONE LINE outside an introduction (the chip pressed, a step met for the first time): the same box, lower, no Skip, no dots.
+   chip(o) is the narrator folded away: a small plate in the tab's corner that brings the box back.
+   A narrator can tell a whole tab through say() and open() without a second box: the lines are data (v2/lines.js), keyed by step or
+   object. Colours come from the Look (narrator.css); the portrait is fetched only when the box first opens for that narrator.
+   Seam: ISX.narrator { open, say, close, next, back, skip, chip, chipOff, where, on, ready }. Bus event: narrator { id, act, beat, page }. */
+(function () {
+  'use strict';
+  var X = window.ISX; if (!X) return;
+  var root = X.root, U = X.util, esc = U.esc;
+  var el = null, parts = {}, cur = null, pg = [], bi = 0, pi = 0, cueT = [], fired = null, lineReady = null, tok = 0, chips = {}, seq = 0;
+  var PH = function () { return window.innerWidth < 641; };
+  var rm = function () { return !!X.reduce || root.classList.contains('rm'); };
+
+  /* the screen's rhythm and its pixel grid, as the story's perf.js gives them to the typing engine (the dashboard has no PERF of its own) */
+  function perf() {
+    if (!window.PERF) window.PERF = { hz: 60, T: 1000 / 60, dpr: window.devicePixelRatio || 1, __nrb: true };
+    var P = window.PERF; if (!P.__nrb) return P;
+    P.dpr = window.devicePixelRatio || 1;
+    if (!P.__m) { P.__m = true; var t = [], l = 0, t0 = 0, R = [48, 50, 60, 72, 75, 90, 100, 120, 144, 165, 240];
+      var f = function (x) { if (!t0) t0 = x; if (l && x - l > 1) t.push(x - l); l = x; if (x - t0 < 400) requestAnimationFrame(f); else if (t.length >= 8) { t.sort(function (a, b) { return a - b; }); var hz = 1000 / t[Math.floor(t.length * .2)], best = R.reduce(function (a, b) { return Math.abs(b - hz) < Math.abs(a - hz) ? b : a; }); P.hz = best; P.T = 1000 / best; } };
+      requestAnimationFrame(f); }
+    return P;
+  }
+  /* the typing engine and the pixel face arrive once, before the first line */
+  function ready() {
+    if (lineReady) return lineReady;
+    var font = document.fonts && document.fonts.load ? document.fonts.load('22px "Departure Mono"').catch(function () {}) : Promise.resolve();
+    var eng = window.LINE ? Promise.resolve() : new Promise(function (res) { var n = 0, t = setInterval(function () { if (window.LINE || ++n > 100) { clearInterval(t); res(); } }, 50); });
+    lineReady = Promise.all([font, eng]).then(function () { perf(); });
+    return lineReady;
+  }
+
+  /* ---------- the box ---------- */
+  var CHEV = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg>';
+  var CHEVL = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg>';
+  function build() {
+    el = document.createElement('section'); el.className = 'nrb'; el.id = 'isx-nrb'; el.hidden = true; el.setAttribute('role', 'region');
+    el.innerHTML = '<div class="nrb-pane" aria-hidden="true"><b></b><img alt="" decoding="async"></div>'
+      + '<div class="nrb-main"><div class="nrb-rail"><b class="nrb-name"></b><span class="nrb-meta"></span><span class="nrb-dots" aria-hidden="true"></span><button type="button" class="nrb-x" aria-label="Close" hidden>×</button></div>'
+      + '<div class="nrb-says"><div class="nrb-lwrap"><div class="nrb-linner"><p class="nrb-line" aria-hidden="true"></p><i class="nrb-car" aria-hidden="true"></i></div></div><i class="nrb-scan" aria-hidden="true"></i><p class="nrb-sr" aria-live="polite"></p><p class="nrb-line nrb-meas whole" aria-hidden="true"></p></div></div>'
+      + '<nav class="nrb-bar" aria-label="The narrator’s controls"><button type="button" class="nrb-b nrb-back" title="Back (←)">' + CHEVL + '<span>Back</span></button>'
+      + '<span class="nrb-keys" aria-hidden="true"><kbd>Space</kbd>goes on</span><span class="nrb-pg" aria-hidden="true"></span><span class="nrb-sp"></span>'
+      + '<button type="button" class="nrb-b plain nrb-skip"></button><button type="button" class="nrb-next"><small>Next</small><b>Continue</b>' + CHEV + '</button></nav>';
+    root.appendChild(el);
+    var q = function (s) { return el.querySelector(s); };
+    parts = { pane: q('.nrb-pane'), img: q('.nrb-pane img'), mono: q('.nrb-pane b'), name: q('.nrb-name'), meta: q('.nrb-meta'), dots: q('.nrb-dots'), x: q('.nrb-x'), says: q('.nrb-says'), wrap: q('.nrb-lwrap'), inner: q('.nrb-linner'),
+      line: q('.nrb-line'), car: q('.nrb-car'), scan: q('.nrb-scan'), sr: q('.nrb-sr'), meas: q('.nrb-meas'), back: q('.nrb-back'), keys: q('.nrb-keys'), pgn: q('.nrb-pg'), skip: q('.nrb-skip'), next: q('.nrb-next'), nextS: q('.nrb-next small'), nextL: q('.nrb-next b') };
+    parts.next.addEventListener('click', function () { next(); });
+    parts.back.addEventListener('click', function () { back(); });
+    parts.skip.addEventListener('click', function () { if (cur && cur.mode === 'line' && cur.alt) { var a = cur.alt; close('alt'); try { a.fn(); } catch (e) { /* ignore */ } return; } skip(); });
+    parts.x.addEventListener('click', function () { close('close'); });
+    parts.says.addEventListener('click', function (e) { if (e.target.closest('dfn')) return; next(); });
+    parts.img.addEventListener('load', function () { parts.img.classList.add('on'); });
+  }
+  function who(w) {
+    el.dataset.who = w.id; el.setAttribute('aria-label', 'The narrator: ' + w.name);
+    parts.name.textContent = w.name; parts.mono.textContent = w.mono || w.name.charAt(0);
+    if (parts.img.dataset.src !== (w.img || '')) { parts.img.classList.remove('on'); parts.img.dataset.src = w.img || ''; if (w.img) parts.img.src = w.img; else parts.img.removeAttribute('src'); }   /* fetched here, when the box first opens for this narrator */
+  }
+
+  /* ---------- the letters on the screen's pixel grid, and the room they have ---------- */
+  var F = { px: 22, lead: 32, sb: 11, rows: 4, room: 139 };
+  function fit(rows) {
+    var P = perf(), want = PH() ? 15.5 : 19, per = want * P.dpr / 11, n = Math.max(1, Math.round(per));
+    if (11 * n / P.dpr < 13.5) n++;
+    var px = 11 * n / P.dpr, lead = (14 * n + 2 * Math.round((1.45 * 11 * n - 14 * n) / 2)) / P.dpr, sb = Math.round(lead * .34 * P.dpr) / P.dpr;
+    F = { px: px, lead: lead, sb: sb, rows: rows, room: Math.ceil(rows * lead + (rows > 2 ? 2 : 1) * sb) };   /* the rows, and the gaps between two or three sentences */
+    el.style.setProperty('--nrb-s', px + 'px'); el.style.setProperty('--nrb-lh', lead + 'px'); el.style.setProperty('--nrb-sb', sb + 'px');
+    el.style.setProperty(cur && cur.mode === 'line' ? '--nrb-room1' : '--nrb-room', F.room + 'px');
+  }
+  /* the height a text takes in the box, one sentence to a line as the typing engine sets it (LINE.show with sb) */
+  function tall(t) {
+    var m = parts.meas, br = window.LINE ? window.LINE.breaks(t) : [], h = '', a = 0;
+    br.forEach(function (j) { h += esc(t.slice(a, j)) + '<span class="sb"></span> '; a = j + 1; }); h += esc(t.slice(a));
+    m.innerHTML = h; return m.offsetHeight;
+  }
+  /* pages: whole sentences while they fit the room; a sentence longer than the room turns at its own semicolon, colon, dash or comma */
+  function sentences(t) { var br = window.LINE ? window.LINE.breaks(t) : [], out = [], a = 0; br.forEach(function (j) { out.push(t.slice(a, j)); a = j + 1; }); out.push(t.slice(a)); return out.filter(function (s) { return s.trim(); }); }
+  function splitLong(s, room) {
+    var out = [], rest = s, guard = 0;
+    while (tall(rest) > room && guard++ < 12) {
+      var cut = -1, strong = -1, re = /[;:,—–] /g, m, words;
+      while ((m = re.exec(rest))) { var k = m.index + 1; if (tall(rest.slice(0, k)) <= room) { cut = k; if (m[0].charAt(0) !== ',') strong = k; } else break; }
+      if (strong > 0 && strong >= cut * .45) cut = strong;   /* a semicolon, a colon or a dash is a better place to turn than a comma */
+      if (cut < 0) { words = rest.split(' '); var acc = ''; for (var i = 0; i < words.length; i++) { var t2 = acc ? acc + ' ' + words[i] : words[i]; if (tall(t2) > room) break; acc = t2; } cut = Math.max(1, acc.length); }
+      out.push(rest.slice(0, cut).trim()); rest = rest.slice(cut).trim();
+    }
+    if (rest) out.push(rest); return out;
+  }
+  function paginate(beat, room) {
+    var out = [];
+    beat.pages.forEach(function (p) {
+      var S = sentences(p.s), acc = '', subs = [];
+      S.forEach(function (s) {
+        var t = acc ? acc + ' ' + s : s;
+        if (tall(t) <= room) { acc = t; return; }
+        if (acc) { subs.push(acc); acc = ''; }
+        if (tall(s) <= room) acc = s; else { var L = splitLong(s, room); acc = L.pop(); L.forEach(function (x) { subs.push(x); }); }
+      });
+      if (acc) subs.push(acc);
+      var cues = (p.cue || []).slice(), start = (p.on || []).slice();
+      subs.forEach(function (t, k) {
+        var mine = []; cues = cues.filter(function (c) { var at = c[0] ? t.indexOf(c[0]) : 0; if (at < 0 && k < subs.length - 1) return true; mine.push([Math.max(0, at), c.slice(1)]); return false; });
+        out.push({ s: t, src: p, sub: k, on: k === 0 ? start : [], cue: mine.map(function (c) { return [Array.from(t.slice(0, c[0])).length, c[1]]; }) });
+      });
+    });
+    return out;
+  }
+
+  /* ---------- showing a page ---------- */
+  function clearCues() { cueT.forEach(clearTimeout); cueT = []; }
+  function fire(names) { if (!cur || !names || !names.length) return; names.forEach(function (n) { if (fired.indexOf(n) < 0) fired.push(n); }); if (cur.onCue) { try { cur.onCue(bi, names, pi, fired.slice()); } catch (e) { /* the box never breaks on a tab's cue */ } } }
+  function fireAll() { clearCues(); var P = pg[pi]; if (!P) return; P.cue.forEach(function (c) { fire(c[1]); }); }
+  function syncBar() {
+    if (!cur) return; var intro = cur.mode !== 'line', B = cur.beats[bi], lastB = bi === cur.beats.length - 1, lastP = pi === pg.length - 1;
+    parts.back.disabled = bi === 0 && pi === 0; parts.back.hidden = !intro && pg.length < 2;
+    parts.skip.hidden = intro ? (lastB && lastP) : !cur.alt; parts.x.hidden = intro;
+    parts.pgn.textContent = pg.length > 1 ? (pi + 1) + '/' + pg.length : '';
+    var end = lastB && lastP, lab = end ? (B.next || cur.endLabel || (intro ? 'Start' : 'Carry on')) : 'Continue';
+    parts.nextL.textContent = lab; parts.nextS.textContent = end ? (intro ? 'Go' : 'OK') : 'Next'; parts.next.setAttribute('aria-label', end ? lab : 'Continue: the next line');
+    if (intro) { var d = ''; for (var i = 0; i < cur.beats.length; i++) d += '<i class="' + (i < bi ? 'on' : i === bi ? 'now' : '') + '"></i>'; parts.dots.innerHTML = d; parts.dots.style.setProperty('--nrb-dw', Math.max(4, Math.min(12, Math.floor(220 / cur.beats.length) - 3)) + 'px'); } else parts.dots.innerHTML = '';
+    parts.meta.innerHTML = cur.meta ? cur.meta(B, bi) : '';
+  }
+  function showPage(whole, dir) {
+    var P = pg[pi], L = window.LINE; if (!P || !cur) return; clearCues(); var my = ++tok;
+    var w = whole || rm() || !L;
+    syncBar();
+    if (cur.onPage) { try { cur.onPage(bi, pi, pg.length, P); } catch (e) { /* ignore */ } }
+    if (P.on && P.on.length) fire(P.on);
+    X.emit('narrator', { id: cur.id, act: 'page', beat: bi, page: pi, mode: cur.mode });
+    if (!L) { parts.line.className = 'nrb-line whole'; parts.line.textContent = P.s; parts.sr.textContent = P.s; fireAll(); return; }
+    L.mount({ line: parts.line, inner: parts.inner, wrap: parts.wrap, sr: parts.sr, caret: parts.car, scan: parts.scan });
+    var S = L.show(P.s, { id: my, cps: 40 * (cur.speed || 1), breath: .12, whole: w, fade: w && !rm(), sb: true, fig: L.figs(P.s) });
+    parts.line.classList.add('nrb-line'); L.snap();
+    if (w) { fireAll(); return; }
+    P.cue.forEach(function (c) { var ms = L.until(c[0]); cueT.push(setTimeout(function () { if (my === tok) fire(c[1]); }, ms)); });
+    L.onDone = function (id) { if (id === my && my === tok) fireAll(); };
+  }
+  function enterBeat(i, dir, whole) {
+    bi = i; var B = cur.beats[bi]; fired = [];
+    if (cur.onBeat) { try { cur.onBeat(bi, dir, B); } catch (e) { /* ignore */ } }
+    place(); fit(cur.rows); pg = paginate(B, F.room); pi = dir < 0 ? pg.length - 1 : 0;   /* the box takes its place for this beat before its pages are cut to it */
+    if (dir < 0) { for (var k = 0; k < pg.length - 1; k++) { fire(pg[k].on); pg[k].cue.forEach(function (c) { fire(c[1]); }); } }   /* Back gives the beat before, whole */
+    X.emit('narrator', { id: cur.id, act: 'beat', beat: bi, mode: cur.mode });
+    showPage(whole || dir < 0, dir);
+  }
+  function next() {
+    if (!cur) return; var L = window.LINE;
+    if (L && L.typing && L.typing()) { L.finish(); fireAll(); return; }   /* a press never skips: first the page whole */
+    fireAll();
+    if (pi < pg.length - 1) { for (var k = 0; k <= pi; k++) { /* cues of pages read stay fired */ } pi++; showPage(false, 1); return; }
+    if (bi < cur.beats.length - 1) { enterBeat(bi + 1, 1); return; }
+    close('done');
+  }
+  function back() {
+    if (!cur) return; var L = window.LINE; if (L && L.typing && L.typing()) L.finish();
+    if (pi > 0) { pi--; var keep = []; for (var k = 0; k <= pi; k++) { (pg[k].on || []).forEach(function (n) { keep.push(n); }); pg[k].cue.forEach(function (c) { c[1].forEach(function (n) { keep.push(n); }); }); }
+      fired = []; if (cur.onBeat) { try { cur.onBeat(bi, 0, cur.beats[bi]); } catch (e) { /* ignore */ } } fire(keep); showPage(true, -1); return; }
+    if (bi > 0) enterBeat(bi - 1, -1, true);
+  }
+  function skip() { if (cur && cur.mode !== 'line') close('skip'); }
+
+  /* ---------- where the box stands ---------- */
+  function place() {
+    if (!el || !cur) return; var p = cur.place ? cur.place(PH()) : null, s = el.style;
+    ['--nrb-x', '--nrb-tx', '--nrb-b', '--nrb-w'].forEach(function (k) { s.removeProperty(k); });
+    if (PH()) { if (p && p.b != null) s.setProperty('--nrb-b', p.b + 'px'); }
+    else if (p) { if (p.x != null) { s.setProperty('--nrb-x', p.x + 'px'); s.setProperty('--nrb-tx', '0'); } if (p.b != null) s.setProperty('--nrb-b', p.b + 'px'); if (p.w != null) s.setProperty('--nrb-w', p.w + 'px'); }
+  }
+  function relay() { if (!cur) return; place(); var b0 = bi, p0 = pi; fit(cur.rows); pg = paginate(cur.beats[b0], F.room); pi = Math.min(p0, pg.length - 1); showPage(true, 0); }
+  var rsT = 0; window.addEventListener('resize', function () { clearTimeout(rsT); rsT = setTimeout(function () { if (cur) relay(); }, 160); });
+
+  function start(o, mode) {
+    if (!el) build();
+    if (cur) drop('replace');
+    var my = ++seq;
+    cur = { id: o.id, mode: mode, who: o.who, beats: o.beats, meta: o.meta, onBeat: o.onBeat, onCue: o.onCue, onPage: o.onPage, onEnd: o.onEnd, place: o.place, endLabel: o.endLabel, speed: o.speed, alt: o.alt || null, rows: o.rows || (mode === 'line' ? 0 : (PH() ? 5 : 4)), back: document.activeElement && document.activeElement !== document.body ? document.activeElement : null, keep: !!o.keepFocus };
+    el.dataset.mode = mode; el.dataset.tab = o.id; who(o.who);
+    parts.skip.textContent = mode === 'line' ? (o.alt ? o.alt.label : '') : PH() ? 'Skip' : (o.skip || 'Skip the introduction');
+    parts.line.textContent = ''; el.hidden = false; place();
+    return ready().then(function () {
+      if (my !== seq || !cur) return false;
+      if (mode === 'line') {   /* a line takes the rows it needs, three at most; longer lines turn the page */
+        cur.rows = 1; fit(1); var need = 1; for (var r = 1; r <= 3; r++) { fit(r); need = r; if (tall(o.beats[0].pages.map(function (p) { return p.s; }).join(' ')) <= F.room) break; } cur.rows = need; }
+      requestAnimationFrame(function () { if (my === seq && el) el.classList.add('in'); });
+      enterBeat(Math.max(0, Math.min(o.beats.length - 1, o.at || 0)), 1, false);
+      if (!cur.keep) { try { parts.next.focus({ preventScroll: true }); } catch (e) { /* ignore */ } }
+      X.emit('narrator', { id: cur.id, act: 'open', mode: mode });
+      return true;
+    });
+  }
+  function drop(why) {
+    if (!cur) return; var c = cur; cur = null; clearCues(); ++tok; if (window.LINE) { window.LINE.onDone = null; window.LINE.clear(); }
+    el.classList.remove('in'); el.hidden = true;
+    X.emit('narrator', { id: c.id, act: why, mode: c.mode });
+    return c;
+  }
+  function close(why) {
+    var c = drop(why || 'close'); if (!c) return;
+    if (c.onEnd) { try { c.onEnd(why || 'close'); } catch (e) { /* the tab stays as it is */ } }
+    if (!c.keep && c.back && c.back.isConnected && c.back.getClientRects().length && document.activeElement && (document.activeElement === document.body || !document.activeElement.isConnected)) { try { c.back.focus({ preventScroll: true }); } catch (e) { /* ignore */ } }
+  }
+
+  /* ---------- keys: Space, Enter and → go on, ← goes back, Escape skips (an introduction) or closes (a line) ---------- */
+  window.addEventListener('keydown', function (e) {
+    if (!cur || e.metaKey || e.ctrlKey || e.altKey) return;
+    var k = e.key, t = e.target, inBox = el.contains(t), ctl = t && t.closest && t.closest('button, a[href], input, select, textarea, [role="button"], [tabindex="0"]');
+    if (cur.mode === 'line') {   /* a line never takes the tab's own keys: only Escape, and the keys pressed inside the box */
+      if (k === 'Escape') { e.preventDefault(); e.stopPropagation(); close('close'); }
+      else if (inBox && (k === 'ArrowRight' || k === 'ArrowLeft')) { e.preventDefault(); e.stopPropagation(); if (k === 'ArrowRight') next(); else back(); }
+      return;
+    }
+    if (k === 'Escape') { e.preventDefault(); e.stopPropagation(); skip(); return; }
+    if (ctl && ctl.matches('input, select, textarea')) return;
+    if (k === 'ArrowRight' || k === 'ArrowLeft') { e.preventDefault(); e.stopPropagation(); if (k === 'ArrowRight') next(); else back(); return; }
+    if (k === ' ' || k === 'Enter') { if (inBox && ctl) return;   /* a button of the box keeps its own press */ e.preventDefault(); e.stopPropagation(); next(); }
+  }, true);
+
+  /* ---------- the chip ---------- */
+  function chip(o) {
+    var c = chips[o.id]; if (!c) { c = chips[o.id] = document.createElement('button'); c.type = 'button'; c.className = 'nrb-chip'; c.id = 'isx-nrbchip-' + o.id; c.addEventListener('click', function () { if (c.__go) c.__go(); }); }
+    c.dataset.who = o.who.id; c.__go = o.onPress; c.title = o.title || ''; c.setAttribute('aria-label', o.label.replace(/<[^>]+>/g, ''));
+    c.innerHTML = '<i>' + esc(o.who.mono || o.who.name.charAt(0)) + (o.who.img ? '<img alt="" decoding="async" src="' + esc(o.who.img) + '">' : '') + '</i><span>' + o.label + '</span>';
+    if (o.host && c.parentNode !== o.host) o.host.appendChild(c);
+    c.hidden = false; requestAnimationFrame(function () { c.classList.add('in'); });
+    return c;
+  }
+  function chipOff(id) { var c = chips[id]; if (c) { c.classList.remove('in'); c.hidden = true; } }
+
+  X.narrator = {
+    open: function (o) { return start(o, 'intro'); },
+    say: function (o) { return start({ id: o.id, who: o.who, beats: [{ pages: o.pages || [{ s: o.s }], next: o.next || 'Carry on' }], meta: o.meta, onEnd: o.onEnd, place: o.place, alt: o.alt, keepFocus: o.keepFocus !== false }, 'line'); },
+    close: function (why) { close(why || 'close'); }, next: next, back: back, skip: skip, chip: chip, chipOff: chipOff, ready: ready, relay: relay,
+    get on() { return cur ? cur.id : null; }, get mode() { return cur ? cur.mode : null; },
+    where: function () { return cur ? { id: cur.id, mode: cur.mode, beat: bi, beats: cur.beats.length, page: pi, pages: pg.length, typing: !!(window.LINE && window.LINE.typing && window.LINE.typing()), text: pg[pi] ? pg[pi].s : '', fired: (fired || []).slice(), room: F.room, px: F.px, rect: (function () { var r = el.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)]; })() } : null; },
+    pagesOf: function (beat, rows) { if (!el) build(); var h = el.hidden; el.hidden = false; fit(rows || (PH() ? 5 : 4)); var r = paginate(beat, F.room).map(function (p) { return { s: p.s, cue: p.cue, h: tall(p.s) }; }); el.hidden = h; return { room: F.room, pages: r }; }
+  };
+})();

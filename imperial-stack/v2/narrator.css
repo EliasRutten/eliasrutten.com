@@ -1,0 +1,161 @@
+/* The Imperial Stack v2 · narrator.css (round EN-1, 12 Dec 2026; handoff claude/handoffs/en-1-entrance-build-12-dec.md §2.1)
+   The narrator's box on the dashboard: the story's box (the pane, the name plate, the line typed in Departure Mono, one bar with Back,
+   the keys, Skip and Continue; a sheet on a phone) without the story device's casing (Elias, 5 Dec: the device does not work on the
+   Circuit). Its SHAPE and LETTERS are the story's and the same in every Look; its COLOURS are the Look's: every colour below is one of
+   the --nrb- names, set once for Original and once for Editorial (from Editorial's own palette names, so each palette follows).
+   --nrb-hue is the narrator's own colour (Max gold, Elias the order's violet); in Editorial the accent is the palette's. */
+@font-face { font-family: "Departure Mono"; font-display: block; src: url(/imperial-stack/story/pass3/fonts/departure-mono.woff2) format("woff2"); }
+
+#isx-root {
+  --nrb-hue: #f2c066; --nrb-hue-hi: #ffdc93; --nrb-on-hue: #1a1408;
+  --nrb-bg: radial-gradient(120% 160% at 18% -10%, rgba(40, 86, 150, .22), rgba(0, 0, 0, 0) 55%), linear-gradient(rgba(13, 23, 37, .97), rgba(7, 12, 20, .98));
+  --nrb-edge: rgba(61, 142, 255, .26); --nrb-halo: 0 0 0 1px rgba(61, 142, 255, .12), 0 0 46px -18px rgba(61, 142, 255, .5), 0 26px 64px rgba(0, 0, 0, .58), inset 0 1px 0 rgba(190, 224, 255, .08);
+  --nrb-well: rgba(9, 20, 35, .66); --nrb-well-edge: rgba(120, 176, 240, .16);
+  --nrb-ink: #e3eeff; --nrb-ink2: #adbdc9; --nrb-ink3: #8295a3; --nrb-flare: #fff; --nrb-glow: color-mix(in srgb, #7db4ff 32%, transparent);
+  --nrb-fig: #ffd27a; --nrb-btn: linear-gradient(rgba(255, 255, 255, .055), rgba(255, 255, 255, .01)); --nrb-btn-edge: rgba(150, 190, 235, .18);
+  --nrb-go: #f6e3b8; --nrb-go-edge: #ebcd90; --nrb-go-bg: radial-gradient(120% 150% at 50% 118%, rgba(235, 205, 144, .4) 0%, rgba(235, 205, 144, .11) 52%, rgba(0, 0, 0, 0) 78%);
+}
+#isx-root[data-look="editorial"] {
+  --nrb-hue: var(--acc); --nrb-hue-hi: var(--acc); --nrb-on-hue: var(--onacc);
+  --nrb-bg: color-mix(in srgb, var(--bg) 93%, var(--ink)); --nrb-edge: var(--rule2, var(--rule)); --nrb-halo: 0 18px 44px rgba(0, 0, 0, .28);
+  --nrb-well: color-mix(in srgb, var(--bg) 97%, var(--ink)); --nrb-well-edge: var(--rule);
+  --nrb-ink: var(--ink); --nrb-ink2: var(--ink2); --nrb-ink3: var(--ink3); --nrb-flare: var(--ink); --nrb-glow: transparent;
+  --nrb-fig: var(--fig, var(--ink)); --nrb-btn: none; --nrb-btn-edge: var(--rule2, var(--rule));
+  --nrb-go: var(--onacc); --nrb-go-edge: var(--acc); --nrb-go-bg: var(--acc);
+}
+#isx-root .nrb[data-who="elias"] { --nrb-hue: #cf96f2; --nrb-hue-hi: #e4bcff; --nrb-on-hue: #1b0d26; }
+#isx-root[data-look="editorial"] .nrb[data-who="elias"] { --nrb-hue: var(--acc); --nrb-hue-hi: var(--acc); --nrb-on-hue: var(--onacc); }
+
+/* ---------- the box ---------- */
+#isx-root .nrb { position: fixed; z-index: 70; left: var(--nrb-x, 50%); bottom: var(--nrb-b, 22px); width: var(--nrb-w, min(1000px, calc(100vw - 56px))); transform: translateX(var(--nrb-tx, -50%));
+  box-sizing: border-box; display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto; gap: 8px 12px; padding: 10px 12px 9px;
+  border-radius: 24px; border: 1px solid var(--nrb-edge); background: var(--nrb-bg); box-shadow: var(--nrb-halo); color: var(--nrb-ink);
+  font: 500 13px/1.3 "Saira", system-ui, sans-serif; text-align: left; -webkit-font-smoothing: antialiased; }
+#isx-root .nrb[hidden] { display: none; }
+#isx-root .nrb *, #isx-root .nrb-chip * { box-sizing: border-box; }
+#isx-root .nrb { opacity: 0; transition: opacity .28s cubic-bezier(.2, .8, .2, 1); }
+#isx-root .nrb.in { opacity: 1; }
+#isx-root.rm .nrb, #isx-root.rm .nrb-chip { transition: none; }
+
+#isx-root .nrb-pane { grid-row: 1; width: 100px; height: 100%; min-height: 104px; border-radius: 14px; overflow: hidden; position: relative; align-self: stretch;
+  background: radial-gradient(120% 90% at 50% 100%, color-mix(in srgb, var(--nrb-hue) 16%, #0e2140), #070d16 70%);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--nrb-hue) 38%, transparent), 0 0 18px -6px color-mix(in srgb, var(--nrb-hue) 55%, transparent); }
+#isx-root[data-look="editorial"] .nrb-pane { background: var(--nrb-well); box-shadow: 0 0 0 1px var(--nrb-edge); }
+#isx-root .nrb-pane img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; opacity: 0; transition: opacity .3s linear; }
+#isx-root .nrb-pane img.on { opacity: 1; }
+#isx-root .nrb-pane b { position: absolute; inset: 0; display: grid; place-items: center; font: 600 30px/1 "Saira Condensed", "Saira", sans-serif; color: color-mix(in srgb, var(--nrb-hue) 70%, var(--nrb-ink3)); }
+
+#isx-root .nrb-main { grid-row: 1; min-width: 0; border-radius: 14px; background: var(--nrb-well); box-shadow: inset 0 0 0 1px var(--nrb-well-edge); padding: 8px 14px 8px 14px; display: flex; flex-direction: column; gap: 7px; }
+#isx-root .nrb-rail { display: flex; align-items: center; gap: 10px; min-width: 0; height: 26px; }
+#isx-root .nrb-name { flex: none; height: 26px; display: inline-flex; align-items: center; padding: 0 13px 0 14px; border-radius: 999px; white-space: nowrap;
+  font: 600 11.5px/1 "Chakra Petch", system-ui, sans-serif; letter-spacing: .13em; text-transform: uppercase; color: var(--nrb-on-hue);
+  background: linear-gradient(var(--nrb-hue-hi), var(--nrb-hue)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), inset 0 -1px 0 rgba(0, 0, 0, .18); }
+#isx-root[data-look="editorial"] .nrb-name { box-shadow: none; }
+#isx-root .nrb-meta { min-width: 0; flex: 0 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 500 10.5px/1 "Chakra Petch", system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--nrb-ink3); }
+#isx-root .nrb-meta b { font-weight: 600; color: var(--nrb-ink2); }
+#isx-root .nrb-dots { margin-left: auto; flex: none; display: flex; gap: 3px; align-items: center; }
+#isx-root .nrb-dots i { width: var(--nrb-dw, 12px); height: 4px; border-radius: 3px; background: color-mix(in srgb, var(--nrb-ink3) 32%, transparent); }
+#isx-root .nrb-dots i.on { background: color-mix(in srgb, var(--nrb-hue) 78%, transparent); }
+#isx-root .nrb-dots i.now { background: var(--nrb-ink); box-shadow: 0 0 8px var(--nrb-hue); }
+#isx-root[data-look="editorial"] .nrb-dots i.now { box-shadow: none; }
+#isx-root .nrb-x { all: unset; margin-left: auto; flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; color: var(--nrb-ink2); box-shadow: inset 0 0 0 1px var(--nrb-btn-edge); font: 500 15px/1 "Saira", sans-serif; }
+#isx-root .nrb-dots + .nrb-x { margin-left: 4px; }
+
+/* ---------- the line: the story's, letter for letter (story/base.css #line, #car, #scanbar; sj11.css .sb, .c.g) ---------- */
+#isx-root .nrb-says { position: relative; min-height: var(--nrb-room, 128px); cursor: pointer; }
+#isx-root .nrb-lwrap { position: relative; overflow: hidden; }
+#isx-root .nrb-linner { position: relative; }
+#isx-root .nrb-line { position: relative; margin: 0; font: 400 var(--nrb-s, 22px)/var(--nrb-lh, 32px) "Departure Mono", ui-monospace, monospace; letter-spacing: 0; color: var(--nrb-ink);
+  text-shadow: 0 0 9px var(--nrb-glow); font-kerning: none; font-variant-ligatures: none; min-height: var(--nrb-lh, 1em); text-transform: none; }
+#isx-root .nrb-line .w { display: inline-block; white-space: pre; }
+#isx-root .nrb-line .c { position: relative; display: inline-block; opacity: 0; animation: none !important; }
+#isx-root .nrb-line.whole .c { opacity: 1; }
+#isx-root .nrb-line .h { position: absolute; left: 0; top: 0; font-style: normal; color: var(--nrb-flare); text-shadow: 0 0 11px var(--nrb-ink), 0 0 3px var(--nrb-flare); opacity: 0; pointer-events: none; }
+#isx-root[data-look="editorial"] .nrb-line .h { text-shadow: none; }
+#isx-root .nrb-line.whole .h { display: none; }
+#isx-root .nrb-line .sb { display: block; height: var(--nrb-sb, 12px); }
+#isx-root .nrb-line .c.g { color: var(--nrb-fig); }
+#isx-root .nrb-line .ln { transition: color .6s cubic-bezier(.2, .8, .2, 1); }
+#isx-root .nrb-line::after { content: "▼"; display: inline-block; margin-left: .45em; font-size: .62em; line-height: 0; vertical-align: .08em; color: var(--nrb-hue); visibility: hidden; }
+#isx-root .nrb-line.whole::after { visibility: visible; }
+#isx-root:not(.rm) .nrb-line.whole::after { animation: nrbadv 1.1s steps(1) 3; }
+@keyframes nrbadv { 50% { opacity: 0; } }
+#isx-root .nrb-car { position: absolute; left: 0; top: 0; width: calc(var(--nrb-s, 22px) * 6 / 11); height: calc(var(--nrb-s, 22px) * 9 / 11); background: var(--nrb-ink); box-shadow: 0 0 10px var(--nrb-glow); opacity: 0; pointer-events: none; }
+#isx-root .nrb-scan { position: absolute; left: -6px; right: -6px; top: -22px; height: 22px; background: linear-gradient(180deg, transparent 0, color-mix(in srgb, var(--nrb-ink) 20%, transparent) 78%, var(--nrb-ink) 93%, var(--nrb-flare) 100%); opacity: 0; pointer-events: none; }
+#isx-root .nrb-sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+#isx-root .nrb-meas { position: absolute !important; left: 0; top: 0; right: 0; visibility: hidden; pointer-events: none; }
+#isx-root .nrb-meas::after { content: none; }
+
+/* ---------- the bar: Back · the keys · the page · Skip · Continue (the story's button grammar) ---------- */
+#isx-root .nrb-bar { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; min-width: 0; height: 36px; }
+#isx-root .nrb-b { all: unset; flex: none; height: 30px; display: inline-flex; align-items: center; gap: 6px; padding: 0 14px 0 10px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+  font: 600 11px/1 "Chakra Petch", system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--nrb-ink2);
+  background: var(--nrb-btn); box-shadow: inset 0 0 0 1px var(--nrb-btn-edge), inset 0 -2px 0 -.5px color-mix(in srgb, var(--nrb-btn-edge) 88%, transparent); }
+#isx-root .nrb-b[hidden] { display: none; }
+#isx-root .nrb-b:disabled { opacity: .38; cursor: default; }
+#isx-root .nrb-b.plain { padding: 0 12px; background: none; box-shadow: none; color: var(--nrb-ink3); }
+#isx-root .nrb-b.plain:hover { color: var(--nrb-ink); }
+#isx-root .nrb-keys { flex: 0 1 auto; min-width: 0; overflow: hidden; white-space: nowrap; font: 500 10.5px/1 "Chakra Petch", system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--nrb-ink3); padding: 0 6px; }
+#isx-root .nrb-keys kbd { font: inherit; display: inline-block; padding: 4px 7px; margin-right: 6px; border-radius: 6px; color: var(--nrb-ink2); box-shadow: inset 0 0 0 1px var(--nrb-btn-edge); }
+#isx-root .nrb-pg { flex: none; font: 500 10.5px/1 "Chakra Petch", system-ui, sans-serif; letter-spacing: .12em; color: var(--nrb-ink3); }
+#isx-root .nrb-sp { flex: 1 1 0; min-width: 0; }
+#isx-root .nrb-next { all: unset; flex: none; height: 36px; min-width: 150px; display: inline-flex; align-items: center; justify-content: flex-end; gap: 10px; padding: 0 12px 0 20px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+  color: var(--nrb-go); background: var(--nrb-go-bg); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--nrb-go-edge) 62%, transparent), inset 0 -2px 0 -.5px var(--nrb-go-edge), 0 0 20px -10px var(--nrb-go-edge); }
+#isx-root[data-look="editorial"] .nrb-next { box-shadow: none; }
+#isx-root .nrb-next small { font: 500 10.5px/1 "Chakra Petch", system-ui, sans-serif; letter-spacing: .18em; text-transform: uppercase; opacity: .82; }
+#isx-root .nrb-next b { font: 600 15px/1.1 "Saira Condensed", "Saira", system-ui, sans-serif; letter-spacing: .07em; text-transform: uppercase; }
+#isx-root .nrb-next svg { flex: none; }
+#isx-root .nrb :is(.nrb-b, .nrb-next, .nrb-x):focus-visible, #isx-root .nrb-chip:focus-visible { outline: 2px solid var(--nrb-hue-hi); outline-offset: 2px; }
+#isx-root .nrb-next:hover { filter: brightness(1.08); }
+#isx-root .nrb-b:not(.plain):not(:disabled):hover { color: var(--nrb-ink); }
+
+/* a line said outside an introduction (the chip, a step's first visit): the same box, lower, with no Skip and no dots */
+#isx-root .nrb[data-mode="line"] .nrb-pane { width: 64px; min-height: 72px; }
+#isx-root .nrb[data-mode="line"] .nrb-says { min-height: var(--nrb-room1, 64px); }
+#isx-root .nrb[data-mode="line"] .nrb-next { min-width: 0; height: 30px; padding: 0 10px 0 16px; }
+#isx-root .nrb[data-mode="line"] .nrb-next b { font-size: 13.5px; }
+
+/* ---------- the chip: the narrator, folded away ---------- */
+#isx-root .nrb-chip { all: unset; position: absolute; z-index: 9; display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 13px 0 4px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+  font: 600 10.5px/1 "Chakra Petch", system-ui, sans-serif; letter-spacing: .13em; text-transform: uppercase; color: var(--nrb-ink2);
+  background: color-mix(in srgb, var(--o-ground, #04070b) 78%, transparent); box-shadow: inset 0 0 0 1px var(--nrb-edge), 0 6px 18px -8px rgba(0, 0, 0, .7); opacity: 0; transition: opacity .3s linear; }
+#isx-root[data-look="editorial"] .nrb-chip { background: var(--nrb-bg); box-shadow: inset 0 0 0 1px var(--nrb-edge); }
+#isx-root .nrb-chip.in { opacity: 1; }
+#isx-root .nrb-chip[hidden] { display: none; }
+#isx-root .nrb-chip i { flex: none; width: 26px; height: 26px; border-radius: 50%; overflow: hidden; position: relative; display: grid; place-items: center; font: 600 12px/1 "Saira Condensed", sans-serif; font-style: normal; color: var(--nrb-on-hue); background: linear-gradient(var(--nrb-hue-hi), var(--nrb-hue)); }
+#isx-root .nrb-chip i img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 16%; }
+#isx-root .nrb-chip b { font-weight: 600; color: var(--nrb-ink); }
+#isx-root .nrb-chip:hover { color: var(--nrb-ink); }
+#isx-root .nrb-chip[data-who="elias"] { --nrb-hue: #cf96f2; --nrb-hue-hi: #e4bcff; --nrb-on-hue: #1b0d26; }
+#isx-root[data-look="editorial"] .nrb-chip[data-who="elias"] { --nrb-hue: var(--acc); --nrb-hue-hi: var(--acc); --nrb-on-hue: var(--onacc); }
+/* the control an introduction hands over to, lit for a moment */
+#isx-root .nrb-lit { box-shadow: 0 0 0 2px var(--nrb-hue-hi, #ffdc93), 0 0 26px 2px color-mix(in srgb, var(--nrb-hue-hi, #ffdc93) 55%, transparent) !important; border-radius: 999px; }
+
+/* ---------- a phone: the story's sheet ---------- */
+@media (max-width: 640px) {
+  #isx-root .nrb { left: 8px; right: 8px; bottom: calc(8px + env(safe-area-inset-bottom, 0px)); width: auto; transform: none; grid-template-columns: minmax(0, 1fr); gap: 7px; padding: 9px 10px 9px; border-radius: 20px; }
+  #isx-root .nrb-pane { position: absolute; left: 20px; top: 17px; width: 30px; height: 30px; min-height: 0; border-radius: 50%; z-index: 1; }
+  #isx-root .nrb-pane b { font-size: 14px; }
+  #isx-root .nrb-main { padding: 8px 11px; }
+  #isx-root .nrb-rail { padding-left: 38px; height: 30px; gap: 8px; flex-wrap: nowrap; }
+  #isx-root .nrb-name { height: 24px; padding: 0 10px; font-size: 10.5px; }
+  #isx-root .nrb-dots { --nrb-dw: 5px; gap: 2px; }
+  #isx-root .nrb-keys { display: none; }
+  #isx-root .nrb-bar { height: 44px; gap: 6px; }
+  #isx-root .nrb-b { height: 44px; padding: 0 14px 0 12px; }
+  #isx-root .nrb-b.plain { padding: 0 10px; }
+  #isx-root .nrb-next { height: 44px; min-width: 0; padding: 0 12px 0 16px; }
+  #isx-root .nrb-next small { display: none; }
+  #isx-root .nrb[data-mode="line"] .nrb-pane { width: 30px; min-height: 0; }
+  #isx-root .nrb[data-mode="line"] .nrb-next { height: 44px; }
+  #isx-root .nrb-x { width: 30px; height: 30px; }
+  #isx-root .nrb-chip { height: 40px; padding: 0 12px 0 5px; }
+  #isx-root .nrb-chip i { width: 30px; height: 30px; }
+}
+@media (prefers-reduced-motion: reduce) { #isx-root .nrb, #isx-root .nrb-chip, #isx-root .nrb-pane img { transition: none; } }
+
+/* the Circuit's chip: under the figures, at the right (a phone: under the header) */
+#isx-root #isx-frame > .nrb-chip { right: 28px; top: 142px; }
+#isx-root.wl-stage #isx-frame > .nrb-chip { display: none; }
+#isx-root:not(.v-map) #isx-frame > .nrb-chip { display: none; }
+@media (max-width: 760px) { #isx-root #isx-frame > .nrb-chip { right: 10px; top: 58px; } }

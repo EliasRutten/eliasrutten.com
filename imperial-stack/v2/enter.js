@@ -1,6 +1,7 @@
 /* The Imperial Stack v2 · enter.js (profit tab patch, 18 Nov 2026; spec claude/specs/profit-tab-v4-17-nov.md §1 rows 1, 2 and 4, §3,
    and its addendum §1: “entry and exit screens are cinematic”)
-   One entry screen for every tab but the Circuit, which keeps its own (“About this map”). T1 (26 Nov 2026): the three blocks (“Where you
+   One entry screen for every tab but the Circuit, which keeps its own (“About this map”), and, since EN-1 (12 Dec 2026), the order,
+   whose introduction plays on its own stage (v2/orderin.js). T1 (26 Nov 2026): the three blocks (“Where you
    are”, “What you are about to see”, “How to use it”) are gone; each screen is a small centred masthead (“0N of 05 · the tab”), one short
    paragraph in large type that says what the tab explains and what to do (“You saw … This tab shows … Pick …”), the gold rule, the buttons.
    The machinery's paragraph is Elias's own words, unedited; the other three are drafts. The order of the tabs, and so the numbers, is
@@ -30,13 +31,14 @@
   var intro0 = null;
 
   /* ---------- the copy: one entry a tab, one paragraph (T1, 26 Nov 2026: the machinery's is Elias's own words; the others are drafts for him) ---------- */
+  /* EN-1 (12 Dec 2026): the order has no entry screen any more. Its introduction plays on its own stage, told in the shared narrator's box
+     (v2/orderin.js, v2/lines.js); “Play the introduction” in the help menu runs it again, and “Remind me later” moved there with it. The
+     stations it offered are the chips on the tab's own bar; its footnote hangs on the tab's title, where its asterisk already is. */
+  var ORDER = { n: '03', k: 'The order', site: '#profit', mins: 20 };
   var T = {
     fin: { n: '02', hue: '#ffd27a', k: 'The imperial machinery', site: '#simulator', mins: 45,
       p: 'You saw how the AI trade has become a global circuit. This tab shows how it is managed domestically within the US. Click for your level of difficulty, or explore on your own.',
       acts: [['levels', 'Learn step by step', 'The guide, at one of three levels'], ['thesis', 'Just the thesis', 'The chain on the map: nothing to learn'], ['free', 'Explore on my own', 'The full map: no guide, no thesis'], ['remind', 'Remind me later']] },
-    profit: { n: '03', hue: '#d78bff', k: 'The order', site: '#profit', mins: 20, star: true,
-      p: 'You saw the circuit and how Washington manages it at home. This tab shows the world order that pays its profit to the centre: how it grew from 1995, and why it is splitting in two. Press play, or drag the years.',
-      acts: [['go', 'Start at the beginning'], ['stops', 'Jump to a station'], ['remind', 'Remind me later']] },
     story: { n: '04', hue: '#e4ebf1', k: 'The imperial arm', site: '#imperial-arm', mins: 20,
       p: 'You saw how the machinery is run. This tab shows the arm in use: the moments Washington reached into another country’s economy, and what it took. Pick a case, or follow one lever across all of them.',
       acts: [['go', 'Pick a case'], ['lever', 'Follow one lever'], ['remind', 'Remind me later']] },
@@ -200,17 +202,18 @@
   /* machinery entry round (19 Nov 2026): a labelled button in the header, “How this tab works”, in the same place on every tab that has an
      entry screen (Profits, Network, Machinery, Arm), at every width. It reopens the screen over the tab and changes nothing behind it.
      On the Circuit the place keeps “About this map” (the map's introduction) and Tour. */
-  var ab = $('about'), tx = null;
+  var ab = $('about'), tx = null, rb = null;
   if (ab && ab.parentNode) {
     tx = document.createElement('button'); tx.type = 'button'; tx.className = 'aboutk en-tabx'; tx.id = 'isx-tabx'; tx.hidden = true; tx.setAttribute('aria-haspopup', 'dialog');
     tx.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg><span class="lg">How this tab works</span><span class="sm" aria-hidden="true">How it works</span>';
     ab.parentNode.insertBefore(tx, ab.nextSibling);
-    tx.addEventListener('click', function () { if (T[X.view]) open(X.view, true); });
+    tx.addEventListener('click', function () { if (X.view === 'profit') { if (X.orrEnLive) X.orrEnLive.start(0); return; } if (T[X.view]) open(X.view, true); });
   }
   function syncTabx() {
-    var c = T[X.view];
-    if (tx) { tx.hidden = !c; tx.setAttribute('aria-label', 'How this tab works'); tx.setAttribute('aria-expanded', String(!!live)); if (c) tx.title = 'The introduction to ' + c.k.replace(/^The /, 'the '); }   /* the spoken name is the drawn one */
-    if (ab) ab.hidden = !!c;
+    var c = T[X.view], pr = X.view === 'profit', lg = tx && tx.querySelector('.lg'), sm = tx && tx.querySelector('.sm');
+    if (tx) { tx.hidden = !c && !pr; var nm = pr ? 'Play the introduction' : 'How this tab works'; tx.setAttribute('aria-label', nm); if (lg && lg.textContent !== nm) { lg.textContent = nm; sm.textContent = pr ? 'Introduction' : 'How it works'; }
+      if (pr) { tx.removeAttribute('aria-expanded'); tx.removeAttribute('aria-haspopup'); tx.title = 'The introduction to the order, told on its own stage'; } else { tx.setAttribute('aria-haspopup', 'dialog'); tx.setAttribute('aria-expanded', String(!!live)); if (c) tx.title = 'The introduction to ' + c.k.replace(/^The /, 'the '); } }   /* the spoken name is the drawn one */
+    if (ab) ab.hidden = !!c || pr; if (rb) rb.hidden = !pr;
   }
   X.on('view', syncTabx); syncTabx(); window.addEventListener('resize', syncTabx);
 
@@ -225,7 +228,10 @@
       + '<div class="hlpm" id="isx-helpm" role="menu" aria-label="Help" hidden></div>';
     ab.parentNode.insertBefore(hw, ab);
     hb = hw.firstChild; hm = hw.lastChild;
-    [ab, tx, tb].forEach(function (b) { if (b) { b.setAttribute('role', 'menuitem'); b.tabIndex = -1; hm.appendChild(b); } });
+    /* EN-1: the order's “Remind me later” (it stood on the entry screen) is an item of the help menu on that tab */
+    rb = document.createElement('button'); rb.type = 'button'; rb.className = 'aboutk en-remb'; rb.id = 'isx-remb'; rb.hidden = true; rb.dataset.remind = 'tab';
+    rb.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg><span>Remind me later</span>';
+    [ab, tx, tb, rb].forEach(function (b) { if (b) { b.setAttribute('role', 'menuitem'); b.tabIndex = -1; hm.appendChild(b); } });
     if (tb) { var tl = tb.querySelector('span'); if (tl) tl.textContent = 'Take the 1-minute tour'; tb.setAttribute('aria-label', 'Take the 1-minute tour of the map'); }
     var items = function () { return [].slice.call(hm.querySelectorAll('[role="menuitem"]')).filter(function (b) { return !b.hidden; }); };
     var hset = function (on, focusFirst) {
@@ -268,6 +274,8 @@
 
   /* what the reminder says when it is set from an entry screen (v2/remind.js asks) */
   X.remindCtx = function (k) {
+    if (k === 'tab' && X.view === 'profit') return { host: root, name: ORDER.k, title: 'The Imperial Stack: the order', mins: ORDER.mins, url: 'https://eliasrutten.com/imperial-stack/' + ORDER.site,
+      details: 'The Imperial Stack, the order. https://eliasrutten.com/imperial-stack/' + ORDER.site, note: 'The event holds the link to this tab.' };
     if (k !== 'enter' || !live) return null;
     if (live === 'fin') return { host: el };             /* the machinery keeps the reminder's own words (level, place in the guide) */
     var c = T[live];
