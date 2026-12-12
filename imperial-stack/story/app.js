@@ -2591,7 +2591,7 @@ function portal(k, l, s, mins, extra) { const st = k === 'story', id = 'sd-' + k
    rest of the start screen fades and recedes. The story begins inside the press (full screen is only granted there), so its first scene
    and the camera's flight build under the still, which then fades (from about 960 ms, over 420 ms). The Dashboard's dive ends on the
    map's address. Only the window's clip, transform and opacity move. Reduced motion: no dive. */
-let diving = false, DIVEA = [];
+let diving = false, DIVEA = [], diveHold = 0;
 /* BF-1 (Elias, 12 Dec: “a pixelated version of the story first”): the boxes' stills are 880 px wide and the dive stretches one over the whole screen and
    zooms it. The dive uses a full-size copy of the same picture (img/portal-*-hd.jpg), fetched quietly once the start screen has settled;
    if it has not arrived by the press, the small one is used as before. */
@@ -2616,7 +2616,12 @@ const afterFs = fn => { if (!FS.can() || FS.is()) { fn(); return; } let did = fa
    and two swaps. Now the story's dive has one layer and no swap that can be seen: the box's own picture opens to the screen and falls forward out of
    focus (0–900 ms, as before), and what it dissolves into (from 560 ms) is the live globe itself, already on its flight to the first scene; the device
    and the first line arrive as the story's own. The story starts at 480 ms, when the window is nearly open, so its start no longer shares the first
-   pictures of the dive. ?dv=old keeps the two-still dive (for the before-and-after measurement); ?dv=soft also brings the live globe in out of focus.
+   pictures of the dive. ?dv=old keeps the two-still dive (for the before-and-after measurement).
+   NO BLUR, anywhere in the dive (measured on Elias's laptop, 12 Dec, built-in graphics, the live dive at 1440 × 900): with its blurs the dive drew 13 pictures
+   a second, with frames of 130 to 430 ms; the same dive with the blurs taken out drew 42, and the main thread was idle in both. An animated blur over the
+   whole screen is redrawn by the graphics chip for every picture; nothing else in the dive costs anything. The zoom and the fade stay; the
+   out-of-focus look and the dimming go. diveHold: the story's own sharpness control does not count the dive's pictures (it had answered the dive's late frames by
+   drawing the whole story at 85 % from then on).
    The Dashboard's dive ends on another page (the map), so it keeps its landing still until the address changes. */
 const DV = Q.get('dv') || '';
 function dive(k, late) {
@@ -2641,26 +2646,24 @@ function plunge(k, box, go) {
      the screen while the still inside keeps falling forward past full size, blurring and dimming; the start screen shrinks back and blurs. */
   const IN = 'cubic-bezier(.65,0,.35,1)', OUT = 'cubic-bezier(.16,1,.3,1)', A = [], an = (el, kf, o) => { const x = el.animate(kf, { fill: 'both', ...o }); A.push(x); return x; };
   an(d, [{ clipPath: ins }, { clipPath: 'inset(0% 0% 0% 0% round 0px)' }], { duration: 620, easing: IN });
-  an(im, [{ transform: `translate(${tx0}px,${ty0}px) scale(${z})`, filter: 'blur(0px) brightness(1)' }, { transform: `translate(${-W * .2}px,${-H * .2}px) scale(1.4)`, filter: 'blur(14px) brightness(.55)' }], { duration: 900, easing: 'cubic-bezier(.5,0,.75,0)' });
+  an(im, [{ transform: `translate(${tx0}px,${ty0}px) scale(${z})` }, { transform: `translate(${-W * .2}px,${-H * .2}px) scale(1.4)` }], { duration: 900, easing: 'cubic-bezier(.5,0,.75,0)' });
   const out = an(d, [{ opacity: 1 }, { opacity: 0 }], { duration: 380, delay: 560, easing: 'ease-in' });
-  [...START.children].forEach(e => an(e, [{ opacity: 1, transform: 'scale(1)', filter: 'blur(0px)' }, { opacity: 0, transform: 'scale(.92)', filter: 'blur(6px)' }], { duration: 520, easing: IN }));
+  [...START.children].forEach(e => an(e, [{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(.92)' }], { duration: 520, easing: IN }));
   DIVEA = A;
   /* the clean-up is set up BEFORE the story starts, never after it, and a timer runs it whatever the animations do (they can be held or lost when the
      page is busy or in the background); an error in the story's start cannot leave a layer of the dive over a running story (Sonnet, BF-1) */
   let ended = false, went = false, wd = 0, land = null;
-  const done = () => { if (ended) return; ended = true; clearTimeout(wd); d.remove(); if (land) land.remove(); A.forEach(x => { try { x.cancel(); } catch (e) { /* gone */ } }); DIVEA = []; diving = false; document.body.classList.remove('diving'); };
+  const done = () => { if (ended) return; ended = true; diveHold = performance.now() + 700; clearTimeout(wd); d.remove(); if (land) land.remove(); A.forEach(x => { try { x.cancel(); } catch (e) { /* gone */ } }); DIVEA = []; diving = false; document.body.classList.remove('diving'); };
   const goOnce = () => { if (went) return; went = true; try { go(); } catch (e) { try { console.error('dive: start failed', e); } catch (x) { /* none */ } if (story) done(); } };
   if (live) {
     out.finished.then(done, done); wd = setTimeout(done, 1500); setTimeout(goOnce, 480);
-    /* ?dv=soft: the live globe comes up out of focus as the still clears (the picture and the lines drawn on it; never the device or its text) */
-    if (DV === 'soft') ['globe', 'ov'].forEach(id => { const e = $(id); if (e) an(e, [{ filter: 'blur(9px)' }, { filter: 'blur(0px)' }], { duration: 760, delay: 560, easing: OUT }); });
     return; }
   /* landing on a still (520–1500 ms): the scene's still comes up from too close and out of focus and settles sharp. The Dashboard then changes address
      under it; ?dv=old fades it onto the story as before */
   land = document.createElement('div'); land.id = 'sland'; land.setAttribute('aria-hidden', 'true'); const li = document.createElement('img'); li.alt = ''; li.src = im.src; land.appendChild(li);
   document.body.insertBefore(land, d);
   an(land, [{ opacity: 0 }, { opacity: 1 }], { duration: 420, delay: 520, easing: 'ease-out' });
-  const settle = an(li, [{ transform: 'scale(1.18)', filter: 'blur(12px) brightness(.7)' }, { transform: 'scale(1)', filter: 'blur(0px) brightness(1)' }], { duration: 980, delay: 520, easing: OUT });
+  const settle = an(li, [{ transform: 'scale(1.18)' }, { transform: 'scale(1)' }], { duration: 980, delay: 520, easing: OUT });
   document.body.classList.add('diving');
   if (story) {
     settle.finished.then(() => { document.body.classList.remove('diving'); d.remove(); const f = land.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 360, easing: 'ease-out', fill: 'forwards' }); A.push(f); f.finished.then(done, done); }, done);
@@ -2788,7 +2791,7 @@ function setPose(y, now) {
 function frame(now) {
   requestAnimationFrame(frame); LOOP.n++; const t0w = performance.now(); FR.begin(now);   /* SJ-9 (P5): the frame recorder */
   if (STQ.length) stampChk();   /* SJ-15: last picture's stamp text, measured now that nothing is pending */
-  const dt = Math.min(250, now - last); last = now; PERF.frame(dt, now); if (!PAUSED) CLK += dt;
+  const dt = Math.min(250, now - last); last = now; PERF.frame(diving || now < diveHold ? PERF.T : dt, now);   /* LS-1 (A2): the dive's own pictures say nothing about the machine */ if (!PAUSED) CLK += dt;
   /* SJ-15 (the landing): one late picture no longer makes the camera jump as it lands. In the last third of a flight the flight's own
      clock takes at most 1.6 times the usual picture's time from a late picture (the usual time is a running average, so a machine that
      is slow all the time flies at its normal length); the late picture costs its extra time instead of a visible step */
