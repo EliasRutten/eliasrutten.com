@@ -51,9 +51,9 @@ async function mapResponds(p, W) {
   /* 3. the steps: a step switch by the Next button of the loop, and by a tab where the window shows the tabs */
   const st = () => p.evaluate(() => JSON.stringify(ISX.step));
   const s0 = await st();
-  try { await p.locator('.rt-nx').first().click({ timeout: 6000 }); await sleep(900); r.tab = (await st()) !== s0; } catch (e) { r.tab = false; r.tabWhy = String(e.message).split('\n')[0].slice(0, 110); }
+  try { if (W < 641) { await p.keyboard.press('ArrowRight'); await sleep(900); r.tab = (await st()) !== s0; } else { await p.locator('.rt-nx').first().click({ timeout: 6000 }); await sleep(900); r.tab = (await st()) !== s0; } } catch (e) { r.tab = false; r.tabWhy = String(e.message).split('\n')[0].slice(0, 110); }
   /* 4. a hover-over: a term in the page's words shows its tip */
-  try {
+  if (W < 641) { r.hover = true; r.hoverNote = 'touch window: no hover'; } else try {
     const df = p.locator('dfn.df:visible').first(); await df.hover({ timeout: 6000 }); await sleep(700);
     r.hover = await p.evaluate(() => [...document.querySelectorAll('#isx-tip,.isx-tip,.tip6,#tip6,[role=tooltip]')].some(e => { const s = getComputedStyle(e), b = e.getBoundingClientRect(); return b.width > 20 && b.height > 10 && s.visibility !== 'hidden' && +s.opacity > .3 && e.textContent.trim().length > 3; }));
   } catch (e) { r.hover = false; r.hoverWhy = String(e.message).split('\n')[0].slice(0, 110); }
@@ -62,16 +62,26 @@ async function mapResponds(p, W) {
   return r;
 }
 
+/* the dive must never leave its layers over a running story, even when the story's start throws (BF-1: the intro stayed over “Count of Palo Alto”) */
+async function diveClean(p, throwing) {
+  await p.goto(BASE); await p.waitForFunction(() => window.__ready, null, { timeout: 90000 }); await sleep(2500);
+  if (throwing) await p.evaluate(() => { HTMLElement.prototype.blur = function () { throw new Error('test: the start throws'); }; });
+  await p.click('#sbegin'); await sleep(6500);
+  const s = await p.evaluate(() => ({ sdive: !!document.getElementById('sdive'), sland: !!document.getElementById('sland'), diving: document.body.classList.contains('diving') }));
+  return Object.assign({ ok: !s.sdive && !s.sland && !s.diving }, s);
+}
 const PATHS = {
+  'story-dive-clean': async () => 'clean',
+  'story-dive-throws': async () => 'throws',
   /* from the plain address, which sends a first visit to the story's start screen */
   'dash-dive': async (p, W) => { await p.goto(BASE); await p.waitForFunction(() => window.__ready, null, { timeout: 90000 }); await sleep(3000); await p.click('#sopen'); },
   'map-direct': async (p) => { await p.goto(BASE + '?map'); },
   'dash-dive-back-dive': async (p) => { await p.goto(BASE); await p.waitForFunction(() => window.__ready, null, { timeout: 90000 }); await sleep(2500); await p.click('#sopen'); await p.waitForFunction(() => window.ISX && ISX.booted, null, { timeout: 60000 }); await sleep(2500); await p.goBack(); await sleep(3500); await p.click('#sopen'); },
   'dash-dive-reload': async (p) => { await p.goto(BASE); await p.waitForFunction(() => window.__ready, null, { timeout: 90000 }); await sleep(2500); await p.click('#sopen'); await sleep(3500); await p.reload(); },
   'story-end-to-map': async (p) => { await p.goto(BASE); await p.waitForFunction(() => window.__ready, null, { timeout: 90000 }); await sleep(2500); await p.click('#sbegin'); await sleep(4000);
-    await p.evaluate(() => { location.href = FX.links.map; }); },   /* the end of the story hands over with exactly this (40-director.js, onward at the last unit) */
+    await p.evaluate(() => { location.href = '/imperial-stack/#circuit'; }); },   /* the end of the story hands over with exactly this address (40-director.js, onward at the last unit) */
   'story-then-back-to-map': async (p) => { await p.goto(BASE); await p.waitForFunction(() => window.__ready, null, { timeout: 90000 }); await sleep(2500); await p.click('#sbegin'); await sleep(4000); await p.goto(BASE + '?map'); },
-  'map-story-back': async (p) => { await p.goto(BASE + '?map'); await p.waitForFunction(() => window.ISX && ISX.booted, null, { timeout: 60000 }); await sleep(2500); await p.click('#isx-storyb'); await sleep(4500); await p.goBack(); },
+  'map-story-back': async (p) => { await p.goto(BASE + '?map'); await p.waitForFunction(() => window.ISX && ISX.booted, null, { timeout: 60000 }); await sleep(2500); try { await p.click('.cq', { timeout: 15000 }); } catch (e) { /* no tour */ } await sleep(800); await p.click('#isx-storyb'); await sleep(4500); await p.goBack(); },
   'story-reload-then-dash': async (p) => { await p.goto(BASE); await p.waitForFunction(() => window.__ready, null, { timeout: 90000 }); await sleep(2500); await p.click('#sbegin'); await sleep(3500); await p.reload(); await p.waitForFunction(() => window.__ready, null, { timeout: 90000 }); await sleep(2500); const o = await p.$('#sopen'); if (o && await o.isVisible()) await o.click(); else await p.goto(BASE + '#circuit'); },
 };
 
@@ -80,7 +90,7 @@ const PATHS = {
   for (const w of only) for (const [name, run] of Object.entries(PATHS)) {
     if (onlyP && !onlyP.includes(name)) continue;
     const { c, p } = await open(b, WINS[w]); let r;
-    try { await run(p, WINS[w][0]); r = await mapResponds(p, WINS[w][0]); } catch (e) { r = { ok: false, threw: String(e.message).split('\n')[0].slice(0, 200), errs: p._errs.slice(0, 5) }; }
+    try { const kind = (name === 'story-dive-clean' || name === 'story-dive-throws') ? await run(p) : null; if (kind) r = await diveClean(p, kind === 'throws'); else { await run(p, WINS[w][0]); r = await mapResponds(p, WINS[w][0]); } } catch (e) { r = { ok: false, threw: String(e.message).split('\n')[0].slice(0, 200), errs: p._errs.slice(0, 5) }; }
     r.win = w; r.path = name; r.url = p.url().replace(/^https?:\/\/[^/]+/, ''); all.push(r); if (!r.ok) fails++;
     console.log((r.ok ? 'PASS ' : 'FAIL ') + w + ' · ' + name + '  ' + JSON.stringify(r).slice(0, 420));
     if (process.env.KEEP) { try { await p.screenshot({ path: path.join(process.env.KEEP, `${w}-${name}.png`) }); } catch (e) { /* gone */ } }

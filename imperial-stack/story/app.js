@@ -2588,6 +2588,13 @@ function portal(k, l, s, mins, extra) { const st = k === 'story', id = 'sd-' + k
    and the camera's flight build under the still, which then fades (from about 960 ms, over 420 ms). The Dashboard's dive ends on the
    map's address. Only the window's clip, transform and opacity move. Reduced motion: no dive. */
 let diving = false, DIVEA = [];
+/* BF-1 (Elias, 12 Dec: “a pixelated version of the story first”): the boxes' stills are 880 px wide and the dive stretches one over the whole screen and
+   zooms it. The dive's two layers use a full-size copy of the same picture (img/portal-*-hd.jpg), fetched quietly once the start screen has settled;
+   if it has not arrived by the press, the small one is used as before. */
+const HDIMG = {};
+const hdOf = src => src.replace(/\.jpg(\?.*)?$/, '-hd.jpg');
+function warmHd() { START.querySelectorAll('.sport .spic img').forEach(im => { const u = hdOf(im.currentSrc || im.src); if (HDIMG[u]) return; const x = new Image(); x.decoding = 'async'; x.src = u; HDIMG[u] = x; if (x.decode) x.decode().catch(() => 0); }); }
+setTimeout(warmHd, 2400);
 function dive(k) {
   if (diving || started) return; const box = START.querySelector(`.sport[data-w="${k}"]`), story = k === 'story';
   if (story) FS.enter();   /* inside the press */
@@ -2600,7 +2607,7 @@ function dive(k) {
   const a = cover(r0.width, r0.height, nw, nh, pos[0], pos[1]), b = cover(W, H, nw, nh, .5, .5), z = a.w / b.w;
   const tx0 = r0.left + a.x - b.x * z, ty0 = r0.top + a.y - b.y * z;
   const d = document.createElement('div'); d.id = 'sdive'; d.setAttribute('aria-hidden', 'true');
-  const im = document.createElement('img'); im.alt = ''; im.src = im0.currentSrc || im0.src; d.appendChild(im); document.body.appendChild(d);
+  const im = document.createElement('img'); im.alt = ''; { const u0 = im0.currentSrc || im0.src, hx = HDIMG[hdOf(u0)]; im.src = hx && hx.complete && hx.naturalWidth ? hx.src : u0; } d.appendChild(im); document.body.appendChild(d);
   const pc = (v, of) => (100 * v / of).toFixed(3) + '%', ins = `inset(${pc(win.top, H)} ${pc(W - win.right, W)} ${pc(H - win.bottom, H)} ${pc(win.left, W)} round 16px)`;
   /* Elias, 10 Dec: a zoom-through (Material's container transform, Apple's App Store card). Going in (0–900 ms): the box's window opens to
      the screen while the still inside keeps falling forward past full size, blurring and dimming; the start screen shrinks back and blurs.
@@ -2615,9 +2622,19 @@ function dive(k) {
   an(land, [{ opacity: 0 }, { opacity: 1 }], { duration: 420, delay: 520, easing: 'ease-out' });
   const settle = an(li, [{ transform: 'scale(1.18)', filter: 'blur(12px) brightness(.7)' }, { transform: 'scale(1)', filter: 'blur(0px) brightness(1)' }], { duration: 980, delay: 520, easing: OUT });
   document.body.classList.add('diving'); DIVEA = A;
-  const done = () => { d.remove(); land.remove(); A.forEach(x => { try { x.cancel(); } catch (e) { /* gone */ } }); DIVEA = []; diving = false; document.body.classList.remove('diving'); };
-  if (story) { go(); settle.finished.then(() => { document.body.classList.remove('diving'); d.remove(); const f = land.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 360, easing: 'ease-out', fill: 'forwards' }); A.push(f); f.finished.then(done, done); }, done); }
-  else settle.finished.then(go, go); }
+  /* BF-1: the clean-up is set up BEFORE the story starts, never after it. Before, go() ran first: if the story's start threw, nothing was left to remove
+     the dive's two layers and the start screen stayed over a story that was already running (Elias: “the beginning of the story, Count of Palo Alto,
+     with the overlay of the introduction screen”, on the Story box only). Now an error in the start cannot stop the clean-up, and a timer removes the
+     layers whatever the animations do (they can be held or lost when the page is busy or in the background). */
+  let ended = false, went = false, wd = 0;
+  const done = () => { if (ended) return; ended = true; clearTimeout(wd); d.remove(); land.remove(); A.forEach(x => { try { x.cancel(); } catch (e) { /* gone */ } }); DIVEA = []; diving = false; document.body.classList.remove('diving'); };
+  const goOnce = () => { if (went) return; went = true; try { go(); } catch (e) { try { console.error('dive: start failed', e); } catch (x) { /* none */ } if (story) done(); } };
+  if (story) {
+    settle.finished.then(() => { document.body.classList.remove('diving'); d.remove(); const f = land.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 360, easing: 'ease-out', fill: 'forwards' }); A.push(f); f.finished.then(done, done); }, done);
+    wd = setTimeout(done, 3200);
+    /* the story's heavy start waits until the picture has taken over (the window is open by 620 ms), so it no longer competes with the dive's first frames */
+    setTimeout(goOnce, ST.rm ? 0 : 640); }
+  else { settle.finished.then(goOnce, goOnce); wd = setTimeout(goOnce, 2600); } }
 /* back from the map by the browser's Back: a page kept whole in its memory comes back with the dive still over it */
 addEventListener('pageshow', e => { if (!e.persisted) return; DIVEA.forEach(a => a.cancel()); DIVEA = []; ['sdive', 'sland'].forEach(x => { const d = $(x); if (d) d.remove(); }); diving = false; document.body.classList.remove('diving'); });
 
