@@ -12,14 +12,16 @@
   'use strict';
   var X = window.ISX; if (!X) return;
   /* Elias tells the order in the dashboard's own hand, not the story's device (his word, 12 Dec): shape 'lens' is a caption in the orrery's
-     materials with him as a hologram (v2/narrator.css). His four line portraits are one sheet: 0 at rest, 1 a raised brow, 2 reading (a quotation), 3 a knowing smile. */
-  var ELIAS = { id: 'elias', name: 'Elias Rutten', mono: 'ER', skin: 'lens', faces: { src: '/imperial-stack/v2/narr/elias-holo.webp', n: 4, holo: true } };
+     materials with him as a hologram (v2/narrator.css). His four line portraits are one sheet: 0 at rest, 1 a raised brow, 2 reading (a quotation), 3 a knowing smile.
+     eyes: a second sheet of the same size, the light in his eyes (Elias, 12 Dec: “where my eyes light up”); it brightens while he speaks. */
+  var ELIAS = { id: 'elias', name: 'Elias Rutten', mono: 'ER', skin: 'lens', faces: { src: '/imperial-stack/v2/narr/elias-holo.webp', eyes: '/imperial-stack/v2/narr/elias-eyes.webp', n: 4, holo: true } };
 
   X.LINES = {
     /* ================= THE ORDER · Elias Rutten, in his own words: 22 beats (his essays' sentences; two new beats on Britain's decline) =================
        The stage reads: y (the year the beat starts in; 0: before the picture's data, a drawn scene), lay (the flow layer), cam, scene ('gb'
        the British order, drawn in sepia and marked as an illustration; 'cw' the two camps; '' the stage itself), on (what stands when the
-       beat starts). Cue words that start with a capital and a colon are orders to the stage: Y:2007 (the years glide there), L:clear (the
+       beat starts), clk (a drawn scene's date on the clock at the upper left; a space is a blank tile: “18  ” is the 1800s). The three pillars
+       leave before the last beat (Elias, 12 Dec: they conflicted with the last page). Cue words that start with a capital and a colon are orders to the stage: Y:2007 (the years glide there), L:clear (the
        layer), C:cn (the camera). Everything else is a part of the picture (v2/stage8.js names them). */
     profit: {
       who: ELIAS, n: '03', tab: 'The order', chip: '<b>Elias Rutten</b> · the introduction', end: 'Play the years',
@@ -31,26 +33,26 @@
         ['crisis', '2023', 'Stability ends'], ['interregnum', '2026', 'The interregnum']],
       intro: [
         /* --- Act 0 · the first model --- */
-        { id: 'britain', t: 'Britain', y: 0, scene: 'gb', on: ['gbSun'], pages: [
+        { id: 'britain', t: 'Britain', y: 0, clk: '18  ', scene: 'gb', on: ['gbSun'], pages: [
           { s: 'In the nineteenth century, Britain opened its market to the world.', tag: 'v', cue: [['opened its market', 'gbRing']] },
           { s: 'It bought cheap food and raw materials and sold its manufactures, and the City of London lent the world money to build railways, mines and ports.', tag: 'v', cue: [['bought cheap food', 'gbIn'], ['sold its manufactures', 'gbOut'], ['the City of London lent', 'gbLoan']] }] },
-        { id: 'machine', t: 'Two halves of one machine', y: 0, scene: 'gb', on: ['gbSun', 'gbRing', 'gbIn', 'gbOut', 'gbLoan'], pages: [
+        { id: 'machine', t: 'Two halves of one machine', y: 0, clk: '18  ', scene: 'gb', on: ['gbSun', 'gbRing', 'gbIn', 'gbOut', 'gbLoan'], pages: [
           { s: 'Free trade and lending were two halves of one machine: countries that borrowed in London could only pay back because they could sell to Britain: the open market was the guarantee on the loans.', tag: 'v', cue: [['two halves of one machine', 'gbLoop'], ['the open market was the guarantee', 'gbPulse']] }] },
-        { id: 'rivals', t: 'The challengers', y: 0, scene: 'gb', on: ['gbSun', 'gbRing', 'gbLoop'], pages: [
+        { id: 'rivals', t: 'The challengers', y: 0, clk: '1913', scene: 'gb', on: ['gbSun', 'gbRing', 'gbLoop'], pages: [
           { s: 'The order Britain kept gave everyone else the conditions to catch up.', tag: 'n' },
           { s: 'Behind its open markets and its loans, Germany, the United States and Japan built industries of their own; by 1913 Germany and the United States each made more steel than Britain.', tag: 'n', cue: [['Germany, the United States and Japan', 'gbRiv'], ['more steel than Britain', 'gbSteel']] }] },
-        { id: 'late', t: 'A late hegemon', y: 0, scene: 'gb', on: ['gbSun', 'gbRing', 'gbLoop', 'gbRiv'], pages: [
+        { id: 'late', t: 'A late hegemon', y: 0, clk: '1932', scene: 'gb', on: ['gbSun', 'gbRing', 'gbLoop', 'gbRiv'], pages: [
           { s: 'Overtaken in production, Britain leaned on what it still commanded: finance. The City’s golden years came after the factories had lost their lead.', tag: 'n', cue: [['finance', 'gbFin']] },
           { s: 'And when the balance had tipped far enough, Britain turned from consent to coercion. It stopped keeping the order open and fenced it in: imperial preference in trade, the sterling area in money.', tag: 'n', on: ['gbFin'], cue: [['fenced it in', 'gbFence'], ['imperial preference', 'gbPref'], ['the sterling area', 'gbSter']] }] },
-        { id: 'y1944', t: '1944', y: 0, scene: 'cw', on: ['us'], cam: 'us', pages: [
+        { id: 'y1944', t: '1944', y: 0, clk: '1944', scene: 'cw', on: ['us'], cam: 'us', pages: [
           { s: 'America built something similar after 1944 at Bretton Woods and completed it in 1995 with the World Trade Organization.', tag: 'v', cue: [['after 1944', 'cw44']] },
           { s: 'In between, for almost half a century, half the world stayed outside it.', tag: 'n', cue: [['half the world stayed outside', 'cwPole', 'C:all']] }] },
         /* --- Act I · two worlds, then one --- */
-        { id: 'two', t: 'Two worlds', y: 0, scene: 'cw', on: ['us', 'cwPole'], cam: 'all', pages: [
+        { id: 'two', t: 'Two worlds', y: 0, clk: '19  ', scene: 'cw', on: ['us', 'cwPole'], cam: 'all', pages: [
           { s: 'Washington led one camp and Moscow the other, and every other capital was asked which side it was on.', tag: 'n', cue: [['Washington led one camp', 'al', 'alp'], ['Moscow the other', 'cwBloc']] }] },
-        { id: 'y1991', t: '1991', y: 0, scene: 'cw', on: ['us', 'al', 'alp', 'cwPole', 'cwBloc'], cam: 'all', pages: [
+        { id: 'y1991', t: '1991', y: 0, clk: '1991', scene: 'cw', on: ['us', 'al', 'alp', 'cwPole', 'cwBloc'], cam: 'all', pages: [
           { s: 'The Western liberal world order carried within its victory of 1991 the formula for its own dissolution.', tag: 'v', cue: [['its victory of 1991', 'cwGone']] }] },
-        { id: 'history', t: 'The end of history', y: 0, scene: 'cw', on: ['us', 'al', 'alp', 'cwPole', 'cwBloc', 'cwGone'], cam: 'al', pages: [
+        { id: 'history', t: 'The end of history', y: 0, clk: '1991', scene: 'cw', on: ['us', 'al', 'alp', 'cwPole', 'cwBloc', 'cwGone'], cam: 'al', pages: [
           { s: 'The moment the bipolar struggle between the Soviets and the Americans transformed into a de facto American unipolarity, a “neocolonial hubris”, in Abraham Newman’s phrase, took hold in the West.', tag: 'v', cue: [['American unipolarity', 'aln']] },
           { s: 'The end of history was declared.', face: 1, tag: 'v' }] },
         { id: 'market', t: 'One great democratic market', y: 1995, lay: 'earn', scene: '', on: ['us', 'al', 'alp'], cam: 'all', pages: [
@@ -97,7 +99,7 @@
         { id: 'crisis', t: 'Crisis as a tool', y: 2023, lay: 'earn', scene: '', on: ['full', 'names', 'pilAll', 'pilBr3', 'a2016', 'life'], cam: 'all', pages: [
           { s: 'The stability the order had provided made predictable capital accumulation possible — but once political preferences started diverging, predictability was no longer in the interest of the United States.', tag: 'v', cue: [['political preferences started diverging', 'Y:2025']] },
           { s: 'And when stability is no longer in the interest of the stabiliser, crisis becomes its preferred tool to maintain dominance.', face: 1, tag: 'v', cue: [['crisis becomes its preferred tool', 'curt', 'lane', 'pilH', 'fence2']] }] },
-        { id: 'interregnum', t: 'The interregnum', y: 2026, lay: 'earn', scene: '', on: ['full', 'names', 'pilAll', 'pilBr3', 'pilH', 'a2016', 'a2026', 'curt', 'lane'], cam: 'all', next: 'Play the years', pages: [
+        { id: 'interregnum', t: 'The interregnum', y: 2026, lay: 'earn', scene: '', on: ['full', 'names', 'a2016', 'a2026', 'curt', 'lane'], cam: 'all', next: 'Play the years', pages: [
           { s: '“The crisis consists precisely in the fact that the old is dying and the new cannot yet be born; in this interregnum a great variety of morbid symptoms appear.”', face: 2, tag: 'v', cue: [['morbid symptoms', 'lists']] },
           { s: 'Like in Gramsci’s time, we are currently not in a “new world order” as many like to wishfully think, we are in an interregnum.', tag: 'v', on: ['lists'], cue: [['we are in an interregnum', 'fx']] },
           { s: 'From here the years are yours: press play, or drag them.', face: 3, tag: 'n', on: ['lists', 'fx'], cue: [['press play', 'hand']] }] }

@@ -268,7 +268,7 @@
         const split = story && e >= .985; if (split !== st.split) { st.split = split; wrap.classList.toggle('split', split); pmSync(); loopSync(); }
         /* counters */
         const U = OD.bodies[BYISO().USA], CN = OD.bodies[BYISO().CHN], yr = Math.round(yf);
-        cy.textContent = String(yr);
+        if (window.ISX && window.ISX.flip) window.ISX.flip(cy, String(yr)); else cy.textContent = String(yr);   /* EN-1: the year is a split-flap clock (v2/orderin.js) */
         if (hyp) { const g = OD.bodies[BYISO().DEU]; c1.innerHTML = '<span>Germany, summed since 1995</span><b>' + f1(at(g.sumpct, yf)) + '% of GDP</b>'; c2.innerHTML = '<span>China (from 1997)</span><b>' + (at(CN.sumpct, yf) == null ? 'not collected' : f1(at(CN.sumpct, yf)) + '% of GDP') + '</b>'; c3.innerHTML = '<span>United States</span><b>' + f1(at(U.sumpct, yf)) + '% of GDP</b>'; }
         else {
           c1.innerHTML = '<span>US share of world GDP</span><b>' + f1(at(U.share, yf)) + '%</b>'; c2.innerHTML = '<span>China’s share</span><b>' + f1(at(CN.share, yf)) + '%</b>';

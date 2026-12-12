@@ -9,7 +9,8 @@
    def, tic, a2016, curt … and this file's: the drawn scenes), the year the picture stands in, its flow layer and its camera. So Back
    gives the beat before whole, a redraw of the stage (a resize) changes nothing, and tools/entrance-check.js can ask every beat what it
    shows. The new drawings Elias approved on 12 Dec: the British order (sepia, an illustration), the two camps of the Cold War, the three
-   pillars, the worker counter; also the royalty line, the iPhone's two tags and two dated tags. Each carries its name on the picture.
+   pillars, the workers as figures; also steel in 1913 as bars, the royalty line, the iPhone's price and two dated tags. Each carries its name.
+   The year at the upper left is a split-flap clock (X.flip, below), shared with the working view.
    Seam: stage.en { on(), k, start(k), end(how), sig(), beats, flagsOf(k, fired) }; X.orrEn (state that survives a redraw). */
 (function () {
   'use strict';
@@ -24,6 +25,33 @@
   var off = function () { var U = X.util; return !U || U.stGet('isx-tips-sim') === 'off' || U.stGet('isx-enter') === 'off' || U.stGet('isx-intro') === 'off'; };
   var seen = function () { return !!X.util && X.util.stGet(KEY) === '1'; };
   if (window.__isxReplay && X.util) X.util.stSet(KEY, null);
+
+  /* THE YEAR AS A SPLIT-FLAP CLOCK (Elias, 12 Dec: “I would like the year numbers to fold like on one of those clocks when they turn to a new
+     year”). It is the stage's own year (v2/orrery.js writes it through here), so the introduction and the working view share one clock.
+     el keeps its text in a hidden span (the checks and the stage's roll read el.textContent); each character is a tile whose upper half
+     folds down onto the lower. el._hold: a text that stands in place of the year (a drawn scene's date; a blank tile where it gives none).
+     Reduced motion: the tiles change without the fold. */
+  X.flip = function (el, text) {
+    var t = String(el._hold != null ? el._hold : text), i, f; if (el._flp === t) return;
+    var fresh = el._flp == null || el.children.length !== t.length + 1; el._flp = t;
+    if (fresh) { el.classList.add('flp'); el.textContent = ''; var tx = document.createElement('span'); tx.className = 'flp-x'; el.appendChild(tx);
+      for (i = 0; i < t.length; i++) { f = document.createElement('span'); f.className = 'fl'; f.setAttribute('aria-hidden', 'true'); f.innerHTML = '<i class="t"></i><i class="b"></i><i class="f ft"></i><i class="f fb"></i>'; el.appendChild(f); } }
+    el.firstChild.textContent = t.replace(/\s+$/, '');
+    var still = fresh || X.reduce === true || (X.root && X.root.classList.contains('rm')) || !el.animate || !el.offsetWidth || document.hidden, n = 0;
+    for (i = t.length - 1; i >= 0; i--) { f = el.children[i + 1]; var c = t.charAt(i), o = f.dataset.c;
+      if (f._end) f._end();
+      if (o === c) continue; f.dataset.c = c;
+      var P = f.children;   /* t: the upper half, b: the lower, ft: the flap's front (the old upper half), fb: its back (the new lower half) */
+      if (still || o == null) { for (var j = 0; j < 4; j++) P[j].dataset.c = c; continue; }
+      (function (f, P, c, o, d) {
+        P[0].dataset.c = c; P[1].dataset.c = o; P[2].dataset.c = o; P[3].dataset.c = c; f.classList.add('go');
+        var a1 = P[2].animate([{ transform: 'rotateX(0deg)' }, { transform: 'rotateX(-90deg)' }], { duration: 150, delay: d, easing: 'cubic-bezier(.5, 0, 1, .6)', fill: 'both' }),
+          a2 = P[3].animate([{ transform: 'rotateX(90deg)' }, { transform: 'rotateX(0deg)' }], { duration: 190, delay: d + 150, easing: 'cubic-bezier(.2, 1.3, .5, 1)', fill: 'both' });
+        f._end = function () { f._end = null; try { a1.cancel(); a2.cancel(); } catch (e) { /* gone */ } f.classList.remove('go'); for (var j = 0; j < 4; j++) P[j].dataset.c = c; };
+        a2.finished.then(function () { if (f._end) f._end(); }, function () { /* cancelled */ });
+      })(f, P, c, o, n++ * 45);
+    }
+  };
 
   X.orrEntrance = function (T) {
     var C = T.C, st = T.st, L = T.L, Vw = T.Vw, Sx = T.Sx, Sy = T.Sy, el = T.el, wrap = T.wrap, stage = T.stage, gV = T.gV, gT = T.gT, isoB = T.isoB, clamp = T.clamp, lerp = T.lerp, reduce = T.reduce;
@@ -48,7 +76,7 @@
       s.F.forEach(function (f) { if (/^hl\d$/.test(f)) hk = +f.charAt(2); });
       wrap.classList.add('intro', 'en'); wrap.dataset.scene = s.scene; wrap.classList.toggle('en-yr', s.data); wrap.dataset.en = B[S0.k].id; X.root.classList.add('orr-en-on');
       ENF.forEach(function (f) { wrap.classList.toggle('b-' + f, s.F.indexOf(f) >= 0); });
-      T.set(new Set(s.F), hk, s.lay);
+      T.set(new Set(s.F), hk, s.lay); clock(S0.k);
       var yr = C.counters && C.counters.querySelector('.orr-yr'), sr = stage.getBoundingClientRect(), r = yr ? yr.getBoundingClientRect() : null;
       if (T.compact) { HP = [10, Math.round(L.cy + L.ry[4] * (L.ph ? 2.5 : 1.3) + 44)]; }
       else if (r && r.width) { HP = [Math.round(r.left - sr.left), Math.round(r.bottom - sr.top) + 12]; stage.style.setProperty('--enfn', (HP[1] - 4) + 'px'); }
@@ -56,6 +84,9 @@
       C.render(st.yf);
       if (s.F.indexOf('hand') >= 0) lit(true);
     }
+    /* the clock at the upper left: a data beat shows the picture's year; a drawn scene the date its lines give (clk in v2/lines.js) */
+    var hold = null;
+    function clock(k) { var yr = C.counters && C.counters.querySelector('.orr-yr'); hold = k == null ? null : (B[k].clk != null ? B[k].clk : null); if (!yr || !X.flip) return; yr._hold = hold; X.flip(yr, String(Math.round(st.yf))); }
     function lit(on) { clearTimeout(litT); if (C.play) C.play.classList.toggle('nrb-lit', !!on); if (on) litT = setTimeout(function () { lit(false); }, 6000); }
 
     /* ---------- the telling ---------- */
@@ -88,6 +119,7 @@
       if (!S0.on) return; S0.on = false; cancelAnimationFrame(tw); tw = 0;
       if (!fromBox && X.narrator && X.narrator.on === 'profit') X.narrator.close('skip');
       X.root.classList.remove('orr-en-on'); wrap.classList.remove('en', 'en-yr'); delete wrap.dataset.scene; delete wrap.dataset.en; ENF.forEach(function (f) { wrap.classList.remove('b-' + f); });
+      clock(null);
       if (how === 'done' && Math.abs(st.yf - 2026) > .01) C.stepTo(2026);   /* a reader who pressed through faster than the years glide still lands in 2026 */
       T.endIntro(how);
       if (how === 'done') lit(true);
@@ -106,7 +138,7 @@
       if (S0.on) { resume(); return true; }
       if (X.orrOpened) { if (S0.seen || seen()) showChip(); return false; }
       if (off() || seen() || !X.narrator) { X.orrOpened = true; if (!off()) showChip(); return false; }
-      X.orrOpened = true; st.intro = true; wrap.classList.add('intro', 'en'); wrap.dataset.scene = 'gb'; T.set(new Set(), -1, 'earn'); T.calm();
+      X.orrOpened = true; st.intro = true; wrap.classList.add('intro', 'en'); wrap.dataset.scene = 'gb'; T.set(new Set(), -1, 'earn'); T.calm(); clock(0);
       var t0 = performance.now(), poll = function () {
         if (!wrap.isConnected || S0.on) return;
         if (X.view !== 'profit' || document.hidden || (X.enter && X.enter.on) || X.root.classList.contains('op-on')) { if (performance.now() - t0 < 120000) setTimeout(poll, 300); return; }
@@ -146,7 +178,7 @@
       mk('gbGl', 'circle', 'gb glow', { fill: 'url(#en-gb' + gid + ')' }); mk('gbCity', 'circle', 'gb city', { fill: 'none' }); mk('gbCo', 'circle', 'gb core');
       GB.forEach(function (b) { mk('b' + b[0], 'circle', 'gb bd' + (b[3] ? ' riv' : '')); tx('b' + b[0], 'gb nm' + (b[3] ? ' riv' : ''), b[1].toUpperCase()); });
       tx('gbName', 'gb hd', 'BRITAIN'); tx('gbSub', 'gb sm', 'London'); tx('gbInT', 'gb fl in', 'food and raw materials'); tx('gbOutT', 'gb fl out', 'manufactures'); tx('gbLoanT', 'gb fl loan', 'loans from the City');
-      tx('gbLoopT', 'gb loopt', 'one machine: the market guarantees the loans'); tx('gbSteelT', 'gb steel', 'Steel, 1913: United States about 31m tons · Germany 17.3m · Britain 7.7m');
+      tx('gbLoopT', 'gb loopt', 'one machine: the market guarantees the loans');
       tx('gbFinT', 'gb fin', 'THE CITY · FINANCE'); tx('gbPrefT', 'gb fence', 'IMPERIAL PREFERENCE · 1932'); tx('gbSterT', 'gb fence', 'THE STERLING AREA · 1931');
       /* the two camps */
       tx('cw44T', 'cw tag', '1944 · BRETTON WOODS'); tx('cwUsT', 'cw sm', 'Washington');
@@ -158,23 +190,42 @@
       mk('royP', 'path', 'roy', { fill: 'none', 'marker-end': 'url(#en-ml' + gid + ')' }); tx('royT', 'roy', 'fees for patents, brands and software*');
       mk('lifeP', 'path', 'life', { fill: 'none' }); tx('lifeT', 'life', 'the lifeline');
       tx('capT', 'tag', '6 Jan 2021 · the Capitol'); tx('xiT', 'tag', 'Xi to Putin · Moscow, 21 March 2023');
-      /* two panels in the stage's own left column, under the year (they are not on the picture, so the camera never moves them):
-         the worker counter, and the three pillars, which stay to the end */
+      /* the panels in the stage's own left column, under the clock (they are not on the picture, so the camera never moves them). Each
+         is a guest: it comes with the words that name it and leaves with its beat (Elias, 12 Dec: temporary uses of the empty space).
+         Steel in 1913 (bars), Britain's machine in small, the workers as figures, the iPhone's price, the three pillars (gone before the last beat) */
       var hx = function (par, tag, cls, a, t) { var n = el(tag, Object.assign({ class: pre(cls, 'enh-') }, a || {}), t); par.appendChild(n); return n; };
-      H.cnt = hx(gH, 'g', 'cnt'); hx(H.cnt, 'rect', 'plate', { x: 0, y: 0, width: PW, height: 78, rx: 14 });
-      hx(H.cnt, 'text', 'num', { x: 14, y: 31 }, '1.46bn → 2.93bn'); hx(H.cnt, 'text', 'sm', { x: 14, y: 50 }, 'WORKERS IN THE WORLD ECONOMY, BEFORE AND AFTER'); hx(H.cnt, 'text', 'sm', { x: 14, y: 64 }, 'CHINA, INDIA AND THE SOVIET BLOC JOINED · FREEMAN, 2006');
+      /* the workers as figures (Elias, 12 Dec: “actual little figures that look like people with a (figure) = (x amount of people)”, growing to
+         the bottom): one figure is about 100 million workers. 15 stand (1.46bn); 14 more come in below them, row by row (2.93bn). Freeman, 2006 */
+      var FG = T.compact ? { c: 15, s: .8, px: 14.6, x0: 18, y0: 47, py: 30, hd: 17, num: 39, key: 16, src: 14, pad: 10 } : { c: 8, s: 1, px: 28, x0: 19, y0: 66, py: 38, hd: 22, num: 51, key: 24, src: 28, pad: 12 };
+      var FIG = 'M0 .4a3.6 3.6 0 1 1 0 7.2a3.6 3.6 0 1 1 0-7.2zM-5 12.4Q-5 9.6-2.4 9.6H2.4Q5 9.6 5 12.4V20.4Q5 21.4 4 21.4Q3 21.4 3 20.4V13.8H2.7V29Q2.7 30.2 1.5 30.2Q.3 30.2 .3 29V20.6H-.3V29Q-.3 30.2-1.5 30.2Q-2.7 30.2-2.7 29V13.8H-3V20.4Q-3 21.4-4 21.4Q-5 21.4-5 20.4Z';
+      var r0 = Math.ceil(15 / FG.c), r1 = r0 + Math.ceil(14 / FG.c), hOf = function (rows) { return Math.round(FG.y0 + (rows - 1) * FG.py + 30.2 * FG.s + FG.key + FG.src + FG.pad); };
+      H.cnt = hx(gH, 'g', 'cnt'); H.cnt.style.setProperty('--h0', hOf(r0) + 'px'); H.cnt.style.setProperty('--h1', hOf(r1) + 'px'); H.cnt.style.setProperty('--dy', ((r1 - r0) * FG.py) + 'px');
+      hx(H.cnt, 'rect', 'plate', { x: 0, y: 0, width: PW, height: hOf(r1), rx: 14 }); hx(H.cnt, 'text', 'hd', { x: 14, y: FG.hd }, 'WORKERS IN THE WORLD ECONOMY');
+      var nm = hx(H.cnt, 'text', 'num', { x: 14, y: FG.num }); nm.append(el('tspan', {}, '1.46bn'), el('tspan', { class: 'enh-to' }, ' → 2.93bn'));
+      for (var fi = 0; fi < 29; fi++) { var nw = fi >= 15, q = nw ? fi - 15 : fi, row = (nw ? r0 : 0) + Math.floor(q / FG.c), col = q % FG.c;
+        var fg = hx(H.cnt, 'g', 'fgw', { transform: 'translate(' + (FG.x0 + col * FG.px).toFixed(1) + ' ' + (FG.y0 + row * FG.py) + ') scale(' + FG.s + ')' }), fp = hx(fg, 'path', 'fg' + (nw ? ' new' : ''), { d: FIG }); if (nw) fp.style.setProperty('--i', q); }
+      var ky = hx(H.cnt, 'g', 'key'), kb = FG.y0 + (r0 - 1) * FG.py + 30.2 * FG.s + FG.key;
+      hx(hx(ky, 'g', 'fgw', { transform: 'translate(19 ' + (kb - 13).toFixed(1) + ') scale(.46)' }), 'path', 'fg', { d: FIG });
+      (T.compact ? ['= 100M WORKERS · FREEMAN, 2006', 'GOLD: CHINA, INDIA, SOVIET BLOC'] : ['= ABOUT 100 MILLION WORKERS', 'GOLD: CHINA, INDIA, THE SOVIET BLOC', 'FREEMAN, “THE GREAT DOUBLING”, 2006']).forEach(function (t, i) { hx(ky, 'text', 'sm' + (i === 1 ? ' gold' : i ? ' dim' : ''), { x: i ? 14 : 29, y: kb + i * 14 }, t); });
+      /* steel in 1913: three bars in the British scene's own colours (the rivals pale steel, Britain sepia) */
+      var SH = T.compact ? { h: 84, y: [40, 56, 72], bx: 124 } : { h: 112, y: [46, 66, 86], bx: 128 }, bw = PW - SH.bx - 80;
+      H.stl = hx(gH, 'g', 'stl'); hx(H.stl, 'rect', 'plate', { x: 0, y: 0, width: PW, height: SH.h, rx: 14 }); hx(H.stl, 'text', 'hd', { x: 14, y: 22 }, 'STEEL MADE IN 1913 · MILLION TONS');
+      [['UNITED STATES', 31, 'about 31', 'riv'], ['GERMANY', 17.3, '17.3', 'riv'], ['BRITAIN', 7.7, '7.7', 'gb']].forEach(function (r, i) { var w = bw * r[1] / 31;
+        hx(H.stl, 'text', 'sm lb ' + r[3], { x: 14, y: SH.y[i] + 4 }, r[0]); hx(H.stl, 'rect', 'bar ' + r[3], { x: SH.bx, y: SH.y[i] - 5, width: w.toFixed(1), height: 9, rx: 4.5 }).style.setProperty('--i', i);
+        hx(H.stl, 'text', 'val ' + r[3], { x: (SH.bx + w + 7).toFixed(1), y: SH.y[i] + 4 }, r[2]).style.setProperty('--i', i); });
       H.yr = hx(gH, 'text', 'yr', { x: 2, y: -8 }, ''); H.nt = hx(gH, 'text', 'nt', { x: 2, y: 10 }, '');
-      H.gh = hx(gH, 'g', 'gh'); hx(H.gh, 'rect', 'plate', { x: 0, y: 0, width: PW, height: 92, rx: 14 }); hx(H.gh, 'text', 'hd', { x: 14, y: 22 }, 'BRITAIN’S MACHINE, A CENTURY EARLIER');
+      if (T.compact && X.flip) { H.ck = document.createElement('div'); H.ck.className = 'orr-enck'; H.ck.setAttribute('aria-hidden', 'true'); stage.appendChild(H.ck); }   /* a phone's clock: the same tiles, small, at the picture's foot */
+      H.gh = hx(gH, 'g', 'gh'); hx(H.gh, 'rect', 'plate', { x: 0, y: 0, width: PW, height: 92, rx: 14 }); hx(H.gh, 'text', 'hd', { x: 14, y: 22 }, T.compact ? 'BRITAIN’S MACHINE, EARLIER' : 'BRITAIN’S MACHINE, A CENTURY EARLIER');
       hx(H.gh, 'path', 'lens', { d: 'M52 58Q' + (PW / 2) + ' 34 ' + (PW - 62) + ' 58Q' + (PW / 2) + ' 82 52 58Z' }); hx(H.gh, 'circle', 'sup', { cx: 46, cy: 58, r: 5 }); hx(H.gh, 'circle', 'lon', { cx: PW - 54, cy: 58, r: 9 });
       hx(H.gh, 'text', 'sm', { x: PW / 2, y: 43, 'text-anchor': 'middle' }, 'goods in →'); hx(H.gh, 'text', 'sm go', { x: PW / 2, y: 82, 'text-anchor': 'middle' }, '← loans out'); hx(H.gh, 'text', 'sm', { x: 14, y: 82 }, 'suppliers'); hx(H.gh, 'text', 'sm', { x: PW - 14, y: 82, 'text-anchor': 'end' }, 'London');
-      H.iph = hx(gH, 'g', 'iph'); hx(H.iph, 'rect', 'plate', { x: 0, y: 0, width: PW, height: 78, rx: 14 }); hx(H.iph, 'text', 'hd', { x: 14, y: 22 }, 'THE iPHONE 4 · WHO KEEPS THE PRICE');
-      hx(H.iph, 'text', 'num', { x: 14, y: 48 }, 'Apple ≈58%'); hx(H.iph, 'text', 'sm', { x: 14, y: 66 }, 'LABOUR IN CHINA 1.8% · KRAEMER ET AL., 2011');
-      H.pil = hx(gH, 'g', 'pil'); hx(H.pil, 'rect', 'plate', { x: 0, y: 0, width: PW, height: 150, rx: 14 });
-      hx(H.pil, 'text', 'hd', { x: 14, y: 22 }, 'THE PAX AMERICANA · THREE PILLARS'); hx(H.pil, 'text', 'ill', { x: 14, y: 141 }, 'an illustration');
+      H.iph = hx(gH, 'g', 'iph'); hx(H.iph, 'rect', 'plate', { x: 0, y: 0, width: PW, height: 78, rx: 14 }); hx(H.iph, 'text', 'hd', { x: 14, y: 22 }, T.compact ? 'iPHONE 4 · WHO KEEPS WHAT' : 'THE iPHONE 4 · WHO KEEPS THE PRICE');
+      hx(H.iph, 'text', 'num', { x: 14, y: 48 }, 'Apple ≈58%'); hx(H.iph, 'text', 'sm', { x: 14, y: 66 }, T.compact ? 'LABOUR, CHINA 1.8% · KRAEMER 2011' : 'LABOUR IN CHINA 1.8% · KRAEMER ET AL., 2011');
+      H.pil = hx(gH, 'g', 'pil'); hx(H.pil, 'rect', 'plate', { x: 0, y: 0, width: PW, height: T.compact ? 145 : 150, rx: 14 });
+      hx(H.pil, 'text', 'hd', { x: 14, y: 22 }, T.compact ? 'PAX AMERICANA · THREE PILLARS' : 'THE PAX AMERICANA · THREE PILLARS'); hx(H.pil, 'text', 'ill', { x: 14, y: T.compact ? 138 : 141 }, 'an illustration');
       hx(H.pil, 'path', 'roof', { d: 'M18 38H' + (PW - 18) }); hx(H.pil, 'path', 'floor', { d: 'M18 104H' + (PW - 18) });
       [1, 2, 3].forEach(function (i) { var x = PX[i - 1]; H['p' + i] = hx(H.pil, 'rect', 'p p' + i, { rx: 3 }); H['c' + i] = hx(H.pil, 'path', 'crack c' + i, { fill: 'none' });
         H['t' + i] = hx(H.pil, 'text', 'lb t' + i, { x: x, y: 118, 'text-anchor': 'middle' }); [['POWER', ''], ['DOLLAR AND', 'MARKET'], ['SOCIAL', 'CONTRACT']][i - 1].forEach(function (w, j) { if (w) H['t' + i].appendChild(el('tspan', { x: x, dy: j ? 12 : 0 }, w)); }); });
-      gE.querySelectorAll('*').forEach(function (n) { n.classList.add('en-x'); n.style.opacity = '0'; }); Object.keys(TX).forEach(function (k) { TX[k].style.opacity = '0'; }); [H.cnt, H.pil, H.gh, H.iph, H.yr, H.nt].forEach(function (n) { n.style.opacity = '0'; });
+      gE.querySelectorAll('*').forEach(function (n) { n.classList.add('en-x'); n.style.opacity = '0'; }); Object.keys(TX).forEach(function (k) { TX[k].style.opacity = '0'; }); [H.cnt, H.stl, H.pil, H.gh, H.iph, H.yr, H.nt].forEach(function (n) { n.style.opacity = '0'; });
     }
     var has = function (f) { return st.fl.has(f); };
     /* what is on the picture: each drawing by the scene it belongs to and the flag that brings it (a number is its strength) */
@@ -183,15 +234,16 @@
       ['gbRingA', 'gbRingB'].forEach(function (k) { V[k] = gb('gbRing'); }); V.gbFence = gb('gbFence') ? .95 : 0; V.gbOutP = gb('gbOut') ? (loop ? .2 : 1) : 0; V.gbLoopP = gb('gbLoop'); V.gbGl = V.gbCo = gb('gbSun'); V.gbCity = gb('gbFin');
       GB.forEach(function (b) { V['b' + b[0]] = gb('gbRing'); V['in' + b[0]] = !b[3] && gb('gbIn') ? (loop ? .2 : 1) : 0; V['ln' + b[0]] = !b[3] && gb('gbLoan') ? (loop ? .2 : 1) : 0; });
       var T2 = {}; GB.forEach(function (b) { T2['b' + b[0]] = gb('gbRing'); });
-      T2.gbName = T2.gbSub = gb('gbSun'); T2.gbInT = gb('gbIn') && !loop; T2.gbOutT = gb('gbOut') && !loop; T2.gbLoanT = gb('gbLoan') && !loop; T2.gbLoopT = gb('gbLoop') && !has('gbRiv'); T2.gbSteelT = gb('gbSteel');
+      T2.gbName = T2.gbSub = gb('gbSun'); T2.gbInT = gb('gbIn') && !loop; T2.gbOutT = gb('gbOut') && !loop; T2.gbLoanT = gb('gbLoan') && !loop; T2.gbLoopT = gb('gbLoop') && !has('gbRiv');
       T2.gbFinT = gb('gbFin'); T2.gbPrefT = gb('gbPref'); T2.gbSterT = gb('gbSter');
       T2.cw44T = T2.cwUsT = cw('cw44'); V.cwGl = V.cwCo = cw('cwPole') && !gone; T2.cwName = T2.cwSub = cw('cwPole') && !gone; V.cwCn = V.cwVn = T2.cwCnT = T2.cwVnT = cw('cwBloc'); V.cwRu = V.cwKz = T2.cwRuT = T2.cwKzT = T2.cwDate = cw('cwGone');
       V.convR = V.convC = T2.convT = has('conv'); V.royP = T2.royT = has('roy'); V.lifeP = T2.lifeT = has('life'); T2.capT = has('cap'); T2.xiT = has('xi');
       var so = function (n, on) { var o = on ? '1' : '0'; if (n.style.opacity !== o) n.style.opacity = o; };
       var dataB = wrap.classList.contains('en-yr'), nn = T.compact ? note().replace(/^\* /, '').replace(/\. The picture.*$/, '.').replace(/: the British order is drawn, not measured\./, ': drawn, not measured.').replace(/: the two camps are drawn in\./, ': drawn in.') : '';
-      so(H.yr, T.compact && dataB); if (T.compact && dataB) { var yt = String(Math.round(st.yf)); if (H.yr.textContent !== yt) H.yr.textContent = yt; }
+      if (H.ck) { so(H.yr, false); H.ck._hold = hold; X.flip(H.ck, String(Math.round(st.yf))); }
+      else { so(H.yr, T.compact && dataB); if (T.compact && dataB) { var yt = String(Math.round(st.yf)); if (H.yr.textContent !== yt) H.yr.textContent = yt; } }
       so(H.nt, !!nn && !has('pil') && !has('count')); if (H.nt.textContent !== nn) H.nt.textContent = nn;
-      so(H.cnt, has('count')); so(H.pil, has('pil')); so(H.gh, has('ghost')); so(H.iph, has('iph')); [1, 2, 3].forEach(function (i) { so(H['p' + i], has('pil' + i)); so(H['t' + i], has('pil' + i)); });
+      so(H.cnt, has('count')); so(H.stl, gb('gbSteel')); so(H.pil, has('pil')); so(H.gh, has('ghost')); so(H.iph, has('iph')); [1, 2, 3].forEach(function (i) { so(H['p' + i], has('pil' + i)); so(H['t' + i], has('pil' + i)); });
       so(H.c1, has('pilX1') && !has('pilH')); so(H.c2, false); so(H.c3, has('pilX3'));
       Object.keys(P).forEach(function (k) { var o = String(+V[k] || 0); if (P[k].style.opacity !== o) P[k].style.opacity = o; });
       Object.keys(TX).forEach(function (k) { var o = String(+T2[k] || 0); if (TX[k].style.opacity !== o) TX[k].style.opacity = o; });
@@ -199,12 +251,13 @@
     var bow = function (A, Bp, k) { var dx = Bp[0] - A[0], dy = Bp[1] - A[1], d = Math.hypot(dx, dy) || 1, mx = (A[0] + Bp[0]) / 2 - dy / d * k, my = (A[1] + Bp[1]) / 2 + dx / d * k; return 'M' + A[0].toFixed(1) + ' ' + A[1].toFixed(1) + 'Q' + mx.toFixed(1) + ' ' + my.toFixed(1) + ' ' + Bp[0].toFixed(1) + ' ' + Bp[1].toFixed(1); };
     var cut = function (A, Bp, ra, rb) { var dx = Bp[0] - A[0], dy = Bp[1] - A[1], d = Math.hypot(dx, dy) || 1; return [[A[0] + dx / d * ra, A[1] + dy / d * ra], [Bp[0] - dx / d * rb, Bp[1] - dy / d * rb]]; };
     function draw(g) {
-      if (!S0.on) { if (made && gE.style.display !== 'none') { gE.style.display = 'none'; gH.style.display = 'none'; Object.keys(TX).forEach(function (k) { TX[k].style.opacity = '0'; }); } return; }
-      if (!made) make(); gE.style.display = ''; gH.style.display = '';
+      if (!S0.on) { if (made && H.ck) H.ck.style.display = 'none'; if (made && gE.style.display !== 'none') { gE.style.display = 'none'; gH.style.display = 'none'; Object.keys(TX).forEach(function (k) { TX[k].style.opacity = '0'; }); } return; }
+      if (!made) make(); gE.style.display = ''; gH.style.display = ''; if (H.ck) { H.ck.style.display = ''; H.ck.style.left = (HP[0] + 2) + 'px'; H.ck.style.top = (HP[1] - 36) + 'px'; }
       vis(wrap.dataset.scene || '');
       var sc = wrap.dataset.scene || '', cx = L.cx, cy = L.cy, PB = C.pbox(), set = function (id, a) { var n = P[id]; Object.keys(a).forEach(function (k) { n.setAttribute(k, typeof a[k] === 'number' ? a[k].toFixed(1) : a[k]); }); };
       var ph = !!L.ph, rxA = L.rx[4] * .9, ryA = L.ry[4] * .9, rxB = Math.min(L.rx[4] * 1.42, C.pbox().wp / 2 - 46), ryB = L.ry[4] * 1.42;   /* the drawn order has the stage to itself: as wide as the rim will be */
       if (sc === 'gb') {
+        if (ph) { var ht = parseFloat(stage.style.getPropertyValue('--hudtop') || wrap.style.getPropertyValue('--hudtop')) || 62, ka = Sy(1) - Sy(0), yLim = ka ? (ht + 26 - Sy(0)) / ka : 0; ryB = Math.max(ryA * 1.12, Math.min(ryB, cy - yLim - 25 / Vw.k)); }   /* a small phone: the outer ring's top name stays under the page's caption */
         var pos = {}, pt = function (deg, ring) { var t = deg * Math.PI / 180; return [cx + (ring ? rxB : rxA) * Math.cos(t), cy + (ring ? ryB : ryA) * Math.sin(t)]; };
         set('gbRingA', { cx: cx, cy: cy, rx: rxA, ry: ryA }); set('gbRingB', { cx: cx, cy: cy, rx: rxB, ry: ryB });
         set('gbFence', { cx: cx, cy: cy, rx: (rxA + rxB) / 2, ry: (ryA + ryB) / 2 });
@@ -219,7 +272,7 @@
         var mid = function (A, Bp, k, f) { var dx = Bp[0] - A[0], dy = Bp[1] - A[1], d = Math.hypot(dx, dy) || 1; return [A[0] + dx * f - dy / d * k, A[1] + dy * f + dx / d * k]; };
         var m1 = mid(pos.arg, [cx, cy], 24, .42), m2 = mid([cx, cy], pos.ind, -30, .6), m3 = mid([cx, cy], pos.can, 26, .62);
         at('gbInT', m1[0], m1[1]); at('gbOutT', m2[0], m2[1]); at('gbLoanT', m3[0], m3[1]);
-        at('gbLoopT', cx, cy + ryA + 26 / Vw.k); at('gbSteelT', cx, cy + ryA + 26 / Vw.k);
+        at('gbLoopT', cx, cy + ryA + 26 / Vw.k);
         at('gbPrefT', cx, cy - (ryA + ryB) / 2 - 9 / Vw.k); at('gbSterT', cx, cy + (ryA + ryB) / 2 + 18 / Vw.k);
       }
       if (sc === 'cw') {
@@ -239,7 +292,7 @@
       if (has('cap')) { TX.capT.setAttribute('text-anchor', 'end'); atS('capT', Sx(Uc[0]) - 8, Sy(Uc[1]) - 50); }
       if (has('xi') && ru && ru.p) atS('xiT', clamp(Sx(ru.p[0]), PB.ox + 130, PB.ox + PB.wp - 130), Sy(ru.p[1]) - 22);
       /* the panels: under the year, in the left column */
-      gH.setAttribute('transform', 'translate(' + HP[0] + ' ' + HP[1] + ')'); var nt = T.compact ? 20 : note() && !has('pil') && !has('count') ? 46 : 0; H.pil.setAttribute('transform', 'translate(0 ' + ((has('count') ? 90 : 0) + (T.compact ? 6 : 0)) + ')'); H.cnt.setAttribute('transform', 'translate(0 ' + (T.compact ? 6 : 0) + ')'); H.gh.setAttribute('transform', 'translate(0 ' + nt + ')'); H.iph.setAttribute('transform', 'translate(0 ' + nt + ')');
+      gH.setAttribute('transform', 'translate(' + HP[0] + ' ' + HP[1] + ')'); var nt = T.compact ? 20 : note() && !has('pil') && !has('count') ? 46 : 0; H.pil.setAttribute('transform', 'translate(0 ' + (T.compact ? 6 : 0) + ')'); H.cnt.setAttribute('transform', 'translate(0 ' + (T.compact ? 6 : 0) + ')'); H.stl.setAttribute('transform', 'translate(0 ' + nt + ')'); H.gh.setAttribute('transform', 'translate(0 ' + nt + ')'); H.iph.setAttribute('transform', 'translate(0 ' + nt + ')');
       if (has('pil')) { var hB = has('pilB');
         [1, 2, 3].forEach(function (i) { var mid2 = i === 2, wd = hB ? (mid2 ? 40 : 13) : 26, hh = hB ? (mid2 ? 62 : 46) : 56, br = i === 3 && has('pilBr3'), x = PX[i - 1], n = H['p' + i];
           n.setAttribute('x', (x - wd / 2).toFixed(1)); n.setAttribute('width', wd); n.setAttribute('y', (104 - hh + (br ? hh * .5 : 0)).toFixed(1)); n.setAttribute('height', (br ? hh * .5 : hh).toFixed(1));

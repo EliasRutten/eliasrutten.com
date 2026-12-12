@@ -536,7 +536,8 @@
       const r = roll; if (!r) return; const src = [...C.counters.children], dst = [...r.ov.children];
       src.forEach((a, i) => { const b = dst[i]; if (!b) return;
         const tgt = [a.matches('.orr-yr') ? a : a.querySelector('b'), b.matches('.orr-yr') ? b : b.querySelector('b')]; const oldT = tgt[1] ? tgt[1].textContent : '';
-        b.innerHTML = a.innerHTML; const nb2 = b.matches('.orr-yr') ? b : b.querySelector('b'); if (!nb2) return; const nt2 = nb2.textContent; if (nt2 === oldT) return;
+        b.innerHTML = a.innerHTML; if (a.classList.contains('flp')) return;   /* EN-1: the year is a split-flap clock; it folds by itself, live, under the copy */
+        const nb2 = b.matches('.orr-yr') ? b : b.querySelector('b'); if (!nb2) return; const nt2 = nb2.textContent; if (nt2 === oldT) return;
         const pad = Math.max(0, oldT.length - nt2.length), O = oldT.slice(pad); let k = 0;   /* digits compared from the right */
         nb2.innerHTML = [...nt2].map((c, j) => { const o = O[j - (nt2.length - O.length)]; return /\d/.test(c) && o !== c ? '<span class="am"><span data-k="' + (k++) + '">' + escH(c) + '</span></span>' : escH(c); }).join('');
         const ds = [...nb2.querySelectorAll('.am > span')], n = ds.length;

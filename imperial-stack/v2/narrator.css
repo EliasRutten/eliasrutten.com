@@ -151,8 +151,6 @@
 }
 @media (prefers-reduced-motion: reduce) { #isx-root .nrb, #isx-root .nrb-chip, #isx-root .nrb-pane img { transition: none; } }
 
-/* the Circuit's chip: under the figures, at the right (a phone: under the header) */
-@media (max-width: 760px) { 
 /* ================= skin 'oval' · the caption (EN-1, after Elias's note of 12 Dec: the story's box, copied, clashed with the orrery) =================
    For a tab whose picture is the page. The narration blends with the picture instead of standing apart as a device: the orrery's own
    materials (dark glass, one gold hairline, Saira for the words, the label face for the small print), and its own geometry (the rim is an
@@ -203,7 +201,6 @@
   #isx-root .nrb[data-skin="oval"] .nrb-b:not(.plain) { background: none; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--nrv-ink3) 40%, transparent); }
 }
 
-/* a narrator with a painted portrait (Max) in a caption: his picture fills the medallion */
 
 /* ================= shape 'lens' · the order's caption, second pass (EN-1, after Elias's notes of 12 Dec, evening) =================
    His notes: the space is right; the shape must curve all the way round, its top and bottom highest in the middle; he is a hologram, more
@@ -216,9 +213,9 @@
      while a line is typed, and is still at rest and under reduced motion.
    --nrl- names are this shape's colours; Editorial sets them from its palette. */
 #isx-root { --nrl-a: rgba(15, 24, 39, .84); --nrl-b: rgba(5, 9, 16, .94); --nrl-edge: rgba(176, 208, 255, .14); --nrl-edge-hi: rgba(206, 228, 255, .6);
-  --nrl-holo: #cfe6ff; --nrl-holo2: rgba(207, 230, 255, .56); --nrl-glow: rgba(88, 164, 255, .6); --nrl-cone: rgba(88, 164, 255, .14); }
+  --nrl-holo: #cfe6ff; --nrl-holo2: rgba(207, 230, 255, .56); --nrl-glow: rgba(88, 164, 255, .6); --nrl-cone: rgba(88, 164, 255, .14); --nrl-eye: #fff; --nrl-eyeglow: rgba(120, 196, 255, .95); }
 #isx-root[data-look="editorial"] { --nrl-a: color-mix(in srgb, var(--bg) 96%, var(--ink)); --nrl-b: color-mix(in srgb, var(--bg) 92%, var(--ink)); --nrl-edge: var(--rule); --nrl-edge-hi: var(--ink3);
-  --nrl-holo: var(--ink); --nrl-holo2: color-mix(in srgb, var(--ink) 62%, transparent); --nrl-glow: transparent; --nrl-cone: color-mix(in srgb, var(--ink) 7%, transparent); }
+  --nrl-holo: var(--ink); --nrl-holo2: color-mix(in srgb, var(--ink) 62%, transparent); --nrl-glow: transparent; --nrl-cone: color-mix(in srgb, var(--ink) 7%, transparent); --nrl-eye: var(--ink); --nrl-eyeglow: transparent; }
 #isx-root .nrb-lens, #isx-root .nrb-holo { display: none; }
 #isx-root .nrb-time[hidden] { display: none; }
 #isx-root .nrb[data-shape="lens"] .nrb-name { color: var(--nrl-holo); }
@@ -236,6 +233,12 @@
   -webkit-mask-size: calc(var(--nrb-fn, 4) * 100%) 100%, 100% 100%; mask-size: calc(var(--nrb-fn, 4) * 100%) 100%, 100% 100%; -webkit-mask-position: var(--nrb-fp, 0% 0), 0 0; mask-position: var(--nrb-fp, 0% 0), 0 0;
   -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-composite: source-in; mask-composite: intersect; }
 #isx-root .nrb-hf::after { content: ""; position: absolute; left: 0; right: 0; top: -22%; height: 22%; background: linear-gradient(to bottom, transparent, #fff 60%, transparent); opacity: 0; }
+/* the light in his eyes (a second sheet, same size and same face position): low at rest, full while he speaks, a slow breath in it */
+#isx-root .nrb-hy { display: none; position: absolute; inset: 0; background: var(--nrl-eye); opacity: .62; transition: opacity .5s cubic-bezier(.2, .8, .2, 1); filter: drop-shadow(0 0 3px var(--nrl-eyeglow)) drop-shadow(0 0 7px var(--nrl-eyeglow));
+  -webkit-mask: var(--nrb-eyes) var(--nrb-fp, 0% 0) / calc(var(--nrb-fn, 4) * 100%) 100% no-repeat; mask: var(--nrb-eyes) var(--nrb-fp, 0% 0) / calc(var(--nrb-fn, 4) * 100%) 100% no-repeat; }
+#isx-root .nrb[data-eyes] .nrb-hy { display: block; }
+#isx-root .nrb.nrb-talk .nrb-hy { opacity: 1; animation: nrb-eye 2.8s ease-in-out infinite; }
+@keyframes nrb-eye { 0%, 100% { opacity: 1; } 50% { opacity: .78; } }
 #isx-root .nrb-he { position: absolute; left: 50%; bottom: 0; width: 74%; height: 13px; transform: translateX(-50%); border-radius: 50%; border: 1px solid var(--nrl-edge-hi); opacity: .75; box-shadow: 0 0 14px -2px var(--nrl-glow), inset 0 0 9px -2px var(--nrl-glow); }
 #isx-root .nrb.in .nrb-hg { animation: nrb-hin .75s cubic-bezier(.2, .8, .2, 1) both; }
 #isx-root .nrb.nrb-talk .nrb-hf { animation: nrb-hfl 1.7s steps(1, end) infinite; }
@@ -322,5 +325,7 @@
 }
 /* the chip's portrait for a hologram narrator: the head, in the same light */
 #isx-root .nrb-chip i.f.h { background: var(--nrl-holo); -webkit-mask: var(--nrb-holo) 0 12% / calc(var(--nrb-fn, 4) * 100%) auto no-repeat; mask: var(--nrb-holo) 0 12% / calc(var(--nrb-fn, 4) * 100%) auto no-repeat; }
+@media (prefers-reduced-motion: reduce) { #isx-root .nrb .nrb-hy { animation: none !important; transition: none; opacity: .85; } }
+#isx-root.rm .nrb .nrb-hy { animation: none !important; transition: none; opacity: .85; }
 @media (prefers-reduced-motion: reduce) { #isx-root .nrb .nrb-hg, #isx-root .nrb .nrb-hf, #isx-root .nrb .nrb-hf::after, #isx-root .nrb-ev.pop i, #isx-root .nrb-ev.pop::after, #isx-root .nrb-ev.pop span { animation: none !important; } }
 #isx-root.rm .nrb .nrb-hg, #isx-root.rm .nrb .nrb-hf, #isx-root.rm .nrb .nrb-hf::after { animation: none !important; }
