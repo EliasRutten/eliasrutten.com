@@ -1439,7 +1439,11 @@ const MAXR = (() => {
      (a reader saw it as a lazy eye) */
   const POSE1 = { point: 'smug', side: 'smirk', unimp: 'unimp' }, RIGS = {}; let pose = '2', poseFrom = '2', poseT = -1e9, gpulse = -1e9, gN = 0, gest = -1e9, gestN = 0, poses = { 1: 0, 2: 0 };
   const load = (k, j, png) => fetch(j).then(r => r.json()).then(m => new Promise(res => { const im = new Image(); im.decoding = 'async'; im.onload = () => { RIGS[k] = { R: m, sheet: im }; res(); }; im.src = png; }));
-  Promise.all([load('2', 'data/max-rig.json', 'img/max-rig.png'), load('1', 'data/max-rig-1.json', 'img/max-rig-1.png').catch(() => {})]).then(() => { R = RIGS['2'].R; sheet = RIGS['2'].sheet; ok = true; pane.classList.add('rig'); size(); paint(performance.now(), true); }).catch(() => {});
+  /* LS-1 (A5): the two sheets (about 1 MB) are fetched once the page is ready, not while it starts: the start screen shows none of them, and they
+     took room on the line from the night picture, the data and the fonts that the first picture waits for. Until they are in, the pane shows the
+     still portrait, as it always did while they loaded. */
+  const whenReady = () => new Promise(res => { const t0 = performance.now(), w = () => (window.__ready || performance.now() - t0 > 15000) ? res() : setTimeout(w, 120); w(); });
+  whenReady().then(() => Promise.all([load('2', 'data/max-rig.json', 'img/max-rig.webp'), load('1', 'data/max-rig-1.json', 'img/max-rig-1.webp').catch(() => {})])).then(() => { R = RIGS['2'].R; sheet = RIGS['2'].sheet; ok = true; pane.classList.add('rig'); size(); paint(performance.now(), true); }).catch(() => {});
   function size() { const r = pane.getBoundingClientRect(); dpr = Math.min(3, devicePixelRatio || 1); const W2 = Math.round(r.width * dpr), H2 = Math.round(r.height * dpr); if (W2 && H2 && (W2 !== cv.width || H2 !== cv.height)) { cv.width = W2; cv.height = H2; } w = cv.width; h = cv.height; }
   new ResizeObserver(() => { size(); if (ok) paint(performance.now(), true); }).observe(pane);
   /* which script line is being said: from the story's clock and the unit's line offsets */
