@@ -2589,18 +2589,42 @@ function portal(k, l, s, mins, extra) { const st = k === 'story', id = 'sd-' + k
    map's address. Only the window's clip, transform and opacity move. Reduced motion: no dive. */
 let diving = false, DIVEA = [];
 /* BF-1 (Elias, 12 Dec: “a pixelated version of the story first”): the boxes' stills are 880 px wide and the dive stretches one over the whole screen and
-   zooms it. The dive's two layers use a full-size copy of the same picture (img/portal-*-hd.jpg), fetched quietly once the start screen has settled;
+   zooms it. The dive uses a full-size copy of the same picture (img/portal-*-hd.jpg), fetched quietly once the start screen has settled;
    if it has not arrived by the press, the small one is used as before. */
 const HDIMG = {};
 const hdOf = src => src.replace(/\.jpg(\?.*)?$/, '-hd.jpg');
 function warmHd() { START.querySelectorAll('.sport .spic img').forEach(im => { const u = hdOf(im.currentSrc || im.src); if (HDIMG[u]) return; const x = new Image(); x.decoding = 'async'; x.src = u; HDIMG[u] = x; if (x.decode) x.decode().catch(() => 0); }); }
 setTimeout(warmHd, 2400);
-function dive(k) {
-  if (diving || started) return; const box = START.querySelector(`.sport[data-w="${k}"]`), story = k === 'story';
-  if (story) FS.enter();   /* inside the press */
+/* LS-1 (A1), the bug Elias saw (“the beginning of the story, Count of Palo Alto, with the overlay of the introduction screen”, at random, on the
+   Story box only): the two boxes are on the page before the page has finished starting (the fonts are still on their way on a first visit or a slow
+   line). A press in that gap started the story, and the page's last start-up lines then switched the start screen back on over it. Now a press
+   that comes early is kept (the box shows it was pressed) and the dive runs the moment the page is ready; 90-boot.js no longer switches the
+   start screen on a second time. PEND is the box waiting. */
+let PEND = '';
+const diveReady = () => { if (!PEND) return; const k = PEND; PEND = ''; START.querySelectorAll('.sport.swait').forEach(b => { b.classList.remove('swait'); b.removeAttribute('aria-busy'); }); dive(k, true); };
+/* LS-1 (A2): full screen is asked inside the press and changes the window's size a moment later. The dive measured the box before that change and
+   flew to a screen that no longer existed, while the page laid itself out again under it. The dive now waits for the new size (at most 700 ms; at
+   once where full screen is refused, already on, or not offered) and measures then. */
+const afterFs = fn => { if (!FS.can() || FS.is()) { fn(); return; } let did = false; const go = () => { if (did) return; did = true; document.removeEventListener('fullscreenchange', go); document.removeEventListener('webkitfullscreenchange', go); document.removeEventListener('fullscreenerror', go); requestAnimationFrame(() => requestAnimationFrame(fn)); };
+  document.addEventListener('fullscreenchange', go); document.addEventListener('webkitfullscreenchange', go); document.addEventListener('fullscreenerror', go); setTimeout(go, 700); FS.enter(); };
+/* LS-1 (A2), one continuous scene (Elias, 12 Dec). Before: the box's still grew over the screen, a SECOND still of the same picture settled sharp for a
+   second, and that one was cross-faded onto a story that had been running out of sight for 1.9 s (a camera mid-flight, a line half typed): three layers
+   and two swaps. Now the story's dive has one layer and no swap that can be seen: the box's own picture opens to the screen and falls forward out of
+   focus (0–900 ms, as before), and what it dissolves into (from 560 ms) is the live globe itself, already on its flight to the first scene; the device
+   and the first line arrive as the story's own. The story starts at 480 ms, when the window is nearly open, so its start no longer shares the first
+   pictures of the dive. ?dv=old keeps the two-still dive (for the before-and-after measurement); ?dv=soft also brings the live globe in out of focus.
+   The Dashboard's dive ends on another page (the map), so it keeps its landing still until the address changes. */
+const DV = Q.get('dv') || '';
+function dive(k, late) {
+  if (diving || started || PEND) return; const box = START.querySelector(`.sport[data-w="${k}"]`), story = k === 'story';
+  if (story && !late) SFX.begin();   /* the press is what lets sound start: asked here, inside it */
+  if (story && !window.__ready) { PEND = k; if (!ST.rm) FS.enter(); if (box) { box.classList.add('swait'); box.setAttribute('aria-busy', 'true'); } return; }
   const go = () => { if (story) begin(); else location.href = FX.links.map; };
-  if (ST.rm || !box || !box.animate) { go(); return; }
+  if (ST.rm || !box || !box.animate) { if (story) FS.enter(); go(); return; }
   diving = true; finishArrival();
+  if (story) afterFs(() => plunge(k, box, go)); else plunge(k, box, go); }
+function plunge(k, box, go) {
+  const story = k === 'story', live = story && DV !== 'old';
   const win = box.querySelector('.spic').getBoundingClientRect(), im0 = box.querySelector('.spic img'), r0 = im0.getBoundingClientRect(), W = innerWidth, H = innerHeight;
   const cover = (w, h, nw, nh, px, py) => { const z = Math.max(w / nw, h / nh), cw = nw * z, ch = nh * z; return { x: (w - cw) * px, y: (h - ch) * py, w: cw }; };
   const nw = im0.naturalWidth || 880, nh = im0.naturalHeight || 495, pos = getComputedStyle(im0).objectPosition.split(' ').map(v => parseFloat(v) / 100);
@@ -2610,33 +2634,36 @@ function dive(k) {
   const im = document.createElement('img'); im.alt = ''; { const u0 = im0.currentSrc || im0.src, hx = HDIMG[hdOf(u0)]; im.src = hx && hx.complete && hx.naturalWidth ? hx.src : u0; } d.appendChild(im); document.body.appendChild(d);
   const pc = (v, of) => (100 * v / of).toFixed(3) + '%', ins = `inset(${pc(win.top, H)} ${pc(W - win.right, W)} ${pc(H - win.bottom, H)} ${pc(win.left, W)} round 16px)`;
   /* Elias, 10 Dec: a zoom-through (Material's container transform, Apple's App Store card). Going in (0–900 ms): the box's window opens to
-     the screen while the still inside keeps falling forward past full size, blurring and dimming; the start screen shrinks back and blurs.
-     Landing (520–1500 ms): the scene's still comes up from too close and out of focus and settles sharp; then it fades onto the live scene. */
+     the screen while the still inside keeps falling forward past full size, blurring and dimming; the start screen shrinks back and blurs. */
   const IN = 'cubic-bezier(.65,0,.35,1)', OUT = 'cubic-bezier(.16,1,.3,1)', A = [], an = (el, kf, o) => { const x = el.animate(kf, { fill: 'both', ...o }); A.push(x); return x; };
-  const land = document.createElement('div'); land.id = 'sland'; land.setAttribute('aria-hidden', 'true'); const li = document.createElement('img'); li.alt = ''; li.src = im.src; land.appendChild(li);
-  document.body.insertBefore(land, d);
   an(d, [{ clipPath: ins }, { clipPath: 'inset(0% 0% 0% 0% round 0px)' }], { duration: 620, easing: IN });
   an(im, [{ transform: `translate(${tx0}px,${ty0}px) scale(${z})`, filter: 'blur(0px) brightness(1)' }, { transform: `translate(${-W * .2}px,${-H * .2}px) scale(1.4)`, filter: 'blur(14px) brightness(.55)' }], { duration: 900, easing: 'cubic-bezier(.5,0,.75,0)' });
-  an(d, [{ opacity: 1 }, { opacity: 0 }], { duration: 380, delay: 560, easing: 'ease-in' });
+  const out = an(d, [{ opacity: 1 }, { opacity: 0 }], { duration: 380, delay: 560, easing: 'ease-in' });
   [...START.children].forEach(e => an(e, [{ opacity: 1, transform: 'scale(1)', filter: 'blur(0px)' }, { opacity: 0, transform: 'scale(.92)', filter: 'blur(6px)' }], { duration: 520, easing: IN }));
+  DIVEA = A;
+  /* the clean-up is set up BEFORE the story starts, never after it, and a timer runs it whatever the animations do (they can be held or lost when the
+     page is busy or in the background); an error in the story's start cannot leave a layer of the dive over a running story (Sonnet, BF-1) */
+  let ended = false, went = false, wd = 0, land = null;
+  const done = () => { if (ended) return; ended = true; clearTimeout(wd); d.remove(); if (land) land.remove(); A.forEach(x => { try { x.cancel(); } catch (e) { /* gone */ } }); DIVEA = []; diving = false; document.body.classList.remove('diving'); };
+  const goOnce = () => { if (went) return; went = true; try { go(); } catch (e) { try { console.error('dive: start failed', e); } catch (x) { /* none */ } if (story) done(); } };
+  if (live) {
+    out.finished.then(done, done); wd = setTimeout(done, 1500); setTimeout(goOnce, 480);
+    /* ?dv=soft: the live globe comes up out of focus as the still clears (the picture and the lines drawn on it; never the device or its text) */
+    if (DV === 'soft') ['globe', 'ov'].forEach(id => { const e = $(id); if (e) an(e, [{ filter: 'blur(9px)' }, { filter: 'blur(0px)' }], { duration: 760, delay: 560, easing: OUT }); });
+    return; }
+  /* landing on a still (520–1500 ms): the scene's still comes up from too close and out of focus and settles sharp. The Dashboard then changes address
+     under it; ?dv=old fades it onto the story as before */
+  land = document.createElement('div'); land.id = 'sland'; land.setAttribute('aria-hidden', 'true'); const li = document.createElement('img'); li.alt = ''; li.src = im.src; land.appendChild(li);
+  document.body.insertBefore(land, d);
   an(land, [{ opacity: 0 }, { opacity: 1 }], { duration: 420, delay: 520, easing: 'ease-out' });
   const settle = an(li, [{ transform: 'scale(1.18)', filter: 'blur(12px) brightness(.7)' }, { transform: 'scale(1)', filter: 'blur(0px) brightness(1)' }], { duration: 980, delay: 520, easing: OUT });
-  document.body.classList.add('diving'); DIVEA = A;
-  /* BF-1: the clean-up is set up BEFORE the story starts, never after it. Before, go() ran first: if the story's start threw, nothing was left to remove
-     the dive's two layers and the start screen stayed over a story that was already running (Elias: “the beginning of the story, Count of Palo Alto,
-     with the overlay of the introduction screen”, on the Story box only). Now an error in the start cannot stop the clean-up, and a timer removes the
-     layers whatever the animations do (they can be held or lost when the page is busy or in the background). */
-  let ended = false, went = false, wd = 0;
-  const done = () => { if (ended) return; ended = true; clearTimeout(wd); d.remove(); land.remove(); A.forEach(x => { try { x.cancel(); } catch (e) { /* gone */ } }); DIVEA = []; diving = false; document.body.classList.remove('diving'); };
-  const goOnce = () => { if (went) return; went = true; try { go(); } catch (e) { try { console.error('dive: start failed', e); } catch (x) { /* none */ } if (story) done(); } };
+  document.body.classList.add('diving');
   if (story) {
     settle.finished.then(() => { document.body.classList.remove('diving'); d.remove(); const f = land.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 360, easing: 'ease-out', fill: 'forwards' }); A.push(f); f.finished.then(done, done); }, done);
-    wd = setTimeout(done, 3200);
-    /* the story's heavy start waits until the picture has taken over (the window is open by 620 ms), so it no longer competes with the dive's first frames */
-    setTimeout(goOnce, ST.rm ? 0 : 640); }
+    wd = setTimeout(done, 3200); setTimeout(goOnce, 640); }
   else { settle.finished.then(goOnce, goOnce); wd = setTimeout(goOnce, 2600); } }
 /* back from the map by the browser's Back: a page kept whole in its memory comes back with the dive still over it */
-addEventListener('pageshow', e => { if (!e.persisted) return; DIVEA.forEach(a => a.cancel()); DIVEA = []; ['sdive', 'sland'].forEach(x => { const d = $(x); if (d) d.remove(); }); diving = false; document.body.classList.remove('diving'); });
+addEventListener('pageshow', e => { if (!e.persisted) return; PEND = ''; DIVEA.forEach(a => a.cancel()); DIVEA = []; ['sdive', 'sland'].forEach(x => { const d = $(x); if (d) d.remove(); }); diving = false; document.body.classList.remove('diving'); });
 
 /* SJ-17 (Elias, 7 Dec: “The text on the initial screen should also come in with an aesthetically pleasing and elegant manner”): on the first
    fill only, about two seconds. The kicker fades and rises; the heading's words rise out of a mask, 55 ms apart; the intro comes in line by
@@ -3094,8 +3121,9 @@ function prewarm() { WARMING = true; const kept = []; for (const d of ARCS) { co
   try { FX.papers.forEach(d => { const im = new Image(); im.src = d.file; if (im.decode) im.decode().catch(() => 0); }); } catch (e) { /* the sheets decode when shown */ }
   return new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => { kept.forEach(([o, v, c]) => { o.visible = v; o.children[0].geometry.setDrawRange(0, c); }); WARMING = false; flowKey = ''; r(kept.length); }))); }
 let WARM = 0;
-globeReady.then(() => { let n = 0; const tryMerge = async () => { if (mergeLand() || !ST.merge || ++n > 40) { texMode(false); texK = -1; dirty = true; WARM = await prewarm(); window.__ready = true; document.body.classList.add('up'); if (Q.has('noglobe')) setTimeout(() => globe.pauseAnimation(), 1200); } else setTimeout(tryMerge, 80); }; tryMerge(); });
-document.body.classList.add('prestart'); box.classList.add('away'); yd = 0;
+globeReady.then(() => { let n = 0; const tryMerge = async () => { if (mergeLand() || !ST.merge || ++n > 40) { texMode(false); texK = -1; dirty = true; WARM = await prewarm(); window.__ready = true; document.body.classList.add('up'); diveReady();   /* LS-1 (A1): a press on Story that came before this moment starts its dive now */ if (Q.has('noglobe')) setTimeout(() => globe.pauseAnimation(), 1200); } else setTimeout(tryMerge, 80); }; tryMerge(); });
+/* LS-1 (A1): only while the story has not begun. These lines run after the fonts have arrived; begun before that, the story got its start screen back over it */
+if (!started) { document.body.classList.add('prestart'); box.classList.add('away'); yd = 0; }
 window.__meta = () => ({ cam: ST.cam, warm: WARM, TOTAL, units: UL.length, land: !!LAND, landWhy, calls: globe.renderer().info.render.calls, fit: FITTED, anims: LINE.count(), scale: PERF.scale, levels: PERF.levels, log: PERF.log, arcs: ARCS.length, tags: TAGS.length });
 /* the real camera, as the globe library holds it (not the story's wish): for the motion check and the tests */
 window.__cam = () => { const v = globe.pointOfView(), q = cam.position, r = globe.renderer().info.render; return { lat: +v.lat.toFixed(3), lng: +v.lng.toFixed(3), alt: +v.altitude.toFixed(4), x: +q.x.toFixed(2), y: +q.y.toFixed(2), z: +q.z.toFixed(2), want: PS ? { lat: +PS.lat.toFixed(3), lng: +PS.lng.toFixed(3), alt: +PS.alt.toFixed(4), seg: PS.s.id } : null, yd: +yd.toFixed(2), loop: LOOP.n, gl: r.frame, free, rm: ST.rm, errs: ERRS.slice() }; };
