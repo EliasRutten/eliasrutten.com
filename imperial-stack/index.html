@@ -2988,8 +2988,7 @@ function initGlobe() {
     fit(); new ResizeObserver(fit).observe(host);
   } catch (e) { host.innerHTML = '<div class="nogl">The 3D globe could not start in this browser (WebGL is needed).</div>'; globe = null; }
 }
-/* LS-1 (A4): slow frames lower this (ISXP.res: 1, 0.8, 0.64; v2/perf.js), never what is drawn; not under 0.8 of a CSS pixel */
-const globeDpr = () => { const d = Math.min(window.devicePixelRatio || 1, innerWidth < 761 ? Math.min(1.5, ISXP.k.dpr) : ISXP.k.dpr); return Math.max(Math.min(d, .8), d * (ISXP.res || 1)); };
+const globeDpr = () => Math.min(window.devicePixelRatio || 1, innerWidth < 761 ? Math.min(1.5, ISXP.k.dpr) : ISXP.k.dpr);
 const REVPOV = { lat: 22, lng: -35, altitude: 2.15 };
 function stepPov() { const s = STEPS[step], r = $('globe').getBoundingClientRect(), asp = r.width / Math.max(1, r.height), k = asp < .95 ? .95 / asp : 1; return { lat: s.pov.lat, lng: s.pov.lng, altitude: (1 + s.pov.altitude) * k * (view === 'map' && window.innerWidth > 760 ? 1.05 : 1) - 1 }; }
 function renderGlobe(move) {
@@ -9659,8 +9658,7 @@ ISXP.loop({ name: 'sim', el: $('scene-fin'), want: () => view === 'fin', start: 
 ISXP.loop({ name: 'ring', el: $('scene-map'), want: () => ringOn && view === 'map' && ISXP.tier !== 'low' && !!$('ring') && $('ring').classList.contains('lit') && !ROOT.classList.contains('ring-ls'),
   start: () => { const h = $('ring'); if (h) h.classList.add('fl'); }, stop: () => { const h = $('ring'); if (h) h.classList.remove('fl'); } });
 /* the tier changed (slow frames), or the reader switched reduced motion on or off: redraw what moves with the new budget */
-ISXP.on((t, why) => {
-  if (why === 'res') { try { if (globe) globe.renderer().setPixelRatio(globeDpr()); } catch (e) { /* ignore */ } return; }   /* LS-1 (A4): resolution only; nothing is rebuilt, the flows run on */
+ISXP.on(() => {
   reduce = RMQ.matches;
   try { if (globe) { globe.renderer().setPixelRatio(globeDpr()); if (reduce) globe.controls().autoRotate = false; } } catch (e) { /* ignore */ }
   if (globeView()) renderGlobe(false);
@@ -9668,7 +9666,7 @@ ISXP.on((t, why) => {
   if (view === 'fin' && finMode === 'plumb' && $('rmap')) styleRmap();
   ISXP.sync(); emit('motion', reduce);
 });
-setTimeout(() => ISXP.watch(), 6000);   /* LS-1 (A4): once the page has arrived (was 3 s, inside the opening) */
+setTimeout(() => ISXP.watch(), 3000);
 fsPlace();
 isxBooted = true; routeMute = false; ISXP.sync();
 })();
