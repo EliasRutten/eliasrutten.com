@@ -89,6 +89,7 @@
 /* the chip, at the right under the row of buttons */
 #isx-root .orr-stage > .nrb-chip { right: 16px; top: calc(var(--top, 0px) + 62px); }
 #isx-root .orr.stg.en .orr-stage > .nrb-chip { display: none; }
+@media (min-width: 641px) { #isx-root:has(#isx-hint7.in) .orr-stage > .nrb-chip { top: calc(var(--top, 0px) + 62px + 100px); } }   /* a first visit's hint card stands in the same corner: the chip waits under it */
 @media (max-width: 640px) { #isx-root .orr-stage > .nrb-chip { right: 8px; top: calc(var(--top, 0px) + 92px); } }
 
 #isx-root .orr.stg .orr-stage > svg.orr-enhs { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; z-index: 2; }

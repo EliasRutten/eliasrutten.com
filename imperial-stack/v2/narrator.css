@@ -206,3 +206,132 @@
   #isx-root .nrb[data-skin="oval"] .nrb-rail { padding-left: 42px; height: 30px; }
   #isx-root .nrb[data-skin="oval"] .nrb-b:not(.plain) { background: none; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--nrv-ink3) 40%, transparent); }
 }
+
+/* shape 'card': the caption with the Circuit's corners and its blue hairline (a trial for the Circuit's polish, EN-1 §2.6) */
+#isx-root .nrb[data-shape="card"] { --nrv-edge: rgba(61, 142, 255, .3); --nrv-halo: 0 0 46px -18px rgba(61, 142, 255, .5), 0 22px 54px rgba(0, 0, 0, .5); }
+@media (min-width: 641px) { #isx-root .nrb[data-shape="card"]::before { border-radius: var(--o-r, 22px); } #isx-root .nrb[data-shape="card"] .nrb-pane { border-radius: 16px; margin-left: 16px; } }
+/* a narrator with a painted portrait (Max) in a caption: his picture fills the medallion */
+#isx-root .nrb[data-skin="oval"][data-who="max"] .nrb-pane { background: radial-gradient(120% 90% at 50% 100%, #0e2140, #070d16 70%); }
+#isx-root .nrb[data-skin="oval"][data-who="max"] .nrb-pane img { object-position: 50% 8%; }
+
+/* ================= shape 'lens' · the order's caption, second pass (EN-1, after Elias's notes of 12 Dec, evening) =================
+   His notes: the space is right; the shape must curve all the way round, its top and bottom highest in the middle; he is a hologram, more
+   modern than Max's 8-bit, his whole drawing in view; the text comes in the story's way; a time bar under it where events unlock; a
+   slight sense of a ship's bridge, not over the top. And back to the design principles (claude/design-principles.md):
+   · blue is the system, warm is attention (§2, colour rule 4): glass, rim, hologram and timeline are the site's blue-white; gold is kept
+     for the control that acts, the event that is now and the date it unlocks. No warm areas (the paper medallion is gone).
+   · one bar under the box (thread 28): Back · the steps, a track that fills · Skip; the round key in the lens is the way on.
+   · the box keeps one size; shapes are rounded, never chamfered; nothing moves unless the story moved: the hologram's light runs only
+     while a line is typed, and is still at rest and under reduced motion.
+   --nrl- names are this shape's colours; Editorial sets them from its palette. */
+#isx-root { --nrl-a: rgba(15, 24, 39, .84); --nrl-b: rgba(5, 9, 16, .94); --nrl-edge: rgba(176, 208, 255, .14); --nrl-edge-hi: rgba(206, 228, 255, .6);
+  --nrl-holo: #cfe6ff; --nrl-holo2: rgba(207, 230, 255, .56); --nrl-glow: rgba(88, 164, 255, .6); --nrl-cone: rgba(88, 164, 255, .14); }
+#isx-root[data-look="editorial"] { --nrl-a: color-mix(in srgb, var(--bg) 96%, var(--ink)); --nrl-b: color-mix(in srgb, var(--bg) 92%, var(--ink)); --nrl-edge: var(--rule); --nrl-edge-hi: var(--ink3);
+  --nrl-holo: var(--ink); --nrl-holo2: color-mix(in srgb, var(--ink) 62%, transparent); --nrl-glow: transparent; --nrl-cone: color-mix(in srgb, var(--ink) 7%, transparent); }
+#isx-root .nrb-lens, #isx-root .nrb-holo { display: none; }
+#isx-root .nrb-time[hidden] { display: none; }
+#isx-root .nrb[data-shape="lens"] .nrb-name { color: var(--nrl-holo); }
+#isx-root .nrb[data-shape="lens"] .nrb-meta { color: var(--nrv-ink3); }
+#isx-root .nrb[data-shape="lens"] .nrb-meta b { color: var(--nrv-acc); font-weight: 600; }
+#isx-root .nrb[data-shape="lens"] .nrb-line .h { text-shadow: 0 0 9px var(--nrl-glow); }
+#isx-root .nrb[data-shape="lens"][data-holo] .nrb-pane { display: none; }
+#isx-root .nrb[data-shape="lens"]:not([data-holo]) .nrb-holo { display: none; }
+/* the hologram: his whole drawing as lines of light, fading into the emitter it stands on */
+#isx-root .nrb[data-shape="lens"] .nrb-holo { display: block; position: relative; pointer-events: none; }
+#isx-root .nrb-hc { position: absolute; left: 6%; right: 6%; bottom: 7px; height: 58%; background: linear-gradient(to top, var(--nrl-cone), transparent 88%); clip-path: polygon(30% 100%, 70% 100%, 100% 0, 0 0); }
+#isx-root .nrb-hg { position: absolute; inset: 0 0 9px; filter: drop-shadow(0 0 5px var(--nrl-glow)); }
+#isx-root .nrb-hf { position: absolute; inset: 0; overflow: hidden; background: repeating-linear-gradient(to bottom, var(--nrl-holo) 0 2px, var(--nrl-holo2) 2px 3px);
+  -webkit-mask-image: var(--nrb-holo), linear-gradient(to bottom, #000 66%, transparent 98%); mask-image: var(--nrb-holo), linear-gradient(to bottom, #000 66%, transparent 98%);
+  -webkit-mask-size: calc(var(--nrb-fn, 4) * 100%) 100%, 100% 100%; mask-size: calc(var(--nrb-fn, 4) * 100%) 100%, 100% 100%; -webkit-mask-position: var(--nrb-fp, 0% 0), 0 0; mask-position: var(--nrb-fp, 0% 0), 0 0;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-composite: source-in; mask-composite: intersect; }
+#isx-root .nrb-hf::after { content: ""; position: absolute; left: 0; right: 0; top: -22%; height: 22%; background: linear-gradient(to bottom, transparent, #fff 60%, transparent); opacity: 0; }
+#isx-root .nrb-he { position: absolute; left: 50%; bottom: 0; width: 74%; height: 13px; transform: translateX(-50%); border-radius: 50%; border: 1px solid var(--nrl-edge-hi); opacity: .75; box-shadow: 0 0 14px -2px var(--nrl-glow), inset 0 0 9px -2px var(--nrl-glow); }
+#isx-root .nrb.in .nrb-hg { animation: nrb-hin .75s cubic-bezier(.2, .8, .2, 1) both; }
+#isx-root .nrb.nrb-talk .nrb-hf { animation: nrb-hfl 1.7s steps(1, end) infinite; }
+#isx-root .nrb.nrb-talk .nrb-hf::after { opacity: .85; animation: nrb-hsw 2.6s linear infinite; }
+@keyframes nrb-hin { 0% { clip-path: inset(100% 0 0 0); opacity: .2; } 55% { opacity: 1; } 62% { opacity: .55; } 70% { opacity: 1; } 100% { clip-path: inset(0); opacity: 1; } }
+@keyframes nrb-hfl { 0%, 100% { opacity: 1; } 31% { opacity: .9; } 34% { opacity: 1; } 68% { opacity: .94; } 72% { opacity: 1; } }
+@keyframes nrb-hsw { to { transform: translateY(560%); } }
+/* the timeline: events unlock as the telling reaches them */
+#isx-root .nrb-time { position: relative; height: 34px; min-width: 0; }
+#isx-root .nrb-tt { position: absolute; left: 0; right: 0; top: 10px; height: 1px; background: var(--nrl-edge); }
+#isx-root .nrb-tf { position: absolute; left: 0; top: 0; height: 1px; width: var(--nrb-tp, 0%); background: linear-gradient(90deg, color-mix(in srgb, var(--nrl-holo) 30%, transparent), var(--nrl-holo)); box-shadow: 0 0 8px var(--nrl-glow); transition: width .45s cubic-bezier(.2, .8, .2, 1); }
+#isx-root .nrb-ev { all: unset; box-sizing: border-box; position: absolute; top: 0; width: 44px; height: 34px; margin-left: -22px; display: grid; grid-template-rows: 21px 13px; justify-items: center; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+#isx-root .nrb-ev i { align-self: center; width: 7px; height: 7px; border-radius: 50%; background: var(--nrl-holo); transition: transform .3s cubic-bezier(.2, .8, .2, 1), background-color .3s, box-shadow .3s; }
+#isx-root .nrb-ev span { font: 500 10.5px/13px var(--o-lab, "Chakra Petch", sans-serif); letter-spacing: .05em; color: var(--nrv-ink3); white-space: nowrap; transition: opacity .35s, transform .35s cubic-bezier(.2, .8, .2, 1), color .3s; }
+#isx-root .nrb-ev.lock { cursor: default; }
+#isx-root .nrb-ev.lock i { width: 5px; height: 5px; background: var(--nrl-b); box-shadow: 0 0 0 1px var(--nrl-edge-hi); opacity: .55; }
+#isx-root .nrb-ev.lock span { opacity: 0; transform: translateY(-4px); }
+#isx-root .nrb-ev.hid span { opacity: 0; }
+#isx-root .nrb-ev.now i { width: 9px; height: 9px; background: var(--nrv-acc); box-shadow: 0 0 0 4px color-mix(in srgb, var(--nrv-acc) 20%, transparent), 0 0 12px color-mix(in srgb, var(--nrv-acc) 70%, transparent); }
+#isx-root .nrb-ev.now span { color: var(--nrv-acc); }
+#isx-root .nrb-ev.done:hover span, #isx-root .nrb-ev.done:focus-visible span { color: var(--nrv-ink); }
+#isx-root .nrb-ev.done:hover i { transform: scale(1.35); }
+#isx-root .nrb-ev:focus-visible { outline: 2px solid var(--nrv-acc); outline-offset: 1px; border-radius: 8px; }
+#isx-root .nrb-ev::after { content: ""; grid-area: 1 / 1; align-self: center; width: 9px; height: 9px; border-radius: 50%; border: 1px solid var(--nrv-acc); opacity: 0; pointer-events: none; }
+#isx-root .nrb-ev.pop i { animation: nrb-pop .55s cubic-bezier(.2, .8, .2, 1) both; }
+#isx-root .nrb-ev.pop::after { animation: nrb-ring .8s cubic-bezier(.2, .8, .2, 1) both; }
+#isx-root .nrb-ev.pop span { animation: nrb-lab .5s cubic-bezier(.2, .8, .2, 1) both; }
+#isx-root .nrb-ev i { grid-area: 1 / 1; }
+@keyframes nrb-pop { 0% { transform: scale(.2); } 55% { transform: scale(1.5); } 100% { transform: scale(1); } }
+@keyframes nrb-ring { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(4.2); opacity: 0; } }
+@keyframes nrb-lab { 0% { opacity: 0; transform: translateY(-5px); } 100% { opacity: 1; transform: none; } }
+@media (min-width: 641px) {
+  #isx-root .nrb[data-shape="lens"] { grid-template-columns: 118px minmax(0, 1fr); grid-template-rows: auto auto; gap: 7px 2px; align-items: stretch; }
+  #isx-root .nrb[data-shape="lens"]::before { content: none; }
+  #isx-root .nrb[data-shape="lens"] .nrb-lens { display: block; grid-area: 1 / 2; width: 100%; height: 100%; min-height: 0; overflow: visible; filter: drop-shadow(0 18px 26px rgba(0, 0, 0, .42)); }
+  #isx-root .nrb-lens .a { stop-color: var(--nrl-a); } #isx-root .nrb-lens .b { stop-color: var(--nrl-b); } #isx-root .nrb-lens .e0 { stop-color: var(--nrl-edge); } #isx-root .nrb-lens .e1 { stop-color: var(--nrl-edge-hi); }
+  #isx-root .nrb-lens .g { fill: url(#nrb-lg); stroke: url(#nrb-le); stroke-width: 1; vector-effect: non-scaling-stroke; }
+  #isx-root .nrb-lens .i { fill: none; stroke: url(#nrb-li); stroke-width: 1; vector-effect: non-scaling-stroke; }
+  #isx-root .nrb-lens .i0 { stop-color: var(--nrl-edge-hi); stop-opacity: .34; } #isx-root .nrb-lens .i1 { stop-color: var(--nrl-edge-hi); stop-opacity: 0; }
+  #isx-root .nrb-lens .t { fill: none; stroke: var(--nrl-edge-hi); stroke-width: 1; vector-effect: non-scaling-stroke; opacity: .55; }
+  #isx-root .nrb[data-shape="lens"] .nrb-holo { grid-area: 1 / 1; align-self: end; width: 118px; height: 194px; margin: -70px 0 -4px; }
+  /* a narrator without a hologram sheet (a trial of the lens for Max): his portrait as a soft tile at the lens's left end */
+  #isx-root .nrb[data-shape="lens"]:not([data-holo]) .nrb-pane { grid-area: 1 / 1; align-self: center; justify-self: center; width: 92px; height: 92px; min-height: 0; margin: 0; border-radius: 28px; background: none; box-shadow: 0 0 0 1px var(--nrl-edge-hi), 0 0 26px -6px var(--nrl-glow); }
+  #isx-root .nrb[data-shape="lens"] .nrb-main { grid-area: 1 / 2; padding: 25px 13% 27px; gap: 8px; }
+  #isx-root .nrb[data-shape="lens"] .nrb-next { grid-area: 1 / 2; justify-self: end; align-self: center; width: 54px; height: 54px; margin: 0 4.4% 0 0; }
+  #isx-root .nrb[data-shape="lens"].nrb-end .nrb-next, #isx-root .nrb[data-shape="lens"][data-mode="line"] .nrb-next { width: 54px; height: 54px; padding: 0; border-radius: 50%; }
+  /* on the last page the key's name stands in the bar, where Skip stood (Skip is gone there): “Play the years” */
+  #isx-root .nrb[data-shape="lens"][data-mode="intro"].nrb-end .nrb-next b { position: absolute; right: 3.2%; bottom: 8px; width: auto; height: 26px; clip-path: none; overflow: visible; font: 600 10.5px/26px var(--o-lab, "Chakra Petch", sans-serif); letter-spacing: .14em; text-transform: uppercase; color: var(--nrv-acc); }
+  #isx-root .nrb[data-shape="lens"] .nrb-back { grid-area: 2 / 2; justify-self: start; align-self: start; margin: 0 0 0 3%; }
+  #isx-root .nrb[data-shape="lens"] .nrb-skip { grid-area: 2 / 2; justify-self: end; align-self: start; margin: 0 3% 0 0; }
+  #isx-root .nrb[data-shape="lens"] .nrb-pg { display: none; }
+  #isx-root .nrb[data-shape="lens"] .nrb-time { grid-area: 2 / 2; margin: 0 calc(3% + 128px) 0 calc(3% + 96px); }
+  #isx-root .nrb[data-shape="lens"] .nrb-b { height: 22px; }
+  #isx-root .nrb[data-shape="lens"][data-mode="line"] { --nrl-a: #101a2a; --nrl-b: #070b13; grid-template-columns: 96px minmax(0, 1fr); }   /* a line stands over the working view: solid glass, so nothing reads through it */
+  #isx-root[data-look="editorial"] .nrb[data-shape="lens"][data-mode="line"] { --nrl-a: color-mix(in srgb, var(--bg) 96%, var(--ink)); --nrl-b: color-mix(in srgb, var(--bg) 92%, var(--ink)); }
+  #isx-root .nrb[data-shape="lens"][data-mode="line"] .nrb-holo { height: 150px; width: 92px; justify-self: center; margin-top: -60px; }
+  #isx-root .nrb[data-shape="lens"][data-mode="line"] .nrb-b { text-shadow: 0 1px 6px #000, 0 0 2px #000; }
+  #isx-root .nrb[data-shape="lens"][data-mode="line"] .nrb-main { padding: 20px 14% 22px; }
+  #isx-root .nrb[data-shape="lens"][data-mode="line"] .nrb-skip { justify-self: center; }
+}
+@media (max-width: 640px) {
+  /* a phone keeps the sheet: its top rim curves, the hologram stands on the rim's right end, and the timeline is a strip of pips along the top
+     (no dates, not pressable: Back does that job with a full-size target; the date that is now is in the rail) */
+  #isx-root .nrb[data-shape="lens"] { border-radius: 50% 50% 22px 22px / 15px 15px 22px 22px; background: linear-gradient(#0e1727, #060a11); border-color: var(--nrl-edge-hi); border-color: color-mix(in srgb, var(--nrl-edge-hi) 45%, transparent); padding-top: 21px; }
+  #isx-root[data-look="editorial"] .nrb[data-shape="lens"] { background: var(--nrl-a); }
+  #isx-root .nrb[data-shape="lens"] .nrb-holo { position: absolute; right: 14px; top: -46px; width: 56px; height: 92px; }
+  #isx-root .nrb[data-shape="lens"] .nrb-rail { padding: 0 64px 0 0; height: 30px; flex-direction: column; align-items: flex-start; justify-content: center; gap: 5px; }
+  #isx-root .nrb[data-shape="lens"] .nrb-name { height: auto; }
+  #isx-root .nrb[data-shape="lens"] .nrb-meta { max-width: 100%; }
+  #isx-root .nrb[data-shape="lens"] .nrb-x { position: absolute; right: 78px; top: 22px; }
+  #isx-root .nrb[data-shape="lens"] .nrb-main { padding-top: 0; }
+  #isx-root .nrb[data-shape="lens"] .nrb-time { position: absolute; left: 20px; right: 88px; top: 5px; height: 12px; pointer-events: none; }
+  #isx-root .nrb[data-shape="lens"] .nrb-tt { top: 5.5px; }
+  #isx-root .nrb[data-shape="lens"] .nrb-pg { display: none; }
+  #isx-root .nrb[data-shape="lens"] .nrb-ev { width: 12px; height: 12px; margin-left: -6px; grid-template-rows: 12px; }
+  #isx-root .nrb[data-shape="lens"] .nrb-ev span { display: none; }
+  #isx-root .nrb[data-shape="lens"][data-mode="line"] { padding-top: 12px; }
+  #isx-root .nrb[data-shape="lens"][data-mode="line"] .nrb-holo { top: 5px; right: 14px; width: 34px; height: 54px; }
+  #isx-root .nrb[data-shape="lens"][data-mode="line"] .nrb-rail { padding-right: 92px; }
+  #isx-root .nrb[data-shape="lens"][data-mode="line"] .nrb-x { right: 54px; top: 12px; }
+  #isx-root .nrb[data-shape="lens"][data-mode="line"] .nrb-back span { display: none; }
+  #isx-root .nrb[data-shape="lens"][data-mode="line"] .nrb-back { padding: 0 12px; }
+  #isx-root .nrb[data-shape="lens"] .nrb-ev i { width: 5px; height: 5px; } #isx-root .nrb[data-shape="lens"] .nrb-ev.lock i { width: 3px; height: 3px; } #isx-root .nrb[data-shape="lens"] .nrb-ev.now i { width: 7px; height: 7px; }
+}
+/* the chip's portrait for a hologram narrator: the head, in the same light */
+#isx-root .nrb-chip i.f.h { background: var(--nrl-holo); -webkit-mask: var(--nrb-holo) 0 12% / calc(var(--nrb-fn, 4) * 100%) auto no-repeat; mask: var(--nrb-holo) 0 12% / calc(var(--nrb-fn, 4) * 100%) auto no-repeat; }
+@media (prefers-reduced-motion: reduce) { #isx-root .nrb .nrb-hg, #isx-root .nrb .nrb-hf, #isx-root .nrb .nrb-hf::after, #isx-root .nrb-ev.pop i, #isx-root .nrb-ev.pop::after, #isx-root .nrb-ev.pop span { animation: none !important; } }
+#isx-root.rm .nrb .nrb-hg, #isx-root.rm .nrb .nrb-hf, #isx-root.rm .nrb .nrb-hf::after { animation: none !important; }
+/* the lens tried on the Circuit (stills only: ISX.narrator.skins): that stage is full, so its glass is solid there */
+#isx-root .nrb[data-shape="lens"][data-tab="map"] { --nrl-a: #101a2a; --nrl-b: #070b13; }

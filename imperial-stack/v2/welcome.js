@@ -81,7 +81,7 @@
   function gl(m) {
     if (m === glm && glOn) return; var was = glm; glm = m; glOn = !!m;
     if (!X.globe) return; X.renderGlobe(false);
-    var pov = m === 'rent' ? (X.steps.filter(function (s) { return s.key === 'rent'; })[0] || {}).pov : (m === 'all' && was === 'rent') ? X.stepPov() : null;
+    var pov = m === 'rent' ? (X.steps.filter(function (s) { return s.key === 'rent'; })[0] || {}).pov : (m === 'all' && was === 'rent') || (m !== 'rent' && was === 'rent') ? X.stepPov() : null;
     if (pov) { try { X.globe.pointOfView(pov, X.reduce ? 0 : 1600); } catch (e) { /* the globe may be gone */ } }
   }
 
@@ -111,7 +111,7 @@
 
   /* ---------- the introduction ---------- */
   function welcome() { if (X.view !== 'map' || state === 'tour') return false; if (X.tray && X.tray.close) X.tray.close(); X.emit('welcome', { act: 'open', at: 0 }); return start(stage.on()); }
-  function glOf(i, f) { return i <= 0 ? 'none' : i === 1 ? (f.indexOf('rent') >= 0 ? 'rent' : 'none') : i === 2 ? (f.indexOf('loop') >= 0 ? 'all' : 'rent') : 'all'; }
+  function glOf(i, f) { return i <= 0 ? (f.indexOf('same') >= 0 ? 'all' : 'none') : i === 1 ? (f.indexOf('rent') >= 0 ? 'rent' : 'all') : i === 2 ? (f.indexOf('loop') >= 0 ? 'all' : 'rent') : 'all'; }   /* alone; the loop he names; the rents alone; the whole loop */
   function start(fromBare) {
     if (X.view !== 'map') { X.setView('map'); setTimeout(function () { start(fromBare); }, 260); return true; }
     if (!N || !D) { leaveAll(); return false; }

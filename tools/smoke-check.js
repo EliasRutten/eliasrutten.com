@@ -124,12 +124,18 @@ const url = hash => base.replace(/#.*$/, '') + hash;
     const wl = await p.evaluate(() => document.getElementById('isx-root').classList.contains('wl-stage'));
     await p.mouse.click(Math.round(w / 2), Math.round(h / 2));   /* a press during the fly-in goes straight to the tour (SJ-17: no welcome card) */
     const w1 = await p.waitForFunction(() => ISX.tour && ISX.tour.on && !document.querySelector('#isx-wl'), null, { timeout: 30000 }).then(() => true).catch(() => false);
-    ok(`6 · ${tag}: a first visit to the bare page goes straight into the tour`, wl && w1, { stage: wl, tour: w1 });
+    ok(`6 · ${tag}: a first visit to the bare page goes straight into the introduction`, wl && w1, { stage: wl, tour: w1 });
     await close(p);
     p = await open('#profit', false, false);
     await p.waitForFunction(() => window.ISX && ISX.booted, null, { timeout: 60000 });
-    const en = await p.waitForFunction(() => !!document.getElementById('isx-enter'), null, { timeout: 15000 }).then(() => true).catch(() => false);
-    ok(`6 · ${tag}: a first visit to a tab (#profit) gets that tab's entry screen`, en);
+    /* EN-1 (12 Dec 2026): the order has no entry screen; its introduction plays on its own stage, told in the narrator's box */
+    const en = await p.waitForFunction(() => ISX.narrator && ISX.narrator.on === 'profit' && !document.getElementById('isx-enter') && !!document.querySelector('.orr.stg.en'), null, { timeout: 30000 }).then(() => true).catch(() => false);
+    ok(`6 · ${tag}: a first visit to the order (#profit) gets its introduction on the stage, no entry screen`, en);
+    await close(p);
+    p = await open('#elite-network', false, false);
+    await p.waitForFunction(() => window.ISX && ISX.booted, null, { timeout: 60000 });
+    const en2 = await p.waitForFunction(() => !!document.getElementById('isx-enter'), null, { timeout: 15000 }).then(() => true).catch(() => false);
+    ok(`6 · ${tag}: a first visit to a tab that keeps one (#elite-network) gets that tab's entry screen`, en2);
     await close(p);
 
     /* 7: the visit counter (round ANA1): the page sent `tab` events, and only what the lists allow. Not under --live-tracker (the posts are not seen). */

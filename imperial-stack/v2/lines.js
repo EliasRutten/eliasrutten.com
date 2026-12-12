@@ -14,7 +14,7 @@
   var MAX = { id: 'max', name: 'Max Moat', mono: 'M', img: '/imperial-stack/story/img/max-2.jpg' };
   /* Elias tells the order in the dashboard's own hand, not the story's device (his word, 12 Dec): skin 'oval' is a caption in the orrery's
      materials (v2/narrator.css). His four line portraits are one sheet: 0 at rest, 1 a raised brow, 2 reading (a quotation), 3 a knowing smile. */
-  var ELIAS = { id: 'elias', name: 'Elias Rutten', mono: 'ER', skin: 'oval', faces: { src: '/imperial-stack/v2/narr/elias-lines.webp', n: 4 } };
+  var ELIAS = { id: 'elias', name: 'Elias Rutten', mono: 'ER', skin: 'lens', faces: { src: '/imperial-stack/v2/narr/elias-holo.webp', n: 4, holo: true } };
 
   X.LINES = {
     /* ================= THE CIRCUIT · Max Moat: four beats, then the chip; each step's line once, unprompted, on its first visit ================= */
@@ -22,7 +22,7 @@
       who: MAX, n: '01', tab: 'The Circuit', chip: '<b>Max</b> · ask me', end: 'Start the loop',
       intro: [
         { id: 'globe', t: 'Introduction', pages: [
-          { s: 'My dashboard. Same loop as the story, no chaperone.', tag: 'n' }] },
+          { s: 'My dashboard. Same loop as the story, no chaperone.', tag: 'n', cue: [['Same loop', 'same']] }] },
         { id: 'rent', t: 'Where it starts', pages: [
           { s: 'It starts where it always starts: the world pays rent to my platforms. {fig1} a year.', tag: 'n', cue: [['pays rent', 'rent']] },
           { s: 'The globe is live. Drag it; click a country for its figures. Each colour is a flow, and the thicker the arc, the more money it carries.', tag: 'n', on: ['legend'] }] },
@@ -57,6 +57,12 @@
        layer), C:cn (the camera). Everything else is a part of the picture (v2/stage8.js names them). */
     profit: {
       who: ELIAS, n: '03', tab: 'The order', chip: '<b>Elias Rutten</b> · the introduction', end: 'Play the years',
+      /* the timeline under the caption: an event unlocks when the telling reaches its beat. [beat id, date as shown, name]. A data beat's
+         date is the picture's own year at that beat; the drawn scenes carry the dates their lines give (1913, 1932, 1944, 1991) */
+      time: [['britain', '1800s', 'Britain’s order'], ['rivals', '1913', 'The rivals catch up'], ['late', '1932', 'Imperial preference'], ['y1944', '1944', 'Bretton Woods'],
+        ['two', 'Cold War', 'Two camps'], ['y1991', '1991', 'The Soviet Union ends'], ['market', '1995', 'One world market'], ['billion', '2001', 'Three billion workers'],
+        ['trips', '2007', 'Rents and recycling'], ['manager', '2012', 'Manager and producer'], ['west', '2016', 'The gains divide'], ['moscow', '2021', 'Moscow and Beijing move'],
+        ['crisis', '2023', 'Stability ends'], ['interregnum', '2026', 'The interregnum']],
       intro: [
         /* --- Act 0 · the first model --- */
         { id: 'britain', t: 'Britain', y: 0, scene: 'gb', on: ['gbSun'], pages: [

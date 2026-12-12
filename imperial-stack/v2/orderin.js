@@ -60,10 +60,15 @@
 
     /* ---------- the telling ---------- */
     /* the caption stands on the picture's own axis, under it, clear of the left column: the eye goes down from the picture to the words */
-    function place(ph) { var r = stage.getBoundingClientRect(), b = Math.max(ph ? 8 : 14, Math.round(window.innerHeight - r.bottom) + (ph ? 8 : 18)); if (ph) return { b: b };
-      var PB = C.pbox(), w = Math.round(Math.max(560, Math.min(900, PB.wp - 60, r.width - 60))), cx = r.left + PB.ox + PB.wp / 2;
-      return { b: b, x: Math.round(Math.max(r.left + 20, Math.min(r.right - 20 - w, cx - w / 2))), w: w }; }
-    function meta(b, i) { return '<b>' + D.n + ' of 05</b> · ' + X.util.esc(D.tab) + ' · ' + X.util.esc(b.t); }
+    function place(ph, mode) { var r = stage.getBoundingClientRect(), b = Math.max(ph ? 8 : 14, Math.round(window.innerHeight - r.bottom) + (ph ? 8 : 18)); if (ph) return { b: b };
+      if (mode === 'line') {   /* one line over the working view: clear of the chapter card on the left and of the years under the picture */
+        var nar = wrap.querySelector('.orr-nar'), nr = nar && nar.getClientRects().length ? nar.getBoundingClientRect() : null, pr = C.play && C.play.getClientRects().length ? C.play.getBoundingClientRect() : null;
+        var x0 = Math.round(nr ? Math.max(r.left + 16, nr.right + 14) : r.left + 16), w0 = Math.round(Math.max(520, Math.min(780, r.right - 20 - x0)));
+        return { b: pr ? Math.max(b, Math.round(window.innerHeight - pr.top + 10)) : b, x: Math.min(x0, Math.round(r.right - 20 - w0)), w: w0 }; }
+      var PB = C.pbox(), HW = 120, w = Math.round(Math.max(600, Math.min(880, PB.wp - 60, r.width - 60 - HW))) + HW, cx = r.left + PB.ox + PB.wp / 2;   /* the lens is centred on the picture's axis; the hologram stands at its left end (HW: its column in narrator.css) */
+      return { b: b, x: Math.round(Math.max(r.left + 16, Math.min(r.right - 20 - w, cx - (w - HW) / 2 - HW))), w: w }; }
+    function meta(b, i, ev) { return ev ? '<b>' + X.util.esc(ev.y) + '</b> · ' + X.util.esc(ev.t) : '<b>' + D.n + ' of 05</b> · ' + X.util.esc(D.tab) + ' · ' + X.util.esc(b.t); }
+    var TIME = (D.time || []).map(function (e) { var at = -1; B.forEach(function (b, k) { if (b.id === e[0]) at = k; }); return { at: at, y: e[1], t: e[2] }; }).filter(function (e) { return e.at >= 0; });
     function start(k) {
       if (!X.narrator) return false;
       T.filmStop(); S0.on = true; S0.k = clamp(k || 0, 0, N - 1); S0.fired = []; S0.seen = true; X.orrOpened = true;
@@ -71,7 +76,7 @@
       st.intro = true; st.reach = false; if (st.step) C.setStep(null); if (st.sel) C.unpick();
       if (chip) X.narrator.chipOff('profit');
       apply(true); T.calm();
-      X.narrator.open({ id: 'profit', who: D.who, beats: B, at: S0.k, meta: meta, place: place, skip: 'Skip the introduction', endLabel: D.end,
+      X.narrator.open({ id: 'profit', who: D.who, beats: B, at: S0.k, meta: meta, place: place, time: TIME, skip: 'Skip', skipLabel: 'Skip the introduction', endLabel: D.end,
         onBeat: function (i, dir) { S0.k = i; S0.fired = []; apply(dir <= 0); },
         onCue: function (i, names, pi, all) { S0.fired = all; apply(false); },
         onEnd: function (how) { end(how, true); } });
@@ -83,7 +88,8 @@
       if (!S0.on) return; S0.on = false; cancelAnimationFrame(tw); tw = 0;
       if (!fromBox && X.narrator && X.narrator.on === 'profit') X.narrator.close('skip');
       X.root.classList.remove('orr-en-on'); wrap.classList.remove('en', 'en-yr'); delete wrap.dataset.scene; delete wrap.dataset.en; ENF.forEach(function (f) { wrap.classList.remove('b-' + f); });
-      T.endIntro(how === 'done' ? 2026 : 2026);
+      if (how === 'done' && Math.abs(st.yf - 2026) > .01) C.stepTo(2026);   /* a reader who pressed through faster than the years glide still lands in 2026 */
+      T.endIntro(how);
       if (how === 'done') lit(true);
       showChip();
       X.emit('enter', { tab: 'profit', act: how === 'done' ? 'go' : 'skip' });
@@ -248,6 +254,7 @@
     }
     function srcNode(h) { var d = h('div', 'orr-ensrc'); d.append(h('p', 'k', 'Sources of the introduction')); D.src.forEach(function (t) { d.append(h('p', 'd', t)); }); return d; }
     if (S0.on) setTimeout(resume, 0);
+    X.orrEnLive.sig = function () { var s = stateOf(S0.k, S0.fired); return S0.on ? s.scene + '|' + s.y + '|' + s.lay + '|' + s.cam + '|' + s.F.slice().sort().join(',') : ''; }; X.orrEnLive.on = function () { return S0.on; };
     return { opening: opening, draw: draw, note: note, srcNode: srcNode, start: start, end: end, on: function () { return S0.on; }, get k() { return S0.k; }, beats: B,
       flagsOf: function (k, fired) { return stateOf(k, fired || []); }, sig: function () { var s = stateOf(S0.k, S0.fired); return s.scene + '|' + s.y + '|' + s.lay + '|' + s.cam + '|' + s.F.slice().sort().join(','); }, chip: function () { return chip; } };
   };

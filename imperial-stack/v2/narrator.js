@@ -19,6 +19,9 @@
   var root = X.root, U = X.util, esc = U.esc;
   var el = null, parts = {}, cur = null, pg = [], bi = 0, pi = 0, cueT = [], fired = null, lineReady = null, tok = 0, chips = {}, seq = 0;
   var PH = function () { return window.innerWidth < 641; };
+  /* a narrator's skin: 'story' (the story's box, pixel letters), 'oval' (a caption in the dashboard's own materials) or 'card' (the same
+     caption with the Circuit's corners). ISX.narrator.skins[id] overrides it (stills and trials only; nothing on the site sets it) */
+  var SK = {}, skinOf = function (w) { return SK[w.id] || w.skin || 'story'; }, softOf = function (w) { return skinOf(w) !== 'story'; };
   var rm = function () { return !!X.reduce || root.classList.contains('rm'); };
 
   /* the screen's rhythm and its pixel grid, as the story's perf.js gives them to the typing engine (the dashboard has no PERF of its own) */
@@ -45,15 +48,18 @@
   var CHEVL = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg>';
   function build() {
     el = document.createElement('section'); el.className = 'nrb'; el.id = 'isx-nrb'; el.hidden = true; el.setAttribute('role', 'region');
-    el.innerHTML = '<div class="nrb-pane" aria-hidden="true"><b></b><img alt="" decoding="async"><i class="nrb-face"></i></div>'
+    el.innerHTML = '<svg class="nrb-lens" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="nrb-lg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" class="a"/><stop offset="1" class="b"/></linearGradient>'
+      + '<linearGradient id="nrb-le" x1="0" x2="1" y1="0" y2="0"><stop offset="0" class="e0"/><stop offset=".5" class="e1"/><stop offset="1" class="e0"/></linearGradient><linearGradient id="nrb-li" x1="0" x2="0" y1="0" y2="1"><stop offset="0" class="i0"/><stop offset=".4" class="i1"/><stop offset="1" class="i1"/></linearGradient></defs><path class="g" d="' + lensPath(2.3) + '"/><path class="i" transform="translate(500 100) scale(.982 .925) translate(-500 -100)" d="' + lensPath(2.3) + '"/><path class="t" d="M9 100H24M976 100H991"/></svg>'
+      + '<div class="nrb-holo" aria-hidden="true"><i class="nrb-hc"></i><span class="nrb-hg"><i class="nrb-hf"></i></span><i class="nrb-he"></i></div>'
+      + '<div class="nrb-pane" aria-hidden="true"><b></b><img alt="" decoding="async"><i class="nrb-face"></i></div>'
       + '<div class="nrb-main"><div class="nrb-rail"><b class="nrb-name"></b><span class="nrb-meta"></span><span class="nrb-dots" aria-hidden="true"></span><button type="button" class="nrb-x" aria-label="Close" hidden>×</button></div>'
       + '<div class="nrb-says"><div class="nrb-lwrap"><div class="nrb-linner"><p class="nrb-line" aria-hidden="true"></p><i class="nrb-car" aria-hidden="true"></i></div></div><i class="nrb-scan" aria-hidden="true"></i><p class="nrb-sr" aria-live="polite"></p><p class="nrb-line nrb-meas whole" aria-hidden="true"></p></div></div>'
-      + '<nav class="nrb-bar" aria-label="The narrator’s controls"><button type="button" class="nrb-b nrb-back" title="Back (←)">' + CHEVL + '<span>Back</span></button>'
-      + '<span class="nrb-keys" aria-hidden="true"><kbd>Space</kbd>goes on</span><span class="nrb-pg" aria-hidden="true"></span><span class="nrb-sp"></span>'
+      + '<nav class="nrb-bar" aria-label="The narrator’s controls"><button type="button" class="nrb-b nrb-back" title="Back (←)" aria-label="Back">' + CHEVL + '<span>Back</span></button>'
+      + '<span class="nrb-keys" aria-hidden="true"><kbd>Space</kbd>goes on</span><span class="nrb-pg" aria-hidden="true"></span><div class="nrb-time" role="group" aria-label="The introduction’s timeline" hidden></div><span class="nrb-sp"></span>'
       + '<button type="button" class="nrb-b plain nrb-skip"></button><button type="button" class="nrb-next"><small>Next</small><b>Continue</b>' + CHEV + '</button></nav>';
     root.appendChild(el);
     var q = function (s) { return el.querySelector(s); };
-    parts = { pane: q('.nrb-pane'), face: q('.nrb-face'), img: q('.nrb-pane img'), mono: q('.nrb-pane b'), name: q('.nrb-name'), meta: q('.nrb-meta'), dots: q('.nrb-dots'), x: q('.nrb-x'), says: q('.nrb-says'), wrap: q('.nrb-lwrap'), inner: q('.nrb-linner'),
+    parts = { time: q('.nrb-time'), pane: q('.nrb-pane'), face: q('.nrb-face'), img: q('.nrb-pane img'), mono: q('.nrb-pane b'), name: q('.nrb-name'), meta: q('.nrb-meta'), dots: q('.nrb-dots'), x: q('.nrb-x'), says: q('.nrb-says'), wrap: q('.nrb-lwrap'), inner: q('.nrb-linner'),
       line: q('.nrb-line'), car: q('.nrb-car'), scan: q('.nrb-scan'), sr: q('.nrb-sr'), meas: q('.nrb-meas'), back: q('.nrb-back'), keys: q('.nrb-keys'), pgn: q('.nrb-pg'), skip: q('.nrb-skip'), next: q('.nrb-next'), nextS: q('.nrb-next small'), nextL: q('.nrb-next b') };
     parts.next.addEventListener('click', function () { next(); });
     parts.back.addEventListener('click', function () { back(); });
@@ -61,11 +67,16 @@
     parts.x.addEventListener('click', function () { close('close'); });
     parts.says.addEventListener('click', function (e) { if (e.target.closest('dfn')) return; next(); });
     parts.img.addEventListener('load', function () { parts.img.classList.add('on'); });
+    parts.time.addEventListener('click', function (e) { var b = e.target.closest('.nrb-ev'); if (!b || b.disabled || !cur || !cur.time) return; go(cur.time[+b.dataset.k].at); });
   }
+  /* the lens: a superellipse, so the rim curves all the way round and its top and bottom are highest in the middle (never a straight run) */
+  function lensPath(n) { var d = '', N = 180; for (var i = 0; i < N; i++) { var t = i / N * 2 * Math.PI, c = Math.cos(t), sn = Math.sin(t); d += (i ? 'L' : 'M') + (500 + 499 * (c < 0 ? -1 : 1) * Math.pow(Math.abs(c), 2 / n)).toFixed(1) + ' ' + (100 + 99 * (sn < 0 ? -1 : 1) * Math.pow(Math.abs(sn), 2 / n)).toFixed(1); } return d + 'Z'; }
   function who(w) {
-    el.dataset.who = w.id; el.dataset.skin = w.skin || 'story'; el.setAttribute('aria-label', 'The narrator: ' + w.name);
+    el.dataset.who = w.id; el.dataset.skin = softOf(w) ? 'oval' : 'story'; el.dataset.shape = skinOf(w); el.setAttribute('aria-label', 'The narrator: ' + w.name);
     /* a narrator may bring a sheet of faces (one row of w.faces.n drawings): a page picks one (face: 0…), the first is the resting one */
-    if (w.faces) { if (parts.face.dataset.src !== w.faces.src) { parts.face.dataset.src = w.faces.src; parts.face.style.backgroundImage = 'url(' + w.faces.src + ')'; parts.face.style.backgroundSize = (w.faces.n * 100) + '% 100%'; } parts.face.hidden = false; } else parts.face.hidden = true;
+    if (w.faces && !w.faces.holo) { if (parts.face.dataset.src !== w.faces.src) { parts.face.dataset.src = w.faces.src; parts.face.style.backgroundImage = 'url(' + w.faces.src + ')'; parts.face.style.backgroundSize = (w.faces.n * 100) + '% 100%'; } parts.face.hidden = false; } else parts.face.hidden = true;
+    /* a hologram's sheet is a mask: the drawing's lines, lit in the Look's own light (fetched here, when the box first opens for this narrator) */
+    if (w.faces && w.faces.holo) { el.style.setProperty('--nrb-holo', 'url(' + w.faces.src + ')'); el.style.setProperty('--nrb-fn', w.faces.n); el.style.setProperty('--nrb-fp', '0% 0'); el.dataset.holo = '1'; } else { el.style.removeProperty('--nrb-holo'); delete el.dataset.holo; }
     parts.name.textContent = w.name; parts.mono.textContent = w.mono || w.name.charAt(0);
     if (parts.img.dataset.src !== (w.img || '')) { parts.img.classList.remove('on'); parts.img.dataset.src = w.img || ''; if (w.img) parts.img.src = w.img; else parts.img.removeAttribute('src'); }   /* fetched here, when the box first opens for this narrator */
   }
@@ -73,7 +84,7 @@
   /* ---------- the letters on the screen's pixel grid, and the room they have ---------- */
   var F = { px: 22, lead: 32, sb: 11, rows: 4, room: 139 };
   function fit(rows) {
-    var P = perf(), soft = !!(cur && cur.who && cur.who.skin === 'oval');
+    var P = perf(), soft = !!(cur && cur.who && softOf(cur.who));
     if (soft) { var px0 = PH() ? 16.5 : 19, ld0 = Math.round(px0 * 1.5); F = { px: px0, lead: ld0, sb: 0, rows: rows, room: rows * ld0 + 2 };
       el.style.setProperty('--nrb-s', px0 + 'px'); el.style.setProperty('--nrb-lh', ld0 + 'px'); el.style.setProperty('--nrb-sb', '0px'); el.style.setProperty(cur.mode === 'line' ? '--nrb-room1' : '--nrb-room', F.room + 'px'); return; }
     var want = PH() ? 15.5 : 19, per = want * P.dpr / 11, n = Math.max(1, Math.round(per));
@@ -130,13 +141,34 @@
     if (!cur) return; var intro = cur.mode !== 'line', B = cur.beats[bi], lastB = bi === cur.beats.length - 1, lastP = pi === pg.length - 1;
     parts.back.disabled = bi === 0 && pi === 0; parts.back.hidden = !intro && pg.length < 2;
     parts.skip.hidden = intro ? (lastB && lastP) : !cur.alt; parts.x.hidden = intro;
-    parts.pgn.textContent = cur.who.skin === 'oval' && intro ? (bi + 1) + ' of ' + cur.beats.length : pg.length > 1 ? (pi + 1) + '/' + pg.length : '';
+    parts.pgn.textContent = softOf(cur.who) && intro ? (bi + 1) + ' of ' + cur.beats.length : pg.length > 1 ? (pi + 1) + '/' + pg.length : '';
     el.classList.toggle('nrb-end', lastB && lastP);
     var end = lastB && lastP, lab = end ? (B.next || cur.endLabel || (intro ? 'Start' : 'Carry on')) : 'Continue';
     parts.nextL.textContent = lab; parts.nextS.textContent = end ? (intro ? 'Go' : 'OK') : 'Next'; parts.next.setAttribute('aria-label', end ? lab : 'Continue: the next line');
     if (intro) { var d = ''; for (var i = 0; i < cur.beats.length; i++) d += '<i class="' + (i < bi ? 'on' : i === bi ? 'now' : '') + '"></i>'; parts.dots.innerHTML = d; parts.dots.style.setProperty('--nrb-dw', Math.max(4, Math.min(12, Math.floor(220 / cur.beats.length) - 3)) + 'px'); } else parts.dots.innerHTML = '';
-    parts.meta.innerHTML = cur.meta ? cur.meta(B, bi) : '';
+    var ev = cur.time ? timeSync() : null;
+    parts.meta.innerHTML = cur.meta ? cur.meta(B, bi, ev) : '';
   }
+  /* ---------- the timeline: one bar under the caption; an event unlocks when the telling first reaches its beat, and an unlocked one is a way back ---------- */
+  function evOf(i) { var T = cur.time, e = 0; for (var k = 0; k < T.length; k++) if (T[k].at <= i) e = k; return e; }
+  function timeBuild() {
+    var T = cur.time, h = '<i class="nrb-tt"><i class="nrb-tf"></i></i>';
+    T.forEach(function (e, k) { h += '<button type="button" class="nrb-ev lock" data-k="' + k + '" style="left:' + (k / (T.length - 1) * 100).toFixed(2) + '%" disabled><i></i><span>' + esc(e.y) + '</span></button>'; });
+    parts.time.innerHTML = h; parts.time.hidden = false;
+  }
+  function timeSync() {
+    var T = cur.time, e = evOf(bi), fresh = e > cur.tmax; if (fresh) cur.tmax = e;
+    var a = T[e].at, z = e < T.length - 1 ? T[e + 1].at : cur.beats.length, fr = Math.min(1, (bi - a + (pg.length ? pi / pg.length : 0)) / Math.max(1, z - a));
+    parts.time.style.setProperty('--nrb-tp', Math.min(100, (e + fr) / (T.length - 1) * 100).toFixed(2) + '%');
+    var tight = parts.time.clientWidth / (T.length - 1) < 43;
+    Array.prototype.forEach.call(parts.time.querySelectorAll('.nrb-ev'), function (b, k) {
+      var open = k <= cur.tmax, wide = function (x) { return T[x] && T[x].y.length > 5; }, hid = tight && k !== e && (wide(k) || (wide(e) && Math.abs(k - e) === 1));   /* where the dates stand close, a long one shows only while it is now, and its neighbours step back for it */
+      b.className = 'nrb-ev ' + (k === e ? 'now' : open ? 'done' : 'lock') + (hid ? ' hid' : '') + (fresh && k === e && !rm() ? ' pop' : ''); b.disabled = !open;
+      b.title = open ? T[k].y + ' · ' + T[k].t : ''; b.setAttribute('aria-label', open ? T[k].y + ': ' + T[k].t + (k === e ? ' (now)' : '. Go back here') : 'Not reached yet'); if (k === e) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+    });
+    return T[e];
+  }
+  function go(i) { if (!cur) return; var L = window.LINE; if (L && L.typing && L.typing()) L.finish(); el.classList.remove('nrb-talk'); i = Math.max(0, Math.min(cur.beats.length - 1, i)); if (i === bi) return; enterBeat(i, i < bi ? 0 : 1, i < bi); }
   function showPage(whole, dir) {
     var P = pg[pi], L = window.LINE; if (!P || !cur) return; clearCues(); var my = ++tok;
     var w = whole || rm() || !L;
@@ -146,13 +178,15 @@
     X.emit('narrator', { id: cur.id, act: 'page', beat: bi, page: pi, mode: cur.mode });
     if (!L) { parts.line.className = 'nrb-line whole'; parts.line.textContent = P.s; parts.sr.textContent = P.s; fireAll(); return; }
     L.mount({ line: parts.line, inner: parts.inner, wrap: parts.wrap, sr: parts.sr, caret: parts.car, scan: parts.scan });
-    var soft = cur.who.skin === 'oval';
-    if (cur.who.faces) { var fk = Math.max(0, Math.min(cur.who.faces.n - 1, P.src && P.src.face != null ? P.src.face : (cur.beats[bi].face || 0))); parts.face.style.backgroundPosition = (cur.who.faces.n > 1 ? fk / (cur.who.faces.n - 1) * 100 : 0) + '% 0'; }
-    var S = L.show(P.s, { id: my, cps: (soft ? 48 : 40) * (cur.speed || 1), breath: soft ? 0 : .12, whole: w, fade: w && !rm(), sb: !soft, flare: !soft, fig: L.figs(P.s) });
+    var soft = softOf(cur.who);
+    if (cur.who.faces) { var fk = Math.max(0, Math.min(cur.who.faces.n - 1, P.src && P.src.face != null ? P.src.face : (cur.beats[bi].face || 0))); var fp = (cur.who.faces.n > 1 ? fk / (cur.who.faces.n - 1) * 100 : 0) + '% 0'; parts.face.style.backgroundPosition = fp; el.style.setProperty('--nrb-fp', fp); }
+    var lens = skinOf(cur.who) === 'lens', plain = soft && !lens;   /* the lens keeps the story's way of typing (its pace, its breaths, the flare on each letter) in the dashboard's own face */
+    var S = L.show(P.s, { id: my, cps: (plain ? 48 : 40) * (cur.speed || 1), breath: plain ? 0 : .12, whole: w, fade: w && !rm(), sb: !soft, flare: !plain, fig: L.figs(P.s) });
+    el.classList.toggle('nrb-talk', !w);
     parts.line.classList.add('nrb-line'); L.snap();
     if (w) { fireAll(); return; }
     P.cue.forEach(function (c) { var ms = L.until(c[0]); cueT.push(setTimeout(function () { if (my === tok) fire(c[1]); }, ms)); });
-    L.onDone = function (id) { if (id === my && my === tok) fireAll(); };
+    L.onDone = function (id) { if (id === my && my === tok) { fireAll(); el.classList.remove('nrb-talk'); } };
   }
   function enterBeat(i, dir, whole) {
     bi = i; var B = cur.beats[bi]; fired = [];
@@ -164,7 +198,7 @@
   }
   function next() {
     if (!cur) return; var L = window.LINE;
-    if (L && L.typing && L.typing()) { L.finish(); fireAll(); return; }   /* a press never skips: first the page whole */
+    if (L && L.typing && L.typing()) { L.finish(); fireAll(); el.classList.remove('nrb-talk'); return; }   /* a press never skips: first the page whole */
     fireAll();
     if (pi < pg.length - 1) { for (var k = 0; k <= pi; k++) { /* cues of pages read stay fired */ } pi++; showPage(false, 1); return; }
     if (bi < cur.beats.length - 1) { enterBeat(bi + 1, 1); return; }
@@ -180,7 +214,7 @@
 
   /* ---------- where the box stands ---------- */
   function place() {
-    if (!el || !cur) return; var p = cur.place ? cur.place(PH()) : null, s = el.style;
+    if (!el || !cur) return; var p = cur.place ? cur.place(PH(), cur.mode) : null, s = el.style;
     ['--nrb-x', '--nrb-tx', '--nrb-b', '--nrb-w'].forEach(function (k) { s.removeProperty(k); });
     if (PH()) { if (p && p.b != null) s.setProperty('--nrb-b', p.b + 'px'); }
     else if (p) { if (p.x != null) { s.setProperty('--nrb-x', p.x + 'px'); s.setProperty('--nrb-tx', '0'); } if (p.b != null) s.setProperty('--nrb-b', p.b + 'px'); if (p.w != null) s.setProperty('--nrb-w', p.w + 'px'); }
@@ -192,10 +226,12 @@
     if (!el) build();
     if (cur) drop('replace');
     var my = ++seq;
-    cur = { id: o.id, mode: mode, who: o.who, beats: o.beats, meta: o.meta, onBeat: o.onBeat, onCue: o.onCue, onPage: o.onPage, onEnd: o.onEnd, place: o.place, endLabel: o.endLabel, speed: o.speed, alt: o.alt || null, rows: o.rows || (mode === 'line' ? 0 : (PH() ? (window.innerHeight >= 780 ? 6 : 5) : (o.who.skin === 'oval' ? 3 : 4))), back: document.activeElement && document.activeElement !== document.body ? document.activeElement : null, keep: !!o.keepFocus };
+    cur = { id: o.id, mode: mode, who: o.who, time: mode === 'intro' && o.time && o.time.length > 1 && skinOf(o.who) === 'lens' ? o.time : null, tmax: -1, beats: o.beats, meta: o.meta, onBeat: o.onBeat, onCue: o.onCue, onPage: o.onPage, onEnd: o.onEnd, place: o.place, endLabel: o.endLabel, speed: o.speed, alt: o.alt || null, rows: o.rows || (mode === 'line' ? 0 : (PH() ? (window.innerHeight >= 780 ? 6 : 5) : (softOf(o.who) ? 3 : 4))), back: document.activeElement && document.activeElement !== document.body ? document.activeElement : null, keep: !!o.keepFocus };
     el.dataset.mode = mode; el.dataset.tab = o.id; who(o.who);
     parts.skip.textContent = mode === 'line' ? (o.alt ? o.alt.label : '') : PH() ? 'Skip' : (o.skip || 'Skip the introduction');
+    if (mode !== 'line' && o.skipLabel) parts.skip.setAttribute('aria-label', o.skipLabel); else parts.skip.removeAttribute('aria-label'); parts.skip.title = mode !== 'line' && o.skipLabel ? o.skipLabel + ' (Esc)' : '';
     parts.line.textContent = ''; el.hidden = false; place();
+    if (cur.time) { el.dataset.time = '1'; timeBuild(); cur.tmax = evOf(Math.max(0, o.at || 0)) - 1; } else { delete el.dataset.time; parts.time.hidden = true; parts.time.innerHTML = ''; }
     return ready().then(function () {
       if (my !== seq || !cur) return false;
       if (mode === 'line') {   /* a line takes the rows it needs, three at most; longer lines turn the page */
@@ -209,7 +245,7 @@
   }
   function drop(why) {
     if (!cur) return; var c = cur; cur = null; clearCues(); ++tok; if (window.LINE) { window.LINE.onDone = null; window.LINE.clear(); }
-    el.classList.remove('in'); el.hidden = true;
+    el.classList.remove('in', 'nrb-talk'); el.hidden = true;
     X.emit('narrator', { id: c.id, act: why, mode: c.mode });
     return c;
   }
@@ -238,7 +274,7 @@
   function chip(o) {
     var c = chips[o.id]; if (!c) { c = chips[o.id] = document.createElement('button'); c.type = 'button'; c.className = 'nrb-chip'; c.id = 'isx-nrbchip-' + o.id; c.addEventListener('click', function () { if (c.__go) c.__go(); }); }
     c.dataset.who = o.who.id; c.__go = o.onPress; c.title = o.title || ''; c.setAttribute('aria-label', o.label.replace(/<[^>]+>/g, ''));
-    c.innerHTML = '<i' + (o.who.faces ? ' class="f" style="background-image:url(' + esc(o.who.faces.src) + ');background-size:' + (o.who.faces.n * 100) + '% 100%"' : '') + '>' + (o.who.faces ? '' : esc(o.who.mono || o.who.name.charAt(0))) + (o.who.img ? '<img alt="" decoding="async" src="' + esc(o.who.img) + '">' : '') + '</i><span>' + o.label + '</span>';
+    c.innerHTML = '<i' + (o.who.faces ? (o.who.faces.holo ? ' class="f h" style="--nrb-holo:url(' + esc(o.who.faces.src) + ');--nrb-fn:' + o.who.faces.n + '"' : ' class="f" style="background-image:url(' + esc(o.who.faces.src) + ');background-size:' + (o.who.faces.n * 100) + '% 100%"') : '') + '>' + (o.who.faces ? '' : esc(o.who.mono || o.who.name.charAt(0))) + (o.who.img ? '<img alt="" decoding="async" src="' + esc(o.who.img) + '">' : '') + '</i><span>' + o.label + '</span>';
     if (o.host && c.parentNode !== o.host) o.host.appendChild(c);
     c.hidden = false; requestAnimationFrame(function () { c.classList.add('in'); });
     return c;
@@ -248,8 +284,8 @@
   X.narrator = {
     open: function (o) { return start(o, 'intro'); },
     say: function (o) { return start({ id: o.id, who: o.who, beats: [{ pages: o.pages || [{ s: o.s }], next: o.next || 'Carry on' }], meta: o.meta, onEnd: o.onEnd, place: o.place, alt: o.alt, keepFocus: o.keepFocus !== false }, 'line'); },
-    close: function (why) { close(why || 'close'); }, next: next, back: back, skip: skip, chip: chip, chipOff: chipOff, ready: ready, relay: relay,
-    get on() { return cur ? cur.id : null; }, get mode() { return cur ? cur.mode : null; },
+    close: function (why) { close(why || 'close'); }, next: next, back: back, skip: skip, go: go, chip: chip, chipOff: chipOff, ready: ready, relay: relay,
+    skins: SK, get on() { return cur ? cur.id : null; }, get mode() { return cur ? cur.mode : null; },
     where: function () { return cur ? { id: cur.id, mode: cur.mode, beat: bi, beats: cur.beats.length, page: pi, pages: pg.length, typing: !!(window.LINE && window.LINE.typing && window.LINE.typing()), text: pg[pi] ? pg[pi].s : '', fired: (fired || []).slice(), room: F.room, px: F.px, rect: (function () { var r = el.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)]; })() } : null; },
     pagesOf: function (beat, rows) { if (!el) build(); var h = el.hidden; el.hidden = false; fit(rows || (PH() ? 5 : 4)); var r = paginate(beat, F.room).map(function (p) { return { s: p.s, cue: p.cue, h: tall(p.s) }; }); el.hidden = h; return { room: F.room, pages: r }; }
   };
