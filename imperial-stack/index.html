@@ -5238,7 +5238,29 @@ function polRows(iso, row, st) {
 let gSeen = true, gLostT = 0, gRebuilding = false;
 function globeView() { return view === 'map' || (view === 'arm' && armMode === 'rev'); }
 function globeLost() { try { const g = globe && globe.renderer().getContext(); return !!(g && g.isContextLost()); } catch (e) { return false; } }
-function globeWake() { if (!globe) return; if (globeView() && gSeen && !introEl && !document.hidden) { if (globeLost()) { rebuildGlobe(); return; } globe.resumeAnimation(); } else globe.pauseAnimation(); }
+/* LS-1 (A4, Elias, 12 Dec: “Flows cease randomly on the circuit view upon opening”). Two ways the globe could stay stopped, both closed here.
+   (1) The entry screen: closing it restarts the globe at once, but the screen itself stays in the page while it fades (0.6 to 1.9 s). Anything that
+       asked globeWake() in that time (the globe box coming into view, a view switch, the globe library arriving late on a slow line) saw “entry screen
+       up” and stopped the globe again, and nothing restarted it when the screen was finally gone. Now a closing entry screen no longer counts as up
+       (globeMay), and the screen's removal asks globeWake() once more.
+   (2) The library's own loop asks for its next picture only AFTER it has drawn this one, so a single error while drawing ends it for good, and its
+       resumeAnimation() then does nothing (it still holds the dead request's number). globeKick() stops and restarts it properly; the watch in
+       guardGlobe() calls it when the globe should be running and has drawn nothing, or its flows have not moved, for 2.5 s. The error is kept in
+       ISX.globeLog (the last eight, with the time) and written to the console, so the cause is known the next time it happens. */
+const GLOG = []; let gKicks = 0, gFrame = -1, gPhase = null, gStill = 0;
+function globeMay() { return globeView() && gSeen && !(introEl && !introBusy) && !document.hidden; }
+function globeNote(what, e) { const m = { t: Math.round(performance.now()), what, err: e ? String((e && (e.stack || e.message)) || e).slice(0, 400) : '' }; GLOG.push(m); if (GLOG.length > 8) GLOG.shift(); try { console.warn('[globe] ' + what, m.err); } catch (x) { /* no console */ } }
+window.addEventListener('error', e => { const f = String((e && e.filename) || ''); if (/globe\.gl|three/i.test(f) || /globe|three|uniform|WebGL/i.test(String(e && e.message))) globeNote('error', e.error || e.message); });
+function globeKick(why) { if (!globe) return; gKicks++; globeNote('restart: ' + why); try { globe.pauseAnimation(); } catch (e) { globeNote('pause failed', e); } try { globe.resumeAnimation(); } catch (e) { globeNote('resume failed', e); } }
+/* where the moving flows are in their run: the dash offset of the first flow that moves (null when none does, or motion is reduced) */
+function flowPhase() { try { const a = globe.arcsData(); for (let i = 0; i < a.length; i++) { const d = a[i]; if (!(d.time > 0)) continue; const o = d.__threeObjArc, m = o && (o.material || (o.children && o.children[0] && o.children[0].material)), u = m && m.uniforms && m.uniforms.dashTranslate; if (u) return u.value; } } catch (e) { /* not built yet */ } return null; }
+function globeWatch() {
+  if (!globe || gRebuilding) return; if (!globeMay()) { gFrame = -1; gPhase = null; gStill = 0; return; }
+  let fr = -1; try { fr = globe.renderer().info.render.frame; } catch (e) { return; } const ph = reduce ? null : flowPhase();
+  const drew = gFrame < 0 || fr !== gFrame, moved = gPhase == null || ph == null || ph !== gPhase; gFrame = fr; gPhase = ph;
+  if (drew && moved) { gStill = 0; return; }
+  if (++gStill >= 2) { gStill = 0; globeKick(drew ? 'the flows stood still' : 'no picture drawn'); } }
+function globeWake() { if (!globe) return; if (globeMay()) { if (globeLost()) { rebuildGlobe(); return; } globe.resumeAnimation(); } else globe.pauseAnimation(); }
 function rebuildGlobe() {
   if (gRebuilding) return; gRebuilding = true;
   try { if (globe) { globe.pauseAnimation(); if (typeof globe._destructor === 'function') globe._destructor(); } } catch (e) { /* the old context is gone anyway */ }
@@ -5258,6 +5280,7 @@ function guardGlobe() {
   watchGlobe();
   if ('IntersectionObserver' in window) new IntersectionObserver(es => { es.forEach(e => { gSeen = e.isIntersecting; }); globeWake(); }, { threshold: 0.02 }).observe(ROOT.querySelector('.globebox'));
   window.addEventListener('pageshow', () => globeWake());
+  setInterval(globeWatch, 1250);   /* LS-1 (A4): the globe draws and its flows move whenever it may */
   /* a cheap check every few seconds: a lost context, or a canvas left at the wrong size */
   setInterval(() => {
     if (!globe || document.hidden || !globeView() || introEl) return;
@@ -6559,7 +6582,7 @@ function introClose(enter) {
   const restore = () => { try { document.documentElement.style.overflow = introHtmlOv; } catch (e) { /* ignore */ } };
   if (wrap) wrap.inert = false;
   const cleanup = ms => setTimeout(() => {
-    el.remove(); if (introEl === el) introEl = null; introBusy = false;
+    el.remove(); if (introEl === el) introEl = null; introBusy = false; globeWake();   /* LS-1 (A4): see globeWake */
     if (introPrevFocus && introPrevFocus.focus && introPrevFocus !== document.body) { try { introPrevFocus.focus({ preventScroll: true }); } catch (e) { /* ignore */ } }
   }, reduce ? 0 : ms);
   if (anim) {
@@ -9607,7 +9630,7 @@ window.ISX = {
   get stackOpen() { return STACK_OPEN; },
   setFin(k) { if (k === finMode || !FINM.some(m => m[0] === k) || !fmOK(k)) return; finMode = k; if (view !== 'fin') { setView('fin'); return; } routeSync(); buildTabs(); renderFin(); narrate(); renderFinCard(); },
   flows: k => flowsFor(k).map(f => ({ from: f.from, to: f.to, k: f.k })), stepPov, get lhold() { return LHOLD.map(H => ({ n: H[0], t: H[1], l: H[2].slice() })); }, get levers() { return [...flev]; },
-  get globe() { return globe; }, get reduce() { return reduce; }, get intro() { return !!introEl; }, get zoom() { return zLevel; }, get booted() { return isxBooted; },
+  get globe() { return globe; }, get globeLog() { return GLOG.slice(); }, get globeKicks() { return gKicks; }, globeMay, flowPhase, get reduce() { return reduce; }, get intro() { return !!introEl; }, get zoom() { return zLevel; }, get booted() { return isxBooted; },
   data: { CTY, FIRMS, LL, FLAG, C, HOLD5 },
   setView, setStep, stepBy, select, stopPlay, renderGlobe, repaint, renarrate: () => { narr6(); legend6(); }, recard: renderCountryCard, routeSync, introOpen, tipsOpen: () => { stSet(TKEY.globe, null, true); gtOpen(true); },
   util: { esc, rgba, fmtBn, makeLabel, gcMid, NAME, svgIc, stGet, stSet, crisp, copyText, COARSE, PHONE },
