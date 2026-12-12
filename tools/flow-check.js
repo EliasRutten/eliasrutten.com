@@ -32,19 +32,21 @@ const sample = (p, ms = 1600) => p.evaluate(async ms => {
   return { frames: f1 - f0, flow: p0 == null || p1 == null ? null : +(p1 - p0).toFixed(4), moving: g.arcsData().filter(d => d.time > 0).length, tier: window.ISXP && ISXP.tier, kicks: ISX.globeKicks || 0, lost: g.renderer().getContext().isContextLost(), view: ISX.view };
 }, ms);
 const good = s => s.frames > 0 && !s.lost && (s.flow == null ? s.moving === 0 : s.flow !== 0);
-const tourOff = async (p, W) => { try { const sk = p.locator('.cq', { hasText: 'Skip' }).first(); await sk.waitFor({ state: 'visible', timeout: 9000 }); await (W < 641 ? sk.tap() : sk.click()); await sleep(800); } catch (e) { /* no tour */ } };
+const tourOff = async (p, W) => { try { const sk = p.locator('.cq', { hasText: 'Skip' }).first(); await sk.waitFor({ state: 'visible', timeout: 16000 }); await (W < 641 ? sk.tap() : sk.click()); await sleep(800); } catch (e) { /* no tour */ } };
 
+/* a tab's own entry screen (until LS-1's entrances replace them) is left by its Skip, pressed until it has gone; none up is fine */
+const enterOff = async (p, W) => { try { await p.locator('#isx-enter').waitFor({ state: 'visible', timeout: 4000 }); } catch (e) { return; } for (let i = 0; i < 5 && await p.locator('#isx-enter').isVisible().catch(() => false); i++) { await sleep(1300); try { const sk = p.locator('.en-skip').first(); await (W < 641 ? sk.tap({ timeout: 3000 }) : sk.click({ timeout: 3000 })); } catch (e) { /* not ready yet */ } await sleep(900); } };
 const TESTS = {
   /* a cold open, watched at 5, 30 and 120 s */
   cold: async (p, W, r) => { const t0 = Date.now(); r.at = {}; for (const s of AT) { await sleep(Math.max(0, s * 1000 - (Date.now() - t0))); const x = await sample(p); r.at[s] = x; if (!good(x)) r.ok = false; } },
   tab: async (p, W, r) => { await tourOff(p, W); const tab = async id => { if (W < 641) { await p.locator('#isx-ph-pickb').tap(); await sleep(500); await p.locator(`.pp-i[data-for="${id}"]`).tap(); } else await p.locator('#' + id).click(); await sleep(1800); };
-    await tab('isx-v-profit'); await tab('isx-v-map'); await sleep(3500); r.after = await sample(p); if (!good(r.after) || r.after.view !== 'map') r.ok = false; },
+    await tab('isx-v-profit'); await enterOff(p, W); await tab('isx-v-map'); await sleep(3500); r.after = await sample(p); if (!good(r.after) || r.after.view !== 'map') r.ok = false; },
   /* the page goes to the background and comes back (the browser's own signal, sent to the page) */
   hidden: async (p, W, r) => { await sleep(3000); const vis = v => p.evaluate(v => { Object.defineProperty(document, 'hidden', { get: () => v, configurable: true }); Object.defineProperty(document, 'visibilityState', { get: () => v ? 'hidden' : 'visible', configurable: true }); document.dispatchEvent(new Event('visibilitychange')); }, v);
     await vis(true); await sleep(2500); r.while = await sample(p, 1200); await vis(false); await sleep(3500); r.after = await sample(p); if (!good(r.after)) r.ok = false; },
   /* “About this map” opened and closed; while it fades, the globe is asked to wake (as the globe box coming into view, or a late library, does) */
   about: async (p, W, r) => { await tourOff(p, W); await sleep(1500);
-    const up = await p.evaluate(() => { const b = document.getElementById('about'); if (!b) return false; b.click(); return true; }); if (!up) { r.note = 'no About button'; return; } await sleep(1200);
+    const up = await p.evaluate(() => { const b = document.getElementById('isx-about'); if (!b) return false; b.click(); return true; }); if (!up) { r.note = 'no About button'; return; } await sleep(1200);
     await p.evaluate(() => { const b = document.querySelector('#isx-in-go') || document.querySelector('#isx-in-skip'); b.click(); setTimeout(() => window.dispatchEvent(new Event('pageshow')), 250); });
     await sleep(5500); r.after = await sample(p); if (!good(r.after)) r.ok = false; },
   /* one picture throws inside the library's loop: the loop dies. The watch must bring it back within a few seconds */
