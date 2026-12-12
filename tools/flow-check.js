@@ -38,7 +38,8 @@ const tourOff = async (p, W) => { try { const sk = p.locator('.cq', { hasText: '
 const enterOff = async (p, W) => { try { await p.locator('#isx-enter').waitFor({ state: 'visible', timeout: 4000 }); } catch (e) { return; } for (let i = 0; i < 5 && await p.locator('#isx-enter').isVisible().catch(() => false); i++) { await sleep(1300); try { const sk = p.locator('.en-skip').first(); await (W < 641 ? sk.tap({ timeout: 3000 }) : sk.click({ timeout: 3000 })); } catch (e) { /* not ready yet */ } await sleep(900); } };
 const TESTS = {
   /* a cold open, watched at 5, 30 and 120 s */
-  cold: async (p, W, r) => { const t0 = Date.now(); r.at = {}; for (const s of AT) { await sleep(Math.max(0, s * 1000 - (Date.now() - t0))); const x = await sample(p); r.at[s] = x; if (!good(x)) r.ok = false; } },
+  /* a flow that is listed but not yet built (its first seconds, in a slow browser) cannot be read: looked at once more 3 s later, and noted as late */
+  cold: async (p, W, r) => { const t0 = Date.now(); r.at = {}; for (const s of AT) { await sleep(Math.max(0, s * 1000 - (Date.now() - t0))); let x = await sample(p); if (x.flow == null && x.moving > 0 && x.frames > 0) { await sleep(3000); x = await sample(p); x.late = true; } r.at[s] = x; if (!good(x)) r.ok = false; } },
   tab: async (p, W, r) => { await tourOff(p, W); const tab = async id => { if (W < 641) { await p.locator('#isx-ph-pickb').tap(); await sleep(500); await p.locator(`.pp-i[data-for="${id}"]`).tap(); } else await p.locator('#' + id).click(); await sleep(1800); };
     await tab('isx-v-profit'); await enterOff(p, W); await tab('isx-v-map'); await sleep(3500); r.after = await sample(p); if (!good(r.after) || r.after.view !== 'map') r.ok = false; },
   /* the page goes to the background and comes back (the browser's own signal, sent to the page) */
