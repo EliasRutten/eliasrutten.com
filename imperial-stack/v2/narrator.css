@@ -152,11 +152,7 @@
 @media (prefers-reduced-motion: reduce) { #isx-root .nrb, #isx-root .nrb-chip, #isx-root .nrb-pane img { transition: none; } }
 
 /* the Circuit's chip: under the figures, at the right (a phone: under the header) */
-#isx-root #isx-frame > .nrb-chip { right: 28px; top: 142px; }
-#isx-root.wl-stage #isx-frame > .nrb-chip { display: none; }
-#isx-root:not(.v-map) #isx-frame > .nrb-chip { display: none; }
-@media (max-width: 760px) { #isx-root #isx-frame > .nrb-chip { right: auto; left: 10px; top: 58px; } }
-
+@media (max-width: 760px) { 
 /* ================= skin 'oval' · the caption (EN-1, after Elias's note of 12 Dec: the story's box, copied, clashed with the orrery) =================
    For a tab whose picture is the page. The narration blends with the picture instead of standing apart as a device: the orrery's own
    materials (dark glass, one gold hairline, Saira for the words, the label face for the small print), and its own geometry (the rim is an
@@ -207,12 +203,7 @@
   #isx-root .nrb[data-skin="oval"] .nrb-b:not(.plain) { background: none; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--nrv-ink3) 40%, transparent); }
 }
 
-/* shape 'card': the caption with the Circuit's corners and its blue hairline (a trial for the Circuit's polish, EN-1 §2.6) */
-#isx-root .nrb[data-shape="card"] { --nrv-edge: rgba(61, 142, 255, .3); --nrv-halo: 0 0 46px -18px rgba(61, 142, 255, .5), 0 22px 54px rgba(0, 0, 0, .5); }
-@media (min-width: 641px) { #isx-root .nrb[data-shape="card"]::before { border-radius: var(--o-r, 22px); } #isx-root .nrb[data-shape="card"] .nrb-pane { border-radius: 16px; margin-left: 16px; } }
 /* a narrator with a painted portrait (Max) in a caption: his picture fills the medallion */
-#isx-root .nrb[data-skin="oval"][data-who="max"] .nrb-pane { background: radial-gradient(120% 90% at 50% 100%, #0e2140, #070d16 70%); }
-#isx-root .nrb[data-skin="oval"][data-who="max"] .nrb-pane img { object-position: 50% 8%; }
 
 /* ================= shape 'lens' · the order's caption, second pass (EN-1, after Elias's notes of 12 Dec, evening) =================
    His notes: the space is right; the shape must curve all the way round, its top and bottom highest in the middle; he is a hologram, more
@@ -333,5 +324,3 @@
 #isx-root .nrb-chip i.f.h { background: var(--nrl-holo); -webkit-mask: var(--nrb-holo) 0 12% / calc(var(--nrb-fn, 4) * 100%) auto no-repeat; mask: var(--nrb-holo) 0 12% / calc(var(--nrb-fn, 4) * 100%) auto no-repeat; }
 @media (prefers-reduced-motion: reduce) { #isx-root .nrb .nrb-hg, #isx-root .nrb .nrb-hf, #isx-root .nrb .nrb-hf::after, #isx-root .nrb-ev.pop i, #isx-root .nrb-ev.pop::after, #isx-root .nrb-ev.pop span { animation: none !important; } }
 #isx-root.rm .nrb .nrb-hg, #isx-root.rm .nrb .nrb-hf, #isx-root.rm .nrb .nrb-hf::after { animation: none !important; }
-/* the lens tried on the Circuit (stills only: ISX.narrator.skins): that stage is full, so its glass is solid there */
-#isx-root .nrb[data-shape="lens"][data-tab="map"] { --nrl-a: #101a2a; --nrl-b: #070b13; }

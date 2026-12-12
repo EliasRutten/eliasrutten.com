@@ -1,12 +1,12 @@
-/* EN-1 (12 Dec 2026) · the entrances: the shared narrator's box, the Circuit's introduction (Max, four beats, the chip, a step's first
-   line) and the order's (Elias, 22 beats, on the tab's own stage). It replaces what tools/welcome-check.js checked of the tour and what
-   entry-check.js and the OR9/OR10 checks checked of the order's entry screen and prologue (both are gone: handoff
-   claude/handoffs/en-1-entrance-build-12-dec.md §2).
+/* EN-1 (12 Dec 2026) · the order's entrance: the shared narrator's box and the order's introduction (Elias, 22 beats, on the tab's own
+   stage; the lens, the hologram, the timeline that unlocks). It replaces what entry-check.js and the OR9/OR10 checks checked of the
+   order's entry screen and prologue (both are gone: handoff claude/handoffs/en-1-entrance-build-12-dec.md §2). The Circuit keeps its
+   tutorial (Elias, 12 Dec): tools/welcome-check.js covers it, as before.
    The `beats` rule (the story's, scripts/beats.js): EVERY BEAT CHANGES THE PICTURE, and every cue is named by words that stand in its page.
-   Also: a press never skips; Back gives the page before; no page is taller than the box's room; Skip and the end hand the tab over;
-   a returning reader lands on the working view; 'off' keeps everything away; reduced motion shows each page whole; the typing engine the
-   dashboard loads is byte for byte the story's.
-   Usage: node tools/entrance-check.js [baseUrl] [--only=circuit|order] [--sizes=1366x768,390x844]   (no baseUrl: it serves the repo itself)
+   Also: a press never skips; Back gives the page before; no page is taller than the box's room; the words stand inside the lens's rim;
+   no event of the timeline is open before its beat; Skip and the end hand the tab over; a returning reader lands on the working view;
+   'off' keeps everything away; reduced motion shows each page whole; the typing engine the dashboard loads is byte for byte the story's.
+   Usage: node tools/entrance-check.js [baseUrl] [--sizes=1366x768,390x844]   (no baseUrl: it serves the repo itself)
    Exits 1 on a failed check. Read the summary line and the FAIL lines only. */
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path'), http = require('http');
 const ROOT = path.join(__dirname, '..'), argv = process.argv.slice(2), arg = k => (argv.find(a => a.startsWith('--' + k + '=')) || '').split('=')[1];
@@ -53,39 +53,12 @@ const QUIET = { 'isx-simtour': 'off', 'isx-insights': 'off', 'isx-tips-globe': '
   ok('the dashboard’s typing engine is the story’s, byte for byte', fs.readFileSync(path.join(ROOT, 'imperial-stack/v2/line.js')).equals(fs.readFileSync(path.join(ROOT, 'imperial-stack/story/line.js'))));
   { const { c, p } = await page('#circuit', 1366, 768, { 'isx-intro': 'off' }); const D = await p.evaluate(() => JSON.parse(JSON.stringify(ISX.LINES)));
     const bad = [], long = [], untag = [];
-    for (const k of ['map', 'profit']) D[k].intro.forEach(B => B.pages.forEach(P => { (P.cue || []).forEach(q => { if (q[0] && P.s.indexOf(q[0]) < 0) bad.push([k, B.id, q[0]]); }); if (!/^(v|vf|n)$/.test(P.tag || '')) untag.push([k, B.id]); if (!(P.cue || []).length && !(P.on || []).length && B.pages.length === 1 && B.id !== 'globe') long.push([k, B.id]); }));
+    for (const k of ['profit']) D[k].intro.forEach(B => B.pages.forEach(P => { (P.cue || []).forEach(q => { if (q[0] && P.s.indexOf(q[0]) < 0) bad.push([k, B.id, q[0]]); }); if (!/^(v|vf|n)$/.test(P.tag || '')) untag.push([k, B.id]); if (!(P.cue || []).length && !(P.on || []).length && B.pages.length === 1 && B.id !== 'globe') long.push([k, B.id]); }));
     ok('every cue is named by words that stand in its page', !bad.length, bad); ok('every page says whose words it is (v, vf or n)', !untag.length, untag);
-    ok('the Circuit: 4 beats, a line for each of its steps', D.map.intro.length === 4 && await p.evaluate(() => ISX.steps.every(s => ISX.LINES.map.steps[s.key])), D.map.intro.length);
     ok('the order: 22 beats, a beat for each chapter’s chip', D.profit.intro.length === 22 && Object.values(D.profit.steps).every(id => D.profit.intro.some(B => B.id === id)), D.profit.intro.length);
-    ok('every line outside an introduction carries its “unprompted” flag', Object.values(D.map.steps).every(L => typeof L.unprompted === 'boolean'));
     await c.close(); }
 
   for (const [W, H] of sizes) { const ph = W < 641, tag = W + '×' + H;
-    if (only !== 'order') { console.log('1 · the Circuit, ' + tag);
-      { const { c, p } = await page('#circuit', W, H); const on = await boxOn(p, 'map', 'intro'); ok(tag + ' a first visit: Max’s introduction opens on the bare map', on && await p.evaluate(() => ISX.welcome.staged && !document.getElementById('isx-wltip')));
-        if (on) { const sig = () => { const v = id => { const e = document.querySelector(id); return e && e.getClientRects().length && getComputedStyle(e).opacity !== '0' && !e.inert ? 1 : 0; }; return [ISX.globe ? ISX.globe.arcsData().length : -1, v('#isx-legbox') + v('#isx-zoom'), v('#isx-resbar') + v('#isx-trays'), v('#isx-cmd'), v('#isx-tabs'), v('.hud-top .seg') + v('#isx-ph-pickb')].join('|'); };
-          const s0 = await p.evaluate(sig), R = await walk(p, sig), S = [s0].concat(R.sigs), same = S.map((x, i) => i && x === S[i - 1] ? i : 0).filter(Boolean);
-          ok(tag + ' every beat changes the picture', R.sigs.length === 4 && !same.length, { sigs: S, same });
-          ok(tag + ' no page is taller than its room or off the screen; each stands whole', !R.over.length, R.over.slice(0, 3)); ok(tag + ' a press never skips', R.skipped === 0, R.skipped); ok(tag + ' Back gives the page before, whole', R.backOk === true);
-          ok(tag + ' the step is still 00 while he talks (no step is counted)', await p.evaluate(() => ISX.step === 0));
-          await p.keyboard.press('ArrowRight'); await sleep(900);
-          ok(tag + ' “Start the loop”: step 01, the map whole, the key kept, the chip', await p.evaluate(() => ISX.step === 1 && !ISX.welcome.staged && localStorage.getItem('isx-intro') === 'toured' && !ISX.narrator.on && !!document.querySelector('#isx-nrbchip-map:not([hidden])')), await p.evaluate(() => [ISX.step, ISX.welcome.staged, localStorage.getItem('isx-intro'), ISX.narrator.on])); }
-        await c.close(); }
-      { const { c, p } = await page('#circuit', W, H); await boxOn(p, 'map', 'intro'); await p.keyboard.press('Escape'); await sleep(900);
-        ok(tag + ' Escape skips: the working view at step 00, nothing held back', await p.evaluate(() => ISX.step === 0 && !ISX.welcome.staged && !ISX.narrator.on && localStorage.getItem('isx-intro') === 'toured' && !document.querySelector('#isx-root [data-wli]'))); await c.close(); }
-      { const { c, p } = await page('#circuit', W, H, { 'isx-intro': 'toured' }); await sleep(2500);
-        ok(tag + ' a returning reader: the working view, no box, the chip', await p.evaluate(() => !ISX.narrator.on && !ISX.welcome.staged && !!document.querySelector('#isx-nrbchip-map:not([hidden])')));
-        await p.evaluate(() => ISX.setStep(2)); const l1 = await boxOn(p, 'map', 'line'); const w = l1 ? await W8(p) : null;
-        ok(tag + ' a step met for the first time: its line, once, with the step’s own figure', !!w && /\$730bn/.test(w.text) && !/\{fig/.test(w.text), w && w.text);
-        ok(tag + ' a line does not take the focus or the map’s keys', await p.evaluate(() => !document.getElementById('isx-nrb').contains(document.activeElement)));
-        await p.keyboard.press('Escape'); await sleep(300); await p.evaluate(() => ISX.setStep(0)); await sleep(1500); await p.evaluate(() => ISX.setStep(2)); await sleep(2200);
-        ok(tag + ' the second visit to the step: he stays quiet', await p.evaluate(() => !ISX.narrator.on));
-        await p.evaluate(() => document.getElementById('isx-nrbchip-map').click()); ok(tag + ' the chip pressed: the step’s line again', await boxOn(p, 'map', 'line')); await c.close(); }
-      { const { c, p } = await page('#circuit', W, H, { 'isx-intro': 'off' }); await sleep(2200); await p.evaluate(() => ISX.setStep(3)); await sleep(2000);
-        ok(tag + ' ‘off’ keeps the introduction, the chip and the lines away', await p.evaluate(() => !ISX.narrator.on && !document.querySelector('#isx-nrbchip-map:not([hidden])'))); await c.close(); }
-      if (!ph) { const { c, p } = await page('#circuit', W, H, {}, { rm: true }); const on = await boxOn(p, 'map', 'intro'); const w = on ? await W8(p) : null;
-        ok(tag + ' reduced motion: the page stands whole at once', !!w && !w.typing && await p.evaluate(() => document.querySelector('#isx-nrb .nrb-line').classList.contains('whole'))); await c.close(); } }
-
     if (only !== 'circuit') { console.log('2 · the order, ' + tag);
       { const { c, p } = await page('#profit', W, H); const on = await boxOn(p, 'profit', 'intro');
         ok(tag + ' a first visit: no entry screen; the introduction plays on the stage', on && await p.evaluate(() => !document.getElementById('isx-enter') && !!document.querySelector('.orr.stg.en') && !document.querySelector('.orr-skip')));

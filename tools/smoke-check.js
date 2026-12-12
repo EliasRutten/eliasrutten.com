@@ -124,7 +124,7 @@ const url = hash => base.replace(/#.*$/, '') + hash;
     const wl = await p.evaluate(() => document.getElementById('isx-root').classList.contains('wl-stage'));
     await p.mouse.click(Math.round(w / 2), Math.round(h / 2));   /* a press during the fly-in goes straight to the tour (SJ-17: no welcome card) */
     const w1 = await p.waitForFunction(() => ISX.tour && ISX.tour.on && !document.querySelector('#isx-wl'), null, { timeout: 30000 }).then(() => true).catch(() => false);
-    ok(`6 · ${tag}: a first visit to the bare page goes straight into the introduction`, wl && w1, { stage: wl, tour: w1 });
+    ok(`6 · ${tag}: a first visit to the bare page goes straight into the tour`, wl && w1, { stage: wl, tour: w1 });
     await close(p);
     p = await open('#profit', false, false);
     await p.waitForFunction(() => window.ISX && ISX.booted, null, { timeout: 60000 });

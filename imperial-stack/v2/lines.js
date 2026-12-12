@@ -2,54 +2,20 @@
    EVERY NARRATOR'S LINE, AS DATA. One entry a tab: who speaks, the introduction (its beats), and the lines said outside it, keyed by
    step or object, each with an “unprompted” flag (true: said once by itself the first time the reader meets that step; false: only when
    the chip is pressed). A tab moves from a quiet narrator to a fully narrated one by adding lines here, not code (Elias, 12 Dec).
+   The Circuit has no entry: Elias kept its tutorial (v2/welcome.js) and Max stays in the story (his word, 12 Dec, night).
    A beat is one picture: { id, t (its title on the plate), pages: [{ s, tag, on, cue }] } and whatever its tab's stage reads (the order's:
    y, lay, cam, on, scene). A page is what one press shows; s is the text; tag says whose words they are ('v' Elias's sentence, unchanged,
    dashes included; 'vf' his, one typo fixed; 'n' a draft for him to rewrite); on: what the picture gains as the page starts; cue:
    [the words that name it, what the picture gains], fired when the typing reaches those words.
-   {fig} in a Circuit line is that step's own figure (the card's, dated and sourced there), so no figure is typed twice.
    ALL COPY HERE IS A DRAFT unless tagged 'v' or 'vf'. Listed in full in claude/handoffs/en-1-report.md. */
 (function () {
   'use strict';
   var X = window.ISX; if (!X) return;
-  var MAX = { id: 'max', name: 'Max Moat', mono: 'M', img: '/imperial-stack/story/img/max-2.jpg' };
-  /* Elias tells the order in the dashboard's own hand, not the story's device (his word, 12 Dec): skin 'oval' is a caption in the orrery's
-     materials (v2/narrator.css). His four line portraits are one sheet: 0 at rest, 1 a raised brow, 2 reading (a quotation), 3 a knowing smile. */
+  /* Elias tells the order in the dashboard's own hand, not the story's device (his word, 12 Dec): shape 'lens' is a caption in the orrery's
+     materials with him as a hologram (v2/narrator.css). His four line portraits are one sheet: 0 at rest, 1 a raised brow, 2 reading (a quotation), 3 a knowing smile. */
   var ELIAS = { id: 'elias', name: 'Elias Rutten', mono: 'ER', skin: 'lens', faces: { src: '/imperial-stack/v2/narr/elias-holo.webp', n: 4, holo: true } };
 
   X.LINES = {
-    /* ================= THE CIRCUIT · Max Moat: four beats, then the chip; each step's line once, unprompted, on its first visit ================= */
-    map: {
-      who: MAX, n: '01', tab: 'The Circuit', chip: '<b>Max</b> · ask me', end: 'Start the loop',
-      intro: [
-        { id: 'globe', t: 'Introduction', pages: [
-          { s: 'My dashboard. Same loop as the story, no chaperone.', tag: 'n', cue: [['Same loop', 'same']] }] },
-        { id: 'rent', t: 'Where it starts', pages: [
-          { s: 'It starts where it always starts: the world pays rent to my platforms. {fig1} a year.', tag: 'n', cue: [['pays rent', 'rent']] },
-          { s: 'The globe is live. Drag it; click a country for its figures. Each colour is a flow, and the thicker the arc, the more money it carries.', tag: 'n', on: ['legend'] }] },
-        { id: 'loop', t: 'The whole loop', pages: [
-          { s: 'Then it goes round: orders, machines, chips, surpluses, and back into my shares.', tag: 'n', cue: [['it goes round', 'loop']] },
-          { s: 'Six figures across the top keep score. Every one has a date and a source. I insisted.', tag: 'n', cue: [['Six figures', 'figures']] }] },
-        { id: 'route', t: 'Your turn', next: 'Start the loop', pages: [
-          { s: 'This card tells the story; the bar under it is the route. Ten steps, five acts.', tag: 'n', cue: [['This card', 'card'], ['the bar under it', 'route']] },
-          { s: 'The tabs at the top show the same machine from its other sides. Start here: press Next and watch where the money goes. I will be in the corner.', tag: 'n', cue: [['The tabs', 'tabs']] }] }
-      ],
-      /* one line a step, keyed by the step's key (STEPS in the page); said once, unprompted, on the reader's first visit to the step */
-      steps: {
-        all: { s: 'The whole loop at once. Foreigners hold {fig} of American shares, mine among them; that is what the dollar leans on now. Press a step and I will walk you round.', unprompted: false },
-        rent: { s: 'Rent. The world pays my platforms {fig} a year for search, ads, cloud and card payments. I do not make things. I own the place where things happen.', unprompted: true },
-        capex: { s: 'Then we spend it: {fig} planned for 2026, by four of us. Most of it leaves the country as orders for my friends in Asia.', unprompted: true },
-        inputs: { s: 'The machines that make the chips come from a handful of allies. Even China bought {fig} of them in 2025. Awkward.', unprompted: true },
-        chips: { s: 'Chips travel before they reach me. {fig} of them went from Taiwan into China alone in 2025.', unprompted: true },
-        asm: { s: 'And here they land, as finished machines. From Taiwan alone America imported {fig} of computers and parts in 2025.', unprompted: true },
-        surplus: { s: 'My suppliers save what I pay them. America’s current account in 2025: {fig}. Their surpluses are the other side of that number.', unprompted: true },
-        recycle: { s: 'And the savings come home to my share price. {fig} of the American shares held abroad are booked in fund and custody centres. Nobody asks whose.', unprompted: true },
-        gap: { s: 'Foreign central banks’ Treasuries: {fig} in a year. So Washington found other buyers for its debt. It is good to have friends.', unprompted: true },
-        asset: { s: 'Liquidity lifts the market, and the market carries the shops. American households are worth {fig}. On paper. It is very good paper.', unprompted: true },
-        loop: { s: 'With valuations like these, money is cheap: four of us sold {fig} of bonds in 2026 by early July. Back to step two.', unprompted: true }
-      },
-      none: { s: 'Nothing to add here. The card says it better than I would, and it has the sources.' }
-    },
-
     /* ================= THE ORDER · Elias Rutten, in his own words: 22 beats (his essays' sentences; two new beats on Britain's decline) =================
        The stage reads: y (the year the beat starts in; 0: before the picture's data, a drawn scene), lay (the flow layer), cam, scene ('gb'
        the British order, drawn in sepia and marked as an illustration; 'cw' the two camps; '' the stage itself), on (what stands when the

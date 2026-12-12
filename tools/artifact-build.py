@@ -60,6 +60,13 @@ for m in re.findall(r'<script(?: defer)? src="/imperial-stack/(v2/[^"]+\.js)"></
     rep(tagtxt, pre + '<script>\n' + js + '</script>')
 assert not first, 'data files were not placed'
 
+# (EN-1 build) the narrators' portraits (named in v2/lines.js, fetched when a box first opens) as data URIs: the artifact has no files beside it
+def portrait(m):
+    f = m.group(1); mime = {'webp': 'image/webp', 'jpg': 'image/jpeg', 'png': 'image/png'}[f.rsplit('.', 1)[1]]
+    return 'data:' + mime + ';base64,' + base64.b64encode(open(os.path.join(site, *f.split('/')), 'rb').read()).decode()
+s, n_port = re.subn(r'/imperial-stack/((?:v2/narr|story/img)/[\w.-]+\.(?:webp|jpg|png))', portrait, s)
+assert n_port >= 2, 'narrator portraits not found'
+
 # 7. links to the site: the artifact is not on the site, so the header's link home (it would be a dead link there) goes,
 #    and the About box links to the site by its full address
 # (RD-3 build) the story lives on the site: its links open it there; the plain address's redirect to the story (SJ-10b) does not apply here
@@ -76,7 +83,7 @@ ART_BTN = ('<style>#isx-art-replay{position:fixed;left:10px;bottom:10px;z-index:
            '.wl-stage:not(.wl-in) #isx-art-replay{display:none}</style>'
            '<button id="isx-art-replay" type="button" aria-label="Show the first visit again: clear the saved tour and reload">\u21BB Show the first visit again</button>'
            '<script>document.getElementById("isx-art-replay").addEventListener("click",function(){'
-           'try{["isx-intro","isx-tour"].forEach(function(k){localStorage.removeItem(k)})}catch(e){}'
+           'try{["isx-intro","isx-tour","isx-enter-profit","isx-nl-map"].forEach(function(k){localStorage.removeItem(k)})}catch(e){}'
            'try{location.reload()}catch(e){location.href=location.href}});</script>\n')
 i = s.rfind('</html>'); assert i > 0, 'page end not found'
 s = s[:i] + ART_BTN + s[i:]
