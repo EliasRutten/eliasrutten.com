@@ -141,13 +141,13 @@
     const NCH = CH.length, byYear = y => { for (let i = 7; i >= 0; i--) if (y >= CH[i].y0) return i; return 0; };
     /* OR9: which flags stay once given, and the flags in force at a place in the story (chapter i, beat b, t seconds into it; the intro is chapter −1) */
     const STICKY = /^(us|al|alp|ru|r[0-4]|cn|rim|rimI|rimF|rn[0-4]|nm[0-4]|a\d{4}|curt|lane|lists)$/;   /* OR10: the allies and Russia, once the prologue has lit them, stay */
-    const beatsOf = i => i < 0 ? IN.b : CH[i].b;
+    const beatsOf = i => i < 0 ? IN.b : CH[i].b, BASE = ['us', 'al', 'alp', 'r0', 'r1', 'r2', 'r3', 'r4', 'ru', 'cn'];
     const flagsAt = (i, b, t) => {
       const F = [], add = (B, tt, sticky) => { (B.on || []).forEach(f => { if (!sticky || STICKY.test(f)) F.push(f); }); (B.at || []).forEach(a => { if (tt >= a[0]) a.slice(1).forEach(f => { if (!sticky || STICKY.test(f)) F.push(f); }); }); };
       const ONCE = /^(aln)$/;   /* OR10: flags of one beat only (the allies' names, while the sentence is about them) */
       const upTo = B => B.forEach((x, j) => { if (j < b) { const n = F.length; add(x, 1e9, false); for (let k = F.length - 1; k >= n; k--) if (ONCE.test(F[k])) F.splice(k, 1); } else if (j === b) add(x, t, false); });
       if (i < 0) { upTo(IN.b); return F; }
-      IN.b.forEach(x => add(x, 1e9, true)); for (let c = 0; c < i; c++) CH[c].b.forEach(x => add(x, 1e9, true));
+      BASE.forEach(f => F.push(f)); for (let c = 0; c < i; c++) CH[c].b.forEach(x => add(x, 1e9, true));   /* EN-1: what the prologue used to leave standing (the centre, its allies, the rings and their bodies, Russia, China) is the chapters' ground */
       upTo(CH[i].b); return F; };
     const words = s => s.split(/\s+/).filter(Boolean).length;
     const idx = () => st.step === 'pp' ? 8 : st.step === 'cl' ? 9 : byYear(Math.round(st.yf));

@@ -5,7 +5,7 @@
 #isx-root .orr.stg.en .orr-dock :is(.orr-nar, .orr-chs) { visibility: hidden; pointer-events: none; }
 #isx-root .orr.stg.en:not(.b-hand) .orr-dock .orr-pc { visibility: hidden; pointer-events: none; }
 #isx-root .orr.stg.en .orr-dock .orr-tr { visibility: hidden; pointer-events: none; }   /* the year is told at the upper left; the years are handed over when the telling ends */
-#isx-root .orr.stg.en.en-yr .orr-ct .orr-yr { visibility: visible; }
+#isx-root .orr.stg.en.en-yr:not(.port):not(.land) .orr-ct .orr-yr { visibility: visible; }
 #isx-root .orr.stg.en :is(.orr-skip, .orr-info, .orr-rc) { display: none; }
 #isx-root.orr-en-on :is(#isx-hint7, .hn7) { display: none !important; }
 #isx-root .orr.stg.en .orr-fn { left: 16px; right: auto; transform: none; bottom: auto; top: var(--enfn, calc(var(--hudtop, 70px) + 14px)); width: 250px; max-width: 250px; white-space: normal; text-align: left; padding: 0; }
@@ -59,32 +59,36 @@
 #isx-root .orr-svg .en-roy { stroke: #ffd27a; stroke-width: 1.5; stroke-dasharray: 3 5; } #isx-root .orr-svg .ent-roy { fill: #ffd27a; }
 #isx-root .orr-svg .en-life { stroke: #8fd3cf; stroke-width: 2.2; } #isx-root .orr-svg .ent-life { fill: #bfeae7; }
 /* ---------- the two panels in the left column: the worker counter, the three pillars ---------- */
-#isx-root .orr-svg .orr-enh > g { transition: opacity .5s cubic-bezier(.2, .8, .2, 1), transform .5s cubic-bezier(.2, .8, .2, 1); pointer-events: none; }
-#isx-root .orr-svg .orr-enh .enh-plate { fill: rgba(6, 11, 18, .78); stroke: rgba(173, 189, 201, .16); stroke-width: 1; }
-#isx-root .orr-svg .orr-enh :is(.enh-cnt, .enh-iph) .enh-plate { stroke: rgba(215, 139, 255, .42); }
-#isx-root .orr-svg .orr-enh .enh-gh .enh-plate { stroke: rgba(217, 167, 101, .5); }
-#isx-root .orr-svg .orr-enh .enh-gh .enh-hd { fill: #e6cfa5; }
-#isx-root .orr-svg .orr-enh .enh-lens { fill: rgba(217, 167, 101, .12); stroke: #d9a765; stroke-width: 1.6; }
-#isx-root .orr-svg .orr-enh .enh-sup { fill: #cfa871; } #isx-root .orr-svg .orr-enh .enh-lon { fill: #fff1d6; }
-#isx-root .orr-svg .orr-enh .enh-gh .enh-sm { fill: #c9b48f; letter-spacing: .06em; } #isx-root .orr-svg .orr-enh .enh-gh .enh-sm.enh-go { fill: #f0c477; }
-#isx-root .orr-svg .orr-enh text { font: 600 10.5px/1 var(--o-lab, "Chakra Petch", sans-serif); letter-spacing: .1em; fill: #cfd9e2; }
-#isx-root .orr-svg .orr-enh .enh-num { font: 400 22px/1 "Departure Mono", ui-monospace, monospace; letter-spacing: 0; fill: #f3e9ff; }
-#isx-root .orr-svg .orr-enh .enh-sm { font-size: 10.5px; font-weight: 500; letter-spacing: .04em; fill: #9fb0bf; }
-#isx-root .orr-svg .orr-enh .enh-hd { fill: #e9d7a6; letter-spacing: .12em; }
-#isx-root .orr-svg .orr-enh .enh-ill { font: italic 400 10.5px/1 var(--sans, "Saira", sans-serif); letter-spacing: 0; fill: #8b98a5; }
-#isx-root .orr-svg .orr-enh :is(.enh-roof, .enh-floor) { stroke: #e9c877; stroke-width: 3; stroke-linecap: round; fill: none; }
-#isx-root .orr-svg .orr-enh .enh-floor { stroke: #6f6247; stroke-width: 2; }
-#isx-root .orr-svg .orr-enh .enh-p { fill: #e9c877; transition: opacity .5s linear, x .7s cubic-bezier(.2, .8, .2, 1), y .7s cubic-bezier(.2, .8, .2, 1), width .7s cubic-bezier(.2, .8, .2, 1), height .7s cubic-bezier(.2, .8, .2, 1), fill .6s linear; }
-#isx-root .orr-svg .orr-enh .enh-lb { transition: opacity .5s linear, fill .5s linear; }
-#isx-root .orr-svg .orr-enh .enh-crack { stroke: #060b12; stroke-width: 2; transition: opacity .4s linear; }
-#isx-root.rm .orr-svg .orr-enh :is(g, .enh-p, .enh-lb, .enh-crack) { transition: none; }
-#isx-root .orr.stg.b-pilB .orr-svg .enh-p2 { fill: #ffe2a3; }
-#isx-root .orr.stg.b-pilX1 .orr-svg .enh-p1, #isx-root .orr.stg.b-pilX3 .orr-svg .enh-p3 { fill: #6c7785; }
-#isx-root .orr.stg.b-pilX1 .orr-svg .enh-t1, #isx-root .orr.stg.b-pilX3 .orr-svg .enh-t3 { fill: #8b98a5; }
-#isx-root .orr.stg.b-pilBr3 .orr-svg .enh-p3 { fill: #4b5560; } #isx-root .orr.stg.b-pilBr3 .orr-svg .enh-t3 { text-decoration: line-through; fill: #7a8794; }
-#isx-root .orr.stg.b-pilH .orr-svg .enh-p1 { fill: #f08a5d; } #isx-root .orr.stg.b-pilH .orr-svg .enh-t1 { fill: #ffc9b0; }
+#isx-root .orr-enhs .orr-enh > g { transition: opacity .5s cubic-bezier(.2, .8, .2, 1), transform .5s cubic-bezier(.2, .8, .2, 1); pointer-events: none; }
+#isx-root .orr-enhs .orr-enh .enh-plate { fill: rgba(6, 11, 18, .78); stroke: rgba(173, 189, 201, .16); stroke-width: 1; }
+#isx-root .orr-enhs .orr-enh :is(.enh-cnt, .enh-iph) .enh-plate { stroke: rgba(215, 139, 255, .42); }
+#isx-root .orr-enhs .orr-enh .enh-gh .enh-plate { stroke: rgba(217, 167, 101, .5); }
+#isx-root .orr-enhs .orr-enh .enh-gh .enh-hd { fill: #e6cfa5; }
+#isx-root .orr-enhs .orr-enh .enh-lens { fill: rgba(217, 167, 101, .12); stroke: #d9a765; stroke-width: 1.6; }
+#isx-root .orr-enhs .orr-enh .enh-sup { fill: #cfa871; } #isx-root .orr-enhs .orr-enh .enh-lon { fill: #fff1d6; }
+#isx-root .orr-enhs .orr-enh .enh-gh .enh-sm { fill: #c9b48f; letter-spacing: .06em; } #isx-root .orr-enhs .orr-enh .enh-gh .enh-sm.enh-go { fill: #f0c477; }
+#isx-root .orr-enhs .orr-enh text { font: 600 10.5px/1 var(--o-lab, "Chakra Petch", sans-serif); letter-spacing: .1em; fill: #cfd9e2; }
+#isx-root .orr-enhs .orr-enh .enh-yr { font: 600 24px/1 var(--o-hd, "Saira Condensed", sans-serif); letter-spacing: .02em; fill: #fff; transition: opacity .4s linear; }
+#isx-root .orr-enhs .orr-enh .enh-nt { font: italic 400 10.5px/1 var(--sans, "Saira", sans-serif); letter-spacing: 0; fill: #b9c8d4; transition: opacity .4s linear; }
+#isx-root .orr-enhs .orr-enh .enh-num { font: 400 22px/1 "Departure Mono", ui-monospace, monospace; letter-spacing: 0; fill: #f3e9ff; }
+#isx-root .orr-enhs .orr-enh .enh-sm { font-size: 10.5px; font-weight: 500; letter-spacing: .04em; fill: #9fb0bf; }
+#isx-root .orr-enhs .orr-enh .enh-hd { fill: #e9d7a6; letter-spacing: .12em; }
+#isx-root .orr-enhs .orr-enh .enh-ill { font: italic 400 10.5px/1 var(--sans, "Saira", sans-serif); letter-spacing: 0; fill: #8b98a5; }
+#isx-root .orr-enhs .orr-enh :is(.enh-roof, .enh-floor) { stroke: #e9c877; stroke-width: 3; stroke-linecap: round; fill: none; }
+#isx-root .orr-enhs .orr-enh .enh-floor { stroke: #6f6247; stroke-width: 2; }
+#isx-root .orr-enhs .orr-enh .enh-p { fill: #e9c877; transition: opacity .5s linear, x .7s cubic-bezier(.2, .8, .2, 1), y .7s cubic-bezier(.2, .8, .2, 1), width .7s cubic-bezier(.2, .8, .2, 1), height .7s cubic-bezier(.2, .8, .2, 1), fill .6s linear; }
+#isx-root .orr-enhs .orr-enh .enh-lb { transition: opacity .5s linear, fill .5s linear; }
+#isx-root .orr-enhs .orr-enh .enh-crack { stroke: #060b12; stroke-width: 2; transition: opacity .4s linear; }
+#isx-root.rm .orr-enhs .orr-enh :is(g, .enh-p, .enh-lb, .enh-crack) { transition: none; }
+#isx-root .orr.stg.b-pilB .enh-p2 { fill: #ffe2a3; }
+#isx-root .orr.stg.b-pilX1 .enh-p1, #isx-root .orr.stg.b-pilX3 .enh-p3 { fill: #6c7785; }
+#isx-root .orr.stg.b-pilX1 .enh-t1, #isx-root .orr.stg.b-pilX3 .enh-t3 { fill: #8b98a5; }
+#isx-root .orr.stg.b-pilBr3 .enh-p3 { fill: #4b5560; } #isx-root .orr.stg.b-pilBr3 .enh-t3 { text-decoration: line-through; fill: #7a8794; }
+#isx-root .orr.stg.b-pilH .enh-p1 { fill: #f08a5d; } #isx-root .orr.stg.b-pilH .enh-t1 { fill: #ffc9b0; }
 
 /* the chip, at the right under the row of buttons */
 #isx-root .orr-stage > .nrb-chip { right: 16px; top: calc(var(--top, 0px) + 62px); }
 #isx-root .orr.stg.en .orr-stage > .nrb-chip { display: none; }
 @media (max-width: 640px) { #isx-root .orr-stage > .nrb-chip { right: 8px; top: calc(var(--top, 0px) + 92px); } }
+
+#isx-root .orr.stg .orr-stage > svg.orr-enhs { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; z-index: 2; }

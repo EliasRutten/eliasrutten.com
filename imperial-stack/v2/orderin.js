@@ -50,7 +50,8 @@
       ENF.forEach(function (f) { wrap.classList.toggle('b-' + f, s.F.indexOf(f) >= 0); });
       T.set(new Set(s.F), hk, s.lay);
       var yr = C.counters && C.counters.querySelector('.orr-yr'), sr = stage.getBoundingClientRect(), r = yr ? yr.getBoundingClientRect() : null;
-      if (r && r.width) { HP = [Math.round(r.left - sr.left), Math.round(r.bottom - sr.top) + 12]; stage.style.setProperty('--enfn', (HP[1] - 4) + 'px'); }
+      if (T.compact) { HP = [10, Math.round(L.cy + L.ry[4] * (L.ph ? 2.5 : 1.3) + 44)]; }
+      else if (r && r.width) { HP = [Math.round(r.left - sr.left), Math.round(r.bottom - sr.top) + 12]; stage.style.setProperty('--enfn', (HP[1] - 4) + 'px'); }
       year(s.y, jump); T.camTo(s.cam, jump || reduce() ? 0 : 1100, s.y);
       C.render(st.yf);
       if (s.F.indexOf('hand') >= 0) lit(true);
@@ -58,7 +59,10 @@
     function lit(on) { clearTimeout(litT); if (C.play) C.play.classList.toggle('nrb-lit', !!on); if (on) litT = setTimeout(function () { lit(false); }, 6000); }
 
     /* ---------- the telling ---------- */
-    function place(ph) { var r = stage.getBoundingClientRect(), b = Math.max(ph ? 8 : 12, Math.round(window.innerHeight - r.bottom) + (ph ? 8 : 12)); return ph ? { b: b } : { b: b, x: Math.round(r.left + r.width / 2 - Math.min(1000, r.width - 40) / 2), w: Math.round(Math.min(1000, r.width - 40)) }; }
+    /* the caption stands on the picture's own axis, under it, clear of the left column: the eye goes down from the picture to the words */
+    function place(ph) { var r = stage.getBoundingClientRect(), b = Math.max(ph ? 8 : 14, Math.round(window.innerHeight - r.bottom) + (ph ? 8 : 18)); if (ph) return { b: b };
+      var PB = C.pbox(), w = Math.round(Math.max(560, Math.min(900, PB.wp - 60, r.width - 60))), cx = r.left + PB.ox + PB.wp / 2;
+      return { b: b, x: Math.round(Math.max(r.left + 20, Math.min(r.right - 20 - w, cx - w / 2))), w: w }; }
     function meta(b, i) { return '<b>' + D.n + ' of 05</b> · ' + X.util.esc(D.tab) + ' · ' + X.util.esc(b.t); }
     function start(k) {
       if (!X.narrator) return false;
@@ -112,7 +116,9 @@
     /* ---------- the drawings ---------- */
     var NS = 'en-', gE = el('g', { class: 'orr-en', 'aria-hidden': 'true' }), gH = el('g', { class: 'orr-enh', 'aria-hidden': 'true' }), made = false, P = {}, TX = {}, H = {}, HP = [16, 200];
     var PW = T.compact ? 236 : 262, PX = [PW * .2, PW * .5, PW * .8];
-    gV.appendChild(gE); T.svg.appendChild(gH);
+    /* the panels have a layer of their own over the stage: the picture's svg is masked at its box's edges while the camera has moved in */
+    var hs = el('svg', { class: 'orr-enhs', 'aria-hidden': 'true', focusable: 'false' }); hs.appendChild(gH); stage.appendChild(hs);
+    gV.appendChild(gE);
     var pre = function (cls, p) { return cls.split(' ').map(function (c) { return p + c; }).join(' '); };
     var mk = function (id, tag, cls, a) { var n = el(tag, Object.assign({ class: pre(cls, NS) }, a || {})); gE.appendChild(n); P[id] = n; return n; };
     var tx = function (id, cls, t, anchor) { var n = el('text', { class: 'orr-ent ' + pre(cls, 'ent-'), 'text-anchor': anchor || 'middle' }, t); gT.appendChild(n); TX[id] = n; return n; };
@@ -151,6 +157,7 @@
       var hx = function (par, tag, cls, a, t) { var n = el(tag, Object.assign({ class: pre(cls, 'enh-') }, a || {}), t); par.appendChild(n); return n; };
       H.cnt = hx(gH, 'g', 'cnt'); hx(H.cnt, 'rect', 'plate', { x: 0, y: 0, width: PW, height: 78, rx: 14 });
       hx(H.cnt, 'text', 'num', { x: 14, y: 31 }, '1.46bn → 2.93bn'); hx(H.cnt, 'text', 'sm', { x: 14, y: 50 }, 'WORKERS IN THE WORLD ECONOMY, BEFORE AND AFTER'); hx(H.cnt, 'text', 'sm', { x: 14, y: 64 }, 'CHINA, INDIA AND THE SOVIET BLOC JOINED · FREEMAN, 2006');
+      H.yr = hx(gH, 'text', 'yr', { x: 2, y: -8 }, ''); H.nt = hx(gH, 'text', 'nt', { x: 2, y: 10 }, '');
       H.gh = hx(gH, 'g', 'gh'); hx(H.gh, 'rect', 'plate', { x: 0, y: 0, width: PW, height: 92, rx: 14 }); hx(H.gh, 'text', 'hd', { x: 14, y: 22 }, 'BRITAIN’S MACHINE, A CENTURY EARLIER');
       hx(H.gh, 'path', 'lens', { d: 'M52 58Q' + (PW / 2) + ' 34 ' + (PW - 62) + ' 58Q' + (PW / 2) + ' 82 52 58Z' }); hx(H.gh, 'circle', 'sup', { cx: 46, cy: 58, r: 5 }); hx(H.gh, 'circle', 'lon', { cx: PW - 54, cy: 58, r: 9 });
       hx(H.gh, 'text', 'sm', { x: PW / 2, y: 43, 'text-anchor': 'middle' }, 'goods in →'); hx(H.gh, 'text', 'sm go', { x: PW / 2, y: 82, 'text-anchor': 'middle' }, '← loans out'); hx(H.gh, 'text', 'sm', { x: 14, y: 82 }, 'suppliers'); hx(H.gh, 'text', 'sm', { x: PW - 14, y: 82, 'text-anchor': 'end' }, 'London');
@@ -161,7 +168,7 @@
       hx(H.pil, 'path', 'roof', { d: 'M18 38H' + (PW - 18) }); hx(H.pil, 'path', 'floor', { d: 'M18 104H' + (PW - 18) });
       [1, 2, 3].forEach(function (i) { var x = PX[i - 1]; H['p' + i] = hx(H.pil, 'rect', 'p p' + i, { rx: 3 }); H['c' + i] = hx(H.pil, 'path', 'crack c' + i, { fill: 'none' });
         H['t' + i] = hx(H.pil, 'text', 'lb t' + i, { x: x, y: 118, 'text-anchor': 'middle' }); [['POWER', ''], ['DOLLAR AND', 'MARKET'], ['SOCIAL', 'CONTRACT']][i - 1].forEach(function (w, j) { if (w) H['t' + i].appendChild(el('tspan', { x: x, dy: j ? 12 : 0 }, w)); }); });
-      gE.querySelectorAll('*').forEach(function (n) { n.classList.add('en-x'); n.style.opacity = '0'; }); Object.keys(TX).forEach(function (k) { TX[k].style.opacity = '0'; }); [H.cnt, H.pil, H.gh, H.iph].forEach(function (n) { n.style.opacity = '0'; });
+      gE.querySelectorAll('*').forEach(function (n) { n.classList.add('en-x'); n.style.opacity = '0'; }); Object.keys(TX).forEach(function (k) { TX[k].style.opacity = '0'; }); [H.cnt, H.pil, H.gh, H.iph, H.yr, H.nt].forEach(function (n) { n.style.opacity = '0'; });
     }
     var has = function (f) { return st.fl.has(f); };
     /* what is on the picture: each drawing by the scene it belongs to and the flag that brings it (a number is its strength) */
@@ -175,6 +182,9 @@
       T2.cw44T = T2.cwUsT = cw('cw44'); V.cwGl = V.cwCo = cw('cwPole') && !gone; T2.cwName = T2.cwSub = cw('cwPole') && !gone; V.cwCn = V.cwVn = T2.cwCnT = T2.cwVnT = cw('cwBloc'); V.cwRu = V.cwKz = T2.cwRuT = T2.cwKzT = T2.cwDate = cw('cwGone');
       V.convR = V.convC = T2.convT = has('conv'); V.royP = T2.royT = has('roy'); V.lifeP = T2.lifeT = has('life'); T2.capT = has('cap'); T2.xiT = has('xi');
       var so = function (n, on) { var o = on ? '1' : '0'; if (n.style.opacity !== o) n.style.opacity = o; };
+      var dataB = wrap.classList.contains('en-yr'), nn = T.compact ? note().replace(/^\* /, '').replace(/\. The picture.*$/, '.').replace(/: the British order is drawn, not measured\./, ': drawn, not measured.').replace(/: the two camps are drawn in\./, ': drawn in.') : '';
+      so(H.yr, T.compact && dataB); if (T.compact && dataB) { var yt = String(Math.round(st.yf)); if (H.yr.textContent !== yt) H.yr.textContent = yt; }
+      so(H.nt, !!nn && !has('pil') && !has('count')); if (H.nt.textContent !== nn) H.nt.textContent = nn;
       so(H.cnt, has('count')); so(H.pil, has('pil')); so(H.gh, has('ghost')); so(H.iph, has('iph')); [1, 2, 3].forEach(function (i) { so(H['p' + i], has('pil' + i)); so(H['t' + i], has('pil' + i)); });
       so(H.c1, has('pilX1') && !has('pilH')); so(H.c2, false); so(H.c3, has('pilX3'));
       Object.keys(P).forEach(function (k) { var o = String(+V[k] || 0); if (P[k].style.opacity !== o) P[k].style.opacity = o; });
@@ -187,7 +197,7 @@
       if (!made) make(); gE.style.display = ''; gH.style.display = '';
       vis(wrap.dataset.scene || '');
       var sc = wrap.dataset.scene || '', cx = L.cx, cy = L.cy, PB = C.pbox(), set = function (id, a) { var n = P[id]; Object.keys(a).forEach(function (k) { n.setAttribute(k, typeof a[k] === 'number' ? a[k].toFixed(1) : a[k]); }); };
-      var ph = !!L.ph, rxA = L.rx[4] * .9, ryA = L.ry[4] * .9, rxB = L.rx[4] * 1.42, ryB = L.ry[4] * 1.42;   /* the drawn order has the stage to itself: as wide as the rim will be */
+      var ph = !!L.ph, rxA = L.rx[4] * .9, ryA = L.ry[4] * .9, rxB = Math.min(L.rx[4] * 1.42, C.pbox().wp / 2 - 46), ryB = L.ry[4] * 1.42;   /* the drawn order has the stage to itself: as wide as the rim will be */
       if (sc === 'gb') {
         var pos = {}, pt = function (deg, ring) { var t = deg * Math.PI / 180; return [cx + (ring ? rxB : rxA) * Math.cos(t), cy + (ring ? ryB : ryA) * Math.sin(t)]; };
         set('gbRingA', { cx: cx, cy: cy, rx: rxA, ry: ryA }); set('gbRingB', { cx: cx, cy: cy, rx: rxB, ry: ryB });
@@ -218,12 +228,12 @@
       var us = isoB('USA'), cn = isoB('CHN'), ru = isoB('RUS'), Uc = g.Uc || [cx, cy], Cp = cn && cn.p ? cn.p : (g.Cc || [cx + L.rx[4], cy]);
       if (has('conv')) { [['convR', ru], ['convC', cn]].forEach(function (x) { var q = x[1]; if (!q || !q.p) { P[x[0]].setAttribute('d', ''); return; } var c = cut(q.p, Uc, 10, L.rx[1] * .9); set(x[0], { d: 'M' + c[0][0].toFixed(1) + ' ' + c[0][1].toFixed(1) + 'L' + c[1][0].toFixed(1) + ' ' + c[1][1].toFixed(1) }); });
         at('convT', Uc[0], cy - L.ry[4] - 12 / Vw.k); }
-      if (has('roy') && cn && cn.p) { var r1 = cut(cn.p, Uc, (cn.r || 8) + 5, 26); set('royP', { d: bow(r1[0], r1[1], -34) }); var rm = [(r1[0][0] + r1[1][0]) / 2, (r1[0][1] + r1[1][1]) / 2 - 30]; at('royT', rm[0], rm[1]); }
-      if (has('life') && ru && ru.p && cn && cn.p) { var l1 = cut(ru.p, cn.p, (ru.r || 6) + 4, (cn.r || 8) + 6); set('lifeP', { d: bow(l1[0], l1[1], 10) }); at('lifeT', (l1[0][0] + l1[1][0]) / 2, (l1[0][1] + l1[1][1]) / 2 - 12 / Vw.k); }
-      if (has('cap')) atS('capT', Sx(Uc[0]), Sy(Uc[1]) - 44);
+      if (has('roy') && cn && cn.p) { var r1 = cut(cn.p, Uc, (cn.r || 8) + 5, 26); set('royP', { d: bow(r1[0], r1[1], -34) }); var rm = [(r1[0][0] + r1[1][0]) / 2, (r1[0][1] + r1[1][1]) / 2]; atS('royT', Sx(rm[0]), Sy(rm[1]) + 17 * Vw.k + 22); }
+      if (has('life') && ru && ru.p && cn && cn.p) { var l1 = cut(ru.p, cn.p, (ru.r || 6) + 4, (cn.r || 8) + 6); set('lifeP', { d: bow(l1[0], l1[1], 10) }); var far = Math.hypot(l1[1][0] - l1[0][0], l1[1][1] - l1[0][1]) * Vw.k > 110; TX.lifeT.style.opacity = far ? '1' : '0'; at('lifeT', l1[0][0] + (l1[1][0] - l1[0][0]) * .4, l1[0][1] + (l1[1][1] - l1[0][1]) * .4 + 16 / Vw.k); }
+      if (has('cap')) { TX.capT.setAttribute('text-anchor', 'end'); atS('capT', Sx(Uc[0]) - 8, Sy(Uc[1]) - 50); }
       if (has('xi') && ru && ru.p) atS('xiT', clamp(Sx(ru.p[0]), PB.ox + 130, PB.ox + PB.wp - 130), Sy(ru.p[1]) - 22);
       /* the panels: under the year, in the left column */
-      gH.setAttribute('transform', 'translate(' + HP[0] + ' ' + HP[1] + ')'); var nt = note() && !has('pil') && !has('count') ? 46 : 0; H.pil.setAttribute('transform', 'translate(0 ' + (has('count') ? 90 : 0) + ')'); H.gh.setAttribute('transform', 'translate(0 ' + nt + ')'); H.iph.setAttribute('transform', 'translate(0 ' + nt + ')');
+      gH.setAttribute('transform', 'translate(' + HP[0] + ' ' + HP[1] + ')'); var nt = T.compact ? 20 : note() && !has('pil') && !has('count') ? 46 : 0; H.pil.setAttribute('transform', 'translate(0 ' + ((has('count') ? 90 : 0) + (T.compact ? 6 : 0)) + ')'); H.cnt.setAttribute('transform', 'translate(0 ' + (T.compact ? 6 : 0) + ')'); H.gh.setAttribute('transform', 'translate(0 ' + nt + ')'); H.iph.setAttribute('transform', 'translate(0 ' + nt + ')');
       if (has('pil')) { var hB = has('pilB');
         [1, 2, 3].forEach(function (i) { var mid2 = i === 2, wd = hB ? (mid2 ? 40 : 13) : 26, hh = hB ? (mid2 ? 62 : 46) : 56, br = i === 3 && has('pilBr3'), x = PX[i - 1], n = H['p' + i];
           n.setAttribute('x', (x - wd / 2).toFixed(1)); n.setAttribute('width', wd); n.setAttribute('y', (104 - hh + (br ? hh * .5 : 0)).toFixed(1)); n.setAttribute('height', (br ? hh * .5 : hh).toFixed(1));

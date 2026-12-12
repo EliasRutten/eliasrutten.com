@@ -12,7 +12,9 @@
   'use strict';
   var X = window.ISX; if (!X) return;
   var MAX = { id: 'max', name: 'Max Moat', mono: 'M', img: '/imperial-stack/story/img/max-2.jpg' };
-  var ELIAS = { id: 'elias', name: 'Elias Rutten', mono: 'ER', img: '/imperial-stack/v2/narr/elias.webp' };
+  /* Elias tells the order in the dashboard's own hand, not the story's device (his word, 12 Dec): skin 'oval' is a caption in the orrery's
+     materials (v2/narrator.css). His four line portraits are one sheet: 0 at rest, 1 a raised brow, 2 reading (a quotation), 3 a knowing smile. */
+  var ELIAS = { id: 'elias', name: 'Elias Rutten', mono: 'ER', skin: 'oval', faces: { src: '/imperial-stack/v2/narr/elias-lines.webp', n: 4 } };
 
   X.LINES = {
     /* ================= THE CIRCUIT · Max Moat: four beats, then the chip; each step's line once, unprompted, on its first visit ================= */
@@ -78,7 +80,7 @@
           { s: 'The Western liberal world order carried within its victory of 1991 the formula for its own dissolution.', tag: 'v', cue: [['its victory of 1991', 'cwGone']] }] },
         { id: 'history', t: 'The end of history', y: 0, scene: 'cw', on: ['us', 'al', 'alp', 'cwPole', 'cwBloc', 'cwGone'], cam: 'al', pages: [
           { s: 'The moment the bipolar struggle between the Soviets and the Americans transformed into a de facto American unipolarity, a “neocolonial hubris”, in Abraham Newman’s phrase, took hold in the West.', tag: 'v', cue: [['American unipolarity', 'aln']] },
-          { s: 'The end of history was declared.', tag: 'v' }] },
+          { s: 'The end of history was declared.', face: 1, tag: 'v' }] },
         { id: 'market', t: 'One great democratic market', y: 1995, lay: 'earn', scene: '', on: ['us', 'al', 'alp'], cam: 'all', pages: [
           { s: 'According to the political scientist Francis Fukuyama, the overwhelming superiority of capitalism would turn the globe into one great democratic market.', tag: 'v', cue: [['would turn the globe', 'r0', 'r1'], ['one great democratic market', 'r2', 'r3', 'r4']] },
           { s: 'In Europe a comparable vision was shared, illustrated by the German Wandel durch Handel — the belief that trade with countries such as Russia and China would democratise them.', tag: 'v', cue: [['Russia and China', 'ru', 'ruN', 'cn', 'conv']] }] },
@@ -88,14 +90,14 @@
           { s: 'At the bottom: assembly, where margins are thin and countries compete on cheap labour. At the top: design, brands, patents and finance, where the real money is made.', tag: 'v', cue: [['At the bottom', 'rn2', 'hl2', 'nm2'], ['At the top', 'rn0', 'rn1', 'hl0', 'nm1']] }] },
         { id: 'again', t: 'Britain’s machine again', y: 1998, lay: 'earn', scene: '', on: ['full', 'rn0', 'rn1', 'rn2'], cam: 'sys', pages: [
           { s: 'Capital flows were to be open, and trade were to be free, so that factories could move to the cheapest places while profits stayed at home.', tag: 'vf', cue: [['factories could move', 'arrow'], ['profits stayed at home', 'fx']] },
-          { s: 'It was Britain’s machine again, at a scale Britain never reached: not goods against loans between an empire and its suppliers, but production itself, taken apart and spread across the whole world.', tag: 'n', on: ['arrow', 'fx'], cue: [['Britain’s machine again', 'ghost'], ['production itself', 'rn3', 'nm3']] }] },
+          { s: 'It was Britain’s machine again, at a scale Britain never reached: not goods against loans between an empire and its suppliers, but production itself, taken apart and spread across the whole world.', face: 1, tag: 'n', on: ['arrow', 'fx'], cue: [['Britain’s machine again', 'ghost'], ['production itself', 'rn3', 'nm3']] }] },
         { id: 'billion', t: 'Three billion', y: 2001, lay: 'earn', scene: '', on: ['full', 'names'], cam: 'cn', pages: [
           { s: 'The scale of transformation was enormous. Around three billion “cheap” labourers were integrated into the global workforce.', tag: 'v', cue: [['three billion', 'count', 'Y:2007']] },
           { s: 'The world market would henceforth be governed by an empire of global value chains, in which short-term shareholder logic became sovereign in the West.', tag: 'v', on: ['count'], cue: [['global value chains', 'fx']] }] },
         { id: 'trips', t: 'Patents everywhere', y: 2007, lay: 'earn', scene: '', on: ['full', 'names'], cam: 'all', pages: [
           { s: 'To facilitate this expansion, American planners doubled down on services and intellectual property, with the dollar as the world’s reserve currency.', tag: 'v', cue: [['services and intellectual property', 'hl0']] },
           { s: 'A treaty called TRIPS protected patents and copyrights everywhere, so whoever owned the technology kept collecting fees for it, wherever it was used.', tag: 'v', cue: [['kept collecting fees', 'roy']] },
-          { s: 'Take the iPhone: it is assembled in China, but most of the profit goes to Apple in California.', tag: 'v', on: ['roy'], cue: [['assembled in China', 'iph']] }] },
+          { s: 'Take the iPhone: it is assembled in China, but most of the profit goes to Apple in California.', face: 1, tag: 'v', on: ['roy'], cue: [['assembled in China', 'iph']] }] },
         { id: 'recycle', t: 'The recycling', y: 2007, lay: 'earn', scene: '', on: ['full', 'names'], cam: 'all', pages: [
           { s: 'Factories relocated to Asia; profits stayed in New York and Silicon Valley. Export-oriented economies became dependent on the American consumer market.', tag: 'v', cue: [['profits stayed', 'fx'], ['dependent on the American consumer market', 'L:clear', 'fx']] },
           { s: 'They sold goods to America, parked the proceeds in US Treasury bonds, and in doing so financed the next round of American consumption.', tag: 'v', on: ['L:clear', 'fx'], cue: [['sold goods to America', 'def'], ['parked the proceeds', 'L:paper', 'tic', 'Y:2012']] }] },
@@ -108,7 +110,7 @@
         { id: 'second', t: 'The second pillar', y: 2012, lay: 'earn', scene: '', on: ['full', 'names', 'pil', 'pil1', 'pil2', 'pil3'], cam: 'all', pages: [
           { s: 'The logic of the second pillar gradually consumed the other two.', tag: 'v', cue: [['consumed the other two', 'pilB']] },
           { s: 'The industrial base that underwrote American power was offshored in pursuit of “cheaper” production; the prosperity that underwrote popular consent was captured by shareholders rather than shared with workers.', tag: 'v', on: ['pilB'], cue: [['was offshored', 'pilX1'], ['captured by shareholders', 'pilX3']] },
-          { s: 'What remained was the financial market — which had devoured the order it was meant to serve.', tag: 'v', on: ['pilB', 'pilX1', 'pilX3'], cue: [['the financial market', 'fx']] }] },
+          { s: 'What remained was the financial market — which had devoured the order it was meant to serve.', face: 1, tag: 'v', on: ['pilB', 'pilX1', 'pilX3'], cue: [['the financial market', 'fx']] }] },
         /* --- Act III · the cracks --- */
         { id: 'china', t: 'China', y: 2012, lay: 'earn', scene: '', on: ['full', 'names', 'pil', 'pil1', 'pil2', 'pil3', 'pilB', 'pilX1', 'pilX3'], cam: 'cn', pages: [
           { s: 'China used that position — made possible in part by large-scale European investment — to build an increasingly autonomous economic base, supported by its grip on industrial supply chains and by closer ties with commodity exporters such as Russia.', tag: 'v',
@@ -118,15 +120,15 @@
           { s: 'That pent-up resentment sought an outlet: in Washington it stormed the Capitol, in Brussels it fed the populists who hollowed out European cooperation from within.', tag: 'v', on: ['pilBr3'], cue: [['sought an outlet', 'Y:2021'], ['stormed the Capitol', 'cap']] }] },
         { id: 'moscow', t: 'Moscow smells blood', y: 2021, lay: 'earn', scene: '', on: ['full', 'names', 'pilAll', 'pilBr3', 'a2016'], cam: 'cnru', pages: [
           { s: 'With the West at war with itself over the spoils of its own order, Moscow smelled blood.', tag: 'v', cue: [['Moscow smelled blood', 'ruN', 'Y:2023']] },
-          { s: 'China — with its newfound technological base and booming industrial economy — offered the economic lifeline, and Xi Jinping knew it: “There are changes happening that we haven’t seen in 100 years,” he said to Putin in 2023. “And it is we who are driving these changes together.”', tag: 'v', on: ['ruN'],
+          { s: 'China — with its newfound technological base and booming industrial economy — offered the economic lifeline, and Xi Jinping knew it: “There are changes happening that we haven’t seen in 100 years,” he said to Putin in 2023. “And it is we who are driving these changes together.”', face: 2, tag: 'v', on: ['ruN'],
             cue: [['the economic lifeline', 'life'], ['he said to Putin in 2023', 'xi']] }] },
         { id: 'crisis', t: 'Crisis as a tool', y: 2023, lay: 'earn', scene: '', on: ['full', 'names', 'pilAll', 'pilBr3', 'a2016', 'life'], cam: 'all', pages: [
           { s: 'The stability the order had provided made predictable capital accumulation possible — but once political preferences started diverging, predictability was no longer in the interest of the United States.', tag: 'v', cue: [['political preferences started diverging', 'Y:2025']] },
-          { s: 'And when stability is no longer in the interest of the stabiliser, crisis becomes its preferred tool to maintain dominance.', tag: 'v', cue: [['crisis becomes its preferred tool', 'curt', 'lane', 'pilH', 'fence2']] }] },
+          { s: 'And when stability is no longer in the interest of the stabiliser, crisis becomes its preferred tool to maintain dominance.', face: 1, tag: 'v', cue: [['crisis becomes its preferred tool', 'curt', 'lane', 'pilH', 'fence2']] }] },
         { id: 'interregnum', t: 'The interregnum', y: 2026, lay: 'earn', scene: '', on: ['full', 'names', 'pilAll', 'pilBr3', 'pilH', 'a2016', 'a2026', 'curt', 'lane'], cam: 'all', next: 'Play the years', pages: [
-          { s: '“The crisis consists precisely in the fact that the old is dying and the new cannot yet be born; in this interregnum a great variety of morbid symptoms appear.”', tag: 'v', cue: [['morbid symptoms', 'lists']] },
+          { s: '“The crisis consists precisely in the fact that the old is dying and the new cannot yet be born; in this interregnum a great variety of morbid symptoms appear.”', face: 2, tag: 'v', cue: [['morbid symptoms', 'lists']] },
           { s: 'Like in Gramsci’s time, we are currently not in a “new world order” as many like to wishfully think, we are in an interregnum.', tag: 'v', on: ['lists'], cue: [['we are in an interregnum', 'fx']] },
-          { s: 'From here the years are yours: press play, or drag them.', tag: 'n', on: ['lists', 'fx'], cue: [['press play', 'hand']] }] }
+          { s: 'From here the years are yours: press play, or drag them.', face: 3, tag: 'n', on: ['lists', 'fx'], cue: [['press play', 'hand']] }] }
       ],
       /* the chip: the introduction's beat that belongs to the chapter the reader is in (the stage's chapters, by id) */
       steps: { wto: 'pyramid', why: 'again', joins: 'billion', paper: 'recycle', own: 'china', squeeze: 'west', poles: 'crisis', now: 'interregnum', pp: 'manager', cl: 'recycle' },

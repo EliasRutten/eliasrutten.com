@@ -23,8 +23,6 @@
   --nrb-fig: var(--fig, var(--ink)); --nrb-btn: none; --nrb-btn-edge: var(--rule2, var(--rule));
   --nrb-go: var(--onacc); --nrb-go-edge: var(--acc); --nrb-go-bg: var(--acc);
 }
-#isx-root .nrb[data-who="elias"] { --nrb-hue: #cf96f2; --nrb-hue-hi: #e4bcff; --nrb-on-hue: #1b0d26; }
-#isx-root[data-look="editorial"] .nrb[data-who="elias"] { --nrb-hue: var(--acc); --nrb-hue-hi: var(--acc); --nrb-on-hue: var(--onacc); }
 
 /* ---------- the box ---------- */
 #isx-root .nrb { position: fixed; z-index: 70; left: var(--nrb-x, 50%); bottom: var(--nrb-b, 22px); width: var(--nrb-w, min(1000px, calc(100vw - 56px))); transform: translateX(var(--nrb-tx, -50%));
@@ -114,6 +112,7 @@
 #isx-root .nrb[data-mode="line"] .nrb-says { min-height: var(--nrb-room1, 64px); }
 #isx-root .nrb[data-mode="line"] .nrb-next { min-width: 0; height: 30px; padding: 0 10px 0 16px; }
 #isx-root .nrb[data-mode="line"] .nrb-next b { font-size: 13.5px; }
+#isx-root .nrb[data-mode="line"] .nrb-keys { display: none; }
 
 /* ---------- the chip: the narrator, folded away ---------- */
 #isx-root .nrb-chip { all: unset; position: absolute; z-index: 9; display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 13px 0 4px; border-radius: 999px; cursor: pointer; white-space: nowrap;
@@ -126,8 +125,6 @@
 #isx-root .nrb-chip i img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 16%; }
 #isx-root .nrb-chip b { font-weight: 600; color: var(--nrb-ink); }
 #isx-root .nrb-chip:hover { color: var(--nrb-ink); }
-#isx-root .nrb-chip[data-who="elias"] { --nrb-hue: #cf96f2; --nrb-hue-hi: #e4bcff; --nrb-on-hue: #1b0d26; }
-#isx-root[data-look="editorial"] .nrb-chip[data-who="elias"] { --nrb-hue: var(--acc); --nrb-hue-hi: var(--acc); --nrb-on-hue: var(--onacc); }
 /* the control an introduction hands over to, lit for a moment */
 #isx-root .nrb-lit { box-shadow: 0 0 0 2px var(--nrb-hue-hi, #ffdc93), 0 0 26px 2px color-mix(in srgb, var(--nrb-hue-hi, #ffdc93) 55%, transparent) !important; border-radius: 999px; }
 
@@ -158,4 +155,54 @@
 #isx-root #isx-frame > .nrb-chip { right: 28px; top: 142px; }
 #isx-root.wl-stage #isx-frame > .nrb-chip { display: none; }
 #isx-root:not(.v-map) #isx-frame > .nrb-chip { display: none; }
-@media (max-width: 760px) { #isx-root #isx-frame > .nrb-chip { right: 10px; top: 58px; } }
+@media (max-width: 760px) { #isx-root #isx-frame > .nrb-chip { right: auto; left: 10px; top: 58px; } }
+
+/* ================= skin 'oval' · the caption (EN-1, after Elias's note of 12 Dec: the story's box, copied, clashed with the orrery) =================
+   For a tab whose picture is the page. The narration blends with the picture instead of standing apart as a device: the orrery's own
+   materials (dark glass, one gold hairline, Saira for the words, the label face for the small print), and its own geometry (the rim is an
+   ellipse; so is the caption). Hierarchy: the picture first, the words second, the controls last and smallest, outside the oval.
+   The narrator is a small paper medallion at the oval's left end; the one way on is the round gold key at its right end.
+   --nrv- names are this skin's colours; Editorial sets them from its palette. A phone keeps the sheet, in the same materials. */
+#isx-root { --nrv-bg: linear-gradient(rgba(11, 17, 27, .88), rgba(6, 10, 17, .92)); --nrv-edge: rgba(236, 208, 143, .26); --nrv-halo: 0 0 70px -26px rgba(236, 208, 143, .4), 0 22px 54px rgba(0, 0, 0, .5);
+  --nrv-ink: #eef3f7; --nrv-ink2: #b2c1cd; --nrv-ink3: #8597a6; --nrv-acc: #ecd08f; --nrv-paper: #f0e4cb; }
+#isx-root[data-look="editorial"] { --nrv-bg: color-mix(in srgb, var(--bg) 93%, var(--ink)); --nrv-edge: var(--rule2, var(--rule)); --nrv-halo: 0 16px 40px rgba(0, 0, 0, .26); --nrv-ink: var(--ink); --nrv-ink2: var(--ink2); --nrv-ink3: var(--ink3); --nrv-acc: var(--acc); }
+#isx-root .nrb[data-skin="oval"] { --nrb-ink: var(--nrv-ink); --nrb-ink2: var(--nrv-ink2); --nrb-ink3: var(--nrv-ink3); --nrb-fig: var(--nrv-acc); --nrb-hue: var(--nrv-acc); --nrb-hue-hi: var(--nrv-acc); --nrb-glow: transparent; --nrb-flare: var(--nrv-ink);
+  --nrb-go: var(--nrv-acc); --nrb-go-edge: var(--nrv-acc); --nrb-go-bg: radial-gradient(120% 120% at 50% 110%, color-mix(in srgb, var(--nrv-acc) 34%, transparent), transparent 72%); --nrb-btn: none; --nrb-btn-edge: transparent; }
+#isx-root[data-look="editorial"] .nrb[data-skin="oval"] { --nrb-go: var(--onacc); --nrb-go-bg: var(--acc); }
+#isx-root .nrb[data-skin="oval"] .nrb-line { font: 400 var(--nrb-s, 19px)/var(--nrb-lh, 28px) var(--o-txt, "Saira", system-ui, sans-serif); letter-spacing: 0; text-shadow: none; font-kerning: normal; text-wrap: pretty; }
+#isx-root .nrb[data-skin="oval"] .nrb-line::after { content: none; }
+#isx-root .nrb[data-skin="oval"] .nrb-car, #isx-root .nrb[data-skin="oval"] .nrb-scan { display: none; }
+#isx-root .nrb[data-skin="oval"] .nrb-name { height: auto; padding: 0; background: none; box-shadow: none; color: var(--nrv-acc); font: 600 10.5px/1 var(--o-lab, "Chakra Petch", sans-serif); letter-spacing: .16em; }
+#isx-root .nrb[data-skin="oval"] .nrb-rail { height: 14px; gap: 9px; }
+#isx-root .nrb[data-skin="oval"] .nrb-meta b { color: var(--nrv-ink3); font-weight: 500; }
+#isx-root .nrb[data-skin="oval"] .nrb-dots { display: none; }
+#isx-root .nrb[data-skin="oval"] .nrb-pane { background: var(--nrv-paper); box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--nrv-acc) 70%, transparent), 0 0 30px -6px color-mix(in srgb, var(--nrv-acc) 60%, transparent); }
+#isx-root .nrb[data-skin="oval"] .nrb-pane b { display: none; }
+#isx-root .nrb-face { position: absolute; inset: 0; background-repeat: no-repeat; background-position: 0 0; }
+#isx-root .nrb-face[hidden] { display: none; }
+#isx-root .nrb-chip i.f { background-repeat: no-repeat; background-position: 0 0; background-color: var(--nrv-paper); }
+@media (min-width: 641px) {
+  #isx-root .nrb[data-skin="oval"] { grid-template-columns: 108px minmax(0, 1fr) auto; grid-template-rows: auto auto; gap: 6px 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; align-items: center; }
+  #isx-root .nrb[data-skin="oval"]::before { content: ""; grid-area: 1 / 1 / 2 / 4; align-self: stretch; border-radius: 999px; background: var(--nrv-bg); border: 1px solid var(--nrv-edge); box-shadow: var(--nrv-halo); }
+  #isx-root .nrb[data-skin="oval"] .nrb-pane { grid-area: 1 / 1; width: 84px; height: 84px; min-height: 0; margin: 0 0 0 14px; border-radius: 50%; align-self: center; z-index: 1; }
+  #isx-root .nrb[data-skin="oval"] .nrb-main { grid-area: 1 / 2; z-index: 1; background: none; box-shadow: none; border-radius: 0; padding: 17px 20px 17px 6px; gap: 8px; }
+  #isx-root .nrb[data-skin="oval"] .nrb-bar { display: contents; }
+  #isx-root .nrb[data-skin="oval"] .nrb-next { grid-area: 1 / 3; z-index: 1; width: 56px; min-width: 0; height: 56px; padding: 0; margin: 0 22px 0 4px; border-radius: 50%; justify-content: center; gap: 8px; }
+  #isx-root .nrb[data-skin="oval"] .nrb-next :is(small, b) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  #isx-root .nrb[data-skin="oval"].nrb-end .nrb-next, #isx-root .nrb[data-skin="oval"][data-mode="line"] .nrb-next { width: auto; padding: 0 16px 0 22px; border-radius: 999px; height: 46px; }
+  #isx-root .nrb[data-skin="oval"].nrb-end .nrb-next b, #isx-root .nrb[data-skin="oval"][data-mode="line"] .nrb-next b { position: static; width: auto; height: auto; clip-path: none; font-size: 14.5px; }
+  #isx-root .nrb[data-skin="oval"] .nrb-back { grid-area: 2 / 1 / 3 / 3; justify-self: start; margin-left: 40px; }
+  #isx-root .nrb[data-skin="oval"] .nrb-pg { grid-area: 2 / 1 / 3 / 4; justify-self: center; }
+  #isx-root .nrb[data-skin="oval"] .nrb-skip { grid-area: 2 / 2 / 3 / 4; justify-self: end; margin-right: 40px; }
+  #isx-root .nrb[data-skin="oval"] :is(.nrb-keys, .nrb-sp) { display: none; }
+  #isx-root .nrb[data-skin="oval"] .nrb-b { height: 26px; padding: 0 8px; background: none; box-shadow: none; color: var(--nrv-ink3); font-size: 10.5px; }
+  #isx-root .nrb[data-skin="oval"] .nrb-b:not(:disabled):hover { color: var(--nrv-ink); }
+  #isx-root .nrb[data-skin="oval"][data-mode="line"] .nrb-pane { width: 64px; height: 64px; min-height: 0; }
+}
+@media (max-width: 640px) {
+  #isx-root .nrb[data-skin="oval"] { background: var(--nrv-bg); border-color: var(--nrv-edge); box-shadow: var(--nrv-halo); }
+  #isx-root .nrb[data-skin="oval"] .nrb-main { background: none; box-shadow: none; padding: 8px 8px 4px; }
+  #isx-root .nrb[data-skin="oval"] .nrb-pane { width: 34px; height: 34px; left: 16px; top: 14px; }
+  #isx-root .nrb[data-skin="oval"] .nrb-rail { padding-left: 42px; height: 30px; }
+  #isx-root .nrb[data-skin="oval"] .nrb-b:not(.plain) { background: none; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--nrv-ink3) 40%, transparent); }
+}

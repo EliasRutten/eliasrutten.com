@@ -173,7 +173,7 @@
 
   /* ---------- the deep link's offer ---------- */
   function offer() {
-    if (ban || key() || U.stGet('isx-tips-sim') === 'off') return;
+    if (ban || key() || U.stGet('isx-tips-sim') === 'off' || X.view !== 'map') return;   /* EN-1: on the Circuit only; the other tabs have introductions of their own */
     ban = document.createElement('div'); ban.className = 'wl-ban'; ban.id = 'isx-wlban'; ban.setAttribute('role', 'region'); ban.setAttribute('aria-label', 'New here?');
     ban.innerHTML = '<span>New here?</span><button type="button" class="wl-bgo" data-wb="go">Play the introduction</button><button type="button" class="wl-bx" data-wb="x" aria-label="Hide this offer">×</button>';
     frame.appendChild(ban); placeBan();
@@ -192,7 +192,8 @@
   root.addEventListener('click', function (e) { var b = e.target.closest('[data-wl-tour]'); if (!b) return; e.preventDefault(); start(false); });
   window.addEventListener('resize', function () { placeBan(); });
   X.on('view', function (v) {
-    if (v === 'map') { if (state !== 'tour' && state !== 'bare') showChip(); return; }
+    if (v === 'map') { if (state !== 'tour' && state !== 'bare') showChip(); if (mode === 'banner') setTimeout(offer, 600); return; }
+    if (ban) dropBan();
     clearTimeout(lineT);
     if (N && N.on === 'map') { if (state === 'tour') { N.close('skip'); } else N.close('close'); }
     if (state === 'tour') { state = 'done'; at = -1; glOn = false; glm = null; }
