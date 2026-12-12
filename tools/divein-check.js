@@ -118,16 +118,17 @@ const PATHS = {
 };
 
 (async () => {
-  const b = await chromium.launch({ args: ARGS }); const all = []; let fails = 0;
+  const all = []; let fails = 0;
   for (const w of only) for (const name of [...Object.keys(STORY), ...Object.keys(PATHS)]) {
     if (onlyP && !onlyP.includes(name)) continue;
+    const b = await chromium.launch({ args: ARGS });   /* a browser a path: software graphics run out of contexts after a few dozen pages in one browser */
     const { c, p } = await open(b, WINS[w], { slowFonts: SLOW[name] }); let r;
     try { if (STORY[name]) r = await STORY[name](p); else { await PATHS[name](p, WINS[w][0]); r = await mapResponds(p, WINS[w][0]); } } catch (e) { r = { ok: false, threw: String(e.message).split('\n')[0].slice(0, 200), errs: p._errs.slice(0, 5) }; }
     r.win = w; r.path = name; r.url = p.url().replace(/^https?:\/\/[^/]+/, ''); all.push(r); if (!r.ok) fails++;
     console.log((r.ok ? 'PASS ' : 'FAIL ') + w + ' · ' + name + '  ' + JSON.stringify(r).slice(0, 460));
     if (process.env.KEEP) { try { await p.screenshot({ path: path.join(process.env.KEEP, `${w}-${name}.png`) }); } catch (e) { /* gone */ } }
-    await c.close();
+    await c.close().catch(() => 0); await b.close().catch(() => 0);
+    if (process.env.JSON) fs.writeFileSync(process.env.JSON, JSON.stringify(all, null, 1));
   }
-  if (process.env.JSON) fs.writeFileSync(process.env.JSON, JSON.stringify(all, null, 1));
-  console.log(fails ? `${fails} of ${all.length} FAILED` : `all ${all.length} passed`); await b.close(); process.exit(fails ? 1 : 0);
+  console.log(fails ? `${fails} of ${all.length} FAILED` : `all ${all.length} passed`); process.exit(fails ? 1 : 0);
 })();

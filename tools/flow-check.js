@@ -56,11 +56,10 @@ const TESTS = {
 };
 
 (async () => {
-  const b = await chromium.launch({ args: ARGS }); const all = []; let fails = 0;
+  const all = []; let fails = 0;
   for (const w of only) for (const name of ONLY) { const runs = name === 'cold' ? N : 1;
-    for (let i = 0; i < runs; i++) { const r = { win: w, test: name, run: i + 1, ok: true }; let c;
+    for (let i = 0; i < runs; i++) { const r = { win: w, test: name, run: i + 1, ok: true }; let c; const b = await chromium.launch({ args: ARGS });   /* a cold open is a new browser */
       try { const o = await open(b, WINS[w]); c = o.c; await TESTS[name](o.p, WINS[w][0], r); if (name !== 'kill' && o.p._errs.length) { r.errs = o.p._errs.slice(0, 3); } } catch (e) { r.ok = false; r.threw = String(e.message).split('\n')[0].slice(0, 160); }
-      all.push(r); if (!r.ok) fails++; console.log((r.ok ? 'PASS ' : 'FAIL ') + w + ' · ' + name + (runs > 1 ? ' ' + (i + 1) : '') + '  ' + JSON.stringify(r).slice(0, 420)); if (c) await c.close(); } }
-  if (process.env.JSON) fs.writeFileSync(process.env.JSON, JSON.stringify(all, null, 1));
-  console.log(fails ? `${fails} of ${all.length} FAILED` : `all ${all.length} passed`); await b.close(); process.exit(fails ? 1 : 0);
+      all.push(r); if (!r.ok) fails++; console.log((r.ok ? 'PASS ' : 'FAIL ') + w + ' · ' + name + (runs > 1 ? ' ' + (i + 1) : '') + '  ' + JSON.stringify(r).slice(0, 420)); if (c) await c.close().catch(() => 0); await b.close().catch(() => 0); if (process.env.JSON) fs.writeFileSync(process.env.JSON, JSON.stringify(all, null, 1)); } }
+  console.log(fails ? `${fails} of ${all.length} FAILED` : `all ${all.length} passed`); process.exit(fails ? 1 : 0);
 })();
