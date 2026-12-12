@@ -59,25 +59,37 @@
   var onRm = function () { apply(); subs.forEach(function (f) { try { f(tier, 'motion'); } catch (e) { /* ignore */ } }); sync(); };
   if (rm.addEventListener) rm.addEventListener('change', onRm); else if (rm.addListener) rm.addListener(onRm);
 
-  /* ---- watchdog: if frames stay slow while the page is in view, step down one tier (at most twice) ---- */
-  var drops = 0, watching = false;
+  /* ---- watchdog: if frames stay slow while the page is in view, draw the globe at a lower resolution (at most two steps) ----
+     LS-1 (A4; Elias, 12 Dec: “Flows cease randomly on the circuit view upon opening, and should run smoothly”). Until now slow frames stepped the
+     TIER down, and a lower tier draws fewer moving streams on every flow (two thirds, then one third), no faint streams on the flows that are
+     not in the step, fewer rings and no glow; each step also rebuilt every flow, which restarted them all. On a laptop with built-in graphics
+     and a sharp screen (his) that happened a few seconds after opening, twice, and at random: it was measured from the third second, while the
+     page was still arriving, and one slow window was enough. The flows did not stop by accident; the page thinned them on purpose.
+     Now the tier is only what the device is (guessed once, or ?tier=): slow frames never change what is drawn. They lower the globe's
+     resolution instead (to 80 %, then 64 % of the tier's pixel ratio, never under 0.8 of a CSS pixel), which is what actually costs a graphics
+     chip, and nothing is rebuilt. It is measured from the sixth second, and it takes two slow windows in a row. ?res=1 holds full resolution. */
+  var RES = [1, .8, .64], ri = 0, strikes = 0, watching = false, holdRes = false;
+  try { holdRes = /[?&]res=1\b/.test(location.search); } catch (e) { /* ignore */ }
   function watch() {
-    if (watching || forced || drops >= 2 || tier === 'low' || rm.matches) return;
+    if (watching || forced || holdRes || ri >= RES.length - 1 || rm.matches) return;
     watching = true;
     var n = 0, slow = 0, last = 0;
     function f(ts) {
-      if (doc.hidden) { watching = false; return; }
+      if (doc.hidden) { watching = false; strikes = 0; return; }
       if (last) { var d = ts - last; if (d < 250) { n++; if (d > 34) slow++; } }
       last = ts;
       if (n < 120) { requestAnimationFrame(f); return; }
       watching = false;
-      if (slow / n > .4) { drops++; setTier(tier === 'high' ? 'mid' : 'low', 'slow'); setTimeout(watch, 4000); }
+      if (slow / n > .4) {
+        if (++strikes >= 2) { strikes = 0; ri++; api.res = RES[ri]; subs.forEach(function (g) { try { g(tier, 'res'); } catch (e) { /* a listener must not break the page */ } }); setTimeout(watch, 4000); }
+        else setTimeout(watch, 600);
+      } else strikes = 0;
     }
     requestAnimationFrame(f);
   }
 
   var api = window.ISXP = {
-    tier: tier, k: K[tier], forced: !!forced,
+    tier: tier, k: K[tier], forced: !!forced, res: 1,
     reduced: function () { return !!rm.matches; },
     on: function (f) { subs.push(f); },
     set: setTier, loop: loop, sync: sync, watch: watch, apply: apply,
