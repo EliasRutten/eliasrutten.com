@@ -7,12 +7,14 @@
 #isx-root .orr.stg.en .orr-dock .orr-tr { visibility: hidden; pointer-events: none; }   /* the year is told at the upper left; the years are handed over when the telling ends */
 #isx-root .orr.stg.en:not(.port):not(.land) .orr-ct .orr-yr { visibility: visible; }   /* the clock stands through the whole telling: a drawn scene's date, then the picture's year */
 #isx-root .orr.stg.en :is(.orr-skip, .orr-info, .orr-rc) { display: none; }
-#isx-root.orr-en-on :is(#isx-hint7, .hn7) { display: none !important; }
+#isx-root.orr-en-on :is(#isx-hint7, .hn7, #isx-wlban) { display: none !important; }   /* EN-1b: also the Circuit's “New here?” offer, which stood over the picture's top on a phone through the whole telling; it is back when the telling ends */
 #isx-root .orr.stg.en .orr-fn { left: 16px; right: auto; transform: none; bottom: auto; top: var(--enfn, calc(var(--hudtop, 70px) + 14px)); width: 250px; max-width: 250px; white-space: normal; text-align: left; padding: 0; }
 #isx-root .orr.stg.en.en-yr.b-pil .orr-fn, #isx-root .orr.stg.en.en-yr.b-count .orr-fn { display: none; }
 
 #isx-root .orr-svg .orr-en .en-x { transition: opacity .55s cubic-bezier(.2, .8, .2, 1), r .6s cubic-bezier(.2, .8, .2, 1), fill .6s linear, stroke .6s linear; pointer-events: none; }
 #isx-root .orr-svg .orr-ent { transition: opacity .5s cubic-bezier(.2, .8, .2, 1), fill .5s linear; pointer-events: none; font: 600 10.5px/1 var(--o-lab, "Chakra Petch", sans-serif); letter-spacing: .14em; fill: #cfd9e2; paint-order: stroke; stroke: #060b12; stroke-width: 3px; stroke-linejoin: round; }
+/* EN-1b: a drawn scene that is over goes quickly, before the camera has moved far (Britain's loop was seen stretching across the 1944 picture as it faded) */
+#isx-root .orr.stg.en:not([data-scene="gb"]) .orr-svg :is(.en-gb.en-x, .ent-gb), #isx-root .orr.stg.en:not([data-scene="cw"]) .orr-svg :is(.en-cw.en-x, .ent-cw) { transition-duration: .2s; }
 #isx-root.rm .orr-svg :is(.orr-en .en-x, .orr-ent) { transition: none; }
 
 /* ---------- the British order ---------- */
@@ -65,23 +67,23 @@
 #isx-root .orr-enhs .orr-enh :is(.enh-gh, .enh-stl) .enh-plate { stroke: rgba(217, 167, 101, .5); }
 #isx-root .orr-enhs .orr-enh .enh-stl .enh-hd { fill: #e6cfa5; }
 #isx-root .orr-enhs .orr-enh .enh-stl .enh-lb { fill: #c9b48f; letter-spacing: .08em; } #isx-root .orr-enhs .orr-enh .enh-stl .enh-lb.enh-riv { fill: #eef4fa; }
-#isx-root .orr-enhs .orr-enh .enh-bar { fill: #cfa871; transform-box: fill-box; transform-origin: 0 50%; transform: scaleX(0); transition: transform .8s cubic-bezier(.2, .8, .2, 1); }
+#isx-root .orr-enhs .orr-enh .enh-bar { fill: #cfa871; transform-box: fill-box; transform-origin: 0 50%; transform: scaleX(0); transition: transform 0s linear .6s; }   /* EN-1b: a guest leaves as it stands (its plate fades in half a second); its parts go back to their start only after that, unseen */
 #isx-root .orr-enhs .orr-enh .enh-bar.enh-riv { fill: #e6eef7; }
-#isx-root .orr-enhs .orr-enh .enh-val { font: 400 12px/1 "Departure Mono", ui-monospace, monospace; letter-spacing: 0; fill: #e6cfa5; opacity: 0; transition: opacity .4s linear; }
+#isx-root .orr-enhs .orr-enh .enh-val { font: 400 12px/1 "Departure Mono", ui-monospace, monospace; letter-spacing: 0; fill: #e6cfa5; opacity: 0; transition: opacity 0s linear .6s; }
 #isx-root .orr-enhs .orr-enh .enh-val.enh-riv { fill: #eef4fa; }
-#isx-root .orr.stg.b-gbSteel .enh-bar { transform: none; transition-delay: calc(.25s + var(--i, 0) * .16s); }
-#isx-root .orr.stg.b-gbSteel .enh-val { opacity: 1; transition-delay: calc(.9s + var(--i, 0) * .16s); }
+#isx-root .orr.stg.b-gbSteel .enh-bar { transform: none; transition: transform .8s cubic-bezier(.2, .8, .2, 1) calc(.25s + var(--i, 0) * .16s); }
+#isx-root .orr.stg.b-gbSteel .enh-val { opacity: 1; transition: opacity .4s linear calc(.9s + var(--i, 0) * .16s); }
 /* the workers as figures: 15 stand; with the words “three billion” 14 more come in below, one after another, and the plate grows to hold them */
-#isx-root .orr-enhs .orr-enh .enh-cnt .enh-plate { height: var(--h0); transition: height .9s cubic-bezier(.2, .8, .2, 1); }
+#isx-root .orr-enhs .orr-enh .enh-cnt .enh-plate { height: var(--h0); transition: height 0s linear .6s; }
 #isx-root .orr-enhs .orr-enh .enh-fg { fill: #cfe0f0; }
-#isx-root .orr-enhs .orr-enh .enh-fg.enh-new { fill: #e9b860; opacity: 0; transform: translateY(-10px); transition: opacity .2s linear, transform .2s linear; }
-#isx-root .orr-enhs .orr-enh .enh-to { fill: #f0c477; opacity: 0; transition: opacity .5s linear; }
-#isx-root .orr-enhs .orr-enh .enh-key { transition: transform .9s cubic-bezier(.2, .8, .2, 1); }
+#isx-root .orr-enhs .orr-enh .enh-fg.enh-new { fill: #e9b860; opacity: 0; transform: translateY(-10px); transition: opacity 0s linear .6s, transform 0s linear .6s; }
+#isx-root .orr-enhs .orr-enh .enh-to { fill: #f0c477; opacity: 0; transition: opacity 0s linear .6s; }
+#isx-root .orr-enhs .orr-enh .enh-key { transition: transform 0s linear .6s; }
 #isx-root .orr-enhs .orr-enh .enh-sm.enh-dim { fill: #7f91a0; } #isx-root .orr-enhs .orr-enh .enh-sm.enh-gold { fill: #d9b46c; }
-#isx-root .orr.stg.b-count .enh-cnt .enh-plate { height: var(--h1); transition-delay: .7s; }
-#isx-root .orr.stg.b-count .enh-key { transform: translateY(var(--dy)); transition-delay: .7s; }
+#isx-root .orr.stg.b-count .enh-cnt .enh-plate { height: var(--h1); transition: height .9s cubic-bezier(.2, .8, .2, 1) .7s; }
+#isx-root .orr.stg.b-count .enh-key { transform: translateY(var(--dy)); transition: transform .9s cubic-bezier(.2, .8, .2, 1) .7s; }
 #isx-root .orr.stg.b-count .enh-fg.enh-new { opacity: 1; transform: none; transition: opacity .3s linear, transform .5s cubic-bezier(.2, 1.5, .4, 1); transition-delay: calc(.95s + var(--i, 0) * 70ms); }
-#isx-root .orr.stg.b-count .enh-to { opacity: 1; transition-delay: 1.9s; }
+#isx-root .orr.stg.b-count .enh-to { opacity: 1; transition: opacity .5s linear 1.9s; }
 #isx-root.rm .orr-enhs .orr-enh :is(.enh-bar, .enh-val, .enh-fg, .enh-to, .enh-key, .enh-plate) { transition: none !important; }
 #isx-root .orr-enhs .orr-enh .enh-gh .enh-hd { fill: #e6cfa5; letter-spacing: .09em; }
 #isx-root .orr-enhs .orr-enh .enh-lens { fill: rgba(217, 167, 101, .12); stroke: #d9a765; stroke-width: 1.6; }
@@ -122,10 +124,10 @@
 #isx-root :is(.orr-yr, .orr-enck).flp .fl::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; margin-top: -.5px; z-index: 3; background: var(--flp-hinge); }
 #isx-root :is(.orr-yr, .orr-enck).flp .fl i { position: absolute; left: 0; right: 0; height: 50%; overflow: hidden; font-style: normal; backface-visibility: hidden; }
 #isx-root :is(.orr-yr, .orr-enck).flp .fl i::before { content: attr(data-c); position: absolute; left: 0; right: 0; height: 1.2em; line-height: 1.24em; text-align: center; color: var(--flp-ink); text-shadow: 0 0 .5em var(--flp-glow); }
-#isx-root :is(.orr-yr, .orr-enck).flp .fl :is(.t, .ft) { top: 0; border-radius: .17em .17em 0 0; background: linear-gradient(var(--flp-a), color-mix(in srgb, var(--flp-a) 70%, var(--flp-b))); transform-origin: 50% 100%; }
-#isx-root :is(.orr-yr, .orr-enck).flp .fl :is(.t, .ft)::before { top: 0; }
-#isx-root :is(.orr-yr, .orr-enck).flp .fl :is(.b, .fb) { bottom: 0; border-radius: 0 0 .17em .17em; background: linear-gradient(color-mix(in srgb, var(--flp-a) 40%, var(--flp-b)), var(--flp-b)); transform-origin: 50% 0; }
-#isx-root :is(.orr-yr, .orr-enck).flp .fl :is(.b, .fb)::before { bottom: 0; }
+#isx-root :is(.orr-yr, .orr-enck).flp .fl :is(.t, .flt) { top: 0; border-radius: .17em .17em 0 0; background: linear-gradient(var(--flp-a), color-mix(in srgb, var(--flp-a) 70%, var(--flp-b))); transform-origin: 50% 100%; }
+#isx-root :is(.orr-yr, .orr-enck).flp .fl :is(.t, .flt)::before { top: 0; }
+#isx-root :is(.orr-yr, .orr-enck).flp .fl :is(.b, .flb) { bottom: 0; border-radius: 0 0 .17em .17em; background: linear-gradient(color-mix(in srgb, var(--flp-a) 40%, var(--flp-b)), var(--flp-b)); transform-origin: 50% 0; }
+#isx-root :is(.orr-yr, .orr-enck).flp .fl :is(.b, .flb)::before { bottom: 0; }
 #isx-root :is(.orr-yr, .orr-enck).flp .fl .f { visibility: hidden; z-index: 2; } #isx-root :is(.orr-yr, .orr-enck).flp .fl.go .f { visibility: visible; }
 #isx-root .orr-stage > .orr-enck { position: absolute; z-index: 2; font: 600 22px/1 var(--display, "Saira Condensed", sans-serif); pointer-events: none; }
 #isx-root .orr-stage .orr-ct.orr-cth .orr-yr.flp { visibility: visible; } #isx-root .orr-stage .orr-ctr .orr-yr.flp { visibility: hidden; }   /* while the figures roll, the clock itself shows through and folds */

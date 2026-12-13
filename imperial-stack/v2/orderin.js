@@ -35,13 +35,13 @@
     var t = String(el._hold != null ? el._hold : text), i, f; if (el._flp === t) return;
     var fresh = el._flp == null || el.children.length !== t.length + 1; el._flp = t;
     if (fresh) { el.classList.add('flp'); el.textContent = ''; var tx = document.createElement('span'); tx.className = 'flp-x'; el.appendChild(tx);
-      for (i = 0; i < t.length; i++) { f = document.createElement('span'); f.className = 'fl'; f.setAttribute('aria-hidden', 'true'); f.innerHTML = '<i class="t"></i><i class="b"></i><i class="f ft"></i><i class="f fb"></i>'; el.appendChild(f); } }
+      for (i = 0; i < t.length; i++) { f = document.createElement('span'); f.className = 'fl'; f.setAttribute('aria-hidden', 'true'); f.innerHTML = '<i class="t"></i><i class="b"></i><i class="f flt"></i><i class="f flb"></i>'; el.appendChild(f); } }
     el.firstChild.textContent = t.replace(/\s+$/, '');
     var still = fresh || X.reduce === true || (X.root && X.root.classList.contains('rm')) || !el.animate || !el.offsetWidth || document.hidden, n = 0;
     for (i = t.length - 1; i >= 0; i--) { f = el.children[i + 1]; var c = t.charAt(i), o = f.dataset.c;
       if (f._end) f._end();
       if (o === c) continue; f.dataset.c = c;
-      var P = f.children;   /* t: the upper half, b: the lower, ft: the flap's front (the old upper half), fb: its back (the new lower half) */
+      var P = f.children;   /* t: the upper half, b: the lower, flt: the flap's front (the old upper half), flb: its back (the new lower half). Not “fb”: the page has a rule of that name (EN-1b, 13 Dec: it shrank the falling flap's letter) */
       if (still || o == null) { for (var j = 0; j < 4; j++) P[j].dataset.c = c; continue; }
       (function (f, P, c, o, d) {
         P[0].dataset.c = c; P[1].dataset.c = o; P[2].dataset.c = o; P[3].dataset.c = c; f.classList.add('go');
@@ -245,7 +245,7 @@
       T2.cw44T = T2.cwUsT = cw('cw44'); V.cwGl = V.cwCo = cw('cwPole') && !gone; T2.cwName = T2.cwSub = cw('cwPole') && !gone; V.cwCn = V.cwVn = T2.cwCnT = T2.cwVnT = cw('cwBloc'); V.cwRu = V.cwKz = T2.cwRuT = T2.cwKzT = T2.cwDate = cw('cwGone');
       V.convR = V.convC = T2.convT = has('conv'); V.royP = T2.royT = has('roy'); V.lifeP = T2.lifeT = has('life'); T2.capT = has('cap'); T2.xiT = has('xi');
       var so = function (n, on) { var o = on ? '1' : '0'; if (n.style.opacity !== o) n.style.opacity = o; };
-      var dataB = wrap.classList.contains('en-yr'), nn = T.compact ? note().replace(/^\* /, '').replace(/\. The picture.*$/, '.').replace(/: the British order is drawn, not measured\./, ': drawn, not measured.').replace(/: the two camps are drawn in\./, ': drawn in.') : '';
+      var dataB = wrap.classList.contains('en-yr'), nn = T.compact ? note().replace(/^\* /, '').replace(/\. The picture.*$/, '.').replace(/: the British order is drawn, not measured\./, ': drawn, not measured.').replace(/: the two camps are drawn in\./, ': drawn in.').replace(/: the direction in which fees for patents and brands are paid\. It carries no figure\./, ': the direction the fees are paid in. No figure.') : '';
       if (H.ck) { so(H.yr, false); H.ck._hold = hold; X.flip(H.ck, String(Math.round(st.yf))); }
       else { so(H.yr, T.compact && dataB); if (T.compact && dataB) { var yt = String(Math.round(st.yf)); if (H.yr.textContent !== yt) H.yr.textContent = yt; } }
       so(H.nt, !!nn && !has('pil') && !has('count')); if (H.nt.textContent !== nn) H.nt.textContent = nn;
