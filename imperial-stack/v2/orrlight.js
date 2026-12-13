@@ -99,7 +99,7 @@
       const shC = Math.min(1, Math.pow(rC / Math.max(1, rU), 2));
       if (oC > .05) glow(Cn, rC, rC * (4 + 5 * shC), '236,255,253', '120,220,230', oC * (.35 + .65 * shC) * BLOOM);
       if (B && oC > .5) plane(Cn, B, B.rx * 1.2, [[0, `rgba(140,225,235,${(.12 * shC + .03) * BLOOM})`], [1, 'rgba(140,225,235,0)']]);
-      /* EN-1b (13 Dec): where the stage ends short of the window (a laptop's right gutter), the light fades into the page instead of stopping
+      /* EN-1b (13 Dec): where the picture ends short of its stage (a laptop's right gutter), the light fades into the page instead of stopping
          at a seam. With the camera moved in the sun's light reaches that edge (seen in the order's 1944 beat, and in the old prologue's close-up) */
       if (edgeR) { g.save(); g.globalCompositeOperation = 'destination-out'; const eg = g.createLinearGradient(w - edgeR, 0, w, 0); eg.addColorStop(0, 'rgba(0,0,0,0)'); eg.addColorStop(1, 'rgba(0,0,0,1)'); g.fillStyle = eg; g.fillRect(w - edgeR, 0, edgeR, h); g.restore(); }
     }
@@ -152,7 +152,8 @@
       /* the light is soft (gradients only), so its canvas is drawn at half the CSS pixels and scaled up; the dust's at one pixel a CSS pixel.
          Both cost the same on every screen, whatever its pixel ratio (measured: the full-resolution light made a chapter change 70 % slower here) */
       const w = svg.clientWidth || C.W, h = svg.clientHeight || C.H, dpr = LRES, dpf = Math.min(1, devicePixelRatio || 1), sz = w + 'x' + h;
-      if (sz !== size) { size = sz; fit(cv, w, h, dpr); fit(fx, w, h, dpf); key = ''; edgeR = window.innerWidth - stage.getBoundingClientRect().right > 8 ? 72 : 0; }
+      if (sz !== size) { size = sz; fit(cv, w, h, dpr); fit(fx, w, h, dpf); key = ''; }
+      const eR = (stage.clientWidth || w) - w > 8 ? 72 : 0; if (eR !== edgeR) { edgeR = eR; key = ''; }   /* the picture ends short of its stage (a laptop's right gutter): see drawLight */
       const Gm = geom();
       const k2 = [Vw.k, Vw.x, Vw.y, Gm.U, Gm.rU, Gm.Cn, Gm.rC, Gm.oC.toFixed(2), Gm.A && [Gm.A.rx, Gm.A.ry], Gm.B && [Gm.B.c, Gm.B.rx], st.yf].join('|');
       if (k2 !== key) { key = k2; g.setTransform(dpr, 0, 0, dpr, 0, 0); drawLight(Gm, w, h); shade(); }
