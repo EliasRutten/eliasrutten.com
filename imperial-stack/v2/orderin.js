@@ -117,6 +117,9 @@
     /* the hand-over: the order as it stands in the year the telling reached (Skip: 2026, the whole picture), the working controls back */
     function end(how, fromBox) {
       if (!S0.on) return; S0.on = false; cancelAnimationFrame(tw); tw = 0;
+      /* EN-1, 13 Dec (motion check): the introduction's picture and the working view are two layouts (on a phone the whole picture re-flows, the clock moves 83 px),
+         so a bare swap is a jump. Where the browser can, the hand-over cross-fades (a view transition, .45 s); elsewhere, and with reduced motion, it is the plain swap. */
+      var swap = function () {
       if (!fromBox && X.narrator && X.narrator.on === 'profit') X.narrator.close('skip');
       X.root.classList.remove('orr-en-on'); wrap.classList.remove('en', 'en-yr'); delete wrap.dataset.scene; delete wrap.dataset.en; ENF.forEach(function (f) { wrap.classList.remove('b-' + f); });
       clock(null);
@@ -125,6 +128,9 @@
       if (how === 'done') lit(true);
       showChip();
       X.emit('enter', { tab: 'profit', act: how === 'done' ? 'go' : 'skip' });
+      };
+      if (document.startViewTransition && !reduce() && !document.hidden) { try { document.startViewTransition(swap); return; } catch (e) { /* plain swap below */ } }
+      swap();
     }
     function showChip() {
       if (!X.narrator) return;
