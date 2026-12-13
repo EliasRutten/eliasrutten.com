@@ -28,6 +28,7 @@
 #isx-root .tb-b:hover { color: #fff; border-color: rgba(228, 235, 241, .6); }
 #isx-root .tb-b:focus-visible, #isx-root .tbk .tb-opt:focus-visible { outline: 2px solid #ffd27a; outline-offset: 3px; }
 #isx-root .tbl:focus, #isx-root .tbk:focus { outline: none; }
+#isx-root .tbl .tb-src:focus-visible, #isx-root .tbl .tb-aside:focus-visible { outline: 2px solid #ffd27a; outline-offset: 3px; border-radius: 3px; }
 #isx-root .tb-b.tb-go { color: #1a1206; background: linear-gradient(180deg, #ffe2a3, #ffc95e); border-color: #ffd27a; box-shadow: 0 0 22px -6px #ffd27a; }
 #isx-root .tb-b.tb-go:hover { color: #1a1206; background: linear-gradient(180deg, #ffecbf, #ffd27a); }
 #isx-root .tb-b kbd { font: 400 11px/1 "Chakra Petch", Saira, sans-serif; margin-left: 8px; opacity: .6; }
@@ -51,7 +52,8 @@
 /* the record: what Washington did, in the page's plain voice, not his */
 #isx-root .tbl.is-rec .tb-say { max-width: none; font-size: 15px; line-height: 1.45; color: #c9d2d9; }
 #isx-root .tbl.is-rec .tb-say b { font-weight: 600; color: #fff; }
-#isx-root .tbl .tb-src { all: unset; cursor: help; margin-left: 8px; font: 500 10.5px/1 "Chakra Petch", Saira, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #8295a3; border-bottom: 1px dotted #8295a3; }
+#isx-root .tbl .tb-src[hidden] { display: none; }
+#isx-root .tbl .tb-src { all: unset; cursor: help; margin-left: 2px; font: 500 10.5px/1 "Chakra Petch", Saira, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #8295a3; border-bottom: 1px dotted #8295a3; }
 #isx-root .tbl .tb-note { margin: 3px 0 0; font: 400 12.5px/1.3 Saira, sans-serif; color: #8295a3; }
 #isx-root .tbl .tb-pick { display: flex; gap: 8px; align-items: center; }
 #isx-root .tbl .tb-pick:empty { display: none; }

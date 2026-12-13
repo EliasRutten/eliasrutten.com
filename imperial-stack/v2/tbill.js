@@ -122,11 +122,11 @@
     if (line && line.isConnected) { place(); return; }
     line = document.createElement('section'); line.className = 'tbl'; line.id = 'isx-tbl'; line.setAttribute('aria-label', 'T. Bill, on a secure line'); line.tabIndex = -1;
     line.innerHTML = vig(0)
-      + '<div class="tb-main"><div class="tb-hd tb-m"><span><span class="tb-lamp"></span><b>' + esc(D.who.name) + '</b></span><span class="tb-x tb-mt"></span><span class="tb-pr" hidden></span></div>'
+      + '<div class="tb-main"><div class="tb-hd tb-m"><span><span class="tb-lamp"></span><b>' + esc(D.who.name) + '</b></span><span class="tb-x tb-mt"></span><span class="tb-pr" hidden></span><button type="button" class="tb-src" hidden>Source</button></div>'
       + '<p class="tb-say" aria-hidden="true"></p><p class="tb-sr" aria-live="polite"></p><p class="tb-note" hidden></p></div>'
       + '<div class="tb-pick"></div>'
       + '<div class="tb-nav"><button type="button" class="tb-b" data-tb="back" aria-label="Back">←</button><span class="tb-dots" aria-hidden="true"></span><button type="button" class="tb-b tb-go tb-nx" data-tb="go"></button><button type="button" class="tb-b" data-tb="alone">Skip</button></div>';
-    parts = { say: line.querySelector('.tb-say'), sr: line.querySelector('.tb-sr'), mt: line.querySelector('.tb-mt'), pr: line.querySelector('.tb-pr'), note: line.querySelector('.tb-note'), pick: line.querySelector('.tb-pick'), nx: line.querySelector('.tb-nav .tb-nx'), bk: line.querySelector('.tb-nav [data-tb="back"]'), dots: line.querySelector('.tb-nav .tb-dots') };
+    parts = { say: line.querySelector('.tb-say'), sr: line.querySelector('.tb-sr'), mt: line.querySelector('.tb-mt'), pr: line.querySelector('.tb-pr'), src: line.querySelector('.tb-src'), note: line.querySelector('.tb-note'), pick: line.querySelector('.tb-pick'), nx: line.querySelector('.tb-nav .tb-nx'), bk: line.querySelector('.tb-nav [data-tb="back"]'), dots: line.querySelector('.tb-nav .tb-dots') };
     parts.say.addEventListener('click', function () { if (S.on && !tick) go(); });
     place(); requestAnimationFrame(function () { requestAnimationFrame(function () { if (line) line.classList.add('is-in'); }); });
   }
@@ -155,7 +155,7 @@
     S.k = k; if (pg.c != null && pg.c > S.reach) S.reach = pg.c;
     save(); mount();
     var C = pg.c != null ? D.calls[pg.c] : null, p = pg.p, n;
-    parts.pick.innerHTML = ''; parts.note.hidden = true; parts.pr.hidden = true; line.classList.remove('is-more');
+    parts.pick.innerHTML = ''; parts.note.hidden = true; parts.pr.hidden = true; parts.src.hidden = true; line.classList.remove('is-more');
     parts.mt.textContent = C ? 'Decision ' + (pg.c + 1) + ' of ' + D.calls.length + ' · ' + C.tab + ' · ' + C.when : D.meta;
     if (pg.t === 'ticket') { ticket(pg.c); bar(); emit('page', pg); return; }
     if (tick) shut(true);
@@ -181,8 +181,8 @@
       face(line, 0); n = chainOf(pg.c).length; var s0 = ansSpec(pg.c, n - 1); s0.fresh = []; light(s0);
       parts.mt.textContent = 'Decision ' + (pg.c + 1) + ' · on the record';
       var same = S.pick[C.k] === C.real;
-      type(C.rec, { rec: true, whole: true, pre: '<b>' + (same ? 'So did Washington. ' : 'Washington chose the other. ') + '</b>', srPre: same ? 'So did Washington. ' : 'Washington chose the other. ',
-        post: ' <button type="button" class="tb-src" tabindex="0"' + tip('Source', C.src) + '>Source</button>' });
+      type(C.rec, { rec: true, whole: true, pre: '<b>' + (same ? 'So did Washington. ' : 'Washington chose the other. ') + '</b>', srPre: same ? 'So did Washington. ' : 'Washington chose the other. ' });
+      parts.src.hidden = false; parts.src.setAttribute('data-tip', '<b>Source</b><p>' + esc(esc(C.src)) + '</p>'); parts.src.setAttribute('aria-label', 'Source: ' + C.src);
       line.classList.add('is-more');
     }
     root.classList.toggle('tb-th', S.thesis);
@@ -339,7 +339,7 @@
     }
     chipEl.hidden = S.on || off();
     var at = 0; try { at = (JSON.parse(U.stGet(PKEY) || 'null') || {}).k | 0; } catch (e) { /* ignore */ }
-    chipEl.setAttribute('aria-label', at > 0 ? 'T. Bill: back to the briefing where you left it' : 'T. Bill: the briefing, from the start');
+    chipEl.setAttribute('aria-label', at > 0 ? 'T. Bill · the briefing: back to where you left it' : 'T. Bill · the briefing: from the start');
   }
 
   /* ---------- presses ---------- */

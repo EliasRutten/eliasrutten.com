@@ -26,10 +26,13 @@ const ok = (c, t, x) => { if (c) pass++; else { fail++; console.log('FAIL  ' + t
 
   /* ---------- 1 ---------- */
   for (const [w, h, m] of [[1280, 800], [390, 844, true]]) {
-    let p = await page('#simulator', { w, h, m });
-    ok(await p.evaluate(() => ISX.enter.on === 'fin'), `${w}: the machinery opens on its entry screen at its door`);
-    await p.keyboard.press('Escape'); await p.waitForTimeout(500);
-    ok(await noCard(p) && await p.evaluate(() => ISX.sim.mode === 'story' && ISX.sim.beat === 0), `${w}: skipped with Esc: the guide’s first step, no old entry card anywhere`);
+    /* EN-2 (13 Dec 2026): the machinery no longer opens on its entry screen. T. Bill meets the reader on the map (v2/tbill.js; tools/entrance-check.js
+       part 3 covers him). The screen's code still stands and still opens when asked (ISX.enter.open('fin', true)), so the lines below keep it honest
+       until Elias says to remove it. */
+    let p = await page('#simulator', { w, h, m }); await p.waitForTimeout(700);
+    ok(await p.evaluate(() => !ISX.enter.on && !!ISX.tbill && ISX.tbill.on), `${w}: the machinery opens on T. Bill’s line, not on an entry screen`);
+    await p.keyboard.press('Escape'); await p.waitForTimeout(800);
+    ok(await noCard(p) && await p.evaluate(() => !ISX.tbill.on && !ISX.enter.on), `${w}: left with Esc: the working view, no old entry card anywhere`);
     await p.evaluate(() => ISX.enter.open('fin', true)); await p.waitForTimeout(300); await p.evaluate(() => document.querySelector('#isx-enter [data-en="skip"]').click()); await p.waitForTimeout(500);
     ok(await noCard(p), `${w}: closed with Skip: no old entry card`);
     await p.reload(); await p.waitForFunction(() => window.ISX && ISX.booted); await p.waitForTimeout(800);
@@ -43,7 +46,8 @@ const ok = (c, t, x) => { if (c) pass++; else { fail++; console.log('FAIL  ' + t
 
   /* ---------- 2, 3 ---------- */
   {
-    const p = await page('#simulator');
+    const p = await page('#simulator'); await p.waitForTimeout(700);
+    await p.evaluate(() => { if (ISX.tbill && ISX.tbill.on) ISX.tbill.end('skip'); ISX.enter.open('fin', true); }); await p.waitForTimeout(400);   /* EN-2: the screen opens only when asked */
     await p.evaluate(() => document.querySelector('#isx-enter [data-en="levels"]').click()); await p.waitForTimeout(300);
     const r = await p.evaluate(() => { const d = [...document.querySelectorAll('#isx-enter .en-lv')]; return { n: d.length, txt: d.map(x => x.textContent), aria: d.map(x => x.getAttribute('aria-label') || ''), bars: d.map(x => !!x.querySelector('.en-tb i') && x.querySelectorAll('.en-db i').length === 3), acts: [...document.querySelectorAll('#isx-enter .en-acts .en-btn')].map(x => x.textContent) }; });
     ok(r.n === 3 && r.txt.concat(r.aria).every(t => !/minutes?\b|\d+\s*min/i.test(t)), 'no “minutes” and no digits-plus-“min” in the level choices or their names', r.txt);
