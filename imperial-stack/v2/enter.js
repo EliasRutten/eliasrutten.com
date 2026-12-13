@@ -190,6 +190,7 @@
       var v = X.view;
       if (live && live !== v) drop();
       if (!T[v] || live || off() || U.stGet(KEY + v) === '1') return;
+      if (v === 'fin' && X.tbill) return;   /* EN-2 (13 Dec 2026): the machinery has no entry screen any more; T. Bill meets the reader on the map (v2/tbill.js, same key) */
       if (root.classList.contains('op-on') || X.intro) return;        /* a first opening or the map's own introduction is playing: after it */
       if (!atDoor(v)) return;
       open(v);
@@ -207,12 +208,12 @@
     tx = document.createElement('button'); tx.type = 'button'; tx.className = 'aboutk en-tabx'; tx.id = 'isx-tabx'; tx.hidden = true; tx.setAttribute('aria-haspopup', 'dialog');
     tx.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg><span class="lg">How this tab works</span><span class="sm" aria-hidden="true">How it works</span>';
     ab.parentNode.insertBefore(tx, ab.nextSibling);
-    tx.addEventListener('click', function () { if (X.view === 'profit') { if (X.orrEnLive) X.orrEnLive.start(0); return; } if (T[X.view]) open(X.view, true); });
+    tx.addEventListener('click', function () { if (X.view === 'profit') { if (X.orrEnLive) X.orrEnLive.start(0); return; } if (X.view === 'fin' && X.tbill) { X.tbill.start(0, true); return; } if (T[X.view]) open(X.view, true); });
   }
   function syncTabx() {
     var c = T[X.view], pr = X.view === 'profit', lg = tx && tx.querySelector('.lg'), sm = tx && tx.querySelector('.sm');
-    if (tx) { tx.hidden = !c && !pr; var nm = pr ? 'Play the introduction' : 'How this tab works'; tx.setAttribute('aria-label', nm); if (lg && lg.textContent !== nm) { lg.textContent = nm; sm.textContent = pr ? 'Introduction' : 'How it works'; }
-      if (pr) { tx.removeAttribute('aria-expanded'); tx.removeAttribute('aria-haspopup'); tx.title = 'The introduction to the order, told on its own stage'; } else { tx.setAttribute('aria-haspopup', 'dialog'); tx.setAttribute('aria-expanded', String(!!live)); if (c) tx.title = 'The introduction to ' + c.k.replace(/^The /, 'the '); } }   /* the spoken name is the drawn one */
+    if (tx) { tx.hidden = !c && !pr; var tbl = X.view === 'fin' && !!X.tbill, nm = pr ? 'Play the introduction' : tbl ? 'T. Bill’s briefing, from the start' : 'How this tab works'; tx.setAttribute('aria-label', nm); if (lg && lg.textContent !== nm) { lg.textContent = nm; sm.textContent = pr ? 'Introduction' : tbl ? 'The briefing' : 'How it works'; }
+      if (pr || tbl) { tx.removeAttribute('aria-expanded'); tx.removeAttribute('aria-haspopup'); tx.title = pr ? 'The introduction to the order, told on its own stage' : 'T. Bill briefs you on the machinery, from the start'; } else { tx.setAttribute('aria-haspopup', 'dialog'); tx.setAttribute('aria-expanded', String(!!live)); if (c) tx.title = 'The introduction to ' + c.k.replace(/^The /, 'the '); } }   /* the spoken name is the drawn one */
     if (ab) ab.hidden = !!c || pr; if (rb) rb.hidden = !pr;
   }
   X.on('view', syncTabx); syncTabx(); window.addEventListener('resize', syncTabx);
