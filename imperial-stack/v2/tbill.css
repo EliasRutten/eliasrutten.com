@@ -64,7 +64,7 @@
 @keyframes tb-adv { 50% { transform: translateX(3px) rotate(-45deg); } }
 
 /* ---------- 3 · the call: one decision ticket in a dark room, the whole screen, nothing paged ---------- */
-#isx-root .tbk { position: fixed; inset: 0; z-index: 9990; display: grid; place-items: center; font-family: Saira, sans-serif; color: #e8ecef;
+#isx-root .tbk { position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; font-family: Saira, sans-serif; color: #e8ecef;
   background: radial-gradient(ellipse 58% 70% at 50% 46%, #101821 0%, #080c11 55%, #030507 100%); opacity: 0; transition: opacity .35s ease; }
 #isx-root .tbk.is-in { opacity: 1; }
 #isx-root .tbk .tb-tk { position: relative; width: min(1120px, calc(100vw - 72px)); border-radius: 22px; background: linear-gradient(180deg, rgba(14, 21, 30, .97), rgba(8, 13, 19, .98)); border: 1px solid rgba(228, 235, 241, .13);
@@ -117,6 +117,8 @@
 #isx-root .tbk .tb-foot .tb-sp { margin-left: auto; display: flex; gap: 8px; align-items: center; }
 #isx-root .tbk .tb-foot .tb-b { padding: 8px 13px; font-size: 10.5px; font-weight: 500; color: #8f9fac; border-color: rgba(173, 189, 201, .18); text-decoration: none; }
 #isx-root .tbk .tb-foot .tb-b:hover { color: #fff; border-color: rgba(228, 235, 241, .5); }
+/* the page's own reminder, asked for from a ticket, stands above it */
+#isx-root.tb-tk .rm { position: fixed; z-index: 80; }
 @media (max-height: 740px) and (min-width: 641px) {
   #isx-root .tbk .tb-body { padding: 12px 24px 12px; } #isx-root .tbk .tb-head .tb-vig { --w: 84px; } #isx-root .tbk h2 { font-size: 30px; margin-top: 8px; } #isx-root .tbk .tb-lede { margin-top: 9px; font-size: 15px; }
   #isx-root .tbk .tb-figs { margin: 11px 0; } #isx-root .tbk .tb-fig b { font-size: 23px; } #isx-root .tbk .tb-opt { padding: 11px 14px; } #isx-root .tbk .tb-opt p { margin-bottom: 7px; } #isx-root .tbk .tb-opt .tb-sign { margin-top: 9px; } #isx-root .tbk .tb-foot { margin-top: 9px; }
@@ -169,7 +171,7 @@
 
 /* ---------- 8 · phones: the line is a sheet at the foot with its own two buttons; the ticket scrolls in one column ---------- */
 @media (max-width: 640px) {
-  #isx-root .tbl { position: fixed; z-index: 9980; left: 8px; right: 8px; bottom: 8px; grid-template-columns: auto minmax(0, 1fr); gap: 0 12px; padding: 10px 12px 10px; border-radius: 20px; }
+  #isx-root .tbl { position: fixed; z-index: 65; left: 8px; right: 8px; bottom: 8px; grid-template-columns: auto minmax(0, 1fr); gap: 0 12px; padding: 10px 12px 10px; border-radius: 20px; }
   #isx-root .tbl .tb-vig { --w: 54px; margin: -24px 0 0 2px; align-self: start; }
   #isx-root .tbl .tb-hd .tb-x { display: none; } #isx-root .tbl .tb-say { font-size: 15.5px; min-height: 68px; } #isx-root .tbl.is-rec .tb-say { font-size: 14px; }
   #isx-root .tbl .tb-pick { grid-column: 1 / -1; margin-top: 10px; } #isx-root .tbl .tb-pick .tb-b { flex: 1; padding: 13px 8px; } #isx-root .tb-b kbd { display: none; }

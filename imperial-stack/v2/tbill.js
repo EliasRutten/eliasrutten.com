@@ -1,6 +1,6 @@
 /* The Imperial Stack v2 · tbill.js (round EN-2, 13 Dec 2026; handoff claude/handoffs/en-2-machinery-12-dec.md)
    THE MACHINERY, TOLD BY T. BILL. It replaces the tab's entry screen (v2/enter.js, 'fin') and stands beside the guide, which is untouched
-   and one press away (“Guide steps”, the bar's own Guide switch, and “The loop in nine steps” on his second page).
+   and one press away (“Guide steps”, the bar's own Guide switch, and “The loop, step by step” on his fourth page).
    The tab's logic: the reader is the President; T. Bill, the Treasury's man, is on a secure line at the foot of the map; four times a
    decision ticket fills the screen; the reader signs, the stamp lands, the ticket slides away and the map answers, one link of the
    chain a press, each with one line from him. One track. His lines are data (v2/lines.js, 'sim'); nothing here holds copy.

@@ -144,9 +144,9 @@
       { f: 0, rest: true, tag: 'n', s: 'You asked how the AI build-out is to be paid for. This is everybody who lends the money.' },
       { f: 3, rest: true, tag: 'n', s: 'I see to it that they keep lending. I run this machine, Mr President; allow me to show you how.', note: 'Four decisions want your signature.' }
     ],
-    /* the loop, in two lines; its nine steps are one press away (the guide's own steps 1 to 9, untouched) */
+    /* the loop, in two lines; told step by step it is one press away: the page's own “Fluent” way in (first principles, then the guide's steps), untouched */
     loop: [
-      { f: 2, e: [35, 22, 36, 59, 60, 54, 58, 21], tag: 'n', s: 'Americans buy from the world, and the world’s savings come back into your shares and your bonds. That pays for the build-out, whose orders go abroad again.', aside: 'The loop in nine steps' },
+      { f: 2, e: [35, 22, 36, 59, 60, 54, 58, 21], tag: 'n', s: 'Americans buy from the world, and the world’s savings come back into your shares and your bonds. That pays for the build-out, whose orders go abroad again.', aside: 'The loop, step by step' },
       { f: 1, e: [0, 1, 2], tag: 'n', s: 'It turns only for as long as somebody buys your debt. That is my department.' }
     ],
     how: 'Your move: pick one and sign it. It happens the moment you do.',

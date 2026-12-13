@@ -6,6 +6,7 @@
    Also: a press never skips; Back gives the page before; no page is taller than the box's room; the words stand inside the lens's rim;
    no event of the timeline is open before its beat; Skip and the end hand the tab over; a returning reader lands on the working view;
    'off' keeps everything away; reduced motion shows each page whole; the typing engine the dashboard loads is byte for byte the story's.
+   EN-2 (13 Dec 2026): part 3, the Machinery told by T. Bill (its rules stand above the part). --only=sim runs it alone.
    Usage: node tools/entrance-check.js [baseUrl] [--sizes=1366x768,390x844]   (no baseUrl: it serves the repo itself)
    Exits 1 on a failed check. Read the summary line and the FAIL lines only. */
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path'), http = require('http');
@@ -64,7 +65,7 @@ const QUIET = { 'isx-simtour': 'off', 'isx-insights': 'off', 'isx-tips-globe': '
     ok('the order: 22 beats, a beat for each chapter’s chip', D.profit.intro.length === 22 && Object.values(D.profit.steps).every(id => D.profit.intro.some(B => B.id === id)), D.profit.intro.length);
     await c.close(); }
 
-  for (const [W, H] of sizes) { const ph = W < 641, tag = W + '×' + H;
+  for (const [W, H] of (only === 'sim' ? [] : sizes)) { const ph = W < 641, tag = W + '×' + H;
     if (only !== 'circuit') { console.log('2 · the order, ' + tag);
       { const { c, p } = await page('#profit', W, H); const on = await boxOn(p, 'profit', 'intro');
         ok(tag + ' a first visit: no entry screen; the introduction plays on the stage', on && await p.evaluate(() => !document.getElementById('isx-enter') && !!document.querySelector('.orr.stg.en') && !document.querySelector('.orr-skip')));
@@ -106,6 +107,74 @@ const QUIET = { 'isx-simtour': 'off', 'isx-insights': 'off', 'isx-tips-globe': '
         ok(tag + ' Play runs the film from chapter 1 (no prologue)', await p.evaluate(() => /Pause/.test(document.querySelector('.orr-play').textContent) && !document.querySelector('.orr-skip'))); await c.close(); }
       { const { c, p } = await page('#profit', W, H, { 'isx-intro': 'off' }); await sleep(3000);
         ok(tag + ' ‘off’ keeps the introduction and the chip away', await p.evaluate(() => !ISX.narrator.on && !document.querySelector('.orr.stg.en') && !document.querySelector('#isx-nrbchip-profit:not([hidden])'))); await c.close(); } } }
+  /* ---------- 3 · the Machinery, told by T. Bill (EN-2, 13 Dec 2026; v2/tbill.js, v2/lines.js 'sim'). --only=sim runs this part alone ----------
+     His device is the tab's own: a secure line at the foot of the map and one decision ticket a call. The rules checked: no entry screen;
+     the whole machine lit as he begins; a press never skips; every page says something and (bar the choice and the records) changes the
+     picture; a ticket is one screen with three dated figures and two options, and moves on only by a signature; the stamp lands; the map
+     answers; Back from the first answer gives the ticket unsigned; the line never covers the map on a laptop; modern type (no pixel face);
+     the four signatures unlock the page's own printer; the end and Skip hand the tab over; a returning reader lands on the working view
+     with the chip; 'off' keeps everything away; reduced motion shows each page whole. */
+  if (!only || only === 'sim') for (const [W, H] of sizes) { const ph = W < 641, tag = 'sim ' + W + '×' + H; console.log('3 · the machinery, ' + tag);
+    const st = p => p.evaluate(() => { const T = ISX.tbill, pg = T.pageOf(T.k) || {}, l = document.querySelector('#isx-tbl'), say = l && l.querySelector('.tb-say'), tk = document.querySelector('#isx-tbk .tb-tk');
+      const low = Math.max(...[...document.querySelectorAll('#isx-rmap .fn rect, #isx-rmap .fzg rect')].map(r => r.getBoundingClientRect().bottom));
+      return { on: T.on, k: T.k, t: pg.t, part: pg.part, c: pg.c, typing: T.typing, lit: T.lit().join(','), nodes: [...document.querySelectorAll('#isx-rmap .fn.tb-n')].map(g => g.dataset.n).join(','), text: say ? say.textContent.trim() : '', top: l ? Math.round(l.getBoundingClientRect().top) : null, low: Math.round(low),
+        font: l ? getComputedStyle(say).fontFamily : '', tk: tk ? { bottom: Math.round(tk.getBoundingClientRect().bottom), figs: tk.querySelectorAll('.tb-fig').length, opts: tk.querySelectorAll('.tb-opt').length, font: getComputedStyle(tk.querySelector('h2')).fontFamily + ' ' + getComputedStyle(tk.querySelector('.tb-fig b')).fontFamily, scroll: document.querySelector('#isx-tbk').scrollHeight - document.querySelector('#isx-tbk').clientHeight } : null,
+        bar: (document.querySelector('#isx-s2bar .rt') || { dataset: {} }).dataset.id, enter: !!document.querySelector('#isx-enter'), chip: !!document.querySelector('#isx-tb-chip:not([hidden])') }; });
+    const press = async p => { await p.evaluate(() => ISX.tbill.go()); await sleep(60); };
+    { const { c, p } = await page('#simulator', W, H); await sleep(3600); let s = await st(p);
+      ok(tag + ' a first visit: T. Bill is on the line, no entry screen', s.on && s.k === 0 && !s.enter && s.top != null, s);
+      ok(tag + ' the whole machine is lit as he begins (75 lines)', s.lit.split(',').length === 75, s.lit.split(',').length);
+      if (!ph) ok(tag + ' the page’s one bar carries his route', s.bar === 'tb', s.bar);
+      ok(tag + ' modern type on the line (no pixel face)', /Saira/.test(s.font) && !/Departure|VT323|Plex/.test(s.font), s.font);
+      await p.evaluate(() => ISX.tbill.start(0, true)); await sleep(300); s = await st(p);
+      if (s.typing) { await press(p); const a = await st(p); ok(tag + ' a press never skips: the first press makes the line whole', a.k === 0 && !a.typing, a); }
+      await press(p); s = await st(p); ok(tag + ' the second press moves on', s.k === 1, s.k);
+      await p.keyboard.press('Escape'); await sleep(900); s = await st(p);
+      ok(tag + ' Escape hands the tab over: the working view, the page’s own bar, the chip', !s.on && s.top == null && s.chip && (ph || s.bar === 'sim'), s);
+      await p.evaluate(() => document.querySelector('#isx-tb-chip').click()); await sleep(900); s = await st(p);
+      ok(tag + ' the chip brings him back to the reader’s place', s.on && s.k === 1, s);
+      await c.close(); }
+    for (const picks of [['b', 'b', 'a', 'a'], ['a', 'a', 'b', 'b']]) { const { c, p } = await page('#simulator', W, H); await sleep(3200);
+      await p.evaluate(() => ISX.tbill.start(0, true)); await sleep(400);
+      const bad = { empty: [], long: [], same: [], cover: [], ticket: [], held: [], stamp: [], ans: [] }; let prev = null, n = 0, signed = 0, backOk = null, s;
+      for (let i = 0; i < 80; i++) { s = await st(p); if (!s.on) break; n++;
+        if (s.t === 'ticket') { await sleep(700); s = await st(p);
+          if (!s.tk || s.tk.figs !== 3 || s.tk.opts !== 2 || (!ph && (s.tk.bottom > H || s.tk.scroll > 1)) || /Departure|VT323/.test(s.tk.font)) bad.ticket.push([s.c, s.tk]);
+          await press(p); await press(p); const h = await st(p); if (h.k !== s.k) bad.held.push(s.c);
+          await p.evaluate(o => document.querySelector('#isx-tbk [data-sign="' + o + '"]').click(), picks[s.c]); await sleep(500);
+          if (!(await p.evaluate(() => !!document.querySelector('#isx-tbk .tb-opt.is-on .tb-stamp') && /Executed/.test(document.querySelector('#isx-tbk .tb-stamp').textContent)))) bad.stamp.push(s.c);
+          await sleep(2300); const a = await st(p); if (a.t !== 'ans' || !(a.lit || a.nodes) || !a.text) bad.ans.push([s.c, a.t, a.lit]); signed++;
+          if (backOk === null) { await p.evaluate(() => ISX.tbill.back()); await sleep(500); backOk = await p.evaluate(() => { const T = ISX.tbill; return T.pageOf(T.k).t === 'ticket' && !document.querySelector('#isx-tbk .tb-opt.is-on') && !Object.keys(T.pick).length; });
+            await sleep(700); await p.evaluate(o => document.querySelector('#isx-tbk [data-sign="' + o + '"]').click(), picks[0]); await sleep(2900); }
+          prev = null; continue; }
+        if (s.typing) { await press(p); s = await st(p); }
+        const words = s.text.split(/\s+/).filter(Boolean).length; if (!words) bad.empty.push(s.k); if (words > (s.t === 'rec' ? 60 : 36)) bad.long.push([s.k, words]);
+        const sig = s.text + '|' + s.lit + '|' + s.nodes; if (prev === sig) bad.same.push(s.k); prev = sig;
+        if (!ph && s.top < s.low) bad.cover.push([s.k, s.top, s.low]);
+        await press(p); await sleep(40); }
+      const end = await p.evaluate(() => ({ on: ISX.tbill.on, printer: JSON.parse(localStorage.getItem('isx-printer') || '[]').length, chip: !!document.querySelector('#isx-tb-chip:not([hidden])'), bar: (document.querySelector('#isx-s2bar .rt') || { dataset: {} }).dataset.id, lit: ISX.tbill.lit().length, th: ISX.root.classList.contains('tb-on') }));
+      const nm = tag + ' signing ' + picks.join('');
+      ok(nm + ': the route runs to its end by presses and four signatures', !end.on && signed === 4 && n > 20, { n, signed, end });
+      ok(nm + ': every page says something', !bad.empty.length, bad.empty);
+      ok(nm + ': one or two sentences a press (36 words at most; a record 60)', !bad.long.length, bad.long);
+      ok(nm + ': every press changes the line or the picture', !bad.same.length, bad.same);
+      if (!ph) ok(nm + ': the line never covers the map', !bad.cover.length, bad.cover.slice(0, 4));
+      ok(nm + ': a ticket is one screen: three figures, two options, modern type' + (ph ? '' : ', inside the window'), !bad.ticket.length, bad.ticket.slice(0, 2));
+      ok(nm + ': a ticket moves on only by a signature', !bad.held.length, bad.held);
+      ok(nm + ': the stamp “Executed” lands on the signed option', !bad.stamp.length, bad.stamp);
+      ok(nm + ': after the ticket the map answers and he reports', !bad.ans.length, bad.ans);
+      ok(nm + ': Back from the first answer gives the ticket unsigned', backOk === true, backOk);
+      ok(nm + ': the end hands the tab over; the four signatures unlocked the printer', end.printer === 4 && end.chip && !end.lit && !end.th && (ph || end.bar === 'sim'), end);
+      await c.close(); }
+    { const { c, p } = await page('#simulator', W, H, {}, { rm: true }); await sleep(3200); const s = await st(p);
+      ok(tag + ' reduced motion: the first line stands whole at once', s.on && !s.typing && /T\. Bill/.test(s.text), s); await press(p); const a = await st(p); ok(tag + ' reduced motion: one press moves on, whole', a.k === 1 && !a.typing, a);
+      if (!ph) { await p.click('#isx-v-map'); await sleep(1800); ok(tag + ' leaving for another tab ends the telling', await p.evaluate(() => ISX.view === 'map' && !ISX.tbill.on && !document.querySelector('#isx-tbl'))); }
+      await c.close(); }
+    { const { c, p } = await page('#simulator', W, H, { 'isx-enter-fin': '1' }); await sleep(3000); const s = await st(p);
+      ok(tag + ' a returning reader: the working view, no line, the chip', !s.on && s.top == null && s.chip && !s.enter, s); await c.close(); }
+    { const { c, p } = await page('#simulator', W, H, { 'isx-intro': 'off' }); await sleep(3000); const s = await st(p);
+      ok(tag + ' ‘off’ keeps him and the chip away', !s.on && s.top == null && !s.chip && !s.enter, s);
+      ok('his lines: “Mr President”, never “Mr Secretary”; no China on this tab', await p.evaluate(() => { const t = JSON.stringify(ISX.LINES.sim); return /Mr President/.test(t) && !/Mr Secretary/.test(t) && !/China|Chinese|Beijing/.test(t); })); await c.close(); } }
   ok('no page errors', !errors.length, errors.slice(0, 4));
   console.log(`\n${pass} passed, ${fail} failed`); await b.close(); if (srv) srv.close(); process.exit(fail ? 1 : 0);
 })().catch(e => { console.log('ERR', e.message); process.exit(1); });
