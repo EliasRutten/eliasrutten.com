@@ -92,6 +92,11 @@ const QUIET = { 'isx-simtour': 'off', 'isx-insights': 'off', 'isx-tips-globe': '
         await p.evaluate(() => document.getElementById('isx-nrbchip-profit').click()); const l1 = await boxOn(p, 'profit', 'line'), w = l1 ? await W8(p) : null;
         ok(tag + ' the chip: what the introduction said of this chapter', !!w && /Under its umbrella/.test(w.text), w && w.text);
         await p.evaluate(() => document.querySelector('#isx-nrb .nrb-skip').click()); ok(tag + ' “Play the introduction” plays it again', await boxOn(p, 'profit', 'intro')); await c.close(); }
+      if (ph) { const { c, p } = await page('#profit', W, H); await boxOn(p, 'profit', 'intro');   /* EN-1b: the stage lay over the phone's top bar while the order was told */
+        const open = await p.locator('#isx-ph-pickb').tap({ timeout: 6000 }).then(() => sleep(600)).then(() => p.evaluate(() => { const it = document.querySelector('.pp-i[data-for="isx-v-map"]'), r = it.getBoundingClientRect(), e = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return document.getElementById('isx-ph-pickb').getAttribute('aria-expanded') === 'true' && !!e && it.contains(e); }), () => false);
+        ok(tag + ' while the order is told the top bar answers: the tab picker opens, above the telling', open);
+        if (open) { await p.locator('.pp-i[data-for="isx-v-map"]').tap({ timeout: 6000 }).catch(() => {}); await sleep(1800); ok(tag + ' leaving for another tab ends the telling', await p.evaluate(() => ISX.view === 'map' && !ISX.narrator.on && !document.querySelector('.orr.stg.en'))); }
+        await c.close(); }
       { const { c, p } = await page('#profit', W, H, { 'isx-enter-profit': '1' }); await sleep(3000);
         ok(tag + ' a returning reader: the working view, no box, the chip', await p.evaluate(() => !ISX.narrator.on && !document.querySelector('.orr.stg.en') && !!document.querySelector('.orr-nar .bt.all') && !!document.querySelector('#isx-nrbchip-profit:not([hidden])')));
         await p.evaluate(() => document.querySelector('.orr-play').click()); await sleep(2500);

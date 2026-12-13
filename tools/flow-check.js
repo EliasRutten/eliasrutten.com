@@ -35,7 +35,9 @@ const good = s => s.frames > 0 && !s.lost && (s.flow == null ? s.moving === 0 : 
 const tourOff = async (p, W) => { try { const sk = p.locator('.cq', { hasText: 'Skip' }).first(); await sk.waitFor({ state: 'visible', timeout: 16000 }); await (W < 641 ? sk.tap() : sk.click()); await sleep(800); } catch (e) { /* no tour */ } };
 
 /* a tab's own entry screen (until LS-1's entrances replace them) is left by its Skip, pressed until it has gone; none up is fine */
-const enterOff = async (p, W) => { try { await p.locator('#isx-enter').waitFor({ state: 'visible', timeout: 4000 }); } catch (e) { return; } for (let i = 0; i < 5 && await p.locator('#isx-enter').isVisible().catch(() => false); i++) { await sleep(1300); try { const sk = p.locator('.en-skip').first(); await (W < 641 ? sk.tap({ timeout: 3000 }) : sk.click({ timeout: 3000 })); } catch (e) { /* not ready yet */ } await sleep(900); } };
+/* EN-1: the order has no entry screen any more; its introduction is told on the stage and is left by its own Skip (on a laptop the stage covers the tabs while it is told) */
+const introOff = async (p, W) => { await sleep(1500); const on = await p.evaluate(() => !!(window.ISX && ISX.narrator && ISX.narrator.mode === 'intro')).catch(() => false); if (!on) return; try { const sk = p.locator('#isx-nrb .nrb-skip').first(); await (W < 641 ? sk.tap({ timeout: 4000 }) : sk.click({ timeout: 4000 })); } catch (e) { /* gone already */ } await sleep(1200); };
+const enterOff = async (p, W) => { try { await p.locator('#isx-enter').waitFor({ state: 'visible', timeout: 4000 }); } catch (e) { return introOff(p, W); } for (let i = 0; i < 5 && await p.locator('#isx-enter').isVisible().catch(() => false); i++) { await sleep(1300); try { const sk = p.locator('.en-skip').first(); await (W < 641 ? sk.tap({ timeout: 3000 }) : sk.click({ timeout: 3000 })); } catch (e) { /* not ready yet */ } await sleep(900); } };
 const TESTS = {
   /* a cold open, watched at 5, 30 and 120 s */
   /* a flow that is listed but not yet built (its first seconds, in a slow browser) cannot be read: looked at once more 3 s later, and noted as late */

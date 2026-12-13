@@ -147,3 +147,7 @@ body:has(#isx-root.orr-en-on.v-profit) .er-about { display: none !important; }
 /* …and after it: on the order's tab the chip “Elias Rutten · the introduction” is the way back to an explanation, so the Circuit tour's “New here?” offer,
    which took the reader away to another tab and covered the tab's title on a phone, stands aside there (it stays on every other tab) */
 #isx-root.v-profit:has(#isx-pf .nrb-chip) #isx-wlban { display: none !important; }
+
+/* EN-1b (13 Dec): on a phone the page's top bar stays in view while the order is told, but the stage lay over it, so its tab picker, its way
+   back and its help did not answer a tap (found by the flow check's tab path). While the telling runs the bar stands above the stage. */
+@media (max-width: 640px) { #isx-root.orr-en-on:not(.ph-pickopen) .hud-top { z-index: 71; } }
