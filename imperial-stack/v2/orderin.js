@@ -87,7 +87,7 @@
     /* the clock at the upper left: a data beat shows the picture's year; a drawn scene the date its lines give (clk in v2/lines.js) */
     var hold = null;
     function clock(k) { var yr = C.counters && C.counters.querySelector('.orr-yr'); hold = k == null ? null : (B[k].clk != null ? B[k].clk : null); if (!yr || !X.flip) return; yr._hold = hold; X.flip(yr, String(Math.round(st.yf))); }
-    function lit(on) { clearTimeout(litT); if (C.play) C.play.classList.toggle('nrb-lit', !!on); if (on) litT = setTimeout(function () { lit(false); }, 6000); }
+    function lit(on) { clearTimeout(litT); if (C.play) C.play.classList.toggle('nrb-lit', !!on); if (on) { if (!(S0.lit > performance.now())) S0.lit = performance.now() + 6000; litT = setTimeout(function () { lit(false); }, Math.max(300, S0.lit - performance.now())); } else S0.lit = 0; }
 
     /* ---------- the telling ---------- */
     /* the caption stands on the picture's own axis, under it, clear of the left column: the eye goes down from the picture to the words */
@@ -107,10 +107,13 @@
       st.intro = true; st.reach = false; if (st.step) C.setStep(null); if (st.sel) C.unpick();
       if (chip) X.narrator.chipOff('profit');
       apply(true); T.calm();
-      X.narrator.open({ id: 'profit', who: D.who, beats: B, at: S0.k, meta: meta, place: place, time: TIME, skip: 'Skip', skipLabel: 'Skip the introduction', endLabel: D.end,
-        onBeat: function (i, dir) { S0.k = i; S0.fired = []; apply(dir <= 0); },
-        onCue: function (i, names, pi, all) { S0.fired = all; apply(false); },
-        onEnd: function (how) { end(how, true); } });
+      /* EN-1b (13 Dec): the box speaks to whichever stage is drawn NOW (X.orrEnLive), not to the one that opened it. The page draws the stage
+         again when its room changes (a resize; the rows under the board stepping aside); the box then still held the old, detached stage:
+         its place was measured on nothing (the lens left through the top of a laptop's window) and its cues changed a picture nobody saw. */
+      X.narrator.open({ id: 'profit', who: D.who, beats: B, at: S0.k, meta: meta, place: function (ph, mode) { return X.orrEnLive.place(ph, mode); }, time: TIME, skip: 'Skip', skipLabel: 'Skip the introduction', endLabel: D.end,
+        onBeat: function (i, dir) { X.orrEnLive.beat(i, dir); },
+        onCue: function (i, names, pi, all) { X.orrEnLive.cue(all); },
+        onEnd: function (how) { X.orrEnLive.end(how, true); } });
       X.emit('enter', { tab: 'profit', act: 'open' });
       return true;
     }
@@ -136,7 +139,7 @@
       if (!X.narrator) return;
       chip = X.narrator.chip({ id: 'profit', who: D.who, host: stage, label: D.chip, title: 'What the introduction said about this chapter; or play it again',
         onPress: function () { var ch = T.chapter(), id = D.steps[ch] || B[0].id, b = B.filter(function (x) { return x.id === id; })[0] || B[0];
-          X.narrator.say({ id: 'profit', who: D.who, pages: b.pages.map(function (p) { return { s: p.s }; }), meta: function () { return '<b>' + X.util.esc(b.t) + '</b> · from the introduction'; }, place: place, next: 'Close', keepFocus: false,
+          X.narrator.say({ id: 'profit', who: D.who, pages: b.pages.map(function (p) { return { s: p.s }; }), meta: function () { return '<b>' + X.util.esc(b.t) + '</b> · from the introduction'; }, place: function (ph, mode) { return X.orrEnLive.place(ph, mode); }, next: 'Close', keepFocus: false,
             alt: { label: 'Play the introduction', fn: function () { start(0); } } }); } });
     }
     /* the picture's first drawing: a first visit to the tab gets the entrance; anyone else the working view and the chip */
@@ -155,7 +158,7 @@
     function resume() { if (!S0.on) return; st.intro = true; apply(true); T.calm(); if (X.narrator && X.narrator.on === 'profit') X.narrator.relay(); }
     if (X.on && !X.orrEnBound) { X.orrEnBound = true;
       X.on('view', function (v) { if (v !== 'profit' && S0.on && X.orrEnLive) X.orrEnLive.end('skip'); if (v !== 'profit' && X.narrator && X.narrator.on === 'profit') X.narrator.close('close'); }); }
-    X.orrEnLive = { end: end, start: start };
+    X.orrEnLive = { end: end, start: start, place: place, beat: function (i, dir) { S0.k = i; S0.fired = []; apply(dir <= 0); }, cue: function (all) { S0.fired = all; apply(false); } };
 
     /* ---------- the drawings ---------- */
     var NS = 'en-', gE = el('g', { class: 'orr-en', 'aria-hidden': 'true' }), gH = el('g', { class: 'orr-enh', 'aria-hidden': 'true' }), made = false, P = {}, TX = {}, H = {}, HP = [16, 200];
@@ -313,6 +316,8 @@
     }
     function srcNode(h) { var d = h('div', 'orr-ensrc'); d.append(h('p', 'k', 'Sources of the introduction')); D.src.forEach(function (t) { d.append(h('p', 'd', t)); }); return d; }
     if (S0.on) setTimeout(resume, 0);
+    /* EN-1b: a stage drawn again after the telling (the rows under the board come back at the hand-over, and the page draws the stage anew) gets the chip and Play's light the old one had */
+    else if (X.orrOpened && (S0.seen || seen()) && !off()) setTimeout(function () { if (!S0.on) { showChip(); if (S0.lit > performance.now()) lit(true); } }, 0);
     X.orrEnLive.sig = function () { var s = stateOf(S0.k, S0.fired); return S0.on ? s.scene + '|' + s.y + '|' + s.lay + '|' + s.cam + '|' + s.F.slice().sort().join(',') : ''; }; X.orrEnLive.on = function () { return S0.on; };
     return { opening: opening, draw: draw, note: note, srcNode: srcNode, start: start, end: end, on: function () { return S0.on; }, get k() { return S0.k; }, beats: B,
       flagsOf: function (k, fired) { return stateOf(k, fired || []); }, sig: function () { var s = stateOf(S0.k, S0.fired); return s.scene + '|' + s.y + '|' + s.lay + '|' + s.cam + '|' + s.F.slice().sort().join(','); }, chip: function () { return chip; } };
