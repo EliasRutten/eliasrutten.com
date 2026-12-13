@@ -361,11 +361,10 @@ const base = process.argv[2] || 'http://127.0.0.1:8731/imperial-stack/';
   /* profit tab patch (18 Nov): the entry screens, the footnote, the finale, the orbits, the full-screen lines */
   const ent = { ...seen, 'isx-tips-sim': null, 'isx-hints-off': '1', 'isx-simtour': 'off', 'isx-open-circuit': '1', 'isx-open-sim': '1' };
   const entered = async p => { await p.waitForFunction(() => ISX.enter && ISX.enter.on, null, { timeout: 15000 }); await p.evaluate(() => document.getElementById('isx-enter').classList.add('en-all')); await p.waitForTimeout(200); };
-  await run('patch: the entry screen of the profit dollar, footnote and stations open', '#profit', ent, 1440, 900, async p => { await entered(p); await p.click('#isx-enter .en-star'); await p.click('#isx-enter [data-en="stops"]'); await p.waitForTimeout(600); });
+  /* EN-1 landing, 13 Dec: two states retired here (the profit dollar’s entry screen, footnote and stations; the same with the reminder open). The order has no entry screen since EN-1; its introduction has its own two states. */
   await run('patch: the entry screen of the imperial machinery, levels open', '#simulator', ent, 1440, 900, async p => { await entered(p); await p.click('#isx-enter [data-en="levels"]'); await p.waitForTimeout(600); });
   await run('patch: the entry screen of the elite network', '#elite-network', ent, 1280, 760, entered);
   await run('patch, phone: the entry screen of the imperial arm', '#imperial-arm', ent, 390, 844, entered);
-  await run('patch: the entry screen with the reminder open', '#profit', ent, 1440, 900, async p => { await entered(p); await p.click('#isx-enter [data-en="remind"]'); await p.waitForTimeout(400); });
   await run('patch: the title’s footnote open in the tab', '#profit', seen, 1440, 900, async p => { await pf(0, 'pic')(p); await p.click('.pf-star'); await p.waitForTimeout(200); });
   await run('patch: Bought each year as a table', '#profit', seen, 1440, 900, pf(0, 'flow', true));
   await run('patch: the finale', '#profit/finale', seen, 1440, 900, async p => { await pf(5)(p); await p.waitForTimeout(400); });
