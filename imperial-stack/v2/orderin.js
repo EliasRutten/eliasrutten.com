@@ -74,7 +74,7 @@
     function apply(jump) {
       var s = stateOf(S0.k, S0.fired), hk = -1;
       s.F.forEach(function (f) { if (/^hl\d$/.test(f)) hk = +f.charAt(2); });
-      wrap.classList.add('intro', 'en'); wrap.dataset.scene = s.scene; wrap.classList.toggle('en-yr', s.data); wrap.dataset.en = B[S0.k].id; X.root.classList.add('orr-en-on');
+      wrap.classList.add('intro', 'en'); wrap.dataset.scene = s.scene; wrap.classList.toggle('en-yr', s.data); wrap.dataset.en = B[S0.k].id; X.root.classList.add('orr-en-on'); if (window.scrollY) window.scrollTo(0, 0);   /* EN-1, 13 Dec: the telling stands alone (orderin.css: the page does not scroll under it) */
       ENF.forEach(function (f) { wrap.classList.toggle('b-' + f, s.F.indexOf(f) >= 0); });
       T.set(new Set(s.F), hk, s.lay); clock(S0.k);
       var yr = C.counters && C.counters.querySelector('.orr-yr'), sr = stage.getBoundingClientRect(), r = yr ? yr.getBoundingClientRect() : null;

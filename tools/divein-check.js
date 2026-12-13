@@ -1,4 +1,4 @@
-/* BF-1 / LS-1 · the dive-in check. Walks the ways into the map from the story's start screen and from the story, at three windows, and fails if the
+/* BF-1 / LS-1 · the dive-in check. (EN-1, 13 Dec: the boxes now fade by default; ?dv=dive keeps the dive; the fade's layer, #sfade, must be gone too.) Walks the ways into the map from the story's start screen and from the story, at three windows, and fails if the
    map does not answer afterwards: the globe draws, a drag pans it, Next changes the step, a tab switch works and comes back, a term shows its tip, and
    no page error was thrown. A first visit gets the map's tour; the check dismisses it the way a reader does (Skip the tour) and counts that as a part.
    Usage: node tools/divein-check.js [baseUrl]      (needs the site served, e.g. `python3 -m http.server 8731` at the repo root)
@@ -86,8 +86,8 @@ async function mapResponds(p, W) {
 async function storyClean(p, waitReady) {
   if (waitReady) await p.waitForFunction(() => window.__ready, null, { timeout: 120000 });
   await sleep(6500);
-  const s = await p.evaluate(() => { const st = document.getElementById('start'); return { sdive: !!document.getElementById('sdive'), sland: !!document.getElementById('sland'), diving: document.body.classList.contains('diving'), prestart: document.body.classList.contains('prestart'), startShown: !!st && +getComputedStyle(st).opacity > .05, line: ((document.getElementById('line') || {}).textContent || '').length > 3, started: !!(window.__state && __state.started) }; });
-  return Object.assign({ ok: !s.sdive && !s.sland && !s.diving && !s.prestart && !s.startShown && s.started && s.line }, s, { errs: p._errs.slice(0, 5) });
+  const s = await p.evaluate(() => { const st = document.getElementById('start'); return { sdive: !!document.getElementById('sdive'), sfade: !!document.getElementById('sfade'), sland: !!document.getElementById('sland'), diving: document.body.classList.contains('diving'), prestart: document.body.classList.contains('prestart'), startShown: !!st && +getComputedStyle(st).opacity > .05, line: ((document.getElementById('line') || {}).textContent || '').length > 3, started: !!(window.__state && __state.started) }; });
+  return Object.assign({ ok: !s.sdive && !s.sfade && !s.sland && !s.diving && !s.prestart && !s.startShown && s.started && s.line }, s, { errs: p._errs.slice(0, 5) });
 }
 const STORY = {
   'story-dive-clean': async p => { await storyUp(p); await p.click('#sbegin'); return storyClean(p); },

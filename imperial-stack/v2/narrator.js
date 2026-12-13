@@ -135,7 +135,7 @@
 
   /* ---------- showing a page ---------- */
   function clearCues() { cueT.forEach(clearTimeout); cueT = []; }
-  function fire(names) { if (!cur || !names || !names.length) return; names.forEach(function (n) { if (fired.indexOf(n) < 0) fired.push(n); }); if (cur.onCue) { try { cur.onCue(bi, names, pi, fired.slice()); } catch (e) { /* the box never breaks on a tab's cue */ } } }
+  function fire(names) { if (!cur || !fired || !names || !names.length) return;   /* EN-1, 13 Dec: a cue can come before the first page has set up its list (seen once in entrance-check) */ names.forEach(function (n) { if (fired.indexOf(n) < 0) fired.push(n); }); if (cur.onCue) { try { cur.onCue(bi, names, pi, fired.slice()); } catch (e) { /* the box never breaks on a tab's cue */ } } }
   function fireAll() { clearCues(); var P = pg[pi]; if (!P) return; P.cue.forEach(function (c) { fire(c[1]); }); }
   function syncBar() {
     if (!cur) return; var intro = cur.mode !== 'line', B = cur.beats[bi], lastB = bi === cur.beats.length - 1, lastP = pi === pg.length - 1;

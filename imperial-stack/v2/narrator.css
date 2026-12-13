@@ -329,3 +329,16 @@
 #isx-root.rm .nrb .nrb-hy { animation: none !important; transition: none; opacity: .85; }
 @media (prefers-reduced-motion: reduce) { #isx-root .nrb .nrb-hg, #isx-root .nrb .nrb-hf, #isx-root .nrb .nrb-hf::after, #isx-root .nrb-ev.pop i, #isx-root .nrb-ev.pop::after, #isx-root .nrb-ev.pop span { animation: none !important; } }
 #isx-root.rm .nrb .nrb-hg, #isx-root.rm .nrb .nrb-hf, #isx-root.rm .nrb .nrb-hf::after { animation: none !important; }
+
+/* EN-1, 13 Dec (Elias: “impossible to see my face since it is dark and the hologram has stripes”): the hologram is lit, not striped. The sheet is
+   narr/elias-holo-lit.webp (the same drawings, with the face's inside filled softly; the old sheet narr/elias-holo.webp is kept); no scanlines, no
+   flicker and no sweeping band while he speaks; the eyes keep their light. On a phone the hologram is half as tall again. */
+#isx-root .nrb-hf { background: var(--nrl-holo); }
+#isx-root .nrb.nrb-talk .nrb-hf { animation: none; }
+#isx-root .nrb.nrb-talk .nrb-hf::after { opacity: 0; animation: none; }
+@media (max-width: 640px) {
+  #isx-root .nrb[data-shape="lens"]:not([data-mode="line"]) .nrb-holo { right: 10px; top: -78px; width: 80px; height: 131px; }
+  #isx-root .nrb[data-shape="lens"]:not([data-mode="line"]) .nrb-rail { padding-right: 90px; }
+  #isx-root .nrb[data-shape="lens"]:not([data-mode="line"]) .nrb-x { right: 100px; }
+  #isx-root .nrb[data-shape="lens"]:not([data-mode="line"]) .nrb-time { right: 104px; }
+}

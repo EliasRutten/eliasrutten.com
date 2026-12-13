@@ -1215,7 +1215,7 @@ const onward = () => { if (!started) { begin(ST.skin); return; } pressFx(nextB);
   if (casc) { casc = null; onPageDone(true, false); return; }
   if (!pageDone) { hurry = true; if (!LINE.finish()) onPageDone(true, false); return; }
   if (PG < u.pages.length - 1) { nextPage(); return; }
-  if (U < UL.length - 1) enterUnit(U + 1); else if (ONSITE) location.href = FX.links.map; else window.open(FX.links.map, '_blank', 'noopener'); };   /* SJ-8 (T11): the end hands over to the map */
+  if (U < UL.length - 1) enterUnit(U + 1); else if (ONSITE) { if (!ST.rm && typeof fadeGo === 'function') fadeGo('dash', null, () => { location.href = FX.links.map; }); else location.href = FX.links.map; }   /* EN-1, 13 Dec: the end fades to the map too */ else window.open(FX.links.map, '_blank', 'noopener'); };   /* SJ-8 (T11): the end hands over to the map */
 const backward = () => { if (!started) return; pressFx(backB); if (PAUSED) setPaused(false); if (PLEA.on()) { PLEA.back(); return; } hurryNext = false; if (PG > 0 && !UL[U].silent) { PG--; viaBack = true; swap(-1, () => showPage(true)); return; } let i = U - 1; while (i > 0 && UL[i].silent) i--; if (i >= 0 && i !== U) enterUnit(i, { back: true }); };
 /* go straight to a unit (moments, the dossier, the route, the tests): whole, the camera there at once */
 let jumpTold = false;
@@ -2631,7 +2631,23 @@ function dive(k, late) {
   const go = () => { if (story) begin(); else location.href = FX.links.map; };
   if (ST.rm || !box || !box.animate) { if (story) FS.enter(); go(); return; }
   diving = true; finishArrival();
-  if (story) afterFs(() => plunge(k, box, go)); else plunge(k, box, go); }
+  const run = DV === 'dive' || DV === 'old' ? plunge : fadeGo;   /* EN-1, 13 Dec: the fade is the way in; ?dv=dive keeps the dive */
+  if (story) afterFs(() => run(k, box, go)); else run(k, box, go); }
+/* EN-1, 13 Dec (Elias, on his phone: the dive into the Dashboard “doesn't really work”; “the simpler option is to just do a fade out fade in for both
+   the story and the dashboard”). Both boxes now fade: the start screen goes dark (380 ms); the story starts under the dark, which then lifts (520 ms);
+   the Dashboard changes address while dark and the map page lifts its own dark once it is ready (imperial-stack/index.html, isx-door). The dive
+   (plunge, below) is kept whole behind ?dv=dive. Reduced motion: no fade, as before. */
+function fadeGo(k, box, go) {
+  const story = k === 'story', v = document.createElement('div'); v.id = 'sfade'; v.setAttribute('aria-hidden', 'true'); document.body.appendChild(v);
+  let went = false, dk = false, ended = false, wd = 0;
+  const done = () => { if (ended) return; ended = true; clearTimeout(wd); diveHold = performance.now() + 700; v.remove(); DIVEA = []; diving = false; };
+  const goOnce = () => { if (went) return; went = true; try { go(); } catch (e) { try { console.error('fade: start failed', e); } catch (x) { /* none */ } done(); } };
+  const dark = () => { if (dk) return; dk = true; v.style.opacity = '1';
+    if (!story) { try { sessionStorage.setItem('isx-door', String(Date.now())); } catch (e) { /* the map then simply opens */ } goOnce(); wd = setTimeout(done, 5000); return; }
+    goOnce(); requestAnimationFrame(() => requestAnimationFrame(() => { const b = v.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 520, easing: 'ease-out', fill: 'forwards' }); DIVEA = [b]; b.finished.then(done, done); }));
+    wd = setTimeout(done, 2000); };
+  const a = v.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 380, easing: 'ease-in', fill: 'forwards' }); DIVEA = [a];
+  a.finished.then(dark, dark); setTimeout(dark, 700); }
 function plunge(k, box, go) {
   const story = k === 'story', live = story && DV !== 'old';
   const win = box.querySelector('.spic').getBoundingClientRect(), im0 = box.querySelector('.spic img'), r0 = im0.getBoundingClientRect(), W = innerWidth, H = innerHeight;
@@ -2670,7 +2686,7 @@ function plunge(k, box, go) {
     wd = setTimeout(done, 3200); setTimeout(goOnce, 640); }
   else { settle.finished.then(goOnce, goOnce); wd = setTimeout(goOnce, 2600); } }
 /* back from the map by the browser's Back: a page kept whole in its memory comes back with the dive still over it */
-addEventListener('pageshow', e => { if (!e.persisted) return; PEND = ''; DIVEA.forEach(a => a.cancel()); DIVEA = []; ['sdive', 'sland'].forEach(x => { const d = $(x); if (d) d.remove(); }); diving = false; document.body.classList.remove('diving'); });
+addEventListener('pageshow', e => { if (!e.persisted) return; PEND = ''; DIVEA.forEach(a => a.cancel()); DIVEA = []; ['sdive', 'sland', 'sfade'].forEach(x => { const d = $(x); if (d) d.remove(); }); diving = false; document.body.classList.remove('diving'); });
 
 /* SJ-17 (Elias, 7 Dec: “The text on the initial screen should also come in with an aesthetically pleasing and elegant manner”): on the first
    fill only, about two seconds. The kicker fades and rises; the heading's words rise out of a mask, 55 ms apart; the intro comes in line by

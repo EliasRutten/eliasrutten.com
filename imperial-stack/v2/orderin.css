@@ -136,3 +136,13 @@
 
 /* EN-1, 13 Dec: the hand-over from the introduction to the working view is a cross-fade (view transition, see orderin.js end()) */
 ::view-transition-group(root) { animation-duration: .45s; }
+
+/* EN-1, 13 Dec (Elias, on his phone: “the old text is still there”; “my old order build and the new in one thing”): while the introduction tells, the
+   tab's working parts and the page under the board step aside, and the page does not scroll. All of it comes back, unchanged, at the hand-over. */
+html:has(#isx-root.orr-en-on.v-profit), body:has(#isx-root.orr-en-on.v-profit) { overflow: hidden !important; overscroll-behavior: none; }
+#isx-root.orr-en-on.v-profit :is(.pf-top, #isx-wlban, #isx-b4row, #isx-dock, #isx-tabs) { visibility: hidden !important; }
+#isx-root.orr-en-on.v-profit :is(#isx-pf-text, .wrap > .sep, .ctarow6, #isx-method, #isx-support, .wrap > footer) { display: none !important; }
+body:has(#isx-root.orr-en-on.v-profit) .er-about { display: none !important; }
+/* …and after it: on the order's tab the chip “Elias Rutten · the introduction” is the way back to an explanation, so the Circuit tour's “New here?” offer,
+   which took the reader away to another tab and covered the tab's title on a phone, stands aside there (it stays on every other tab) */
+#isx-root.v-profit:has(#isx-pf .nrb-chip) #isx-wlban { display: none !important; }

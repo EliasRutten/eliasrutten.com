@@ -88,3 +88,6 @@ body.diving #box, body.diving #bar, body.diving #sheet, body.diving #top #chips 
 #start .sport.swait .senter { animation: swait 1.1s ease-in-out infinite; }
 @keyframes swait { 50% { opacity: .45; } }
 @media (prefers-reduced-motion: reduce) { #start .sport.swait .senter { animation: none; } }
+
+/* EN-1, 13 Dec: the boxes' way in is a fade (60-start.js, fadeGo) */
+#sfade { position: fixed; inset: 0; z-index: 61; background: #05080d; opacity: 0; pointer-events: none; }
