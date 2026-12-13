@@ -381,7 +381,7 @@
 #isx-root[data-era="type"] .nrb[data-mode="intro"] .nrb-meta b { color: #a32c1f; }
 #isx-root[data-era="type"] .nrb[data-mode="intro"] .nrb-next { box-shadow: inset 0 0 0 3px #bcae93, inset 0 0 0 4px #0e0c0a, 0 3px 0 #0b0a08, 0 8px 16px -4px rgba(0, 0, 0, .5); }
 #isx-root[data-era="type"] .nrb[data-mode="intro"] .nrb-next:active { transform: translateY(2px); box-shadow: inset 0 0 0 3px #bcae93, inset 0 0 0 4px #0e0c0a, 0 1px 0 #0b0a08; }
-#isx-root[data-era="type"] .nrb[data-mode="intro"] .nrb-hf { background-image: url("narr/elias-holo-ink.webp"); }
+#isx-root[data-era="type"] .nrb[data-mode="intro"] .nrb-hf { background-image: url("narr/elias-era-engr.webp"); }
 #isx-root[data-era="type"] .nrb[data-mode="intro"] .nrb-hy { display: none; }
 #isx-root[data-era="type"] .nrb[data-mode="intro"] .nrb-hg { filter: none; }
 #isx-root[data-era="type"] .nrb[data-mode="intro"] .nrb-holo { transform: rotate(-2.5deg); }
@@ -398,7 +398,7 @@
 #isx-root[data-era="telex"] .nrb[data-mode="intro"] .nrb-meta b { color: #a3271f; }
 #isx-root[data-era="telex"] .nrb[data-mode="intro"] .nrb-next { border-radius: 12px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 3px 0 #141a17, 0 8px 16px -4px rgba(0, 0, 0, .45); }
 #isx-root[data-era="telex"] .nrb[data-mode="intro"] .nrb-next:active { transform: translateY(2px); box-shadow: 0 1px 0 #141a17; }
-#isx-root[data-era="telex"] .nrb[data-mode="intro"] .nrb-hf { background-image: url("narr/elias-holo-telex.webp"); }
+#isx-root[data-era="telex"] .nrb[data-mode="intro"] .nrb-hf { background-image: url("narr/elias-era-press.webp"); }
 #isx-root[data-era="telex"] .nrb[data-mode="intro"] .nrb-hy { display: none; }
 #isx-root[data-era="telex"] .nrb[data-mode="intro"] .nrb-hg { filter: none; }
 #isx-root[data-era="telex"] .nrb[data-mode="intro"] .nrb-holo { transform: rotate(1.5deg); }
@@ -414,8 +414,8 @@
 #isx-root[data-era="term"] .nrb[data-mode="intro"] .nrb-meta { color: #4fae6e; }
 #isx-root[data-era="term"] .nrb[data-mode="intro"] .nrb-meta b { color: #ffd36a; }
 #isx-root[data-era="term"] .nrb[data-mode="intro"] .nrb-next { border-radius: 6px; box-shadow: inset 0 0 0 1px #92ffb1, 0 0 14px -2px rgba(90, 255, 150, .6); }
-#isx-root[data-era="term"] .nrb[data-mode="intro"] .nrb-hf { background-image: url("narr/elias-holo-term.webp"); }
-#isx-root[data-era="term"] .nrb[data-mode="intro"] .nrb-hy { background-image: url("narr/elias-eyes-term.webp"); }
+#isx-root[data-era="term"] .nrb[data-mode="intro"] .nrb-hf { background-image: url("narr/elias-era-pixel.webp"); }
+#isx-root[data-era="term"] .nrb[data-mode="intro"] .nrb-hy { display: none; }
 #isx-root[data-era="term"] .nrb[data-mode="intro"] .nrb-hg { filter: drop-shadow(0 0 4px rgba(90, 255, 150, .45)); }
 
 /* --- today: the glass, polished: a solid gold key, quieter secondary buttons --- */
@@ -446,3 +446,83 @@
 #isx-root:is([data-era="type"], [data-era="telex"]) .nrb[data-mode="intro"] :is(.nrb-b, .nrb-next, .nrb-ev):focus-visible { outline-color: #a32c1f; }
 #isx-root[data-era="term"] .nrb[data-mode="intro"] :is(.nrb-b, .nrb-next, .nrb-ev):focus-visible { outline-color: #92ffb1; }
 @media (prefers-reduced-motion: reduce) { #isx-root .nrb[data-shape="lens"] :is(.nrb-line, .nrb-name, .nrb-meta, .nrb-next, .nrb-b, .nrb-car, .nrb-holo, .nrb-holo::before, .nrb-hg) { transition: none !important; animation: none !important; } }
+
+/* ================= EN-1d, 13 Dec (Elias sent three portraits made for the eras: “continue now: the text box, the way the letters come in,
+   and the styling”) =================
+   His portraits by era (narr/elias-era-engr.webp, -press.webp, -pixel.webp: his own Gemini sheets, cut to four frames of 256 × 418, the paper
+   left out so the page shows through: prototypes/en-1/scripts/era/ in the work repo). The box takes the era's thing: a typed page,
+   a teleprinter's torn copy, a terminal's screen, today's glass. The letters arrive the era's way: a typist's strikes (each letter struck dark
+   and settling into the ribbon's ink, the line a little uneven, figures in the ribbon's red), a teleprinter's print head (a block stamps each
+   letter, word by word in bursts), a terminal's phosphor (each letter flashes white and cools to green, a “>” before the line). */
+#isx-root:is([data-era="type"], [data-era="telex"], [data-era="term"]) .nrb[data-mode="intro"] .nrb-hy { display: none; }
+#isx-root[data-era] .nrb[data-mode="intro"] .nrb-holo::before { inset: 0; }
+#isx-root:is([data-era="type"], [data-era="telex"], [data-era="term"]) .nrb[data-mode="intro"] .nrb-hg { inset: 7px 7px 17px; filter: none; }
+#isx-root[data-era="type"] .nrb[data-mode="intro"] .nrb-holo::before { border-radius: 4px; background: linear-gradient(rgba(255, 255, 255, .35), transparent 30%), url("look/era-paper.webp") 40px 80px / 512px 512px, #f4ecd9; box-shadow: 0 12px 24px rgba(0, 0, 0, .5), 0 0 0 1px rgba(74, 52, 30, .35), inset 0 0 0 4px rgba(244, 236, 217, 1), inset 0 0 0 5px rgba(140, 104, 56, .35); }
+#isx-root[data-era="telex"] .nrb[data-mode="intro"] .nrb-holo::before { border-radius: 1px; background: url("look/era-news.webp") 120px 40px / 512px 512px, #e4e1d7; box-shadow: 0 10px 22px rgba(0, 0, 0, .55), 0 0 0 1px rgba(0, 0, 0, .25); }
+#isx-root[data-era="telex"] .nrb[data-mode="intro"] .nrb-hg { inset: 6px 6px 18px; background: radial-gradient(circle, rgba(0, 0, 0, .2) .8px, transparent 1.2px) 0 0 / 3px 3px; }
+#isx-root[data-era="telex"] .nrb[data-mode="intro"] .nrb-hf { -webkit-mask: none; mask: none; }
+#isx-root[data-era="term"] .nrb[data-mode="intro"] .nrb-holo { transform: none; }
+#isx-root[data-era="term"] .nrb[data-mode="intro"] .nrb-holo::before { opacity: 1; border-radius: 5px; background: radial-gradient(120% 90% at 50% 40%, #082a16, #020d06); box-shadow: 0 0 0 1px rgba(120, 255, 170, .55), 0 0 0 4px #1d2124, 0 0 0 5px #3c4347, 0 12px 24px rgba(0, 0, 0, .6), 0 0 22px -4px rgba(90, 255, 150, .45); }
+#isx-root[data-era="term"] .nrb[data-mode="intro"] .nrb-holo::after { content: ""; position: absolute; inset: 0; border-radius: 5px; pointer-events: none; background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, .3) 0 1px, transparent 1px 3px); }
+#isx-root[data-era="term"] .nrb[data-mode="intro"] .nrb-hg { inset: 6px 6px 8px; filter: drop-shadow(0 0 3px rgba(90, 255, 150, .5)); }
+#isx-root[data-era="term"] .nrb[data-mode="intro"] .nrb-hf { -webkit-mask: none; mask: none; }
+
+/* the box: a typed page, a teleprinter's torn copy, a terminal's screen (on a laptop the lens's drawing gives way to the thing itself) */
+@media (min-width: 641px) {
+  #isx-root:is([data-era="type"], [data-era="telex"], [data-era="term"]) .nrb[data-shape="lens"][data-mode="intro"] .nrb-lens > * { display: none; }
+  #isx-root:is([data-era="type"], [data-era="telex"], [data-era="term"]) .nrb[data-shape="lens"][data-mode="intro"] .nrb-lens { filter: none; }
+  #isx-root[data-era="type"] .nrb[data-shape="lens"][data-mode="intro"] .nrb-lens { border-radius: 2px; background: linear-gradient(rgba(70, 48, 24, .13), transparent 20%, transparent 84%, rgba(70, 48, 24, .1)), url("look/era-paper.webp") 0 0 / 512px 512px, #f3ead7;
+    box-shadow: 0 0 0 1px rgba(70, 48, 24, .32), 0 2px 3px rgba(0, 0, 0, .2), 0 22px 36px -12px rgba(0, 0, 0, .65); }
+  #isx-root[data-era="telex"] .nrb[data-shape="lens"][data-mode="intro"]::before { content: ""; grid-area: 1 / 2; margin: 10px 4px 0; border-radius: 3px; background: rgba(0, 0, 0, .5); filter: blur(12px); }
+  #isx-root[data-era="telex"] .nrb[data-shape="lens"][data-mode="intro"] .nrb-lens { background: linear-gradient(90deg, rgba(0, 0, 0, .06), transparent 3%, transparent 97%, rgba(0, 0, 0, .06)), url("look/era-news.webp") 0 0 / 512px 512px, #f0e7c4;
+    -webkit-mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / 11px 51% repeat-x, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 11px 51% repeat-x;
+    mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / 11px 51% repeat-x, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 11px 51% repeat-x; }
+  #isx-root[data-era="term"] .nrb[data-shape="lens"][data-mode="intro"] .nrb-lens { border-radius: 24px / 30px; background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, .3) 0 1px, transparent 1px 3px), radial-gradient(130% 150% at 50% 38%, #0b3019 0%, #04170c 55%, #010a05 100%);
+    box-shadow: inset 0 0 34px rgba(80, 255, 150, .14), inset 0 0 0 1px rgba(120, 255, 170, .26), 0 0 0 8px #1f2326, 0 0 0 9px #40474b, 0 0 0 10px #0c0e0f, 0 22px 36px -10px rgba(0, 0, 0, .75); }
+  #isx-root:is([data-era="type"], [data-era="telex"], [data-era="term"]) .nrb[data-shape="lens"][data-mode="intro"] .nrb-holo { width: 124px; height: 200px; margin-top: -78px; }
+}
+/* on a phone the box is the sheet itself */
+@media (max-width: 640px) {
+  #isx-root[data-era="type"] .nrb[data-shape="lens"][data-mode="intro"] { border-radius: 3px 3px 0 0; background: linear-gradient(rgba(70, 48, 24, .14), transparent 26px), url("look/era-paper.webp") 0 0 / 512px 512px, #f2e9d6; }
+  #isx-root[data-era="telex"] .nrb[data-shape="lens"][data-mode="intro"] { border-radius: 0; background: url("look/era-news.webp") 0 0 / 512px 512px, #f0e7c4; }
+  #isx-root[data-era="term"] .nrb[data-shape="lens"][data-mode="intro"] { border-radius: 16px 16px 0 0; border: 0; background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, .3) 0 1px, transparent 1px 3px), radial-gradient(130% 120% at 50% 30%, #0b3019, #03140a 60%, #010a05);
+    box-shadow: inset 0 0 0 1px rgba(120, 255, 170, .28), 0 0 0 6px #1f2326, 0 0 0 7px #40474b, 0 -10px 30px rgba(0, 0, 0, .5); }
+  #isx-root:is([data-era="type"], [data-era="telex"], [data-era="term"]) .nrb[data-shape="lens"]:not([data-mode="line"]) .nrb-holo { width: 84px; height: 136px; top: -88px; }
+  #isx-root:is([data-era="type"], [data-era="telex"], [data-era="term"]) .nrb[data-mode="intro"] .nrb-hg { inset: 5px 5px 12px; }
+}
+/* on a laptop the bar (Back, the years, Skip) stands on the stage: on paper it takes the paper's ink, on the terminal the phosphor */
+#isx-root:is([data-era="type"], [data-era="telex"]) .nrb[data-mode="intro"] .nrb-b { color: var(--nrb-ink2); text-shadow: none; }
+#isx-root:is([data-era="type"], [data-era="telex"]) .nrb[data-mode="intro"] .nrb-ev span { color: var(--nrb-ink3); }
+#isx-root:is([data-era="type"], [data-era="telex"]) .nrb[data-mode="intro"] .nrb-ev.now span { color: #a32c1f; }
+#isx-root:is([data-era="type"], [data-era="telex"]) .nrb[data-mode="intro"] .nrb-ev i { background: var(--nrb-ink); box-shadow: none; }
+#isx-root:is([data-era="type"], [data-era="telex"]) .nrb[data-mode="intro"] .nrb-ev.lock i { background: transparent; box-shadow: 0 0 0 1px color-mix(in srgb, var(--nrb-ink) 50%, transparent); }
+#isx-root:is([data-era="type"], [data-era="telex"]) .nrb[data-mode="intro"] .nrb-ev.now i { background: #a32c1f; box-shadow: 0 0 0 3px rgba(163, 44, 31, .2); }
+#isx-root:is([data-era="type"], [data-era="telex"]) .nrb[data-mode="intro"] .nrb-tt { background: color-mix(in srgb, var(--nrb-ink) 25%, transparent); }
+#isx-root:is([data-era="type"], [data-era="telex"]) .nrb[data-mode="intro"] .nrb-tf { background: var(--nrb-ink); box-shadow: none; }
+#isx-root[data-era="term"] .nrb[data-mode="intro"] .nrb-b { color: #5fd885; text-shadow: 0 0 6px rgba(90, 255, 150, .35); }
+#isx-root[data-era="term"] .nrb[data-mode="intro"] .nrb-ev span { color: #4fae6e; font-family: "VT323", ui-monospace, monospace; font-size: 13px; }
+#isx-root[data-era="term"] .nrb[data-mode="intro"] .nrb-ev.now span { color: #b8ffcb; }
+#isx-root[data-era="term"] .nrb[data-mode="intro"] .nrb-ev i { background: #92ffb1; }
+#isx-root[data-era="term"] .nrb[data-mode="intro"] .nrb-ev.now i { background: #d6ffe1; box-shadow: 0 0 0 3px rgba(90, 255, 150, .25), 0 0 10px rgba(90, 255, 150, .8); }
+#isx-root[data-era="term"] .nrb[data-mode="intro"] .nrb-tt { background: rgba(90, 255, 150, .25); }
+#isx-root[data-era="term"] .nrb[data-mode="intro"] .nrb-tf { background: #92ffb1; box-shadow: 0 0 6px rgba(90, 255, 150, .7); }
+#isx-root[data-era="type"] .nrb[data-mode="intro"] .nrb-ev span { font-family: "Special Elite", "Courier New", monospace; letter-spacing: 0; }
+#isx-root[data-era="telex"] .nrb[data-mode="intro"] .nrb-ev span { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+
+/* the letters, the era's way */
+#isx-root[data-era="type"] .nrb[data-mode="intro"] .nrb-car { display: none; }
+#isx-root[data-era="type"] .nrb[data-mode="intro"] .nrb-line { text-shadow: 0 0 .5px rgba(42, 32, 24, .75); }
+#isx-root[data-era="type"] .nrb[data-mode="intro"] .nrb-line .c:nth-child(3n+1) { transform: translateY(.04em); }
+#isx-root[data-era="type"] .nrb[data-mode="intro"] .nrb-line .c:nth-child(4n+2) { transform: translateY(-.035em) rotate(-.8deg); }
+#isx-root[data-era="type"] .nrb[data-mode="intro"] .nrb-line .c:nth-child(5n+3) { color: #55432f; }
+#isx-root[data-era="type"] .nrb[data-mode="intro"] .nrb-line .c:nth-child(7n+5) { color: #150e07; }
+#isx-root[data-era="type"] .nrb[data-mode="intro"] .nrb-line .c.g { color: #a32c1f; }
+#isx-root[data-era="type"] .nrb[data-mode="intro"] .nrb-line .h { color: #0c0703; text-shadow: .35px 0 0 #0c0703, -.2px .2px 0 #0c0703, 0 0 2px rgba(12, 7, 3, .5); transform: translate(.03em, .03em) scale(1.05); }
+#isx-root[data-era="telex"] .nrb[data-mode="intro"] .nrb-line .h { color: transparent; text-shadow: none; background: #1e2926; }
+#isx-root[data-era="telex"] .nrb[data-mode="intro"] .nrb-car { width: .62em; background: #1e2926; }
+#isx-root[data-era="telex"] .nrb[data-mode="intro"] .nrb-line .c.g { color: #000; font-weight: 700; }
+#isx-root[data-era="term"] .nrb[data-mode="intro"] .nrb-line .h { color: #f0fff4; text-shadow: 0 0 4px #b6ffc8, 0 0 12px rgba(90, 255, 150, .95); }
+#isx-root[data-era="term"] .nrb[data-mode="intro"] .nrb-line::before { content: "> "; color: #4fae6e; }
+#isx-root[data-era="term"] .nrb[data-mode="intro"] .nrb-line .c.g { color: #e6ffec; }
+#isx-root[data-era="term"] .nrb[data-mode="intro"] .nrb-car { width: .55em; height: .9em; }
+@media (prefers-reduced-motion: reduce) { #isx-root[data-era] .nrb[data-mode="intro"] .nrb-line .h { display: none; } }

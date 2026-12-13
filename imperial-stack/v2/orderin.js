@@ -14,6 +14,7 @@
    Seam: stage.en { on(), k, start(k), end(how), sig(), beats, flagsOf(k, fired) }; X.orrEn (state that survives a redraw). */
 (function () {
   'use strict';
+  var HERE = document.currentScript && document.currentScript.src;   /* EN-1d: the era pictures are fetched beside this file when the telling begins */
   var X = window.ISX; if (!X) return;
   var KEY = 'isx-enter-profit';   /* the tab's one browser key: the same one the entry screen used, so nobody who has met the tab is made to sit through it */
   var S0 = X.orrEn = X.orrEn || { on: false, k: 0, fired: [], seen: false };
@@ -71,15 +72,34 @@
       var f = function (now) { if (!wrap.isConnected || !S0.on) return; var q = clamp((now - t0) / d, 0, 1); C.stepTo(lerp(a, y, q * q * (3 - 2 * q))); tw = q < 1 ? requestAnimationFrame(f) : 0; };
       tw = requestAnimationFrame(f);
     }
-    function apply(jump) {
-      var s = stateOf(S0.k, S0.fired), hk = -1;
-      s.F.forEach(function (f) { if (/^hl\d$/.test(f)) hk = +f.charAt(2); });
-      wrap.classList.add('intro', 'en'); wrap.dataset.scene = s.scene; wrap.classList.toggle('en-yr', s.data); wrap.dataset.en = B[S0.k].id; X.root.classList.add('orr-en-on'); X.root.dataset.era = S0.k < 4 ? 'type' : S0.k < 6 ? 'telex' : S0.k < 11 ? 'term' : 'now';   /* EN-1c, 13 Dec (Elias): the box's look follows the era told: a typewriter, a teleprinter, a terminal, today's glass */ if (window.scrollY) window.scrollTo(0, 0);   /* EN-1, 13 Dec: the telling stands alone (orderin.css: the page does not scroll under it) */
-      ENF.forEach(function (f) { wrap.classList.toggle('b-' + f, s.F.indexOf(f) >= 0); });
-      T.set(new Set(s.F), hk, s.lay); clock(S0.k);
+    /* the footnote stands under the clock: measured after each beat and again when an era's letters change the clock's size */
+    function fnAt() {
       var yr = C.counters && C.counters.querySelector('.orr-yr'), sr = stage.getBoundingClientRect(), r = yr ? yr.getBoundingClientRect() : null;
       if (T.compact) { HP = [10, Math.round(L.cy + L.ry[4] * (L.ph ? 2.5 : 1.3) + 44)]; }
       else if (r && r.width) { HP = [Math.round(r.left - sr.left), Math.round(r.bottom - sr.top) + 12]; stage.style.setProperty('--enfn', (HP[1] - 4) + 'px'); }
+    }
+    /* EN-1d, 13 Dec (Elias: “be more ambitious and do it to the whole orrery view”): the era a beat tells, and the change from one era to the
+       next as a cross-fade of the whole page (a view transition, .9 s; at once with reduced motion). The beat's own picture is already in
+       place when the old page is taken, so only the look changes in the fade. */
+    var PACE = { type: [.8, .4], telex: [1.5, 4], term: [1.5, 0], now: [1, .12] };   /* letters a second (× 40) and the pause at a space (in letters): a typist, a teleprinter's bursts word by word, a terminal's stream, today */
+    function eraOf(k) { return k < 4 ? 'type' : k < 6 ? 'telex' : k < 11 ? 'term' : 'now'; }
+    function eraTo(ne) {
+      var de = document.documentElement, was = X.root.dataset.era; if (was === ne) return;
+      if (!was && HERE && !eraTo.got) { eraTo.got = 1; ['narr/elias-era-engr.webp', 'narr/elias-era-press.webp', 'narr/elias-era-pixel.webp', 'look/era-paper.webp', 'look/era-news.webp'].forEach(function (u) { try { var im = new Image(); im.decoding = 'async'; im.src = new URL(u, HERE).href; } catch (e) { /* the rule fetches it */ } }); }
+      var go = function () { X.root.dataset.era = ne; if (S0.on) fnAt(); };
+      if (was && document.startViewTransition && !reduce() && !document.hidden) {
+        try { de.classList.add('isx-erax'); var vt = document.startViewTransition(go), done = function () { de.classList.remove('isx-erax'); }, no = function () { /* a quicker press skipped the fade */ }; vt.ready.catch(no); vt.updateCallbackDone.catch(no); vt.finished.then(done, done); return; }
+        catch (e) { de.classList.remove('isx-erax'); }
+      }
+      go();
+    }
+    function apply(jump) {
+      var s = stateOf(S0.k, S0.fired), hk = -1;
+      s.F.forEach(function (f) { if (/^hl\d$/.test(f)) hk = +f.charAt(2); });
+      wrap.classList.add('intro', 'en'); wrap.dataset.scene = s.scene; wrap.classList.toggle('en-yr', s.data); wrap.dataset.en = B[S0.k].id; X.root.classList.add('orr-en-on'); eraTo(eraOf(S0.k));   /* EN-1c/1d, 13 Dec (Elias): the box and the whole stage take the look of the era told */ if (window.scrollY) window.scrollTo(0, 0);   /* EN-1, 13 Dec: the telling stands alone (orderin.css: the page does not scroll under it) */
+      ENF.forEach(function (f) { wrap.classList.toggle('b-' + f, s.F.indexOf(f) >= 0); });
+      T.set(new Set(s.F), hk, s.lay); clock(S0.k);
+      fnAt();
       year(s.y, jump); T.camTo(s.cam, jump || reduce() ? 0 : 1100, s.y);
       C.render(st.yf);
       if (s.F.indexOf('hand') >= 0) lit(true);
@@ -110,7 +130,7 @@
       /* EN-1b (13 Dec): the box speaks to whichever stage is drawn NOW (X.orrEnLive), not to the one that opened it. The page draws the stage
          again when its room changes (a resize; the rows under the board stepping aside); the box then still held the old, detached stage:
          its place was measured on nothing (the lens left through the top of a laptop's window) and its cues changed a picture nobody saw. */
-      X.narrator.open({ id: 'profit', who: D.who, beats: B, at: S0.k, meta: meta, place: function (ph, mode) { return X.orrEnLive.place(ph, mode); }, time: TIME, skip: 'Skip', skipLabel: 'Skip the introduction', endLabel: D.end,
+      X.narrator.open({ id: 'profit', who: D.who, beats: B, at: S0.k, meta: meta, pace: function (k) { return PACE[eraOf(k)]; }, place: function (ph, mode) { return X.orrEnLive.place(ph, mode); }, time: TIME, skip: 'Skip', skipLabel: 'Skip the introduction', endLabel: D.end,
         onBeat: function (i, dir) { X.orrEnLive.beat(i, dir); },
         onCue: function (i, names, pi, all) { X.orrEnLive.cue(all); },
         onEnd: function (how) { X.orrEnLive.end(how, true); } });
@@ -132,7 +152,7 @@
       showChip();
       X.emit('enter', { tab: 'profit', act: how === 'done' ? 'go' : 'skip' });
       };
-      if (document.startViewTransition && !reduce() && !document.hidden) { try { document.startViewTransition(swap); return; } catch (e) { /* plain swap below */ } }
+      if (document.startViewTransition && !reduce() && !document.hidden) { try { var hv = document.startViewTransition(swap); hv.ready.catch(function () { /* skipped: the swap still ran */ }); return; } catch (e) { /* plain swap below */ } }
       swap();
     }
     function showChip() {
@@ -324,4 +344,4 @@
   };
 })();
 /* EN-1c, 13 Dec: the eras' fonts are fetched as soon as this file runs, so the first page is measured in the typewriter's own letters (narrator.css, EN-1c) */
-(function () { try { if (document.fonts && document.fonts.load) ['16px "Special Elite"', '500 16px "IBM Plex Mono"', '16px "VT323"'].forEach(function (f) { document.fonts.load(f).catch(function () {}); }); } catch (e) { /* the box falls back to its usual letters */ } })();
+(function () { try { if (document.fonts && document.fonts.load) ['16px "Special Elite"', '500 16px "IBM Plex Mono"', '16px "VT323"', '16px "Old Standard TT"', 'italic 16px "Old Standard TT"', '500 16px "Oswald"'].forEach(function (f) { document.fonts.load(f).catch(function () {}); }); } catch (e) { /* the box falls back to its usual letters */ } })();

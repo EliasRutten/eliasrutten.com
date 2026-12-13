@@ -181,7 +181,8 @@
     var soft = softOf(cur.who);
     if (cur.who.faces) { var fk = Math.max(0, Math.min(cur.who.faces.n - 1, P.src && P.src.face != null ? P.src.face : (cur.beats[bi].face || 0))); var fp = (cur.who.faces.n > 1 ? fk / (cur.who.faces.n - 1) * 100 : 0) + '% 0'; parts.face.style.backgroundPosition = fp; el.style.setProperty('--nrb-fp', fp); }
     var lens = skinOf(cur.who) === 'lens', plain = soft && !lens;   /* the lens keeps the story's way of typing (its pace, its breaths, the flare on each letter) in the dashboard's own face */
-    var S = L.show(P.s, { id: my, cps: (plain ? 48 : 40) * (cur.speed || 1), breath: plain ? 0 : .12, whole: w, fade: w && !rm(), sb: !soft, flare: !plain, fig: L.figs(P.s) });
+    var pc = lens && cur.pace ? cur.pace(bi) : null;   /* EN-1d: an introduction may set the pace of a beat (the order: a typist, a teleprinter, a terminal) */
+    var S = L.show(P.s, { id: my, cps: (plain ? 48 : 40) * (cur.speed || 1) * (pc ? pc[0] : 1), breath: plain ? 0 : pc ? pc[1] : .12, whole: w, fade: w && !rm(), sb: !soft, flare: !plain, fig: L.figs(P.s) });
     el.classList.toggle('nrb-talk', !w);
     parts.line.classList.add('nrb-line'); L.snap();
     if (w) { fireAll(); return; }
@@ -226,7 +227,7 @@
     if (!el) build();
     if (cur) drop('replace');
     var my = ++seq;
-    cur = { id: o.id, mode: mode, who: o.who, time: mode === 'intro' && o.time && o.time.length > 1 && skinOf(o.who) === 'lens' ? o.time : null, tmax: -1, beats: o.beats, meta: o.meta, onBeat: o.onBeat, onCue: o.onCue, onPage: o.onPage, onEnd: o.onEnd, place: o.place, endLabel: o.endLabel, speed: o.speed, alt: o.alt || null, rows: o.rows || (mode === 'line' ? 0 : (PH() ? (window.innerHeight >= 780 ? 6 : 5) : (softOf(o.who) ? 3 : 4))), back: document.activeElement && document.activeElement !== document.body ? document.activeElement : null, keep: !!o.keepFocus };
+    cur = { id: o.id, mode: mode, who: o.who, pace: o.pace || null, time: mode === 'intro' && o.time && o.time.length > 1 && skinOf(o.who) === 'lens' ? o.time : null, tmax: -1, beats: o.beats, meta: o.meta, onBeat: o.onBeat, onCue: o.onCue, onPage: o.onPage, onEnd: o.onEnd, place: o.place, endLabel: o.endLabel, speed: o.speed, alt: o.alt || null, rows: o.rows || (mode === 'line' ? 0 : (PH() ? (window.innerHeight >= 780 ? 6 : 5) : (softOf(o.who) ? 3 : 4))), back: document.activeElement && document.activeElement !== document.body ? document.activeElement : null, keep: !!o.keepFocus };
     el.dataset.mode = mode; el.dataset.tab = o.id; who(o.who);
     parts.skip.textContent = mode === 'line' ? (o.alt ? o.alt.label : '') : PH() ? 'Skip' : (o.skip || 'Skip the introduction');
     if (mode !== 'line' && o.skipLabel) parts.skip.setAttribute('aria-label', o.skipLabel); else parts.skip.removeAttribute('aria-label'); parts.skip.title = mode !== 'line' && o.skipLabel ? o.skipLabel + ' (Esc)' : '';

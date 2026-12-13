@@ -151,3 +151,66 @@ body:has(#isx-root.orr-en-on.v-profit) .er-about { display: none !important; }
 /* EN-1b (13 Dec): on a phone the page's top bar stays in view while the order is told, but the stage lay over it, so its tab picker, its way
    back and its help did not answer a tap (found by the flow check's tab path). While the telling runs the bar stands above the stage. */
 @media (max-width: 640px) { #isx-root.orr-en-on:not(.ph-pickopen) .hud-top { z-index: 71; } }
+
+/* ================= EN-1d, 13 Dec (Elias: “see if you can be more ambitious and do it to the whole orrery view”) =================
+   While the introduction is told, the whole stage takes the look of the era it tells (#isx-root[data-era], orderin.js eraOf):
+   · type  (Britain's order, to the 1930s): an engraved plate on old paper, the drawing in ink with a sepia wash, serif capitals
+   · telex (1944, the Cold War): a newspaper page, black ink on newsprint, the light printed as a halftone screen, headline capitals
+   · term  (1991 to the late 1990s): a green terminal, phosphor on black glass, scanlines, the terminal's letters
+   · now   (2001 on): today's dark glass, unchanged.
+   The stage's drawing itself is untouched: its canvas of light and its two drawings are filtered (made grey, then turned to ink or to
+   phosphor) and laid on the era's ground. Fonts: Old Standard TT and Oswald (OFL), with VT323 from EN-1c. Paper: look/era-paper.webp and
+   look/era-news.webp, drawn for this (prototypes/en-1/scripts/era/ in the work repo). */
+@font-face { font-family: "Old Standard TT"; src: url("look/fonts/old-standard-tt-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Old Standard TT"; src: url("look/fonts/old-standard-tt-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Oswald"; src: url("look/fonts/oswald-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+html.isx-erax::view-transition-group(root) { animation-duration: .9s; }
+html.isx-erax::view-transition { pointer-events: none; }   /* a press during the fade reaches the page */
+#isx-root[data-era] .orr.en .orr-stage { isolation: isolate; }
+#isx-root[data-era] .orr.en .orr-stage::before, #isx-root[data-era] .orr.en .orr-stage::after { content: none; position: absolute; pointer-events: none; }
+
+/* --- type: an engraved plate --- */
+#isx-root[data-era="type"] { background: #15100b; --flp-a: #f8f1e0; --flp-b: #e9dcc0; --flp-ink: #2b1c0f; --flp-edge: rgba(70, 46, 22, .6); --flp-hinge: rgba(70, 46, 22, .4); --flp-glow: transparent; }
+#isx-root[data-era="type"] #isx-frame { background: none; }
+#isx-root[data-era="type"] .orr.en .orr-stage { background: radial-gradient(125% 100% at 50% 46%, transparent 50%, rgba(122, 86, 42, .2) 84%, rgba(94, 62, 26, .42) 100%), url("look/era-paper.webp") 0 0 / 512px 512px, #efe5cf; border-color: #6e5536; }
+#isx-root[data-era="type"] .orr.en .orr-stage::before { content: ""; inset: 9px; z-index: 0; border: 1px solid rgba(62, 40, 18, .55); border-radius: 7px; box-shadow: 0 0 0 3px rgba(239, 229, 207, .0), 0 0 0 4px rgba(62, 40, 18, .28); }
+#isx-root[data-era="type"] .orr.en .orr-stage > :is(svg.orr-svg, svg.orr-enhs) { filter: grayscale(1) invert(1) sepia(.62) contrast(1.12); mix-blend-mode: multiply; }
+#isx-root[data-era="type"] .orr.en .orr-stage > canvas.orr-light { filter: sepia(.5) saturate(1.25); mix-blend-mode: multiply; opacity: .85; }   /* the light as a watercolour wash, as on a hand-tinted plate */
+#isx-root[data-era="type"] .orr.en .orr-svg text { font-family: "Old Standard TT", Georgia, serif !important; font-style: italic; letter-spacing: .08em; }
+#isx-root[data-era="type"] .orr.en .orr-svg .orr-stars { opacity: .28; }
+#isx-root[data-era="type"] .orr.en .orr-yr { font-family: "Old Standard TT", Georgia, serif; font-weight: 400; color: #2b1c0f; text-shadow: none; }
+#isx-root[data-era="type"] .orr.en :is(.orr-fn, .orr-c span, .orr-c b) { color: #4f3b26; text-shadow: none; font-family: "Old Standard TT", Georgia, serif; }
+
+/* --- telex: a newspaper page --- */
+#isx-root[data-era="telex"] { background: #121212; --flp-a: #222; --flp-b: #111; --flp-ink: #f1eee6; --flp-edge: rgba(0, 0, 0, .7); --flp-hinge: rgba(0, 0, 0, .9); --flp-glow: transparent; }
+#isx-root[data-era="telex"] #isx-frame { background: none; }
+#isx-root[data-era="telex"] .orr.en .orr-stage { background: radial-gradient(125% 100% at 50% 46%, transparent 58%, rgba(60, 58, 50, .18) 100%), url("look/era-news.webp") 0 0 / 512px 512px, #e5e2d8; border-color: #3b3a36; }
+#isx-root[data-era="telex"] .orr.en .orr-stage::before { content: ""; left: 14px; right: 14px; top: 9px; height: 0; z-index: 0; border-top: 3px double rgba(20, 20, 20, .7); }
+#isx-root[data-era="telex"] .orr.en .orr-stage > :is(svg.orr-svg, svg.orr-enhs) { filter: grayscale(1) invert(1) contrast(1.4) brightness(.92); mix-blend-mode: multiply; }
+#isx-root[data-era="telex"] .orr.en .orr-stage > canvas.orr-light { filter: grayscale(1) invert(1) contrast(1.3); mix-blend-mode: multiply; opacity: .6;
+  -webkit-mask: radial-gradient(circle, #000 1.15px, transparent 1.75px) 0 0 / 5px 5px, radial-gradient(circle, #000 1.15px, transparent 1.75px) 2.5px 2.5px / 5px 5px;
+  mask: radial-gradient(circle, #000 1.15px, transparent 1.75px) 0 0 / 5px 5px, radial-gradient(circle, #000 1.15px, transparent 1.75px) 2.5px 2.5px / 5px 5px; }
+#isx-root[data-era="telex"] .orr.en .orr-svg text { font-family: "Oswald", "Arial Narrow", sans-serif !important; font-weight: 500; letter-spacing: .05em; }
+#isx-root[data-era="telex"] .orr.en .orr-svg .orr-stars { opacity: .2; }
+#isx-root[data-era="telex"] .orr.en .orr-yr { font-family: "Oswald", "Arial Narrow", sans-serif; font-weight: 500; text-shadow: none; }
+#isx-root[data-era="telex"] .orr.en :is(.orr-fn, .orr-c span, .orr-c b) { color: #2a2a28; text-shadow: none; }
+
+/* --- term: a green terminal --- */
+#isx-root[data-era="term"] { background: #000; --flp-a: #062314; --flp-b: #021009; --flp-ink: #9dffb7; --flp-edge: rgba(90, 255, 150, .35); --flp-hinge: rgba(0, 0, 0, .9); --flp-glow: rgba(90, 255, 150, .75); }
+#isx-root[data-era="term"] #isx-frame { background: none; }
+#isx-root[data-era="term"] .orr.en .orr-stage { background: radial-gradient(115% 100% at 50% 45%, #072a17 0%, #03160c 52%, #010804 100%); border-color: #234030; box-shadow: inset 0 0 0 1px rgba(90, 255, 150, .1); }
+#isx-root[data-era="term"] .orr.en .orr-stage::after { content: ""; inset: 0; z-index: 6; border-radius: inherit;
+  background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, .26) 0 1px, transparent 1px 3px), radial-gradient(120% 110% at 50% 50%, transparent 62%, rgba(0, 0, 0, .55) 100%); }
+#isx-root[data-era="term"] .orr.en .orr-stage > :is(canvas.orr-light, svg.orr-svg, svg.orr-enhs) { filter: grayscale(1) sepia(1) hue-rotate(76deg) saturate(4.2) brightness(1.08); }
+#isx-root[data-era="term"] .orr.en .orr-svg text { font-family: "VT323", ui-monospace, monospace !important; font-size: 14px; letter-spacing: .06em; }
+#isx-root[data-era="term"] .orr.en .orr-yr { font-family: "VT323", ui-monospace, monospace; font-weight: 400; color: #9dffb7; text-shadow: 0 0 10px rgba(90, 255, 150, .6); }
+#isx-root[data-era="term"] .orr.en :is(.orr-fn, .orr-c span, .orr-c b) { color: #5fd885; text-shadow: 0 0 6px rgba(90, 255, 150, .35); font-family: "VT323", ui-monospace, monospace; font-size: 13px; }
+
+/* on paper the suns are drawn, not lit: a white disc ringed in ink, the light around it left to the wash (type) or the screen (telex);
+   the labels take the plate's ink; the dark ground under the bar is not there */
+#isx-root:is([data-era="type"], [data-era="telex"]) .orr.en .orr-svg :is(.en-glow, .orr-sun .gl) { opacity: 0; }
+#isx-root:is([data-era="type"], [data-era="telex"]) .orr.en .orr-svg :is(.en-core, .orr-sun .co, .ob.ctr .c) { fill: #0e0e0e; stroke: #f2e2bc; stroke-width: 1.6px; vector-effect: non-scaling-stroke; }
+#isx-root:is([data-era="type"], [data-era="telex"]) .orr.en .orr-svg :is(text, tspan) { fill: #efefef !important; }
+#isx-root:is([data-era="type"], [data-era="telex"]) .orr.en .orr-dock { background: none; }
+#isx-root[data-era="term"] .orr.en .orr-dock { background: linear-gradient(to top, rgba(1, 8, 4, .9), rgba(1, 8, 4, 0)); }
+@media (prefers-reduced-motion: reduce) { html.isx-erax::view-transition-group(root) { animation-duration: 0s; } }
