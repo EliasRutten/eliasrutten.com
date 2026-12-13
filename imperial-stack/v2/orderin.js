@@ -1,7 +1,7 @@
 /* The Imperial Stack v2 · orderin.js (round EN-1, 12 Dec 2026; handoff claude/handoffs/en-1-entrance-build-12-dec.md §2.4 and §2.5)
    THE ORDER'S ENTRANCE. It replaces the tab's entry screen (v2/enter.js, 'profit') and the prologue (IN in v2/stage8.js): the order's own
    stage comes to life beat by beat while Elias tells it in the shared box (v2/narrator.js), in his own sentences (v2/lines.js, 'profit').
-   Nothing stands in front of the stage; Skip is always there; a reader who has seen it lands on the working view, and the chip
+   Nothing stands in front of the stage; the telling cannot be skipped (his word, 13 Dec: the argument is the progression); a reader who has seen it lands on the working view, and the chip
    (“Elias Rutten · the introduction”) brings back the beat that belongs to the chapter they are in.
    The stage (v2/stage8.js) hands this file its tools once per instance (X.orrEntrance(ctx)) and asks it three things: opening() when the
    picture is first drawn, draw(g) on every drawing, and note() for the footnote under the picture.
@@ -130,7 +130,7 @@
       /* EN-1b (13 Dec): the box speaks to whichever stage is drawn NOW (X.orrEnLive), not to the one that opened it. The page draws the stage
          again when its room changes (a resize; the rows under the board stepping aside); the box then still held the old, detached stage:
          its place was measured on nothing (the lens left through the top of a laptop's window) and its cues changed a picture nobody saw. */
-      X.narrator.open({ id: 'profit', who: D.who, beats: B, at: S0.k, meta: meta, pace: function (k) { return PACE[eraOf(k)]; }, place: function (ph, mode) { return X.orrEnLive.place(ph, mode); }, time: TIME, skip: 'Skip', skipLabel: 'Skip the introduction', endLabel: D.end,
+      X.narrator.open({ id: 'profit', who: D.who, beats: B, at: S0.k, meta: meta, pace: function (k) { return PACE[eraOf(k)]; }, place: function (ph, mode) { return X.orrEnLive.place(ph, mode); }, time: TIME, noSkip: true, endLabel: D.end,
         onBeat: function (i, dir) { X.orrEnLive.beat(i, dir); },
         onCue: function (i, names, pi, all) { X.orrEnLive.cue(all); },
         onEnd: function (how) { X.orrEnLive.end(how, true); } });

@@ -36,7 +36,7 @@ const tourOff = async (p, W) => { try { const sk = p.locator('.cq', { hasText: '
 
 /* a tab's own entry screen (until LS-1's entrances replace them) is left by its Skip, pressed until it has gone; none up is fine */
 /* EN-1: the order has no entry screen any more; its introduction is told on the stage and is left by its own Skip (on a laptop the stage covers the tabs while it is told) */
-const introOff = async (p, W) => { await sleep(1500); const on = await p.evaluate(() => !!(window.ISX && ISX.narrator && ISX.narrator.mode === 'intro')).catch(() => false); if (!on) return; try { const sk = p.locator('#isx-nrb .nrb-skip').first(); await (W < 641 ? sk.tap({ timeout: 4000 }) : sk.click({ timeout: 4000 })); } catch (e) { /* gone already */ } await sleep(1200); };
+const introOff = async (p, W) => { await sleep(1500); const on = await p.evaluate(() => !!(window.ISX && ISX.narrator && ISX.narrator.mode === 'intro')).catch(() => false); if (!on) return; try { await p.evaluate(() => ISX.narrator.skip(true)); } catch (e) { /* gone already; the telling has no Skip button since 13 Dec, the check leaves it by the seam */ } await sleep(1200); };
 const enterOff = async (p, W) => { try { await p.locator('#isx-enter').waitFor({ state: 'visible', timeout: 4000 }); } catch (e) { return introOff(p, W); } for (let i = 0; i < 5 && await p.locator('#isx-enter').isVisible().catch(() => false); i++) { await sleep(1300); try { const sk = p.locator('.en-skip').first(); await (W < 641 ? sk.tap({ timeout: 3000 }) : sk.click({ timeout: 3000 })); } catch (e) { /* not ready yet */ } await sleep(900); } };
 const TESTS = {
   /* a cold open, watched at 5, 30 and 120 s */

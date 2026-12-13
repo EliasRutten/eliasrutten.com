@@ -39,7 +39,7 @@ async function open(b, [W, H, D], o = {}) {
 }
 const press = (p, W, sel, o = {}) => W < 641 ? p.locator(sel).first().tap({ timeout: 8000, ...o }) : p.locator(sel).first().click({ timeout: 8000, ...o });
 /* a tab's own entry screen (until LS-1's entrances replace them) is left by its Skip; none up is fine */
-const introOff = async (p, W) => { try { const sk = p.locator('#isx-nrb .nrb-skip').first(); await sk.waitFor({ state: 'visible', timeout: 5000 }); await (W < 641 ? sk.tap({ timeout: 4000 }) : sk.click({ timeout: 4000 })); await sleep(900); } catch (e) { /* no introduction up */ } };
+const introOff = async (p, W) => { try { await p.evaluate(() => ISX.narrator.skip(true)); await sleep(900); } catch (e) { /* no introduction up */ } };
 const enterOff = async (p, W) => { await introOff(p, W);   /* EN-1: the order opens with its introduction on the stage, the header behind it as in the old prologue; Skip is the way on */
   try { await p.locator('#isx-enter').waitFor({ state: 'visible', timeout: 1500 }); } catch (e) { return; } for (let i = 0; i < 5 && await p.locator('#isx-enter').isVisible().catch(() => false); i++) { await sleep(1300); try { const sk = p.locator('.en-skip').first(); await (W < 641 ? sk.tap({ timeout: 3000 }) : sk.click({ timeout: 3000 })); } catch (e) { /* not ready yet */ } await sleep(900); } };
 const storyUp = async p => { await p.goto(BASE); await p.waitForFunction(() => window.__ready, null, { timeout: 90000 }); await sleep(2500); };

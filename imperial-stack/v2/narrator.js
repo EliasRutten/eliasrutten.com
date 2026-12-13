@@ -140,7 +140,7 @@
   function syncBar() {
     if (!cur) return; var intro = cur.mode !== 'line', B = cur.beats[bi], lastB = bi === cur.beats.length - 1, lastP = pi === pg.length - 1;
     parts.back.disabled = bi === 0 && pi === 0; parts.back.hidden = !intro && pg.length < 2;
-    parts.skip.hidden = intro ? (lastB && lastP) : !cur.alt; parts.x.hidden = intro;
+    parts.skip.hidden = intro ? (cur.noSkip || (lastB && lastP)) : !cur.alt; parts.x.hidden = intro;
     parts.pgn.textContent = softOf(cur.who) && intro ? (bi + 1) + ' of ' + cur.beats.length : pg.length > 1 ? (pi + 1) + '/' + pg.length : '';
     el.classList.toggle('nrb-end', lastB && lastP);
     var end = lastB && lastP, lab = end ? (B.next || cur.endLabel || (intro ? 'Start' : 'Carry on')) : 'Continue';
@@ -211,7 +211,8 @@
       fired = []; if (cur.onBeat) { try { cur.onBeat(bi, 0, cur.beats[bi]); } catch (e) { /* ignore */ } } fire(keep); showPage(true, -1); return; }
     if (bi > 0) enterBeat(bi - 1, -1, true);
   }
-  function skip() { if (cur && cur.mode !== 'line') close('skip'); }
+  /* EN-1 (13 Dec, his word: the argument is the historical progression, so the order's telling cannot be skipped): an introduction opened with noSkip has no Skip button and Escape does nothing; leaving the tab still ends it. force is for the checks only (ISX.narrator.skip(true)). */
+  function skip(force) { if (cur && cur.mode !== 'line' && (force === true || !cur.noSkip)) close('skip'); }
 
   /* ---------- where the box stands ---------- */
   function place() {
@@ -227,7 +228,7 @@
     if (!el) build();
     if (cur) drop('replace');
     var my = ++seq;
-    cur = { id: o.id, mode: mode, who: o.who, pace: o.pace || null, time: mode === 'intro' && o.time && o.time.length > 1 && skinOf(o.who) === 'lens' ? o.time : null, tmax: -1, beats: o.beats, meta: o.meta, onBeat: o.onBeat, onCue: o.onCue, onPage: o.onPage, onEnd: o.onEnd, place: o.place, endLabel: o.endLabel, speed: o.speed, alt: o.alt || null, rows: o.rows || (mode === 'line' ? 0 : (PH() ? (window.innerHeight >= 780 ? 6 : 5) : (softOf(o.who) ? 3 : 4))), back: document.activeElement && document.activeElement !== document.body ? document.activeElement : null, keep: !!o.keepFocus };
+    cur = { id: o.id, mode: mode, who: o.who, pace: o.pace || null, time: mode === 'intro' && o.time && o.time.length > 1 && skinOf(o.who) === 'lens' ? o.time : null, tmax: -1, beats: o.beats, meta: o.meta, onBeat: o.onBeat, onCue: o.onCue, onPage: o.onPage, onEnd: o.onEnd, place: o.place, endLabel: o.endLabel, speed: o.speed, alt: o.alt || null, noSkip: !!o.noSkip, rows: o.rows || (mode === 'line' ? 0 : (PH() ? (window.innerHeight >= 780 ? 6 : 5) : (softOf(o.who) ? 3 : 4))), back: document.activeElement && document.activeElement !== document.body ? document.activeElement : null, keep: !!o.keepFocus };
     el.dataset.mode = mode; el.dataset.tab = o.id; who(o.who);
     parts.skip.textContent = mode === 'line' ? (o.alt ? o.alt.label : '') : PH() ? 'Skip' : (o.skip || 'Skip the introduction');
     if (mode !== 'line' && o.skipLabel) parts.skip.setAttribute('aria-label', o.skipLabel); else parts.skip.removeAttribute('aria-label'); parts.skip.title = mode !== 'line' && o.skipLabel ? o.skipLabel + ' (Esc)' : '';
