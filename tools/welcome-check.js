@@ -140,9 +140,9 @@ const PHONE_PARTS = [['#isx-cmd', '#isx-tabs'], ['#isx-globe'],   /* SJ-10b: the
     await p.evaluate(() => document.getElementById('isx-v-profit').click()); await p.waitForTimeout(800);
     ok('one tick turns off the tabs’ entry screens too', await p.evaluate(() => !document.getElementById('isx-enter')));
     await done(p);
-    p = await page('#profit', { ls: { 'isx-enter': null } }); await p.waitForFunction(() => !!document.getElementById('isx-enter'), null, { timeout: 10000 }).catch(() => {});
-    r = await p.evaluate(() => { const i = document.querySelector('#isx-enter input[data-en-off]'); return { box: !!i, k: document.querySelector('#isx-enter .en-k').textContent.replace(/\s+/g, ' ') }; });
-    ok('a tab’s entry screen carries the box, numbered “03 of 05” (the order is third since T1, 26 Nov)', r.box && /03 of 05/.test(r.k), r);
+    p = await page('#elite-network', { ls: { 'isx-enter': null } }); await p.waitForFunction(() => !!document.getElementById('isx-enter'), null, { timeout: 10000 }).catch(() => {});   /* EN-1 (12 Dec): the order has no entry screen any more (tools/entrance-check.js); the network still has one */
+    r = await p.evaluate(() => { const i = document.querySelector('#isx-enter input[data-en-off]'), k = document.querySelector('#isx-enter .en-k'); return { box: !!i, k: k ? k.textContent.replace(/\s+/g, ' ') : '' }; });
+    ok('a tab’s entry screen carries the box, numbered “05 of 05” (the network)', r.box && /05 of 05/.test(r.k), r);
     await p.waitForTimeout(5000);   /* the screen's slow arrival: a first press shows the rest at once, and moves what is under the pointer */
     await p.click('#isx-enter input[data-en-off]');
     ok('its box writes the same key', await p.evaluate(() => localStorage.getItem('isx-intro') === 'off' && !!document.getElementById('isx-enter')));

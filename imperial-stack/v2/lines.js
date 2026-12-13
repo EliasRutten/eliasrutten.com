@@ -13,7 +13,8 @@
   var X = window.ISX; if (!X) return;
   /* Elias tells the order in the dashboard's own hand, not the story's device (his word, 12 Dec): shape 'lens' is a caption in the orrery's
      materials with him as a hologram (v2/narrator.css). His four line portraits are one sheet: 0 at rest, 1 a raised brow, 2 reading (a quotation), 3 a knowing smile.
-     eyes: a second sheet of the same size, the light in his eyes (Elias, 12 Dec: “where my eyes light up”); it brightens while he speaks. */
+     eyes: a second sheet of the same size, the light in his eyes (Elias, 12 Dec: “where my eyes light up”) and a glint on his nose stud
+     (13 Dec: “a tiny bit more apparent”); it brightens while he speaks. No other cyborg parts (his word, 13 Dec). */
   var ELIAS = { id: 'elias', name: 'Elias Rutten', mono: 'ER', skin: 'lens', faces: { src: '/imperial-stack/v2/narr/elias-holo.webp', eyes: '/imperial-stack/v2/narr/elias-eyes.webp', n: 4, holo: true } };
 
   X.LINES = {
