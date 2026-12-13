@@ -74,7 +74,7 @@
     function apply(jump) {
       var s = stateOf(S0.k, S0.fired), hk = -1;
       s.F.forEach(function (f) { if (/^hl\d$/.test(f)) hk = +f.charAt(2); });
-      wrap.classList.add('intro', 'en'); wrap.dataset.scene = s.scene; wrap.classList.toggle('en-yr', s.data); wrap.dataset.en = B[S0.k].id; X.root.classList.add('orr-en-on'); if (window.scrollY) window.scrollTo(0, 0);   /* EN-1, 13 Dec: the telling stands alone (orderin.css: the page does not scroll under it) */
+      wrap.classList.add('intro', 'en'); wrap.dataset.scene = s.scene; wrap.classList.toggle('en-yr', s.data); wrap.dataset.en = B[S0.k].id; X.root.classList.add('orr-en-on'); X.root.dataset.era = S0.k < 4 ? 'type' : S0.k < 6 ? 'telex' : S0.k < 11 ? 'term' : 'now';   /* EN-1c, 13 Dec (Elias): the box's look follows the era told: a typewriter, a teleprinter, a terminal, today's glass */ if (window.scrollY) window.scrollTo(0, 0);   /* EN-1, 13 Dec: the telling stands alone (orderin.css: the page does not scroll under it) */
       ENF.forEach(function (f) { wrap.classList.toggle('b-' + f, s.F.indexOf(f) >= 0); });
       T.set(new Set(s.F), hk, s.lay); clock(S0.k);
       var yr = C.counters && C.counters.querySelector('.orr-yr'), sr = stage.getBoundingClientRect(), r = yr ? yr.getBoundingClientRect() : null;
@@ -122,7 +122,7 @@
       if (!S0.on) return; S0.on = false; cancelAnimationFrame(tw); tw = 0;
       /* EN-1, 13 Dec (motion check): the introduction's picture and the working view are two layouts (on a phone the whole picture re-flows, the clock moves 83 px),
          so a bare swap is a jump. Where the browser can, the hand-over cross-fades (a view transition, .45 s); elsewhere, and with reduced motion, it is the plain swap. */
-      var swap = function () {
+      var swap = function () { delete X.root.dataset.era;
       if (!fromBox && X.narrator && X.narrator.on === 'profit') X.narrator.close('skip');
       X.root.classList.remove('orr-en-on'); wrap.classList.remove('en', 'en-yr'); delete wrap.dataset.scene; delete wrap.dataset.en; ENF.forEach(function (f) { wrap.classList.remove('b-' + f); });
       clock(null);
@@ -323,3 +323,5 @@
       flagsOf: function (k, fired) { return stateOf(k, fired || []); }, sig: function () { var s = stateOf(S0.k, S0.fired); return s.scene + '|' + s.y + '|' + s.lay + '|' + s.cam + '|' + s.F.slice().sort().join(','); }, chip: function () { return chip; } };
   };
 })();
+/* EN-1c, 13 Dec: the eras' fonts are fetched as soon as this file runs, so the first page is measured in the typewriter's own letters (narrator.css, EN-1c) */
+(function () { try { if (document.fonts && document.fonts.load) ['16px "Special Elite"', '500 16px "IBM Plex Mono"', '16px "VT323"'].forEach(function (f) { document.fonts.load(f).catch(function () {}); }); } catch (e) { /* the box falls back to its usual letters */ } })();

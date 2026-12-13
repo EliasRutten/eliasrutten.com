@@ -342,3 +342,107 @@
   #isx-root .nrb[data-shape="lens"]:not([data-mode="line"]) .nrb-x { right: 100px; }
   #isx-root .nrb[data-shape="lens"]:not([data-mode="line"]) .nrb-time { right: 104px; }
 }
+
+/* ================= EN-1c, 13 Dec (Elias, from his phone) =================
+   “Where did your drawing go? I liked the drawing without the hologram.” In the claude.ai viewer the hologram's mask (a sheet set from the script)
+   did not apply, so a plain light panel stood where his face should be. The drawing is now painted as a background picture named here in the
+   stylesheet (no mask, no address built in a script), and the hologram's beam, base ring, stripes and sweep are gone: his drawing, as drawn.
+   “Polish the text box and button more” and “change the way things look by era”: while the order's introduction is told, the box takes the
+   look of the era it tells (orderin.js sets #isx-root[data-era]): a typewriter (Britain's order to the 1930s), a teleprinter (1944, the Cold
+   War), a terminal (1991 to the late 1990s), today's glass (2001 on). Fonts: Special Elite (Apache 2.0), IBM Plex Mono and VT323 (OFL). */
+@font-face { font-family: "Special Elite"; src: url("look/fonts/special-elite-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("look/fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "VT323"; src: url("look/fonts/vt323-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+
+/* his drawing, everywhere the narrator shows it */
+#isx-root .nrb .nrb-hc, #isx-root .nrb .nrb-he, #isx-root .nrb .nrb-hf::after { display: none; }
+#isx-root .nrb .nrb-hg { inset: 0; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .55)); }
+#isx-root .nrb .nrb-hf { background: url("narr/elias-holo.webp") var(--nrb-fp, 0% 0) / calc(var(--nrb-fn, 4) * 100%) 100% no-repeat; -webkit-mask: linear-gradient(to bottom, #000 72%, transparent 99%); mask: linear-gradient(to bottom, #000 72%, transparent 99%); animation: none !important; opacity: 1; }
+#isx-root .nrb .nrb-hy { background: url("narr/elias-eyes.webp") var(--nrb-fp, 0% 0) / calc(var(--nrb-fn, 4) * 100%) 100% no-repeat; -webkit-mask: none; mask: none; }
+#isx-root[data-look="editorial"] .nrb .nrb-hf { background-image: url("narr/elias-holo-ink.webp"); }
+#isx-root .nrb.in .nrb-hg { animation: nrb-dr .5s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes nrb-dr { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+#isx-root .nrb-chip i.f.h { background: url("narr/elias-holo.webp") 0 12% / calc(var(--nrb-fn, 4) * 100%) auto no-repeat, #0e1727; -webkit-mask: none; mask: none; }
+
+/* the eras change smoothly when the telling crosses from one to the next */
+#isx-root .nrb[data-shape="lens"] :is(.nrb-line, .nrb-name, .nrb-meta, .nrb-next, .nrb-b, .nrb-car) { transition: color .5s, background .5s, box-shadow .5s, border-color .5s; }
+#isx-root .nrb[data-shape="lens"] .nrb-lens :is(stop) { transition: stop-color .6s; }
+#isx-root .nrb[data-shape="lens"] .nrb-holo { transition: transform .6s cubic-bezier(.2, .8, .2, 1); }
+#isx-root .nrb[data-shape="lens"] .nrb-holo::before { content: ""; position: absolute; inset: 6% 0 0; border-radius: 4px; opacity: 0; transition: opacity .6s, background .6s; }
+
+/* --- a typewriter: cream paper, ribbon ink, a red ribbon for the year, a round key --- */
+#isx-root[data-era="type"] .nrb[data-shape="lens"][data-mode="intro"] { --nrl-a: #f2e9d6; --nrl-b: #e6d8bb; --nrl-edge: rgba(74, 52, 30, .3); --nrl-edge-hi: rgba(74, 52, 30, .6);
+  --nrb-ink: #2a2018; --nrb-ink2: #5d4b37; --nrb-ink3: #7d6850; --nrb-flare: #000;
+  --nrb-go: #f4ecda; --nrb-go-edge: #0e0c0a; --nrb-go-bg: radial-gradient(circle at 50% 32%, #4d453c, #1d1915 72%); }
+#isx-root[data-era="type"] .nrb[data-mode="intro"] .nrb-line { font-family: "Special Elite", "Courier New", monospace; font-size: calc(var(--nrb-s, 19px) * .9); letter-spacing: 0; text-shadow: 0 0 .6px rgba(42, 32, 24, .7); }
+#isx-root[data-era="type"] .nrb[data-mode="intro"] .nrb-car { background: #2a2018; box-shadow: none; width: 2px; }
+#isx-root[data-era="type"] .nrb[data-mode="intro"] .nrb-name { color: #2a2018; font-family: "Special Elite", "Courier New", monospace; letter-spacing: .1em; }
+#isx-root[data-era="type"] .nrb[data-mode="intro"] .nrb-meta { color: #7d6850; }
+#isx-root[data-era="type"] .nrb[data-mode="intro"] .nrb-meta b { color: #a32c1f; }
+#isx-root[data-era="type"] .nrb[data-mode="intro"] .nrb-next { box-shadow: inset 0 0 0 3px #bcae93, inset 0 0 0 4px #0e0c0a, 0 3px 0 #0b0a08, 0 8px 16px -4px rgba(0, 0, 0, .5); }
+#isx-root[data-era="type"] .nrb[data-mode="intro"] .nrb-next:active { transform: translateY(2px); box-shadow: inset 0 0 0 3px #bcae93, inset 0 0 0 4px #0e0c0a, 0 1px 0 #0b0a08; }
+#isx-root[data-era="type"] .nrb[data-mode="intro"] .nrb-hf { background-image: url("narr/elias-holo-ink.webp"); }
+#isx-root[data-era="type"] .nrb[data-mode="intro"] .nrb-hy { display: none; }
+#isx-root[data-era="type"] .nrb[data-mode="intro"] .nrb-hg { filter: none; }
+#isx-root[data-era="type"] .nrb[data-mode="intro"] .nrb-holo { transform: rotate(-2.5deg); }
+#isx-root[data-era="type"] .nrb[data-mode="intro"] .nrb-holo::before { opacity: 1; background: linear-gradient(#f4ecda, #e8dcc2); box-shadow: 0 10px 22px rgba(0, 0, 0, .5), 0 0 0 1px rgba(74, 52, 30, .25); }
+
+/* --- a teleprinter: pale green-grey roll, capitals, a bakelite key --- */
+#isx-root[data-era="telex"] .nrb[data-shape="lens"][data-mode="intro"] { --nrl-a: #e5e8de; --nrl-b: #d4d9cc; --nrl-edge: rgba(30, 46, 40, .3); --nrl-edge-hi: rgba(30, 46, 40, .6);
+  --nrb-ink: #1e2926; --nrb-ink2: #46554f; --nrb-ink3: #66756e; --nrb-flare: #000;
+  --nrb-go: #f0eadb; --nrb-go-edge: #141a17; --nrb-go-bg: linear-gradient(#4b5951, #29332d); }
+#isx-root[data-era="telex"] .nrb[data-mode="intro"] .nrb-line { font-family: "IBM Plex Mono", ui-monospace, monospace; font-weight: 500; font-size: calc(var(--nrb-s, 19px) * .8); letter-spacing: .01em; text-transform: uppercase; }
+#isx-root[data-era="telex"] .nrb[data-mode="intro"] .nrb-car { background: #1e2926; box-shadow: none; }
+#isx-root[data-era="telex"] .nrb[data-mode="intro"] .nrb-name { color: #1e2926; font-family: "IBM Plex Mono", ui-monospace, monospace; }
+#isx-root[data-era="telex"] .nrb[data-mode="intro"] .nrb-meta { color: #66756e; }
+#isx-root[data-era="telex"] .nrb[data-mode="intro"] .nrb-meta b { color: #a3271f; }
+#isx-root[data-era="telex"] .nrb[data-mode="intro"] .nrb-next { border-radius: 12px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 3px 0 #141a17, 0 8px 16px -4px rgba(0, 0, 0, .45); }
+#isx-root[data-era="telex"] .nrb[data-mode="intro"] .nrb-next:active { transform: translateY(2px); box-shadow: 0 1px 0 #141a17; }
+#isx-root[data-era="telex"] .nrb[data-mode="intro"] .nrb-hf { background-image: url("narr/elias-holo-telex.webp"); }
+#isx-root[data-era="telex"] .nrb[data-mode="intro"] .nrb-hy { display: none; }
+#isx-root[data-era="telex"] .nrb[data-mode="intro"] .nrb-hg { filter: none; }
+#isx-root[data-era="telex"] .nrb[data-mode="intro"] .nrb-holo { transform: rotate(1.5deg); }
+#isx-root[data-era="telex"] .nrb[data-mode="intro"] .nrb-holo::before { opacity: 1; background: linear-gradient(#e9ece3, #d9ded1); box-shadow: 0 10px 22px rgba(0, 0, 0, .5), 0 0 0 1px rgba(30, 46, 40, .25); }
+
+/* --- a terminal: phosphor green on black glass, a bracketed key --- */
+#isx-root[data-era="term"] .nrb[data-shape="lens"][data-mode="intro"] { --nrl-a: #05170c; --nrl-b: #020a05; --nrl-edge: rgba(90, 255, 150, .22); --nrl-edge-hi: rgba(120, 255, 170, .62);
+  --nrb-ink: #92ffb1; --nrb-ink2: #5fd885; --nrb-ink3: #4fae6e; --nrb-flare: #e9fff0;
+  --nrb-go: #92ffb1; --nrb-go-edge: #92ffb1; --nrb-go-bg: rgba(90, 255, 150, .08); }
+#isx-root[data-era="term"] .nrb[data-mode="intro"] .nrb-line { font-family: "VT323", ui-monospace, monospace; font-size: calc(var(--nrb-s, 19px) * 1.2); letter-spacing: .01em; text-shadow: 0 0 6px rgba(90, 255, 150, .55); }
+#isx-root[data-era="term"] .nrb[data-mode="intro"] .nrb-car { background: #92ffb1; box-shadow: 0 0 8px rgba(90, 255, 150, .8); }
+#isx-root[data-era="term"] .nrb[data-mode="intro"] .nrb-name { color: #92ffb1; font-family: "VT323", ui-monospace, monospace; font-size: 15px; letter-spacing: .12em; text-shadow: 0 0 6px rgba(90, 255, 150, .5); }
+#isx-root[data-era="term"] .nrb[data-mode="intro"] .nrb-meta { color: #4fae6e; }
+#isx-root[data-era="term"] .nrb[data-mode="intro"] .nrb-meta b { color: #ffd36a; }
+#isx-root[data-era="term"] .nrb[data-mode="intro"] .nrb-next { border-radius: 6px; box-shadow: inset 0 0 0 1px #92ffb1, 0 0 14px -2px rgba(90, 255, 150, .6); }
+#isx-root[data-era="term"] .nrb[data-mode="intro"] .nrb-hf { background-image: url("narr/elias-holo-term.webp"); }
+#isx-root[data-era="term"] .nrb[data-mode="intro"] .nrb-hy { background-image: url("narr/elias-eyes-term.webp"); }
+#isx-root[data-era="term"] .nrb[data-mode="intro"] .nrb-hg { filter: drop-shadow(0 0 4px rgba(90, 255, 150, .45)); }
+
+/* --- today: the glass, polished: a solid gold key, quieter secondary buttons --- */
+#isx-root[data-era="now"] .nrb[data-shape="lens"][data-mode="intro"] { --nrb-go: #1d1607; --nrb-go-edge: #f6e2ad; --nrb-go-bg: linear-gradient(#f6e2ad, #d9b665); }
+#isx-root[data-era="now"] .nrb[data-mode="intro"] .nrb-next { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), 0 0 0 1px rgba(236, 208, 143, .4), 0 10px 26px -10px rgba(236, 208, 143, .75); }
+#isx-root[data-era="now"] .nrb[data-mode="intro"] .nrb-next:hover { filter: brightness(1.06); }
+#isx-root[data-era="now"] .nrb[data-mode="intro"] .nrb-next:active { transform: translateY(1px); }
+
+/* on a phone the box itself is the sheet and the buttons, pips and track stand on it: they take the era's ink */
+@media (max-width: 640px) {
+  #isx-root[data-era="type"] .nrb[data-shape="lens"][data-mode="intro"] { background: linear-gradient(#f2e9d6, #e4d5b6); border-color: rgba(74, 52, 30, .45); box-shadow: 0 -10px 30px rgba(0, 0, 0, .45); }
+  #isx-root[data-era="telex"] .nrb[data-shape="lens"][data-mode="intro"] { background: linear-gradient(#e6e9df, #d3d8cb); border-color: rgba(30, 46, 40, .45); box-shadow: 0 -10px 30px rgba(0, 0, 0, .45); }
+  #isx-root[data-era="term"] .nrb[data-shape="lens"][data-mode="intro"] { background: linear-gradient(#061b0e, #020a05); border-color: rgba(120, 255, 170, .45); }
+  #isx-root:is([data-era="type"], [data-era="telex"]) .nrb[data-mode="intro"] .nrb-b { color: var(--nrb-ink2); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--nrb-ink2) 45%, transparent); background: none; }
+  #isx-root[data-era="term"] .nrb[data-mode="intro"] .nrb-b { color: #5fd885; box-shadow: inset 0 0 0 1px rgba(90, 255, 150, .35); background: none; }
+  #isx-root[data-era] .nrb[data-mode="intro"] .nrb-b.plain { box-shadow: none; }
+  #isx-root:is([data-era="type"], [data-era="telex"]) .nrb[data-mode="intro"] .nrb-ev i { background: var(--nrb-ink); box-shadow: none; }
+  #isx-root:is([data-era="type"], [data-era="telex"]) .nrb[data-mode="intro"] .nrb-ev.lock i { background: transparent; box-shadow: 0 0 0 1px color-mix(in srgb, var(--nrb-ink) 50%, transparent); }
+  #isx-root:is([data-era="type"], [data-era="telex"]) .nrb[data-mode="intro"] .nrb-ev.now i { background: #a32c1f; box-shadow: 0 0 0 3px rgba(163, 44, 31, .2); }
+  #isx-root:is([data-era="type"], [data-era="telex"]) .nrb[data-mode="intro"] .nrb-tt { background: color-mix(in srgb, var(--nrb-ink) 22%, transparent); }
+  #isx-root:is([data-era="type"], [data-era="telex"]) .nrb[data-mode="intro"] .nrb-tf { background: var(--nrb-ink); box-shadow: none; }
+  #isx-root[data-era="term"] .nrb[data-mode="intro"] .nrb-ev i { background: #92ffb1; }
+  #isx-root[data-era="term"] .nrb[data-mode="intro"] .nrb-tf { background: #92ffb1; box-shadow: 0 0 6px rgba(90, 255, 150, .7); }
+  #isx-root .nrb[data-shape="lens"][data-mode="intro"] .nrb-next { border-radius: 999px; }
+  #isx-root[data-era="telex"] .nrb[data-mode="intro"] .nrb-next { border-radius: 10px; }
+  #isx-root[data-era="term"] .nrb[data-mode="intro"] .nrb-next { border-radius: 4px; }
+}
+#isx-root:is([data-era="type"], [data-era="telex"]) .nrb[data-mode="intro"] :is(.nrb-b, .nrb-next, .nrb-ev):focus-visible { outline-color: #a32c1f; }
+#isx-root[data-era="term"] .nrb[data-mode="intro"] :is(.nrb-b, .nrb-next, .nrb-ev):focus-visible { outline-color: #92ffb1; }
+@media (prefers-reduced-motion: reduce) { #isx-root .nrb[data-shape="lens"] :is(.nrb-line, .nrb-name, .nrb-meta, .nrb-next, .nrb-b, .nrb-car, .nrb-holo, .nrb-holo::before, .nrb-hg) { transition: none !important; animation: none !important; } }
