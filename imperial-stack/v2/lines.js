@@ -282,7 +282,7 @@
             { e: [56, 58, 54], fl: { Y10: '▲' }, f: 4, s: 'The build-out loses its market. And then we print anyway. We always do.' }
           ] },
         rec: 'The Treasury bought back: up to $6bn per operation from 9 September 2026. The 10-year rate still averaged 5.13% in October 2026.',
-        src: 'Buybacks and the October average: as stored on the map (the line from the Treasury to bond volatility; the guide’s step 27). Links not stored.' }
+        src: 'Buybacks and the October average: as stored on the map (the line from the Treasury to bond volatility; the guide’s step 28). Links not stored.' }
     ],
     /* the secret money printer: earned when the fourth decision is signed, shown for one press, then it lives on the bar */
     printer: { f: 3, all: true, tag: 'n', s: 'Four signatures, Mr President: bills, reserves, room for the banks, buybacks. Together they print money, though nobody calls it that.', k: 'Secret money printer · unlocked', go: 'See how it prints' },
