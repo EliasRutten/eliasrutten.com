@@ -282,7 +282,7 @@
     var host = $('s2bar'); if (!host || !X.route || PH()) return;
     var marks = D.calls.map(function (C, i) {
       var done = !!S.pick[C.k] && (pg.c == null || pg.c > i || pg.t === 'rec'), here = pg.c === i;
-      return { kind: 'fork', state: (here ? 'cur ' : '') + (done ? 'done' : ''), colour: '#ffd27a', title: 'Decision ' + (i + 1) + ' · ' + C.tab, sub: C.when + (S.pick[C.k] ? ' · signed: ' + C.ticket[S.pick[C.k]].t.toLowerCase() : ''), target: i <= S.reach ? 'c' + i : null };
+      return { kind: 'fork', state: (here ? 'cur ' : '') + (done ? 'done' : ''), colour: '#ffd27a', title: 'Decision ' + (i + 1) + ' · ' + C.tab, sub: C.when + (S.pick[C.k] ? ' · signed: ' + C.ticket[S.pick[C.k]].t.toLowerCase() : ''), target: 'c' + i };
     });
     X.route.render(host, { id: 'tb', label: 'T. Bill’s briefing: four decisions', stage: $('cock') || undefined,
       back: { enabled: S.k > 0, label: 'Back' }, next: nx,
