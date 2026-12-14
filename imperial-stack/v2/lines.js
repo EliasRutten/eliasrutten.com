@@ -200,7 +200,7 @@
           figs: [
             ['under $3tn', 'bank reserves, the cash banks keep at the Fed · October 2025', 'Fed H.4.1 via Bloomberg (23 Oct 2025). Link not stored.'],
             ['$50.35bn', 'the record night at the Fed’s {{srf|standing repo}}, 31 October 2025. Its $500bn limit was never reached', 'As stored at this decision (TBAC minutes, 4 Nov 2025; Reuters via StreetInsider, 29 Dec 2025). Links not stored.'],
-            ['$2.1tn', 'mortgage bonds held by the Fed · 24 September 2025. From 1 December, what is repaid on them goes into bills: same total, different door', 'Federal Reserve, “Federal Reserve Balance Sheet Developments” (November 2025): agency mortgage-backed securities, $2,099bn on 24 Sep 2025. Into bills from 1 Dec 2025: FOMC implementation note of 29 Oct 2025 (federalreserve.gov/newsevents/pressreleases/monetary20251029a1.htm).']
+            ['$2.1tn', 'mortgage bonds held by the Fed · 24 September 2025. From 1 December, what is repaid on them goes into bills: same total, different door', 'Federal Reserve, “Federal Reserve Balance Sheet Developments” (November 2025): agency mortgage-backed securities, $2,099bn on 24 Sep 2025. Into bills from 1 Dec 2025: FOMC implementation note of 29 Oct 2025 (federalreserve.gov, release monetary20251029a1).']
           ],
           a: { t: 'Hold the line', p: 'Change nothing and create nothing. The market finds the price of a night’s cash itself, and funds that cannot pay it sell bonds.', wl: 'Who pays', w: 'funds on borrowed money, then your bond market', m: ['dearer overnight cash', 'funds forced to sell bonds', 'higher long-term rates'], fig: [0, 1],
             sig: 'We do nothing, then. The market will let us know what it thinks.' },
@@ -221,12 +221,12 @@
             { n: ['FED', 'MTG'], s: 'A second purse buys bills too: what homeowners repay on the Fed’s mortgage bonds. This one creates nothing. The Fed’s books stay the same size.' },
             { e: [1], n: ['MMF', 'BNK'], s: 'But the money comes back through bills: to money funds and dealers, not to the mortgage market, which must find other buyers. The homeowner repays either way; the Fed only chooses the door.' },
             { e: [12], f: 2, s: 'And while it buys bills, the Fed raises its rate: to 4.00%–4.25% on 9 December 2026, the second rise under Mr Warsh. It pays 4.15% on reserves from the 10th.',
-              src: 'Federal Reserve, FOMC statement of 9 Dec 2026, approved 12 to 0 (federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm), and its implementation note: interest on reserve balances 4.15% from 10 Dec 2026. The first rise under Chair Warsh: 16 Sep 2026, as stored on the map.' },
+              src: 'Federal Reserve, FOMC statement of 9 Dec 2026, approved 12 to 0 (federalreserve.gov, release monetary20261209a), and its implementation note: interest on reserve balances 4.15% from 10 Dec 2026. The first rise under Chair Warsh: 16 Sep 2026, as stored on the map.' },
             { e: [53], f: 3, s: 'The debt the public holds stands at 97% of GDP, Mr President. Every rise pays more to whoever holds the bills and the reserves.',
               src: 'Federal debt held by the public, 97.4% of GDP in the second quarter of 2026: FRED, series FYGFGDQ188S (Office of Management and Budget; St. Louis Fed), updated 28 Oct 2026.' }
           ] },
-        rec: 'On 10 December 2025 the Fed ended the $500bn limit on its standing repo and began buying bills with new reserves, about $40bn a month at first: “reserve management”, officially no change of policy. Since 1 December 2025 its mortgage repayments also go into bills. On 9 December 2026 it raised rates to 4.00%–4.25%.',
-        src: 'Federal Reserve Bank of New York, statements of 10 Dec 2025 on standing overnight repo operations (newyorkfed.org/markets/opolicy/operating_policy_251210; the limit ended on 11 Dec 2025) and on reserve management purchases (operating_policy_251210a): about $40bn in the first month; the pace since, New York Fed, The Teller Window (31 Mar 2026). “No change of policy”: John Williams, New York Fed, speech of 7 Nov 2025 (newyorkfed.org/newsevents/speeches/2025/wil251107). Mortgage repayments into bills: New York Fed statement of 29 Oct 2025 (operating_policy_251029); about $15.4bn in the month from 15 Jan 2026 (New York Fed, Treasury securities operational details). The rate: Federal Reserve, FOMC statement of 9 Dec 2026, approved 12 to 0 (federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm).' },
+        rec: 'On 10 December 2025 the Fed lifted the limit on its standing repo and began buying bills with new reserves, about $40bn a month at first: “reserve management”. Its mortgage repayments go into bills too, since 1 December 2025. On 9 December 2026 it raised rates to 4.00%–4.25%.',
+        src: 'Federal Reserve Bank of New York, statements of 10 Dec 2025 on standing overnight repo operations (newyorkfed.org/markets/opolicy/operating_policy_251210; the $500bn limit ended on 11 Dec 2025) and on reserve management purchases (operating_policy_251210a): about $40bn in the first month; the pace since, New York Fed, The Teller Window (31 Mar 2026). “No change of policy”: John Williams, New York Fed, speech of 7 Nov 2025 (newyorkfed.org/newsevents/speeches/2025/wil251107). Mortgage repayments into bills: New York Fed statement of 29 Oct 2025 (operating_policy_251029); about $15.4bn in the month from 15 Jan 2026 (New York Fed, Treasury securities operational details). The rate: Federal Reserve, FOMC statement of 9 Dec 2026, approved 12 to 0 (federalreserve.gov, release monetary20261209a).' },
       { k: '0-4', tab: 'The leverage rule', when: '2025', desk: 'The regulators',
         brief: [
           { f: 1, e: [2, 61, 63], tag: 'n', s: 'The long bonds went to funds in the Caymans, bought on borrowed money. About $1.85tn of them by the end of 2024.' },
@@ -280,7 +280,7 @@
         real: 'a',
         ans: {
           a: [
-            { e: [11], s: 'Old long bonds leave private hands. The limit doubles from $2bn an operation to at least $4bn on 9 September 2026; the operations of the 10th and the 24th run to $6bn.' },
+            { e: [11], s: 'Old long bonds leave private hands. The limit doubles from $2bn an operation to at least $4bn on 9 September 2026; on the 10th and the 24th it is set at $6bn.' },
             { n: ['TSY', 'MOV'], f: 3, s: 'Your Treasury’s stated reason, on 19 August 2026: “consistent strong sponsorship” from the market. The thirty-year had touched a nineteen-year high the day before. One admires the drafting.',
               src: 'U.S. Department of the Treasury, press release of 19 Aug 2026, “Treasury Announces Increased Sizes of Nominal Long-End Liquidity Support Buybacks Beginning September 9”. Link not stored. The 30-year’s high of 18 Aug 2026: as stored at this decision.' },
             { e: [10], fl: { MOV: '▼' }, s: 'Fewer long bonds to carry, calmer prices. The funds can borrow more against them.' },
@@ -293,7 +293,7 @@
             { e: [62], s: 'Their lenders pull back.' },
             { e: [56, 58, 54], fl: { Y10: '▲' }, f: 4, s: 'The build-out loses its market. And then we print anyway. We always do.' }
           ] },
-        rec: 'The Treasury bought back more: from 9 September 2026 the limit rose from $2bn an operation to at least $4bn, and the operations of 10 and 24 September ran to $6bn. The 10-year rate still averaged 5.13% in October 2026.',
+        rec: 'The Treasury bought back more: from 9 September 2026 the limit rose from $2bn an operation to at least $4bn, and for the operations of 10 and 24 September it was set at $6bn. The 10-year rate still averaged 5.13% in October 2026.',
         src: 'The limit: U.S. Department of the Treasury, press release of 19 Aug 2026 (link not stored). The $6bn operations: the Treasury’s buyback schedule as reported by The Hill (9 Sep 2026); 24 Sep, link not stored. The October average: as stored on the map (the line from the Treasury to bond volatility; the guide’s step 28).' }
     ],
     /* the secret money printer: earned when the fourth decision is signed, shown for one press, then it lives on the bar */
