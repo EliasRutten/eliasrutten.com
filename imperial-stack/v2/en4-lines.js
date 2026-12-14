@@ -1,0 +1,117 @@
+/* The Imperial Stack v2 · en4-lines.js (round EN-4, phase 3, 14 Dec 2026; handoff claude/handoffs/en-4-film-depths-doors-13-dec.md, part C)
+   THE ORDER IN TWO DEPTHS. Elias, 14 Dec: the pair is “The pattern” and “The longue durée”. This file adds to the order's telling in
+   v2/lines.js (profit.intro), without changing a sentence there:
+   · five establishing scenes (est), one per order, each a title card in its era's medium with the triad in the margin (v2/en4.js);
+   · a newsreel scene (reel), 1914 to 1918, between the challengers and imperial preference: the front pages of the war and the revolution;
+   · two pages, one in 1944 and one in the Cold War, so neither era passes in two presses;
+   · the archive (A:… cues): a poster, a tin, a front page or a cover shown as an insert while the line that names it is typed;
+   · eighteen scenes for the longue durée only (deep: 1), from his own prose (claude/drafts/multiplex-imperialism-proposed-6-dec.md and
+     A Civilisation Worth Defending; DEPTHS.md in imperial-stack-work, prototypes/en-4, tags every sentence with its source).
+   Every beat carries its era (type: the silent film, telex: the newspaper, term: the terminal, now: today). A deep beat stands on the
+   picture its scene comes after (inherit, below). New sentences are drafts (EN-4 report, “New copy”). */
+(function () {
+  'use strict';
+  var X = window.ISX; if (!X || !X.LINES || !X.LINES.profit) return;
+  var D = X.LINES.profit, I = D.intro; if (D.en4) return; D.en4 = true;
+  var at = function (id) { for (var i = 0; i < I.length; i++) if (I[i].id === id) return I[i]; return null; };
+  var page = function (id, k) { var b = at(id); return b ? b.pages[k] : null; };
+  var cue = function (id, k, words, flag) { var p = page(id, k); if (p) { p.cue = p.cue || []; p.cue.push([words, flag]); } };
+
+  /* ---------- the archive, on the sentences that name it ---------- */
+  cue('rivals', 0, 'conditions to catch up', 'A:door');
+  cue('late', 1, 'fenced it in', 'A:empire');
+  cue('late', 1, 'imperial preference', 'A:abdulla');
+  cue('history', 1, 'The end of history', 'A:fuku');
+
+  /* ---------- the two added pages ---------- */
+  at('y1944').pages.push({ s: 'What came out instead was a system built on the dollar, pegged to gold at $35 an ounce, in which only the debtors had to adjust.', tag: 'v' });
+  at('two').pages.push({ s: 'Europe was recovering from the Second World War, could export to American markets, and the Americans provided the security umbrella. This was of course not without self-interest, as the Americans needed a thriving bulwark against communism.', tag: 'v' });
+
+  /* ---------- the scenes the telling adds (est: a title card; reel: the newsreel) ---------- */
+  var ADD = {
+    E1: { id: 'e-britain', t: 'Britain’s Order', est: 'britain', y: 0, clk: '18  ', scene: 'gb', on: ['gbSun'], pages: [{ s: 'Part one. Britain’s Order: the workshop of the world, and its banker.' }] },
+    E2: { id: 'e-rivals', t: 'The Challengers', est: 'rivals', y: 0, clk: '1870', scene: 'gb', on: ['gbSun', 'gbRing', 'gbLoop'], pages: [{ s: 'Part two. The Challengers, and the crash, 1870 to 1945.' }] },
+    R1: { id: 'war', t: '1914 to 1918', reel: 'war', y: 0, clk: '1914', scene: 'gb', on: ['gbSun', 'gbRing', 'gbLoop', 'gbRiv'], pages: [{ s: '1914 to 1918: the war, and the revolution in Russia.' }] },
+    E3: { id: 'e-y1944', t: 'America’s Order', est: 'y1944', y: 0, clk: '1944', scene: 'cw', on: ['us'], cam: 'us', pages: [{ s: 'Part three. America’s Order. “Bretton Woods Foes Concede Acceptance”: the Associated Press, 16 July 1945.' }] },
+    E4: { id: 'e-y1991', t: 'One world market', est: 'y1991', y: 0, clk: '1991', scene: 'cw', on: ['us', 'al', 'alp', 'cwPole', 'cwBloc'], cam: 'all', pages: [{ s: 'World order BIOS, 26 December 1991. USSR: dissolved. Camps: one. Loading one world market. WTO, 1 January 1995: ready.' }] },
+    E5: { id: 'e-now', t: 'Today', est: 'now', y: 2001, lay: 'earn', scene: '', on: ['full', 'names'], cam: 'cn', pages: [{ s: '2001 to today. One market, two poles: the order as it stands.' }] }
+  };
+  /* ---------- the longue durée (deep: 1). [scene id, after which beat, era, clock, pages] ---------- */
+  var DEEP = [
+    ['l1', 'Three times before', '^', 'type', '13  ', [
+      '“In order to comprehend German fascism, we must revert to Ricardian England,” wrote Karl Polanyi in 1944.',
+      'Before we get to 1944 and the dollar, we go back to the thirteenth century, because what the United States is doing today has been done three times before: by Genoa, by Amsterdam and by London.',
+      'A centre grows rich on trade and production; its methods spread; profits fall; its capital withdraws into finance; and the state is put to work to defend the returns.',
+      'Watch for that sequence. It returns in every era of this telling.']],
+    ['l2', 'Genoa', 'l1', 'type', '15  ', [
+      'The getting was good as long as there were goods to be gotten, and everyone became more prosperous in the process.',
+      'War became the sink for excess capital, part of what the historian Frederic Lane, on whom Arrighi draws, called the ‘protection-producing industry’.',
+      'Spain provided the military muscle for global conquest, while Genoa provided the financial management, launching what Arrighi counts as the first global cycle of capitalism.']],
+    ['l3', 'Amsterdam', 'l2', 'type', '1689', [
+      'The chokepoint that undid them was a law.',
+      'Unable to stop England’s rise, Dutch capital bought a share in it: it invested in the English national debt and in English stock, all the more after a Dutch prince, William of Orange, took the English throne in 1689. The old centre financed the new one.']],
+    ['l4', 'London', 'l3', 'type', '18  ', ['Britain inherited the method and scaled it up to the whole world.']],
+    ['l5', 'What the hegemon does next', 'late', 'type', '1932', [
+      'Instead, capital owners pull back from production and start investing in high-return specialised production, or simply start speculating globally.',
+      'A rising power thinks like an engineer. A ruling power thinks like an investor.']],
+    ['l6', 'Legacy assets', 'l5', 'type', '1949', [
+      'Where the earlier empire had ruled through economic superiority, this so-called sterling area was ruled by force and coercion.',
+      'After the war, it effectively shook down its former colonies: in 1949 it devalued sterling by 30 per cent while most of those balances were still unsettled, and what it owed them, measured in dollars, shrank by almost a third overnight.']],
+    ['l7', 'The bancor', 'y1944', 'telex', '1944', [
+      'Keynes had proposed an international clearing union with its own currency, the bancor, and a rule that cut both ways: countries that piled up surpluses would be penalised as severely as those that ran deficits. The United States, then the world’s great creditor, vetoed it.',
+      'It did prove serviceable. The question is to whom.']],
+    ['l8', 'One bloc', 'l7', 'telex', '1947', ['The bargain that was meant to include everyone became the economic constitution of one bloc.']],
+    ['l9', 'London, the hub', 'two', 'telex', '1960', ['This offshore pool of dollars, the eurodollar market, sat outside every state’s rulebook, and Washington tolerated and then encouraged it.']],
+    ['l10', '1971', 'l9', 'telex', '1971', ['In August 1971 the gold link was severed; the world economy remained dollar-centred, now without formal constraint on the US deficit. The result was not the resolution of contradiction but its reorganisation.'], [['the gold link was severed', 'A:nixon']]],
+    ['l11', 'The petrodollar and the bailiff', 'l10', 'telex', '1974', [
+      'The absorber was Wall Street: the banks lent the oil money on to the Global South.',
+      'A financial crisis in the periphery does not weaken the regime; it feeds it.',
+      'That is what I mean by the weaponisation of capital flows: they are not meant to balance. They are the imperial arm of American financial planning.']],
+    ['l12', '1997', 'again', 'term', null, ['The same playbook ran during the Asian financial crisis of 1997, after which many countries, wary of ever needing the IMF again, started to run surpluses and pile up dollar reserves as self-insurance, and thus reinforced the same system.']],
+    ['l13', 'The euro', 'l12', 'term', null, [
+      'In fact, as I argued in A Civilisation Worth Defending, the euro was the crystallisation of the same imperial logic of open capital flows, only within the EU.',
+      'When Maastricht enshrined that asymmetry in 1992 — removing the last monetary safety valves without building the fiscal architecture to replace them — it didn’t complete the European project. It perverted it.']],
+    ['l14', 'Each fix the next crisis', 'recycle', 'now', null, ['So: the state under Bretton Woods, the banks in the petrodollar years, the household through its mortgage, and then the state again through its deficit. Each was the answer to the crisis before it.']],
+    ['l15', '2014', 'l14', 'now', null, ['2014 is also the year in which the world’s central banks stopped adding to their American debt. That is where the present cycle begins.']],
+    ['l16', 'Pax Silica, the new sterling area', 'crisis', 'now', null, [
+      'Pax Americana has ended. The American ruling class has admitted as much by naming the new age Pax Silica.',
+      'It is the WTO’s aim, made coercive and informal.']],
+    ['l17', 'More Concert of Europe than Cold War', 'l16', 'now', null, [
+      'Multiplex refers to a cinema in which several films play at once on different screens.',
+      'The better comparison is the Concert of Europe.',
+      'Picture the Concert of Europe, hyperglobalised and hypertechnological: an order that has taken something from each of its two predecessors and is neither.']],
+    ['l18', 'Every order', 'l17', 'now', null, ['Each settlement resolved the crisis before it and seeded the one after. Every peace carried the seeds of the next conflict; every order the logic of its own undoing.']]
+  ];
+
+  /* the order of the whole telling: [what, before or after which beat] */
+  var out = [], pos = function (id) { for (var i = 0; i < out.length; i++) if (out[i].id === id) return i; return -1; };
+  I.forEach(function (b) { out.push(b); });
+  var before = function (id, b) { var k = pos(id); out.splice(k < 0 ? out.length : k, 0, b); };
+  var after = function (id, b) { var k = pos(id); out.splice(k < 0 ? out.length : k + 1, 0, b); };
+  before('britain', ADD.E1); before('rivals', ADD.E2); before('late', ADD.R1); before('y1944', ADD.E3); before('y1991', ADD.E4); before('billion', ADD.E5);
+  /* a deep beat stands on the picture its scene comes after: the beat's own flags and every flag its lines fired */
+  var inherit = function (b) { var o = (b.on || []).slice(); (b.pages || []).forEach(function (p) { (p.on || []).forEach(function (f) { o.push(f); }); (p.cue || []).forEach(function (c) { c.slice(1).forEach(function (f) { if (!/^A:/.test(f)) o.push(f); }); }); }); return o; };
+  DEEP.forEach(function (d) {
+    var prev = d[2] === '^' ? null : out[pos(d[2])], b = { id: d[0], t: d[1], deep: 1, era: d[3], y: prev ? prev.y : 0, lay: prev && prev.lay, scene: prev ? prev.scene : 'gb', cam: prev && prev.cam, on: prev ? inherit(prev) : [], pages: d[5].map(function (s) { return { s: s, tag: 'v' }; }) };
+    if (d[4]) b.clk = d[4]; else if (prev && prev.clk != null) b.clk = prev.clk;
+    if (d[6]) d[6].forEach(function (c) { b.pages.forEach(function (p) { if (p.s.indexOf(c[0]) >= 0) p.cue = (p.cue || []).concat([[c[0], c[1]]]); }); });
+    if (d[2] === '^') before('e-britain', b); else after(d[2], b);
+  });
+  /* the era of every beat (v2/orderin.js used to count beats; the new scenes moved the counts) */
+  var ERA = { 'e-britain': 'type', britain: 'type', machine: 'type', 'e-rivals': 'type', rivals: 'type', war: 'type', late: 'type', 'e-y1944': 'telex', y1944: 'telex', two: 'telex', 'e-y1991': 'term', y1991: 'term', history: 'term', market: 'term', pyramid: 'term', again: 'term', 'e-now': 'now' };
+  var e = 'type'; out.forEach(function (b) { if (b.era) e = b.era; else if (ERA[b.id]) e = ERA[b.id]; b.era = b.era || e; });
+  /* est and reel scenes show whole: their card is the page, and a press never has to finish typing nobody sees */
+  out.forEach(function (b) { if (b.est || b.reel) b.whole = 1; });
+  D.intro = out;
+  var tAfter = function (id, ev) { for (var k = 0; k < D.time.length; k++) if (D.time[k][0] === id) { D.time.splice(k + 1, 0, ev); return; } };
+  tAfter('rivals', ['war', '1914', 'The war']); tAfter('two', ['l10', '1971', 'The gold link severed']);
+  D.time.unshift(['l1', '1300s', 'Three times before']);
+
+  /* the two depths: the pattern leaves out the deep scenes */
+  D.depths = {
+    pattern: { name: 'The pattern', line: 'The cycle every order runs through, and where we stand in it.' },
+    longue: { name: 'The longue durée', line: 'From Genoa to Britain’s empire to today’s interregnum, with the inventions, ideas and institutions behind every turn.', wip: 'Draft: the added sentences still wait for Elias’s check against his text.' }
+  };
+  D.beatsOf = function (depth) { return D.intro.filter(function (b) { return depth === 'longue' || !b.deep; }); };
+  D.minutes = function (depth) { var w = 0, n = 0; D.beatsOf(depth).forEach(function (b) { n++; b.pages.forEach(function (p) { w += p.s.split(/\s+/).length; }); }); return { scenes: n, min: Math.round(w / 140 + n * .04) }; };
+})();

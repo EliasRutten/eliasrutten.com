@@ -171,7 +171,7 @@
   function go(i) { if (!cur) return; var L = window.LINE; if (L && L.typing && L.typing()) L.finish(); el.classList.remove('nrb-talk'); i = Math.max(0, Math.min(cur.beats.length - 1, i)); if (i === bi) return; enterBeat(i, i < bi ? 0 : 1, i < bi); }
   function showPage(whole, dir) {
     var P = pg[pi], L = window.LINE; if (!P || !cur) return; clearCues(); var my = ++tok;
-    var w = whole || rm() || !L;
+    var w = whole || rm() || !L || !!(cur.beats[bi] && cur.beats[bi].whole);   /* EN-4: a title card or a newsreel shows its page whole */
     syncBar();
     if (cur.onPage) { try { cur.onPage(bi, pi, pg.length, P); } catch (e) { /* ignore */ } }
     if (P.on && P.on.length) fire(P.on);
@@ -199,6 +199,7 @@
   }
   function next() {
     if (!cur) return; var L = window.LINE;
+    if (cur.hold && cur.hold()) return;   /* EN-4: a press during a rupture or the newsreel finishes it first */
     if (L && L.typing && L.typing()) { L.finish(); fireAll(); el.classList.remove('nrb-talk'); return; }   /* a press never skips: first the page whole */
     fireAll();
     if (pi < pg.length - 1) { for (var k = 0; k <= pi; k++) { /* cues of pages read stay fired */ } pi++; showPage(false, 1); return; }
@@ -228,7 +229,7 @@
     if (!el) build();
     if (cur) drop('replace');
     var my = ++seq;
-    cur = { id: o.id, mode: mode, who: o.who, pace: o.pace || null, time: mode === 'intro' && o.time && o.time.length > 1 && skinOf(o.who) === 'lens' ? o.time : null, tmax: -1, beats: o.beats, meta: o.meta, onBeat: o.onBeat, onCue: o.onCue, onPage: o.onPage, onEnd: o.onEnd, place: o.place, endLabel: o.endLabel, speed: o.speed, alt: o.alt || null, noSkip: !!o.noSkip, rows: o.rows || (mode === 'line' ? 0 : (PH() ? (window.innerHeight >= 780 ? 6 : 5) : (softOf(o.who) ? 3 : 4))), back: document.activeElement && document.activeElement !== document.body ? document.activeElement : null, keep: !!o.keepFocus };
+    cur = { id: o.id, mode: mode, who: o.who, pace: o.pace || null, time: mode === 'intro' && o.time && o.time.length > 1 && skinOf(o.who) === 'lens' ? o.time : null, tmax: -1, beats: o.beats, meta: o.meta, onBeat: o.onBeat, onCue: o.onCue, onPage: o.onPage, onEnd: o.onEnd, hold: o.hold || null, place: o.place, endLabel: o.endLabel, speed: o.speed, alt: o.alt || null, noSkip: !!o.noSkip, rows: o.rows || (mode === 'line' ? 0 : (PH() ? (window.innerHeight >= 780 ? 6 : 5) : (softOf(o.who) ? 3 : 4))), back: document.activeElement && document.activeElement !== document.body ? document.activeElement : null, keep: !!o.keepFocus };
     el.dataset.mode = mode; el.dataset.tab = o.id; who(o.who);
     parts.skip.textContent = mode === 'line' ? (o.alt ? o.alt.label : '') : PH() ? 'Skip' : (o.skip || 'Skip the introduction');
     if (mode !== 'line' && o.skipLabel) parts.skip.setAttribute('aria-label', o.skipLabel); else parts.skip.removeAttribute('aria-label'); parts.skip.title = mode !== 'line' && o.skipLabel ? o.skipLabel + ' (Esc)' : '';

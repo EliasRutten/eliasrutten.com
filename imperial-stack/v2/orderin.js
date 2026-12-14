@@ -57,7 +57,7 @@
   X.orrEntrance = function (T) {
     var C = T.C, st = T.st, L = T.L, Vw = T.Vw, Sx = T.Sx, Sy = T.Sy, el = T.el, wrap = T.wrap, stage = T.stage, gV = T.gV, gT = T.gT, isoB = T.isoB, clamp = T.clamp, lerp = T.lerp, reduce = T.reduce;
     var D = X.LINES && X.LINES.profit; if (!D || T.full) return null;
-    var B = D.intro, N = B.length, tw = 0, chip = null, litT = 0;
+    var B = D.beatsOf ? D.beatsOf(S0.depth || 'pattern') : D.intro, N = B.length, tw = 0, chip = null, litT = 0;   /* EN-4: the telling has two depths (v2/en4-lines.js); B is the chosen one */
 
     /* ---------- what a beat shows ---------- */
     function stateOf(k, fired) {
@@ -82,11 +82,13 @@
        next as a cross-fade of the whole page (a view transition, .9 s; at once with reduced motion). The beat's own picture is already in
        place when the old page is taken, so only the look changes in the fade. */
     var PACE = { type: [.8, .4], telex: [1.5, 4], term: [1.5, 0], now: [1, .12] };   /* letters a second (× 40) and the pause at a space (in letters): a typist, a teleprinter's bursts word by word, a terminal's stream, today */
-    function eraOf(k) { return k < 4 ? 'type' : k < 6 ? 'telex' : k < 11 ? 'term' : 'now'; }
+    function eraOf(k) { if (B[k] && B[k].era) return B[k].era; return k < 4 ? 'type' : k < 6 ? 'telex' : k < 11 ? 'term' : 'now'; }   /* EN-4: every beat carries its era (v2/en4-lines.js) */
     function eraTo(ne) {
       var de = document.documentElement, was = X.root.dataset.era; if (was === ne) return;
       if (!was && HERE && !eraTo.got) { eraTo.got = 1; ['narr/elias-era-engr.webp', 'narr/elias-era-press.webp', 'narr/elias-era-pixel.webp', 'look/era-paper.webp', 'look/era-news.webp'].forEach(function (u) { try { var im = new Image(); im.decoding = 'async'; im.src = new URL(u, HERE).href; } catch (e) { /* the rule fetches it */ } }); }
       var go = function () { X.root.dataset.era = ne; if (S0.on) fnAt(); };
+      /* EN-4 (Elias, 13 Dec: “the change of era needs a real transition”): going forward into a new era, the rupture of v2/en4.js runs and calls go at its turn */
+      if (was && X.en4 && S0.on && X.en4.rupture(was, ne, go, B[S0.k])) return;
       if (was && document.startViewTransition && !reduce() && !document.hidden) {
         try { de.classList.add('isx-erax'); var vt = document.startViewTransition(go), done = function () { de.classList.remove('isx-erax'); }, no = function () { /* a quicker press skipped the fade */ }; vt.ready.catch(no); vt.updateCallbackDone.catch(no); vt.finished.then(done, done); return; }
         catch (e) { de.classList.remove('isx-erax'); }
@@ -99,6 +101,7 @@
       wrap.classList.add('intro', 'en'); wrap.dataset.scene = s.scene; wrap.classList.toggle('en-yr', s.data); wrap.dataset.en = B[S0.k].id; X.root.classList.add('orr-en-on'); eraTo(eraOf(S0.k));   /* EN-1c/1d, 13 Dec (Elias): the box and the whole stage take the look of the era told */ if (window.scrollY) window.scrollTo(0, 0);   /* EN-1, 13 Dec: the telling stands alone (orderin.css: the page does not scroll under it) */
       ENF.forEach(function (f) { wrap.classList.toggle('b-' + f, s.F.indexOf(f) >= 0); });
       T.set(new Set(s.F), hk, s.lay); clock(S0.k);
+      if (X.en4) X.en4.beat(B[S0.k], s.F, eraOf(S0.k), { stage: stage, wrap: wrap, hp: HP });   /* EN-4: the establishing card, the newsreel, the archive's inserts, the film's motion */
       fnAt();
       year(s.y, jump); T.camTo(s.cam, jump || reduce() ? 0 : 1100, s.y);
       C.render(st.yf);
@@ -119,9 +122,12 @@
       var PB = C.pbox(), HW = 120, w = Math.round(Math.max(600, Math.min(880, PB.wp - 60, r.width - 60 - HW))) + HW, cx = r.left + PB.ox + PB.wp / 2;   /* the lens is centred on the picture's axis; the hologram stands at its left end (HW: its column in narrator.css) */
       return { b: b, x: Math.round(Math.max(r.left + 16, Math.min(r.right - 20 - w, cx - (w - HW) / 2 - HW))), w: w }; }
     function meta(b, i, ev) { return ev ? '<b>' + X.util.esc(ev.y) + '</b> · ' + X.util.esc(ev.t) : '<b>' + D.n + ' of 05</b> · ' + X.util.esc(D.tab) + ' · ' + X.util.esc(b.t); }
-    var TIME = (D.time || []).map(function (e) { var at = -1; B.forEach(function (b, k) { if (b.id === e[0]) at = k; }); return { at: at, y: e[1], t: e[2] }; }).filter(function (e) { return e.at >= 0; });
-    function start(k) {
+    function timeOf() { return (D.time || []).map(function (e) { var at = -1; B.forEach(function (b, k) { if (b.id === e[0]) at = k; }); return { at: at, y: e[1], t: e[2] }; }).filter(function (e) { return e.at >= 0; }); }
+    var TIME = timeOf();
+    function start(k, depth) {
       if (!X.narrator) return false;
+      if (depth || !S0.depth) { S0.depth = depth || S0.depth || 'pattern'; if (D.beatsOf) { B = D.beatsOf(S0.depth); N = B.length; TIME = timeOf(); } }   /* EN-4: the depth the reader chose on the landing */
+      if (X.en4) X.en4.landOff();
       T.filmStop(); S0.on = true; S0.k = clamp(k || 0, 0, N - 1); S0.fired = []; S0.seen = true; X.orrOpened = true;
       if (X.util) X.util.stSet(KEY, '1');
       st.intro = true; st.reach = false; if (st.step) C.setStep(null); if (st.sel) C.unpick();
@@ -130,7 +136,7 @@
       /* EN-1b (13 Dec): the box speaks to whichever stage is drawn NOW (X.orrEnLive), not to the one that opened it. The page draws the stage
          again when its room changes (a resize; the rows under the board stepping aside); the box then still held the old, detached stage:
          its place was measured on nothing (the lens left through the top of a laptop's window) and its cues changed a picture nobody saw. */
-      X.narrator.open({ id: 'profit', who: D.who, beats: B, at: S0.k, meta: meta, pace: function (k) { return PACE[eraOf(k)]; }, place: function (ph, mode) { return X.orrEnLive.place(ph, mode); }, time: TIME, noSkip: true, endLabel: D.end,
+      X.narrator.open({ id: 'profit', who: D.who, beats: B, at: S0.k, meta: meta, pace: function (k) { return PACE[eraOf(k)]; }, place: function (ph, mode) { return X.orrEnLive.place(ph, mode); }, time: TIME, noSkip: true, endLabel: D.end, hold: function () { return !!(X.en4 && X.en4.hold()); },
         onBeat: function (i, dir) { X.orrEnLive.beat(i, dir); },
         onCue: function (i, names, pi, all) { X.orrEnLive.cue(all); },
         onEnd: function (how) { X.orrEnLive.end(how, true); } });
@@ -142,6 +148,7 @@
       if (!S0.on) return; S0.on = false; cancelAnimationFrame(tw); tw = 0;
       /* EN-1, 13 Dec (motion check): the introduction's picture and the working view are two layouts (on a phone the whole picture re-flows, the clock moves 83 px),
          so a bare swap is a jump. Where the browser can, the hand-over cross-fades (a view transition, .45 s); elsewhere, and with reduced motion, it is the plain swap. */
+      if (X.en4) X.en4.end();
       var swap = function () { delete X.root.dataset.era;
       if (!fromBox && X.narrator && X.narrator.on === 'profit') X.narrator.close('skip');
       X.root.classList.remove('orr-en-on'); wrap.classList.remove('en', 'en-yr'); delete wrap.dataset.scene; delete wrap.dataset.en; ENF.forEach(function (f) { wrap.classList.remove('b-' + f); });
@@ -160,14 +167,17 @@
       chip = X.narrator.chip({ id: 'profit', who: D.who, host: stage, label: D.chip, title: 'What the introduction said about this chapter; or play it again',
         onPress: function () { var ch = T.chapter(), id = D.steps[ch] || B[0].id, b = B.filter(function (x) { return x.id === id; })[0] || B[0];
           X.narrator.say({ id: 'profit', who: D.who, pages: b.pages.map(function (p) { return { s: p.s }; }), meta: function () { return '<b>' + X.util.esc(b.t) + '</b> · from the introduction'; }, place: function (ph, mode) { return X.orrEnLive.place(ph, mode); }, next: 'Close', keepFocus: false,
-            alt: { label: 'Play the introduction', fn: function () { start(0); } } }); } });
+            alt: { label: X.en4 ? 'Tell it again' : 'Play the introduction', fn: function () { if (X.en4 && X.en4.land(landOpts())) return; start(0); } } }); } });
     }
     /* the picture's first drawing: a first visit to the tab gets the entrance; anyone else the working view and the chip */
     function opening() {
       if (S0.on) { resume(); return true; }
       if (X.orrOpened) { if (S0.seen || seen()) showChip(); return false; }
-      if (off() || seen() || !X.narrator) { X.orrOpened = true; if (!off()) showChip(); return false; }
-      X.orrOpened = true; st.intro = true; wrap.classList.add('intro', 'en'); wrap.dataset.scene = 'gb'; T.set(new Set(), -1, 'earn'); T.calm(); clock(0);
+      if (off() || !X.narrator || (seen() && !X.en4)) { X.orrOpened = true; if (!off()) showChip(); return false; }   /* EN-4: the landing opens whenever the tab does, so a reader who has seen the telling meets it too */
+      X.orrOpened = true;
+      /* EN-4 (Elias, 13 Dec: “the order should open on its own landing page”): the landing, then the depth the reader chooses; one press goes straight to the years */
+      if (X.en4 && X.en4.land(landOpts())) return false;
+      st.intro = true; wrap.classList.add('intro', 'en'); wrap.dataset.scene = 'gb'; T.set(new Set(), -1, 'earn'); T.calm(); clock(0);
       var t0 = performance.now(), poll = function () {
         if (!wrap.isConnected || S0.on) return;
         if (X.view !== 'profit' || document.hidden || (X.enter && X.enter.on) || X.root.classList.contains('op-on')) { if (performance.now() - t0 < 120000) setTimeout(poll, 300); return; }
@@ -175,10 +185,11 @@
       setTimeout(poll, reduce() ? 0 : 350);
       return true;
     }
+    function landOpts() { return { go: function (depth) { start(0, depth); }, skip: function () { if (S0.on) end('skip'); else { S0.seen = true; if (X.util) X.util.stSet(KEY, '1'); showChip(); } }, D: D, stage: stage }; }
     function resume() { if (!S0.on) return; st.intro = true; apply(true); T.calm(); if (X.narrator && X.narrator.on === 'profit') X.narrator.relay(); }
     if (X.on && !X.orrEnBound) { X.orrEnBound = true;
-      X.on('view', function (v) { if (v !== 'profit' && S0.on && X.orrEnLive) X.orrEnLive.end('skip'); if (v !== 'profit' && X.narrator && X.narrator.on === 'profit') X.narrator.close('close'); }); }
-    X.orrEnLive = { end: end, start: start, place: place, beat: function (i, dir) { S0.k = i; S0.fired = []; apply(dir <= 0); }, cue: function (all) { S0.fired = all; apply(false); } };
+      X.on('view', function (v) { if (v === 'profit' && !S0.on && X.orrOpened && X.orrEnLive && X.orrEnLive.land && !off()) setTimeout(function () { if (X.view === 'profit' && !S0.on) X.orrEnLive.land(); }, 60); if (v !== 'profit' && X.en4) X.en4.landOff(true); if (v !== 'profit' && S0.on && X.orrEnLive) X.orrEnLive.end('skip'); if (v !== 'profit' && X.narrator && X.narrator.on === 'profit') X.narrator.close('close'); }); }
+    X.orrEnLive = { end: end, start: start, place: place, land: function () { return X.en4 && X.en4.land(landOpts()); }, depth: function () { return S0.depth; }, clockTo: function (t) { var yr = C.counters && C.counters.querySelector('.orr-yr'); if (!yr || !X.flip) return; yr._hold = t; X.flip(yr, String(Math.round(st.yf))); }, beat: function (i, dir) { S0.k = i; S0.fired = []; apply(dir <= 0); }, cue: function (all) { S0.fired = all; apply(false); } };
 
     /* ---------- the drawings ---------- */
     var NS = 'en-', gE = el('g', { class: 'orr-en', 'aria-hidden': 'true' }), gH = el('g', { class: 'orr-enh', 'aria-hidden': 'true' }), made = false, P = {}, TX = {}, H = {}, HP = [16, 200];

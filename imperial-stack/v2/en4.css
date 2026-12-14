@@ -1,0 +1,210 @@
+/* The Imperial Stack v2 · en4.css (round EN-4, phase 3, 14 Dec 2026): the order as a film (v2/en4.js). Loaded last, after the Look.
+   A · the 1800s as a silent film (Elias, 14 Dec: “the new film one is better … make the lines clearer”; the nose stud stays)
+   B · the establishing cards, the triad, the archive's inserts, the newsreel, the ruptures
+   D · the landing. Only opacity and transform move; nothing moves under reduced motion or Pause motion (en4-run is then off). */
+
+/* ---------- A · the film ---------- */
+#isx-root[data-era="type"] { background: #070707; --flp-a: #1b1b1b; --flp-b: #101010; --flp-ink: #f1efe9; --flp-edge: rgba(255, 255, 255, .22); --flp-hinge: rgba(0, 0, 0, .9); --flp-glow: transparent; }
+#isx-root[data-era="type"] .orr.en .orr-stage { background: radial-gradient(120% 105% at 50% 46%, transparent 50%, rgba(0, 0, 0, .28) 78%, rgba(0, 0, 0, .8) 100%), radial-gradient(70% 60% at 50% 45%, #ecebe6, #d6d4ce 80%), #d6d4ce;
+  border-color: #000; border-radius: 18px / 22px; box-shadow: 0 0 0 6px #070707, 0 0 36px 8px rgba(0, 0, 0, .85) inset; }
+#isx-root[data-era="type"] .orr.en .orr-stage::before { inset: 14px; border: 1px solid rgba(20, 20, 20, .4); border-radius: 12px; box-shadow: none; }
+/* clearer lines (14 Dec): the drawing is inverted to ink and given more contrast, with no sepia and no blending, so a hairline reads as a line */
+#isx-root[data-era="type"] .orr.en .orr-stage > :is(svg.orr-svg, svg.orr-enhs) { filter: grayscale(1) invert(1) contrast(2.6) brightness(.36); mix-blend-mode: normal; }
+#isx-root[data-era="type"] .orr.en .orr-stage > canvas.orr-light { filter: grayscale(1) contrast(1.1); mix-blend-mode: multiply; opacity: .55; }
+#isx-root[data-era="type"] .orr.en .orr-svg text { font-family: "Old Standard TT", Georgia, serif !important; font-style: normal; letter-spacing: .14em; }
+#isx-root[data-era="type"] .orr.en .orr-yr { font-family: "Old Standard TT", Georgia, serif; color: #f1efe9; }
+#isx-root[data-era="type"] .orr.en :is(.orr-fn, .orr-c span, .orr-c b) { color: #1f1f1f; }
+/* the box becomes an intertitle card */
+#isx-root[data-era="type"] .nrb[data-shape="lens"][data-mode="intro"] { --nrl-a: #0b0b0b; --nrl-b: #0b0b0b; --nrb-ink: #efede6; --nrb-ink2: #c9c6bd; --nrb-ink3: #8f8c84; }
+#isx-root[data-era="type"] .nrb[data-shape="lens"][data-mode="intro"] .nrb-lens { border-radius: 3px !important; background: radial-gradient(100% 140% at 50% 50%, #161616, #050505 80%), #0a0a0a !important;
+  box-shadow: inset 0 0 0 7px #0a0a0a, inset 0 0 0 8px rgba(239, 237, 230, .75), inset 0 0 0 11px #0a0a0a, inset 0 0 0 12px rgba(239, 237, 230, .35), 0 22px 40px -10px rgba(0, 0, 0, .9) !important; }
+#isx-root[data-era="type"] .nrb[data-mode="intro"] .nrb-lens::before, #isx-root[data-era="type"] .nrb[data-mode="intro"] .nrb-lens::after { display: none; }
+#isx-root[data-era="type"] .nrb[data-mode="intro"] .nrb-line { font-family: "Old Standard TT", Georgia, serif !important; font-size: calc(var(--nrb-s, 19px) * 1.08) !important; letter-spacing: .01em; color: #efede6 !important; text-shadow: 0 0 1px rgba(255, 255, 255, .35) !important; text-align: center; line-height: 1.45; }
+#isx-root[data-era="type"] .nrb[data-mode="intro"] .nrb-line .c { transform: none !important; color: inherit !important; }
+#isx-root[data-era="type"] .nrb[data-mode="intro"] :is(.nrb-name, .nrb-meta) { color: #bdbab1 !important; font-family: "Old Standard TT", Georgia, serif !important; letter-spacing: .22em; text-transform: uppercase; text-align: center; }
+#isx-root[data-era="type"] .nrb[data-mode="intro"] .nrb-meta b { color: #efede6 !important; }
+#isx-root[data-era="type"] .nrb[data-mode="intro"] .nrb-next { background: #0b0b0b !important; color: #efede6 !important; box-shadow: inset 0 0 0 1px rgba(239, 237, 230, .7), inset 0 0 0 4px #0b0b0b, inset 0 0 0 5px rgba(239, 237, 230, .3) !important; }
+#isx-root[data-era="type"] .nrb[data-mode="intro"] .nrb-hf { background-image: url("narr/elias-era-film.webp") !important; }
+#isx-root[data-era="type"] .nrb[data-mode="intro"] .nrb-holo { transform: none !important; }
+#isx-root[data-era="type"] .nrb[data-mode="intro"] .nrb-holo::before { border-radius: 50% / 46% !important; background: #0d0d0d !important; box-shadow: 0 0 0 1px rgba(239, 237, 230, .6), 0 0 0 5px #0a0a0a, 0 0 0 6px rgba(239, 237, 230, .25), 0 14px 30px rgba(0, 0, 0, .8) !important; }
+#isx-root[data-era="type"] .nrb[data-mode="intro"] :is(.nrb-b, .nrb-ev span) { color: #bdbab1 !important; font-family: "Old Standard TT", Georgia, serif !important; }
+#isx-root[data-era="type"] .nrb[data-mode="intro"] .nrb-ev i { background: #efede6 !important; }
+#isx-root[data-era="type"] .nrb[data-mode="intro"] .nrb-ev.lock i { background: transparent !important; box-shadow: 0 0 0 1px rgba(239, 237, 230, .45) !important; }
+#isx-root[data-era="type"] .nrb[data-mode="intro"] .nrb-ev.now span { color: #fff !important; }
+#isx-root[data-era="type"] .nrb[data-mode="intro"] :is(.nrb-tf, .nrb-tt) { background: rgba(239, 237, 230, .4) !important; }
+
+/* the film's motion: grain that runs, a light that breathes, a gate that weaves, now and then a scratch (en4-run: the 1800s, motion allowed) */
+.en4-layer { position: absolute; inset: 0; z-index: 4; pointer-events: none; border-radius: inherit; overflow: hidden; }
+.en4-fx { position: absolute; inset: 0; display: none; }
+#isx-root[data-era="type"] .en4-fx { display: block; }
+.en4-fx .g { position: absolute; inset: -128px; background: url("look/film-grain.png") 0 0 / 256px 256px; opacity: .2; mix-blend-mode: multiply; }
+.en4-fx .f { position: absolute; inset: 0; background: radial-gradient(80% 70% at 50% 45%, rgba(255, 255, 255, .5), transparent 75%); opacity: 0; }
+.en4-fx .s { position: absolute; top: -5%; bottom: -5%; left: 0; width: 1px; background: linear-gradient(transparent, rgba(30, 30, 30, .55) 20%, rgba(30, 30, 30, .4) 80%, transparent); opacity: 0; }
+#isx-root.en4-run .en4-fx .g { animation: en4-grain .9s steps(9) infinite; }
+#isx-root.en4-run .en4-fx .f { animation: en4-flick 3.7s linear infinite; }
+#isx-root.en4-run .en4-fx .s { animation: en4-scratch 9.5s linear infinite; }
+#isx-root.en4-run[data-era="type"] .orr.en .orr-stage > svg.orr-svg { animation: en4-weave 2.3s steps(1) infinite; will-change: transform; }
+@keyframes en4-grain { 0% { transform: translate(0, 0); } 11% { transform: translate(-61px, 37px); } 22% { transform: translate(43px, -82px); } 33% { transform: translate(-97px, -19px); } 44% { transform: translate(18px, 64px); } 55% { transform: translate(77px, 11px); } 66% { transform: translate(-29px, -71px); } 77% { transform: translate(102px, 53px); } 88% { transform: translate(-48px, 96px); } 100% { transform: translate(0, 0); } }
+@keyframes en4-flick { 0%, 100% { opacity: .05; } 7% { opacity: .12; } 9% { opacity: .03; } 23% { opacity: .08; } 41% { opacity: .02; } 43% { opacity: .1; } 58% { opacity: .05; } 76% { opacity: .11; } 79% { opacity: .04; } 92% { opacity: .07; } }
+@keyframes en4-scratch { 0%, 61% { opacity: 0; transform: translateX(18vw); } 62% { opacity: 1; transform: translateX(18vw); } 66% { opacity: .8; transform: translateX(21vw); } 67%, 100% { opacity: 0; transform: translateX(21vw); } }
+@keyframes en4-weave { 0% { transform: translate(0, 0); } 25% { transform: translate(.4px, -.5px); } 50% { transform: translate(-.3px, .3px); } 75% { transform: translate(.2px, .6px); } }
+@media (prefers-reduced-motion: reduce) { #isx-root .en4-fx :is(.g, .f, .s), #isx-root .orr-stage > svg.orr-svg { animation: none !important; } }
+
+/* ---------- B · a card scene: the card is the page, so the box keeps only its bar ---------- */
+#isx-root.en4-cardbeat .nrb[data-mode="intro"] :is(.nrb-lens, .nrb-holo, .nrb-pane, .nrb-says, .nrb-rail) { visibility: hidden; }
+#isx-root.en4-cardbeat.orr-en-on .nrb[data-shape][data-mode="intro"], #isx-root.en4-cardbeat .nrb[data-mode="intro"] { background: none !important; border-color: transparent !important; box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+#isx-root.en4-cardbeat .nrb[data-mode="intro"]::before, #isx-root.en4-cardbeat .nrb[data-mode="intro"]::after { display: none !important; }
+#isx-root.en4-cardbeat .orr.en .orr-stage > :is(svg.orr-svg, canvas.orr-light) { opacity: .5; transition: opacity .45s cubic-bezier(.2, .8, .2, 1); }
+
+/* the establishing cards, in each era's medium */
+.en4-card { position: absolute; left: 50%; top: 44%; transform: translate(-50%, -50%); text-align: center; opacity: 0; visibility: hidden; max-width: calc(100% - 48px); }
+.en4-card.on { opacity: 1; visibility: visible; }
+.en4-card.on.wait { opacity: 0; }
+.en4-card.type { background: radial-gradient(100% 140% at 50% 50%, #171717, #050505 85%); color: #efede6; padding: 34px 64px 30px; min-width: min(520px, calc(100% - 48px)); box-sizing: border-box;
+  box-shadow: inset 0 0 0 9px #0a0a0a, inset 0 0 0 10px rgba(239, 237, 230, .8), inset 0 0 0 14px #0a0a0a, inset 0 0 0 15px rgba(239, 237, 230, .35), 0 30px 60px rgba(0, 0, 0, .8); font-family: "Old Standard TT", Georgia, serif; }
+.en4-card.type .k { font-size: 13px; letter-spacing: .42em; text-transform: uppercase; color: #b9b6ad; }
+.en4-card.type .orn { font-size: 18px; color: #b9b6ad; margin: 8px 0 4px; letter-spacing: .4em; }
+.en4-card.type .t { font-size: 46px; line-height: 1.1; margin: 4px 0 6px; }
+.en4-card.type .s { font-style: italic; font-size: 17px; color: #cfcbc1; }
+.en4-card.telex { top: 45%; width: min(330px, 40vh, 46%); padding: 0; }
+.en4-card.telex .k { white-space: nowrap; margin-left: -60px !important; margin-right: -60px !important; font: 13px/1 "Old Standard TT", Georgia, serif; letter-spacing: .3em; text-transform: uppercase; color: #1a1a1a; margin: 0 0 10px; }
+.en4-card.telex .clip { box-shadow: 0 26px 50px rgba(0, 0, 0, .45), 0 0 0 1px rgba(0, 0, 0, .15); transform: rotate(-1.2deg); background: #efe9d6; }
+.en4-card.telex .clip img { display: block; width: 100%; height: auto; filter: grayscale(1) contrast(1.06); }
+.en4-card.telex .src { font: italic 12.5px/1.35 "Old Standard TT", Georgia, serif; color: #2a2a2a; margin-top: 12px; }
+.en4-card.term .boot { text-align: left; background: radial-gradient(130% 150% at 50% 38%, #0b3019 0%, #04170c 55%, #010a05 100%); color: #8dfcae; font: 25px/1.18 "VT323", monospace; padding: 26px 34px; width: 600px; max-width: 100%; box-sizing: border-box; border-radius: 26px / 32px;
+  box-shadow: 0 0 0 10px #2a2d2b, 0 0 0 12px #121413, 0 0 40px rgba(90, 255, 150, .25), 0 30px 60px rgba(0, 0, 0, .6); text-shadow: 0 0 6px rgba(90, 255, 150, .55); }
+.en4-card.term .boot p { margin: 0; white-space: pre; }
+.en4-card.term .boot b { color: #e9ffe9; font-weight: 400; }
+.en4-card.term .boot .cur { display: inline-block; width: 12px; height: 22px; background: #8dfcae; vertical-align: -3px; }
+#isx-root.en4-run .en4-card.term .boot .cur, #isx-root:not(.rm) .en4-card.term .boot .cur { animation: en4-blink 1.06s steps(1) infinite; }
+@keyframes en4-blink { 50% { opacity: 0; } }
+.en4-card.now { top: 74%; color: #eef2f7; }
+.en4-card.now .k { font: 12px/1 var(--o-lab, "Chakra Petch", sans-serif); letter-spacing: .32em; color: #ecd08f; text-transform: uppercase; }
+.en4-card.now .t { font: 600 40px/1.1 var(--o-hd, "Saira Condensed", sans-serif); letter-spacing: .02em; margin: 10px 0 6px; }
+.en4-card.now .s { font: 16px/1.4 var(--o-txt, "Saira", sans-serif); color: #b8c3d1; }
+.en4-card.now .ln { width: 280px; max-width: 70%; height: 1px; margin: 12px auto 0; background: linear-gradient(90deg, transparent, rgba(236, 208, 143, .7), transparent); }
+
+/* the triad: what they could build · what made it seem right · the rules that held it. A caption card of its own, so the vignette and
+   the frame never cut into its letters (Elias, 14 Dec: “on Britain's one it was a bit badly done in the margins”) */
+.en4-tri { position: absolute; left: 28px; top: 150px; width: 262px; box-sizing: border-box; display: none; gap: 9px; padding: 12px 14px 13px; border-radius: 10px; transition: opacity .45s cubic-bezier(.2, .8, .2, 1); }
+.en4-tri.on { display: grid; }
+.en4-tri.small { opacity: .78; transform: scale(.94); transform-origin: 0 0; }
+.en4-tri .hd { font-size: 10.5px; letter-spacing: .22em; text-transform: uppercase; padding-bottom: 6px; border-bottom: 1px solid currentColor; opacity: .85; }
+.en4-tri .it { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px; align-items: start; }
+.en4-tri svg { width: 34px; height: 34px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.en4-tri .l { font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 2px; line-height: 1.25; }
+.en4-tri .v { font-size: 13.5px; line-height: 1.3; overflow-wrap: break-word; }
+.en4-tri.type { font-family: "Old Standard TT", Georgia, serif; color: #161616; background: rgba(236, 235, 230, .9); box-shadow: 0 0 0 1px rgba(20, 20, 20, .35), 0 8px 20px -8px rgba(0, 0, 0, .5); }
+.en4-tri.type .l { color: #4a4a4a; }
+.en4-tri.telex { font-family: "Old Standard TT", Georgia, serif; color: #111; background: rgba(239, 233, 214, .92); box-shadow: 0 0 0 1px rgba(17, 17, 17, .4); }
+.en4-tri.telex .l { font-family: "Oswald", sans-serif; letter-spacing: .12em; color: #333; }
+.en4-tri.term { font-family: "VT323", monospace; color: #8dfcae; text-shadow: 0 0 5px rgba(90, 255, 150, .5); background: rgba(1, 14, 7, .82); box-shadow: 0 0 0 1px rgba(141, 252, 174, .35); }
+.en4-tri.term .l { font-size: 15px; letter-spacing: .06em; color: #5fd583; } .en4-tri.term .v { font-size: 19px; line-height: 1.05; } .en4-tri.term .hd { font-size: 15px; letter-spacing: .1em; }
+.en4-tri.now { font-family: var(--o-txt, "Saira", sans-serif); color: #dfe6ee; background: rgba(6, 12, 22, .72); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1); }
+.en4-tri.now :is(.l, .hd) { font-family: var(--o-lab, "Chakra Petch", sans-serif); color: #ecd08f; } .en4-tri.now svg { stroke: #ecd08f; }
+
+/* the archive's insert: a document held up beside the picture while the line that names it is read */
+.en4-plate { position: absolute; right: 4.5%; top: 9%; width: clamp(170px, 21%, 300px); opacity: 0; visibility: hidden; transform: translateY(10px) rotate(1.4deg); transition: opacity .5s cubic-bezier(.2, .8, .2, 1), transform .5s cubic-bezier(.2, .8, .2, 1), visibility 0s .5s; }
+.en4-plate.on { opacity: 1; visibility: visible; transform: rotate(1.4deg); transition-delay: 0s; }
+.en4-plate figure { margin: 0; background: #f3f1ea; padding: 8px 8px 10px; box-shadow: 0 18px 40px -8px rgba(0, 0, 0, .6), 0 0 0 1px rgba(0, 0, 0, .25); }
+.en4-plate img { display: block; width: 100%; height: auto; aspect-ratio: var(--ar, 1); object-fit: contain; background: #ddd; }
+.en4-plate[data-kind="paper"] { width: clamp(220px, 30%, 420px); }
+.en4-plate[data-kind="book"] { width: clamp(130px, 14%, 200px); }
+.en4-plate figcaption { font: 12px/1.35 "Old Standard TT", Georgia, serif; color: #222; margin-top: 7px; }
+.en4-plate figcaption b { display: block; font-weight: 400; font-size: 13.5px; letter-spacing: .04em; margin-bottom: 2px; color: #000; }
+#isx-root[data-era="type"] .en4-plate img { filter: saturate(.7) sepia(.12) contrast(1.04); }
+#isx-root[data-era="term"] .en4-plate figure { background: #021208; box-shadow: 0 0 0 1px rgba(141, 252, 174, .45), 0 0 26px rgba(90, 255, 150, .18); }
+#isx-root[data-era="term"] .en4-plate figcaption { font-family: "VT323", monospace; font-size: 16px; line-height: 1.05; color: #8dfcae; }
+#isx-root[data-era="term"] .en4-plate figcaption b { color: #e9ffe9; font-size: 18px; }
+#isx-root[data-era="term"] .en4-plate img { filter: grayscale(1) sepia(1) hue-rotate(75deg) saturate(1.6) brightness(.95); }
+
+/* the newsreel (1914 to 1918): front pages spin in, one over the last */
+.en4-reel { position: absolute; inset: 0; display: none; }
+.en4-reel.on { display: block; }
+.en4-reel .pg { position: absolute; left: 50%; top: 44%; margin: 0; width: min(560px, 58%); opacity: 0; transform: translate(-50%, -50%) rotate(calc(-2deg + var(--i) * 1.6deg)); }
+.en4-reel .pg[style*="--ar:3."] { width: min(660px, 66%); }
+.en4-reel .pg img { display: block; width: 100%; height: auto; background: #efe9d6; box-shadow: 0 24px 50px rgba(0, 0, 0, .55), 0 0 0 1px rgba(0, 0, 0, .2); filter: grayscale(1) contrast(1.08); }
+.en4-reel .pg figcaption { font: italic 13px/1.35 "Old Standard TT", Georgia, serif; color: #111; background: rgba(236, 235, 230, .94); display: inline-block; padding: 4px 10px; margin-top: 10px; transition: opacity .3s linear; }
+.en4-reel .pg figcaption b { font-style: normal; letter-spacing: .14em; }
+.en4-reel .pg.now { opacity: 1; z-index: 2; }
+.en4-reel .pg.now:not(.flat) { animation: en4-spin .95s cubic-bezier(.22, .7, .3, 1) both; }
+.en4-reel .pg.was { opacity: 1; z-index: 1; transform: translate(calc(-50% - 7% * (3 - var(--i))), -47%) rotate(calc(-7deg + var(--i) * 3deg)) scale(.8); transition: transform .7s cubic-bezier(.2, .8, .2, 1); }
+.en4-reel .pg.was img { filter: grayscale(1) brightness(.8); }
+.en4-reel .pg.was figcaption { opacity: 0; }
+.en4-reel .pg.flat { transition: none !important; }
+@keyframes en4-spin { from { transform: translate(-50%, -50%) rotate(-900deg) scale(.04); opacity: 0; } 12% { opacity: 1; } }
+
+/* the ruptures, laid over the stage at its own place */
+.en4-rup { position: fixed; z-index: 72; pointer-events: none; overflow: hidden; }
+.en4-rup.burn .hole { position: absolute; left: 50%; top: 46%; width: 150%; aspect-ratio: 1; margin: -75% 0 0 -75%; border-radius: 50%;
+  background: radial-gradient(closest-side, #fff 0 52%, #fff7e0 58%, #f0a34a 62%, #6b2c08 66%, rgba(20, 8, 2, .9) 69%, transparent 73%); }
+.en4-rup.burn .flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+.en4-rup.tear :is(.l, .r) { position: absolute; top: -2%; bottom: -2%; width: 54%; background: radial-gradient(120% 100% at 50% 46%, transparent 60%, rgba(60, 46, 20, .18)), url("look/era-news.webp") 0 0 / 512px 512px, #efe9d6; box-shadow: 0 0 30px rgba(0, 0, 0, .5); }
+.en4-rup.tear .l { left: 0; clip-path: polygon(0 0, 100% 0, 96% 8%, 99% 17%, 94% 26%, 98% 37%, 93% 47%, 97% 58%, 92% 69%, 96% 80%, 93% 90%, 97% 100%, 0 100%); }
+.en4-rup.tear .r { right: 0; clip-path: polygon(4% 0, 100% 0, 100% 100%, 7% 100%, 3% 90%, 8% 80%, 4% 69%, 9% 58%, 5% 47%, 10% 37%, 6% 26%, 11% 17%, 7% 8%); }
+.en4-rup.tear .nz { position: absolute; inset: -256px; background: url("look/film-grain.png") 0 0 / 128px 128px, #6b6b6b; filter: contrast(3.2); transition: opacity .12s linear; }
+.en4-rup.tear .crt { position: absolute; inset: 0; background: #010603; opacity: 0; }
+.en4-rup.tear .crt .ln { position: absolute; inset: 0; background: radial-gradient(130% 150% at 50% 40%, #2dff86, #0b3019 60%); box-shadow: 0 0 40px #8dfcae; transform-origin: 50% 50%; }
+.en4-rup.crt-off { background: #03060c; }
+.en4-rup.crt-off .dot { position: absolute; left: 50%; top: 46%; width: 8px; height: 8px; margin: -4px; border-radius: 50%; background: #fff; box-shadow: 0 0 18px 6px rgba(255, 236, 190, .9); }
+.en4-rup.crt-off .dot { background: radial-gradient(circle, #fff 0 30%, #ffe6ad 55%, rgba(236, 208, 143, 0) 72%) !important; }
+
+/* ---------- D · the landing ---------- */
+#isx-root.en4-landing .nrb, #isx-root.en4-landing .nrb-chip { visibility: hidden !important; }
+#en4-land { position: fixed; z-index: 75; left: 0; right: 0; bottom: 0; top: 56px; overflow-y: auto; scrollbar-width: none; color: #e8edf4; opacity: 0; transition: opacity .45s cubic-bezier(.2, .8, .2, 1);
+  background: radial-gradient(70% 80% at 62% 40%, rgba(8, 14, 26, .78), rgba(5, 9, 18, .96) 70%), rgba(5, 9, 18, .9); }
+#en4-land.in { opacity: 1; }
+#en4-land::-webkit-scrollbar { display: none; }
+#en4-land button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+#en4-land .hero { min-height: 100%; box-sizing: border-box; display: grid; grid-template-columns: minmax(170px, 290px) minmax(0, 640px); gap: 56px; align-content: center; justify-content: center; align-items: center; padding: 36px 48px 100px; position: relative; }
+#en4-land .por { aspect-ratio: 256 / 418; background: center / contain no-repeat; filter: drop-shadow(0 0 18px rgba(120, 180, 255, .18)); max-height: 60vh; }
+#en4-land .k { font: 12px/1 var(--o-lab, "Chakra Petch", sans-serif); letter-spacing: .3em; text-transform: uppercase; color: #ecd08f; margin: 0 0 22px; }
+#en4-land .q { font: 400 clamp(21px, 2.3vw, 33px)/1.32 var(--o-txt, "Saira", sans-serif); letter-spacing: -.005em; color: #f2f5f9; margin: 0 0 .7em; }
+#en4-land .q + .q { color: #cbd5e1; }
+#en4-land .src { font: 12px/1.4 var(--o-lab, "Chakra Petch", sans-serif); letter-spacing: .08em; color: #8794a6; margin: 18px 0 0; }
+#en4-land .cue { position: absolute; left: 50%; transform: translateX(-50%); bottom: 22px; text-align: center; font: 13px/1 var(--o-lab, "Chakra Petch", sans-serif); letter-spacing: .26em; text-transform: uppercase; color: #ecd08f; padding: 8px 12px; }
+#en4-land .cue i { display: block; width: 1px; height: 26px; margin: 12px auto 0; background: linear-gradient(#ecd08f, transparent); }
+#en4-land .depths { max-width: 1040px; margin: 0 auto; padding: 40px 48px 44px; }
+#en4-land .depths h2 { font: 600 26px/1.1 var(--o-hd, "Saira Condensed", sans-serif); letter-spacing: .02em; margin: 0 0 22px; text-align: center; color: #f2f5f9; }
+#en4-land .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+#en4-land .c { border-radius: 26px; padding: 18px 18px 20px; background: linear-gradient(rgba(255, 255, 255, .045), rgba(255, 255, 255, .015)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1), 0 20px 40px -20px rgba(0, 0, 0, .7); display: flex; flex-direction: column; }
+#en4-land .strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; border-radius: 16px; overflow: hidden; height: 84px; margin-bottom: 16px; }
+#en4-land .strip i { background: center / cover no-repeat; }
+#en4-land .c h3 { font: 600 30px/1.05 var(--o-hd, "Saira Condensed", sans-serif); letter-spacing: .01em; margin: 0; display: flex; align-items: center; gap: 10px; }
+#en4-land .c .wip { font: 600 10.5px/1 var(--o-lab, "Chakra Petch", sans-serif); letter-spacing: .14em; color: #1a1408; background: #f2b84b; border-radius: 999px; padding: 4px 8px; }
+#en4-land .c .m { font: 12px/1 var(--o-lab, "Chakra Petch", sans-serif); letter-spacing: .2em; text-transform: uppercase; color: #ecd08f; margin: 8px 0 12px; }
+#en4-land .c .d { font: 16px/1.45 var(--o-txt, "Saira", sans-serif); color: #c4cfdc; margin: 0 0 10px; }
+#en4-land .c .w { font: 12.5px/1.4 var(--o-txt, "Saira", sans-serif); color: #a8b4c4; margin: 0 0 12px; }
+#en4-land .c .b { margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; height: 46px; padding: 0 22px; border-radius: 999px; font: 600 15px/1 var(--o-lab, "Chakra Petch", sans-serif); letter-spacing: .14em; text-transform: uppercase; color: #1a1408; background: linear-gradient(#ffe6ad, #e7c477); box-shadow: 0 10px 26px -10px rgba(236, 208, 143, .8); }
+#en4-land .c.two .b { color: #f2f5f9; background: none; box-shadow: inset 0 0 0 1px rgba(236, 208, 143, .6); }
+#en4-land :is(.b, .sk, .cue):focus-visible { outline: 2px solid #ecd08f; outline-offset: 3px; }
+#en4-land .skip { text-align: center; margin: 22px 0 0; }
+#en4-land .sk { font: 13px/1 var(--o-lab, "Chakra Petch", sans-serif); letter-spacing: .18em; text-transform: uppercase; color: #9fb0c4; padding: 10px 14px; border-radius: 999px; }
+#en4-land .sk b { color: #e8edf4; font-weight: 500; }
+#en4-land .sk:hover b { color: #ecd08f; }
+@media (max-height: 760px) and (min-width: 641px) { #en4-land .q { font-size: clamp(20px, 2.1vw, 29px); } }
+
+/* ---------- phones ---------- */
+@media (max-width: 640px) {
+  #isx-root[data-era="type"] .nrb[data-shape="lens"][data-mode="intro"] { background: #0a0a0a !important; border-color: rgba(239, 237, 230, .4) !important; box-shadow: inset 0 1px 0 rgba(239, 237, 230, .6), 0 -10px 30px rgba(0, 0, 0, .6) !important; }
+  #isx-root[data-era="type"] .orr.en .orr-stage { border-radius: 0; }
+  #isx-root[data-era="type"] .nrb[data-mode="intro"] :is(.nrb-line, .nrb-name, .nrb-meta) { text-align: left; }
+  .en4-card { top: 36%; }
+  .en4-card.type { padding: 24px 20px 22px; } .en4-card.type .t { font-size: 32px; } .en4-card.type .k { font-size: 11px; }
+  .en4-card.telex { width: 62%; top: 32%; } .en4-card.term .boot { font-size: 18px; padding: 18px 18px; } .en4-card.now { top: 36%; } .en4-card.now .t { font-size: 30px; }
+  #isx-root[data-en4^="est-"] .orr.en :is(.orr-yr, .orr-fn, .orr-c) { visibility: hidden; }
+  .en4-tri { left: 10px !important; right: 10px; top: auto !important; bottom: 122px; width: auto; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 10px; }
+  .en4-tri.small { display: none; }
+  .en4-tri .it { grid-template-columns: 1fr; gap: 3px; } .en4-tri svg { width: 26px; height: 26px; } .en4-tri .v { font-size: 11.5px; } .en4-tri .l { font-size: 8.5px; letter-spacing: .1em; }
+  .en4-tri .hd { grid-column: 1 / -1; }
+  .en4-tri.term .v { font-size: 15px; } .en4-tri.term .l { font-size: 12px; }
+  .en4-plate { right: 10px; top: 64px; width: 38%; } .en4-plate[data-kind="paper"] { width: 56%; } .en4-plate[data-kind="book"] { width: 26%; }
+  .en4-plate figcaption { font-size: 10.5px; } .en4-plate figcaption b { font-size: 11.5px; }
+  .en4-reel .pg { width: 84%; top: 34%; } .en4-reel .pg figcaption { font-size: 11px; }
+  #en4-land .hero { grid-template-columns: 1fr; gap: 16px; padding: 20px 22px 90px; align-content: start; }
+  #en4-land .por { height: 24vh; max-height: none; margin: 0 auto; width: 100%; }
+  #en4-land .q { font-size: 20px; } #en4-land .cue { bottom: 14px; }
+  #en4-land .depths { padding: 30px 16px 30px; } #en4-land .cards { grid-template-columns: 1fr; gap: 14px; }
+  #en4-land .strip { height: 60px; } #en4-land .c h3 { font-size: 26px; } #en4-land .c .d { font-size: 15px; }
+}
+@media (max-width: 370px) { #en4-land .q { font-size: 18.5px; } #en4-land .por { height: 20vh; } #en4-land .hero { padding-top: 12px; } #en4-land .k { margin-bottom: 12px; } }
