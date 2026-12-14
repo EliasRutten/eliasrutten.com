@@ -151,7 +151,7 @@
     if (d.en === 'levels') { if (more('levels', b) === false) close('go'); return; }   /* the guide is already under way: nothing to choose */
     if (d.en === 'stops') { if (more('stops', b) === false) close('go'); return; }
     if (d.en === 'thesis') { close('thesis', function () { if (X.simChain) X.simChain(kb); }); return; }   /* 23 Nov 2026: the thesis view, the chain on the map (not a level, not the free map) */
-    if (d.en === 'free') { close('free', function () { if (X.simFree) X.simFree(kb); tourOffer(); }); return; }
+    if (d.en === 'free') { close('free', function () { if (X.simFree) X.simFree(kb); }); return; }
     if (d.en === 'tour') { close('tour', function () { if (X.hints && X.hints.replay) X.hints.replay(v); }); return; }
     if (d.en === 'lever') { close('lever', function () { var l = root.querySelector('#isx-scene-story [data-b3="ledger"]'); if (l) l.click(); }); return; }
     close('go', v === 'profit' ? function () { if (X.profit) X.profit.go(0); } : null);
@@ -166,16 +166,8 @@
       if (e.shiftKey && (document.activeElement === a || document.activeElement === el)) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
     }
   }
-  /* the machinery, after “Explore on my own”: a quiet offer in the corner, gone by itself */
+  /* EN-2d (14 Dec 2026): the machinery's quiet offer of the tour after “Explore on my own” is gone (the tour has no door left) */
   function dropOffer() { clearTimeout(offerT); if (offer && offer.parentNode) offer.parentNode.removeChild(offer); offer = null; }
-  function tourOffer() {
-    if (!X.simtour) return; dropOffer();
-    offer = document.createElement('div'); offer.className = 'en-offer'; offer.setAttribute('role', 'status');
-    offer.innerHTML = '<span>New here?</span><button type="button" data-eo="tour">A 40-second tour of the screen</button><button type="button" class="x" data-eo="x" aria-label="No, thanks">×</button>';
-    offer.addEventListener('click', function (e) { var b = e.target.closest('[data-eo]'); if (!b) return; var t = b.dataset.eo === 'tour'; dropOffer(); if (t) X.simtour.open(true); });
-    root.appendChild(offer); offerT = setTimeout(dropOffer, 14000);
-  }
-
   /* ---------- when: the first time a tab is entered at its door ---------- */
   function atDoor(v) {
     if (v === 'fin') return X.finMode === 'plumb' && !!X.simFresh;   /* nothing was started in the machinery: no level chosen, the guide at its first step */

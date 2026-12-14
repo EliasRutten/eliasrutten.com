@@ -250,6 +250,7 @@
   /* ---------- the deep link's offer ---------- */
   function offer() {
     if (ban || key() || U.stGet('isx-tips-sim') === 'off') return;
+    if (X.view === 'fin') return;   /* EN-2d (14 Dec 2026): the machinery has T. Bill; the Circuit's tour is not offered over its chips */
     ban = document.createElement('div'); ban.className = 'wl-ban'; ban.id = 'isx-wlban'; ban.setAttribute('role', 'region'); ban.setAttribute('aria-label', 'New here?');
     ban.innerHTML = '<span>New here?</span><button type="button" class="wl-bgo" data-wb="go">Take the 1-minute tour</button><button type="button" class="wl-bx" data-wb="x" aria-label="Hide this offer">×</button>';
     frame.appendChild(ban); placeBan();
@@ -286,6 +287,7 @@
   root.addEventListener('click', function (e) { var b = e.target.closest('[data-wl-tour]'); if (!b) return; e.preventDefault(); start(1); });
   window.addEventListener('resize', function () { placeCard(); placeBan(); if (state === 'tour' && at >= 0) render(false); });
   X.on('view', function (v) {
+    if (v === 'fin') dropBan();
     if (v === 'map') return;
     if (state === 'tour') { endTip(false); state = 'done'; at = -1; }
     if (card) { closeCard(); state = 'done'; }
