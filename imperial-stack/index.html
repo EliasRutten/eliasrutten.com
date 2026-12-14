@@ -6246,7 +6246,23 @@ function wireCockpit(host) {
 }
 
 /* ---------- the map ---------- */
+/* EN-2c, 14 Dec (the polish audit: 53 of the map’s 158 crossings met at under 30°, and shallow crossings slow the eye
+   following a line). No box moves. Each curved wire keeps its two boxes, the side it leaves and the side its arrow enters;
+   it now runs flat out of its port, turns, runs upright in one of the gaps between the columns, turns and runs flat in, so
+   where two wires cross, one is flat and the other upright. WIRE holds each wire’s gap position (T), the heights it leaves
+   and arrives at, and its two corner radii, as found by prototypes/en-2c/scripts/route2.py in imperial-stack-work; a wire
+   not in it, or whose numbers no longer fit its boxes, keeps the old curve (ePath0). T null: a straight run. */
+const WIRE = {"OFF>TSY":[156.5,162.0,265.0,0.9,6],"TSY>MMF":[331.0,274.0,165.0,0.9,6],"TSY>BNK":[327.5,280.0,218.0,1.35,0.45],"TSY>STB":[null,274.0,274.0,0,0],"TSY>CEN":[332.0,274.0,326.0,0.45,6],"BNK>CEN":[503.0,218.0,326.0,0.45,1],"FED>BNK":[327.5,386.0,218.0,1.35,0.45],"REG>BNK":[327.5,330.0,218.0,0.45,0.45],"CGR>STB":[335.0,162.0,274.0,0.9,0.9],"TSY>Y10":[499.5,271.0,272.0,0.5,0.5],"TSY>MOV":[342.5,280.0,329.0,1.35,1.35],"FED>Y10":[352.5,386.0,275.0,1.35,0.9],"SAV>BND":[158.0,274.0,283.0,0.45,1.35],"SAV>PCR":[170.0,274.0,224.0,0.9,6],"PCR>LAB":[665.0,213.0,162.0,0.45,0.9],"PCR>HYP":[665.0,213.0,51.0,0.45,0.9],"LAB>HYP":[837.5,161.0,50.0,0.9,0.45],"HYP>LAB":[848.0,54.0,164.0,6,0.9],"HYP>CHP":[500.0,48.0,53.0,0.9,0.9],"CHP>SAV":[179.5,50.0,271.0,0.45,1.35],"TOP>HYP":[851.5,162.0,50.0,0.45,0.45],"HYP>SPX":[848.0,54.0,216.0,6,1.35],"SPX>TOP":[843.5,219.0,165.0,0.45,4.5],"CEN>HYP":[670.0,332.0,51.0,0.9,0.9],"WH>CHP":[168.0,219.0,53.0,0.45,0.45],"BNK>BND":[660.5,221.0,274.0,1.35,0.9],"MOV>HFD":[503.0,335.0,386.0,1,1],"TSY>GOV":[166.0,277.0,221.0,0.9,1.35],"TSY>YEN":[172.0,274.0,333.0,0.45,0.45],"YEN>OFF":[162.5,330.0,159.0,0.45,0.9],"FED>OFF":[176.0,389.0,159.0,1.35,0.9],"GOV>WH":[169.0,218.0,216.0,1.0,1.0],"CON>EXP":[328.0,107.0,108.0,0.5,0.5],"WH>EXP":[168.0,219.0,105.0,0.45,0.45],"CGR>CON":[339.0,162.0,104.0,0.45,0.45],"WH>CON":[327.5,218.0,104.0,0.9,0.45],"Y10>MTG":[846.0,277.0,218.0,0.9,0.45],"MTG>CON":[1010.0,218.0,108.0,0.9,0.9],"SVR>CON":[1010.0,274.0,108.0,0.9,0.9],"ENG>OIL":[1184.0,330.0,161.0,0.45,0.45],"PET>OIL":[1184.0,274.0,161.0,0.9,0.45],"FUEL>CON":[1021.0,106.0,105.0,0.5,0.5],"OIL>INF":[1187.5,164.0,386.0,0.45,1.35],"INF>FED":[1017.5,386.0,395.0,1.35,1.35],"OIL>Y10":[1020.0,162.0,271.0,0.9,1.35],"MMF>SPX":[502.0,162.0,218.0,0.9,0.9],"SPX>ISS":[843.5,219.0,110.0,0.45,6],"Y10>BND":[null,274.0,274.0,0,0],"INS>BND":[660.5,162.0,274.0,0.9,0.9],"BND>HYP":[837.5,274.0,50.0,0.9,0.45],"SAV>SPX":[666.0,268.0,218.0,1.35,0.45],"SAV>Y10":[352.5,268.0,275.0,1.35,0.45],"TSY>HFD":[342.5,280.0,392.0,1.35,1.35],"BNK>HFD":[503.0,218.0,386.0,0.45,1],"HFD>TSY":[339.0,380.0,284.0,5.0,5.0],"BNK>TSY":[341.0,212.0,265.0,0.45,6],"MMF>FED":[349.0,162.0,389.0,0.9,1.35],"TSY>FED":[336.0,274.0,389.0,0.45,1.35],"BNK>MKM":[499.5,218.0,389.0,0.45,1.35],"WH>MKM":[346.0,221.0,389.0,1.35,1.35],"MKM>OIL":[1014.0,386.0,159.0,1.35,0.9],"DUA>STB":[180.0,386.0,271.0,1.35,0.45],"WH>STB":[335.0,221.0,274.0,1.35,0.9],"YEN>HFD":[162.0,330.0,383.0,0.9,1.35]};
 function ePath(a, b, i) {
+  const d = ePath0(a, b, i), W = WIRE[a + '>' + b]; if (!W || d.indexOf('C') < 0) return d;
+  const n = d.match(/-?[\d.]+/g).map(Number), sx = n[0], ex = n[6], [T, sy, ey, r1, r2] = W, A = FN[a], B = FN[b];
+  if (Math.abs(sy - A[2]) > 20 || Math.abs(ey - B[2]) > 20) return d;
+  const f = x => +x.toFixed(1);
+  if (T == null) return `M${sx},${sy} L${ex},${ey}`;
+  const d1 = T > sx ? 1 : -1, d2 = ex > T ? 1 : -1, v = ey > sy ? 1 : -1;
+  return `M${sx},${sy} L${f(T - d1 * r1)},${sy} Q${T},${sy} ${T},${f(sy + v * r1)} L${T},${f(ey - v * r2)} Q${T},${ey} ${f(T + d2 * r2)},${ey} L${ex},${ey}`;
+}
+function ePath0(a, b, i) {
   /* B1-3: nodes differ in size (plates, gauges, the wider MOVE dial), so a wire attaches at each node's own edge; where it
      meets a node from below, it stops under that node's tags */
   const A = FN[a], B = FN[b], ax = A[1], ay = A[2], bx = B[1], by = B[2], lo = n => tagsOf(n).length ? PH / 2 + 19 : hhOf(n);
