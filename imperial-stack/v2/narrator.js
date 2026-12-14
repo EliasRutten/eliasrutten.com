@@ -234,7 +234,7 @@
     parts.skip.textContent = mode === 'line' ? (o.alt ? o.alt.label : '') : PH() ? 'Skip' : (o.skip || 'Skip the introduction');
     if (mode !== 'line' && o.skipLabel) parts.skip.setAttribute('aria-label', o.skipLabel); else parts.skip.removeAttribute('aria-label'); parts.skip.title = mode !== 'line' && o.skipLabel ? o.skipLabel + ' (Esc)' : '';
     parts.line.textContent = ''; el.hidden = false; place();
-    if (cur.time) { el.dataset.time = '1'; timeBuild(); cur.tmax = evOf(Math.max(0, o.at || 0)) - 1; } else { delete el.dataset.time; parts.time.hidden = true; parts.time.innerHTML = ''; }
+    if (cur.time) { el.dataset.time = '1'; timeBuild(); cur.tmax = o.free ? cur.time.length - 1 : evOf(Math.max(0, o.at || 0)) - 1; }   /* free (EN-4 phase 4): a reader who has heard it to the end finds every date open */ else { delete el.dataset.time; parts.time.hidden = true; parts.time.innerHTML = ''; }
     return ready().then(function () {
       if (my !== seq || !cur) return false;
       if (mode === 'line') {   /* a line takes the rows it needs, three at most; longer lines turn the page */

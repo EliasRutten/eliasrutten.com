@@ -1,5 +1,5 @@
 """Build the single-file artifact from the site page.
-Usage: python3 tools/artifact-build.py <repo_root> <out_html>
+Usage: python3 tools/artifact-build.py <repo_root> <out_html> [tab the file opens on, e.g. profit]
 Reads imperial-stack/index.html and inlines everything it loads from the site: the globe.gl library, the earth texture
 and the fallback picture (as data URIs), and the v2 files (stylesheet, scripts and data). Drops the preload link and the
 site's favicons. Stops with an error if any local file is still referenced, so site and artifact stay one source."""
@@ -66,6 +66,22 @@ def portrait(m):
     return 'data:' + mime + ';base64,' + base64.b64encode(open(os.path.join(site, *f.split('/')), 'rb').read()).decode()
 s, n_port = re.subn(r'/imperial-stack/((?:v2/narr|story/img)/[\w.-]+\.(?:webp|jpg|png))', portrait, s)
 assert n_port >= 2, 'narrator portraits not found'
+
+# (EN-4 phase 4 build, 14 Dec) every picture the v2 files name by a path beside themselves (the archive, the era grounds, the film's grain, the
+# portraits, the eras' fonts): a file on its own has no folder beside it, and without this the order's film opened with empty frames
+V2MIME = {'webp': 'image/webp', 'png': 'image/png', 'jpg': 'image/jpeg', 'woff2': 'font/woff2'}
+def v2file(m):
+    q, f = m.group(1), m.group(2); fp = os.path.join(site, 'v2', *f.split('/'))
+    if not os.path.isfile(fp): return m.group(0)
+    return q + 'data:' + V2MIME[f.rsplit('.', 1)[1]] + ';base64,' + base64.b64encode(open(fp, 'rb').read()).decode() + q
+s, n_v2 = re.subn(r'(["\'])((?:arch|look|narr|rd\d)/[\w./-]+\.(?:webp|png|jpg|woff2))\1', v2file, s)
+print('v2 pictures and fonts inlined:', n_v2)
+left_v2 = sorted(set(re.findall(r'(?:["\']|url\()((?:arch|look|narr)/[\w./-]+\.(?:webp|png|jpg|woff2))', s)))
+assert not left_v2, 'v2 file still named by path: %s' % left_v2
+# optional third argument: the tab the file opens on when its address names none (a preview of one tab, e.g. profit for the order)
+if len(sys.argv) > 3:
+    i = s.find('<head>'); assert i > 0
+    s = s[:i + 6] + '<script>if(!location.hash)try{history.replaceState(null,"","#%s")}catch(e){location.hash="#%s"}</script>' % (sys.argv[3], sys.argv[3]) + s[i + 6:]
 
 # 7. links to the site: the artifact is not on the site, so the header's link home (it would be a dead link there) goes,
 #    and the About box links to the site by its full address

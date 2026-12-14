@@ -136,7 +136,7 @@
       /* EN-1b (13 Dec): the box speaks to whichever stage is drawn NOW (X.orrEnLive), not to the one that opened it. The page draws the stage
          again when its room changes (a resize; the rows under the board stepping aside); the box then still held the old, detached stage:
          its place was measured on nothing (the lens left through the top of a laptop's window) and its cues changed a picture nobody saw. */
-      X.narrator.open({ id: 'profit', who: D.who, beats: B, at: S0.k, meta: meta, pace: function (k) { return PACE[eraOf(k)]; }, place: function (ph, mode) { return X.orrEnLive.place(ph, mode); }, time: TIME, noSkip: true, endLabel: D.end, hold: function () { return !!(X.en4 && X.en4.hold()); },
+      X.narrator.open({ id: 'profit', who: D.who, beats: B, at: S0.k, meta: meta, pace: function (k) { return PACE[eraOf(k)]; }, place: function (ph, mode) { return X.orrEnLive.place(ph, mode); }, time: TIME, free: !!(X.util && X.util.stGet && X.util.stGet(KEY + '-done')), noSkip: true, endLabel: D.end, hold: function () { return !!(X.en4 && X.en4.hold()); },
         onBeat: function (i, dir) { X.orrEnLive.beat(i, dir); },
         onCue: function (i, names, pi, all) { X.orrEnLive.cue(all); },
         onEnd: function (how) { X.orrEnLive.end(how, true); } });
@@ -155,7 +155,7 @@
       clock(null);
       if (how === 'done' && Math.abs(st.yf - 2026) > .01) C.stepTo(2026);   /* a reader who pressed through faster than the years glide still lands in 2026 */
       T.endIntro(how);
-      if (how === 'done') lit(true);
+      if (how === 'done') { lit(true); if (X.util) X.util.stSet(KEY + '-done', '1'); }   /* phase 4: told to its end once, the telling is a thing to read in: on “Tell it again” every date of its bar is open, and the stage takes each era's look as the reader goes */
       showChip();
       if (how === 'done' && X.en4 && X.view === 'profit') setTimeout(function () { if (!S0.on && X.view === 'profit') X.en4.land(landOpts()); }, reduce() ? 0 : 520);   /* EN-4 phase 4 (Elias, 14 Dec): what this is and where to go next, at the END of the telling */
       X.emit('enter', { tab: 'profit', act: how === 'done' ? 'go' : 'skip' });
@@ -349,9 +349,9 @@
     if (S0.on) setTimeout(resume, 0);
     /* EN-1b: a stage drawn again after the telling (the rows under the board come back at the hand-over, and the page draws the stage anew) gets the chip and Play's light the old one had */
     else if (X.orrOpened && (S0.seen || seen()) && !off()) setTimeout(function () { if (!S0.on) { showChip(); if (S0.lit > performance.now()) lit(true); } }, 0);
-    X.orrEnLive.sig = function () { var s = stateOf(S0.k, S0.fired); return S0.on ? s.scene + '|' + s.y + '|' + s.lay + '|' + s.cam + '|' + s.F.slice().sort().join(',') : ''; }; X.orrEnLive.on = function () { return S0.on; };
+    X.orrEnLive.sig = function () { var s = stateOf(S0.k, S0.fired); return S0.on ? s.scene + '|' + s.y + '|' + s.lay + '|' + s.cam + '|' + s.F.slice().sort().join(',') + '|' + (B[S0.k].est || B[S0.k].reel || '') : ''; }; X.orrEnLive.on = function () { return S0.on; };
     return { opening: opening, draw: draw, note: note, srcNode: srcNode, start: start, end: end, on: function () { return S0.on; }, get k() { return S0.k; }, beats: B,
-      flagsOf: function (k, fired) { return stateOf(k, fired || []); }, sig: function () { var s = stateOf(S0.k, S0.fired); return s.scene + '|' + s.y + '|' + s.lay + '|' + s.cam + '|' + s.F.slice().sort().join(','); }, chip: function () { return chip; } };
+      flagsOf: function (k, fired) { return stateOf(k, fired || []); }, sig: function () { var s = stateOf(S0.k, S0.fired); return s.scene + '|' + s.y + '|' + s.lay + '|' + s.cam + '|' + s.F.slice().sort().join(',') + '|' + (B[S0.k].est || B[S0.k].reel || ''); }   /* EN-4: a title card or the newsreel is the beat's picture */, chip: function () { return chip; } };
   };
 })();
 /* EN-1c, 13 Dec: the eras' fonts are fetched as soon as this file runs, so the first page is measured in the typewriter's own letters (narrator.css, EN-1c) */

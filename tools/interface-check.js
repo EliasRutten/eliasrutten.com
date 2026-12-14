@@ -255,12 +255,7 @@ const LINE = /^(Click|Tap) any actor or line for what it does and its sources\.$
       ok(`names (${w}×${h}): the tab reads “Machinery”, the view “Simulator” or its full name; nothing overflows`, /^machinery$/i.test(r.tab) && r.sw.length > 0 && r.sw.every(t => /^(scott bessent )?simulator$|^the capital stack$/i.test(t)) && !r.ov, r);
       await p.context().close();
     }
-    /* About: the introduction names the tab */
-    p = await page('#circuit');
-    await js(p, () => document.getElementById('isx-about').click()); await p.waitForTimeout(900);
-    const about = await js(p, () => { const e = document.querySelector('.intro6 .in-ways'); return e ? e.textContent : ''; });
-    ok('names: the About text lists “the imperial Machinery (with the Scott Bessent Simulator)”', /the imperial Machinery \(with the Scott Bessent Simulator\)/.test(about), about.slice(0, 300));
-    await p.context().close();
+    /* EN-4 phase 4 (14 Dec 2026): “About this map” left on Elias's word, so the introduction it replayed cannot be opened and its text is no longer checked here */
   }
 
   /* ================= 6. the tutorial line, and what it promises ================= */

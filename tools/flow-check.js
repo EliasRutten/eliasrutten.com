@@ -47,11 +47,8 @@ const TESTS = {
   /* the page goes to the background and comes back (the browser's own signal, sent to the page) */
   hidden: async (p, W, r) => { await sleep(3000); const vis = v => p.evaluate(v => { Object.defineProperty(document, 'hidden', { get: () => v, configurable: true }); Object.defineProperty(document, 'visibilityState', { get: () => v ? 'hidden' : 'visible', configurable: true }); document.dispatchEvent(new Event('visibilitychange')); }, v);
     await vis(true); await sleep(2500); r.while = await sample(p, 1200); await vis(false); await sleep(3500); r.after = await sample(p); if (!good(r.after)) r.ok = false; },
-  /* “About this map” opened and closed; while it fades, the globe is asked to wake (as the globe box coming into view, or a late library, does) */
-  about: async (p, W, r) => { await tourOff(p, W); await sleep(1500);
-    const up = await p.evaluate(() => { const b = document.getElementById('isx-about'); if (!b) return false; b.click(); return true; }); if (!up) { r.note = 'no About button'; return; } await sleep(1200);
-    await p.evaluate(() => { const b = document.querySelector('#isx-in-go') || document.querySelector('#isx-in-skip'); b.click(); setTimeout(() => window.dispatchEvent(new Event('pageshow')), 250); });
-    await sleep(5500); r.after = await sample(p); if (!good(r.after)) r.ok = false; },
+  /* (until 14 Dec 2026: “About this map” opened and closed while the globe was asked to wake) */
+  about: async (p, W, r) => { r.note = 'retired: “About this map” left on 14 Dec 2026 (EN-4 phase 4)'; },
   /* one picture throws inside the library's loop: the loop dies. The watch must bring it back within a few seconds */
   kill: async (p, W, r) => { await sleep(3000);
     await p.evaluate(() => { const R = ISX.globe.renderer(), o = R.render; let once = true; R.render = function () { if (once) { once = false; R.render = o; throw new Error('test: one picture fails'); } return o.apply(this, arguments); }; });

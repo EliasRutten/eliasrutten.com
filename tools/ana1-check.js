@@ -110,11 +110,11 @@ const clickTabs = async p => {
       return { r, grew: ISX.ana.log.length - n0, events: ISX.ana.events };
     });
     ok(`E · ${tag}: an unlisted event, an unlisted property and a value that is not a listed tab are all refused`, E.r.every(x => x === false) && E.grew === 0, E);
-    /* the notice lives in "About this map" (the entry screen the ? menu replays) */
-    await p.evaluate(() => { const b = document.getElementById('isx-about'); if (b) b.click(); });
+    /* the notice lived in "About this map"; since that button left (EN-4 phase 4, 14 Dec 2026) it stands at the foot of the ? menu */
+    await p.evaluate(() => { const b = document.getElementById('isx-helpb'); if (b) b.click(); });
     await p.waitForTimeout(600);
-    const AB = await p.evaluate(() => { const n = document.getElementById('isx-count-note'), r = n && n.getBoundingClientRect(); return { text: n ? n.textContent.trim() : null, shown: !!(r && r.width > 0 && r.height > 0), inIntro: !!(n && n.closest('#isx-intro')) }; });
-    ok(`A · ${tag}: "About this map" carries the analytics notice, visible, and nowhere else in the app`, AB.text === NOTE && AB.shown && AB.inIntro, AB);
+    const AB = await p.evaluate(() => { const n = document.getElementById('isx-ana-note'), r = n && n.getBoundingClientRect(); return { text: n ? n.textContent.trim() : null, shown: !!(r && r.width > 0 && r.height > 0), inIntro: !!(n && n.closest('#isx-helpm')), about: !!document.getElementById('isx-about') }; });
+    ok(`A · ${tag}: the help menu carries the analytics notice, visible, and “About this map” is gone`, AB.text === NOTE && AB.shown && AB.inIntro && !AB.about, AB);
     ok(`E · ${tag}: the list holds only \`tab\` in ANA1`, E.events.join() === 'tab', E.events);
     await p._c.close();
 

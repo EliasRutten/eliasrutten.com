@@ -29,12 +29,12 @@
 
   /* ---------- the scenes the telling adds (est: a title card; reel: the newsreel) ---------- */
   var ADD = {
-    E1: { id: 'e-britain', t: 'Britain’s Order', est: 'britain', y: 0, clk: '18  ', scene: 'gb', on: ['gbSun'], pages: [{ s: 'Part one. Britain’s Order: the workshop of the world, and its banker.' }] },
-    E2: { id: 'e-rivals', t: 'The Challengers', est: 'rivals', y: 0, clk: '1870', scene: 'gb', on: ['gbSun', 'gbRing', 'gbLoop'], pages: [{ s: 'Part two. The Challengers, and the crash, 1870 to 1945.' }] },
-    R1: { id: 'war', t: '1914 to 1918', reel: 'war', y: 0, clk: '1914', scene: 'gb', on: ['gbSun', 'gbRing', 'gbLoop', 'gbRiv'], pages: [{ s: '1914 to 1918: the war, and the revolution in Russia.' }] },
-    E3: { id: 'e-y1944', t: 'America’s Order', est: 'y1944', y: 0, clk: '1944', scene: 'cw', on: ['us'], cam: 'us', pages: [{ s: 'Part three. America’s Order. “Bretton Woods Foes Concede Acceptance”: the Associated Press, 16 July 1945.' }] },
-    E4: { id: 'e-y1991', t: 'One world market', est: 'y1991', y: 0, clk: '1991', scene: 'cw', on: ['us', 'al', 'alp', 'cwPole', 'cwBloc'], cam: 'all', pages: [{ s: 'World order BIOS, 26 December 1991. USSR: dissolved. Camps: one. Loading one world market. WTO, 1 January 1995: ready.' }] },
-    E5: { id: 'e-now', t: 'Today', est: 'now', y: 2001, lay: 'earn', scene: '', on: ['full', 'names'], cam: 'cn', pages: [{ s: '2001 to today. One market, two poles: the order as it stands.' }] }
+    E1: { id: 'e-britain', t: 'Britain’s Order', est: 'britain', y: 0, clk: '18  ', scene: 'gb', on: ['gbSun'], pages: [{ s: 'Part one. Britain’s Order: the workshop of the world, and its banker.', tag: 'n' }] },
+    E2: { id: 'e-rivals', t: 'The Challengers', est: 'rivals', y: 0, clk: '1870', scene: 'gb', on: ['gbSun', 'gbRing', 'gbLoop'], pages: [{ s: 'Part two. The Challengers, and the crash, 1870 to 1945.', tag: 'n' }] },
+    R1: { id: 'war', t: '1914 to 1918', reel: 'war', y: 0, clk: '1914', scene: 'gb', on: ['gbSun', 'gbRing', 'gbLoop', 'gbRiv'], pages: [{ s: '1914 to 1918: the war, and the revolution in Russia.', tag: 'n' }] },
+    E3: { id: 'e-y1944', t: 'America’s Order', est: 'y1944', y: 0, clk: '1944', scene: 'cw', on: ['us'], cam: 'us', pages: [{ s: 'Part three. America’s Order. “Bretton Woods Foes Concede Acceptance”: the Associated Press, 16 July 1945.', tag: 'n' }] },
+    E4: { id: 'e-y1991', t: 'One world market', est: 'y1991', y: 0, clk: '1991', scene: 'cw', on: ['us', 'al', 'alp', 'cwPole', 'cwBloc'], cam: 'all', pages: [{ s: 'World order BIOS, 26 December 1991. USSR: dissolved. Camps: one. Loading one world market. WTO, 1 January 1995: ready.', tag: 'n' }] },
+    E5: { id: 'e-now', t: 'Today', est: 'now', y: 2001, lay: 'earn', scene: '', on: ['full', 'names'], cam: 'cn', pages: [{ s: '2001 to today. One market, two poles: the order as it stands.', tag: 'n' }] }
   };
   /* ---------- the longue durée (deep: 1). [scene id, after which beat, era, clock, pages] ---------- */
   var DEEP = [
