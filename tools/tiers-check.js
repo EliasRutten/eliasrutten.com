@@ -221,7 +221,8 @@ const NEWTIPS = ['deficit', 'debt', 'rate', 'surplus', 'treasuries', 'bond', 'yi
   const tap = async () => { const l = p.locator('#isx-thx .thx-t dfn[data-d="imbalance"]'); await l.scrollIntoViewIfNeeded(); const q = await l.boundingBox(); await p.touchscreen.tap(q.x + q.width / 2, q.y + q.height / 2); await p.waitForTimeout(200); return js(p, () => !document.getElementById('isx-tip6').hidden && /Global imbalance/.test(document.getElementById('isx-tip6').textContent)); };
   ok(await tap(), '390 px: a tap on a term shows its tip');
   ok(!(await tap()), '390 px: a second tap hides it');
-  await tap(); await p.touchscreen.tap(20, 300); await p.waitForTimeout(200);
+  /* EN-2d (14 Dec 2026): “elsewhere” is measured from the term, not a fixed y; the phone header lost a row with the Tour button and the term moved up 30 px, under the old (20, 300) */
+  await tap(); { const q = await p.locator('#isx-thx .thx-t dfn[data-d="imbalance"]').boundingBox(); await p.touchscreen.tap(20, Math.round(q.y + q.height + 70)); } await p.waitForTimeout(200);
   ok(await js(p, () => document.getElementById('isx-tip6').hidden), '390 px: a tap elsewhere hides it');
   ok(!p._errs.length, 'no page errors (tips, phone)', p._errs.join(' | '));
   await p.context().close();
