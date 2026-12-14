@@ -105,7 +105,7 @@
   var reelOn = false;
   function reel(k, whole) {
     var r = q('.en4-reel'); if (!r) return; reelT.forEach(clearTimeout); reelT = [];
-    var P = REEL[k]; r.innerHTML = P.map(function (p, i) { return '<figure class="pg" style="--ar:' + (p[1] / p[2]).toFixed(3) + ';--i:' + i + '"><img alt="" decoding="async" src="' + url(p[0]) + '"><figcaption><b>' + esc(p[3]) + '</b> · ' + esc(p[5]) + '</figcaption></figure>'; }).join('');
+    var P = REEL[k]; r.innerHTML = P.map(function (p, i) { return '<figure class="pg" style="--ar:' + (p[1] / p[2]).toFixed(3) + ';--i:' + i + '"><span class="ph"><img alt="" decoding="async" src="' + url(p[0]) + '"></span><figcaption><b>' + esc(p[3]) + '</b> · ' + esc(p[5]) + '</figcaption></figure>'; }).join('');
     r.classList.add('on'); var F = r.querySelectorAll('.pg'), n = F.length;
     var show = function (i) { F.forEach(function (f, j) { f.classList.toggle('now', j === i); f.classList.toggle('was', j < i); }); if (X.orrEnLive && X.orrEnLive.clockTo) X.orrEnLive.clockTo(P[i][3]); };
     if (whole || rm()) { F.forEach(function (f) { f.classList.add('flat'); }); show(n - 1); reelOn = false; return; }

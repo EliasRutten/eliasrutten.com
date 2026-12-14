@@ -10,7 +10,9 @@
 #isx-root[data-era="type"] .orr.en .orr-stage::before { inset: 14px; border: 1px solid rgba(20, 20, 20, .4); border-radius: 12px; box-shadow: none; }
 /* clearer lines (14 Dec): the drawing is inverted to ink and given more contrast, with no sepia and no blending, so a hairline reads as a line */
 #isx-root[data-era="type"] .orr.en .orr-stage > :is(svg.orr-svg, svg.orr-enhs) { filter: grayscale(1) invert(1) contrast(2.6) brightness(.36); mix-blend-mode: normal; }
-#isx-root[data-era="type"] .orr.en .orr-stage > canvas.orr-light { filter: grayscale(1) contrast(1.1); mix-blend-mode: multiply; opacity: .55; }
+/* phase 4 (the film was laggy): the light layer, filtered and multiplied, cost more than the rest of the look together (12 → 22 frames a second where the
+   picture is drawn without a graphics chip) and changed nothing the eye could find on the plate, so the film leaves it out. The archive's looks are baked into its files (imperial-stack-work, prototypes/en-4/p4/bake.js). */
+#isx-root[data-era="type"] .orr.en .orr-stage > canvas.orr-light { visibility: hidden; }
 #isx-root[data-era="type"] .orr.en .orr-svg text { font-family: "Old Standard TT", Georgia, serif !important; font-style: normal; letter-spacing: .14em; }
 #isx-root[data-era="type"] .orr.en .orr-yr { font-family: "Old Standard TT", Georgia, serif; color: #f1efe9; }
 #isx-root[data-era="type"] .orr.en :is(.orr-fn, .orr-c span, .orr-c b) { color: #1f1f1f; }
@@ -69,7 +71,7 @@
 .en4-card.telex { top: 45%; width: min(330px, 40vh, 46%); padding: 0; }
 .en4-card.telex .k { white-space: nowrap; margin-left: -60px !important; margin-right: -60px !important; font: 13px/1 "Old Standard TT", Georgia, serif; letter-spacing: .3em; text-transform: uppercase; color: #1a1a1a; margin: 0 0 10px; }
 .en4-card.telex .clip { box-shadow: 0 26px 50px rgba(0, 0, 0, .45), 0 0 0 1px rgba(0, 0, 0, .15); transform: rotate(-1.2deg); background: #efe9d6; }
-.en4-card.telex .clip img { display: block; width: 100%; height: auto; filter: grayscale(1) contrast(1.06); }
+.en4-card.telex .clip img { display: block; width: 100%; height: auto; }
 .en4-card.telex .src { font: italic 12.5px/1.35 "Old Standard TT", Georgia, serif; color: #2a2a2a; margin-top: 12px; }
 .en4-card.term .boot { text-align: left; background: radial-gradient(130% 150% at 50% 38%, #0b3019 0%, #04170c 55%, #010a05 100%); color: #8dfcae; font: 25px/1.18 "VT323", monospace; padding: 26px 34px; width: 600px; max-width: 100%; box-sizing: border-box; border-radius: 26px / 32px;
   box-shadow: 0 0 0 10px #2a2d2b, 0 0 0 12px #121413, 0 0 40px rgba(90, 255, 150, .25), 0 30px 60px rgba(0, 0, 0, .6); text-shadow: 0 0 6px rgba(90, 255, 150, .55); }
@@ -112,24 +114,24 @@
 .en4-plate[data-kind="book"] { width: clamp(130px, 14%, 200px); }
 .en4-plate figcaption { font: 12px/1.35 "Old Standard TT", Georgia, serif; color: #222; margin-top: 7px; }
 .en4-plate figcaption b { display: block; font-weight: 400; font-size: 13.5px; letter-spacing: .04em; margin-bottom: 2px; color: #000; }
-#isx-root[data-era="type"] .en4-plate img { filter: saturate(.7) sepia(.12) contrast(1.04); }
 #isx-root[data-era="term"] .en4-plate figure { background: #021208; box-shadow: 0 0 0 1px rgba(141, 252, 174, .45), 0 0 26px rgba(90, 255, 150, .18); }
 #isx-root[data-era="term"] .en4-plate figcaption { font-family: "VT323", monospace; font-size: 16px; line-height: 1.05; color: #8dfcae; }
 #isx-root[data-era="term"] .en4-plate figcaption b { color: #e9ffe9; font-size: 18px; }
-#isx-root[data-era="term"] .en4-plate img { filter: grayscale(1) sepia(1) hue-rotate(75deg) saturate(1.6) brightness(.95); }
 
 /* the newsreel (1914 to 1918): front pages spin in, one over the last */
 .en4-reel { position: absolute; inset: 0; display: none; }
 .en4-reel.on { display: block; }
 .en4-reel .pg { position: absolute; left: 50%; top: 44%; margin: 0; width: min(560px, 58%); opacity: 0; transform: translate(-50%, -50%) rotate(calc(-2deg + var(--i) * 1.6deg)); }
 .en4-reel .pg[style*="--ar:3."] { width: min(660px, 66%); }
-.en4-reel .pg img { display: block; width: 100%; height: auto; background: #efe9d6; box-shadow: 0 24px 50px rgba(0, 0, 0, .55), 0 0 0 1px rgba(0, 0, 0, .2); filter: grayscale(1) contrast(1.08); }
+.en4-reel .pg img { display: block; width: 100%; height: auto; background: #efe9d6; box-shadow: 0 24px 50px rgba(0, 0, 0, .55), 0 0 0 1px rgba(0, 0, 0, .2); }
+.en4-reel .pg .ph { display: block; position: relative; }
+.en4-reel .pg .ph::after { content: ""; position: absolute; inset: 0; background: #000; opacity: 0; transition: opacity .7s linear; }
 .en4-reel .pg figcaption { font: italic 13px/1.35 "Old Standard TT", Georgia, serif; color: #111; background: rgba(236, 235, 230, .94); display: inline-block; padding: 4px 10px; margin-top: 10px; transition: opacity .3s linear; }
 .en4-reel .pg figcaption b { font-style: normal; letter-spacing: .14em; }
 .en4-reel .pg.now { opacity: 1; z-index: 2; }
 .en4-reel .pg.now:not(.flat) { animation: en4-spin .95s cubic-bezier(.22, .7, .3, 1) both; }
 .en4-reel .pg.was { opacity: 1; z-index: 1; transform: translate(calc(-50% - 7% * (3 - var(--i))), -47%) rotate(calc(-7deg + var(--i) * 3deg)) scale(.8); transition: transform .7s cubic-bezier(.2, .8, .2, 1); }
-.en4-reel .pg.was img { filter: grayscale(1) brightness(.8); }
+.en4-reel .pg.was .ph::after { opacity: .2; }
 .en4-reel .pg.was figcaption { opacity: 0; }
 .en4-reel .pg.flat { transition: none !important; }
 @keyframes en4-spin { from { transform: translate(-50%, -50%) rotate(-900deg) scale(.04); opacity: 0; } 12% { opacity: 1; } }
