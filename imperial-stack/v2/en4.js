@@ -1,7 +1,8 @@
 /* The Imperial Stack v2 · en4.js (round EN-4, phase 3, 14 Dec 2026; handoff claude/handoffs/en-4-film-depths-doors-13-dec.md, parts A to D)
    THE ORDER AS A FILM, IN TWO DEPTHS. v2/orderin.js tells the order; this file gives the telling what Elias asked for on 13 and 14 Dec:
-   · the landing (part D): his portrait and two sentences of his, then the two depths, “The pattern” and “The longue durée” (his names,
-     14 Dec), and one press straight to the years. It opens whenever the tab does.
+   · the end card (part D; phase 4, his word of 14 Dec: at the END of the telling, not the start): his portrait and two sentences of
+     his, the two depths, “The pattern” and “The longue durée” (his names), the working view and the Circuit. The tab opens straight
+     into the telling; “Tell it again” asks only which depth.
    · the establishing scenes (part B): a title card in each era's medium, and the triad in the stage's left column: what they could
      build, what made it seem right, the rules that held it (Cox's three forces, unnamed: Elias, 13 Dec).
    · the ruptures (part B): going forward into a new era, the film burns and a front page spins in (1945); the newspaper tears, static,
@@ -12,7 +13,7 @@
      history, the end of the gold link. Every insert carries its source; a date not checked says so.
    · the film's motion (part A): grain that runs, a light that breathes, a gate that weaves a little, now and then a scratch. None under
      reduced motion or Pause motion, and none while the tab is hidden.
-   Seam: ISX.en4 { land(o), landOff(), beat(b, flags, era, ctx), rupture(was, ne, go, b), hold(), end() }. */
+   Seam: ISX.en4 { land(o), pick(o), landOff(), beat(b, flags, era, ctx), rupture(was, ne, go, b), hold(), end() }. */
 (function () {
   'use strict';
   var X = window.ISX; if (!X) return;
@@ -126,7 +127,7 @@
     /* the triad: on the establishing scene, and on through the drawn scenes of the film and the newspaper, where the left column is free */
     var busy = (F || []).some(function (f) { return /^(gbSteel|count|pil|ghost|iph)$/.test(f); });   /* the left column's own panels (v2/orderin.js) have the room then */
     var tk = est || (b.y || busy ? '' : triOf(b)), t = q('.en4-tri');
-    if (tk) { if (t.dataset.k !== tk) { t.dataset.k = tk; t.innerHTML = tri(tk); } t.className = 'en4-tri on ' + (est ? 'big ' : 'small ') + era; placeTri(ctx); }
+    if (tk) { if (t.dataset.k !== tk) { t.dataset.k = tk; t.innerHTML = tri(tk); } t.className = 'en4-tri on ' + (est ? 'big ' : 'small ') + era; placeTri(ctx); setTimeout(function () { if (cur === b && L) placeTri(ctx); }, 450); }   /* again once the footnote's own font has set its lines */
     else { t.className = 'en4-tri'; t.dataset.k = ''; }
     /* the newsreel */
     if (isReel) { if (!(was && was.id === b.id)) reel(b.reel, was && was.id && idx(was) > idx(b)); }
@@ -195,39 +196,68 @@
   function hold() { if (R) { finishR(); return true; } return reelEnd(); }
   function end() { finishR(); reelT.forEach(clearTimeout); reelT = []; reelOn = false; cur = null; X.root.classList.remove('en4-cardbeat', 'en4-run'); X.root.dataset.en4 = ''; if (L && L.parentNode) L.parentNode.removeChild(L); L = null; plateK = ''; }
 
-  /* ---------- the landing (Elias, 13 Dec: “brief text, then the choice of depth”; wide and calm; his words read first, whole) ---------- */
-  var land = null, landO = null;
+  /* ---------- the end card and the choice (Elias, 14 Dec, phase 4: the first screen “is odd”; what it said is wanted, “as an option at
+     the END of the telling, not the start”). The order opens straight into the telling; when it has been told, the card says what this
+     is and where to go next: the other depth, the working view (it stands under the card), or the Circuit. “Tell it again” on his chip
+     asks one thing only, which depth. Escape, or a press beside the choice, closes either. ---------- */
+  var ERAS = [url('look/en4-era-film.webp'), url('look/en4-era-news.webp'), url('look/en4-era-term.webp'), url('look/en4-era-now.webp')], POR = url('narr/elias-land.webp');
+  var land = null, landO = null, pick = null, pickO = null, back = null;
+  var keep = function () { back = document.activeElement && document.activeElement !== document.body ? document.activeElement : null; };
+  var give = function () { var b = back; back = null; if (b && b.isConnected && b.focus) { try { b.focus({ preventScroll: true }); } catch (e) { /* gone */ } } };
   function landOn(o) {
     if (!o || !o.D || !o.D.depths) return false;
-    landO = o; var D = o.D, M = { pattern: D.minutes('pattern'), longue: D.minutes('longue') };
-    if (!land) { land = document.createElement('section'); land.id = 'en4-land'; land.setAttribute('aria-label', 'The order: choose how deep to go'); }
-    var strip = '<span class="strip" aria-hidden="true">' + ['film', 'news', 'term', 'now'].map(function (e) { return '<i style="background-image:url(' + url('look/en4-era-' + e + '.webp') + ')"></i>'; }).join('') + '</span>';
-    var cardH = function (k, cls) { var d = D.depths[k], m = M[k]; return '<article class="c ' + cls + '">' + strip + '<h3>' + esc(d.name) + (d.wip ? ' <span class="wip" title="' + esc(d.wip) + '">WIP</span>' : '') + '</h3><p class="m">About ' + m.min + ' minutes · ' + m.scenes + ' scenes</p><p class="d">' + esc(d.line) + '</p>' + (d.wip ? '<p class="w">' + esc(d.wip) + '</p>' : '') + '<button type="button" class="b" data-depth="' + k + '">Begin <span aria-hidden="true">›</span></button></article>'; };
-    land.innerHTML = '<div class="hero"><div class="por" style="background-image:url(' + url('narr/elias-land.webp') + ')" aria-hidden="true"></div><div class="tx"><p class="k">The order · told by Elias Rutten</p>'
+    pickOff(true); landO = o; var D = o.D, told = o.told === 'longue' ? 'longue' : 'pattern', M = { pattern: D.minutes('pattern'), longue: D.minutes('longue') };
+    if (!land) { land = document.createElement('section'); land.id = 'en4-land'; land.className = 'en4-land'; land.setAttribute('role', 'dialog'); land.setAttribute('aria-modal', 'true'); land.setAttribute('aria-labelledby', 'en4-land-h'); }
+    var strip = '<span class="strip" aria-hidden="true">' + ERAS.map(function (u) { return '<i style="background-image:url(' + u + ')"></i>'; }).join('') + '</span>';
+    var cardH = function (k) { var d = D.depths[k], m = M[k], was = k === told, lab = was ? 'Tell it again' : k === 'longue' ? 'Tell the longer one' : 'Tell the shorter one';
+      return '<article class="c ' + (was ? 'two' : 'one') + '">' + strip + '<h3>' + esc(d.name) + (d.wip ? ' <span class="wip" title="' + esc(d.wip) + '">WIP</span>' : '') + '</h3><p class="m">About ' + m.min + ' minutes · ' + m.scenes + ' scenes' + (was ? ' · told just now' : '') + '</p><p class="d">' + esc(d.line) + '</p>' + (d.wip ? '<p class="w">' + esc(d.wip) + '</p>' : '') + '<button type="button" class="b" data-depth="' + k + '">' + lab + ' <span aria-hidden="true">›</span></button></article>'; };
+    land.innerHTML = '<div class="hero"><div class="por" style="background-image:url(' + POR + ')" aria-hidden="true"></div><div class="tx"><p class="k">The order · told by Elias Rutten</p>'
+      + '<h2 class="h" id="en4-land-h" tabindex="-1">What this is, and where to go next</h2>'
       + '<p class="q">“Each settlement resolved the crisis before it and seeded the one after. Every peace carried the seeds of the next conflict; every order the logic of its own undoing.”</p>'
       + '<p class="q">“Like in Gramsci’s time, we are currently not in a ‘new world order’ as many like to wishfully think, we are in an interregnum.”</p>'
       + '<p class="src">From “A Civilisation Worth Defending”, 27 June 2026</p></div>'
-      + '<button type="button" class="cue">Choose how deep to go<i aria-hidden="true"></i></button></div>'
-      + '<div class="depths"><h2>Two depths of the same telling</h2><div class="cards">' + cardH('pattern', 'one') + cardH('longue', 'two') + '</div>'
-      + '<p class="skip"><button type="button" class="sk">Or <b>go straight to the years</b> <span aria-hidden="true">→</span></button></p></div>';
-    var host = o.stage && o.stage.closest ? (o.stage.closest('.orr') || o.stage.parentNode) : X.root;
-    X.root.appendChild(land); X.root.classList.add('en4-landing'); fitLand(o.stage);
+      + '<button type="button" class="cue">Where to go next<i aria-hidden="true"></i></button></div>'
+      + '<div class="depths"><h3 class="dh">Two depths of the same telling</h3><div class="cards">' + cardH(told === 'pattern' ? 'longue' : 'pattern') + cardH(told) + '</div>'
+      + '<p class="skip"><button type="button" class="sk" data-to="work"><b>Go to the working view</b> <span aria-hidden="true">→</span></button><button type="button" class="sk" data-to="own"><b>Explore on my own</b> <span aria-hidden="true">→</span></button></p></div>';
+    keep(); X.root.appendChild(land); X.root.classList.add('en4-landing'); fitLand(o.stage);
     land.querySelectorAll('[data-depth]').forEach(function (b) { b.addEventListener('click', function () { var g = landO && landO.go; landOff(); if (g) g(b.dataset.depth); }); });
-    land.querySelector('.sk').addEventListener('click', function () { var s = landO && landO.skip; landOff(); if (s) s(); });
+    land.querySelectorAll('[data-to]').forEach(function (b) { b.addEventListener('click', function () { var own = b.dataset.to === 'own', f = landO && landO.own; landOff(); if (own) { if (f) f(); } else give(); }); });
     land.querySelector('.cue').addEventListener('click', function () { var d = land.querySelector('.depths'); land.scrollTo({ top: d.offsetTop - 12, behavior: rm() ? 'auto' : 'smooth' }); });
     land.scrollTop = 0; land.hidden = false; requestAnimationFrame(function () { if (land) land.classList.add('in'); });
-    X.emit && X.emit('enter', { tab: 'profit', act: 'landing' });
+    var h = land.querySelector('.h'); try { h.focus({ preventScroll: true }); } catch (e) { /* no focus */ }
+    X.emit && X.emit('enter', { tab: 'profit', act: 'endcard' });
     return true;
   }
   /* it covers the tab below the site's header: from the stage's top edge (or the tab bar's foot on a phone) to the window's foot */
   function fitLand(stage) { if (!land || !stage) return; var r = stage.getBoundingClientRect(), top = Math.max(0, Math.round(r.top));
-    /* the site's header stays in view: the landing starts under the widest short bar at the window's top */
+    /* the site's header stays in view: the card starts under the widest short bar at the window's top */
     var e = document.elementFromPoint(window.innerWidth / 2, 8), hb = 0; while (e && e !== document.body && e !== land) { var b = e.getBoundingClientRect(); if (b.width >= window.innerWidth * .9 && b.height < 120 && b.top <= 8) hb = Math.max(hb, b.bottom); e = e.parentElement; }
     var sc = document.getElementById('isx-scene-profit'), st = sc ? Math.max(0, Math.round(sc.getBoundingClientRect().top)) : 0;
     land.style.top = (st || Math.max(top, Math.round(hb))) + 'px'; }
   window.addEventListener('resize', function () { if (land && !land.hidden && landO) fitLand(landO.stage && landO.stage.isConnected ? landO.stage : document.querySelector('.orr-stage')); });
-  function landOff(quiet) { if (!land) return; land.classList.remove('in'); land.hidden = true; X.root.classList.remove('en4-landing'); if (land.parentNode) land.parentNode.removeChild(land); if (!quiet) landO = null; }
-  window.addEventListener('keydown', function (e) { if (!land || land.hidden || e.metaKey || e.ctrlKey || e.altKey) return; if (e.key === 'Escape') { e.preventDefault(); var s = landO && landO.skip; landOff(); if (s) s(); } }, true);
+  function landOff(quiet) { if (!land || !land.parentNode) return; land.classList.remove('in'); land.hidden = true; X.root.classList.remove('en4-landing'); land.parentNode.removeChild(land); if (!quiet) landO = null; }
+  /* the choice: two buttons on the stage, nothing else */
+  function pickOn(o) {
+    if (!o || !o.D || !o.D.depths || !o.stage) return false;
+    landOff(); pickOff(true); pickO = o; var D = o.D;
+    pick = document.createElement('div'); pick.id = 'en4-pick'; pick.setAttribute('role', 'dialog'); pick.setAttribute('aria-modal', 'true'); pick.setAttribute('aria-label', 'Tell the order again: choose a depth');
+    pick.innerHTML = '<div class="pk">' + ['pattern', 'longue'].map(function (k) { var d = D.depths[k], m = D.minutes(k); return '<button type="button" data-depth="' + k + '"><b>' + esc(d.name) + '</b><span>about ' + m.min + ' minutes' + (d.wip ? ' · draft' : '') + '</span></button>'; }).join('') + '</div>';
+    var r = o.stage.getBoundingClientRect(); pick.style.left = Math.round(r.left) + 'px'; pick.style.top = Math.round(Math.max(0, r.top)) + 'px'; pick.style.width = Math.round(r.width) + 'px'; pick.style.height = Math.round(Math.min(r.bottom, window.innerHeight) - Math.max(0, r.top)) + 'px';
+    keep(); X.root.appendChild(pick); X.root.classList.add('en4-picking');
+    pick.querySelectorAll('[data-depth]').forEach(function (b) { b.addEventListener('click', function (e) { e.stopPropagation(); var g = pickO && pickO.go; pickOff(true); if (g) g(b.dataset.depth); }); });
+    pick.addEventListener('click', function (e) { if (e.target === pick) pickOff(); });
+    try { pick.querySelector('button').focus({ preventScroll: true }); } catch (e) { /* no focus */ }
+    return true;
+  }
+  function pickOff(quiet) { if (!pick) return; if (pick.parentNode) pick.parentNode.removeChild(pick); pick = null; pickO = null; X.root.classList.remove('en4-picking'); if (!quiet) give(); }
+  window.addEventListener('resize', function () { pickOff(true); });
+  /* both are dialogs: Tab stays inside, Escape closes (the working view stands underneath) */
+  window.addEventListener('keydown', function (e) {
+    var box = pick || (land && !land.hidden && land.parentNode ? land : null); if (!box || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); if (pick) pickOff(); else { landOff(); give(); } return; }
+    if (e.key === 'Tab') { var F = [].slice.call(box.querySelectorAll('button')), i = F.indexOf(document.activeElement), n = F[(i + (e.shiftKey ? -1 : 1) + F.length) % F.length]; e.preventDefault(); if (n) n.focus(); return; }
+    if (/^(Arrow|Page|Home|End| )/.test(e.key) && !(e.key === ' ' && document.activeElement && document.activeElement.tagName === 'BUTTON')) e.stopPropagation();   /* the stage's own keys rest while a dialog is open */
+  }, true);
 
-  X.en4 = { land: function (o) { if (X.view && X.view !== 'profit') return false; return landOn(o); }, landOff: landOff, beat: beat, rupture: rupture, hold: hold, end: end, A: A, REEL: REEL };
+  X.en4 = { land: function (o) { if (X.view && X.view !== 'profit') return false; return landOn(o); }, landOff: function (q) { landOff(q); pickOff(true); }, pick: function (o) { if (X.view && X.view !== 'profit') return false; return pickOn(o); }, beat: beat, rupture: rupture, hold: hold, end: end, A: A, REEL: REEL };
 })();

@@ -36,7 +36,7 @@
     ['#isx-resbar', '#isx-vchip', '#isx-trays'],
     ['#isx-strip', '.hud-top .seg', '#isx-ph-pickb'],
     ['#isx-tgl', '#isx-strip .st-div', '#isx-trays'],
-    ['#isx-dock', '#isx-b4row', '.hud-top .er-ps', '.hud-top .kl', '#isx-help', '#isx-about', '#isx-tourb', '#isx-storyb', '#isx-mis']
+    ['#isx-dock', '#isx-b4row', '.hud-top .er-ps', '.hud-top .kl', '#isx-help', '#isx-tourb', '#isx-storyb', '#isx-mis']
   ];
   var ALL = PARTS.reduce(function (a, b) { return a.concat(b); }, []);
   var els = function (sels) { var out = []; sels.forEach(function (q) { root.querySelectorAll(q).forEach(function (e) { out.push(e); }); }); return out; };

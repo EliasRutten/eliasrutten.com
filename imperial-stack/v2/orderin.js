@@ -157,6 +157,7 @@
       T.endIntro(how);
       if (how === 'done') lit(true);
       showChip();
+      if (how === 'done' && X.en4 && X.view === 'profit') setTimeout(function () { if (!S0.on && X.view === 'profit') X.en4.land(landOpts()); }, reduce() ? 0 : 520);   /* EN-4 phase 4 (Elias, 14 Dec): what this is and where to go next, at the END of the telling */
       X.emit('enter', { tab: 'profit', act: how === 'done' ? 'go' : 'skip' });
       };
       if (document.startViewTransition && !reduce() && !document.hidden) { try { var hv = document.startViewTransition(swap); hv.ready.catch(function () { /* skipped: the swap still ran */ }); return; } catch (e) { /* plain swap below */ } }
@@ -167,16 +168,15 @@
       chip = X.narrator.chip({ id: 'profit', who: D.who, host: stage, label: D.chip, title: 'What the introduction said about this chapter; or play it again',
         onPress: function () { var ch = T.chapter(), id = D.steps[ch] || B[0].id, b = B.filter(function (x) { return x.id === id; })[0] || B[0];
           X.narrator.say({ id: 'profit', who: D.who, pages: b.pages.map(function (p) { return { s: p.s }; }), meta: function () { return '<b>' + X.util.esc(b.t) + '</b> · from the introduction'; }, place: function (ph, mode) { return X.orrEnLive.place(ph, mode); }, next: 'Close', keepFocus: false,
-            alt: { label: X.en4 ? 'Tell it again' : 'Play the introduction', fn: function () { if (X.en4 && X.en4.land(landOpts())) return; start(0); } } }); } });
+            alt: { label: X.en4 ? 'Tell it again' : 'Play the introduction', fn: function () { if (X.en4 && X.en4.pick(landOpts())) return; start(0); } } }); } });
     }
     /* the picture's first drawing: a first visit to the tab gets the entrance; anyone else the working view and the chip */
     function opening() {
       if (S0.on) { resume(); return true; }
       if (X.orrOpened) { if (S0.seen || seen()) showChip(); return false; }
-      if (off() || !X.narrator || (seen() && !X.en4)) { X.orrOpened = true; if (!off()) showChip(); return false; }   /* EN-4: the landing opens whenever the tab does, so a reader who has seen the telling meets it too */
+      if (off() || !X.narrator || seen()) { X.orrOpened = true; if (!off()) showChip(); return false; }
       X.orrOpened = true;
-      /* EN-4 (Elias, 13 Dec: “the order should open on its own landing page”): the landing, then the depth the reader chooses; one press goes straight to the years */
-      if (X.en4 && X.en4.land(landOpts())) return false;
+      /* EN-4 phase 4 (Elias, 14 Dec): no first screen; the tab opens straight into the telling (the pattern). The landing's content is the end card (v2/en4.js) */
       st.intro = true; wrap.classList.add('intro', 'en'); wrap.dataset.scene = 'gb'; T.set(new Set(), -1, 'earn'); T.calm(); clock(0);
       var t0 = performance.now(), poll = function () {
         if (!wrap.isConnected || S0.on) return;
@@ -185,11 +185,11 @@
       setTimeout(poll, reduce() ? 0 : 350);
       return true;
     }
-    function landOpts() { return { go: function (depth) { start(0, depth); }, skip: function () { if (S0.on) end('skip'); else { S0.seen = true; if (X.util) X.util.stSet(KEY, '1'); showChip(); } }, D: D, stage: stage }; }
+    function landOpts() { return { go: function (depth) { start(0, depth); }, own: function () { var m = document.getElementById('isx-v-map'); if (m) m.click(); }, told: S0.depth || 'pattern', D: D, stage: X.orrEnLive && X.orrEnLive.stage ? X.orrEnLive.stage() : stage }; }
     function resume() { if (!S0.on) return; st.intro = true; apply(true); T.calm(); if (X.narrator && X.narrator.on === 'profit') X.narrator.relay(); }
     if (X.on && !X.orrEnBound) { X.orrEnBound = true;
-      X.on('view', function (v) { if (v === 'profit' && !S0.on && X.orrOpened && X.orrEnLive && X.orrEnLive.land && !off()) setTimeout(function () { if (X.view === 'profit' && !S0.on) X.orrEnLive.land(); }, 60); if (v !== 'profit' && X.en4) X.en4.landOff(true); if (v !== 'profit' && S0.on && X.orrEnLive) X.orrEnLive.end('skip'); if (v !== 'profit' && X.narrator && X.narrator.on === 'profit') X.narrator.close('close'); }); }
-    X.orrEnLive = { end: end, start: start, place: place, land: function () { return X.en4 && X.en4.land(landOpts()); }, depth: function () { return S0.depth; }, clockTo: function (t) { var yr = C.counters && C.counters.querySelector('.orr-yr'); if (!yr || !X.flip) return; yr._hold = t; X.flip(yr, String(Math.round(st.yf))); }, beat: function (i, dir) { S0.k = i; S0.fired = []; apply(dir <= 0); }, cue: function (all) { S0.fired = all; apply(false); } };
+      X.on('view', function (v) { if (v !== 'profit' && X.en4) X.en4.landOff(); if (v !== 'profit' && S0.on && X.orrEnLive) X.orrEnLive.end('skip'); if (v !== 'profit' && X.narrator && X.narrator.on === 'profit') X.narrator.close('close'); }); }
+    X.orrEnLive = { end: end, start: start, place: place, land: function () { return X.en4 && X.en4.land(landOpts()); }, pick: function () { return X.en4 && X.en4.pick(landOpts()); }, stage: function () { return stage; }, depth: function () { return S0.depth; }, clockTo: function (t) { var yr = C.counters && C.counters.querySelector('.orr-yr'); if (!yr || !X.flip) return; yr._hold = t; X.flip(yr, String(Math.round(st.yf))); }, beat: function (i, dir) { S0.k = i; S0.fired = []; apply(dir <= 0); }, cue: function (all) { S0.fired = all; apply(false); } };
 
     /* ---------- the drawings ---------- */
     var NS = 'en-', gE = el('g', { class: 'orr-en', 'aria-hidden': 'true' }), gH = el('g', { class: 'orr-enh', 'aria-hidden': 'true' }), made = false, P = {}, TX = {}, H = {}, HP = [16, 200];

@@ -202,25 +202,26 @@
   /* machinery entry round (19 Nov 2026): a labelled button in the header, “How this tab works”, in the same place on every tab that has an
      entry screen (Profits, Network, Machinery, Arm), at every width. It reopens the screen over the tab and changes nothing behind it.
      On the Circuit the place keeps “About this map” (the map's introduction) and Tour. */
-  var ab = $('about'), tx = null, rb = null;
+  /* EN-4 phase 4 (Elias, 14 Dec): “About this map” left the menu; the Tour's button is the place the menu is built at */
+  var ab = $('tourb'), tx = null, rb = null;
   if (ab && ab.parentNode) {
     tx = document.createElement('button'); tx.type = 'button'; tx.className = 'aboutk en-tabx'; tx.id = 'isx-tabx'; tx.hidden = true; tx.setAttribute('aria-haspopup', 'dialog');
     tx.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg><span class="lg">How this tab works</span><span class="sm" aria-hidden="true">How it works</span>';
-    ab.parentNode.insertBefore(tx, ab.nextSibling);
-    tx.addEventListener('click', function () { if (X.view === 'profit') { if (X.orrEnLive) X.orrEnLive.start(0); return; } if (T[X.view]) open(X.view, true); });
+    ab.parentNode.insertBefore(tx, ab);
+    tx.addEventListener('click', function () { if (X.view === 'profit') { if (X.orrEnLive && !(X.orrEnLive.pick && X.orrEnLive.pick())) X.orrEnLive.start(0); return; } if (T[X.view]) open(X.view, true); });
   }
   function syncTabx() {
     var c = T[X.view], pr = X.view === 'profit', lg = tx && tx.querySelector('.lg'), sm = tx && tx.querySelector('.sm');
     if (tx) { tx.hidden = !c && !pr; var nm = pr ? 'Play the introduction' : 'How this tab works'; tx.setAttribute('aria-label', nm); if (lg && lg.textContent !== nm) { lg.textContent = nm; sm.textContent = pr ? 'Introduction' : 'How it works'; }
       if (pr) { tx.removeAttribute('aria-expanded'); tx.removeAttribute('aria-haspopup'); tx.title = 'The introduction to the order, told on its own stage'; } else { tx.setAttribute('aria-haspopup', 'dialog'); tx.setAttribute('aria-expanded', String(!!live)); if (c) tx.title = 'The introduction to ' + c.k.replace(/^The /, 'the '); } }   /* the spoken name is the drawn one */
-    if (ab) ab.hidden = !!c || pr; if (rb) rb.hidden = !pr;
+    if (rb) rb.hidden = !pr;
   }
   X.on('view', syncTabx); syncTabx(); window.addEventListener('resize', syncTabx);
 
   /* help menu (20 Nov 2026): “About this map” / “How this tab works” and the Tour no longer sit as separate pills in the header – they pushed
      the tab bar (Crisis · coming soon, the Simulator) off the right edge. One “?” opens a small menu with them; the buttons keep their ids
      and handlers, they only move into the menu. The menu closes before an item's own handler runs, so focus comes back to the “?”. */
-  var tb = $('tourb'), hw = null, hb = null, hm = null;
+  var tb = ab, hw = null, hb = null, hm = null;
   if (ab && ab.parentNode) {
     hw = document.createElement('span'); hw.className = 'hlp'; hw.id = 'isx-help';
     hw.innerHTML = '<button type="button" class="hlpb" id="isx-helpb" aria-haspopup="menu" aria-expanded="false" aria-controls="isx-helpm" aria-label="Help: how this works and the tour" title="Help">'
@@ -231,7 +232,9 @@
     /* EN-1: the order's “Remind me later” (it stood on the entry screen) is an item of the help menu on that tab */
     rb = document.createElement('button'); rb.type = 'button'; rb.className = 'aboutk en-remb'; rb.id = 'isx-remb'; rb.hidden = true; rb.dataset.remind = 'tab';
     rb.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg><span>Remind me later</span>';
-    [ab, tx, tb, rb].forEach(function (b) { if (b) { b.setAttribute('role', 'menuitem'); b.tabIndex = -1; hm.appendChild(b); } });
+    [tx, tb, rb].forEach(function (b) { if (b) { b.setAttribute('role', 'menuitem'); b.tabIndex = -1; hm.appendChild(b); } });
+    /* EN-4 phase 4: the analytics notice (ANA1) stood only in the introduction that “About this map” replayed; with that button gone it stands here, word for word */
+    var hn = document.createElement('p'); hn.className = 'hlpn'; hn.id = 'isx-ana-note'; hn.textContent = 'This site uses privacy-friendly analytics, without cookies, to see which pages and tabs people open and roughly where visitors come from. I use it to understand what interests people and to improve the website.'; hm.appendChild(hn);
     if (tb) { var tl = tb.querySelector('span'); if (tl) tl.textContent = 'Take the 1-minute tour'; tb.setAttribute('aria-label', 'Take the 1-minute tour of the map'); }
     var items = function () { return [].slice.call(hm.querySelectorAll('[role="menuitem"]')).filter(function (b) { return !b.hidden; }); };
     var hset = function (on, focusFirst) {

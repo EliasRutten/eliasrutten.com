@@ -129,6 +129,7 @@ html.isx-enlock, html.isx-enlock body { overflow: hidden; }
 #isx-root .brand .kicker .hlpm { position: absolute; z-index: 60; top: calc(100% + 8px); left: -4px; min-width: 228px; padding: 6px; border-radius: 12px;
   border: 1px solid #2c3c4c; background: rgba(9, 15, 22, .97); box-shadow: 0 14px 40px rgba(0, 0, 0, .55); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
 #isx-root .brand .kicker .hlpm[hidden] { display: none; }
+#isx-root .brand .kicker .hlpm .hlpn { margin: 6px 4px 4px; padding: 8px 6px 2px; border-top: 1px solid rgba(255, 255, 255, .12); font: 11.5px/1.45 system-ui, sans-serif; letter-spacing: 0; text-transform: none; color: #aab6c6; white-space: normal; max-width: 250px; }
 #isx-root .brand .kicker .hlpm > button:not([hidden]) { display: flex; align-items: center; gap: 9px; width: 100%; height: auto; margin: 0; padding: 9px 10px; border: 0; border-radius: 8px;
   background: none; box-shadow: none; color: #c9d4de; font-family: var(--display); font-weight: 600; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; text-align: left; white-space: nowrap; cursor: pointer; }
 #isx-root .brand .kicker .hlpm > button svg { flex: none; color: #ffd27a; }
