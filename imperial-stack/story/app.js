@@ -629,7 +629,7 @@ function buildScenes() { seed = 7; const sets = [...F_RENT(), ...F_CAPEX(), ...F
 /* how much of a flow is shown (0 hidden, 1 whole), from the story's clock. One place says which flows a moment shows */
 const RENT_ON = { EUR: 'I2b.back', APAC: 'I5.apac', AMER: 'I5.amer', MEA: 'I5.mea', CHN: '10.thin' };
 function flowWant(f) {
-  if (!started) return f.set === 'rent' ? 1 : 0;                                   /* the start screen: the rents, turning, as the live site shows them */
+  if (!started) return f.set === 'sides' ? 0 : 1;                                  /* EN-4: the start screen shows the whole Circuit, every flow, close in (was: the rents alone) */
   if (f.set === 'sides') return btw('I11.s' + (f.side === 0 ? 1 : f.side === 2 ? 2 : 3), '32') ? 1 : 0;
   /* SJ-8 (T14): the preview at the start: the finale's picture, every flow at once.
      SJ-9 (P1): from the press that opens the preview (so they stand whole by its first letter) until the camera leaves for the moat.
@@ -696,7 +696,9 @@ function arcCurve(a, b) {
 const atp = k => at(k) || POVLL[k];
 /* ===== 26-camera.js ===== */
 let turn = 0;
-function pAt(s, off) { const pv = POV[s.pov], kf = ST.rm ? null : s.kf; if (!kf) return s.pov === 'HOME' || pv === POV.HOME ? [pv[0], pv[1] + turn, pv[2]] : pv;
+/* EN-4 (Elias, 14 Dec): on the start screen the Circuit turns close in, so its flows read behind the doors (the story's first flight starts under the fade) */
+const STARTPOV = [31, -46, 1.08], preStart = () => { try { return !started; } catch (e) { return true; } };   /* started is declared later (60-start.js) */
+function pAt(s, off) { const pv = POV[s.pov], kf = ST.rm ? null : s.kf; if (preStart() && (s.pov === 'HOME' || pv === POV.HOME)) return [STARTPOV[0], STARTPOV[1] + turn * .55, STARTPOV[2]]; if (!kf) return s.pov === 'HOME' || pv === POV.HOME ? [pv[0], pv[1] + turn, pv[2]] : pv;
   let i = 0; while (i < kf.length - 1 && off >= kf[i + 1][0]) i++; if (i >= kf.length - 1 || off <= kf[0][0]) { const q = kf[off <= kf[0][0] ? 0 : kf.length - 1]; return [q[1], q[2], q[3]]; }
   const a = kf[i], b = kf[i + 1], u = smooth(a[0], b[0], off); return [lerp(a[1], b[1], u), lerp(a[2], b[2], u), lerp(a[3], b[3], u)]; }
 const fovOf = s => s.pov === 'POLE' ? 24 : FOV0;
@@ -2554,7 +2556,7 @@ function fillStart() { const s = STORY.start, more = tx(s.more), cut = more.inde
       </div>
     </div>
     <p class="stitle">${esc(tx(s.title))}</p>
-    <div class="sports" role="group" aria-label="Two ways in">${WAYS.map(([k, l]) => portal(k, l, s, mins, k === 'story' ? SND : '')).join('')}</div>
+    ${doors(s, mins)}
     <div class="srow">${(() => { try { return localStorage.getItem('sj-skiptip') === '0'; } catch (e) { return false; } })() ? '' : '<p class="sskip" id="sskip"><span>It reads best in order; skip anywhere you like with <b>Moments</b> or the step tabs.</span><button type="button" aria-label="Dismiss this tip">×</button></p>'}</div>
     <p class="sfoot">${esc(tx(s.foot))}</p>
     <p class="sbuilt">Built by one person: about ${COUNTS.hours} hours in the ${COUNTS.days} days to ${COUNTS.to}.${ONSITE ? ' Visits are counted without cookies, to see how many readers begin the story, how far they get, and whether they support or share the map.' : ''}</p>
@@ -2570,6 +2572,8 @@ function fillStart() { const s = STORY.start, more = tx(s.more), cut = more.inde
      a frame may not open windows by script). */
   $('sbegin').addEventListener('click', e => { e.stopPropagation(); dive('story'); });
   $('sopen').addEventListener('click', e => { e.stopPropagation(); if (!ONSITE || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); dive('dash'); });
+  /* EN-4: the order and the Machinery, and the tabs, go to the map on this page, through the same fade as the Dashboard */
+  START.querySelectorAll('a.sgo').forEach(a => a.addEventListener('click', e => { e.stopPropagation(); if (!ONSITE || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); DOORTO = a.href; dive('dash'); }));
   START.__go = () => dive('story');   /* Enter or Space on the start screen, with nothing focused: the story */
   arrive(); }
 /* SJ-17 (Elias, 7 Dec: “there should be a small preview, where you can feel like you "enter" the world … when you click the box the
@@ -2586,6 +2590,27 @@ function portal(k, l, s, mins, extra) { const st = k === 'story', id = 'sd-' + k
   return `<div class="sway">${st ? `<button type="button" id="sbegin" class="sport" data-w="story" aria-describedby="${id} ${id}-m">${inner}</button>`
     : `<a id="sopen" class="sport" data-w="dash" href="${FX.links.map}" target="${MAPT}" rel="noopener" aria-describedby="${id} ${id}-m">${inner}</a>`}<div class="sdx"><p id="${id}">${esc(txt)}</p><div class="smrow"><span class="smeta" id="${id}-m">${esc(meta)}</span>${extra}</div></div></div>`; }
 
+/* EN-4 phase 3 (Elias, 14 Dec: “I like door option 2 the best, but I also am missing the circuit view from it … perhaps it is possible to have the
+   circuit spinning in the background in such a close up that it looks impressive and you see the flows”). The start screen's two boxes become a
+   route: 1 · the story with Max (the box stays: its picture, its dive, #sbegin), then 2 · the order with Elias or 3 · the Machinery with T. Bill,
+   then the tabs to explore alone; and one button, always in view, straight to the Circuit (#sopen, the Dashboard's fade). The globe behind turns
+   close in, with every flow drawn (26-camera.js, 22-flows.js). Copy: drafts (EN-4 report). */
+let DOORTO = '';
+const ARWD = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+function doors(s, mins) {
+  const g = (k, n, who, img, line, meta, href) => `<a class="sgo sdoor" href="${href}" target="${MAPT}" rel="noopener" data-door="${k}"><span class="snum">${n}</span><span class="sface"><img src="img/${img}" alt="" decoding="async"></span><span class="sdt"><b>${esc(who[0])}</b><small>with ${esc(who[1])}</small><span class="sdl">${esc(line)}</span><span class="smeta">${esc(meta)}</span></span></a>`;
+  const T = ELSE.map(([h, n]) => `<a class="sgo stab" href="${SITE + h}" target="${MAPT}" rel="noopener">${esc(n.replace(/ \(the Dashboard\)$/, ''))}</a>`).join('');
+  return `<div class="sroute" role="group" aria-label="The ways in, in the order I recommend">
+    <div class="sr1"><p class="sstep"><span class="shere">Start here</span></p>${portal('story', 'Story', s, mins, SND)}</div>
+    <svg class="sfork" viewBox="0 0 100 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100 C 40 100, 50 34, 100 34 M0 100 C 40 100, 50 166, 100 166"/><circle cx="2" cy="100" r="3"/></svg>
+    <div class="sr2"><p class="sstep">Then 2 or 3</p>
+      ${g('order', 2, ['The order', 'Elias Rutten'], 'door-elias.webp', 'History and world politics: from Britain’s empire to today’s interregnum.', 'Two depths · about 9 or 15 minutes', SITE + '#profit')}
+      ${g('mach', 3, ['The Machinery', 'T. Bill'], 'door-tbill.webp', 'How Washington steers the flows.', 'Four decisions', SITE + '#simulator')}</div>
+    <div class="sr3"><p class="sstep">Then explore alone</p><nav class="stabs" aria-label="The tabs">${T}</nav></div>
+  </div>
+  <div class="sown"><p class="scirc"><b>The Circuit</b> · where the dollar goes today: who sells to America, who lends back to it, and where the profits end up.</p>
+    <a id="sopen" class="sport sownb" data-w="dash" href="${FX.links.map}" target="${MAPT}" rel="noopener"><span class="spic" aria-hidden="true"><img src="img/portal-dash.jpg" alt="" width="880" height="495" decoding="async"></span><span>Explore on my own</span>${ARWD}</a></div>`;
+}
 /* SJ-17, the dive: a copy of the pressed box's still is laid over the whole screen, clipped to the box's own window, and the window
    opens to the full screen while the still inside grows from the box's picture to the screen's (900 ms, cubic-bezier(.7,0,.2,1)); the
    rest of the start screen fades and recedes. The story begins inside the press (full screen is only granted there), so its first scene
@@ -2628,7 +2653,7 @@ function dive(k, late) {
   if (diving || started || PEND) return; const box = START.querySelector(`.sport[data-w="${k}"]`), story = k === 'story';
   if (story && !late) SFX.begin();   /* the press is what lets sound start: asked here, inside it */
   if (story && !window.__ready) { PEND = k; if (!ST.rm) FS.enter(); if (box) { box.classList.add('swait'); box.setAttribute('aria-busy', 'true'); } return; }
-  const go = () => { if (story) begin(); else location.href = FX.links.map; };
+  const go = () => { if (story) begin(); else location.href = DOORTO || FX.links.map; };
   if (ST.rm || !box || !box.animate) { if (story) FS.enter(); go(); return; }
   diving = true; finishArrival();
   const run = DV === 'dive' || DV === 'old' ? plunge : fadeGo;   /* EN-1, 13 Dec: the fade is the way in; ?dv=dive keeps the dive */
@@ -2709,6 +2734,7 @@ function arrive() {
   qa('.swin .smore').forEach((e, i) => add(e, up(6), 820 + i * 90, 460));
   add(q('.stitle'), up(6), 1000, 460);
   qa('.sway .sport').forEach((e, i) => add(e, up(16, .985), 1120 + i * 100, 680));
+  qa('.sroute .sdoor, .sroute .sr3, .sown').forEach((e, i) => add(e, up(10), 1220 + i * 90, 560));
   qa('.sway .sdx').forEach((e, i) => add(e, up(6), 1380 + i * 100, 460));
   qa('#start > .srow, #start > .sfoot, #start > .sbuilt, #start > .sback, #start > .slinks, #start > .srights').forEach((e, i) => add(e, up(4), 1620 + i * 40, 440));
   let done = false; const stop = () => { if (done) return; done = true; ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(k => removeEventListener(k, stop, true)); START.removeEventListener('scroll', stop, true);

@@ -91,3 +91,52 @@ body.diving #box, body.diving #bar, body.diving #sheet, body.diving #top #chips 
 
 /* EN-1, 13 Dec: the boxes' way in is a fade (60-start.js, fadeGo) */
 #sfade { position: fixed; inset: 0; z-index: 61; background: #05080d; opacity: 0; pointer-events: none; }
+
+/* ---------- EN-4 phase 3 (14 Dec 2026): the doors as a route (Elias chose option 2), the Circuit turning close in behind them ----------
+   1 · the story (its box and dive unchanged) → 2 · the order or 3 · the Machinery → the tabs to explore alone; “Explore on my own” stays
+   in view at the foot. The column is wider and reads from its top; it scrolls when the window is short. */
+@media (min-width: 641px) {
+  #start { width: min(1180px, calc(100% - 48px)) !important; top: 46px !important; bottom: 0; transform: translateX(-50%) !important; max-height: none !important; overflow-y: auto; justify-content: flex-start; padding: 0 2px 0; scrollbar-width: none; }
+  #start::-webkit-scrollbar { display: none; }
+}
+#start .sroute { align-self: stretch; display: grid; grid-template-columns: minmax(0, 1.15fr) 64px minmax(0, 1fr) minmax(180px, .6fr); align-items: center; gap: 0 12px; margin: 4px 0 0; text-align: left; }
+#start .sstep { margin: 0 0 8px; font: 500 10.5px/1 var(--lab, "Chakra Petch", sans-serif); letter-spacing: .24em; text-transform: uppercase; color: var(--ink2, #93a2b5); }
+#start .shere { display: inline-block; padding: 5px 10px; border-radius: 999px; color: #1a1408; background: linear-gradient(#ffe6ad, #e7c477); letter-spacing: .18em; }
+#start .sr1 .sway { width: 100%; }
+#start .sfork { width: 64px; height: 230px; overflow: visible; }
+#start .sfork path { fill: none; stroke: rgba(236, 208, 143, .7); stroke-width: 1.6; vector-effect: non-scaling-stroke; }
+#start .sfork circle { fill: #ecd08f; }
+#start .sr2 { display: grid; gap: 12px; }
+#start .sdoor { display: grid; grid-template-columns: auto 64px minmax(0, 1fr); gap: 12px; align-items: center; padding: 14px 16px 14px 14px; border-radius: 18px; text-decoration: none; color: var(--ink, #e8edf4);
+  background: rgba(6, 12, 22, .74); box-shadow: inset 0 0 0 1px var(--line2, rgba(255, 255, 255, .12)), 0 16px 34px -14px rgba(0, 0, 0, .7); transition: box-shadow .35s var(--ease, cubic-bezier(.2,.8,.2,1)), transform .35s var(--ease, cubic-bezier(.2,.8,.2,1)); }
+#start .sdoor:hover, #start .sdoor:focus-visible { box-shadow: inset 0 0 0 1px rgba(236, 208, 143, .55), 0 18px 38px -14px rgba(0, 0, 0, .8); transform: translateY(-1px); outline: none; }
+#start .snum { font: 600 13px/1 var(--lab, "Chakra Petch", sans-serif); color: #ecd08f; align-self: start; margin-top: 4px; }
+#start .sface { width: 64px; height: 64px; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 1px rgba(255, 255, 255, .2); background: #08101c; }
+#start .sface img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#start .sdt { display: grid; gap: 3px; min-width: 0; }
+#start .sdt b { font: 600 21px/1.05 var(--hd, "Saira Condensed", sans-serif); letter-spacing: .01em; }
+#start .sdt small { font: 500 10.5px/1.2 var(--lab, "Chakra Petch", sans-serif); letter-spacing: .18em; text-transform: uppercase; color: #ecd08f; }
+#start .sdl { font: 14px/1.4 var(--txt, "Saira", sans-serif); color: #c4cfdc; margin-top: 3px; }
+#start .sdoor .smeta { font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink3, #7d8ba0); }
+#start .sr3 { align-self: center; padding-left: 8px; border-left: 1px dashed rgba(236, 208, 143, .35); }
+#start .stabs { display: flex; flex-wrap: wrap; gap: 7px; }
+#start .stab { font: 500 12px/1 var(--lab, "Chakra Petch", sans-serif); letter-spacing: .08em; color: var(--ink, #e8edf4); text-decoration: none; padding: 8px 11px; border-radius: 999px; background: rgba(6, 12, 22, .72); box-shadow: inset 0 0 0 1px var(--line2, rgba(255, 255, 255, .14)); }
+#start .stab:hover, #start .stab:focus-visible { box-shadow: inset 0 0 0 1px rgba(236, 208, 143, .6); outline: none; }
+#start .sown { position: sticky; bottom: 0; z-index: 3; align-self: stretch; display: flex; align-items: center; justify-content: space-between; gap: 18px; margin: 12px 0 0; padding: 12px 2px 14px;
+  background: linear-gradient(rgba(3, 7, 14, 0), rgba(3, 7, 14, .92) 34%); text-align: left; }
+#start .scirc { margin: 0; font: 13px/1.4 var(--txt, "Saira", sans-serif); color: var(--ink2, #a8b4c4); max-width: 640px; }
+#start .scirc b { color: var(--ink, #e8edf4); font-weight: 600; }
+#start .sport.sownb { width: auto; aspect-ratio: auto; display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 22px; border-radius: 999px; border: 1px solid rgba(236, 208, 143, .65); background: rgba(6, 12, 22, .8);
+  font: 600 14px/1 var(--lab, "Chakra Petch", sans-serif); letter-spacing: .16em; text-transform: uppercase; color: #f2f5f9; box-shadow: 0 10px 30px -12px rgba(0, 0, 0, .8); white-space: nowrap; flex: none; }
+#start .sport.sownb .spic { position: absolute; inset: 0; opacity: 0; pointer-events: none; }   /* the fade into the map keeps its still */
+#start .sport.sownb:hover, #start .sport.sownb:focus-visible { border-color: #ecd08f; color: #ffe6ad; outline: none; }
+@media (max-width: 1100px) and (min-width: 641px) { #start .sroute { grid-template-columns: minmax(0, 1fr) 48px minmax(0, 1fr); } #start .sr3 { grid-column: 1 / -1; border-left: 0; padding: 12px 0 0; } #start .sfork { width: 48px; } }
+@media (max-width: 640px) {
+  #start .sroute { grid-template-columns: 1fr; gap: 10px; }
+  #start .sfork { display: none; }
+  #start .sr3 { border-left: 0; padding: 4px 0 0; }
+  #start .sdoor { grid-template-columns: auto 52px minmax(0, 1fr); padding: 12px; } #start .sface { width: 52px; height: 52px; } #start .sdt b { font-size: 19px; } #start .sdl { font-size: 13.5px; }
+  #start .sown { flex-direction: column; align-items: stretch; gap: 8px; } #start .sport.sownb { justify-content: center; }
+}
+@media (min-width: 641px) { #start .sscroll { max-height: none !important; overflow: visible !important; } #start .swin { max-height: none !important; flex: none !important; } }
+@media (max-width: 640px) { #start .sown { background: linear-gradient(rgba(3, 7, 14, 0), rgba(3, 7, 14, .97) 18px); padding-top: 22px; } }
