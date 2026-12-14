@@ -127,7 +127,7 @@
     /* the triad: on the establishing scene, and on through the drawn scenes of the film and the newspaper, where the left column is free */
     var busy = (F || []).some(function (f) { return /^(gbSteel|count|pil|ghost|iph)$/.test(f); });   /* the left column's own panels (v2/orderin.js) have the room then */
     var tk = est || (b.y || busy ? '' : triOf(b)), t = q('.en4-tri');
-    if (tk) { if (t.dataset.k !== tk) { t.dataset.k = tk; t.innerHTML = tri(tk); } t.className = 'en4-tri on ' + (est ? 'big ' : 'small ') + era; placeTri(ctx); setTimeout(function () { if (cur === b && L) placeTri(ctx); }, 450); }   /* again once the footnote's own font has set its lines */
+    if (tk) { if (t.dataset.k !== tk) { t.dataset.k = tk; t.innerHTML = tri(tk); } t.className = 'en4-tri on ' + (est ? 'big ' : 'small ') + era; placeTri(ctx); [450, 1900].forEach(function (ms) { setTimeout(function () { if (cur === b && L) placeTri(ctx); }, ms); }); }   /* again once the footnote's font has set its lines, and once a rupture has turned the era and the clock stands in its new place */
     else { t.className = 'en4-tri'; t.dataset.k = ''; }
     /* the newsreel */
     if (isReel) { if (!(was && was.id === b.id)) reel(b.reel, was && was.id && idx(was) > idx(b)); }

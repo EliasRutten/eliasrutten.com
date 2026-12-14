@@ -404,6 +404,19 @@ const base = process.argv[2] || 'http://127.0.0.1:8731/imperial-stack/';
   await run('firm web: Back, live after a view', '#circuit/firms', seen, 1440, 900, fwUp(() => ISX.firms.view('state')));
   await run('firm web: Back, live after two steps, bar in two rows', '#circuit/firms', seen, 1280, 760, fwUp(() => { ISX.firms.view('systems'); ISX.firms.set('fc', 'China'); }));
   await run('firm web, phone: Back, live after a view', '#circuit/firms', seen, 390, 844, fwUp(() => ISX.firms.view('state')));
+  /* EN-4 phase 4 (14 Dec 2026): the order as a film: a title card, the newsreel, an archive insert, the end card, the choice of depth; the help menu with the analytics notice */
+  const en4 = (id, keys, after) => async p => { await p.waitForFunction(() => ISX.orrEnLive && ISX.en4, null, { timeout: 30000 }); await p.evaluate(() => ISX.orrEnLive.start(0, 'pattern')); await p.waitForTimeout(900);
+    if (id === 'END') { await p.evaluate(() => ISX.narrator.go(ISX.LINES.profit.beatsOf('pattern').length - 1)); for (let i = 0; i < 40 && await p.evaluate(() => ISX.narrator.on === 'profit'); i++) { await p.evaluate(() => ISX.narrator.next()); await p.waitForTimeout(200); } await p.waitForSelector('#en4-land.in', { timeout: 6000 }); await p.waitForTimeout(700); }
+    else if (id) { await p.evaluate(id => { const B = ISX.LINES.profit.beatsOf('pattern'); ISX.narrator.go(B.findIndex(b => b.id === id)); }, id); for (let i = 0; i < (keys || 0); i++) { await p.evaluate(() => ISX.narrator.next()); await p.waitForTimeout(150); } await p.waitForTimeout(6500); }
+    if (after) await after(p); };
+  for (const [w, h] of [[1440, 900], [390, 844]]) { const t = w < 641 ? ', phone' : '';
+    await run('EN-4' + t + ': the title card of Britain’s order (the film)', '#profit', seen, w, h, en4('e-britain'));
+    await run('EN-4' + t + ': the newsreel, 1914 to 1918', '#profit', seen, w, h, en4('war'));
+    await run('EN-4' + t + ': an archive insert (“The Open Door”)', '#profit', seen, w, h, en4('rivals', 1));
+    await run('EN-4' + t + ': the end card', '#profit', seen, w, h, en4('END'));
+    await run('EN-4' + t + ': the end card, its depths and ways on', '#profit', seen, w, h, en4('END', 0, async p => { await p.evaluate(() => { const l = document.getElementById('en4-land'); l.scrollTop = l.scrollHeight; }); await p.waitForTimeout(300); }));
+    await run('EN-4' + t + ': “Tell it again”, the choice of depth', '#profit', seen, w, h, async p => { await p.waitForFunction(() => ISX.orrEnLive && ISX.en4, null, { timeout: 30000 }); await p.evaluate(() => ISX.orrEnLive.pick()); await p.waitForTimeout(600); }); }
+  await run('EN-4: the help menu without “About this map”, with the analytics notice', '#circuit', seen, 1440, 900, async p => { await p.click('#isx-helpb'); await p.waitForTimeout(300); });
   await b.close();
   console.log(total ? total + ' violation type(s) in all' : 'no violations');
   process.exit(total ? 1 : 0);
