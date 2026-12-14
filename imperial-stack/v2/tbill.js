@@ -43,6 +43,7 @@
       q.push({ t: 'rec', c: c });
     });
     q.push({ t: 'say', part: 'printer', p: D.printer });
+    if (D.printer.why) q.push({ t: 'say', part: 'printer', p: D.printer.why });   /* its reason, on a second press under the same badge (EN-2b) */
     D.close.forEach(function (p, j) { q.push({ t: 'say', part: 'close', p: p, end: j === D.close.length - 1 }); });
   })();
   var chainOf = function (c) { var C = D.calls[c], o = S.pick[C.k]; return o ? C.ans[o] : null; };
@@ -149,6 +150,9 @@
   }
   function whole() { clearTimeout(typeT); S.typing = false; if (line) line.classList.add('is-whole'); }
 
+  /* the line's Source button: a record's source, or a page's or an answer's own (src in the lines; EN-2b) */
+  function source(t) { parts.src.hidden = false; parts.src.setAttribute('data-tip', '<b>Source</b><p>' + esc(esc(t)) + '</p>'); parts.src.setAttribute('aria-label', 'Source: ' + t); }
+
   /* ---------- a page ---------- */
   function show(k, how) {
     var pg = S.seq[k]; if (!pg) return end('done');
@@ -167,22 +171,23 @@
       if (pg.choose) parts.pick.innerHTML = '<button type="button" class="tb-b tb-go" data-tb="go">Brief me<kbd>↵</kbd></button><button type="button" class="tb-b" data-tb="alone">Look round alone</button>';
       else if (p.aside) parts.pick.innerHTML = '<button type="button" class="tb-aside" data-tb="loop">' + esc(p.aside) + '</button>';
       else if (pg.open) parts.pick.innerHTML = '<button type="button" class="tb-b tb-go" data-tb="go">Open the decision<kbd>↵</kbd></button>';
-      else if (pg.part === 'printer') { S.printer = true; parts.pr.textContent = p.k; parts.pr.hidden = false; parts.pick.innerHTML = '<button type="button" class="tb-b" data-mpo>' + esc(p.go) + '</button>'; }
+      else if (pg.part === 'printer') { S.printer = true; parts.pr.textContent = D.printer.k; parts.pr.hidden = false; parts.pick.innerHTML = '<button type="button" class="tb-b" data-mpo>' + esc(D.printer.go) + '</button>'; }
       else if (pg.end) { parts.pick.innerHTML = '<button type="button" class="tb-b tb-go" data-tb="thesis">Read the preliminary thesis</button><button type="button" class="tb-b" data-tb="go">Look round</button>'; }
       if (p.thesis) { S.thesis = true; }
+      if (p.src) source(p.src);
       if (!pg.choose && !pg.open && !pg.end) line.classList.add('is-more');
     } else if (pg.t === 'ans') {
       var L = chainOf(pg.c)[pg.i]; n = chainOf(pg.c).length;
       face(line, L.f != null ? L.f : 2);
       var sp = ansSpec(pg.c, pg.i); if (how === 'back') sp.fresh = []; light(sp);
       parts.mt.textContent = 'Decision ' + (pg.c + 1) + ' · the map answers · ' + (pg.i + 1) + ' of ' + n;
-      type(L.s, { whole: how === 'back' }); line.classList.add('is-more');
+      type(L.s, { whole: how === 'back' }); line.classList.add('is-more'); if (L.src) source(L.src);
     } else if (pg.t === 'rec') {
       face(line, 0); n = chainOf(pg.c).length; var s0 = ansSpec(pg.c, n - 1); s0.fresh = []; light(s0);
       parts.mt.textContent = 'Decision ' + (pg.c + 1) + ' · on the record';
       var same = S.pick[C.k] === C.real;
       type(C.rec, { rec: true, whole: true, pre: '<b>' + (same ? 'So did Washington. ' : 'Washington chose the other. ') + '</b>', srPre: same ? 'So did Washington. ' : 'Washington chose the other. ' });
-      parts.src.hidden = false; parts.src.setAttribute('data-tip', '<b>Source</b><p>' + esc(esc(C.src)) + '</p>'); parts.src.setAttribute('aria-label', 'Source: ' + C.src);
+      source(C.src);
       line.classList.add('is-more');
     }
     root.classList.toggle('tb-th', S.thesis);

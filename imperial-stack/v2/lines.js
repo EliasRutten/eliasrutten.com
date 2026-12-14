@@ -134,7 +134,11 @@
      A call: brief (pages on the line), ticket (one screen), ans (what the map answers, one link and one line a thing that moved; fl:
      an arrow on a gauge), rec (the dated record of what Washington did, in the page's own plain voice, not his).
      Every figure is one the page already stores, with its date; rec and each figure carry their source (src). 'Link not stored' where
-     the page keeps none. ALL COPY HERE IS A DRAFT unless tagged 'v'. Listed in full in claude/handoffs/en-2-report.md. */
+     the page keeps none. ALL COPY HERE IS A DRAFT unless tagged 'v'. Listed in full in claude/handoffs/en-2-report.md.
+     EN-2b (14 Dec 2026, copy round): decision 2 tells the Fed's two operations apart (bills bought with new reserves; mortgage repayments
+     put into bills, which leaves the Fed's books the same size); the rate rise of 9 Dec 2026; the printer's reason (printer.why, a second
+     page); the close's cliff; the Treasury's own phrase of 19 Aug 2026. A page or an answer may carry its own source (src: the line's
+     Source button). Every changed line: prototypes/en-2/EN-2B-REPORT.md, branch wip/en-2 of imperial-stack-work. */
   X.LINES.sim = {
     who: { id: 'tbill', name: 'T. Bill', faces: { src: '/imperial-stack/v2/narr/t-bill-engraved.webp', n: 5 } },
     tab: 'The imperial machinery', meta: 'Secure line · debt management', eyes: 'Eyes only · the President',
@@ -196,27 +200,33 @@
           figs: [
             ['under $3tn', 'bank reserves, the cash banks keep at the Fed · October 2025', 'Fed H.4.1 via Bloomberg (23 Oct 2025). Link not stored.'],
             ['$50.35bn', 'the record night at the Fed’s {{srf|standing repo}}, 31 October 2025. Its $500bn limit was never reached', 'As stored at this decision (TBAC minutes, 4 Nov 2025; Reuters via StreetInsider, 29 Dec 2025). Links not stored.'],
-            ['$3.0tn', 'borrowed overnight in repo by hedge funds · September 2025', 'Monin, Fed FEDS Notes, “Decomposing hedge funds’ U.S. Treasury exposures” (22 Jun 2026).']
+            ['$2.1tn', 'mortgage bonds held by the Fed · 24 September 2025. From 1 December, what is repaid on them goes into bills: same total, different door', 'Federal Reserve, “Federal Reserve Balance Sheet Developments” (November 2025): agency mortgage-backed securities, $2,099bn on 24 Sep 2025. Into bills from 1 Dec 2025: FOMC implementation note of 29 Oct 2025 (federalreserve.gov/newsevents/pressreleases/monetary20251029a1.htm).']
           ],
-          a: { t: 'Hold the line', p: 'Change nothing and buy nothing. The market finds the price of a night’s cash itself, and funds that cannot pay it sell bonds.', wl: 'Who pays', w: 'funds on borrowed money, then your bond market', m: ['dearer overnight cash', 'funds forced to sell bonds', 'higher long-term rates'], fig: [2],
+          a: { t: 'Hold the line', p: 'Change nothing and create nothing. The market finds the price of a night’s cash itself, and funds that cannot pay it sell bonds.', wl: 'Who pays', w: 'funds on borrowed money, then your bond market', m: ['dearer overnight cash', 'funds forced to sell bonds', 'higher long-term rates'], fig: [0, 1],
             sig: 'We do nothing, then. The market will let us know what it thinks.' },
-          b: { t: 'Open the tap', p: 'The Fed lends overnight to anyone with Treasuries to pledge, with no overall limit, and buys bills, paying with reserves it creates.', wl: 'Who gains', w: 'banks, dealers, funds on borrowed money', m: ['new reserves, created by the Fed', 'cash for the banks to lend', 'cheap funding for the funds'], fig: [0, 1],
+          b: { t: 'Open the tap', p: 'The Fed lends overnight to anyone with Treasuries to pledge, with no overall limit, and buys bills with reserves it creates. New money; officially, a technical step.', wl: 'Who gains', w: 'banks, dealers, funds on borrowed money', m: ['new reserves, called technical', 'cash for the banks to lend', 'cheap funding for the funds'], fig: [0, 2],
             sig: 'The tap, then. They will call it reserve management. I should let them.' } },
         real: 'b',
         ans: {
           a: [
             { e: [67], s: 'The banks’ cash keeps draining into your Treasury’s account.' },
-            { e: [62], s: 'A night’s money gets dearer. The funds borrow $3.0tn of it.' },
+            { n: ['FED', 'MTG', 'MMF', 'BNK'], s: 'The Fed’s mortgage money still goes into bills, Mr President. That moves cash from one door to another. It adds none.' },
+            { e: [62], s: 'A night’s money gets dearer, and the funds live on it.' },
             { e: [29, 61], fl: { MOV: '▲' }, s: 'Those who cannot pay sell bonds. Into your market.' },
             { e: [10, 56, 41], fl: { Y10: '▲', MTG: '▲' }, f: 4, s: 'Long-term rates jump, and everything priced off them.' }
           ],
           b: [
-            { e: [7], s: 'The Fed buys bills and pays with reserves it creates: about $40bn in the first month.' },
-            { e: [6, 62], s: 'The banks have cash to lend again, and the funds find their overnight money.' },
-            { n: ['HFD', 'FED'], f: 3, s: 'And the market learns that we shall always be there. It borrows accordingly.' }
+            { e: [7], s: 'The Fed buys bills and pays with reserves it creates: about $40bn a month at first. New money, Mr President. Officially it is technical, and no change of policy.' },
+            { e: [6, 62], f: 3, s: 'The banks have cash to lend again, and the funds their overnight money. The market learns that we shall always be there. It borrows accordingly.' },
+            { n: ['FED', 'MTG'], s: 'A second purse buys bills too: what homeowners repay on the Fed’s mortgage bonds. This one creates nothing. The Fed’s books stay the same size.' },
+            { e: [1], n: ['MMF', 'BNK'], s: 'But the money comes back through bills: to money funds and dealers, not to the mortgage market, which must find other buyers. The homeowner repays either way; the Fed only chooses the door.' },
+            { e: [12], f: 2, s: 'And while it buys bills, the Fed raises its rate: to 4.00%–4.25% on 9 December 2026, the second rise under Mr Warsh. It pays 4.15% on reserves from the 10th.',
+              src: 'Federal Reserve, FOMC statement of 9 Dec 2026, approved 12 to 0 (federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm), and its implementation note: interest on reserve balances 4.15% from 10 Dec 2026. The first rise under Chair Warsh: 16 Sep 2026, as stored on the map.' },
+            { e: [53], f: 3, s: 'The debt the public holds stands at 97% of GDP, Mr President. Every rise pays more to whoever holds the bills and the reserves.',
+              src: 'Federal debt held by the public, 97.4% of GDP in the second quarter of 2026: FRED, series FYGFGDQ188S (Office of Management and Budget; St. Louis Fed), updated 28 Oct 2026.' }
           ] },
-        rec: 'On 10 December 2025 the Fed ended the $500bn limit on its standing repo, effective the next day, and began buying bills, about $40bn in the first month: “reserve management purchases”. The limit had never been reached.',
-        src: 'Federal Reserve Bank of New York, statements of 10 Dec 2025 on standing overnight repo operations (newyorkfed.org/markets/opolicy/operating_policy_251210) and on reserve management purchases (operating_policy_251210a).' },
+        rec: 'On 10 December 2025 the Fed ended the $500bn limit on its standing repo and began buying bills with new reserves, about $40bn a month at first: “reserve management”, officially no change of policy. Since 1 December 2025 its mortgage repayments also go into bills. On 9 December 2026 it raised rates to 4.00%–4.25%.',
+        src: 'Federal Reserve Bank of New York, statements of 10 Dec 2025 on standing overnight repo operations (newyorkfed.org/markets/opolicy/operating_policy_251210; the limit ended on 11 Dec 2025) and on reserve management purchases (operating_policy_251210a): about $40bn in the first month; the pace since, New York Fed, The Teller Window (31 Mar 2026). “No change of policy”: John Williams, New York Fed, speech of 7 Nov 2025 (newyorkfed.org/newsevents/speeches/2025/wil251107). Mortgage repayments into bills: New York Fed statement of 29 Oct 2025 (operating_policy_251029); about $15.4bn in the month from 15 Jan 2026 (New York Fed, Treasury securities operational details). The rate: Federal Reserve, FOMC statement of 9 Dec 2026, approved 12 to 0 (federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm).' },
       { k: '0-4', tab: 'The leverage rule', when: '2025', desk: 'The regulators',
         brief: [
           { f: 1, e: [2, 61, 63], tag: 'n', s: 'The long bonds went to funds in the Caymans, bought on borrowed money. About $1.85tn of them by the end of 2024.' },
@@ -270,7 +280,9 @@
         real: 'a',
         ans: {
           a: [
-            { e: [11], s: 'Old long bonds leave private hands: up to $6bn an operation, from 9 September 2026.' },
+            { e: [11], s: 'Old long bonds leave private hands. The limit doubles from $2bn an operation to at least $4bn on 9 September 2026; the operations of the 10th and the 24th run to $6bn.' },
+            { n: ['TSY', 'MOV'], f: 3, s: 'Your Treasury’s stated reason, on 19 August 2026: “consistent strong sponsorship” from the market. The thirty-year had touched a nineteen-year high the day before. One admires the drafting.',
+              src: 'U.S. Department of the Treasury, press release of 19 Aug 2026, “Treasury Announces Increased Sizes of Nominal Long-End Liquidity Support Buybacks Beginning September 9”. Link not stored. The 30-year’s high of 18 Aug 2026: as stored at this decision.' },
             { e: [10], fl: { MOV: '▼' }, s: 'Fewer long bonds to carry, calmer prices. The funds can borrow more against them.' },
             { e: [1], s: 'Paid for with new bills. Long bonds out, near-money in.' },
             { n: ['Y10'], fl: { Y10: '▲' }, f: 4, s: 'It does not always work, Mr President. Long-term rates kept climbing into October.' }
@@ -281,14 +293,20 @@
             { e: [62], s: 'Their lenders pull back.' },
             { e: [56, 58, 54], fl: { Y10: '▲' }, f: 4, s: 'The build-out loses its market. And then we print anyway. We always do.' }
           ] },
-        rec: 'The Treasury bought back: up to $6bn per operation from 9 September 2026. The 10-year rate still averaged 5.13% in October 2026.',
-        src: 'Buybacks and the October average: as stored on the map (the line from the Treasury to bond volatility; the guide’s step 28). Links not stored.' }
+        rec: 'The Treasury bought back more: from 9 September 2026 the limit rose from $2bn an operation to at least $4bn, and the operations of 10 and 24 September ran to $6bn. The 10-year rate still averaged 5.13% in October 2026.',
+        src: 'The limit: U.S. Department of the Treasury, press release of 19 Aug 2026 (link not stored). The $6bn operations: the Treasury’s buyback schedule as reported by The Hill (9 Sep 2026); 24 Sep, link not stored. The October average: as stored on the map (the line from the Treasury to bond volatility; the guide’s step 28).' }
     ],
     /* the secret money printer: earned when the fourth decision is signed, shown for one press, then it lives on the bar */
-    printer: { f: 3, all: true, tag: 'n', s: 'Four signatures, Mr President: bills, reserves, room for the banks, buybacks. Together they print money, though nobody calls it that.', k: 'Secret money printer · unlocked', go: 'See how it prints' },
+    printer: { f: 3, all: true, tag: 'n', s: 'Four signatures, Mr President: bills, reserves, room for the banks, buybacks. Together they print money, though nobody calls it that.', k: 'Secret money printer · unlocked', go: 'See how it prints',
+      /* its reason, one sentence, on a second press under the same badge (EN-2b) */
+      why: { f: 1, all: true, tag: 'n', s: 'It prints because your Treasury takes long bonds out of the market and issues bills while the Fed buys bills: seen as one balance sheet, that is the mix quantitative easing produces.' } },
     close: [
       { f: 1, all: true, tag: 'n', s: 'When the old buyers step back, we do not wait for the market to find new ones. We build them.' },
-      { f: 0, rest: true, tag: 'n', s: 'You will have noticed how fragile it all is. That is no oversight, Mr President: the fragility is useful.' },
+      /* the cliff (EN-2b): what lasts, what is contingent, and who cannot catch the long bond */
+      { f: 0, e: [1, 7, 61, 62, 8], tag: 'n', s: 'What we built is of two kinds, Mr President. Reserves and bills are durable. The leverage stacked on them is contingent: the basis trade, the repo behind it, the standing repo, the eased leverage rule.' },
+      { f: 4, e: [1, 29, 10], n: ['MMF', 'Y10'], tag: 'n', s: 'And if the long bond falls, the money funds cannot catch it: their rule bars anything that runs past 397 days. There is your cliff.',
+        src: 'Securities and Exchange Commission, Rule 2a-7 (17 CFR 270.2a-7(d)(1)): a money market fund may acquire no instrument with a remaining maturity of more than 397 calendar days, and its portfolio may average no more than 60. Read at ecfr.gov on 14 Dec 2026.' },
+      { f: 0, rest: true, tag: 'n', s: 'So it is fragile, and you have seen where it breaks. That is no oversight, Mr President: the fragility is useful.' },
       { f: 3, all: true, thesis: true, tag: 'n', s: 'That is how your AI build-out is financed. The room is yours.' }
     ]
   };
