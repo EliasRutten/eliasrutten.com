@@ -412,6 +412,7 @@ const base = process.argv[2] || 'http://127.0.0.1:8731/imperial-stack/';
   for (const [w, h] of [[1440, 900], [390, 844]]) { const t = w < 641 ? ', phone' : '';
     await run('EN-4' + t + ': the title card of Britain’s order (the film)', '#profit', seen, w, h, en4('e-britain'));
     await run('EN-4' + t + ': the newsreel, 1914 to 1918', '#profit', seen, w, h, en4('war'));
+    await run('EN-4' + t + ': the zoom: TRIPS, the US close with its solar shield and the dated tag', '#profit', seen, w, h, en4('trips', 3));   /* EN-4 zoom, 15 Dec */
     await run('EN-4' + t + ': an archive insert (“The Open Door”)', '#profit', seen, w, h, en4('rivals', 1));
     await run('EN-4' + t + ': the end card', '#profit', seen, w, h, en4('END'));
     await run('EN-4' + t + ': the end card, its depths and ways on', '#profit', seen, w, h, en4('END', 0, async p => { await p.evaluate(() => { const l = document.getElementById('en4-land'); l.scrollTop = l.scrollHeight; }); await p.waitForTimeout(300); }));
