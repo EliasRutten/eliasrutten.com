@@ -475,10 +475,19 @@
     function camTarget(mode, yEnd) {
       if (mode === 'all' || !mode) return { k: 1, x: 0, y: 0 };
       /* OR10: the prologue's camera. Close on the United States; then the box round it and its allies; then Russia and China with the centre in view */
-      const fit = (isos, kmax) => { const P = isos.map(s => C.posAt(s, yEnd)), xs = P.map(p => p[0]), ys = P.map(p => p[1]), pad = compact ? 26 : 40;
+      const fitP = (P, kmax) => { const xs = P.map(p => p[0]), ys = P.map(p => p[1]), pad = compact ? 26 : 40;
         const x0 = Math.min(...xs) - pad, x1 = Math.max(...xs) + pad, y0 = Math.min(...ys) - pad, y1 = Math.max(...ys) + pad, PB = C.pbox();
         const k = clamp(Math.min(PB.wp / (x1 - x0), PB.hl / (y1 - y0)), 1, kmax), p = [(x0 + x1) / 2, (y0 + y1) / 2];
         return { k, x: clamp(L.cx - k * p[0], W - W * k, 0), y: clamp(L.cy - k * p[1], H - H * k, 0) }; };
+      const fit = (isos, kmax) => fitP(isos.map(s => C.posAt(s, yEnd)), kmax);
+      /* EN-4 phase 5 (Elias, 15 Dec: “where the text has an event: the camera goes to it”): an event's camera. 'iso:RUS+CHN' fits the stage's own
+         bodies; 'gb:…' and 'cw:…' ask the telling (v2/orderin.js) for the points of its drawn scenes */
+      if (typeof mode === 'string' && mode.indexOf(':') > 0) {
+        const kind = mode.slice(0, mode.indexOf(':')), arg = mode.slice(mode.indexOf(':') + 1); let P = null, kmax = 1.9;
+        if (kind === 'iso') P = arg.split('+').filter(s => isoB(s)).map(s => C.posAt(s, yEnd));
+        else if (EN && EN.camPts) { const r = EN.camPts(kind, arg); if (r) { P = r.P; if (r.k) kmax = r.k; } }
+        return P && P.length ? fitP(P, kmax) : { k: 1, x: 0, y: 0 };
+      }
       if (mode === 'us') { const k = compact ? 2.1 : 2.5, p = C.posAt('USA', yEnd); return { k, x: clamp(L.cx - k * p[0], W - W * k, 0), y: clamp(L.cy - k * p[1], H - H * k, 0) }; }
       if (mode === 'al') return fit(['USA'].concat([...ALLY].filter(s => isoB(s))), 1.6);
       if (mode === 'cnru') return fit(['USA', 'RUS', 'CHN'], 1.5);
@@ -487,12 +496,25 @@
       const fx = L.cx, fy = L.cy;   /* what is looked at comes to the middle of the picture's box */
       return { k, x: clamp(fx - k * p[0], W - W * k, 0), y: clamp(fy - k * p[1], H - H * k, 0) };
     }
-    function camTo(mode, ms, yEnd) {
-      if (st.cam === 'user') return; const tg = camTarget(mode, yEnd == null ? st.yf : yEnd); cancelAnimationFrame(camRaf); camRaf = 0;
+    /* EN-4 phase 5 (Elias, 15 Dec: “the camera goes to it and the picture becomes three-dimensional”): while the camera travels to an event of
+       the telling, the picture leans back like a crane shot and comes to rest flat as it arrives, so what the page places over it lines up again
+       (the vocabulary of the fly-in below). The rotate property and the stage's perspective: the compositor's work. None under reduced motion or Pause motion. */
+    let leanE = null;
+    function leanOff() { if (!leanE) return; leanE.forEach(e => { e.style.rotate = ''; if (!flyRaf) e.style.transformOrigin = ''; }); stage.style.perspective = ''; stage.style.perspectiveOrigin = ''; leanE = null; }
+    function leanOn(tg) {
+      leanOff(); if (reduce() || X.orrPaused || document.hidden) return false;
+      const PB = C.pbox(), ox = Math.round(PB.ox + PB.wp / 2), oy = Math.round(L.cy * tg.k + tg.y); leanE = [svg].concat(LT && LT.canvases ? LT.canvases : []);
+      stage.style.perspective = '1150px'; stage.style.perspectiveOrigin = ox + 'px ' + oy + 'px'; leanE.forEach(e => { e.style.transformOrigin = ox + 'px ' + oy + 'px'; }); return true;
+    }
+    const leanAt = q => { if (!leanE) return; const d = (15 * Math.pow(Math.sin(Math.PI * Math.pow(Math.min(1, q), .75)), 1.3)).toFixed(3); leanE.forEach(e => { e.style.rotate = 'x ' + d + 'deg'; }); };
+    function camTo(mode, ms, yEnd, tilt) {
+      if (st.cam === 'user') return; const tg = camTarget(mode, yEnd == null ? st.yf : yEnd); cancelAnimationFrame(camRaf); camRaf = 0; leanOff();
       if (Math.abs(tg.k - Vw.k) < .002 && Math.abs(tg.x - Vw.x) < .5 && Math.abs(tg.y - Vw.y) < .5) return;
+      const lean = !!(tilt && ms) && leanOn(tg);   /* the lean rides the camera's own clock, so the two arrive together */
       if (reduce() || !ms) { Vw.k = tg.k; Vw.x = tg.x; Vw.y = tg.y; C.applyView(); return; }
-      const a = { k: Vw.k, x: Vw.x, y: Vw.y }, t0 = performance.now();
-      const f = now => { if (!wrap.isConnected) return; const t = clamp((now - t0) / ms, 0, 1), q = curve(t); Vw.k = lerp(a.k, tg.k, q); Vw.x = lerp(a.x, tg.x, q); Vw.y = lerp(a.y, tg.y, q); C.applyView(); camRaf = t < 1 ? requestAnimationFrame(f) : 0; };
+      const a = { k: Vw.k, x: Vw.x, y: Vw.y }, t0 = performance.now(), dl = ms * 1.15;
+      const f = now => { if (!wrap.isConnected) { leanOff(); return; } const e = performance.now() - t0, t = clamp(e / ms, 0, 1), q = curve(t); Vw.k = lerp(a.k, tg.k, q); Vw.x = lerp(a.x, tg.x, q); Vw.y = lerp(a.y, tg.y, q); C.applyView();
+        if (lean) leanAt(e / dl); camRaf = t < 1 || (lean && e < dl) ? requestAnimationFrame(f) : 0; if (!camRaf && lean) leanOff(); };
       camRaf = requestAnimationFrame(f);
     }
 

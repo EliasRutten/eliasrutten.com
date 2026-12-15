@@ -23,9 +23,28 @@
   cue('late', 1, 'imperial preference', 'A:abdulla');
   cue('history', 1, 'The end of history', 'A:fuku');
 
+  /* ---------- EN-4 phase 5 (Elias, 15 Dec): where a sentence has an event, the camera goes to it (C:…, v2/stage8.js) and the picture shows it (ev5…,
+     v2/orderin.js EV: a dated tag with its source). Sentences unchanged; the cues ride on words already in them. ---------- */
+  var cues = function (id, k, words, flags) { var p = page(id, k); if (p) { p.cue = p.cue || []; p.cue.push([words].concat(flags)); } };
+  cues('britain', 1, 'the City of London lent', ['ev5lend']);
+  cues('machine', 0, 'two halves of one machine', ['C:gb:arg+lon']);
+  cues('late', 0, 'finance', ['C:gb:lon']);
+  cues('late', 1, 'fenced it in', ['C:all']);
+  cues('late', 1, 'imperial preference', ['ev5ott']);
+  cues('late', 1, 'the sterling area', ['ev5gold']);
+  cues('two', 0, 'Washington led one camp', ['ev5nato', 'C:al']);
+  cues('two', 0, 'Moscow the other', ['ev5wp', 'C:cw:su']);
+  cues('y1991', 0, 'its victory of 1991', ['C:cw:su']);
+  cues('market', 1, 'Russia and China', ['C:iso:RUS+CHN']);
+  cues('trips', 1, 'A treaty called TRIPS', ['C:iso:USA']);
+  cues('trips', 2, 'assembled in China', ['C:iso:CHN']);
+  cues('trips', 2, 'Apple in California', ['C:iso:USA+CHN']);
+  cues('west', 1, 'stormed the Capitol', ['C:iso:USA']);
+  cues('moscow', 1, 'he said to Putin in 2023', ['C:iso:RUS']);
+
   /* ---------- the two added pages ---------- */
-  at('y1944').pages.push({ s: 'What came out instead was a system built on the dollar, pegged to gold at $35 an ounce, in which only the debtors had to adjust.', tag: 'v' });
-  at('two').pages.push({ s: 'Europe was recovering from the Second World War, could export to American markets, and the Americans provided the security umbrella. This was of course not without self-interest, as the Americans needed a thriving bulwark against communism.', tag: 'v' });
+  at('y1944').pages.push({ s: 'What came out instead was a system built on the dollar, pegged to gold at $35 an ounce, in which only the debtors had to adjust.', tag: 'v', cue: [['pegged to gold at $35 an ounce', 'ev5peg']] });
+  at('two').pages.push({ s: 'Europe was recovering from the Second World War, could export to American markets, and the Americans provided the security umbrella. This was of course not without self-interest, as the Americans needed a thriving bulwark against communism.', tag: 'v', cue: [['the security umbrella', 'C:iso:USA+GBR+FRA+DEU']] });
 
   /* ---------- the scenes the telling adds (est: a title card; reel: the newsreel) ---------- */
   var ADD = {
@@ -56,7 +75,7 @@
       'A rising power thinks like an engineer. A ruling power thinks like an investor.']],
     ['l6', 'Legacy assets', 'l5', 'type', '1949', [
       'Where the earlier empire had ruled through economic superiority, this so-called sterling area was ruled by force and coercion.',
-      'After the war, it effectively shook down its former colonies: in 1949 it devalued sterling by 30 per cent while most of those balances were still unsettled, and what it owed them, measured in dollars, shrank by almost a third overnight.']],
+      'After the war, it effectively shook down its former colonies: in 1949 it devalued sterling by 30 per cent while most of those balances were still unsettled, and what it owed them, measured in dollars, shrank by almost a third overnight.'], [['devalued sterling by 30 per cent', 'ev5dev', 'C:gb:lon']]],
     ['l7', 'The bancor', 'y1944', 'telex', '1944', [
       'Keynes had proposed an international clearing union with its own currency, the bancor, and a rule that cut both ways: countries that piled up surpluses would be penalised as severely as those that ran deficits. The United States, then the world’s great creditor, vetoed it.',
       'It did prove serviceable. The question is to whom.']],
@@ -70,7 +89,7 @@
     ['l12', '1997', 'again', 'term', null, ['The same playbook ran during the Asian financial crisis of 1997, after which many countries, wary of ever needing the IMF again, started to run surpluses and pile up dollar reserves as self-insurance, and thus reinforced the same system.']],
     ['l13', 'The euro', 'l12', 'term', null, [
       'In fact, as I argued in A Civilisation Worth Defending, the euro was the crystallisation of the same imperial logic of open capital flows, only within the EU.',
-      'When Maastricht enshrined that asymmetry in 1992 — removing the last monetary safety valves without building the fiscal architecture to replace them — it didn’t complete the European project. It perverted it.']],
+      'When Maastricht enshrined that asymmetry in 1992 — removing the last monetary safety valves without building the fiscal architecture to replace them — it didn’t complete the European project. It perverted it.'], [['When Maastricht enshrined', 'ev5maas', 'C:iso:DEU+FRA']]],
     ['l14', 'Each fix the next crisis', 'recycle', 'now', null, ['So: the state under Bretton Woods, the banks in the petrodollar years, the household through its mortgage, and then the state again through its deficit. Each was the answer to the crisis before it.']],
     ['l15', '2014', 'l14', 'now', null, ['2014 is also the year in which the world’s central banks stopped adding to their American debt. That is where the present cycle begins.']],
     ['l16', 'Pax Silica, the new sterling area', 'crisis', 'now', null, [
@@ -83,6 +102,7 @@
     ['l18', 'Every order', 'l17', 'now', null, ['Each settlement resolved the crisis before it and seeded the one after. Every peace carried the seeds of the next conflict; every order the logic of its own undoing.']]
   ];
 
+  var ON5 = { l1: ['arr'], l2: ['arr1'], l3: ['arr2'], l4: ['arr3'] };
   /* the order of the whole telling: [what, before or after which beat] */
   var out = [], pos = function (id) { for (var i = 0; i < out.length; i++) if (out[i].id === id) return i; return -1; };
   I.forEach(function (b) { out.push(b); });
@@ -94,7 +114,8 @@
   DEEP.forEach(function (d) {
     var prev = d[2] === '^' ? null : out[pos(d[2])], b = { id: d[0], t: d[1], deep: 1, era: d[3], y: prev ? prev.y : 0, lay: prev && prev.lay, scene: prev ? prev.scene : 'gb', cam: prev && prev.cam, on: prev ? inherit(prev) : [], pages: d[5].map(function (s) { return { s: s, tag: 'v' }; }) };
     if (d[4]) b.clk = d[4]; else if (prev && prev.clk != null) b.clk = prev.clk;
-    if (d[6]) d[6].forEach(function (c) { b.pages.forEach(function (p) { if (p.s.indexOf(c[0]) >= 0) p.cue = (p.cue || []).concat([[c[0], c[1]]]); }); });
+    if (d[6]) d[6].forEach(function (c) { b.pages.forEach(function (p) { if (p.s.indexOf(c[0]) >= 0) p.cue = (p.cue || []).concat([c.slice()]); }); });
+    if (ON5[d[0]]) ON5[d[0]].forEach(function (f) { b.on.push(f); });   /* EN-4 phase 5: where the centre stood (Genoa, Amsterdam, London), on the first pages */
     if (d[2] === '^') before('e-britain', b); else after(d[2], b);
   });
   /* the era of every beat (v2/orderin.js used to count beats; the new scenes moved the counts) */
@@ -107,6 +128,12 @@
   tAfter('rivals', ['war', '1914', 'The war']); tAfter('two', ['l10', '1971', 'The gold link severed']);
   D.time.unshift(['l1', '1300s', 'Three times before']);
 
+  /* EN-4 phase 5: the sources of the events' tags (drafts) */
+  D.src.push('British capital abroad: about £3.8bn by 1914, some £1.5bn of it (40.7 per cent) in railways; Herbert Feis, Europe: The World’s Banker, 1870–1914 (1930), as given by David Fieldhouse (link not stored). George Paish’s estimate for the end of 1913 was not less than £4,000 million (1914).',
+    'The pound left the gold standard on 21 September 1931. The Imperial Economic Conference, Ottawa, 21 July to 20 August 1932. Sterling devalued from $4.03 to $2.80 on 18 September 1949.',
+    'Articles of Agreement of the International Monetary Fund, Bretton Woods, 22 July 1944: par values expressed in gold or in the US dollar of the gold content of 1 July 1944, that is $35 an ounce (the price set on 31 January 1934).',
+    'The North Atlantic Treaty, Washington, 4 April 1949. The Warsaw Pact (Treaty of Friendship, Co-operation and Mutual Assistance), Warsaw, 14 May 1955. The Treaty on European Union, Maastricht, 7 February 1992.',
+    'Where the centre stood: Giovanni Arrighi’s systemic cycles of accumulation, The Long Twentieth Century (1994): the Genoese (fifteenth to early seventeenth century), the Dutch (late sixteenth to late eighteenth), the British (mid-eighteenth to early twentieth), the American (late nineteenth to today); the dates are his and approximate.');
   /* the two depths: the pattern leaves out the deep scenes */
   D.depths = {
     pattern: { name: 'The pattern', line: 'The cycle every order runs through, and where we stand in it.' },

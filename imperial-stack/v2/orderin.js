@@ -21,7 +21,7 @@
   var SHORT = { full: ['us', 'al', 'alp', 'ru', 'cn', 'r0', 'r1', 'r2', 'r3', 'r4', 'rim', 'rimI', 'rimF'], names: ['rn0', 'rn1', 'rn2', 'rn3', 'nm0', 'nm1', 'nm2', 'nm3'], pilAll: ['pil', 'pil1', 'pil2', 'pil3', 'pilB', 'pilX1', 'pilX3'] };
   /* this file's own parts of the picture (the stage's flags are in stage8.js FLAGS) */
   var ENF = ['gbSun', 'gbRing', 'gbIn', 'gbOut', 'gbLoan', 'gbLoop', 'gbPulse', 'gbRiv', 'gbSteel', 'gbFin', 'gbFence', 'gbPref', 'gbSter', 'cw44', 'cwPole', 'cwBloc', 'cwGone', 'conv', 'ghost', 'count', 'roy', 'iph',
-    'pil', 'pil1', 'pil2', 'pil3', 'pilB', 'pilX1', 'pilX3', 'pilBr3', 'pilH', 'cap', 'xi', 'life', 'hand'];
+    'pil', 'pil1', 'pil2', 'pil3', 'pilB', 'pilX1', 'pilX3', 'pilBr3', 'pilH', 'cap', 'xi', 'life', 'hand', 'arr', 'arr1', 'arr2', 'arr3', 'ev5lend', 'ev5ott', 'ev5gold', 'ev5dev', 'ev5peg', 'ev5nato', 'ev5wp', 'ev5maas'];
   var expand = function (a) { var o = []; (a || []).forEach(function (f) { if (SHORT[f]) SHORT[f].forEach(function (x) { o.push(x); }); else o.push(f); }); return o; };
   var off = function () { var U = X.util; return !U || U.stGet('isx-tips-sim') === 'off' || U.stGet('isx-enter') === 'off' || U.stGet('isx-intro') === 'off'; };
   var seen = function () { return !!X.util && X.util.stGet(KEY) === '1'; };
@@ -103,7 +103,7 @@
       T.set(new Set(s.F), hk, s.lay); clock(S0.k);
       if (X.en4) X.en4.beat(B[S0.k], s.F, eraOf(S0.k), { stage: stage, wrap: wrap, hp: HP });   /* EN-4: the establishing card, the newsreel, the archive's inserts, the film's motion */
       fnAt();
-      year(s.y, jump); T.camTo(s.cam, jump || reduce() ? 0 : 1100, s.y);
+      year(s.y, jump); var cw0 = apply.cam; apply.cam = s.cam; T.camTo(s.cam, jump || reduce() ? 0 : 1100, s.y, !jump && cw0 != null && cw0 !== s.cam && (/:/.test(s.cam) || /:/.test(cw0)));   /* EN-4 phase 5: to or from an event, the picture leans as the camera travels (v2/stage8.js lean) */
       C.render(st.yf);
       if (s.F.indexOf('hand') >= 0) lit(true);
     }
@@ -202,6 +202,40 @@
     var tx = function (id, cls, t, anchor) { var n = el('text', { class: 'orr-ent ' + pre(cls, 'ent-'), 'text-anchor': anchor || 'middle' }, t); gT.appendChild(n); TX[id] = n; return n; };
     var at = function (id, x, y) { var n = TX[id]; n.setAttribute('x', Sx(x).toFixed(1)); n.setAttribute('y', Sy(y).toFixed(1)); };
     var atS = function (id, sx, sy) { var n = TX[id]; n.setAttribute('x', sx.toFixed(1)); n.setAttribute('y', sy.toFixed(1)); };
+    /* EN-4 phase 5 · the events' tags: [picture, name and date, source, scene ('gb' the British order, 'cw' the camps, '' the stage)]. Drafts; sources in D.src (v2/en4-lines.js) */
+    var EV = {
+      lend: ['loco', 'BRITISH CAPITAL ABROAD BY 1914: ABOUT £3.8BN', 'some £1.5bn of it in railways · Feis, 1930, as given by Fieldhouse', 'gb'],
+      ott: ['wall', 'OTTAWA · 21 JULY TO 20 AUGUST 1932', 'the Imperial Economic Conference: preference inside the empire', 'gb'],
+      gold: ['coin', 'OFF GOLD · 21 SEPTEMBER 1931', 'the sterling area forms round the pound', 'gb'],
+      dev: ['down', '£1 = $4.03 → $2.80', 'sterling devalued, 18 September 1949', 'gb'],
+      peg: ['ingot', '$35 = ONE OUNCE OF GOLD', 'par values in gold or dollars: IMF Articles of Agreement, 22 July 1944', 'cw'],
+      nato: ['star4', 'NATO · 4 APRIL 1949', 'the North Atlantic Treaty, signed in Washington', 'cw'],
+      wp: ['star5', 'WARSAW PACT · 14 MAY 1955', 'the Treaty of Friendship, Co-operation and Mutual Assistance', 'cw'],
+      maas: ['ring', 'MAASTRICHT · 7 FEBRUARY 1992', 'the Treaty on European Union, signed', '']
+    }, E5 = {};
+    var IC5 = { loco: 'M4 27h26M7 27v-9h12v9M19 18h8v9M9 18v-5h5v5M23 18l2-6h4M27 27a3 3 0 1 0 .1 0M11 27a3 3 0 1 0 .1 0M17 27a3 3 0 1 0 .1 0',
+      wall: 'M5 30h28M5 30V12h28v18M5 18h28M5 24h28M12 12v6M22 12v6M17 18v6M27 18v6M12 24v6M24 24v6', coin: 'M19 7a12 12 0 1 0 .1 0M23 13c-1-2-6-2-6 2v9M14 19h7M14 25h9',
+      down: 'M19 7a12 12 0 1 0 .1 0M19 12v14M13 20l6 6 6-6', ingot: 'M5 28h28l-5-10H10zM10 18l3-6h12l3 6', star4: 'M19 4l3 12 12 3-12 3-3 12-3-12-12-3 12-3z',
+      star5: 'M19 5l4.1 9.3 10.1.9-7.7 6.6 2.3 9.9-8.8-5.2-8.8 5.2 2.3-9.9-7.7-6.6 10.1-.9z', seal: 'M10 5h14l5 5v23H10zM24 5v5h5M13 13h10M13 17h12M20 22a4 4 0 1 0 .1 0M18 29l-1 4M22 29l1 4',
+      ring: (function () { var d = ''; for (var i = 0; i < 12; i++) { var a = i * Math.PI / 6, x = 19 + 12 * Math.cos(a), y = 19 + 12 * Math.sin(a); d += 'M' + (x - 1.8).toFixed(1) + ' ' + y.toFixed(1) + 'a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0'; } return d; })() };
+    /* a tag at a point of the picture: the mark on it, a leader out to the side (sx: 1 right, -1 left; sy: 1 below, -1 above), the picture and two lines */
+    function ev5(k, p, sx, sy, m) { var g = E5[k]; if (!g || g.style.opacity === '0' || !p) return; var x = Sx(p[0]), y = Sy(p[1]), PB = C.pbox(), ph5 = !!L.ph, dx = ph5 ? 16 : 30, dy = (ph5 ? 26 : 34) * (m || 1);
+      var c = g.children, tx0 = x + sx * dx, ty = y + sy * dy; if (g._we !== X.root.dataset.era) { g._we = X.root.dataset.era; try { g._w = Math.max(c[3].getComputedTextLength(), c[4].getComputedTextLength()) + 30; } catch (e) { g._w = 330; } } var wide = g._w || 330;
+      if (sx > 0 && tx0 + wide > PB.ox + PB.wp - 8) { sx = -1; tx0 = x - dx; } if (sx < 0 && tx0 - wide < PB.ox + 8) { sx = 1; tx0 = x + dx; }
+      c[0].setAttribute('d', 'M' + x.toFixed(1) + ' ' + y.toFixed(1) + 'L' + tx0.toFixed(1) + ' ' + (ty - 6).toFixed(1)); c[1].setAttribute('cx', x.toFixed(1)); c[1].setAttribute('cy', y.toFixed(1));
+      if (ph5) {   /* a phone: the tag reads as a caption in the free band under the picture, its leader running down from the place */
+        var mx = PB.ox + PB.wp / 2, my = HP[1] + 58; c[0].setAttribute('d', 'M' + x.toFixed(1) + ' ' + y.toFixed(1) + 'L' + mx.toFixed(1) + ' ' + (my - 17).toFixed(1)); c[2].style.display = 'none';
+        [c[3], c[4]].forEach(function (t, i) { t.setAttribute('x', mx.toFixed(1)); t.setAttribute('y', (my + i * 16).toFixed(1)); t.setAttribute('text-anchor', 'middle');
+          if (t._fit !== X.root.dataset.era) { t._fit = X.root.dataset.era; t.style.fontSize = ''; var w = t.getComputedTextLength(), mw = PB.wp - 24; if (w > mw) t.style.fontSize = (parseFloat(getComputedStyle(t).fontSize) * mw / w).toFixed(1) + 'px'; } }); return; }
+      var ix = sx > 0 ? tx0 + 4 : tx0 - 22; c[2].setAttribute('transform', 'translate(' + ix.toFixed(1) + ' ' + (ty - 15).toFixed(1) + ') scale(.47)');
+      var t0 = sx > 0 ? tx0 + 26 : tx0 - 26, an = sx > 0 ? 'start' : 'end'; [c[3], c[4]].forEach(function (t, i) { t.setAttribute('x', t0.toFixed(1)); t.setAttribute('y', (ty + i * 15).toFixed(1)); t.setAttribute('text-anchor', an); }); }
+    /* the camera's points for the drawn scenes (v2/stage8.js camTarget asks for 'gb:…' and 'cw:…'): picture coordinates, with a margin round each */
+    function camPts(kind, arg) { var cx = L.cx, cy = L.cy, ph = !!L.ph, rxA = L.rx[4] * .9, ryA = L.ry[4] * .9, rxB = Math.min(L.rx[4] * 1.42, C.pbox().wp / 2 - 46), ryB = L.ry[4] * 1.42, P = [];
+      var near = function (q, r) { P.push([q[0] - r, q[1] - r * .7], [q[0] + r, q[1] + r * .7]); };
+      arg.split('+').forEach(function (key) {
+        if (kind === 'gb') { if (key === 'lon') { near([cx, cy], 70); return; } GB.forEach(function (b) { if (b[0] === key) { var t = b[2] * Math.PI / 180; near([cx + (b[3] ? rxB : rxA) * Math.cos(t), cy + (b[3] ? ryB : ryA) * Math.sin(t)], 46); } }); }
+        if (kind === 'cw' && key === 'su') near([cx + (ph ? 0 : L.rx[4] * .86), cy + (ph ? L.ry[4] * 1.5 : 0)], 90); });
+      return P.length ? { P: P, k: kind === 'gb' ? 1.75 : 1.9 } : null; }
     var GB = [['arg', 'Argentina', 158, 0], ['ind', 'India', 22, 0], ['aus', 'Australia', 62, 0], ['can', 'Canada', 232, 0], ['ger', 'Germany', 318, 1], ['usa', 'United States', 196, 1], ['jpn', 'Japan', 272, 1]];
     function make() {
       made = true;
@@ -215,7 +249,7 @@
       GB.forEach(function (b) { mk('in' + b[0], 'path', 'gb fl in' + (b[3] ? ' riv' : ''), { fill: 'none', 'marker-end': 'url(#en-ms' + gid + ')' }); mk('ln' + b[0], 'path', 'gb fl loan' + (b[3] ? ' riv' : ''), { fill: 'none', 'marker-end': 'url(#en-ml' + gid + ')' }); });
       mk('gbOutP', 'path', 'gb fl out', { fill: 'none', 'marker-end': 'url(#en-ms' + gid + ')' });
       mk('gbLoopP', 'path', 'gb loop', { fill: 'none', pathLength: 1 });
-      mk('gbGl', 'circle', 'gb glow', { fill: 'url(#en-gb' + gid + ')' }); mk('gbCity', 'circle', 'gb city', { fill: 'none' }); mk('gbCo', 'circle', 'gb core');
+      mk('gbGl', 'circle', 'gb glow', { fill: 'url(#en-gb' + gid + ')' }); mk('gbHalo', 'g', 'gb halo');   /* EN-4 phase 5: the 1800s' halo, engraved: rings whose lines thin outward, as an engraver lays a tone (the glow is a smudge in ink) */ mk('gbCity', 'circle', 'gb city', { fill: 'none' }); mk('gbCo', 'circle', 'gb core');
       GB.forEach(function (b) { mk('b' + b[0], 'circle', 'gb bd' + (b[3] ? ' riv' : '')); tx('b' + b[0], 'gb nm' + (b[3] ? ' riv' : ''), b[1].toUpperCase()); });
       tx('gbName', 'gb hd', 'BRITAIN'); tx('gbSub', 'gb sm', 'London'); tx('gbInT', 'gb fl in', 'food and raw materials'); tx('gbOutT', 'gb fl out', 'manufactures'); tx('gbLoanT', 'gb fl loan', 'loans from the City');
       tx('gbLoopT', 'gb loopt', 'one machine: the market guarantees the loans');
@@ -230,6 +264,12 @@
       mk('royP', 'path', 'roy', { fill: 'none', 'marker-end': 'url(#en-ml' + gid + ')' }); tx('royT', 'roy', 'fees for patents, brands and software*');
       mk('lifeP', 'path', 'life', { fill: 'none' }); tx('lifeT', 'life', 'the lifeline');
       tx('capT', 'tag', '6 Jan 2021 · the Capitol'); tx('xiT', 'tag', 'Xi to Putin · Moscow, 21 March 2023');
+      /* EN-4 phase 5 (Elias, 15 Dec: “where the text names a thing the map could show … add a picture of it. Each visual needs a source and a date”):
+         an event's tag, at the place the sentence names: a mark on the place, a small picture, a dated name, and its source in one line. Drafts. */
+      Object.keys(EV).forEach(function (k) { var e = EV[k], g = el('g', { class: 'orr-ev5 ev5-' + k }); g.style.opacity = '0';
+        g.append(el('path', { class: 'ev5-l' }), el('circle', { class: 'ev5-m', r: 3.6 }));
+        var ic = el('g', { class: 'ev5-ic' }); ic.append(el('path', { d: IC5[e[0]] })); g.append(ic);
+        g.append(el('text', { class: 'orr-ent ent-ev5' }, e[1]), el('text', { class: 'orr-ent ent-ev5s' }, e[2])); gT.appendChild(g); E5[k] = g; });
       /* the panels in the stage's own left column, under the clock (they are not on the picture, so the camera never moves them). Each
          is a guest: it comes with the words that name it and leaves with its beat (Elias, 12 Dec: temporary uses of the empty space).
          Steel in 1913 (bars), Britain's machine in small, the workers as figures, the iPhone's price, the three pillars (gone before the last beat) */
@@ -253,6 +293,12 @@
       [['UNITED STATES', 31, 'about 31', 'riv'], ['GERMANY', 17.3, '17.3', 'riv'], ['BRITAIN', 7.7, '7.7', 'gb']].forEach(function (r, i) { var w = bw * r[1] / 31;
         hx(H.stl, 'text', 'sm lb ' + r[3], { x: 14, y: SH.y[i] + 4 }, r[0]); hx(H.stl, 'rect', 'bar ' + r[3], { x: SH.bx, y: SH.y[i] - 5, width: w.toFixed(1), height: 9, rx: 4.5 }).style.setProperty('--i', i);
         hx(H.stl, 'text', 'val ' + r[3], { x: (SH.bx + w + 7).toFixed(1), y: SH.y[i] + 4 }, r[2]).style.setProperty('--i', i); });
+      /* the longue durée's first pages (EN-4 phase 5): where the centre stood, after Arrighi. The page's own centre is marked, the rest stay pale */
+      H.arr = hx(gH, 'g', 'arr'); hx(H.arr, 'rect', 'plate', { x: 0, y: 0, width: PW + 64, height: 160, rx: 14 }); hx(H.arr, 'text', 'hd', { x: 14, y: 22 }, 'WHERE THE CENTRE STOOD');
+      hx(H.arr, 'path', 'spine', { d: 'M22 40V' + (40 + 3 * 26) }); H.arrR = [];
+      [['GENOA', '15th to early 17th century'], ['AMSTERDAM', 'late 16th to late 18th century'], ['LONDON', 'mid-18th to early 20th century'], ['THE UNITED STATES', 'late 19th century to today']].forEach(function (r, i) {
+        var g = hx(H.arr, 'g', 'row'); hx(g, 'circle', 'dot', { cx: 22, cy: 40 + i * 26, r: 4.5 }); hx(g, 'text', 'sm lb', { x: 36, y: 40 + i * 26 - 1 }, r[0]); hx(g, 'text', 'sm dt', { x: 36, y: 40 + i * 26 + 11 }, r[1]); H.arrR.push(g); });
+      hx(H.arr, 'text', 'sm dim', { x: 14, y: 150 }, T.compact ? 'ARRIGHI, 1994' : 'ARRIGHI, THE LONG TWENTIETH CENTURY, 1994');
       H.yr = hx(gH, 'text', 'yr', { x: 2, y: -8 }, ''); H.nt = hx(gH, 'text', 'nt', { x: 2, y: 10 }, '');
       if (T.compact && X.flip) { H.ck = document.createElement('div'); H.ck.className = 'orr-enck'; H.ck.setAttribute('aria-hidden', 'true'); stage.appendChild(H.ck); }   /* a phone's clock: the same tiles, small, at the picture's foot */
       H.gh = hx(gH, 'g', 'gh'); hx(H.gh, 'rect', 'plate', { x: 0, y: 0, width: PW, height: 92, rx: 14 }); hx(H.gh, 'text', 'hd', { x: 14, y: 22 }, T.compact ? 'BRITAIN’S MACHINE, EARLIER' : 'BRITAIN’S MACHINE, A CENTURY EARLIER');
@@ -265,13 +311,13 @@
       hx(H.pil, 'path', 'roof', { d: 'M18 38H' + (PW - 18) }); hx(H.pil, 'path', 'floor', { d: 'M18 104H' + (PW - 18) });
       [1, 2, 3].forEach(function (i) { var x = PX[i - 1]; H['p' + i] = hx(H.pil, 'rect', 'p p' + i, { rx: 3 }); H['c' + i] = hx(H.pil, 'path', 'crack c' + i, { fill: 'none' });
         H['t' + i] = hx(H.pil, 'text', 'lb t' + i, { x: x, y: 118, 'text-anchor': 'middle' }); [['POWER', ''], ['DOLLAR AND', 'MARKET'], ['SOCIAL', 'CONTRACT']][i - 1].forEach(function (w, j) { if (w) H['t' + i].appendChild(el('tspan', { x: x, dy: j ? 12 : 0 }, w)); }); });
-      gE.querySelectorAll('*').forEach(function (n) { n.classList.add('en-x'); n.style.opacity = '0'; }); Object.keys(TX).forEach(function (k) { TX[k].style.opacity = '0'; }); [H.cnt, H.stl, H.pil, H.gh, H.iph, H.yr, H.nt].forEach(function (n) { n.style.opacity = '0'; });
+      gE.querySelectorAll('*').forEach(function (n) { n.classList.add('en-x'); n.style.opacity = '0'; }); for (var hi = 0; hi < 11; hi++) P.gbHalo.appendChild(el('circle', { class: 'en-hr' })); Object.keys(TX).forEach(function (k) { TX[k].style.opacity = '0'; }); [H.cnt, H.stl, H.pil, H.gh, H.iph, H.arr, H.yr, H.nt].forEach(function (n) { n.style.opacity = '0'; });
     }
     var has = function (f) { return st.fl.has(f); };
     /* what is on the picture: each drawing by the scene it belongs to and the flag that brings it (a number is its strength) */
     function vis(sc) {
       var gb = function (f) { return sc === 'gb' && has(f); }, cw = function (f) { return sc === 'cw' && has(f); }, gone = has('cwGone'), loop = has('gbLoop'), V = {};
-      ['gbRingA', 'gbRingB'].forEach(function (k) { V[k] = gb('gbRing'); }); V.gbFence = gb('gbFence') ? .95 : 0; V.gbOutP = gb('gbOut') ? (loop ? .2 : 1) : 0; V.gbLoopP = gb('gbLoop'); V.gbGl = V.gbCo = gb('gbSun'); V.gbCity = gb('gbFin');
+      ['gbRingA', 'gbRingB'].forEach(function (k) { V[k] = gb('gbRing'); }); V.gbFence = gb('gbFence') ? .95 : 0; V.gbOutP = gb('gbOut') ? (loop ? .2 : 1) : 0; V.gbLoopP = gb('gbLoop'); V.gbGl = V.gbCo = V.gbHalo = gb('gbSun'); V.gbCity = gb('gbFin');
       GB.forEach(function (b) { V['b' + b[0]] = gb('gbRing'); V['in' + b[0]] = !b[3] && gb('gbIn') ? (loop ? .2 : 1) : 0; V['ln' + b[0]] = !b[3] && gb('gbLoan') ? (loop ? .2 : 1) : 0; });
       var T2 = {}; GB.forEach(function (b) { T2['b' + b[0]] = gb('gbRing'); });
       T2.gbName = T2.gbSub = gb('gbSun'); T2.gbInT = gb('gbIn') && !loop; T2.gbOutT = gb('gbOut') && !loop; T2.gbLoanT = gb('gbLoan') && !loop; T2.gbLoopT = gb('gbLoop') && !has('gbRiv');
@@ -285,6 +331,8 @@
       so(H.nt, !!nn && !has('pil') && !has('count')); if (H.nt.textContent !== nn) H.nt.textContent = nn;
       so(H.cnt, has('count')); so(H.stl, gb('gbSteel')); so(H.pil, has('pil')); so(H.gh, has('ghost')); so(H.iph, has('iph')); [1, 2, 3].forEach(function (i) { so(H['p' + i], has('pil' + i)); so(H['t' + i], has('pil' + i)); });
       so(H.c1, has('pilX1') && !has('pilH')); so(H.c2, false); so(H.c3, has('pilX3'));
+      var an = has('arr3') ? 3 : has('arr2') ? 2 : has('arr1') ? 1 : 0; so(H.arr, gb('arr')); H.arrR.forEach(function (g, i) { var o = !an ? (i < 3 ? '1' : '.5') : (i === an - 1 ? '1' : '.32'); if (g.style.opacity !== o) g.style.opacity = o; g.classList.toggle('enh-now', !!an && i === an - 1); });
+      Object.keys(E5).forEach(function (k) { var sc5 = EV[k][3], on = has('ev5' + k) && (sc5 === '*' || sc5 === sc) && !(k === 'gold' && has('ev5dev')); so(E5[k], on); });
       Object.keys(P).forEach(function (k) { var o = String(+V[k] || 0); if (P[k].style.opacity !== o) P[k].style.opacity = o; });
       Object.keys(TX).forEach(function (k) { var o = String(+T2[k] || 0); if (TX[k].style.opacity !== o) TX[k].style.opacity = o; });
     }
@@ -301,7 +349,7 @@
         var pos = {}, pt = function (deg, ring) { var t = deg * Math.PI / 180; return [cx + (ring ? rxB : rxA) * Math.cos(t), cy + (ring ? ryB : ryA) * Math.sin(t)]; };
         set('gbRingA', { cx: cx, cy: cy, rx: rxA, ry: ryA }); set('gbRingB', { cx: cx, cy: cy, rx: rxB, ry: ryB });
         set('gbFence', { cx: cx, cy: cy, rx: (rxA + rxB) / 2, ry: (ryA + ryB) / 2 });
-        set('gbGl', { cx: cx, cy: cy, r: has('gbFin') ? 104 : 76 }); set('gbCo', { cx: cx, cy: cy, r: 16 }); set('gbCity', { cx: cx, cy: cy, r: 30 });
+        set('gbGl', { cx: cx, cy: cy, r: has('gbFin') ? 104 : 76 }); var hR = has('gbFin') ? 84 : 62, hC = P.gbHalo.children; for (var hj = 0; hj < hC.length; hj++) { var hq = hj / hC.length; hC[hj].setAttribute('cx', cx.toFixed(1)); hC[hj].setAttribute('cy', cy.toFixed(1)); hC[hj].setAttribute('r', (19 + (hR - 19) * (hj + 1) / hC.length).toFixed(1)); hC[hj].setAttribute('stroke-width', (.2 + .7 * Math.pow(1 - hq, 1.5)).toFixed(2)); hC[hj].setAttribute('stroke-opacity', (.08 + .5 * (1 - hq)).toFixed(2)); } set('gbCo', { cx: cx, cy: cy, r: 16 }); set('gbCity', { cx: cx, cy: cy, r: 30 });
         GB.forEach(function (b) { var p = pos[b[0]] = pt(b[2], b[3]), big = b[3] && has('gbRiv'); set('b' + b[0], { cx: p[0], cy: p[1], r: big ? (b[0] === 'usa' ? 15 : b[0] === 'ger' ? 12 : 9) : 6 });
           var up = p[1] < cy; at('b' + b[0], p[0], p[1] + (up ? -1 : 1) * ((big ? 15 : 6) + 9) / Vw.k + (up ? 0 : 7 / Vw.k));
           var c1 = cut(p, [cx, cy], 9, 26), c2 = cut([cx, cy], p, 26, 10); set('in' + b[0], { d: bow(c1[0], c1[1], 14) }); set('ln' + b[0], { d: bow(c2[0], c2[1], 14) }); });
@@ -314,6 +362,7 @@
         at('gbInT', m1[0], m1[1]); at('gbOutT', m2[0], m2[1]); at('gbLoanT', m3[0], m3[1]);
         at('gbLoopT', cx, cy + ryA + 26 / Vw.k);
         at('gbPrefT', cx, cy - (ryA + ryB) / 2 - 9 / Vw.k); at('gbSterT', cx, cy + (ryA + ryB) / 2 + 18 / Vw.k);
+        ev5('lend', [cx, cy], 1, -1); ev5('ott', pos.can, -1, -1); ev5('gold', [cx, cy], 1, 1); ev5('dev', [cx, cy], 1, 1);
       }
       if (sc === 'cw') {
         var U = g.Uc || [cx, cy], S = [cx + (ph ? 0 : L.rx[4] * .86), cy + (ph ? L.ry[4] * 1.5 : 0)], gone = has('cwGone');
@@ -323,6 +372,7 @@
         set('cwCn', { cx: S[0] - 58, cy: S[1] + 54, r: 8 }); set('cwVn', { cx: S[0] - 16, cy: S[1] + 82, r: 4 });
         at('cwName', S[0], S[1] + 38 / Vw.k); at('cwSub', S[0], S[1] + 52 / Vw.k); at('cwCnT', S[0] - 58, S[1] + 54 + 22 / Vw.k); at('cwVnT', S[0] - 16, S[1] + 82 + 18 / Vw.k);
         at('cwRuT', S[0] + 4, S[1] - 16 / Vw.k); at('cwKzT', S[0] + 30, S[1] + 22 + 18 / Vw.k); at('cwDate', S[0], S[1] - 36 / Vw.k);
+        ev5('peg', U, -1, 1); ev5('nato', U, 1, -1); ev5('wp', S, -1, 1);
       }
       var us = isoB('USA'), cn = isoB('CHN'), ru = isoB('RUS'), Uc = g.Uc || [cx, cy], Cp = cn && cn.p ? cn.p : (g.Cc || [cx + L.rx[4], cy]);
       if (has('conv')) { [['convR', ru], ['convC', cn]].forEach(function (x) { var q = x[1]; if (!q || !q.p) { P[x[0]].setAttribute('d', ''); return; } var c = cut(q.p, Uc, 10, L.rx[1] * .9); set(x[0], { d: 'M' + c[0][0].toFixed(1) + ' ' + c[0][1].toFixed(1) + 'L' + c[1][0].toFixed(1) + ' ' + c[1][1].toFixed(1) }); });
@@ -330,9 +380,12 @@
       if (has('roy') && cn && cn.p) { var r1 = cut(cn.p, Uc, (cn.r || 8) + 5, 26); set('royP', { d: bow(r1[0], r1[1], -34) }); var rm = [(r1[0][0] + r1[1][0]) / 2, (r1[0][1] + r1[1][1]) / 2]; atS('royT', Sx(rm[0]), Sy(rm[1]) + 17 * Vw.k + 22); }
       if (has('life') && ru && ru.p && cn && cn.p) { var l1 = cut(ru.p, cn.p, (ru.r || 6) + 4, (cn.r || 8) + 6); set('lifeP', { d: bow(l1[0], l1[1], 10) }); var far = Math.hypot(l1[1][0] - l1[0][0], l1[1][1] - l1[0][1]) * Vw.k > 110; TX.lifeT.style.opacity = far ? '1' : '0'; at('lifeT', l1[0][0] + (l1[1][0] - l1[0][0]) * .4, l1[0][1] + (l1[1][1] - l1[0][1]) * .4 + 16 / Vw.k); }
       if (has('cap')) { TX.capT.setAttribute('text-anchor', 'end'); atS('capT', Sx(Uc[0]) - 8, Sy(Uc[1]) - 50); }
+      if (!sc) { var de = isoB('DEU'), fr = isoB('FRA'); if (de && de.p) ev5('maas', de.p, 1, -1, 2.2); }
       if (has('xi') && ru && ru.p) atS('xiT', clamp(Sx(ru.p[0]), PB.ox + 130, PB.ox + PB.wp - 130), Sy(ru.p[1]) - 22);
       /* the panels: under the year, in the left column */
       gH.setAttribute('transform', 'translate(' + HP[0] + ' ' + HP[1] + ')'); var nt = T.compact ? 20 : note() && !has('pil') && !has('count') ? 46 : 0; H.pil.setAttribute('transform', 'translate(0 ' + (T.compact ? 6 : 0) + ')'); H.cnt.setAttribute('transform', 'translate(0 ' + (T.compact ? 6 : 0) + ')'); H.stl.setAttribute('transform', 'translate(0 ' + nt + ')'); H.gh.setAttribute('transform', 'translate(0 ' + nt + ')'); H.iph.setAttribute('transform', 'translate(0 ' + nt + ')');
+      if (has('arr')) { var aS = T.compact ? 1 : 1.45, PBa = C.pbox(), aw = (PW + 64) * aS, ah = 160 * aS, free = !has('gbSun');   /* on the empty plate of the first pages it is the picture: large, in the middle */
+        H.arr.setAttribute('transform', free ? 'translate(' + (PBa.ox + PBa.wp / 2 - aw / 2 - HP[0]).toFixed(1) + ' ' + (Sy(L.cy) - ah / 2 - HP[1]).toFixed(1) + ') scale(' + aS + ')' : 'translate(0 ' + nt + ')'); }
       if (has('pil')) { var hB = has('pilB');
         [1, 2, 3].forEach(function (i) { var mid2 = i === 2, wd = hB ? (mid2 ? 40 : 13) : 26, hh = hB ? (mid2 ? 62 : 46) : 56, br = i === 3 && has('pilBr3'), x = PX[i - 1], n = H['p' + i];
           n.setAttribute('x', (x - wd / 2).toFixed(1)); n.setAttribute('width', wd); n.setAttribute('y', (104 - hh + (br ? hh * .5 : 0)).toFixed(1)); n.setAttribute('height', (br ? hh * .5 : hh).toFixed(1));
@@ -350,9 +403,9 @@
     /* EN-1b: a stage drawn again after the telling (the rows under the board come back at the hand-over, and the page draws the stage anew) gets the chip and Play's light the old one had */
     else if (X.orrOpened && (S0.seen || seen()) && !off()) setTimeout(function () { if (!S0.on) { showChip(); if (S0.lit > performance.now()) lit(true); } }, 0);
     X.orrEnLive.sig = function () { var s = stateOf(S0.k, S0.fired); return S0.on ? s.scene + '|' + s.y + '|' + s.lay + '|' + s.cam + '|' + s.F.slice().sort().join(',') + '|' + (B[S0.k].est || B[S0.k].reel || '') : ''; }; X.orrEnLive.on = function () { return S0.on; };
-    return { opening: opening, draw: draw, note: note, srcNode: srcNode, start: start, end: end, on: function () { return S0.on; }, get k() { return S0.k; }, beats: B,
+    return { opening: opening, draw: draw, note: note, srcNode: srcNode, start: start, end: end, camPts: camPts, on: function () { return S0.on; }, get k() { return S0.k; }, beats: B,
       flagsOf: function (k, fired) { return stateOf(k, fired || []); }, sig: function () { var s = stateOf(S0.k, S0.fired); return s.scene + '|' + s.y + '|' + s.lay + '|' + s.cam + '|' + s.F.slice().sort().join(',') + '|' + (B[S0.k].est || B[S0.k].reel || ''); }   /* EN-4: a title card or the newsreel is the beat's picture */, chip: function () { return chip; } };
   };
 })();
 /* EN-1c, 13 Dec: the eras' fonts are fetched as soon as this file runs, so the first page is measured in the typewriter's own letters (narrator.css, EN-1c) */
-(function () { try { if (document.fonts && document.fonts.load) ['16px "Special Elite"', '500 16px "IBM Plex Mono"', '16px "VT323"', '16px "Old Standard TT"', 'italic 16px "Old Standard TT"', '500 16px "Oswald"'].forEach(function (f) { document.fonts.load(f).catch(function () {}); }); } catch (e) { /* the box falls back to its usual letters */ } })();
+(function () { try { if (document.fonts && document.fonts.load) ['16px "IM Fell English"', 'italic 16px "IM Fell English"', '16px "IM Fell English SC"', '16px "Special Elite"', '500 16px "IBM Plex Mono"', '16px "VT323"', '16px "Old Standard TT"', 'italic 16px "Old Standard TT"', '500 16px "Oswald"'].forEach(function (f) { document.fonts.load(f).catch(function () {}); }); } catch (e) { /* the box falls back to its usual letters */ } })();
