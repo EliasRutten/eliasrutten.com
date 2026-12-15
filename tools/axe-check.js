@@ -419,8 +419,8 @@ const base = process.argv[2] || 'http://127.0.0.1:8731/imperial-stack/';
     /* EN-5b (15 Dec 2026): the entry screen, Play for me on, an archive piece opened larger */
     await run('EN-5b' + t + ': the entry screen (three choices, Play for me)', '#profit', seen, w, h, async p => { await p.waitForFunction(() => ISX.orrEnLive && ISX.en4, null, { timeout: 30000 }); await p.evaluate(() => { if (!document.querySelector('#en4-land.intro')) ISX.orrEnLive.intro(); }); await p.waitForSelector('#en4-land.intro', { timeout: 10000 }); await p.waitForTimeout(900); });
     await run('EN-5b' + t + ': Play for me on, in the box', '#profit', seen, w, h, en4('britain', 0, async p => { await p.evaluate(() => ISX.narrator.auto(true)); await p.waitForTimeout(600); }));
-    await run('EN-5b' + t + ': two archive pieces with their leaders and the marker', '#profit', seen, w, h, en4('late', 1));
-    await run('EN-5b' + t + ': an archive piece opened larger', '#profit', seen, w, h, en4('late', 1, async p => { await p.click('.en4-plate.on .it:last-child .pl'); await p.waitForTimeout(500); }));
+    await run('EN-5b' + t + ': two archive pieces with their leaders and the marker', '#profit', seen, w, h, en4('late', 2));
+    await run('EN-5b' + t + ': an archive piece opened larger', '#profit', seen, w, h, en4('late', 2, async p => { await p.evaluate(() => document.querySelector('.en4-plate .it:last-child .pl').click()); await p.waitForSelector('#en5-ins', { timeout: 5000 }); await p.waitForTimeout(500); }));
     await run('EN-4' + t + ': “Tell it again”, the choice of depth', '#profit', seen, w, h, async p => { await p.waitForFunction(() => ISX.orrEnLive && ISX.en4, null, { timeout: 30000 }); await p.evaluate(() => ISX.orrEnLive.pick()); await p.waitForTimeout(600); }); }
   await run('EN-4: the help menu without “About this map”, with the analytics notice', '#circuit', seen, 1440, 900, async p => { await p.click('#isx-helpb'); await p.waitForTimeout(300); });
   await b.close();

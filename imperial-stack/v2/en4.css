@@ -438,3 +438,4 @@
 #isx-root .orr.stg.b-gbSteel .enh-stl .enh-val { transition: opacity .5s linear calc(1s + var(--i, 0) * .28s); }
 @media (max-width: 640px) { #isx-root[data-era="type"] .orr.en .orr-enhs .enh-stl text.enh-hd.enh-big { font-size: 11.5px !important; } #isx-root[data-era="type"] .orr.en .orr-enhs .enh-stl .enh-val { font-size: 18px !important; } #isx-root[data-era="type"] .orr.en .orr-enhs .enh-stl .enh-lb { font-size: 10.5px !important; } #isx-root[data-era="type"] .orr.en .orr-enhs .enh-stl .enh-src { font-size: 9.5px !important; } }
 #isx-root[data-era="telex"] .en4-ld :is(.l, .r) { stroke: rgba(25, 22, 18, .6); } #isx-root[data-era="telex"] .en4-ld .d { fill: rgba(25, 22, 18, .75); }
+.en4-plate .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

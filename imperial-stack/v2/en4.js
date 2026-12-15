@@ -105,7 +105,7 @@
   }
   var plateAt = 0, ldT = 0;
   function itemH(k) { var a = A[k], c = CX[k] || ['', '', '', ''];
-    return '<div class="it" data-k="' + k + '" data-kind="' + a[3] + '" style="--ar:' + (a[1] / a[2]).toFixed(3) + '"><button type="button" class="pl" aria-label="' + esc('Open larger: ' + a[4] + ' (' + c[0].toLowerCase() + ', ' + c[1] + ')') + '"><figure><span class="ph"><img alt="" decoding="async" width="' + a[1] + '" height="' + a[2] + '" src="' + url(a[0]) + '"></span>'
+    return '<div class="it" data-k="' + k + '" data-kind="' + a[3] + '" style="--ar:' + (a[1] / a[2]).toFixed(3) + '"><button type="button" class="pl"><span class="sr">Open larger: </span><figure><span class="ph"><img alt="' + esc(a[4]) + '" decoding="async" width="' + a[1] + '" height="' + a[2] + '" src="' + url(a[0]) + '"></span>'
       + '<figcaption><span class="kd">' + esc(c[0] + ' · ' + c[1]) + '</span><b>' + esc(a[4]) + '</b><span class="why">' + esc(c[2]) + '</span></figcaption></figure></button></div>'; }
   function showPlate(ks) {
     var p = q('.en4-plate'); if (!p) return; var k = (ks || []).join(','); if (k === plateK) { fitPlate(); return; } var was = plateK ? plateK.split(',') : []; plateK = k;
