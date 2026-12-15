@@ -10,8 +10,11 @@
 @font-face { font-family: "IM Fell English"; src: url("look/fonts/im-fell-english-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: "IM Fell English"; src: url("look/fonts/im-fell-english-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
 @font-face { font-family: "IM Fell English SC"; src: url("look/fonts/im-fell-english-sc-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+/* the figures beside the Fell types: Old Standard TT's lining figures (the Fell types' old-style 3 reads as a 2, and their 1 as an I, at small sizes) */
+@font-face { font-family: "E5 Figures"; src: url("look/fonts/old-standard-tt-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; unicode-range: U+0030-0039; }
+@font-face { font-family: "E5 Figures"; src: url("look/fonts/old-standard-tt-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; unicode-range: U+0030-0039; }
 #isx-root[data-era="type"] { background: #070707; --e5-ink: #191612; --e5-ink2: #3d372f; --e5-ink3: #685f53; --e5-red: #8f2617; --e5-paper: #e4dfd3;
-  --e5-fell: "IM Fell English", "Old Standard TT", Georgia, serif; --e5-sc: "IM Fell English SC", "IM Fell English", "Old Standard TT", Georgia, serif;
+  --e5-fell: "E5 Figures", "IM Fell English", "Old Standard TT", Georgia, serif; --e5-sc: "E5 Figures", "IM Fell English SC", "IM Fell English", "Old Standard TT", Georgia, serif;
   --e5-pp: url("look/en5-paper.webp") 0 0 / 768px 768px; --flp-a: #ebe6da; --flp-b: #d9d2c2; --flp-ink: #191612; --flp-edge: rgba(25, 22, 18, .62); --flp-hinge: rgba(25, 22, 18, .42); --flp-glow: transparent; }
 /* the plate: the paper, the film's vignette over it, and a plate mark pressed into it */
 #isx-root[data-era="type"] .orr.en .orr-stage { background: radial-gradient(120% 105% at 50% 46%, transparent 52%, rgba(22, 18, 14, .2) 80%, rgba(0, 0, 0, .74) 100%), var(--e5-pp), var(--e5-paper);
@@ -37,7 +40,7 @@
 /* the panels in the left column (steel in 1913, Britain's machine) as printed slips */
 #isx-root[data-era="type"] .orr.en .orr-enhs .enh-plate { fill: rgba(232, 227, 216, .94); stroke: rgba(25, 22, 18, .55); rx: 1px; }
 #isx-root[data-era="type"] .orr.en .orr-enhs text { fill: var(--e5-ink) !important; font-family: var(--e5-fell) !important; letter-spacing: .04em; }
-#isx-root[data-era="type"] .orr.en .orr-enhs text.enh-hd { font-family: var(--e5-sc) !important; letter-spacing: .08em; }
+#isx-root[data-era="type"] .orr.en .orr-enhs text.enh-hd { font-family: var(--e5-sc) !important; font-size: 11px; letter-spacing: .03em; }
 #isx-root[data-era="type"] .orr.en .orr-enhs :is(.enh-bar, .enh-lens, .enh-sup, .enh-lon) { fill: var(--e5-ink); stroke: none; }
 #isx-root[data-era="type"] .orr.en .orr-enhs .enh-bar.enh-riv { fill: rgba(25, 22, 18, .55); }
 /* the clock: a perpetual calendar's cards, printed, folding as before */
@@ -102,9 +105,9 @@
 .en4-card.on.wait { opacity: 0; }
 /* the title card of the 1800s: a printed title on heavy paper, a triple rule and corner flourishes (one baked frame), an engraved rule with a fleuron (phase 5) */
 .en4-card.type { box-sizing: border-box; min-width: min(500px, calc(100% - 48px)); padding: 24px 46px 20px; border: 56px solid transparent; border-image: url("look/en5-title.webp") 112 / 56px round;
-  background: url("look/en5-paper.webp") 93px 41px / 768px 768px padding-box, #e5e0d4 padding-box; color: #191612; font-family: "IM Fell English", "Old Standard TT", Georgia, serif; rotate: -.5deg; }
+  background: url("look/en5-paper.webp") 93px 41px / 768px 768px padding-box, #e5e0d4 padding-box; color: #191612; font-family: "E5 Figures", "IM Fell English", "Old Standard TT", Georgia, serif; rotate: -.5deg; }
 .en4-card.type :is(.k, .t, .s) { -webkit-mask: url("look/en5-ink.png") 0 0 / 128px 128px; mask: url("look/en5-ink.png") 0 0 / 128px 128px; }
-.en4-card.type .k { font: 15px/1 "IM Fell English SC", "IM Fell English", Georgia, serif; letter-spacing: .34em; text-transform: uppercase; color: #3d372f; }
+.en4-card.type .k { font: 15px/1 "E5 Figures", "IM Fell English SC", "IM Fell English", Georgia, serif; letter-spacing: .34em; text-transform: uppercase; color: #3d372f; }
 .en4-card.type .orn { height: 20px; width: 220px; margin: 12px auto 8px; background: url("look/en5-orn.webp") center / 220px 20px no-repeat; color: transparent; font-size: 0; }
 .en4-card.type .t { font-size: clamp(40px, 3.6vw, 52px); line-height: 1.06; margin: 2px 0 8px; letter-spacing: .005em; text-shadow: 0 0 .7px rgba(25, 22, 18, .6); }
 .en4-card.type .s { font-style: italic; font-size: 19px; color: #3d372f; }
@@ -138,18 +141,18 @@
 .en4-tri .v { font-size: 13.5px; line-height: 1.3; overflow-wrap: break-word; }
 /* the triad of the 1800s: a printed slip, deckle-edged, its heading over a thick-thin rule (phase 5) */
 .en4-tri.type { width: 296px; padding: 0 3px 2px; border-radius: 0; border: 22px solid transparent; border-image: url("look/en5-slip.webp") 44 / 22px round; rotate: -.6deg;
-  background: url("look/en5-paper.webp") 57px 13px / 768px 768px padding-box, #e6e1d5 padding-box; box-shadow: none; font-family: "IM Fell English", "Old Standard TT", Georgia, serif; color: #191612; }
+  background: url("look/en5-paper.webp") 57px 13px / 768px 768px padding-box, #e6e1d5 padding-box; box-shadow: none; font-family: "E5 Figures", "IM Fell English", "Old Standard TT", Georgia, serif; color: #191612; }
 .en4-tri.type :is(.hd, .l, .v) { -webkit-mask: url("look/en5-ink.png") 0 0 / 128px 128px; mask: url("look/en5-ink.png") 0 0 / 128px 128px; }
-.en4-tri.type .hd { font: 14px/1.1 "IM Fell English SC", "IM Fell English", Georgia, serif; letter-spacing: .14em; text-transform: none; opacity: 1; border-bottom: 0; padding-bottom: 9px; text-align: center;
+.en4-tri.type .hd { font: 14px/1.1 "E5 Figures", "IM Fell English SC", "IM Fell English", Georgia, serif; letter-spacing: .14em; text-transform: none; opacity: 1; border-bottom: 0; padding-bottom: 9px; text-align: center;
   background: linear-gradient(#191612, #191612) 0 100% / 100% 1.7px no-repeat, linear-gradient(#191612, #191612) 0 calc(100% - 3.6px) / 100% .7px no-repeat; }
-.en4-tri.type .l { font: 12px/1.2 "IM Fell English SC", "IM Fell English", Georgia, serif; letter-spacing: .06em; text-transform: none; color: #685f53; }
+.en4-tri.type .l { font: 12px/1.2 "E5 Figures", "IM Fell English SC", "IM Fell English", Georgia, serif; letter-spacing: .06em; text-transform: none; color: #685f53; }
 .en4-tri.type .v { font-size: 15px; line-height: 1.25; }
 .en4-tri.type svg { stroke: #191612; stroke-width: 1.5; }
 .en4-tri.type.small { opacity: .9; }
 @media (max-width: 1300px) and (min-width: 641px) { .en4-tri.type { width: 274px; } .en4-tri.type .v { font-size: 14px; } }
 #isx-root[data-era="type"] .en4-plate figure { background: url("look/en5-paper.webp") 0 0 / 768px 768px padding-box, #ebe6da padding-box; padding: 2px 2px 4px; border: 22px solid transparent; border-image: url("look/en5-slip.webp") 44 / 22px round; box-shadow: none; }
-#isx-root[data-era="type"] .en4-plate figcaption { font-family: "IM Fell English", "Old Standard TT", Georgia, serif; font-size: 13px; }
-#isx-root[data-era="type"] .en4-plate figcaption b { font-family: "IM Fell English SC", "IM Fell English", Georgia, serif; font-size: 15px; }
+#isx-root[data-era="type"] .en4-plate figcaption { font-family: "E5 Figures", "IM Fell English", "Old Standard TT", Georgia, serif; font-size: 13px; }
+#isx-root[data-era="type"] .en4-plate figcaption b { font-family: "E5 Figures", "IM Fell English SC", "IM Fell English", Georgia, serif; font-size: 15px; }
 .en4-tri.telex { font-family: "Old Standard TT", Georgia, serif; color: #111; background: rgba(239, 233, 214, .92); box-shadow: 0 0 0 1px rgba(17, 17, 17, .4); }
 .en4-tri.telex .l { font-family: "Oswald", sans-serif; letter-spacing: .12em; color: #333; }
 .en4-tri.term { font-family: "VT323", monospace; color: #8dfcae; text-shadow: 0 0 5px rgba(90, 255, 150, .5); background: rgba(1, 14, 7, .82); box-shadow: 0 0 0 1px rgba(141, 252, 174, .35); }
@@ -256,8 +259,9 @@
   .en4-card { top: 36%; }
   .en4-card.type { padding: 12px 10px 10px; border-width: 38px; border-image-width: 38px; min-width: 0; width: calc(100% - 20px); } .en4-card.type .t { font-size: 34px; } .en4-card.type .k { font-size: 12px; } .en4-card.type .s { font-size: 16px; } .en4-card.type .orn { width: 170px; background-size: 170px 16px; height: 16px; margin: 8px auto 6px; }
   .en4-card.telex { width: 62%; top: 32%; } .en4-card.term .boot { font-size: 18px; padding: 18px 18px; } .en4-card.now { top: 36%; } .en4-card.now .t { font-size: 30px; }
-  #isx-root[data-en4^="est-"] .orr.en :is(.orr-yr, .orr-fn, .orr-c), #isx-root[data-en4^="est-"] .orr-stage > .orr-enck, #isx-root[data-en4^="est-"] .orr-enhs .enh-nt { visibility: hidden; }
+  #isx-root[data-en4^="est-"] .orr.en :is(.orr-yr, .orr-fn, .orr-c) { visibility: hidden; }
   #isx-root[data-era="type"] .en4-plate figure { border-width: 12px; border-image-width: 12px; }
+  #isx-root[data-era="type"] .orr.en .orr-enhs text.enh-hd { font-size: 9px; letter-spacing: 0; }
   #isx-root .orr-svg .orr-ent:is(.ent-ev5, .ent-ev5s) { font-size: 12px; } #isx-root[data-era="type"] .orr.en .orr-svg text:is(.ent-ev5, .ent-ev5s) { font-size: 12.5px; }
   .en4-tri { left: 10px !important; right: 10px; top: auto !important; bottom: 122px; width: auto; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 10px; }
   .en4-tri.small { display: none; }

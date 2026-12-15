@@ -205,7 +205,7 @@
     /* EN-4 phase 5 · the events' tags: [picture, name and date, source, scene ('gb' the British order, 'cw' the camps, '' the stage)]. Drafts; sources in D.src (v2/en4-lines.js) */
     var EV = {
       lend: ['loco', 'BRITISH CAPITAL ABROAD BY 1914: ABOUT £3.8BN', 'some £1.5bn of it in railways · Feis, 1930, as given by Fieldhouse', 'gb'],
-      ott: ['wall', 'OTTAWA · 21 JULY TO 20 AUGUST 1932', 'the Imperial Economic Conference: preference inside the empire', 'gb'],
+      ott: ['wall', 'OTTAWA · 21 JULY TO 20 AUGUST 1932', 'the British Empire Economic Conference: preference inside the empire', 'gb'],
       gold: ['coin', 'OFF GOLD · 21 SEPTEMBER 1931', 'the sterling area forms round the pound', 'gb'],
       dev: ['down', '£1 = $4.03 → $2.80', 'sterling devalued, 18 September 1949', 'gb'],
       peg: ['ingot', '$35 = ONE OUNCE OF GOLD', 'par values in gold or dollars: IMF Articles of Agreement, 22 July 1944', 'cw'],
@@ -219,7 +219,7 @@
       star5: 'M19 5l4.1 9.3 10.1.9-7.7 6.6 2.3 9.9-8.8-5.2-8.8 5.2 2.3-9.9-7.7-6.6 10.1-.9z', seal: 'M10 5h14l5 5v23H10zM24 5v5h5M13 13h10M13 17h12M20 22a4 4 0 1 0 .1 0M18 29l-1 4M22 29l1 4',
       ring: (function () { var d = ''; for (var i = 0; i < 12; i++) { var a = i * Math.PI / 6, x = 19 + 12 * Math.cos(a), y = 19 + 12 * Math.sin(a); d += 'M' + (x - 1.8).toFixed(1) + ' ' + y.toFixed(1) + 'a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0'; } return d; })() };
     /* a tag at a point of the picture: the mark on it, a leader out to the side (sx: 1 right, -1 left; sy: 1 below, -1 above), the picture and two lines */
-    function ev5(k, p, sx, sy, m) { var g = E5[k]; if (!g || g.style.opacity === '0' || !p) return; var x = Sx(p[0]), y = Sy(p[1]), PB = C.pbox(), ph5 = !!L.ph, dx = ph5 ? 16 : 30, dy = (ph5 ? 26 : 34) * (m || 1);
+    function ev5(k, p, sx, sy, m) { var g = E5[k]; if (!g || g.style.opacity === '0' || !p) return; var x = Sx(p[0]), y = Sy(p[1]), PB = C.pbox(), ph5 = !!(L.ph || T.compact), dx = ph5 ? 16 : 30, dy = (ph5 ? 26 : 34) * (m || 1);
       var c = g.children, tx0 = x + sx * dx, ty = y + sy * dy; if (g._we !== X.root.dataset.era) { g._we = X.root.dataset.era; try { g._w = Math.max(c[3].getComputedTextLength(), c[4].getComputedTextLength()) + 30; } catch (e) { g._w = 330; } } var wide = g._w || 330;
       if (sx > 0 && tx0 + wide > PB.ox + PB.wp - 8) { sx = -1; tx0 = x - dx; } if (sx < 0 && tx0 - wide < PB.ox + 8) { sx = 1; tx0 = x + dx; }
       c[0].setAttribute('d', 'M' + x.toFixed(1) + ' ' + y.toFixed(1) + 'L' + tx0.toFixed(1) + ' ' + (ty - 6).toFixed(1)); c[1].setAttribute('cx', x.toFixed(1)); c[1].setAttribute('cy', y.toFixed(1));
@@ -332,7 +332,8 @@
       so(H.cnt, has('count')); so(H.stl, gb('gbSteel')); so(H.pil, has('pil')); so(H.gh, has('ghost')); so(H.iph, has('iph')); [1, 2, 3].forEach(function (i) { so(H['p' + i], has('pil' + i)); so(H['t' + i], has('pil' + i)); });
       so(H.c1, has('pilX1') && !has('pilH')); so(H.c2, false); so(H.c3, has('pilX3'));
       var an = has('arr3') ? 3 : has('arr2') ? 2 : has('arr1') ? 1 : 0; so(H.arr, gb('arr')); H.arrR.forEach(function (g, i) { var o = !an ? (i < 3 ? '1' : '.5') : (i === an - 1 ? '1' : '.32'); if (g.style.opacity !== o) g.style.opacity = o; g.classList.toggle('enh-now', !!an && i === an - 1); });
-      Object.keys(E5).forEach(function (k) { var sc5 = EV[k][3], on = has('ev5' + k) && (sc5 === '*' || sc5 === sc) && !(k === 'gold' && has('ev5dev')); so(E5[k], on); });
+      var last5 = ''; if (T.compact) st.fl.forEach(function (f) { if (f.indexOf('ev5') === 0 && E5[f.slice(3)] && EV[f.slice(3)][3] === sc) last5 = f.slice(3); });   /* a phone has room for one caption: the latest */
+      Object.keys(E5).forEach(function (k) { var sc5 = EV[k][3], on = has('ev5' + k) && (sc5 === '*' || sc5 === sc) && !(k === 'gold' && has('ev5dev')) && (!T.compact || k === last5); so(E5[k], on); });
       Object.keys(P).forEach(function (k) { var o = String(+V[k] || 0); if (P[k].style.opacity !== o) P[k].style.opacity = o; });
       Object.keys(TX).forEach(function (k) { var o = String(+T2[k] || 0); if (TX[k].style.opacity !== o) TX[k].style.opacity = o; });
     }
@@ -362,7 +363,7 @@
         at('gbInT', m1[0], m1[1]); at('gbOutT', m2[0], m2[1]); at('gbLoanT', m3[0], m3[1]);
         at('gbLoopT', cx, cy + ryA + 26 / Vw.k);
         at('gbPrefT', cx, cy - (ryA + ryB) / 2 - 9 / Vw.k); at('gbSterT', cx, cy + (ryA + ryB) / 2 + 18 / Vw.k);
-        ev5('lend', [cx, cy], 1, -1); ev5('ott', pos.can, -1, -1); ev5('gold', [cx, cy], 1, 1); ev5('dev', [cx, cy], 1, 1);
+        ev5('lend', [cx, cy], 1, -1); ev5('ott', pos.can, -1, -1); ev5('gold', [cx, cy], -1, 1, 2.6); ev5('dev', [cx, cy], 1, 1);
       }
       if (sc === 'cw') {
         var U = g.Uc || [cx, cy], S = [cx + (ph ? 0 : L.rx[4] * .86), cy + (ph ? L.ry[4] * 1.5 : 0)], gone = has('cwGone');

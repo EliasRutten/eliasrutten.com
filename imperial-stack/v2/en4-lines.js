@@ -130,7 +130,7 @@
 
   /* EN-4 phase 5: the sources of the events' tags (drafts) */
   D.src.push('British capital abroad: about £3.8bn by 1914, some £1.5bn of it (40.7 per cent) in railways; Herbert Feis, Europe: The World’s Banker, 1870–1914 (1930), as given by David Fieldhouse (link not stored). George Paish’s estimate for the end of 1913 was not less than £4,000 million (1914).',
-    'The pound left the gold standard on 21 September 1931. The Imperial Economic Conference, Ottawa, 21 July to 20 August 1932. Sterling devalued from $4.03 to $2.80 on 18 September 1949.',
+    'The pound left the gold standard on 21 September 1931. The British Empire Economic Conference, Ottawa, 21 July to 20 August 1932. Sterling devalued from $4.03 to $2.80 on 18 September 1949.',
     'Articles of Agreement of the International Monetary Fund, Bretton Woods, 22 July 1944: par values expressed in gold or in the US dollar of the gold content of 1 July 1944, that is $35 an ounce (the price set on 31 January 1934).',
     'The North Atlantic Treaty, Washington, 4 April 1949. The Warsaw Pact (Treaty of Friendship, Co-operation and Mutual Assistance), Warsaw, 14 May 1955. The Treaty on European Union, Maastricht, 7 February 1992.',
     'Where the centre stood: Giovanni Arrighi’s systemic cycles of accumulation, The Long Twentieth Century (1994): the Genoese (fifteenth to early seventeenth century), the Dutch (late sixteenth to late eighteenth), the British (mid-eighteenth to early twentieth), the American (late nineteenth to today); the dates are his and approximate.');
