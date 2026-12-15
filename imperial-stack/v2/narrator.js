@@ -203,7 +203,9 @@
   function autoShow() { if (!el || !parts.auto) return; parts.auto.setAttribute('aria-pressed', AU.on ? 'true' : 'false'); parts.auto.querySelector('span').textContent = AU.on ? 'Playing for you' : 'Play for me'; el.classList.toggle('nrb-auto-on', AU.on); if (parts.keys) parts.keys.innerHTML = cur && cur.autoplay ? '<kbd>Space</kbd>' + (AU.on ? 'pauses' : 'plays') + ' · <kbd>→</kbd>goes on' : '<kbd>Space</kbd>goes on'; }
   function autoClear() { clearTimeout(AU.t); AU.t = 0; AU.due = 0; if (el) { el.classList.remove('nrb-auto-run'); el.style.removeProperty('--nrb-auto'); } }
   function autoPage(my, P) { autoClear(); AU.my = my; AU.ready = 0; AU.t0 = performance.now(); AU.words = String(P.s || '').split(/\s+/).filter(Boolean).length; }
-  function autoBlocked() { if (document.hidden || AU.hover) return true; var d = document.querySelector('[aria-modal="true"]:not([hidden])'); if (d && d.getClientRects().length) return true; return !!(cur && cur.busy && cur.busy()); }
+  function autoBlocked() { if (document.hidden || AU.hover) return true;   /* a dialog counts only while it is open on screen (the phone's tab picker stays in the page, out of sight) */
+    var open = [].some.call(document.querySelectorAll('[aria-modal="true"]:not([hidden])'), function (d) { if (d.closest('#isx-nrb')) return false; var r = d.getBoundingClientRect(), c = getComputedStyle(d); return r.width > 8 && r.height > 8 && r.bottom > 0 && r.right > 0 && r.top < innerHeight && r.left < innerWidth && c.visibility !== 'hidden' && c.display !== 'none' && +c.opacity > .05; });
+    return open || !!(cur && cur.busy && cur.busy()); }
   function autoArm(min) {
     autoClear(); if (!autoAble() || AU.ready !== AU.my || AU.my !== tok) return;
     var read = AU.words * 60000 / 230, ex = 0; try { ex = cur.extra ? +cur.extra(bi, pi) || 0 : 0; } catch (e) { ex = 0; }

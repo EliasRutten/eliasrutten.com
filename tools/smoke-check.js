@@ -128,9 +128,11 @@ const url = hash => base.replace(/#.*$/, '') + hash;
     await close(p);
     p = await open('#profit', false, false);
     await p.waitForFunction(() => window.ISX && ISX.booted, null, { timeout: 60000 });
-    /* EN-1 (12 Dec 2026): the order has no entry screen; its introduction plays on its own stage, told in the narrator's box */
-    const en = await p.waitForFunction(() => ISX.narrator && ISX.narrator.on === 'profit' && !document.getElementById('isx-enter') && !!document.querySelector('.orr.stg.en'), null, { timeout: 30000 }).then(() => true).catch(() => false);
-    ok(`6 · ${tag}: a first visit to the order (#profit) gets its introduction on the stage, no entry screen`, en);
+    /* EN-5b (15 Dec 2026, his word; it reverses EN-1's): the order opens on its entry screen; the short version chosen, its introduction plays on its own stage, told in the narrator's box */
+    const ent = await p.waitForFunction(() => { const l = document.querySelector('#en4-land.intro'); return !!l && getComputedStyle(l).opacity === '1' && !(ISX.narrator && ISX.narrator.on); }, null, { timeout: 30000 }).then(() => true).catch(() => false);
+    if (ent) await p.evaluate(() => document.querySelector('#en4-land.intro [data-depth="pattern"]').click());
+    const en = ent && await p.waitForFunction(() => ISX.narrator && ISX.narrator.on === 'profit' && !document.getElementById('isx-enter') && !!document.querySelector('.orr.stg.en'), null, { timeout: 30000 }).then(() => true).catch(() => false);
+    ok(`6 · ${tag}: a first visit to the order (#profit) gets its entry screen, then (the short version) its introduction on the stage`, en, { entry: ent });
     await close(p);
     p = await open('#elite-network', false, false);
     await p.waitForFunction(() => window.ISX && ISX.booted, null, { timeout: 60000 });
