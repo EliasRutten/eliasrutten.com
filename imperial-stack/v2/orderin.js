@@ -1,7 +1,8 @@
 /* The Imperial Stack v2 · orderin.js (round EN-1, 12 Dec 2026; handoff claude/handoffs/en-1-entrance-build-12-dec.md §2.4 and §2.5)
    THE ORDER'S ENTRANCE. It replaces the tab's entry screen (v2/enter.js, 'profit') and the prologue (IN in v2/stage8.js): the order's own
    stage comes to life beat by beat while Elias tells it in the shared box (v2/narrator.js), in his own sentences (v2/lines.js, 'profit').
-   Nothing stands in front of the stage; the telling cannot be skipped (his word, 13 Dec: the argument is the progression); a reader who has seen it lands on the working view, and the chip
+   Nothing stands in front of the stage; the telling cannot be skipped (his word, 13 Dec: the argument is the progression). EN-5a (15 Dec): a reader who has met it before
+   gets the end card over the telling's end state (the old landing's content, 14 Dec: the order “opens first, whenever the tab is opened”), never the working view as a first drawing; the chip
    (“Elias Rutten · the introduction”) brings back the beat that belongs to the chapter they are in.
    The stage (v2/stage8.js) hands this file its tools once per instance (X.orrEntrance(ctx)) and asks it three things: opening() when the
    picture is first drawn, draw(g) on every drawing, and note() for the footnote under the picture.
@@ -23,9 +24,24 @@
   var ENF = ['gbSun', 'gbRing', 'gbIn', 'gbOut', 'gbLoan', 'gbLoop', 'gbPulse', 'gbRiv', 'gbSteel', 'gbFin', 'gbFence', 'gbPref', 'gbSter', 'cw44', 'cwPole', 'cwBloc', 'cwGone', 'conv', 'ghost', 'count', 'roy', 'iph',
     'pil', 'pil1', 'pil2', 'pil3', 'pilB', 'pilX1', 'pilX3', 'pilBr3', 'pilH', 'cap', 'xi', 'life', 'hand', 'arr', 'arr1', 'arr2', 'arr3', 'ev5lend', 'ev5ott', 'ev5gold', 'ev5dev', 'ev5peg', 'ev5nato', 'ev5wp', 'ev5maas', 'shd', 'ev5trips'];
   var expand = function (a) { var o = []; (a || []).forEach(function (f) { if (SHORT[f]) SHORT[f].forEach(function (x) { o.push(x); }); else o.push(f); }); return o; };
-  var off = function () { var U = X.util; return !U || U.stGet('isx-tips-sim') === 'off' || U.stGet('isx-enter') === 'off' || U.stGet('isx-intro') === 'off'; };
-  var seen = function () { return !!X.util && X.util.stGet(KEY) === '1'; };
-  if (window.__isxReplay && X.util) X.util.stSet(KEY, null);
+  var off = function () { var U = X.util; return !!U && (U.stGet('isx-enter') === 'off' || U.stGet('isx-intro') === 'off'); };   /* a reader's own “no introductions” (the Circuit's tick): the end card, not the telling */
+  var testOff = function () { return !!X.util && X.util.stGet('isx-tips-sim') === 'off'; };   /* the check scripts' switch only (no page writes it): the working view, for the checks of the working view */
+  var seen = function () { return !!X.util && (X.util.stGet(KEY) === '1' || X.util.stGet(KEY + '-done') === '1'); };
+  if (window.__isxReplay && X.util) { X.util.stSet(KEY, null); X.util.stSet(KEY + '-done', null); }
+  /* EN-5a (Elias, 15 Dec: “the bug where it shows the old order is here again. Fix it once and for all”). The cause: the tab's first drawing
+     armed the telling on ONE stage and waited (350 ms at least; while the page was hidden, another view or the entry screen was in front, up
+     to 120 s). If the page drew the stage again in that wait (a resize, a scrollbar, a window that settles: the Claude app opens a file
+     hidden and then sizes it), the wait watched a stage nobody saw and gave up, and the new stage was never asked: the working view. Stored
+     flags (seen, 'off') also sent a reader straight to it. Now ONE gate: every drawing of the story stage asks opening(); what is due (the
+     telling, or the end card for a reader who has met it) is kept here, outside any stage, and waits for whatever is missing without end;
+     the working view is a first drawing only by the reader's choice (an address that names a year) or the checks' switch.
+     X.orderWhy says which gate decided (p4/preview-report.js prints it; tools/entrance-check.js runs the matrix). */
+  var why = function (w) { X.orderWhy = w; (window.__isxOrderWhy = window.__isxOrderWhy || []).push(w + ' @' + Math.round(performance.now())); };
+  var arm = function (d) { if (arm.t) return; var t0 = performance.now(), tick = function () { arm.t = 0; if (!S0.due || S0.on) return; if (X.view !== 'profit') return;   /* the tab's next drawing arms it again */
+      var lv = X.orrEnLive, sg = lv && lv.stage && lv.stage(), miss = !X.util ? 'the page’s helpers' : !X.narrator ? 'the narrator' : !X.en4 ? 'the film (en4.js)' : !lv || !sg || !sg.isConnected ? 'a stage on screen' : document.hidden ? 'the page to be shown' : (X.enter && X.enter.on) || X.root.classList.contains('op-on') ? 'the screen in front to close' : '';
+      if (miss) { if (performance.now() - t0 > 1500) X.orderWhy = 'waiting for ' + miss; arm.t = setTimeout(tick, 300); return; }
+      S0.due = false; lv.first(); };
+    arm.t = setTimeout(tick, d); };
 
   /* THE YEAR AS A SPLIT-FLAP CLOCK (Elias, 12 Dec: “I would like the year numbers to fold like on one of those clocks when they turn to a new
      year”). It is the stage's own year (v2/orrery.js writes it through here), so the introduction and the working view share one clock.
@@ -128,7 +144,7 @@
       if (!X.narrator) return false;
       if (depth || !S0.depth) { S0.depth = depth || S0.depth || 'pattern'; if (D.beatsOf) { B = D.beatsOf(S0.depth); N = B.length; TIME = timeOf(); } }   /* EN-4: the depth the reader chose on the landing */
       if (X.en4) X.en4.landOff();
-      T.filmStop(); S0.on = true; S0.k = clamp(k || 0, 0, N - 1); S0.fired = []; S0.seen = true; X.orrOpened = true;
+      T.filmStop(); S0.on = true; S0.k = clamp(k || 0, 0, N - 1); S0.fired = []; S0.seen = true; X.orrOpened = true; S0.due = false; S0.chose = null; S0.back = null; why('telling');
       if (X.util) X.util.stSet(KEY, '1');
       st.intro = true; st.reach = false; if (st.step) C.setStep(null); if (st.sel) C.unpick();
       if (chip) X.narrator.chipOff('profit');
@@ -145,7 +161,7 @@
     }
     /* the hand-over: the order as it stands in the year the telling reached (Skip: 2026, the whole picture), the working controls back */
     function end(how, fromBox) {
-      if (!S0.on) return; S0.on = false; cancelAnimationFrame(tw); tw = 0;
+      if (!S0.on) return; S0.on = false; cancelAnimationFrame(tw); tw = 0; S0.chose = how === 'done' ? 'card' : 'reader';   /* EN-5a: from here the view below is the reader's (leaving the tab mid-telling undoes this: see the view handler) */
       /* EN-1, 13 Dec (motion check): the introduction's picture and the working view are two layouts (on a phone the whole picture re-flows, the clock moves 83 px),
          so a bare swap is a jump. Where the browser can, the hand-over cross-fades (a view transition, .45 s); elsewhere, and with reduced motion, it is the plain swap. */
       if (X.en4) X.en4.end();
@@ -170,26 +186,39 @@
           X.narrator.say({ id: 'profit', who: D.who, pages: b.pages.map(function (p) { return { s: p.s }; }), meta: function () { return '<b>' + X.util.esc(b.t) + '</b> · from the introduction'; }, place: function (ph, mode) { return X.orrEnLive.place(ph, mode); }, next: 'Close', keepFocus: false,
             alt: { label: X.en4 ? 'Tell it again' : 'Play the introduction', fn: function () { if (X.en4 && X.en4.pick(landOpts())) return; start(0); } } }); } });
     }
-    /* the picture's first drawing: a first visit to the tab gets the entrance; anyone else the working view and the chip */
-    function opening() {
+    /* EN-5a · THE ONE GATE. Every drawing of the stage asks it (v2/orrery.js draw). asked: this drawing is the tab's first and its address
+       names a year or a step (/order/2010): the reader chose the working view. In a visit, the reader's own choice stands afterwards. */
+    function opening(asked) {
       if (S0.on) { resume(); return true; }
-      if (X.orrOpened) { if (S0.seen || seen()) showChip(); return false; }
-      if (off() || !X.narrator || seen()) { X.orrOpened = true; if (!off()) showChip(); return false; }
-      X.orrOpened = true;
+      if (S0.chose && !S0.due) { if (!/^working/.test(X.orderWhy || '')) why('working view because the reader chose it (' + S0.chose + ')'); showChip(); if (S0.lit > performance.now()) lit(true); return false; }
+      if (asked && !X.orrOpened) { X.orrOpened = true; S0.chose = 'address'; why('working view because the address names a year or a step'); showChip(); return false; }
+      X.orrOpened = true; S0.due = true; S0.chose = null;
       /* EN-4 phase 4 (Elias, 14 Dec): no first screen; the tab opens straight into the telling (the pattern). The landing's content is the end card (v2/en4.js) */
       st.intro = true; wrap.classList.add('intro', 'en'); wrap.dataset.scene = 'gb'; T.set(new Set(), -1, 'earn'); T.calm(); clock(0);
-      var t0 = performance.now(), poll = function () {
-        if (!wrap.isConnected || S0.on) return;
-        if (X.view !== 'profit' || document.hidden || (X.enter && X.enter.on) || X.root.classList.contains('op-on')) { if (performance.now() - t0 < 120000) setTimeout(poll, 300); return; }
-        start(0); };
-      setTimeout(poll, reduce() ? 0 : 350);
+      if (!X.orderWhy || !/^waiting/.test(X.orderWhy)) X.orderWhy = 'waiting';
+      arm(reduce() ? 0 : 350);
       return true;
     }
+    /* the turn has come (everything is there): the telling for a first visit; back into it where a reader left it in this visit; else the end card */
+    function first() {
+      if (window.__isxReplay && X.util) { X.util.stSet(KEY, null); X.util.stSet(KEY + '-done', null); }
+      if (testOff()) { S0.chose = 'test'; handOver(); why('working view because of the check scripts’ switch (isx-tips-sim)'); showChip(); return; }
+      if (S0.back != null) { var bk = S0.back; S0.back = null; start(bk.k, bk.d); return; }
+      if (seen() || off()) { toCard(seen() ? 'met it before' : 'no introductions'); return; }
+      start(0);
+    }
+    /* the telling's end state without the telling: the stage handed over in 2026, the chip, and the end card over it */
+    function handOver() { st.intro = false; wrap.classList.remove('intro', 'en', 'en-yr'); delete wrap.dataset.scene; delete wrap.dataset.en; ENF.forEach(function (f) { wrap.classList.remove('b-' + f); }); X.root.classList.remove('orr-en-on'); delete X.root.dataset.era; clock(null); }
+    function toCard(w) { handOver(); if (Math.abs(st.yf - 2026) > .01) C.stepTo(2026); T.endIntro('done'); showChip(); S0.chose = 'card';
+      if (X.en4 && X.en4.land(Object.assign(landOpts(), { ret: true }))) why('end card (' + w + ')'); else why('working view because the end card could not open'); }
     function landOpts() { return { go: function (depth) { start(0, depth); }, own: function () { var m = document.getElementById('isx-v-map'); if (m) m.click(); }, told: S0.depth || 'pattern', D: D, stage: X.orrEnLive && X.orrEnLive.stage ? X.orrEnLive.stage() : stage }; }
     function resume() { if (!S0.on) return; st.intro = true; apply(true); T.calm(); if (X.narrator && X.narrator.on === 'profit') X.narrator.relay(); }
     if (X.on && !X.orrEnBound) { X.orrEnBound = true;
-      X.on('view', function (v) { if (v !== 'profit' && X.en4) X.en4.landOff(); if (v !== 'profit' && S0.on && X.orrEnLive) X.orrEnLive.end('skip'); if (v !== 'profit' && X.narrator && X.narrator.on === 'profit') X.narrator.close('close'); }); }
-    X.orrEnLive = { end: end, start: start, place: place, land: function () { return X.en4 && X.en4.land(landOpts()); }, pick: function () { return X.en4 && X.en4.pick(landOpts()); }, stage: function () { return stage; }, depth: function () { return S0.depth; }, clockTo: function (t) { var yr = C.counters && C.counters.querySelector('.orr-yr'); if (!yr || !X.flip) return; yr._hold = t; X.flip(yr, String(Math.round(st.yf))); }, beat: function (i, dir) { S0.k = i; S0.fired = []; apply(dir <= 0); }, cue: function (all) { S0.fired = all; apply(false); } };
+      X.on('view', function (v) { if (v === 'profit') return; var lu = document.getElementById('en4-land'), up = !!lu && !lu.hidden, was = S0.on ? { k: S0.k, d: S0.depth } : null;
+        if (X.en4) X.en4.landOff(); if (S0.on && X.orrEnLive) X.orrEnLive.end('skip'); if (X.narrator && X.narrator.on === 'profit') X.narrator.close('close');
+        /* EN-5a: a reader who leaves mid-telling comes back into it where they were; one who leaves with the end card up gets it again */
+        if (was) { S0.back = was; S0.chose = null; S0.due = true; } else if (up && S0.chose === 'card') { S0.chose = null; S0.due = true; } }); }
+    X.orrEnLive = { end: end, start: start, first: first, place: place, land: function () { return X.en4 && X.en4.land(landOpts()); }, pick: function () { return X.en4 && X.en4.pick(landOpts()); }, stage: function () { return stage; }, depth: function () { return S0.depth; }, clockTo: function (t) { var yr = C.counters && C.counters.querySelector('.orr-yr'); if (!yr || !X.flip) return; yr._hold = t; X.flip(yr, String(Math.round(st.yf))); }, beat: function (i, dir) { S0.k = i; S0.fired = []; apply(dir <= 0); }, cue: function (all) { S0.fired = all; apply(false); } };
 
     /* ---------- the drawings ---------- */
     var NS = 'en-', gE = el('g', { class: 'orr-en', 'aria-hidden': 'true' }), gH = el('g', { class: 'orr-enh', 'aria-hidden': 'true' }), made = false, P = {}, TX = {}, H = {}, HP = [16, 200];
@@ -411,9 +440,7 @@
       return '';
     }
     function srcNode(h) { var d = h('div', 'orr-ensrc'); d.append(h('p', 'k', 'Sources of the introduction')); D.src.forEach(function (t) { d.append(h('p', 'd', t)); }); return d; }
-    if (S0.on) setTimeout(resume, 0);
-    /* EN-1b: a stage drawn again after the telling (the rows under the board come back at the hand-over, and the page draws the stage anew) gets the chip and Play's light the old one had */
-    else if (X.orrOpened && (S0.seen || seen()) && !off()) setTimeout(function () { if (!S0.on) { showChip(); if (S0.lit > performance.now()) lit(true); } }, 0);
+    /* EN-1b's re-arm of a stage drawn again (resume; the chip and Play's light) is opening()'s now: v2/orrery.js asks it on every drawing (EN-5a) */
     X.orrEnLive.sig = function () { var s = stateOf(S0.k, S0.fired); return S0.on ? s.scene + '|' + s.y + '|' + s.lay + '|' + s.cam + '|' + s.F.slice().sort().join(',') + '|' + (B[S0.k].est || B[S0.k].reel || '') : ''; }; X.orrEnLive.on = function () { return S0.on; };
     return { opening: opening, draw: draw, note: note, srcNode: srcNode, start: start, end: end, camPts: camPts, on: function () { return S0.on; }, get k() { return S0.k; }, beats: B,
       flagsOf: function (k, fired) { return stateOf(k, fired || []); }, sig: function () { var s = stateOf(S0.k, S0.fired); return s.scene + '|' + s.y + '|' + s.lay + '|' + s.cam + '|' + s.F.slice().sort().join(',') + '|' + (B[S0.k].est || B[S0.k].reel || ''); }   /* EN-4: a title card or the newsreel is the beat's picture */, chip: function () { return chip; } };

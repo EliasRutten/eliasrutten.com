@@ -777,7 +777,7 @@
     /* ---------- EN-1: the introduction is the tab's entrance (v2/orderin.js). The orrery asks for it on its first drawing at 1995 ---------- */
     function endIntro() { st.intro = false; wrap.classList.remove('intro'); }
     function skipIntro() { if (EN && EN.on()) EN.end('skip'); }
-    function opening() { return !full && EN ? EN.opening() : false; }
+    function opening(asked) { return !full && EN ? EN.opening(asked) : false; }
     /* what the entrance asks of the stage: set the flags in force (and the ring lit, the layer), and hand the stage back */
     function enSet(F, hk, lay) { st.bt = { ch: -1, b: 0, t: 0 }; st.fl = F; FLAGS.forEach(f => wrap.classList.toggle('b-' + f, F.has(f))); if (hk !== st.hk) { st.hk = hk; C.hl(hk, hk >= 0); } st.layer = lay; st.pin = false; st.say = null; capKey = ''; btKey = ''; st.ob = null; st.nk = ''; }
     function enDone(how) { st.intro = false; wrap.classList.remove('intro'); st.reach = true; st.bt = null; st.resumeFirst = true; C.hl(-1, false); st.hk = -1; st.cam = 'all';

@@ -581,9 +581,9 @@
       if (fsb) fsb.addEventListener('click', () => openFull(mode, fsb, api));
       if (full) { keyShow(X.orrKey === undefined ? compact : X.orrKey);   /* a phone's first full screen opens the key once; after that it stays as the visitor left it */ if (!stg) { if (!hyp) ringKey(keyP, true, hl, mode === 'rings'); marksKey(keyP, mode === 'rings' ? 'rng' : mode === 'story' ? 'orr' : mode, 0, compact); } }
       /* the opening (spec §7): once per visit; Skip or Esc */
-      function opening() {
-        if (SG) return SG.opening();   /* OR9: the stage's introduction (stage8.js) replaces the rings' opening, and waits for the tab's entry screen */
-        if (mode !== 'story' || X.orrOpened || full) return false; X.orrOpened = true;
+      function opening(asked) {
+        if (SG) return SG.opening(asked);   /* OR9: the stage's introduction (stage8.js) replaces the rings' opening, and waits for the tab's entry screen */
+        if (mode !== 'story' || X.orrOpened || full || asked) return false; X.orrOpened = true;
         if (reduce()) { wrap.classList.add('fadein'); setTimeout(() => wrap.classList.remove('fadein'), 400); return false; }
         const caps = ['the core', 'tools, chips and finance', 'the assembly line', 'energy and minerals', 'role not collected'], cap = h('div', 'orr-cap'); cap.setAttribute('aria-hidden', 'true'); stage.append(cap);
         const skipb = h('button', 'orr-skip', 'Skip the opening'); skipb.type = 'button'; stage.append(skipb); wrap.classList.add('opening'); st.opening = true; const T = [];
@@ -710,7 +710,7 @@
       draw() {
         if (!need()) return; const o = mount('story'); K.reading('', '');
         if (OZ.y >= 2025) o.deep.classList.add('next');
-        const first = !X.orrOpened && OZ.y === 1995; if (first) o.opening();
+        o.opening(!X.orrOpened && (OZ.y !== 1995 || !!OZ.step));   /* EN-5a: every drawing asks the order's one gate (v2/orderin.js opening); an address that names a year or a step is the reader's choice */
         o.render(OZ.y); R.title.textContent = V.orr.title();
         R.lg.textContent = ''; o.refreshKey();   /* OR8: the key is on the picture (the stage fills it), at every size */
         const oo = o.render; o.render = v => { oo(v); R.title.textContent = V.orr.title(); };

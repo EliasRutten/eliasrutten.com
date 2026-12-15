@@ -99,7 +99,7 @@ ART_BTN = ('<style>#isx-art-replay{position:fixed;left:10px;bottom:10px;z-index:
            '.wl-stage:not(.wl-in) #isx-art-replay{display:none}</style>'
            '<button id="isx-art-replay" type="button" aria-label="Show the first visit again: clear the saved tour and reload">\u21BB Show the first visit again</button>'
            '<script>document.getElementById("isx-art-replay").addEventListener("click",function(){'
-           'try{["isx-intro","isx-tour","isx-enter-profit","isx-nl-map"].forEach(function(k){localStorage.removeItem(k)})}catch(e){}'
+           'try{["isx-intro","isx-tour","isx-enter-profit","isx-enter-profit-done","isx-nl-map"].forEach(function(k){localStorage.removeItem(k)})}catch(e){}'
            'try{location.reload()}catch(e){location.href=location.href}});</script>\n')
 i = s.rfind('</html>'); assert i > 0, 'page end not found'
 s = s[:i] + ART_BTN + s[i:]
