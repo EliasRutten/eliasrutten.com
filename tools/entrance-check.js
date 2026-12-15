@@ -29,7 +29,10 @@ const QUIET = { 'isx-simtour': 'off', 'isx-insights': 'off', 'isx-tips-globe': '
     await c.route(/umami/, r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'window.umami={track:function(){}};' }));
     await c.addInitScript(s => { try { if (sessionStorage.getItem('en-set')) return; sessionStorage.setItem('en-set', '1'); for (const k in s) localStorage.setItem(k, s[k]); } catch (e) {} }, Object.assign({}, QUIET, ls));
     const p = await c.newPage(); p.on('pageerror', e => errors.push(String(e.message).slice(0, 160) + ' @ ' + String(e.stack || '').split('\n').slice(1, 3).join(' < ').replace(/http:\/\/[^/]+\/imperial-stack\//g, '').slice(0, 220)));
-    await p.goto(base + '?map' + hash); await p.waitForFunction(() => window.ISX && ISX.booted, null, { timeout: 90000 }); return { c, p }; };
+    await p.goto(base + '?map' + hash); await p.waitForFunction(() => window.ISX && ISX.booted, null, { timeout: 90000 });
+    /* EN-5b: the order opens on its entry screen every time; the walks below choose the short version, as a reader would (o.keep: leave it up) */
+    if (!o.keep && /^#profit$/.test(hash)) { await p.waitForFunction(() => !!document.querySelector('#en4-land.intro') || (ISX.narrator && ISX.narrator.on === 'profit'), null, { timeout: 40000 }).catch(() => {}); await p.evaluate(() => { const b = document.querySelector('#en4-land.intro [data-depth="pattern"]'); if (b) b.click(); }); }
+    return { c, p }; };
   const W8 = p => p.evaluate(() => ISX.narrator.where());
   const boxOn = (p, id, mode) => p.waitForFunction(([id, mode]) => { const w = window.ISX && ISX.narrator && ISX.narrator.where(); return w && w.id === id && w.mode === mode && w.text; }, [id, mode], { timeout: 40000 }).then(() => true, () => false);
   /* walk an introduction to its last page: each page made whole, measured, the picture's signature taken at each beat's end */
@@ -73,7 +76,7 @@ const QUIET = { 'isx-simtour': 'off', 'isx-insights': 'off', 'isx-tips-globe': '
   for (const [W, H] of sizes) { const ph = W < 641, tag = W + '×' + H;
     if (only !== 'circuit') { console.log('2 · the order, ' + tag);
       { const { c, p } = await page('#profit', W, H); const on = await boxOn(p, 'profit', 'intro');
-        ok(tag + ' a first visit: no entry screen; the introduction plays on the stage', on && await p.evaluate(() => !document.getElementById('isx-enter') && !!document.querySelector('.orr.stg.en') && !document.querySelector('.orr-skip')));
+        ok(tag + ' a first visit, the short version chosen on the entry screen: the introduction plays on the stage', on && await p.evaluate(() => !document.getElementById('isx-enter') && !!document.querySelector('.orr.stg.en') && !document.querySelector('.orr-skip')));
         if (on) { const sig = () => ISX.orrEnLive.sig(); const N = await p.evaluate(() => ISX.LINES.profit.beatsOf('pattern').length), R = await walk(p, sig), S = R.sigs, same = S.map((x, i) => i && x === S[i - 1] ? i : 0).filter(Boolean);
           ok(tag + ' every beat changes the picture', R.sigs.length === N && !same.length, { n: R.sigs.length, same });
           if (!ph) ok(tag + ' the lens: every page’s words, the name rail and the key stand inside the rim (8px or more)', R.rim >= 8 && R.rim < 1e9, [R.rim, R.rimAt]);
@@ -115,18 +118,44 @@ const QUIET = { 'isx-simtour': 'off', 'isx-insights': 'off', 'isx-tips-globe': '
         if (open) { await p.locator('.pp-i[data-for="isx-v-map"]').tap({ timeout: 6000 }).catch(() => {}); await sleep(1800); ok(tag + ' leaving for another tab ends the telling', await p.evaluate(() => ISX.view === 'map' && !ISX.narrator.on && !document.querySelector('.orr.stg.en'))); }
         await c.close(); }
       /* EN-5a (Elias, 15 Dec: “the bug where it shows the old order is here again. Fix it once and for all”): a returning reader gets the end card over the end state, then the working view on their word */
-      { const { c, p } = await page('#profit', W, H, { 'isx-enter-profit': '1' }); await sleep(3500);
+      { const { c, p } = await page('#profit', W, H, { 'isx-enter-profit': '1' }, { keep: true }); await sleep(3500);
+        ok(tag + ' EN-5b · a returning reader: the entry screen too (no telling, no working view first); the gate says so', await p.evaluate(() => !ISX.narrator.on && !!document.querySelector('#en4-land.intro:not([hidden])') && ISX.orderWhy === 'intro'), await p.evaluate(() => ISX.orderWhy));
+        await p.evaluate(() => document.querySelector('#en4-land.intro [data-to="today"]').click()); await sleep(900);
+        ok(tag + ' EN-5b · “Explore on my own”: today’s order, the working view in 2026, the chip', await p.evaluate(() => !document.getElementById('en4-land') && !ISX.narrator.on && !document.querySelector('.orr.stg.en') && /2026/.test(document.querySelector('.orr-yr').textContent) && !!document.querySelector('#isx-nrbchip-profit:not([hidden])')));
+        await c.close(); }
+      if (false) { const { c, p } = await page('#profit', W, H, { 'isx-enter-profit': '1' }); await sleep(3500);
         ok(tag + ' a returning reader: the end card over 2026 (no telling, no working view first), the chip; the gate says so', await p.evaluate(() => !ISX.narrator.on && !!document.querySelector('#en4-land:not([hidden])') && !document.querySelector('.orr.stg.en') && /2026/.test(document.querySelector('.orr-yr').textContent) && !/told just now/.test(document.getElementById('en4-land').textContent) && /^end card/.test(ISX.orderWhy || '')), await p.evaluate(() => ISX.orderWhy));
         await p.evaluate(() => document.querySelector('#en4-land [data-to="work"]').click()); await sleep(600);
         ok(tag + ' “Go to the working view”: the working view, the chip', await p.evaluate(() => !document.getElementById('en4-land') && !document.querySelector('.orr.stg.en') && !!document.querySelector('.orr-nar .bt.all') && !!document.querySelector('#isx-nrbchip-profit:not([hidden])')));
         await p.evaluate(() => document.querySelector('.orr-play').click()); await sleep(2500);
         ok(tag + ' Play runs the film (no prologue)', await p.evaluate(() => /Pause/.test(document.querySelector('.orr-play').textContent) && !document.querySelector('.orr-skip'))); await c.close(); }
-      { const { c, p } = await page('#profit', W, H, { 'isx-intro': 'off' }); await sleep(3500);
-        ok(tag + ' ‘off’ (the Circuit’s “no introductions”): no telling, the end card, never the working view first', await p.evaluate(() => !ISX.narrator.on && !document.querySelector('.orr.stg.en') && !!document.querySelector('#en4-land:not([hidden])')), await p.evaluate(() => ISX.orderWhy)); await c.close(); }
+      { const { c, p } = await page('#profit', W, H, { 'isx-intro': 'off' }, { keep: true }); await sleep(3500);
+        ok(tag + ' ‘off’ (the Circuit’s “no introductions”): no telling, the entry screen, never the working view first', await p.evaluate(() => !ISX.narrator.on && !!document.querySelector('#en4-land.intro:not([hidden])')), await p.evaluate(() => ISX.orderWhy)); await c.close(); }
+      /* EN-5b · the entry screen, Play for me, the archive's pieces and the marker */
+      { const { c, p } = await page('#profit', W, H, {}, { keep: true }); await p.waitForSelector('#en4-land.intro', { timeout: 40000 }).catch(() => {}); await sleep(800);
+        const E = await p.evaluate(() => { const l = document.querySelector('#en4-land.intro'); if (!l) return null; const bs = [...l.querySelectorAll('.three .b')], r = bs.map(b => b.closest('.c3').getBoundingClientRect());
+          return { three: bs.map(b => b.dataset.depth || b.dataset.to).join(), equal: r.length === 3 && (innerWidth < 641 ? r.every(x => Math.abs(x.width - r[0].width) < 2) : r.every(x => Math.abs(x.width - r[0].width) < 2 && Math.abs(x.height - r[0].height) < 2)), op: getComputedStyle(l).opacity, bg: getComputedStyle(l).backgroundImage !== 'none', focus: document.activeElement === l.querySelector('.h'), por: !!l.querySelector('.por'), sw: l.querySelector('.ap').getAttribute('aria-checked'), fits: innerWidth < 641 || l.scrollHeight <= l.clientHeight + 1 }; });
+        ok(tag + ' EN-5b · the entry screen: portrait, three equal choices (long, short, today), Play for me off, focus on its heading, opaque' + (ph ? '' : ', one screen without a scroll'), !!E && E.three === 'longue,pattern,today' && E.equal && E.op === '1' && E.bg && E.focus && E.por && E.sw === 'false' && E.fits, E);
+        await p.evaluate(() => document.querySelector('#en4-land.intro .ap').click()); await p.evaluate(() => document.querySelector('#en4-land.intro [data-depth="pattern"]').click());
+        const on = await boxOn(p, 'profit', 'intro'); const t0 = await p.evaluate(() => { const w = ISX.narrator.where(); return w.beat + '/' + w.page; }); await sleep(9000);
+        const A = await p.evaluate(() => { const w = ISX.narrator.where(), b = document.querySelector('#isx-nrb .nrb-auto'); return { at: w.beat + '/' + w.page, pressed: b && b.getAttribute('aria-pressed'), shown: !!b && b.getClientRects().length > 0, on: ISX.narrator.auto() }; });
+        ok(tag + ' EN-5b · Play for me, chosen on the entry screen: the pages turn by themselves (no press in 9 s); the switch in the box says so', on && A.at !== t0 && A.pressed === 'true' && A.shown && A.on, [t0, A]);
+        await p.keyboard.press(' '); await sleep(200); const a1 = await p.evaluate(() => { const w = ISX.narrator.where(); return [ISX.narrator.auto(), w.beat + '/' + w.page]; }); await sleep(6000); const a2 = await p.evaluate(() => { const w = ISX.narrator.where(); return w.beat + '/' + w.page; });
+        ok(tag + ' EN-5b · Space pauses it: no page turns while it is off', a1[0] === false && a1[1] === a2, [a1, a2]);
+        /* the archive: late, page 2 (two pieces, the marker), then a piece opened larger */
+        await p.evaluate(() => { const B = ISX.LINES.profit.beatsOf('pattern'); ISX.narrator.go(B.findIndex(b => b.id === 'late')); }); await sleep(400); await p.evaluate(() => { if (window.LINE) LINE.finish(); ISX.narrator.next(); }); await sleep(300); await p.evaluate(() => { if (window.LINE) LINE.finish(); }); await sleep(2400);
+        const P = await p.evaluate(() => { const its = [...document.querySelectorAll('.en4-plate.on .it')], last = its[its.length - 1], nb = document.getElementById('isx-nrb').getBoundingClientRect(), pr = last ? last.getBoundingClientRect() : null;
+          return { n: its.length, kd: last && last.querySelector('.kd').textContent, why: last && !!last.querySelector('.why').textContent, btn: last && last.querySelector('.pl').tagName, leads: document.querySelectorAll('.en4-ld path.l').length, marks: document.querySelectorAll('#isx-nrb .nrb-mk').length, clear: !!pr && pr.bottom <= nb.top + 2 }; });
+        ok(tag + ' EN-5b · the archive: two pieces at “fenced it in” and “imperial preference”, each says what it is and when, with a leader to Britain; the words get the marker; clear of the box', P.n === 2 && /Tobacco tin/.test(P.kd || '') && P.why && P.btn === 'BUTTON' && P.leads >= 1 && P.marks >= 2 && P.clear, P);
+        await p.evaluate(() => document.querySelector('.en4-plate.on .it:last-child .pl').click()); await sleep(500);
+        const G = await p.evaluate(() => { const d = document.getElementById('en5-ins'); return d ? { modal: d.getAttribute('aria-modal'), h: d.querySelector('h2').textContent, src: /Abdulla/.test(d.querySelector('.src').textContent), focus: document.activeElement === d.querySelector('.x') } : null; });
+        await p.keyboard.press('Escape'); await sleep(300);
+        ok(tag + ' EN-5b · a click opens the piece larger with its full credit (a dialog, focus on Close); Escape closes it', !!G && G.modal === 'true' && G.src && G.focus && await p.evaluate(() => !document.getElementById('en5-ins')), G);
+        await c.close(); }
       /* EN-5a · the matrix: every way of opening the order that a reader can meet; the first drawing must be the telling or the end card */
       { const PROBE = () => { window.__en5 = { seq: [] }; let last = ''; const hid = { v: !!window.__en5h0 }; window.__en5hid = hid;
           try { Object.defineProperty(document, 'hidden', { configurable: true, get: () => hid.v }); Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => hid.v ? 'hidden' : 'visible' }); } catch (e) {}
-          setInterval(() => { const X = window.ISX; let s = 'none'; if (X) { const l = document.getElementById('en4-land'), o = document.querySelector('.orr.stg'); s = X.narrator && X.narrator.on === 'profit' ? 'tell' : l && !l.hidden ? 'card' : !o || X.view !== 'profit' ? 'none' : o.classList.contains('en') || o.classList.contains('intro') ? 'wait' : 'work'; }
+          setInterval(() => { const X = window.ISX; let s = 'none'; if (X) { const l = document.getElementById('en4-land'), o = document.querySelector('.orr.stg'); s = X.narrator && X.narrator.on === 'profit' ? 'tell' : l && !l.hidden ? (l.classList.contains('intro') ? 'intro' : 'card') : !o || X.view !== 'profit' ? 'none' : o.classList.contains('en') || o.classList.contains('intro') ? 'wait' : 'work'; }
             if (s !== last) { last = s; window.__en5.seq.push(s); } }, 50); };
         const show = p => p.evaluate(() => { window.__en5hid.v = false; document.dispatchEvent(new Event('visibilitychange')); });
         const CELLS = [['cold', '#profit', {}], ['a redraw in the wait (width −16 px at 150 ms)', '#profit', {}, async (p) => { await p.waitForSelector('.orr-stage'); await sleep(150); await p.setViewportSize({ width: W - 16, height: H }); }],
@@ -136,7 +165,7 @@ const QUIET = { 'isx-simtour': 'off', 'isx-insights': 'off', 'isx-tips-globe': '
           ['the Circuit’s “no introductions”', '#profit', { 'isx-intro': 'off' }], ['the old entry screen’s off', '#profit', { 'isx-enter': 'off' }],
           ['the Circuit first, then the tab', '#map', {}, async (p) => { await sleep(2000); await p.evaluate(() => { location.hash = '#profit'; }); }],
           ['reload mid-telling', '#profit', {}, async (p) => { await sleep(3500); await p.reload(); await p.waitForFunction(() => window.ISX && ISX.booted, null, { timeout: 90000 }); }],
-          ['away mid-telling and back', '#profit', {}, async (p) => { await sleep(3500); await p.evaluate(() => { location.hash = '#map'; }); await sleep(1500); await p.evaluate(() => { location.hash = '#profit'; }); }, false, 'tell'],
+          ['away mid-telling and back', '#profit', {}, async (p) => { await sleep(3000); await p.evaluate(() => { const b = document.querySelector('#en4-land.intro [data-depth="pattern"]'); if (b) b.click(); }); await sleep(2500); await p.evaluate(() => { location.hash = '#map'; }); await sleep(1500); await p.evaluate(() => { location.hash = '#profit'; }); }, false, 'tell'],
           ['an address that names a year (the reader’s choice)', '#profit/order/2010', {}, null, false, 'work']];
         const tried = [];
         for (const [name, hash, ls, act, hid, want] of CELLS) { const c = await b.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: W < 641 ? 2 : 1, isMobile: W < 641, hasTouch: W < 641 });
@@ -144,8 +173,8 @@ const QUIET = { 'isx-simtour': 'off', 'isx-insights': 'off', 'isx-tips-globe': '
           await c.addInitScript(([s, h]) => { try { if (sessionStorage.getItem('en-set')) return; sessionStorage.setItem('en-set', '1'); for (const k in s) localStorage.setItem(k, s[k]); if (h) window.__en5h0 = true; } catch (e) {} }, [Object.assign({}, QUIET, ls), !!hid]); await c.addInitScript(PROBE);
           const p = await c.newPage(); await p.goto(base + '?map' + hash); await p.waitForFunction(() => window.ISX && ISX.booted, null, { timeout: 90000 }); if (act) await act(p); await sleep(4500);
           const r = await p.evaluate(() => ({ seq: window.__en5.seq.filter(s => s !== 'none' && s !== 'wait'), why: ISX.orderWhy }));
-          const firstD = r.seq[0] || 'none', good = want === 'work' ? firstD === 'work' : want === 'tell' ? r.seq.every(s => s === 'tell') : firstD === 'tell' || firstD === 'card';
-          tried.push(name + ': ' + r.seq.join('→')); ok(tag + ' EN-5a matrix · ' + name + ': first drawing ' + firstD + (want === 'work' ? ' (chosen by the address)' : ''), good, r); await c.close(); }
+          const firstD = r.seq[0] || 'none', good = want === 'work' ? firstD === 'work' : want === 'tell' ? firstD === 'intro' && r.seq.slice(1).every(s => s === 'tell') : firstD === 'intro';   /* EN-5b: the entry screen is every first drawing; back from another tab mid-telling, the telling again */
+          tried.push(name + ': ' + r.seq.join('→')); ok(tag + ' EN-5b matrix · ' + name + ': first drawing ' + firstD + (want === 'work' ? ' (chosen by the address)' : ''), good, r); await c.close(); }
         console.log('  cells tried (' + tag + '): ' + tried.join(' · ')); } } }
   ok('no page errors', !errors.length, errors.slice(0, 4));
   console.log(`\n${pass} passed, ${fail} failed`); await b.close(); if (srv) srv.close(); process.exit(fail ? 1 : 0);

@@ -142,5 +142,5 @@
     longue: { name: 'The longue durée', line: 'From Genoa to Britain’s empire to today’s interregnum, with the inventions, ideas and institutions behind every turn.', wip: 'Draft: the added sentences still wait for Elias’s check against his text.' }
   };
   D.beatsOf = function (depth) { return D.intro.filter(function (b) { return depth === 'longue' || !b.deep; }); };
-  D.minutes = function (depth) { var w = 0, n = 0; D.beatsOf(depth).forEach(function (b) { n++; b.pages.forEach(function (p) { w += p.s.split(/\s+/).length; }); }); return { scenes: n, min: Math.round(w / 140 + n * .04) }; };
+  D.minutes = function (depth) { var w = 0, n = 0; D.beatsOf(depth).forEach(function (b) { n++; b.pages.forEach(function (p) { w += p.s.split(/\s+/).length; }); }); return { scenes: n, min: Math.round(w / 230 + n * .06) }; };   /* EN-5b: measured, not guessed: a reader at 230 words a minute, a few seconds a scene for the picture (prototypes/en-5/PACE.md) */
 })();

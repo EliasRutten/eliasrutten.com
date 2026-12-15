@@ -76,11 +76,22 @@
 
   /* ---------- the layer on the stage ---------- */
   var L = null, stageEl = null, cur = null, lastEra = '', R = null, plateK = '', reelT = [];
+  /* EN-5b (Elias, 15 Dec: “the newspapers now look decorative and arrive without context, while they are also functional and deserve more than
+     just being thrown at you”): each piece says what it is, its date and source, and why it is on screen now; a thin leader runs from it to
+     what it is about on the picture; the words of the line that name it get a marker; a click opens it larger with its full credit; it holds
+     long enough to be read (Play for me waits for it). [kind · date, the reason it is on screen (drafts), what it points at: gb Britain, us the United States] */
+  var CX = {
+    door: ['Poster', 'Britain, early 1900s', 'Britain’s protectionists drew the free trade that let its rivals catch up: foreign goods come in free, the British workman goes cold.', 'gb'],
+    empire: ['Poster', '1927', 'The fence, advertised: the state asked Britons to buy from inside the empire.', 'gb'],
+    abdulla: ['Tobacco tin', 'London, between the wars', 'Imperial preference was a policy popular enough to sell under its own name.', 'gb'],
+    fuku: ['Book', '1992', 'The book that gave the 1990s its name for the American moment: history, it said, had reached its end point.', 'us'],
+    nixon: ['Front page', '16 August 1971', 'The day the dollar’s link to gold was cut. The dollar stayed at the centre, now without the constraint.', 'us']
+  };
   function layer(stage) {
     if (L && L.parentNode === stage) return L;
     if (L && L.parentNode) L.parentNode.removeChild(L);
-    L = document.createElement('div'); L.className = 'en4-layer'; L.setAttribute('aria-hidden', 'true');
-    L.innerHTML = '<div class="en4-fx"><i class="g"></i><i class="f"></i><i class="s"></i></div><div class="en4-tri"></div><div class="en4-plate"><figure><img alt="" decoding="async"><figcaption><b></b><span></span></figcaption></figure></div><div class="en4-reel"></div><div class="en4-card"></div>';
+    L = document.createElement('div'); L.className = 'en4-layer';   /* EN-5b: the archive's pieces can be opened, so only the decorative parts are hidden from assistive technology */
+    L.innerHTML = '<div class="en4-fx" aria-hidden="true"><i class="g"></i><i class="f"></i><i class="s"></i></div><div class="en4-tri" aria-hidden="true"></div><svg class="en4-ld" aria-hidden="true" focusable="false"></svg><div class="en4-plate"></div><div class="en4-reel" aria-hidden="true"></div><div class="en4-card" aria-hidden="true"></div>';
     stage.appendChild(L); stageEl = stage; plateK = ''; return L;
   }
   var q = function (s) { return L && L.querySelector(s); };
@@ -92,14 +103,55 @@
     var x = yb ? yb.left - sr.left : (ctx.hp ? ctx.hp[0] : 24), y = fb ? fb.bottom - sr.top + 16 : yb ? yb.bottom - sr.top + 26 : 140;
     t.style.left = Math.max(28, Math.round(x)) + 'px'; t.style.top = Math.round(y) + 'px';
   }
-  function showPlate(k) {
-    var p = q('.en4-plate'); if (!p) return; if (k === plateK) return; plateK = k;
-    if (!k) { p.classList.remove('on'); return; }
-    var a = A[k], im = p.querySelector('img'); p.dataset.kind = a[3]; im.width = a[1]; im.height = a[2]; im.src = url(a[0]);
-    p.querySelector('b').textContent = a[4]; p.querySelector('span').textContent = a[5];
-    p.style.setProperty('--ar', (a[1] / a[2]).toFixed(3));
-    p.classList.remove('on'); void p.offsetWidth; p.classList.add('on');
+  var plateAt = 0, ldT = 0;
+  function itemH(k) { var a = A[k], c = CX[k] || ['', '', '', ''];
+    return '<div class="it" data-k="' + k + '" data-kind="' + a[3] + '" style="--ar:' + (a[1] / a[2]).toFixed(3) + '"><button type="button" class="pl" aria-label="' + esc('Open larger: ' + a[4] + ' (' + c[0].toLowerCase() + ', ' + c[1] + ')') + '"><figure><span class="ph"><img alt="" decoding="async" width="' + a[1] + '" height="' + a[2] + '" src="' + url(a[0]) + '"></span>'
+      + '<figcaption><span class="kd">' + esc(c[0] + ' · ' + c[1]) + '</span><b>' + esc(a[4]) + '</b><span class="why">' + esc(c[2]) + '</span></figcaption></figure></button></div>'; }
+  function showPlate(ks) {
+    var p = q('.en4-plate'); if (!p) return; var k = (ks || []).join(','); if (k === plateK) { fitPlate(); return; } var was = plateK ? plateK.split(',') : []; plateK = k;
+    if (!k) { p.classList.remove('on'); clearInterval(ldT); ldT = 0; leader(); return; }
+    var keep = was.length && ks.slice(0, was.length).join(',') === was.join(',');   /* a second piece joins the first: the first stays where it is */
+    if (keep) { ks.slice(was.length).forEach(function (x) { p.insertAdjacentHTML('beforeend', itemH(x)); var it = p.lastElementChild; it.classList.add('new'); void it.offsetWidth; it.classList.remove('new'); }); }
+    else { p.innerHTML = ks.map(itemH).join(''); p.classList.remove('on'); void p.offsetWidth; p.classList.add('on'); }
+    p.dataset.n = ks.length; plateAt = performance.now();
+    p.querySelectorAll('.pl').forEach(function (b) { if (b.__on) return; b.__on = 1; b.addEventListener('click', function () { big(b.parentNode.dataset.k, b); }); });
+    fitPlate(); clearInterval(ldT); var n = 0; ldT = setInterval(function () { if (!plateK || ++n > 40) { clearInterval(ldT); ldT = 0; } fitPlate(); }, 120);   /* the camera may still travel: the leader follows it for a few seconds */
   }
+  /* the pieces stand at the stage's right, clear of the box under them; the leader runs from each to its place on the picture */
+  function fitPlate() {
+    var p = q('.en4-plate'); if (!p || !stageEl || !plateK) { leader(); return; }
+    var sr = stageEl.getBoundingClientRect(), nb = document.getElementById('isx-nrb'), nr = nb && !nb.hidden && nb.getClientRects().length ? nb.getBoundingClientRect() : null;
+    var top = PH() ? 64 : Math.round(sr.height * .07), room = (nr && nr.top > sr.top + 120 ? nr.top - sr.top : sr.height) - top - 14;
+    p.style.top = top + 'px'; p.style.maxHeight = Math.max(120, room) + 'px'; p.style.setProperty('--room', Math.max(120, room) + 'px');
+    leader();
+  }
+  function target(where) {
+    var s = stageEl; if (!s) return null; var e = where === 'gb' ? s.querySelector('.orr-en .en-gb.en-core') : s.querySelector('.orr-sun.u');
+    if (!e || !e.getClientRects().length) return null; var r = e.getBoundingClientRect(), sr = s.getBoundingClientRect();
+    if (r.width > 80) { var best = null; e.querySelectorAll('circle').forEach(function (c) { var q = c.getBoundingClientRect(); if (q.width > 4 && q.width < 80 && getComputedStyle(c).opacity !== '0' && (!best || q.width < best.width)) best = q; }); if (best) r = best; else r = { left: r.left + r.width / 2 - 14, top: r.top + r.height / 2 - 14, width: 28, height: 28 }; }   /* a sun's glow is wide: aim at its core */
+    return { x: r.left + r.width / 2 - sr.left, y: r.top + r.height / 2 - sr.top, r: Math.max(6, Math.min(26, r.width / 2 + 4)) };
+  }
+  function leader() {
+    var g = q('.en4-ld'); if (!g) return; if (!plateK || !stageEl) { g.innerHTML = ''; return; }
+    var sr = stageEl.getBoundingClientRect(), h = '';
+    q('.en4-plate').querySelectorAll('.it').forEach(function (it, i) { var c = CX[it.dataset.k], t = c && target(c[3]); if (!t) return; var r = it.querySelector('.ph').getBoundingClientRect();
+      var x0 = r.left - sr.left - 2, y0 = r.top - sr.top + r.height * .5; if (t.x > x0 - 30) return;   /* the place sits under the piece: no line */
+      var a = Math.atan2(y0 - t.y, x0 - t.x), x1 = t.x + Math.cos(a) * t.r, y1 = t.y + Math.sin(a) * t.r, mx = (x0 + x1) / 2;
+      h += '<path class="l" d="M' + x0.toFixed(1) + ' ' + y0.toFixed(1) + 'C' + (mx).toFixed(1) + ' ' + y0.toFixed(1) + ' ' + (mx).toFixed(1) + ' ' + y1.toFixed(1) + ' ' + x1.toFixed(1) + ' ' + y1.toFixed(1) + '"/><circle class="r" cx="' + t.x.toFixed(1) + '" cy="' + t.y.toFixed(1) + '" r="' + t.r.toFixed(1) + '"/><circle class="d" cx="' + x0.toFixed(1) + '" cy="' + y0.toFixed(1) + '" r="2.2"/>'; });
+    g.setAttribute('viewBox', '0 0 ' + Math.round(sr.width) + ' ' + Math.round(sr.height)); if (g.__h !== h) { g.__h = h; g.innerHTML = h; }
+  }
+  window.addEventListener('resize', function () { if (plateK) setTimeout(fitPlate, 200); });
+  /* opened larger: the piece, its full credit, and why it is on screen; Escape, the button or a press beside it closes it */
+  var bigE = null, bigBack = null;
+  function big(k, from) {
+    var a = A[k], c = CX[k]; if (!a) return; bigOff(true); bigBack = from || null;
+    bigE = document.createElement('div'); bigE.id = 'en5-ins'; bigE.setAttribute('role', 'dialog'); bigE.setAttribute('aria-modal', 'true'); bigE.setAttribute('aria-labelledby', 'en5-ins-h'); bigE.dataset.era = X.root.dataset.era || '';
+    bigE.innerHTML = '<div class="bx"><figure><span class="ph"><img alt="' + esc(a[4]) + '" decoding="async" width="' + a[1] + '" height="' + a[2] + '" src="' + url(a[0]) + '"></span></figure><div class="tx"><p class="kd">' + esc(c[0] + ' · ' + c[1]) + '</p><h2 id="en5-ins-h">' + esc(a[4]) + '</h2><p class="why">' + esc(c[2]) + '</p><p class="src"><b>Source</b> ' + esc(a[5]) + '</p><button type="button" class="x">Close <span aria-hidden="true">· Esc</span></button></div></div>';
+    X.root.appendChild(bigE); var x = bigE.querySelector('.x'); x.addEventListener('click', function () { bigOff(); }); bigE.addEventListener('click', function (e) { if (e.target === bigE) bigOff(); });
+    requestAnimationFrame(function () { if (bigE) bigE.classList.add('in'); }); try { x.focus({ preventScroll: true }); } catch (e) { /* no focus */ }
+  }
+  function bigOff(quiet) { if (!bigE) return; if (bigE.parentNode) bigE.parentNode.removeChild(bigE); bigE = null; var b = bigBack; bigBack = null; if (!quiet && b && b.isConnected) { try { b.focus({ preventScroll: true }); } catch (e) { /* gone */ } } }
+  window.addEventListener('keydown', function (e) { if (!bigE) return; if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); bigOff(); return; } if (e.key === 'Tab') { e.preventDefault(); var x = bigE.querySelector('.x'); if (x) x.focus(); return; } if (/^(Arrow|Page|Home|End| |Enter)/.test(e.key) && !(e.target && e.target.closest && e.target.closest('#en5-ins button'))) e.stopPropagation(); }, true);
 
   /* ---------- the newsreel: the front pages spin in one after the other, the clock turning with them ---------- */
   var reelOn = false;
@@ -109,7 +161,7 @@
     r.classList.add('on'); var F = r.querySelectorAll('.pg'), n = F.length;
     var show = function (i) { F.forEach(function (f, j) { f.classList.toggle('now', j === i); f.classList.toggle('was', j < i); }); if (X.orrEnLive && X.orrEnLive.clockTo) X.orrEnLive.clockTo(P[i][3]); };
     if (whole || rm()) { F.forEach(function (f) { f.classList.add('flat'); }); show(n - 1); reelOn = false; return; }
-    reelOn = true; var step = 1250;
+    reelOn = true; var step = 950;   /* EN-5b (“super slow”): 1.25 s a front page became 0.95 s */
     for (var i = 0; i < n; i++) (function (i) { reelT.push(setTimeout(function () { show(i); if (i === n - 1) reelT.push(setTimeout(function () { reelOn = false; }, 700)); }, 250 + i * step)); })(i);
   }
   function reelEnd() { if (!reelOn) return false; reelT.forEach(clearTimeout); reelT = []; reelOn = false; var r = q('.en4-reel'); if (r) { r.querySelectorAll('.pg').forEach(function (f) { f.classList.add('flat'); }); var P = REEL.war, F = r.querySelectorAll('.pg'); F.forEach(function (f, j) { f.classList.toggle('now', j === F.length - 1); f.classList.toggle('was', j < F.length - 1); }); if (X.orrEnLive && X.orrEnLive.clockTo) X.orrEnLive.clockTo(P[P.length - 1][3]); } return true; }
@@ -134,7 +186,7 @@
     if (isReel) { if (!(was && was.id === b.id)) reel(b.reel, was && was.id && idx(was) > idx(b)); }
     else { var r = q('.en4-reel'); if (r && r.classList.contains('on')) { r.classList.remove('on'); reelT.forEach(clearTimeout); reelT = []; reelOn = false; } }
     /* the archive's insert: the last A: flag fired on this beat */
-    var k = ''; (F || []).forEach(function (f) { var m = /^A:(\w+)$/.exec(f); if (m && A[m[1]]) k = m[1]; }); showPlate(est || isReel ? '' : k);
+    var ks = []; (F || []).forEach(function (f) { var m = /^A:(\w+)$/.exec(f); if (m && A[m[1]] && ks.indexOf(m[1]) < 0) ks.push(m[1]); }); showPlate(est || isReel ? [] : ks.slice(-2));
     /* the film's motion */
     motion(era);
     lastEra = era;
@@ -195,7 +247,7 @@
     return true;
   }
   function hold() { if (R) { finishR(); return true; } return reelEnd(); }
-  function end() { finishR(); reelT.forEach(clearTimeout); reelT = []; reelOn = false; cur = null; X.root.classList.remove('en4-cardbeat', 'en4-run'); X.root.dataset.en4 = ''; if (L && L.parentNode) L.parentNode.removeChild(L); L = null; plateK = ''; }
+  function end() { bigOff(true); clearInterval(ldT); ldT = 0; plateK = ''; finishR(); reelT.forEach(clearTimeout); reelT = []; reelOn = false; cur = null; X.root.classList.remove('en4-cardbeat', 'en4-run'); X.root.dataset.en4 = ''; if (L && L.parentNode) L.parentNode.removeChild(L); L = null; plateK = ''; }
 
   /* ---------- the end card and the choice (Elias, 14 Dec, phase 4: the first screen “is odd”; what it said is wanted, “as an option at
      the END of the telling, not the start”). The order opens straight into the telling; when it has been told, the card says what this
@@ -205,10 +257,37 @@
   var land = null, landO = null, pick = null, pickO = null, back = null;
   var keep = function () { back = document.activeElement && document.activeElement !== document.body ? document.activeElement : null; };
   var give = function () { var b = back; back = null; if (b && b.isConnected && b.focus) { try { b.focus({ preventScroll: true }); } catch (e) { /* gone */ } } };
+  /* ---------- EN-5b · the entry screen (Elias, 15 Dec: “make sure the entry to the order is an introduction screen where you get to choose the
+     long version, the shorter one, or to just explore the current day constellation on their own”; it reverses 14 Dec's “no first screen”).
+     The end card's own parts (the portrait, the era strip, the cards), opened by the gate (v2/orderin.js opening) every time the order is
+     opened, as its first drawing: opaque from its first frame, so nothing of the stage shows before it. Three equal choices and Play for me. ---------- */
+  function introH(o) {
+    var D = o.D, M = { pattern: D.minutes('pattern'), longue: D.minutes('longue') }, AU = !!(X.narrator && X.narrator.auto && X.narrator.auto());
+    var strip = function (u) { return '<span class="strip" aria-hidden="true">' + u.map(function (x) { return '<i style="background-image:url(' + x + ')"></i>'; }).join('') + '</span>'; };
+    var card = function (k, h, m, d, b, attr, u) { return '<article class="c c3 ' + k + '">' + strip(u) + '<h3>' + esc(h) + '</h3><p class="m">' + esc(m) + '</p><p class="d">' + esc(d) + '</p><button type="button" class="b" ' + attr + '>' + esc(b) + ' <span aria-hidden="true">›</span></button></article>'; };
+    return '<div class="hero hero5"><div class="por" style="background-image:url(' + POR + ')" aria-hidden="true"></div><div class="tx"><p class="k">The order · told by Elias Rutten</p>'
+      + '<h2 class="h" id="en4-land-h" tabindex="-1">How world orders are built, and how they come undone</h2>'
+      + '<p class="lead">This is the story of the orders that run the world economy: how Britain’s was built and broken, how America’s took its place, and why we are now in an interregnum.</p>'
+      + '<p class="lead">It is told on one picture that moves through time, in my own words, with the documents of each era. Choose how you want to go through it.</p></div></div>'
+      + '<div class="three" role="group" aria-label="How to go through it">'
+      + card('longue', 'The long version', D.depths.longue.name + ' · about ' + M.longue.min + ' minutes', D.depths.longue.line, 'Tell the long version', 'data-depth="longue"', ERAS)
+      + card('pattern', 'The short version', D.depths.pattern.name + ' · about ' + M.pattern.min + ' minutes', D.depths.pattern.line, 'Tell the short version', 'data-depth="pattern"', [ERAS[0], ERAS[3]])
+      + card('today', 'Today’s order, on my own', 'Explore · the working view, 2026', 'The order as it stands in 2026: drag the years, open the powers, read the figures. The telling stays one press away.', 'Explore on my own', 'data-to="today"', [ERAS[3]])
+      + '</div><p class="auto5"><button type="button" class="ap" role="switch" aria-checked="' + AU + '"><i aria-hidden="true"></i><b>Play for me</b><span>The pages turn by themselves at a reading pace. Space pauses.</span></button></p>';
+  }
   function landOn(o) {
     if (!o || !o.D || !o.D.depths) return false;
     pickOff(true); landO = o; var D = o.D, told = o.told === 'longue' ? 'longue' : 'pattern', M = { pattern: D.minutes('pattern'), longue: D.minutes('longue') };
     if (!land) { land = document.createElement('section'); land.id = 'en4-land'; land.className = 'en4-land'; land.setAttribute('role', 'dialog'); land.setAttribute('aria-modal', 'true'); land.setAttribute('aria-labelledby', 'en4-land-h'); }
+    land.classList.toggle('intro', !!o.intro); land.classList.toggle('in', !!o.intro);   /* the entry screen is opaque and whole from its first frame */
+    if (o.intro) {
+      land.innerHTML = introH(o); keep(); X.root.appendChild(land); X.root.classList.add('en4-landing'); fitLand(o.stage);
+      land.querySelectorAll('[data-depth]').forEach(function (b) { b.addEventListener('click', function () { var g = landO && landO.go; landOff(); if (g) g(b.dataset.depth); }); });
+      land.querySelector('[data-to="today"]').addEventListener('click', function () { var f = landO && landO.today; landOff(); if (f) f(); });
+      var ap = land.querySelector('.ap'); ap.addEventListener('click', function () { var on = ap.getAttribute('aria-checked') !== 'true'; ap.setAttribute('aria-checked', String(on)); if (X.narrator && X.narrator.auto) X.narrator.auto(on); });
+      land.scrollTop = 0; land.hidden = false; var h0 = land.querySelector('.h'); try { h0.focus({ preventScroll: true }); } catch (e) { /* no focus */ }
+      return true;
+    }
     var strip = '<span class="strip" aria-hidden="true">' + ERAS.map(function (u) { return '<i style="background-image:url(' + u + ')"></i>'; }).join('') + '</span>';
     var cardH = function (k) { var d = D.depths[k], m = M[k], was = k === told, lab = was ? 'Tell it again' : k === 'longue' ? 'Tell the longer one' : 'Tell the shorter one';
       return '<article class="c ' + (was ? 'two' : 'one') + '">' + strip + '<h3>' + esc(d.name) + (d.wip ? ' <span class="wip" title="' + esc(d.wip) + '">WIP</span>' : '') + '</h3><p class="m">About ' + m.min + ' minutes · ' + m.scenes + ' scenes' + (was && !o.ret ? ' · told just now' : '') + '</p><p class="d">' + esc(d.line) + '</p>' + (d.wip ? '<p class="w">' + esc(d.wip) + '</p>' : '') + '<button type="button" class="b" data-depth="' + k + '">' + lab + ' <span aria-hidden="true">›</span></button></article>'; };
@@ -236,7 +315,7 @@
     var sc = document.getElementById('isx-scene-profit'), st = sc ? Math.max(0, Math.round(sc.getBoundingClientRect().top)) : 0;
     land.style.top = (st || Math.max(top, Math.round(hb))) + 'px'; }
   window.addEventListener('resize', function () { if (land && !land.hidden && landO) fitLand(landO.stage && landO.stage.isConnected ? landO.stage : document.querySelector('.orr-stage')); });
-  function landOff(quiet) { if (!land || !land.parentNode) return; land.classList.remove('in'); land.hidden = true; X.root.classList.remove('en4-landing'); land.parentNode.removeChild(land); if (!quiet) landO = null; }
+  function landOff(quiet) { if (!land || !land.parentNode) return; land.classList.remove('in', 'intro'); land.hidden = true; X.root.classList.remove('en4-landing'); land.parentNode.removeChild(land); if (!quiet) landO = null; }
   /* the choice: two buttons on the stage, nothing else */
   function pickOn(o) {
     if (!o || !o.D || !o.D.depths || !o.stage) return false;
@@ -255,10 +334,12 @@
   /* both are dialogs: Tab stays inside, Escape closes (the working view stands underneath) */
   window.addEventListener('keydown', function (e) {
     var box = pick || (land && !land.hidden && land.parentNode ? land : null); if (!box || e.metaKey || e.ctrlKey || e.altKey) return;
-    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); if (pick) pickOff(); else { landOff(); give(); } return; }
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); if (pick) pickOff(); else if (land.classList.contains('intro')) { var f = landO && landO.today; landOff(); if (f) f(); } else { landOff(); give(); } return; }
     if (e.key === 'Tab') { var F = [].slice.call(box.querySelectorAll('button')), i = F.indexOf(document.activeElement), n = F[(i + (e.shiftKey ? -1 : 1) + F.length) % F.length]; e.preventDefault(); if (n) n.focus(); return; }
     if (/^(Arrow|Page|Home|End| )/.test(e.key) && !(e.key === ' ' && document.activeElement && document.activeElement.tagName === 'BUTTON')) e.stopPropagation();   /* the stage's own keys rest while a dialog is open */
   }, true);
 
-  X.en4 = { land: function (o) { if (X.view && X.view !== 'profit') return false; return landOn(o); }, landOff: function (q) { landOff(q); pickOff(true); }, pick: function (o) { if (X.view && X.view !== 'profit') return false; return pickOn(o); }, beat: beat, rupture: rupture, hold: hold, end: end, A: A, REEL: REEL };
+  X.en4 = { intro: function (o) { if (X.view && X.view !== 'profit') return false; return landOn(Object.assign({}, o, { intro: true })); }, introUp: function () { return !!(land && land.parentNode && !land.hidden && land.classList.contains('intro')); },
+    busy: function () { return !!R || reelOn; }, extra: function () { var c = L && L.querySelector('.en4-card.on'); if (plateK && performance.now() - plateAt < 9000) return 1800; return c ? 700 : 0; }, mark: function (names) { return (names || []).some(function (n) { return /^A:/.test(n) && A[n.slice(2)]; }); }, big: big,
+    land: function (o) { if (X.view && X.view !== 'profit') return false; return landOn(o); }, landOff: function (q) { landOff(q); pickOff(true); }, pick: function (o) { if (X.view && X.view !== 'profit') return false; return pickOn(o); }, beat: beat, rupture: rupture, hold: hold, end: end, A: A, REEL: REEL };
 })();

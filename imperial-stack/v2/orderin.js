@@ -97,7 +97,7 @@
     /* EN-1d, 13 Dec (Elias: “be more ambitious and do it to the whole orrery view”): the era a beat tells, and the change from one era to the
        next as a cross-fade of the whole page (a view transition, .9 s; at once with reduced motion). The beat's own picture is already in
        place when the old page is taken, so only the look changes in the fade. */
-    var PACE = { type: [.8, .4], telex: [1.5, 4], term: [1.5, 0], now: [1, .12] };   /* letters a second (× 40) and the pause at a space (in letters): a typist, a teleprinter's bursts word by word, a terminal's stream, today */
+    var PACE = { type: [1.1, .3], telex: [1.5, 3], term: [1.5, 0], now: [1.1, .12] };   /* EN-5b (Elias, 15 Dec: “super slow”): the typist 0.8 → 1.1, today 1 → 1.1, the teleprinter's word-bursts 4 → 3 (measured: prototypes/en-5/PACE.md) */   /* letters a second (× 40) and the pause at a space (in letters): a typist, a teleprinter's bursts word by word, a terminal's stream, today */
     function eraOf(k) { if (B[k] && B[k].era) return B[k].era; return k < 4 ? 'type' : k < 6 ? 'telex' : k < 11 ? 'term' : 'now'; }   /* EN-4: every beat carries its era (v2/en4-lines.js) */
     function eraTo(ne) {
       var de = document.documentElement, was = X.root.dataset.era; if (was === ne) return;
@@ -152,7 +152,7 @@
       /* EN-1b (13 Dec): the box speaks to whichever stage is drawn NOW (X.orrEnLive), not to the one that opened it. The page draws the stage
          again when its room changes (a resize; the rows under the board stepping aside); the box then still held the old, detached stage:
          its place was measured on nothing (the lens left through the top of a laptop's window) and its cues changed a picture nobody saw. */
-      X.narrator.open({ id: 'profit', who: D.who, beats: B, at: S0.k, meta: meta, pace: function (k) { return PACE[eraOf(k)]; }, place: function (ph, mode) { return X.orrEnLive.place(ph, mode); }, time: TIME, free: !!(X.util && X.util.stGet && X.util.stGet(KEY + '-done')), noSkip: true, endLabel: D.end, hold: function () { return !!(X.en4 && X.en4.hold()); },
+      X.narrator.open({ id: 'profit', who: D.who, beats: B, at: S0.k, meta: meta, autoplay: true, mark: function (n) { return !!(X.en4 && X.en4.mark && X.en4.mark(n)); }, extra: function () { return X.en4 && X.en4.extra ? X.en4.extra() : 0; }, busy: function () { return !!(X.en4 && X.en4.busy && X.en4.busy()); }, pace: function (k) { return PACE[eraOf(k)]; }, place: function (ph, mode) { return X.orrEnLive.place(ph, mode); }, time: TIME, free: !!(X.util && X.util.stGet && X.util.stGet(KEY + '-done')), noSkip: true, endLabel: D.end, hold: function () { return !!(X.en4 && X.en4.hold()); },
         onBeat: function (i, dir) { X.orrEnLive.beat(i, dir); },
         onCue: function (i, names, pi, all) { X.orrEnLive.cue(all); },
         onEnd: function (how) { X.orrEnLive.end(how, true); } });
@@ -190,11 +190,17 @@
        names a year or a step (/order/2010): the reader chose the working view. In a visit, the reader's own choice stands afterwards. */
     function opening(asked) {
       if (S0.on) { resume(); return true; }
+      if (S0.chose === 'intro' && X.en4 && X.en4.introUp()) { st.intro = true; wrap.classList.add('intro', 'en'); wrap.dataset.scene = 'gb'; T.set(new Set(), -1, 'earn'); T.calm(); clock(0); X.en4.intro(landOpts()); return true; }
+      if (S0.chose === 'intro') S0.chose = null;   /* the entry screen went (the reader left the tab with it up): it comes again */
       if (S0.chose && !S0.due) { if (!/^working/.test(X.orderWhy || '')) why('working view because the reader chose it (' + S0.chose + ')'); showChip(); if (S0.lit > performance.now()) lit(true); return false; }
       if (asked && !X.orrOpened) { X.orrOpened = true; S0.chose = 'address'; why('working view because the address names a year or a step'); showChip(); return false; }
-      X.orrOpened = true; S0.due = true; S0.chose = null;
-      /* EN-4 phase 4 (Elias, 14 Dec): no first screen; the tab opens straight into the telling (the pattern). The landing's content is the end card (v2/en4.js) */
+      X.orrOpened = true; S0.chose = null;
       st.intro = true; wrap.classList.add('intro', 'en'); wrap.dataset.scene = 'gb'; T.set(new Set(), -1, 'earn'); T.calm(); clock(0);
+      /* EN-5b (Elias, 15 Dec): the order opens on an entry screen every time it is opened: the long version, the short one, or today's order on
+         one's own. It is drawn here, in the same frame as the stage's first drawing, and opaque, so no frame of the stage shows before it.
+         A reader who left mid-telling in this visit goes back into it (the wait below); the checks' switch still gives the working view. */
+      if (S0.back == null && !testOff() && X.en4 && X.en4.intro) { S0.due = false; if (X.en4.introUp()) { X.en4.intro(landOpts()); return true; } if (X.en4.intro(landOpts())) { S0.chose = 'intro'; S0.intro = true; why('intro'); return true; } }
+      S0.due = true;
       if (!X.orderWhy || !/^waiting/.test(X.orderWhy)) X.orderWhy = 'waiting';
       arm(reduce() ? 0 : 350);
       return true;
@@ -211,13 +217,14 @@
     function handOver() { st.intro = false; wrap.classList.remove('intro', 'en', 'en-yr'); delete wrap.dataset.scene; delete wrap.dataset.en; ENF.forEach(function (f) { wrap.classList.remove('b-' + f); }); X.root.classList.remove('orr-en-on'); delete X.root.dataset.era; clock(null); }
     function toCard(w) { handOver(); if (Math.abs(st.yf - 2026) > .01) C.stepTo(2026); T.endIntro('done'); showChip(); S0.chose = 'card';
       if (X.en4 && X.en4.land(Object.assign(landOpts(), { ret: true }))) why('end card (' + w + ')'); else why('working view because the end card could not open'); }
-    function landOpts() { return { go: function (depth) { start(0, depth); }, own: function () { var m = document.getElementById('isx-v-map'); if (m) m.click(); }, told: S0.depth || 'pattern', D: D, stage: X.orrEnLive && X.orrEnLive.stage ? X.orrEnLive.stage() : stage }; }
+    function today() { S0.chose = 'own'; S0.intro = false; handOver(); if (Math.abs(st.yf - 2026) > .01) C.stepTo(2026); T.endIntro('done'); showChip(); why('working view because the reader chose to explore today’s order'); }
+    function landOpts() { return { go: function (depth) { S0.intro = false; start(0, depth); }, today: today, own: function () { var m = document.getElementById('isx-v-map'); if (m) m.click(); }, told: S0.depth || 'pattern', D: D, stage: X.orrEnLive && X.orrEnLive.stage ? X.orrEnLive.stage() : stage }; }
     function resume() { if (!S0.on) return; st.intro = true; apply(true); T.calm(); if (X.narrator && X.narrator.on === 'profit') X.narrator.relay(); }
     if (X.on && !X.orrEnBound) { X.orrEnBound = true;
       X.on('view', function (v) { if (v === 'profit') return; var lu = document.getElementById('en4-land'), up = !!lu && !lu.hidden, was = S0.on ? { k: S0.k, d: S0.depth } : null;
         if (X.en4) X.en4.landOff(); if (S0.on && X.orrEnLive) X.orrEnLive.end('skip'); if (X.narrator && X.narrator.on === 'profit') X.narrator.close('close');
         /* EN-5a: a reader who leaves mid-telling comes back into it where they were; one who leaves with the end card up gets it again */
-        if (was) { S0.back = was; S0.chose = null; S0.due = true; } else if (up && S0.chose === 'card') { S0.chose = null; S0.due = true; } }); }
+        if (was) { S0.back = was; S0.chose = null; S0.due = true; } else if (up && S0.chose === 'card') { S0.chose = null; S0.due = true; } else if (S0.chose === 'intro') S0.chose = null; }); }
     X.orrEnLive = { end: end, start: start, first: first, place: place, land: function () { return X.en4 && X.en4.land(landOpts()); }, pick: function () { return X.en4 && X.en4.pick(landOpts()); }, stage: function () { return stage; }, depth: function () { return S0.depth; }, clockTo: function (t) { var yr = C.counters && C.counters.querySelector('.orr-yr'); if (!yr || !X.flip) return; yr._hold = t; X.flip(yr, String(Math.round(st.yf))); }, beat: function (i, dir) { S0.k = i; S0.fired = []; apply(dir <= 0); }, cue: function (all) { S0.fired = all; apply(false); } };
 
     /* ---------- the drawings ---------- */
@@ -225,6 +232,11 @@
     var PW = T.compact ? 236 : 262, PX = [PW * .2, PW * .5, PW * .8];
     /* the panels have a layer of their own over the stage: the picture's svg is masked at its box's edges while the camera has moved in */
     var hs = el('svg', { class: 'orr-enhs', 'aria-hidden': 'true', focusable: 'false' }); hs.appendChild(gH); stage.appendChild(hs);
+    /* EN-5b (Elias, 15 Dec: “I think the hard edges of it look bad”): the panels lose their ruled edges. In the 1800s a panel is a slip of
+       paper with a torn edge and a soft shadow under it; in the later eras its edge is feathered into the picture. One filter each, on the plate only. */
+    hs.insertAdjacentHTML('afterbegin', '<defs><filter id="en5-torn" x="-8%" y="-12%" width="116%" height="130%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="3" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G" result="d"/>'
+      + '<feGaussianBlur in="SourceAlpha" stdDeviation="7" result="s"/><feOffset in="s" dy="6" result="o"/><feComponentTransfer in="o" result="sh"><feFuncA type="linear" slope=".26"/></feComponentTransfer><feMerge><feMergeNode in="sh"/><feMergeNode in="d"/></feMerge></filter>'
+      + '<filter id="en5-feather" x="-10%" y="-14%" width="120%" height="128%"><feGaussianBlur stdDeviation="6"/></filter></defs>');
     gV.appendChild(gE);
     var pre = function (cls, p) { return cls.split(' ').map(function (c) { return p + c; }).join(' '); };
     var mk = function (id, tag, cls, a) { var n = el(tag, Object.assign({ class: pre(cls, NS) }, a || {})); gE.appendChild(n); P[id] = n; return n; };
@@ -321,11 +333,15 @@
       hx(hx(ky, 'g', 'fgw', { transform: 'translate(19 ' + (kb - 13).toFixed(1) + ') scale(.46)' }), 'path', 'fg', { d: FIG });
       (T.compact ? ['= 100M WORKERS · FREEMAN, 2006', 'GOLD: CHINA, INDIA, SOVIET BLOC'] : ['= ABOUT 100 MILLION WORKERS', 'GOLD: CHINA, INDIA, THE SOVIET BLOC', 'FREEMAN, “THE GREAT DOUBLING”, 2006']).forEach(function (t, i) { hx(ky, 'text', 'sm' + (i === 1 ? ' gold' : i ? ' dim' : ''), { x: i ? 14 : 29, y: kb + i * 14 }, t); });
       /* steel in 1913: three bars in the British scene's own colours (the rivals pale steel, Britain sepia) */
-      var SH = T.compact ? { h: 84, y: [40, 56, 72], bx: 124 } : { h: 112, y: [46, 66, 86], bx: 128 }, bw = PW - SH.bx - 80;
-      H.stl = hx(gH, 'g', 'stl'); hx(H.stl, 'rect', 'plate', { x: 0, y: 0, width: PW, height: SH.h, rx: 14 }); hx(H.stl, 'text', 'hd', { x: 14, y: 22 }, 'STEEL MADE IN 1913 · MILLION TONS');
+      /* EN-5b (Elias, 15 Dec: “the steel production figure is a bit small and could be larger and more prominent”): a larger slip, thicker bars
+         that grow as the line reaches “more steel than Britain”, the tonnages large in the 1800s figures, the source on the slip */
+      var SW = T.compact ? PW : 412, SH = T.compact ? { h: 134, y: [52, 77, 102], bx: 86, bh: 12 } : { h: 206, y: [84, 124, 164], bx: 158, bh: 18 }, bw = SW - SH.bx - (T.compact ? 82 : 122);   /* a phone has the room between the clock and the box: one line less */
+      H.stl = hx(gH, 'g', 'stl'); hx(H.stl, 'rect', 'plate', { x: 0, y: 0, width: SW, height: SH.h, rx: 4 });
+      hx(H.stl, 'text', 'hd big', { x: T.compact ? 14 : 18, y: T.compact ? 27 : 38 }, T.compact ? 'STEEL, 1913 · MILLION TONS' : 'STEEL MADE IN 1913'); if (!T.compact) hx(H.stl, 'text', 'sub', { x: 18, y: 55 }, 'million tons a year');
+      hx(H.stl, 'text', 'src', { x: T.compact ? 14 : 18, y: SH.h - (T.compact ? 13 : 19) }, T.compact ? 'Board of Trade, Hansard, 1924; US: about 31' : 'Board of Trade figures, Hansard, 5 March 1924; the US: about 31');
       [['UNITED STATES', 31, 'about 31', 'riv'], ['GERMANY', 17.3, '17.3', 'riv'], ['BRITAIN', 7.7, '7.7', 'gb']].forEach(function (r, i) { var w = bw * r[1] / 31;
-        hx(H.stl, 'text', 'sm lb ' + r[3], { x: 14, y: SH.y[i] + 4 }, r[0]); hx(H.stl, 'rect', 'bar ' + r[3], { x: SH.bx, y: SH.y[i] - 5, width: w.toFixed(1), height: 9, rx: 4.5 }).style.setProperty('--i', i);
-        hx(H.stl, 'text', 'val ' + r[3], { x: (SH.bx + w + 7).toFixed(1), y: SH.y[i] + 4 }, r[2]).style.setProperty('--i', i); });
+        hx(H.stl, 'text', 'sm lb ' + r[3], { x: T.compact ? 14 : 18, y: SH.y[i] + 4 }, T.compact && i === 0 ? 'THE US' : r[0]); hx(H.stl, 'rect', 'bar ' + r[3], { x: SH.bx, y: SH.y[i] - SH.bh / 2, width: w.toFixed(1), height: SH.bh, rx: SH.bh / 2 }).style.setProperty('--i', i);
+        hx(H.stl, 'text', 'val ' + r[3], { x: (SH.bx + w + 9).toFixed(1), y: SH.y[i] + (T.compact ? 7 : 9) }, r[2]).style.setProperty('--i', i); });
       /* the longue durée's first pages (EN-4 phase 5): where the centre stood, after Arrighi. The page's own centre is marked, the rest stay pale */
       H.arr = hx(gH, 'g', 'arr'); hx(H.arr, 'rect', 'plate', { x: 0, y: 0, width: PW + 64, height: 160, rx: 14 }); hx(H.arr, 'text', 'hd', { x: 14, y: 22 }, 'WHERE THE CENTRE STOOD');
       hx(H.arr, 'path', 'spine', { d: 'M22 40V' + (40 + 3 * 26) }); H.arrR = [];

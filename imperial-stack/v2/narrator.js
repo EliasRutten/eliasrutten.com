@@ -55,13 +55,16 @@
       + '<div class="nrb-main"><div class="nrb-rail"><b class="nrb-name"></b><span class="nrb-meta"></span><span class="nrb-dots" aria-hidden="true"></span><button type="button" class="nrb-x" aria-label="Close" hidden>×</button></div>'
       + '<div class="nrb-says"><div class="nrb-lwrap"><div class="nrb-linner"><p class="nrb-line" aria-hidden="true"></p><i class="nrb-car" aria-hidden="true"></i></div></div><i class="nrb-scan" aria-hidden="true"></i><p class="nrb-sr" aria-live="polite"></p><p class="nrb-line nrb-meas whole" aria-hidden="true"></p></div></div>'
       + '<nav class="nrb-bar" aria-label="The narrator’s controls"><button type="button" class="nrb-b nrb-back" title="Back (←)" aria-label="Back">' + CHEVL + '<span>Back</span></button>'
-      + '<span class="nrb-keys" aria-hidden="true"><kbd>Space</kbd>goes on</span><span class="nrb-pg" aria-hidden="true"></span><div class="nrb-time" role="group" aria-label="The introduction’s timeline" hidden></div><span class="nrb-sp"></span>'
+      + '<span class="nrb-keys" aria-hidden="true"><kbd>Space</kbd>goes on</span><button type="button" class="nrb-b plain nrb-auto" aria-pressed="false" title="Play for me: the pages turn by themselves at a reading pace (Space)" hidden><i class="nrb-ai" aria-hidden="true"></i><span>Play for me</span></button><span class="nrb-pg" aria-hidden="true"></span><div class="nrb-time" role="group" aria-label="The introduction’s timeline" hidden></div><span class="nrb-sp"></span>'
       + '<button type="button" class="nrb-b plain nrb-skip"></button><button type="button" class="nrb-next"><small>Next</small><b>Continue</b>' + CHEV + '</button></nav>';
     root.appendChild(el);
     var q = function (s) { return el.querySelector(s); };
     parts = { time: q('.nrb-time'), pane: q('.nrb-pane'), face: q('.nrb-face'), img: q('.nrb-pane img'), mono: q('.nrb-pane b'), name: q('.nrb-name'), meta: q('.nrb-meta'), dots: q('.nrb-dots'), x: q('.nrb-x'), says: q('.nrb-says'), wrap: q('.nrb-lwrap'), inner: q('.nrb-linner'),
-      line: q('.nrb-line'), car: q('.nrb-car'), scan: q('.nrb-scan'), sr: q('.nrb-sr'), meas: q('.nrb-meas'), back: q('.nrb-back'), keys: q('.nrb-keys'), pgn: q('.nrb-pg'), skip: q('.nrb-skip'), next: q('.nrb-next'), nextS: q('.nrb-next small'), nextL: q('.nrb-next b') };
+      line: q('.nrb-line'), car: q('.nrb-car'), scan: q('.nrb-scan'), sr: q('.nrb-sr'), meas: q('.nrb-meas'), back: q('.nrb-back'), keys: q('.nrb-keys'), pgn: q('.nrb-pg'), skip: q('.nrb-skip'), auto: q('.nrb-auto'), next: q('.nrb-next'), nextS: q('.nrb-next small'), nextL: q('.nrb-next b') };
     parts.next.addEventListener('click', function () { next(); });
+    parts.auto.addEventListener('click', function () { auto(!AU.on); });
+    el.addEventListener('pointerenter', function (e) { if (e.pointerType === 'touch') return; AU.hover = true; autoHold(); });
+    el.addEventListener('pointerleave', function () { if (!AU.hover) return; AU.hover = false; autoResume(1200); });
     parts.back.addEventListener('click', function () { back(); });
     parts.skip.addEventListener('click', function () { if (cur && cur.mode === 'line' && cur.alt) { var a = cur.alt; close('alt'); try { a.fn(); } catch (e) { /* ignore */ } return; } skip(); });
     parts.x.addEventListener('click', function () { close('close'); });
@@ -126,8 +129,8 @@
       if (acc) subs.push(acc);
       var cues = (p.cue || []).slice(), start = (p.on || []).slice();
       subs.forEach(function (t, k) {
-        var mine = []; cues = cues.filter(function (c) { var at = c[0] ? t.indexOf(c[0]) : 0; if (at < 0 && k < subs.length - 1) return true; mine.push([Math.max(0, at), c.slice(1)]); return false; });
-        out.push({ s: t, src: p, sub: k, on: k === 0 ? start : [], cue: mine.map(function (c) { return [Array.from(t.slice(0, c[0])).length, c[1]]; }) });
+        var mine = []; cues = cues.filter(function (c) { var at = c[0] ? t.indexOf(c[0]) : 0; if (at < 0 && k < subs.length - 1) return true; mine.push([Math.max(0, at), c.slice(1), at >= 0 && c[0] ? c[0].length : 0]); return false; });
+        out.push({ s: t, src: p, sub: k, on: k === 0 ? start : [], cue: mine.map(function (c) { return [Array.from(t.slice(0, c[0])).length, c[1], c[2] ? Array.from(t.substr(c[0], c[2])).length : 0]; }) });
       });
     });
     return out;
@@ -170,13 +173,13 @@
   }
   function go(i) { if (!cur) return; var L = window.LINE; if (L && L.typing && L.typing()) L.finish(); el.classList.remove('nrb-talk'); i = Math.max(0, Math.min(cur.beats.length - 1, i)); if (i === bi) return; enterBeat(i, i < bi ? 0 : 1, i < bi); }
   function showPage(whole, dir) {
-    var P = pg[pi], L = window.LINE; if (!P || !cur) return; clearCues(); var my = ++tok;
+    var P = pg[pi], L = window.LINE; if (!P || !cur) return; clearCues(); var my = ++tok; autoPage(my, P);
     var w = whole || rm() || !L || !!(cur.beats[bi] && cur.beats[bi].whole);   /* EN-4: a title card or a newsreel shows its page whole */
     syncBar();
     if (cur.onPage) { try { cur.onPage(bi, pi, pg.length, P); } catch (e) { /* ignore */ } }
     if (P.on && P.on.length) fire(P.on);
     X.emit('narrator', { id: cur.id, act: 'page', beat: bi, page: pi, mode: cur.mode });
-    if (!L) { parts.line.className = 'nrb-line whole'; parts.line.textContent = P.s; parts.sr.textContent = P.s; fireAll(); return; }
+    if (!L) { parts.line.className = 'nrb-line whole'; parts.line.textContent = P.s; parts.sr.textContent = P.s; fireAll(); autoReady(my); return; }
     L.mount({ line: parts.line, inner: parts.inner, wrap: parts.wrap, sr: parts.sr, caret: parts.car, scan: parts.scan });
     var soft = softOf(cur.who);
     if (cur.who.faces) { var fk = Math.max(0, Math.min(cur.who.faces.n - 1, P.src && P.src.face != null ? P.src.face : (cur.beats[bi].face || 0))); var fp = (cur.who.faces.n > 1 ? fk / (cur.who.faces.n - 1) * 100 : 0) + '% 0'; parts.face.style.backgroundPosition = fp; el.style.setProperty('--nrb-fp', fp); }
@@ -185,10 +188,56 @@
     var S = L.show(P.s, { id: my, cps: (plain ? 48 : 40) * (cur.speed || 1) * (pc ? pc[0] : 1), breath: plain ? 0 : pc ? pc[1] : .12, whole: w, fade: w && !rm(), sb: !soft, flare: !plain, fig: L.figs(P.s) });
     el.classList.toggle('nrb-talk', !w);
     parts.line.classList.add('nrb-line'); L.snap();
-    if (w) { fireAll(); return; }
-    P.cue.forEach(function (c) { var ms = L.until(c[0]); cueT.push(setTimeout(function () { if (my === tok) fire(c[1]); }, ms)); });
-    L.onDone = function (id) { if (id === my && my === tok) { fireAll(); el.classList.remove('nrb-talk'); } };
+    if (w) { fireAll(); markAll(my, 260); autoReady(my); return; }
+    P.cue.forEach(function (c) { var ms = L.until(c[0]); cueT.push(setTimeout(function () { if (my === tok) fire(c[1]); }, ms)); if (c[2] && cur.mark && cur.mark(c[1])) { var me = L.until(c[0] + c[2] - 1); cueT.push(setTimeout(function () { if (my === tok) mark(c, my); }, me + 140)); } });
+    L.onDone = function (id) { if (id === my && my === tok) { fireAll(); el.classList.remove('nrb-talk'); markAll(my, 0); autoReady(my); } };
   }
+  /* ---------- EN-5b (Elias, 15 Dec: “it should have the option to be put on autoplay at a reasonable pace”): Play for me ----------
+     A page turns by itself once its line has typed and a reading pause has passed: 230 words a minute from the page's start, then a beat
+     (0.9 s), longer where the stage holds something to look at (cur.extra: an archive piece, a title card). It holds while the pointer is
+     on the box, while a dialog is open (an archive piece opened large, the tab picker) or the film is busy (a rupture, the newsreel:
+     cur.busy), and while the tab is hidden; any key or press of the reader's starts the pause again. Space turns it on and off; the
+     reader's choice lasts the visit. Off by default (his word to come). Nothing is sent anywhere. */
+  var AU = { on: false, t: 0, my: 0, ready: 0, t0: 0, words: 0, hover: false, due: 0 };
+  function autoAble() { return !!(cur && cur.autoplay && AU.on); }
+  function autoShow() { if (!el || !parts.auto) return; parts.auto.setAttribute('aria-pressed', AU.on ? 'true' : 'false'); parts.auto.querySelector('span').textContent = AU.on ? 'Playing for you' : 'Play for me'; el.classList.toggle('nrb-auto-on', AU.on); if (parts.keys) parts.keys.innerHTML = cur && cur.autoplay ? '<kbd>Space</kbd>' + (AU.on ? 'pauses' : 'plays') + ' · <kbd>→</kbd>goes on' : '<kbd>Space</kbd>goes on'; }
+  function autoClear() { clearTimeout(AU.t); AU.t = 0; AU.due = 0; if (el) { el.classList.remove('nrb-auto-run'); el.style.removeProperty('--nrb-auto'); } }
+  function autoPage(my, P) { autoClear(); AU.my = my; AU.ready = 0; AU.t0 = performance.now(); AU.words = String(P.s || '').split(/\s+/).filter(Boolean).length; }
+  function autoBlocked() { if (document.hidden || AU.hover) return true; var d = document.querySelector('[aria-modal="true"]:not([hidden])'); if (d && d.getClientRects().length) return true; return !!(cur && cur.busy && cur.busy()); }
+  function autoArm(min) {
+    autoClear(); if (!autoAble() || AU.ready !== AU.my || AU.my !== tok) return;
+    var read = AU.words * 60000 / 230, ex = 0; try { ex = cur.extra ? +cur.extra(bi, pi) || 0 : 0; } catch (e) { ex = 0; }
+    var wait = Math.max(min || 0, read - (performance.now() - AU.t0)) + 900 + ex; wait = Math.round(Math.max(600, wait));
+    AU.due = performance.now() + wait; el.style.setProperty('--nrb-auto', wait + 'ms'); el.classList.remove('nrb-auto-run'); void el.offsetWidth; el.classList.add('nrb-auto-run');
+    AU.t = setTimeout(autoGo, wait); }
+  function autoGo() { AU.t = 0; if (!autoAble() || AU.my !== tok) return; if (autoBlocked()) { el.classList.remove('nrb-auto-run'); AU.t = setTimeout(function () { autoResume(900); }, 500); return; } el.classList.remove('nrb-auto-run'); next(); }
+  function autoReady(my) { if (my !== tok) return; AU.ready = my; autoArm(0); }
+  function autoHold() { if (!AU.t) return; autoClear(); }
+  function autoResume(min) { if (!autoAble() || AU.ready !== AU.my || AU.my !== tok) return; if (autoBlocked()) { clearTimeout(AU.t); AU.t = setTimeout(function () { autoResume(min); }, 500); return; } autoArm(min); }
+  function auto(on) { AU.on = !!on; autoShow(); if (AU.on) { AU.t0 = Math.min(AU.t0, performance.now()); autoResume(400); } else autoClear(); }
+  document.addEventListener('visibilitychange', function () { if (document.hidden) autoHold(); else autoResume(1200); });
+  /* a key or a press of the reader's (other than the box's own Next and the switch) starts the pause again */
+  ['keydown', 'pointerdown', 'wheel'].forEach(function (k) { window.addEventListener(k, function (e) { if (!AU.t || !cur) return; var t = e.target; if (t && t.closest && t.closest('.nrb-next, .nrb-auto')) return; if (k === 'keydown' && (e.key === ' ' || e.key === 'ArrowRight' || e.key === 'Enter')) return; autoArm(2500); }, { capture: true, passive: true }); });
+
+  /* ---------- EN-5b: the marker. Where a line quotes the archive piece on the stage (cur.mark says which cues), a soft band sweeps under
+     the quoted words once they are typed, left to right, line by line (the explainer's highlighter over a document). Reduced motion:
+     the band stands at once. ---------- */
+  var MKs = { my: 0, k: [] };
+  function mark(c, my) {
+    if (my !== tok || !parts.line) return; var key = c[0] + ':' + c[2]; if (MKs.my !== my) MKs = { my: my, k: [] }; if (MKs.k.indexOf(key) >= 0) return; MKs.k.push(key);
+    var line = parts.line, i0 = c[0], i1 = c[0] + c[2];
+    var cells = [].slice.call(line.querySelectorAll('.c')); if (!cells.length) return;
+    /* cells are the letters only (spaces have none): count letters up to the phrase */
+    var t = Array.from((pg[pi] && pg[pi].s) || ''), k = 0, a = -1, b = -1; for (var i = 0; i < t.length; i++) { if (t[i] === ' ') continue; if (i >= i0 && a < 0) a = k; if (i < i1) b = k; k++; }
+    if (a < 0 || b < a) return; var rows = [], lr = line.getBoundingClientRect();
+    for (var j = a; j <= b && j < cells.length; j++) { var r = cells[j].getBoundingClientRect(), y = Math.round(r.top - lr.top), row = rows.length && Math.abs(rows[rows.length - 1].y - y) < 4 ? rows[rows.length - 1] : null;
+      if (!row) { row = { y: y, x0: r.left - lr.left, x1: r.right - lr.left, h: r.height }; rows.push(row); } else row.x1 = r.right - lr.left; }
+    line.classList.add('nrb-mkd'); var d = 0;
+    rows.forEach(function (row) { var m = document.createElement('i'); m.className = 'nrb-mk'; m.setAttribute('aria-hidden', 'true'); m.style.left = (row.x0 - 3).toFixed(1) + 'px'; m.style.top = (row.y + row.h * .18).toFixed(1) + 'px'; m.style.width = (row.x1 - row.x0 + 6).toFixed(1) + 'px'; m.style.height = (row.h * .74).toFixed(1) + 'px'; line.appendChild(m);
+      var dur = Math.max(260, Math.min(700, (row.x1 - row.x0) * 1.6)); if (m.animate && !rm()) m.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: dur, delay: d, easing: 'cubic-bezier(.2, .8, .2, 1)', fill: 'backwards' }); d += dur * .8; });
+  }
+  function markAll(my, delay) { var P = pg[pi]; if (!P || !cur || !cur.mark || my !== tok) return; P.cue.forEach(function (c) { if (!c[2] || !cur.mark(c[1])) return; if (delay) cueT.push(setTimeout(function () { mark(c, my); }, delay)); else mark(c, my); }); }
+
   function enterBeat(i, dir, whole) {
     bi = i; var B = cur.beats[bi]; fired = [];
     if (cur.onBeat) { try { cur.onBeat(bi, dir, B); } catch (e) { /* ignore */ } }
@@ -198,7 +247,7 @@
     showPage(whole || dir < 0, dir);
   }
   function next() {
-    if (!cur) return; var L = window.LINE;
+    if (!cur) return; var L = window.LINE; autoClear();
     if (cur.hold && cur.hold()) return;   /* EN-4: a press during a rupture or the newsreel finishes it first */
     if (L && L.typing && L.typing()) { L.finish(); fireAll(); el.classList.remove('nrb-talk'); return; }   /* a press never skips: first the page whole */
     fireAll();
@@ -207,7 +256,7 @@
     close('done');
   }
   function back() {
-    if (!cur) return; var L = window.LINE; if (L && L.typing && L.typing()) L.finish();
+    if (!cur) return; var L = window.LINE; autoClear(); if (L && L.typing && L.typing()) L.finish();
     if (pi > 0) { pi--; var keep = []; for (var k = 0; k <= pi; k++) { (pg[k].on || []).forEach(function (n) { keep.push(n); }); pg[k].cue.forEach(function (c) { c[1].forEach(function (n) { keep.push(n); }); }); }
       fired = []; if (cur.onBeat) { try { cur.onBeat(bi, 0, cur.beats[bi]); } catch (e) { /* ignore */ } } fire(keep); showPage(true, -1); return; }
     if (bi > 0) enterBeat(bi - 1, -1, true);
@@ -229,11 +278,11 @@
     if (!el) build();
     if (cur) drop('replace');
     var my = ++seq;
-    cur = { id: o.id, mode: mode, who: o.who, pace: o.pace || null, time: mode === 'intro' && o.time && o.time.length > 1 && skinOf(o.who) === 'lens' ? o.time : null, tmax: -1, beats: o.beats, meta: o.meta, onBeat: o.onBeat, onCue: o.onCue, onPage: o.onPage, onEnd: o.onEnd, hold: o.hold || null, place: o.place, endLabel: o.endLabel, speed: o.speed, alt: o.alt || null, noSkip: !!o.noSkip, rows: o.rows || (mode === 'line' ? 0 : (PH() ? (window.innerHeight >= 780 ? 6 : 5) : (softOf(o.who) ? 3 : 4))), back: document.activeElement && document.activeElement !== document.body ? document.activeElement : null, keep: !!o.keepFocus };
+    cur = { id: o.id, mode: mode, who: o.who, pace: o.pace || null, time: mode === 'intro' && o.time && o.time.length > 1 && skinOf(o.who) === 'lens' ? o.time : null, tmax: -1, beats: o.beats, meta: o.meta, onBeat: o.onBeat, onCue: o.onCue, onPage: o.onPage, onEnd: o.onEnd, hold: o.hold || null, place: o.place, endLabel: o.endLabel, speed: o.speed, alt: o.alt || null, noSkip: !!o.noSkip, autoplay: !!o.autoplay && mode === 'intro', mark: o.mark || null, extra: o.extra || null, busy: o.busy || null, rows: o.rows || (mode === 'line' ? 0 : (PH() ? (window.innerHeight >= 780 ? 6 : 5) : (softOf(o.who) ? 3 : 4))), back: document.activeElement && document.activeElement !== document.body ? document.activeElement : null, keep: !!o.keepFocus };
     el.dataset.mode = mode; el.dataset.tab = o.id; who(o.who);
     parts.skip.textContent = mode === 'line' ? (o.alt ? o.alt.label : '') : PH() ? 'Skip' : (o.skip || 'Skip the introduction');
     if (mode !== 'line' && o.skipLabel) parts.skip.setAttribute('aria-label', o.skipLabel); else parts.skip.removeAttribute('aria-label'); parts.skip.title = mode !== 'line' && o.skipLabel ? o.skipLabel + ' (Esc)' : '';
-    parts.line.textContent = ''; el.hidden = false; place();
+    parts.line.textContent = ''; el.hidden = false; place(); parts.auto.hidden = !cur.autoplay; autoShow();
     if (cur.time) { el.dataset.time = '1'; timeBuild(); cur.tmax = o.free ? cur.time.length - 1 : evOf(Math.max(0, o.at || 0)) - 1; }   /* free (EN-4 phase 4): a reader who has heard it to the end finds every date open */ else { delete el.dataset.time; parts.time.hidden = true; parts.time.innerHTML = ''; }
     return ready().then(function () {
       if (my !== seq || !cur) return false;
@@ -247,7 +296,7 @@
     });
   }
   function drop(why) {
-    if (!cur) return; var c = cur; cur = null; clearCues(); ++tok; if (window.LINE) { window.LINE.onDone = null; window.LINE.clear(); }
+    if (!cur) return; var c = cur; cur = null; clearCues(); autoClear(); ++tok; if (window.LINE) { window.LINE.onDone = null; window.LINE.clear(); }
     el.classList.remove('in', 'nrb-talk'); el.hidden = true;
     X.emit('narrator', { id: c.id, act: why, mode: c.mode });
     return c;
@@ -270,6 +319,7 @@
     if (k === 'Escape') { e.preventDefault(); e.stopPropagation(); skip(); return; }
     if (ctl && ctl.matches('input, select, textarea')) return;
     if (k === 'ArrowRight' || k === 'ArrowLeft') { e.preventDefault(); e.stopPropagation(); if (k === 'ArrowRight') next(); else back(); return; }
+    if (k === ' ' && cur.autoplay) { if (inBox && ctl && ctl !== parts.next) return; e.preventDefault(); e.stopPropagation(); auto(!AU.on); return; }
     if (k === ' ' || k === 'Enter') { if (inBox && ctl) return;   /* a button of the box keeps its own press */ e.preventDefault(); e.stopPropagation(); next(); }
   }, true);
 
@@ -287,7 +337,7 @@
   X.narrator = {
     open: function (o) { return start(o, 'intro'); },
     say: function (o) { return start({ id: o.id, who: o.who, beats: [{ pages: o.pages || [{ s: o.s }], next: o.next || 'Carry on' }], meta: o.meta, onEnd: o.onEnd, place: o.place, alt: o.alt, keepFocus: o.keepFocus !== false }, 'line'); },
-    close: function (why) { close(why || 'close'); }, next: next, back: back, skip: skip, go: go, chip: chip, chipOff: chipOff, ready: ready, relay: relay,
+    close: function (why) { close(why || 'close'); }, next: next, back: back, skip: skip, go: go, auto: function (on) { if (on == null) return AU.on; auto(on); return AU.on; }, chip: chip, chipOff: chipOff, ready: ready, relay: relay,
     skins: SK, get on() { return cur ? cur.id : null; }, get mode() { return cur ? cur.mode : null; },
     where: function () { return cur ? { id: cur.id, mode: cur.mode, beat: bi, beats: cur.beats.length, page: pi, pages: pg.length, typing: !!(window.LINE && window.LINE.typing && window.LINE.typing()), text: pg[pi] ? pg[pi].s : '', fired: (fired || []).slice(), room: F.room, px: F.px, rect: (function () { var r = el.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)]; })() } : null; },
     pagesOf: function (beat, rows) { if (!el) build(); var h = el.hidden; el.hidden = false; fit(rows || (PH() ? 5 : 4)); var r = paginate(beat, F.room).map(function (p) { return { s: p.s, cue: p.cue, h: tall(p.s) }; }); el.hidden = h; return { room: F.room, pages: r }; }
