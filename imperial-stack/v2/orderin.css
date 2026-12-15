@@ -59,6 +59,10 @@
 #isx-root .orr-svg .en-conv { stroke: #d78bff; stroke-width: 1.6; stroke-dasharray: 2 6; stroke-linecap: round; } #isx-root .orr-svg .ent-conv { fill: #dfb3ff; }
 #isx-root .orr-svg :is(.ent-roy, .ent-life) { font: 500 11.5px/1 var(--sans, "Saira", sans-serif); letter-spacing: 0; }
 #isx-root .orr-svg .en-roy { stroke: #ffd27a; stroke-width: 1.5; stroke-dasharray: 3 5; } #isx-root .orr-svg .ent-roy { fill: #ffd27a; }
+/* EN-4 zoom: the solar shield round the US sun on TRIPS (plates of a ring, drawn in screen pixels at any zoom) */
+#isx-root .orr-svg .en-shd { stroke: #ffd27a; stroke-width: 3.4; stroke-dasharray: 6.1 2.2; stroke-linecap: butt; filter: drop-shadow(0 0 5px rgba(255, 210, 122, .55)); }
+#isx-root .orr-svg .orr-en .en-shd.en-x { transition: opacity .9s cubic-bezier(.2, .8, .2, 1); } #isx-root.rm .orr-svg .orr-en .en-shd.en-x { transition: none; }   /* its size follows the zoom frame by frame: no lag on r */
+#isx-root .orr-svg .en-shd.en-o { stroke-width: .9; stroke-dasharray: none; stroke-opacity: .55; filter: none; } #isx-root .orr-svg .ent-shd { fill: #ffd27a; font: 500 11.5px/1 var(--sans, "Saira", sans-serif); letter-spacing: .02em; }
 #isx-root .orr-svg .en-life { stroke: #8fd3cf; stroke-width: 2.2; } #isx-root .orr-svg .ent-life { fill: #bfeae7; }
 /* ---------- the two panels in the left column: the worker counter, the three pillars ---------- */
 #isx-root .orr-enhs .orr-enh > g { transition: opacity .5s cubic-bezier(.2, .8, .2, 1), transform .5s cubic-bezier(.2, .8, .2, 1); pointer-events: none; }

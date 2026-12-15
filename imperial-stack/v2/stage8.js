@@ -246,7 +246,8 @@
     /* the picture fades at its box's edges only while the camera has moved in (then bodies reach past the box); at rest the mask is off,
        since a mask over a moving picture makes the browser repaint all of it every frame */
     let boxMask = '', maskOn = null;
-    function maskSync() { const on = !!boxMask && (Vw.k > 1.01 || Math.abs(Vw.x) > .5 || Math.abs(Vw.y) > .5); if (on === maskOn) return; maskOn = on; const m = on ? boxMask : '';
+    function maskSync() { const on = !!boxMask && !(compact && EN && EN.on()) && (Vw.k > 1.01 || Math.abs(Vw.x) > .5 || Math.abs(Vw.y) > .5); if (on === maskOn) return; maskOn = on; const m = on ? boxMask : '';
+      /* EN-4 zoom: not on a phone during the telling: its event's caption stands in the band under the picture's box, which the mask would hide once the camera is in close (the whole view leaves that band open too) */
       svg.style.webkitMaskImage = m; svg.style.maskImage = m; svg.style.webkitMaskComposite = on ? 'source-in' : ''; svg.style.maskComposite = on ? 'intersect' : ''; }
     function box() {
       fitTrack();
@@ -477,20 +478,20 @@
       /* OR10: the prologue's camera. Close on the United States; then the box round it and its allies; then Russia and China with the centre in view */
       const fitP = (P, kmax) => { const xs = P.map(p => p[0]), ys = P.map(p => p[1]), pad = compact ? 26 : 40;
         const x0 = Math.min(...xs) - pad, x1 = Math.max(...xs) + pad, y0 = Math.min(...ys) - pad, y1 = Math.max(...ys) + pad, PB = C.pbox();
-        const k = clamp(Math.min(PB.wp / (x1 - x0), PB.hl / (y1 - y0)), 1, kmax), p = [(x0 + x1) / 2, (y0 + y1) / 2];
+        const k = clamp(Math.min(PB.wp / (x1 - x0), PB.hl / (y1 - y0)), 1, compact ? 1 + (kmax - 1) * .8 : kmax), p = [(x0 + x1) / 2, (y0 + y1) / 2];
         return { k, x: clamp(L.cx - k * p[0], W - W * k, 0), y: clamp(L.cy - k * p[1], H - H * k, 0) }; };
       const fit = (isos, kmax) => fitP(isos.map(s => C.posAt(s, yEnd)), kmax);
       /* EN-4 phase 5 (Elias, 15 Dec: “where the text has an event: the camera goes to it”): an event's camera. 'iso:RUS+CHN' fits the stage's own
          bodies; 'gb:…' and 'cw:…' ask the telling (v2/orderin.js) for the points of its drawn scenes */
       if (typeof mode === 'string' && mode.indexOf(':') > 0) {
-        const kind = mode.slice(0, mode.indexOf(':')), arg = mode.slice(mode.indexOf(':') + 1); let P = null, kmax = 1.9;
+        const kind = mode.slice(0, mode.indexOf(':')), arg = mode.slice(mode.indexOf(':') + 1); let P = null, kmax = 3.4;   /* EN-4 phase 5b (Elias, 15 Dec: “close to certain countries, like in some video games”): 1.9 before */
         if (kind === 'iso') P = arg.split('+').filter(s => isoB(s)).map(s => C.posAt(s, yEnd));
         else if (EN && EN.camPts) { const r = EN.camPts(kind, arg); if (r) { P = r.P; if (r.k) kmax = r.k; } }
         return P && P.length ? fitP(P, kmax) : { k: 1, x: 0, y: 0 };
       }
-      if (mode === 'us') { const k = compact ? 2.1 : 2.5, p = C.posAt('USA', yEnd); return { k, x: clamp(L.cx - k * p[0], W - W * k, 0), y: clamp(L.cy - k * p[1], H - H * k, 0) }; }
-      if (mode === 'al') return fit(['USA'].concat([...ALLY].filter(s => isoB(s))), 1.6);
-      if (mode === 'cnru') return fit(['USA', 'RUS', 'CHN'], 1.5);
+      if (mode === 'us') { const k = compact ? 3 : 3.8, p = C.posAt('USA', yEnd); return { k, x: clamp(L.cx - k * p[0], W - W * k, 0), y: clamp(L.cy - k * p[1], H - H * k, 0) }; }
+      if (mode === 'al') return fit(['USA'].concat([...ALLY].filter(s => isoB(s))), 2);
+      if (mode === 'cnru') return fit(['USA', 'RUS', 'CHN'], 1.8);
       const k = mode === 'sys' ? (compact ? 1.2 : 1.1) : (compact ? 1.32 : 1.16), cn = C.posAt('CHN', yEnd), us = C.posAt('USA', yEnd);
       const p = mode === 'sys' ? [L.cx, L.cy] : [cn[0] * .65 + us[0] * .35, cn[1] * .65 + us[1] * .35];   /* China, with the centre it stands in still in view */
       const fx = L.cx, fy = L.cy;   /* what is looked at comes to the middle of the picture's box */
@@ -512,8 +513,12 @@
       if (Math.abs(tg.k - Vw.k) < .002 && Math.abs(tg.x - Vw.x) < .5 && Math.abs(tg.y - Vw.y) < .5) return;
       const lean = !!(tilt && ms) && leanOn(tg);   /* the lean rides the camera's own clock, so the two arrive together */
       if (reduce() || !ms) { Vw.k = tg.k; Vw.x = tg.x; Vw.y = tg.y; C.applyView(); return; }
-      const a = { k: Vw.k, x: Vw.x, y: Vw.y }, t0 = performance.now(), dl = ms * 1.15;
-      const f = now => { if (!wrap.isConnected) { leanOff(); return; } const e = performance.now() - t0, t = clamp(e / ms, 0, 1), q = curve(t); Vw.k = lerp(a.k, tg.k, q); Vw.x = lerp(a.x, tg.x, q); Vw.y = lerp(a.y, tg.y, q); C.applyView();
+      /* EN-4 phase 5b (Elias, 15 Dec: “more floaty”): the longer the dive, the longer the shot (0.85 s became 1.4 to 2.4 s); slow out of the start, slow into the
+         end, and a zoom-in drifts about 4 % past its mark near the end and settles back, as a game's camera does; the drift is a bump that is flat at both ends,
+         so the shot still comes to rest without a jolt. One curve for the zoom and the position, so the travel reads as one motion. */
+      const dz = Math.abs(Math.log(tg.k / Vw.k)); ms = Math.round(ms * (1.55 + .75 * Math.min(1, dz / .9)));
+      const a = { k: Vw.k, x: Vw.x, y: Vw.y }, t0 = performance.now(), dl = ms * 1.15, over = tg.k > Vw.k * 1.3 && !X.orrPaused ? .07 : 0;   /* Pause motion: the glide without the drift */
+      const f = now => { if (!wrap.isConnected) { leanOff(); return; } const e = performance.now() - t0, t = clamp(e / ms, 0, 1), q = t * t * t * (t * (t * 6 - 15) + 10) + over * Math.pow(t / .8, 8) * Math.pow((1 - t) / .2, 2); Vw.k = lerp(a.k, tg.k, q); Vw.x = lerp(a.x, tg.x, q); Vw.y = lerp(a.y, tg.y, q); C.applyView();
         if (lean) leanAt(e / dl); camRaf = t < 1 || (lean && e < dl) ? requestAnimationFrame(f) : 0; if (!camRaf && lean) leanOff(); };
       camRaf = requestAnimationFrame(f);
     }
@@ -820,6 +825,8 @@
     function obstacles(add, out) {
       add(hud); add(fnote.hidden ? null : fnote); if (wide) { add(side); } if (!tcard.classList.contains('in')) { /* the card passes */ }
       if (C.info.dataset.idle !== '1' || wide) add(C.info);
+      /* EN-4 zoom: in the telling the names also keep clear of its clock and of what stands in its left column (a guest panel, the year's note): closer in, the bodies spread under them */
+      if (EN && EN.on()) { add(stage.querySelector('.orr-enck')); stage.querySelectorAll('.orr-enh > *').forEach(n => { if (n.style.opacity === '1') add(n); }); }
       if (st.poolLab) out.push(st.poolLab); if (st.whyLab) out.push(st.whyLab); if (st.curtLab) out.push(st.curtLab); if (st.rimLabs) st.rimLabs.forEach(r => out.push(r));
     }
 

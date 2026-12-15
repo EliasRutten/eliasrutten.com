@@ -21,7 +21,7 @@
   var SHORT = { full: ['us', 'al', 'alp', 'ru', 'cn', 'r0', 'r1', 'r2', 'r3', 'r4', 'rim', 'rimI', 'rimF'], names: ['rn0', 'rn1', 'rn2', 'rn3', 'nm0', 'nm1', 'nm2', 'nm3'], pilAll: ['pil', 'pil1', 'pil2', 'pil3', 'pilB', 'pilX1', 'pilX3'] };
   /* this file's own parts of the picture (the stage's flags are in stage8.js FLAGS) */
   var ENF = ['gbSun', 'gbRing', 'gbIn', 'gbOut', 'gbLoan', 'gbLoop', 'gbPulse', 'gbRiv', 'gbSteel', 'gbFin', 'gbFence', 'gbPref', 'gbSter', 'cw44', 'cwPole', 'cwBloc', 'cwGone', 'conv', 'ghost', 'count', 'roy', 'iph',
-    'pil', 'pil1', 'pil2', 'pil3', 'pilB', 'pilX1', 'pilX3', 'pilBr3', 'pilH', 'cap', 'xi', 'life', 'hand', 'arr', 'arr1', 'arr2', 'arr3', 'ev5lend', 'ev5ott', 'ev5gold', 'ev5dev', 'ev5peg', 'ev5nato', 'ev5wp', 'ev5maas'];
+    'pil', 'pil1', 'pil2', 'pil3', 'pilB', 'pilX1', 'pilX3', 'pilBr3', 'pilH', 'cap', 'xi', 'life', 'hand', 'arr', 'arr1', 'arr2', 'arr3', 'ev5lend', 'ev5ott', 'ev5gold', 'ev5dev', 'ev5peg', 'ev5nato', 'ev5wp', 'ev5maas', 'shd', 'ev5trips'];
   var expand = function (a) { var o = []; (a || []).forEach(function (f) { if (SHORT[f]) SHORT[f].forEach(function (x) { o.push(x); }); else o.push(f); }); return o; };
   var off = function () { var U = X.util; return !U || U.stGet('isx-tips-sim') === 'off' || U.stGet('isx-enter') === 'off' || U.stGet('isx-intro') === 'off'; };
   var seen = function () { return !!X.util && X.util.stGet(KEY) === '1'; };
@@ -211,7 +211,8 @@
       peg: ['ingot', '$35 = ONE OUNCE OF GOLD', 'par values in gold or dollars: IMF Articles of Agreement, 22 July 1944', 'cw'],
       nato: ['star4', 'NATO · 4 APRIL 1949', 'the North Atlantic Treaty, signed in Washington', 'cw'],
       wp: ['star5', 'WARSAW PACT · 14 MAY 1955', 'the Treaty of Friendship, Co-operation and Mutual Assistance', 'cw'],
-      maas: ['ring', 'MAASTRICHT · 7 FEBRUARY 1992', 'the Treaty on European Union, signed', '']
+      maas: ['ring', 'MAASTRICHT · 7 FEBRUARY 1992', 'the Treaty on European Union, signed', ''],
+      trips: ['seal', 'TRIPS · 15 APRIL 1994', 'part of the WTO’s founding agreement, signed at Marrakesh', '']
     }, E5 = {};
     var IC5 = { loco: 'M4 27h26M7 27v-9h12v9M19 18h8v9M9 18v-5h5v5M23 18l2-6h4M27 27a3 3 0 1 0 .1 0M11 27a3 3 0 1 0 .1 0M17 27a3 3 0 1 0 .1 0',
       wall: 'M5 30h28M5 30V12h28v18M5 18h28M5 24h28M12 12v6M22 12v6M17 18v6M27 18v6M12 24v6M24 24v6', coin: 'M19 7a12 12 0 1 0 .1 0M23 13c-1-2-6-2-6 2v9M14 19h7M14 25h9',
@@ -221,6 +222,7 @@
     /* a tag at a point of the picture: the mark on it, a leader out to the side (sx: 1 right, -1 left; sy: 1 below, -1 above), the picture and two lines */
     function ev5(k, p, sx, sy, m) { var g = E5[k]; if (!g || g.style.opacity === '0' || !p) return; var x = Sx(p[0]), y = Sy(p[1]), PB = C.pbox(), ph5 = !!(L.ph || T.compact), dx = ph5 ? 16 : 30, dy = (ph5 ? 26 : 34) * (m || 1);
       var c = g.children, tx0 = x + sx * dx, ty = y + sy * dy; if (g._we !== X.root.dataset.era) { g._we = X.root.dataset.era; try { g._w = Math.max(c[3].getComputedTextLength(), c[4].getComputedTextLength()) + 30; } catch (e) { g._w = 330; } } var wide = g._w || 330;
+      var inF = x > PB.ox + 4 && x < PB.ox + PB.wp - 4 && y > PB.oy + 4 && y < PB.oy + PB.hl - 4, vz = inF ? '' : 'hidden'; if (g.style.visibility !== vz) g.style.visibility = vz; if (!inF) return;   /* EN-4 zoom: the camera in close can leave a tag's place out of the frame; the tag waits till it is back */
       if (sx > 0 && tx0 + wide > PB.ox + PB.wp - 8) { sx = -1; tx0 = x - dx; } if (sx < 0 && tx0 - wide < PB.ox + 8) { sx = 1; tx0 = x + dx; }
       c[0].setAttribute('d', 'M' + x.toFixed(1) + ' ' + y.toFixed(1) + 'L' + tx0.toFixed(1) + ' ' + (ty - 6).toFixed(1)); c[1].setAttribute('cx', x.toFixed(1)); c[1].setAttribute('cy', y.toFixed(1));
       if (ph5) {   /* a phone: the tag reads as a caption in the free band under the picture, its leader running down from the place */
@@ -235,7 +237,7 @@
       arg.split('+').forEach(function (key) {
         if (kind === 'gb') { if (key === 'lon') { near([cx, cy], 70); return; } GB.forEach(function (b) { if (b[0] === key) { var t = b[2] * Math.PI / 180; near([cx + (b[3] ? rxB : rxA) * Math.cos(t), cy + (b[3] ? ryB : ryA) * Math.sin(t)], 46); } }); }
         if (kind === 'cw' && key === 'su') near([cx + (ph ? 0 : L.rx[4] * .86), cy + (ph ? L.ry[4] * 1.5 : 0)], 90); });
-      return P.length ? { P: P, k: kind === 'gb' ? 1.75 : 1.9 } : null; }
+      return P.length ? { P: P, k: kind === 'gb' ? 2.8 : 3 } : null; }
     var GB = [['arg', 'Argentina', 158, 0], ['ind', 'India', 22, 0], ['aus', 'Australia', 62, 0], ['can', 'Canada', 232, 0], ['ger', 'Germany', 318, 1], ['usa', 'United States', 196, 1], ['jpn', 'Japan', 272, 1]];
     function make() {
       made = true;
@@ -262,6 +264,8 @@
       /* on the stage itself */
       mk('convR', 'path', 'conv', { fill: 'none' }); mk('convC', 'path', 'conv', { fill: 'none' }); tx('convT', 'conv', 'expected to converge');
       mk('royP', 'path', 'roy', { fill: 'none', 'marker-end': 'url(#en-ml' + gid + ')' }); tx('royT', 'roy', 'fees for patents, brands and software*');
+      /* EN-4 zoom (Elias, 15 Dec: “you could think of it as a solar shield for profits”): on TRIPS a shield of plates closes round the US sun; the fees pass in through it */
+      mk('shdO', 'circle', 'shd o', { fill: 'none', 'vector-effect': 'non-scaling-stroke' }); mk('shdP', 'circle', 'shd', { fill: 'none', pathLength: 100, 'vector-effect': 'non-scaling-stroke' }); tx('shdT', 'shd', 'a solar shield for profits');
       mk('lifeP', 'path', 'life', { fill: 'none' }); tx('lifeT', 'life', 'the lifeline');
       tx('capT', 'tag', '6 Jan 2021 · the Capitol'); tx('xiT', 'tag', 'Xi to Putin · Moscow, 21 March 2023');
       /* EN-4 phase 5 (Elias, 15 Dec: “where the text names a thing the map could show … add a picture of it. Each visual needs a source and a date”):
@@ -323,7 +327,7 @@
       T2.gbName = T2.gbSub = gb('gbSun'); T2.gbInT = gb('gbIn') && !loop; T2.gbOutT = gb('gbOut') && !loop; T2.gbLoanT = gb('gbLoan') && !loop; T2.gbLoopT = gb('gbLoop') && !has('gbRiv');
       T2.gbFinT = gb('gbFin'); T2.gbPrefT = gb('gbPref'); T2.gbSterT = gb('gbSter');
       T2.cw44T = T2.cwUsT = cw('cw44'); V.cwGl = V.cwCo = cw('cwPole') && !gone; T2.cwName = T2.cwSub = cw('cwPole') && !gone; V.cwCn = V.cwVn = T2.cwCnT = T2.cwVnT = cw('cwBloc'); V.cwRu = V.cwKz = T2.cwRuT = T2.cwKzT = T2.cwDate = cw('cwGone');
-      V.convR = V.convC = T2.convT = has('conv'); V.royP = T2.royT = has('roy'); V.lifeP = T2.lifeT = has('life'); T2.capT = has('cap'); T2.xiT = has('xi');
+      V.convR = V.convC = T2.convT = has('conv'); V.royP = T2.royT = has('roy'); V.shdP = V.shdO = T2.shdT = has('shd'); V.lifeP = T2.lifeT = has('life'); T2.capT = has('cap'); T2.xiT = has('xi');
       var so = function (n, on) { var o = on ? '1' : '0'; if (n.style.opacity !== o) n.style.opacity = o; };
       var dataB = wrap.classList.contains('en-yr'), nn = T.compact ? note().replace(/^\* /, '').replace(/\. The picture.*$/, '.').replace(/: the British order is drawn, not measured\./, ': drawn, not measured.').replace(/: the two camps are drawn in\./, ': drawn in.').replace(/: the direction in which fees for patents and brands are paid\. It carries no figure\./, ': the direction the fees are paid in. No figure.') : '';
       if (H.ck) { so(H.yr, false); H.ck._hold = hold; X.flip(H.ck, String(Math.round(st.yf))); }
@@ -333,7 +337,7 @@
       so(H.c1, has('pilX1') && !has('pilH')); so(H.c2, false); so(H.c3, has('pilX3'));
       var an = has('arr3') ? 3 : has('arr2') ? 2 : has('arr1') ? 1 : 0; so(H.arr, gb('arr')); H.arrR.forEach(function (g, i) { var o = !an ? (i < 3 ? '1' : '.5') : (i === an - 1 ? '1' : '.32'); if (g.style.opacity !== o) g.style.opacity = o; g.classList.toggle('enh-now', !!an && i === an - 1); });
       var last5 = ''; if (T.compact) st.fl.forEach(function (f) { if (f.indexOf('ev5') === 0 && E5[f.slice(3)] && EV[f.slice(3)][3] === sc) last5 = f.slice(3); });   /* a phone has room for one caption: the latest */
-      Object.keys(E5).forEach(function (k) { var sc5 = EV[k][3], on = has('ev5' + k) && (sc5 === '*' || sc5 === sc) && !(k === 'gold' && has('ev5dev')) && (!T.compact || k === last5); so(E5[k], on); });
+      Object.keys(E5).forEach(function (k) { var sc5 = EV[k][3], on = has('ev5' + k) && (sc5 === '*' || sc5 === sc) && !(k === 'gold' && has('ev5dev')) && !(k === 'trips' && has('iph')) && (!T.compact || k === last5); so(E5[k], on); });
       Object.keys(P).forEach(function (k) { var o = String(+V[k] || 0); if (P[k].style.opacity !== o) P[k].style.opacity = o; });
       Object.keys(TX).forEach(function (k) { var o = String(+T2[k] || 0); if (TX[k].style.opacity !== o) TX[k].style.opacity = o; });
     }
@@ -378,11 +382,18 @@
       var us = isoB('USA'), cn = isoB('CHN'), ru = isoB('RUS'), Uc = g.Uc || [cx, cy], Cp = cn && cn.p ? cn.p : (g.Cc || [cx + L.rx[4], cy]);
       if (has('conv')) { [['convR', ru], ['convC', cn]].forEach(function (x) { var q = x[1]; if (!q || !q.p) { P[x[0]].setAttribute('d', ''); return; } var c = cut(q.p, Uc, 10, L.rx[1] * .9); set(x[0], { d: 'M' + c[0][0].toFixed(1) + ' ' + c[0][1].toFixed(1) + 'L' + c[1][0].toFixed(1) + ' ' + c[1][1].toFixed(1) }); });
         at('convT', Uc[0], cy - L.ry[4] - 12 / Vw.k); }
-      if (has('roy') && cn && cn.p) { var r1 = cut(cn.p, Uc, (cn.r || 8) + 5, 26); set('royP', { d: bow(r1[0], r1[1], -34) }); var rm = [(r1[0][0] + r1[1][0]) / 2, (r1[0][1] + r1[1][1]) / 2]; atS('royT', Sx(rm[0]), Sy(rm[1]) + 17 * Vw.k + 22); }
+      var coU = gV.querySelector('.orr-sun.u .co'), rCo = (coU && +coU.getAttribute('r')) || 20 / Math.sqrt(Vw.k), rSh = rCo * 2.3;   /* the shield stands round the sun's glow, at any zoom */
+      if (has('shd')) { set('shdP', { cx: Uc[0], cy: Uc[1], r: rSh }); set('shdO', { cx: Uc[0], cy: Uc[1], r: rSh * 1.14 }); TX.shdT.setAttribute('text-anchor', 'start'); atS('shdT', Sx(Uc[0] + rSh * 1.14) + 10, Sy(Uc[1]) - 12); }
+      if (has('ev5trips')) ev5('trips', [Uc[0] - rSh * .81, Uc[1] + rSh * .81], -1, 1, 1.3);   /* the tag's mark where the shield's lower left will stand (the tag comes one cue before it) */
+      if (has('roy') && cn && cn.p) { var r1 = cut(cn.p, Uc, (cn.r || 8) + 5, has('shd') ? rCo * 1.6 : 26); set('royP', { d: bow(r1[0], r1[1], -34) }); var rm = [(r1[0][0] + r1[1][0]) / 2, (r1[0][1] + r1[1][1]) / 2]; atS('royT', Sx(rm[0]), Sy(rm[1]) + 17 * Vw.k + 22); }
       if (has('life') && ru && ru.p && cn && cn.p) { var l1 = cut(ru.p, cn.p, (ru.r || 6) + 4, (cn.r || 8) + 6); set('lifeP', { d: bow(l1[0], l1[1], 10) }); var far = Math.hypot(l1[1][0] - l1[0][0], l1[1][1] - l1[0][1]) * Vw.k > 110; TX.lifeT.style.opacity = far ? '1' : '0'; at('lifeT', l1[0][0] + (l1[1][0] - l1[0][0]) * .4, l1[0][1] + (l1[1][1] - l1[0][1]) * .4 + 16 / Vw.k); }
       if (has('cap')) { TX.capT.setAttribute('text-anchor', 'end'); atS('capT', Sx(Uc[0]) - 8, Sy(Uc[1]) - 50); }
       if (!sc) { var de = isoB('DEU'), fr = isoB('FRA'); if (de && de.p) ev5('maas', de.p, 1, -1, 2.2); }
       if (has('xi') && ru && ru.p) atS('xiT', clamp(Sx(ru.p[0]), PB.ox + 130, PB.ox + PB.wp - 130), Sy(ru.p[1]) - 22);
+      /* EN-4 zoom: with the camera in close, a name of the drawn picture that the box's faded edge would cut waits outside until it fits (the whole view: as before) */
+      var era5 = X.root.dataset.era, zin = Vw.k > 1.01; Object.keys(TX).forEach(function (id) { var t = TX[id], vz = ''; if (zin && t.style.opacity === '1') { if (t._we !== era5) { t._we = era5; try { t._w = t.getComputedTextLength(); } catch (e) { t._w = 0; } }
+        var w = t._w || 0, x = +t.getAttribute('x') || 0, an = t.getAttribute('text-anchor') || 'middle', x0 = an === 'start' ? x : an === 'end' ? x - w : x - w / 2, y = +t.getAttribute('y') || 0;
+        if (x0 < PB.ox + 6 || x0 + w > PB.ox + PB.wp - 6 || y - 11 < PB.oy || y + 4 > PB.oy + PB.hl) vz = 'hidden'; } if (t.style.visibility !== vz) t.style.visibility = vz; });
       /* the panels: under the year, in the left column */
       gH.setAttribute('transform', 'translate(' + HP[0] + ' ' + HP[1] + ')'); var nt = T.compact ? 20 : note() && !has('pil') && !has('count') ? 46 : 0; H.pil.setAttribute('transform', 'translate(0 ' + (T.compact ? 6 : 0) + ')'); H.cnt.setAttribute('transform', 'translate(0 ' + (T.compact ? 6 : 0) + ')'); H.stl.setAttribute('transform', 'translate(0 ' + nt + ')'); H.gh.setAttribute('transform', 'translate(0 ' + nt + ')'); H.iph.setAttribute('transform', 'translate(0 ' + nt + ')');
       if (has('arr')) { var aS = T.compact ? 1 : 1.45, PBa = C.pbox(), aw = (PW + 64) * aS, ah = 160 * aS, free = !has('gbSun');   /* on the empty plate of the first pages it is the picture: large, in the middle */

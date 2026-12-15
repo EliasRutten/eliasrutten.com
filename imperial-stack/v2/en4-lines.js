@@ -36,11 +36,12 @@
   cues('two', 0, 'Moscow the other', ['ev5wp', 'C:cw:su']);
   cues('y1991', 0, 'its victory of 1991', ['C:cw:su']);
   cues('market', 1, 'Russia and China', ['C:iso:RUS+CHN']);
-  cues('trips', 1, 'A treaty called TRIPS', ['C:iso:USA']);
+  cues('trips', 1, 'A treaty called TRIPS', ['C:iso:USA', 'ev5trips']);
+  cues('trips', 1, 'protected patents and copyrights everywhere', ['shd']);   /* EN-4 zoom (Elias, 15 Dec): “a solar shield for profits” */
   cues('trips', 2, 'assembled in China', ['C:iso:CHN']);
   cues('trips', 2, 'Apple in California', ['C:iso:USA+CHN']);
   cues('west', 1, 'stormed the Capitol', ['C:iso:USA']);
-  cues('moscow', 1, 'he said to Putin in 2023', ['C:iso:RUS']);
+  cues('moscow', 1, 'he said to Putin in 2023', ['C:iso:RUS+CHN']);   /* EN-4 zoom: both ends of the lifeline (alone on Russia, 3.4× cut China's sun at the top) */
 
   /* ---------- the two added pages ---------- */
   at('y1944').pages.push({ s: 'What came out instead was a system built on the dollar, pegged to gold at $35 an ounce, in which only the debtors had to adjust.', tag: 'v', cue: [['pegged to gold at $35 an ounce', 'ev5peg']] });
@@ -132,6 +133,7 @@
   D.src.push('British capital abroad: about £3.8bn by 1914, some £1.5bn of it (40.7 per cent) in railways; Herbert Feis, Europe: The World’s Banker, 1870–1914 (1930), as given by David Fieldhouse (link not stored). George Paish’s estimate for the end of 1913 was not less than £4,000 million (1914).',
     'The pound left the gold standard on 21 September 1931. The British Empire Economic Conference, Ottawa, 21 July to 20 August 1932. Sterling devalued from $4.03 to $2.80 on 18 September 1949.',
     'Articles of Agreement of the International Monetary Fund, Bretton Woods, 22 July 1944: par values expressed in gold or in the US dollar of the gold content of 1 July 1944, that is $35 an ounce (the price set on 31 January 1934).',
+    'The Agreement on Trade-Related Aspects of Intellectual Property Rights (TRIPS), Annex 1C of the Marrakesh Agreement Establishing the World Trade Organization, signed 15 April 1994, in force 1 January 1995 (link not stored).',
     'The North Atlantic Treaty, Washington, 4 April 1949. The Warsaw Pact (Treaty of Friendship, Co-operation and Mutual Assistance), Warsaw, 14 May 1955. The Treaty on European Union, Maastricht, 7 February 1992.',
     'Where the centre stood: Giovanni Arrighi’s systemic cycles of accumulation, The Long Twentieth Century (1994): the Genoese (fifteenth to early seventeenth century), the Dutch (late sixteenth to late eighteenth), the British (mid-eighteenth to early twentieth), the American (late nineteenth to today); the dates are his and approximate.');
   /* the two depths: the pattern leaves out the deep scenes */
