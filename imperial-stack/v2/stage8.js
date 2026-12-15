@@ -246,8 +246,8 @@
     /* the picture fades at its box's edges only while the camera has moved in (then bodies reach past the box); at rest the mask is off,
        since a mask over a moving picture makes the browser repaint all of it every frame */
     let boxMask = '', maskOn = null;
-    function maskSync() { const on = !!boxMask && !(compact && EN && EN.on()) && (Vw.k > 1.01 || Math.abs(Vw.x) > .5 || Math.abs(Vw.y) > .5); if (on === maskOn) return; maskOn = on; const m = on ? boxMask : '';
-      /* EN-4 zoom: not on a phone during the telling: its event's caption stands in the band under the picture's box, which the mask would hide once the camera is in close (the whole view leaves that band open too) */
+    function maskSync() { const on = !!boxMask && !(ph && compact && EN && EN.on()) && (Vw.k > 1.01 || Math.abs(Vw.x) > .5 || Math.abs(Vw.y) > .5); if (on === maskOn) return; maskOn = on; const m = on ? boxMask : '';
+      /* EN-4 zoom: not on a phone held upright during the telling: its event's caption stands in the band under the picture's box, which the mask would hide once the camera is in close (the whole view leaves that band open too) */
       svg.style.webkitMaskImage = m; svg.style.maskImage = m; svg.style.webkitMaskComposite = on ? 'source-in' : ''; svg.style.maskComposite = on ? 'intersect' : ''; }
     function box() {
       fitTrack();

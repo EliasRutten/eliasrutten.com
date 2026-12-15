@@ -223,7 +223,7 @@
     function ev5(k, p, sx, sy, m) { var g = E5[k]; if (!g || g.style.opacity === '0' || !p) return; var x = Sx(p[0]), y = Sy(p[1]), PB = C.pbox(), ph5 = !!(L.ph || T.compact), dx = ph5 ? 16 : 30, dy = (ph5 ? 26 : 34) * (m || 1);
       var c = g.children, tx0 = x + sx * dx, ty = y + sy * dy; if (g._we !== X.root.dataset.era) { g._we = X.root.dataset.era; try { g._w = Math.max(c[3].getComputedTextLength(), c[4].getComputedTextLength()) + 30; } catch (e) { g._w = 330; } } var wide = g._w || 330;
       var inF = x > PB.ox + 4 && x < PB.ox + PB.wp - 4 && y > PB.oy + 4 && y < PB.oy + PB.hl - 4, vz = inF ? '' : 'hidden'; if (g.style.visibility !== vz) g.style.visibility = vz; if (!inF) return;   /* EN-4 zoom: the camera in close can leave a tag's place out of the frame; the tag waits till it is back */
-      if (sx > 0 && tx0 + wide > PB.ox + PB.wp - 8) { sx = -1; tx0 = x - dx; } if (sx < 0 && tx0 - wide < PB.ox + 8) { sx = 1; tx0 = x + dx; }
+      if (sx > 0 && tx0 + wide > PB.ox + PB.wp - 8) { sx = -1; tx0 = x - dx; } if (sx < 0 && tx0 - wide < PB.ox + 8) { sx = 1; tx0 = x + dx; } g._sx = sx;
       c[0].setAttribute('d', 'M' + x.toFixed(1) + ' ' + y.toFixed(1) + 'L' + tx0.toFixed(1) + ' ' + (ty - 6).toFixed(1)); c[1].setAttribute('cx', x.toFixed(1)); c[1].setAttribute('cy', y.toFixed(1));
       if (ph5) {   /* a phone: the tag reads as a caption in the free band under the picture, its leader running down from the place */
         var mx = PB.ox + PB.wp / 2, my = HP[1] + 58; c[0].setAttribute('d', 'M' + x.toFixed(1) + ' ' + y.toFixed(1) + 'L' + mx.toFixed(1) + ' ' + (my - 17).toFixed(1)); c[2].style.display = 'none';
@@ -327,7 +327,7 @@
       T2.gbName = T2.gbSub = gb('gbSun'); T2.gbInT = gb('gbIn') && !loop; T2.gbOutT = gb('gbOut') && !loop; T2.gbLoanT = gb('gbLoan') && !loop; T2.gbLoopT = gb('gbLoop') && !has('gbRiv');
       T2.gbFinT = gb('gbFin'); T2.gbPrefT = gb('gbPref'); T2.gbSterT = gb('gbSter');
       T2.cw44T = T2.cwUsT = cw('cw44'); V.cwGl = V.cwCo = cw('cwPole') && !gone; T2.cwName = T2.cwSub = cw('cwPole') && !gone; V.cwCn = V.cwVn = T2.cwCnT = T2.cwVnT = cw('cwBloc'); V.cwRu = V.cwKz = T2.cwRuT = T2.cwKzT = T2.cwDate = cw('cwGone');
-      V.convR = V.convC = T2.convT = has('conv'); V.royP = T2.royT = has('roy'); V.shdP = V.shdO = T2.shdT = has('shd'); V.lifeP = T2.lifeT = has('life'); T2.capT = has('cap'); T2.xiT = has('xi');
+      V.convR = V.convC = T2.convT = has('conv'); V.royP = T2.royT = has('roy'); if (has('ev5trips') && !has('iph') && E5.trips && E5.trips._sx > 0) T2.royT = false;   /* EN-4 zoom: where TRIPS's tag has no room on the left it stands where the fees' label would (the note under the year says what the line is) */ V.shdP = V.shdO = T2.shdT = has('shd'); V.lifeP = T2.lifeT = has('life'); T2.capT = has('cap'); T2.xiT = has('xi');
       var so = function (n, on) { var o = on ? '1' : '0'; if (n.style.opacity !== o) n.style.opacity = o; };
       var dataB = wrap.classList.contains('en-yr'), nn = T.compact ? note().replace(/^\* /, '').replace(/\. The picture.*$/, '.').replace(/: the British order is drawn, not measured\./, ': drawn, not measured.').replace(/: the two camps are drawn in\./, ': drawn in.').replace(/: the direction in which fees for patents and brands are paid\. It carries no figure\./, ': the direction the fees are paid in. No figure.') : '';
       if (H.ck) { so(H.yr, false); H.ck._hold = hold; X.flip(H.ck, String(Math.round(st.yf))); }
