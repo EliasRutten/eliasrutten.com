@@ -15,7 +15,7 @@
   /* ---------- places ([lon, lat]) ---------- */
   var P = { london: [-0.13, 51.51], washington: [-77.04, 38.91], newyork: [-74.0, 40.71], moscow: [37.62, 55.75], beijing: [116.4, 39.9], genoa: [8.93, 44.41], amsterdam: [4.9, 52.37],
     buenos: [-58.38, -34.6], montreal: [-73.57, 45.5], bombay: [72.88, 19.08], sydney: [151.21, -33.87], cape: [18.42, -33.92], calcutta: [88.36, 22.57], shenzhen: [114.06, 22.54], cupertino: [-122.03 + 360, 37.32],
-    seville: [-5.98, 37.39], mexico: [-99.13, 19.43], potosi: [-65.75, -19.58], berlin: [13.4, 52.52], tokyo: [139.69, 35.69], cairo: [31.24, 30.04], lagos: [3.38, 6.52], kl: [101.69, 3.14], ottawa: [-75.7, 45.42],
+    seville: [-5.98, 37.39], caffa: [35.38, 45.03], mexico: [-99.13, 19.43], potosi: [-65.75, -19.58], berlin: [13.4, 52.52], tokyo: [139.69, 35.69], cairo: [31.24, 30.04], lagos: [3.38, 6.52], kl: [101.69, 3.14], ottawa: [-75.7, 45.42],
     bw: [-71.44, 44.26], gulf: [50.1, 26.29], brasilia: [-47.88, -15.79], seoul: [126.98, 37.57], bangkok: [100.5, 13.76], jakarta: [106.85, -6.21], brussels: [4.35, 50.85], frankfurt: [8.68, 50.11], maastricht: [5.69, 50.85],
     shanghai: [121.47, 31.23], delhi: [77.21, 28.61], kyiv: [30.52, 50.45], sv: [-122.06 + 360, 37.39], sf: [-122.42, 37.77] };
   /* ---------- members (ISO 3166-1 numeric, world-atlas): only lists with a date and a document ---------- */
@@ -41,9 +41,12 @@
       [{ k: 'leg', id: 'a', a: P.genoa, b: P.amsterdam, bow: -.22, cls: 'mf', ms: 900 }, { k: 'leg', id: 'b', a: P.amsterdam, b: P.london, bow: .35, cls: 'mf', ms: 600, delay: 900 }, { k: 'leg', id: 'c', a: P.london, b: P.newyork, bow: .16, cls: 'mf', ms: 1300, delay: 1500 }],
       [{ k: 'lab', id: 'seq', at: [-30, 37.5], n: 'TRADE · PRODUCTION · FINANCE · THE STATE', d: 'the sequence, each time', cls: 'sm' }]] },
     l2: { form: 'map', pages: [
-      [{ k: 'view', box: [-100, -25, 30, 55], pbox: [-90, -20, 20, 50] }, { k: 'seat', id: 'ge', at: P.genoa, n: 'GENOA', d: '15th to early 17th century', side: 'r', cls: 'hub' }],
+      [{ k: 'view', box: [-6, 36, 62, 54], pbox: [0, 38, 52, 52] }, { k: 'seat', id: 'ge', at: P.genoa, n: 'GENOA', d: '15th to early 17th century', side: 'l', cls: 'hub' }],
+      [{ k: 'seat', id: 'cf', at: P.caffa, n: 'CRIMEA', d: 'the western end of the overland route', side: 'b', cls: 'sm', delay: 700 }, { k: 'leg', id: 'bs', a: P.genoa, b: P.caffa, bow: .12, g: 'ship', cls: 'mf', ms: 1600, delay: 300 },
+       { k: 'view', box: [-6, 34, 90, 56], pbox: [0, 36, 82, 54] }, { k: 'leg', id: 'ch', a: P.caffa, b: [84, 42.5], bow: -.08, g: 'box', n: 'the overland route to China, kept open by the Mongol empire', lt: .5, ly: -12, cls: 'mf', ms: 1800, delay: 1900 }],
+      [],
       [{ k: 'lab', id: 'war', at: [10, 49.5], n: 'the protection-producing industry', d: 'war, after Frederic Lane', cls: 'sm' }],
-      [{ k: 'seat', id: 'sp', at: P.seville, n: 'SPAIN', d: 'the military muscle', side: 'l', dy: 6 }, { k: 'leg', id: 'cq', a: P.seville, b: P.mexico, bow: .18, g: 'ship', n: 'global conquest', ly: -10, cls: 'gd', ms: 1700, delay: 300 },
+      [{ k: 'view', box: [-100, -22, 90, 58], pbox: [-90, -20, 82, 56] }, { k: 'seat', id: 'sp', at: P.seville, n: 'SPAIN', d: 'the military muscle', side: 'l', dy: 6 }, { k: 'leg', id: 'cq', a: P.seville, b: P.mexico, bow: .18, g: 'ship', n: 'global conquest', ly: -10, cls: 'gd', ms: 1700, delay: 300 },
        { k: 'leg', id: 'fi', a: P.genoa, b: P.seville, bow: .3, g: 'coin', n: 'the financial management', lt: .45, ly: 22, cls: 'ln', ms: 800 }]] },
     l3: { form: 'map', pages: [
       [{ k: 'view', box: [-10, 44, 16, 58], pbox: [-6, 46, 10, 56] }, { k: 'seat', id: 'am', at: P.amsterdam, n: 'AMSTERDAM', d: 'late 16th to most of the 18th c.', side: 'r', cls: 'hub' }, { k: 'seat', id: 'lo', at: P.london, n: 'ENGLAND', side: 'l', cls: 'sm' }],
@@ -194,10 +197,10 @@
     MINI = X.mapkit.make(h.querySelector('.mh'), { cls: 'mini', id: 'mkm', safe: function (R) { return { l: 14, t: PH() ? 10 : 44, r: R.w - 14, b: R.h - 12 }; } }); MINI.host = h; return MINI;
   }
   /* the longue durée's “Where the centre stood” (v2/orderin.js) stands in the left column while the map shows the same seats; it goes back after */
-  function arrAside() { var g = stageEl && stageEl.querySelector('.orr-enhs g.enh-arr'); if (!g) return; g.style.transform = ''; if (!X.root.classList.contains('en5-mapon')) return;
+  function arrAside() { var g = stageEl && stageEl.querySelector('.orr-enhs g.enh-arr'); if (!g) return; g.style.transition = 'none'; g.style.transform = ''; if (!X.root.classList.contains('en5-mapon')) return;
     var r = g.getBoundingClientRect(), sr = stageEl.getBoundingClientRect(); if (!r.width) return; var t = g.getAttribute('transform') || '', m = /translate\(\s*([-\d.]+)[ ,]+([-\d.]+)\s*\)/.exec(t), x0 = m ? +m[1] : 0, y0 = m ? +m[2] : 0;
     var yr = stageEl.querySelector('.orr-fn'), fb = yr && yr.getClientRects().length ? yr.getBoundingClientRect() : null, tx = 18 - (r.left - sr.left), ty = (fb ? fb.bottom - sr.top + 16 : 230) - (r.top - sr.top);
-    g.style.transform = 'translate(' + (x0 + tx).toFixed(1) + 'px, ' + (y0 + ty).toFixed(1) + 'px)'; g.style.transition = 'transform .5s cubic-bezier(.2,.8,.2,1)'; }
+    void g.getBoundingClientRect(); g.style.transition = 'transform .5s cubic-bezier(.2,.8,.2,1)'; g.style.transform = 'translate(' + (x0 + tx).toFixed(1) + 'px, ' + (y0 + ty).toFixed(1) + 'px)'; }
   function off(which) {
     if (!which || which === 'map') { var ga = stageEl && stageEl.querySelector('.orr-enhs g.enh-arr'); if (ga) ga.style.transform = ''; }
     if ((!which || which === 'map') && MAP) { MAP.el.classList.remove('on'); MAP.stop(); X.root.classList.remove('en5-mapon'); }

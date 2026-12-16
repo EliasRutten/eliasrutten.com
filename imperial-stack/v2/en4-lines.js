@@ -76,7 +76,8 @@
       'Before we get to 1944 and the dollar, we go back to the thirteenth century, because what the United States is doing today has been done three times before: by Genoa, by Amsterdam and by London.',
       'A centre grows rich on trade and production; its methods spread; profits fall; its capital withdraws into finance; and the state is put to work to defend the returns.',
       'Watch for that sequence. It returns in every era of this telling.']],
-    ['l2', 'Genoa', 'l1', 'type', '15  ', [
+    ['l2', 'Genoa', 'l1', 'type', '13  ', [
+      'In the 13th century, numerous Italian city-states expanded their trading efforts in the east. The Genoese in particular made their fortunes on the overland route to China, which the Mongol empire kept open and safe, and on their near-monopoly over its western end on the Black Sea, in Crimea.',
       'The getting was good as long as there were goods to be gotten, and everyone became more prosperous in the process.',
       'War became the sink for excess capital, part of what the historian Frederic Lane, on whom Arrighi draws, called the ‘protection-producing industry’.',
       'Spain provided the military muscle for global conquest, while Genoa provided the financial management, launching what Arrighi counts as the first global cycle of capitalism.']],
