@@ -1,4 +1,4 @@
-/* EN-4 phase 4 (14 Dec 2026): the telling is the film in two depths (v2/en4.js, en4-lines.js). A first visit gets “The pattern”, 28 scenes: title cards, the
+/* EN-4 phase 4 (14 Dec 2026): the telling is the film in two depths (v2/en4.js, en4-lines.js). A first visit gets “The pattern”, 30 scenes (EN-5c): title cards, the
    newsreel, the ruptures (a press finishes one before it turns the page), the end card after the last scene, the choice of depth on “Tell it again”.
    EN-1 (12 Dec 2026) · the order's entrance: the shared narrator's box and the order's introduction (Elias, 22 beats, on the tab's own
    stage; the lens, the hologram with its lit eyes, the timeline that unlocks, the flip clock, the guest panels of the left column). It replaces what entry-check.js and the OR9/OR10 checks checked of the
@@ -70,7 +70,7 @@ const QUIET = { 'isx-simtour': 'off', 'isx-insights': 'off', 'isx-tips-globe': '
     for (const k of ['profit']) D[k].intro.forEach(B => B.pages.forEach(P => { (P.cue || []).forEach(q => { if (q[0] && P.s.indexOf(q[0]) < 0) bad.push([k, B.id, q[0]]); }); if (!/^(v|vf|n)$/.test(P.tag || '')) untag.push([k, B.id]); if (!(P.cue || []).length && !(P.on || []).length && B.pages.length === 1 && B.id !== 'globe') long.push([k, B.id]); }));
     ok('every cue is named by words that stand in its page', !bad.length, bad); ok('every page says whose words it is (v, vf or n)', !untag.length, untag);
     const NB = await p.evaluate(() => [ISX.LINES.profit.beatsOf('pattern').length, ISX.LINES.profit.beatsOf('longue').length, ISX.LINES.profit.beatsOf('pattern').map(b => b.id)]);
-    ok('the order: the pattern 28 scenes, the longue durée 46, a scene of the pattern for each chapter’s chip', NB[0] === 28 && NB[1] === 46 && Object.values(D.profit.steps).every(id => NB[2].includes(id)), NB.slice(0, 2));
+    ok('the order: the pattern 30 scenes, the longue durée 48 (EN-5c: 1945 and 1949 added), a scene of the pattern for each chapter’s chip', NB[0] === 30 && NB[1] === 48 && Object.values(D.profit.steps).every(id => NB[2].includes(id)), NB.slice(0, 2));
     await c.close(); }
 
   for (const [W, H] of sizes) { const ph = W < 641, tag = W + '×' + H;
@@ -111,7 +111,7 @@ const QUIET = { 'isx-simtour': 'off', 'isx-insights': 'off', 'isx-tips-globe': '
         await p.evaluate(() => document.querySelector('#isx-nrb .nrb-skip').click()); await sleep(500);
         ok(tag + ' “Tell it again” asks one thing, which depth: two buttons, the first in focus; Escape closes it', await p.evaluate(() => { const k = document.getElementById('en4-pick'); return !!k && [...k.querySelectorAll('button')].map(b => b.dataset.depth).join() === 'pattern,longue' && document.activeElement === k.querySelector('button') && k.querySelectorAll('a, input, p, h2').length === 0; }) && await (async () => { await p.keyboard.press('Escape'); await sleep(300); const gone = await p.evaluate(() => !document.getElementById('en4-pick') && !ISX.narrator.on); await p.evaluate(() => ISX.orrEnLive.pick()); await sleep(300); return gone; })());
         await p.evaluate(() => document.querySelector('#en4-pick [data-depth="longue"]').click());
-        ok(tag + ' the choice tells it again, in the depth chosen (the longue durée, 46 scenes)', await boxOn(p, 'profit', 'intro') && await p.evaluate(() => ISX.orrEnLive.depth() === 'longue' && ISX.narrator.where().beats === 46 && !document.getElementById('en4-pick'))); await c.close(); }
+        ok(tag + ' the choice tells it again, in the depth chosen (the longue durée, 48 scenes)', await boxOn(p, 'profit', 'intro') && await p.evaluate(() => ISX.orrEnLive.depth() === 'longue' && ISX.narrator.where().beats === 48 && !document.getElementById('en4-pick'))); await c.close(); }
       if (ph) { const { c, p } = await page('#profit', W, H); await boxOn(p, 'profit', 'intro');   /* EN-1b: the stage lay over the phone's top bar while the order was told */
         const open = await p.locator('#isx-ph-pickb').tap({ timeout: 6000 }).then(() => sleep(600)).then(() => p.evaluate(() => { const it = document.querySelector('.pp-i[data-for="isx-v-map"]'), r = it.getBoundingClientRect(), e = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return document.getElementById('isx-ph-pickb').getAttribute('aria-expanded') === 'true' && !!e && it.contains(e); }), () => false);
         ok(tag + ' while the order is told the top bar answers: the tab picker opens, above the telling', open);

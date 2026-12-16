@@ -273,22 +273,40 @@
       if (!ph5 && (k === 'nato' || k === 'wp' || (k === 'dev' && has('gbWar')))) { var fr = free5(g, x, y, sx, sy, m || 1, dx, dy / (m || 1), wide, PB); sx = fr[0]; tx0 = x + sx * dx; ty = y + fr[1] * dy / (m || 1) * fr[2]; g._sx = sx; }   /* EN-5c: the camps' tags stand off the bodies and the names (Elias, 15 Dec: “a bit difficult to read”) */
       c[0].setAttribute('d', 'M' + x.toFixed(1) + ' ' + y.toFixed(1) + 'L' + tx0.toFixed(1) + ' ' + (ty - 6).toFixed(1)); c[1].setAttribute('cx', x.toFixed(1)); c[1].setAttribute('cy', y.toFixed(1));
       if (ph5) {   /* a phone: the tag reads as a caption in the free band under the picture, its leader running down from the place */
-        var mx = PB.ox + PB.wp / 2, my = HP[1] + 58, lx5 = lead5(g, x, y, mx, my - 17, PB); c[0].setAttribute('d', 'M' + x.toFixed(1) + ' ' + y.toFixed(1) + 'L' + lx5.toFixed(1) + ' ' + (my - 17).toFixed(1)); c[2].style.display = 'none';
+        gate5(); var SW = W44 && W44.R ? Math.min(W44.R[0], PB.wp) : PB.wp, mx = W44 && W44.R ? W44.R[0] / 2 : PB.ox + PB.wp / 2, my = HP[1] + 58;
+        var ho = document.querySelector('#isx-nrb .nrb-holo'), hr = ho && ho.getClientRects().length ? ho.getBoundingClientRect() : null, sr6 = stage.getBoundingClientRect();   /* EN-5c: the caption stops short of the portrait that stands over the box's corner */
+        if (hr && hr.top - sr6.top < my + 24 && hr.left - sr6.left > 120) { var hl = hr.left - sr6.left - 10; SW = Math.min(SW, hl - 8); mx = 8 + SW / 2; }
+        var lx5 = lead5(g, x, y, mx, my - 17, PB); c[0].setAttribute('d', 'M' + x.toFixed(1) + ' ' + y.toFixed(1) + 'L' + lx5.toFixed(1) + ' ' + (my - 17).toFixed(1)); c[2].style.display = 'none';
         [c[3], c[4]].forEach(function (t, i) { t.setAttribute('x', mx.toFixed(1)); t.setAttribute('y', (my + i * 16).toFixed(1)); t.setAttribute('text-anchor', 'middle');
-          if (t._fit !== X.root.dataset.era) { t._fit = X.root.dataset.era; t.style.fontSize = ''; var w = t.getComputedTextLength(), mw = PB.wp - 24; if (w > mw) t.style.fontSize = (parseFloat(getComputedStyle(t).fontSize) * mw / w).toFixed(1) + 'px'; } }); return; }
+          var fk = X.root.dataset.era + '|' + Math.round(SW) + '|' + document.fonts.status; if (t._fit !== fk) { t._fit = fk; t.style.fontSize = '';   /* EN-5c: fitted again once the era's fonts have loaded (the Cold War tag's italic line ran off a 360 px phone) */ if (t._full == null) t._full = t.textContent; if (t.firstElementChild) t.textContent = t._full; var w = t.getComputedTextLength(), mw = SW - 24, fz = parseFloat(getComputedStyle(t).fontSize) * mw / w;
+            if (w > mw && (fz >= 10.5 || i === 0)) t.style.fontSize = fz.toFixed(1) + 'px';
+            else if (w > mw) { t.style.fontSize = '10.5px'; var ws = t._full.split(' '), h2 = Math.ceil(ws.length / 2); t.textContent = ''; [ws.slice(0, h2).join(' '), ws.slice(h2).join(' ')].forEach(function (ln, j) { t.appendChild(el('tspan', { x: mx.toFixed(1), dy: j ? '13' : '0' }, ln)); }); } }   /* EN-5c: never under the 10.5 px floor: the source line takes two lines instead */
+          if (t.firstElementChild) [].forEach.call(t.children, function (sp) { sp.setAttribute('x', mx.toFixed(1)); }); }); return; }
       var ix = sx > 0 ? tx0 + 4 : tx0 - 22; c[2].setAttribute('transform', 'translate(' + ix.toFixed(1) + ' ' + (ty - 15).toFixed(1) + ') scale(.47)');
-      var t0 = sx > 0 ? tx0 + 26 : tx0 - 26, an = sx > 0 ? 'start' : 'end'; [c[3], c[4]].forEach(function (t, i) { t.setAttribute('x', t0.toFixed(1)); t.setAttribute('y', (ty + i * 15).toFixed(1)); t.setAttribute('text-anchor', an); }); }
+      var t0 = sx > 0 ? tx0 + 26 : tx0 - 26, an = sx > 0 ? 'start' : 'end'; [c[3], c[4]].forEach(function (t, i) { if (t.firstElementChild) { t.textContent = t._full; t._fit = ''; t.style.fontSize = ''; } t.setAttribute('x', t0.toFixed(1)); t.setAttribute('y', (ty + i * 15).toFixed(1)); t.setAttribute('text-anchor', an); }); }
     /* EN-5c · what a tag must not cover: the picture's bodies and its names, in the stage's coordinates (read only while a camps' tag is up) */
-    function obst5(g) { var sr = stage.getBoundingClientRect(), o = [], oth = g === E5.nato ? E5.wp : g === E5.wp ? E5.nato : null;
+    function obst5(g) { var sr = stage.getBoundingClientRect(), o = [], oth = g === E5.nato ? E5.wp : g === E5.wp ? E5.nato : g === E5.ott ? E5.gold : g === E5.gold ? E5.ott : null;
       stage.querySelectorAll('svg.orr-svg circle').forEach(function (c) { if (g.contains(c)) return; var r = c.getBoundingClientRect(); if (r.width < 5 || r.width > 160 || !c.getClientRects().length) return; var e = c, v = 1; while (e && e.tagName !== 'svg') { var cs = getComputedStyle(e); if (cs.opacity === '0' || cs.visibility === 'hidden' || cs.display === 'none') { v = 0; break; } e = e.parentNode; } if (v) o.push([r.left - sr.left, r.top - sr.top, r.right - sr.left, r.bottom - sr.top]); });
       stage.querySelectorAll('svg.orr-svg text').forEach(function (t) { if (g.contains(t) || (oth && oth.contains(t)) || !t.textContent.trim()) return; var r = t.getBoundingClientRect(); if (!r.width) return; var e = t, v = 1; while (e && e.tagName !== 'svg') { var cs = getComputedStyle(e); if (+cs.opacity < .2 || cs.visibility === 'hidden' || cs.display === 'none') { v = 0; break; } e = e.parentNode; } if (v) o.push([r.left - sr.left - 2, r.top - sr.top - 2, r.right - sr.left + 2, r.bottom - sr.top + 2]); });
       return o; }
-    function hits5(a, O) { var n = 0; O.forEach(function (b) { if (a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3]) n++; }); return n; }
-    function free5(g, x, y, sx, sy, m, dx, dy, wide, PB) { var ot = g === E5.wp && E5.nato && E5.nato.style.opacity !== '0' ? E5.nato._rc : null, key = Math.round(x) + ',' + Math.round(y) + ',' + Math.round(wide) + (ot ? ',' + ot.map(Math.round).join(':') : ''); if (g._fk === key) return g._fr; var O = obst5(g), best = null; if (ot) O.push(ot);
+    function hits5(a, O) { var n = 0; O.forEach(function (b) { if (a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3]) n += b[4] == null ? 1 : b[4]; }); return n; }
+    function free5(g, x, y, sx, sy, m, dx, dy, wide, PB) { var pr = g === E5.wp ? E5.nato : g === E5.gold ? E5.ott : null, ot = pr && pr.style.opacity !== '0' ? pr._rc : null, key = Math.round(x) + ',' + Math.round(y) + ',' + Math.round(wide) + (ot ? ',' + ot.map(Math.round).join(':') : ''); if (g._fk === key) return g._fr; var O = obst5(g), best = null; if (ot) O.push(ot);
       [[sx, sy, m], [sx, -sy, m], [-sx, sy, m], [-sx, -sy, m], [sx, sy, m * 1.9], [sx, -sy, m * 1.9], [-sx, sy, m * 1.9], [-sx, -sy, m * 1.9], [sx, sy, m * 2.8], [-sx, sy, m * 2.8]].forEach(function (c, i) {
         var tx0 = x + c[0] * dx, ty = y + c[1] * dy * c[2], r = c[0] > 0 ? [tx0, ty - 17, tx0 + wide, ty + 21] : [tx0 - wide, ty - 17, tx0, ty + 21];
-        gate5(); var GR = W44.gate, ov = Math.max(0, GR.l - 10 - r[0]) + Math.max(0, r[2] - GR.r - 10) + Math.max(0, GR.t - r[1]) + Math.max(0, r[3] - GR.b); if (ov > 40) return; var n = hits5(r, O) * 10 + (ot && hits5(r, [ot]) ? 60 : 0) + ov * .5 + i * .1; if (!best || n < best[0]) best = [n, c, r]; });
+        gate5(); var GR = W44.gate, ov = Math.max(0, GR.l - 10 - r[0]) + Math.max(0, r[2] - GR.r - 10) + Math.max(0, GR.t - r[1]) + Math.max(0, r[3] - GR.b); if (ov > 40 || (c[0] > 0 && tx0 + wide > PB.ox + PB.wp - 8) || (c[0] < 0 && tx0 - wide < PB.ox + 8)) return; var n = hits5(r, O) * 10 + (ot && hits5(r, [ot]) ? 60 : 0) + ov * .5 + i * .1; if (!best || n < best[0]) best = [n, c, r]; });
       g._fk = key; g._fr = best ? best[1] : [sx, sy, m]; g._rc = best ? best[2] : null; return g._fr; }
+    /* 1932: Ottawa's and off gold's tags stand at whichever of the fort's bastions leaves them clear of the walls' names and of each other */
+    function pick5(k, tips) { var g = E5[k]; if (!g || g.style.opacity === '0') return null; var pr = k === 'gold' ? E5.ott : null, ot = pr && pr.style.opacity !== '0' ? pr._rc : null;
+      var key = tips.map(function (t) { return Math.round(Sx(t[0])) + ',' + Math.round(Sy(t[1])); }).join(';') + (ot ? '|' + ot.map(Math.round).join(':') : ''); if (g._pk === key && !anRun()) return g._pv;
+      var O = obst5(g); if (ot) O.push(ot.slice(0, 4).concat([8])); if (F5.rq) F5.rq.forEach(function (q) { var x = Sx(q[0]), y = Sy(q[1]); O.push([x - 6, y - 6, x + 6, y + 6, .25]); });   /* the walls themselves (a tag may cross a wall before it crosses a name) */
+      var sr5 = stage.getBoundingClientRect(); ['gbPrefT', 'gbSterT', 'gbFinT', 'gbName'].forEach(function (id) { var t = TX[id]; if (!t || t.style.opacity === '0') return; var q = t.getBoundingClientRect(); if (q.width) O.push([q.left - sr5.left - 4, q.top - sr5.top - 4, q.right - sr5.left + 4, q.bottom - sr5.top + 4, 4]); });   /* the fence's own names, even while they fade in */
+      document.querySelectorAll('.en4-plate.on .it').forEach(function (it) { var q = it.getBoundingClientRect(); if (q.width) O.push([q.left - sr5.left - 8, q.top - sr5.top - 8, q.right - sr5.left + 8, q.bottom - sr5.top + 8, 6]); });   /* and the archive's pieces */ gate5(); var GR = W44.gate, wide = g._w || 330, best = null;
+      tips.forEach(function (t) { var x = Sx(t[0]), y = Sy(t[1]); [[1, 1, 1], [-1, 1, 1], [1, -1, 1], [-1, -1, 1], [1, 1, 1.7], [-1, 1, 1.7], [1, -1, 1.7], [-1, -1, 1.7]].forEach(function (c, i) {
+        var tx0 = x + c[0] * 30, ty = y + c[1] * 34 * c[2], r = c[0] > 0 ? [tx0, ty - 17, tx0 + wide, ty + 21] : [tx0 - wide, ty - 17, tx0, ty + 21];
+        var PB = C.pbox(); if ((c[0] > 0 && tx0 + wide > PB.ox + PB.wp - 8) || (c[0] < 0 && tx0 - wide < PB.ox + 8)) return;   /* where ev5 would turn the tag round */
+        var ov = Math.max(0, GR.l - 10 - r[0]) + Math.max(0, r[2] - GR.r - 10) + Math.max(0, GR.t - r[1]) + Math.max(0, r[3] - GR.b); if (ov > 8) return;
+        var n = hits5(r, O) * 10 + ov + i * .05; if (!best || n < best[0]) best = [n, t, c, r]; }); });
+      g._pk = key; g._pv = best; g._rc = best ? best[3] : null; return best; }
     function lead5(g, x, y, ex, ey, PB) { var key = Math.round(x) + ',' + Math.round(y); if (g._lk === key) return g._lx; var O = obst5(g), half = Math.min(150, PB.wp / 2 - 20), best = ex, bn = 1e9;
       for (var i = 0; i <= 12; i++) { var cx5 = ex + (i % 2 ? 1 : -1) * Math.ceil(i / 2) * half / 6, n = 0;
         for (var j = 1; j < 20; j++) { var u = j / 20, px = x + (cx5 - x) * u, py = y + (ey - y) * u; n += hits5([px - 1, py - 1, px + 1, py + 1], O); }
@@ -444,7 +462,7 @@
         sa(o.b, { x: X0, y: Y0, width: W, height: H, rx: 2 / k, 'stroke-width': lw(1.3) }); sa(o.f, { x: X0, y: Y0, width: l2 / k, height: H });
         sa(o.l, { d: 'M' + (X0 + lv / k).toFixed(1) + ' ' + (Y0 - 3 / k).toFixed(1) + 'v' + (H + 6 / k).toFixed(1), 'stroke-width': lw(1.4), 'stroke-dasharray': (2 / k).toFixed(2) + ' ' + (2 / k).toFixed(2) }); op(o.l, drop > .05 ? 1 : 0);
         TX['ves' + i].setAttribute('text-anchor', 'end'); atS('ves' + i, vx - 8, y + th - 1); });
-      [['vesT', -14], ['vesN', 4 * tg + 8], ['ves49', 4 * tg + 24]].forEach(function (v) { TX[v[0]].setAttribute('text-anchor', 'start'); atS(v[0], vx - lab, vy0 + v[1]); if (cap6 && v[0] !== 'vesT') op(TX[v[0]], 0); });
+      [['vesT', -14], ['vesN', 4 * tg + 8], ['ves49', 4 * tg + 24]].forEach(function (v) { TX[v[0]].setAttribute('text-anchor', 'start'); atS(v[0], vx - lab, vy0 + v[1]); if (cap6) op(TX[v[0]], 0); });
       /* the key, on the picture */
       gate5(); var PB = C.pbox(), fT = T.compact || ph, G5 = W44.gate, kx = fT ? PB.ox + 12 : G5.r - 330, ky = fT ? G5.b - 104 : G5.b - 50;
       F5.key.setAttribute('transform', 'translate(' + kx.toFixed(1) + ' ' + ky.toFixed(1) + ')');
@@ -494,18 +512,18 @@
             if (!ph || /^(India|Canada|Argentina)$/.test(p[0])) T5(side ? q[0] - 9 : q[0], side ? q[1] + 4 : q[1] + (up ? -10 : 19), p[0].toUpperCase(), { a: side ? 'end' : 'middle', fs: fs * .88 }); });
           E('circle', { cx: U[0], cy: U[1], r: ur + (ph ? 4 : 7), style: 'opacity:' + kn.toFixed(2) }, 'knot');
           if (!ph) T5(lon[0] - rx - 4, lon[1] - ry - 30, 'BRITAIN’S TETHERS, RE-TIED TO WASHINGTON', { a: 'start', c: 'l i2', fs: fs * .86 });
-          var bx = ph ? [U[0] - 60, U[0] + 60] : [U[0] + 150, U[0] + 290], by = ph ? U[1] - 74 : U[1] + 6, bw = ph ? 50 : 76, bh = ph ? 26 : 38;
+          var bw = ph ? 50 : 76, bh = ph ? 26 : 38, bx = ph ? [U[0] - 60, U[0] + 60] : [U[0] + 150, U[0] + 290], by = ph ? Math.max(U[1] - 74, G2.t + 14 + bh + 34) : U[1] + 6;   /* a small phone: the tag stays under the page's top bar */
           [['IMF', bx[0], -1], ['WORLD BANK', bx[1], 1]].forEach(function (b) { var x = b[1] + (1 - ins) * 40 * (ph ? b[2] : 1), y = by, a = Math.atan2(y - bh * .4 - U[1], x - U[0]), cs = 'bld" style="opacity:' + ins.toFixed(2);
             E('path', { d: 'M' + (x - bw / 2) + ' ' + (y - bh * .55) + 'L' + x + ' ' + (y - bh * .98) + 'L' + (x + bw / 2) + ' ' + (y - bh * .55) + 'Z' }, cs);
             for (var i = 0; i < 4; i++) E('rect', { x: x - bw / 2 + 4 + i * (bw - 8) / 3.6, y: y - bh * .5, width: ph ? 3 : 4.5, height: bh * .78 }, cs);
             E('rect', { x: x - bw / 2 - 2, y: y + bh * .3, width: bw + 4, height: ph ? 3 : 4 }, cs);
             E('path', { d: 'M' + (U[0] + Math.cos(a) * (ur + 9)).toFixed(1) + ' ' + (U[1] + Math.sin(a) * (ur + 9)).toFixed(1) + 'L' + (x - Math.cos(a) * bw * .62).toFixed(1) + ' ' + (y - bh * .4 - Math.sin(a) * bw * .3).toFixed(1) }, 'lnk" style="opacity:' + (ins * .6).toFixed(2));
             T5(x, y + bh * .3 + (ph ? 14 : 19), b[0], { fs: fs * .86, op: ins }); });
-          var tx0 = (bx[0] + bx[1]) / 2, ty0 = ph ? by - bh - 34 : by - bh - 28;
+          var tx0 = (bx[0] + bx[1]) / 2, ty0 = ph ? Math.max(G2.t + 14, by - bh - 34) : by - bh - 28;
           T5(tx0, ty0, '1944 · BRETTON WOODS', { fs: fs * 1.08 }); T5(tx0, ty0 + (ph ? 14 : 17), ph ? 'Articles of Agreement, 22 July 1944' : 'the IMF and the World Bank: Articles of Agreement, 22 July 1944', { c: 's i2', fs: ph ? 10.5 : 12.5, op: ins }); }
         if (peg) { var pp = anOf('peg'), SU0 = [L.cx + (ph ? 0 : L.rx[4] * .86), L.cy + (ph ? L.ry[4] * 1.5 : 0)], SU = [Sx(SU0[0]), Sy(SU0[1])];
           var cur = ph ? [['£ STERLING', 236, 1], ['FRANC', 205, 1], ['RUPEE', 160, 0], ['PESO', 128, 0]] : [['£ STERLING', 232, 1], ['FRANC', 212, 1], ['GUILDER', 192, 0], ['CANADIAN $', 172, 0], ['RUPEE', 152, 0], ['PESO', 132, 0]];
-          var rx2 = ph ? 132 : Math.min(270, (U[0] - G2.l) * .74), ry2 = ph ? 128 : 186;
+          var rx2 = ph ? 132 : Math.min(270, (U[0] - G2.l) * .74), ry2 = ph ? Math.max(70, Math.min(128, (U[1] - G2.t - 52) / .83)) : 186;
           cur.forEach(function (c, j) { var t = c[1] * Math.PI / 180, q = [U[0] + rx2 * Math.cos(t), U[1] + ry2 * Math.sin(t)], d = Math.hypot(U[0] - q[0], U[1] - q[1]), e = [U[0] - (U[0] - q[0]) / d * (ur + 4), U[1] - (U[1] - q[1]) / d * (ur + 4)], tie = ez(win(pp, .3 + j * .05, .55 + j * .05)), e2 = [q[0] + (e[0] - q[0]) * tie, q[1] + (e[1] - q[1]) * tie];
             if (tie > 0) E('path', { d: 'M' + q[0].toFixed(1) + ' ' + q[1].toFixed(1) + 'L' + e2[0].toFixed(1) + ' ' + e2[1].toFixed(1) }, c[2] ? 'tie taut' : 'tie');
             if (c[2] && pp > .75) { var m = [q[0] + (e[0] - q[0]) * .42, q[1] + (e[1] - q[1]) * .42], ux = (e[0] - q[0]) / d, uy = (e[1] - q[1]) / d, nx = -uy, ny = ux, s = ph ? 4 : 6;
@@ -513,8 +531,8 @@
             E('circle', { cx: q[0], cy: q[1], r: ph ? 3.4 : 4.6 }, c[2] ? 'pl debt' : 'pl');
             var left = Math.cos(t) < -.5; T5(left ? q[0] - 10 : q[0], left ? q[1] + 4 : q[1] + (q[1] < U[1] ? -10 : 20), c[0], { a: left ? 'end' : 'middle', c: c[2] ? 'l red' : 'l', fs: fs * .9 }); });
           var t0 = cur[0][1] * Math.PI / 180, q0 = [U[0] + rx2 * Math.cos(t0), U[1] + ry2 * Math.sin(t0)];
-          if (pp > .75) T5(q0[0] - (ph ? 0 : 14), q0[1] - (ph ? 26 : 30), 'only the debtors adjust', { a: ph ? 'middle' : 'end', c: 's red', fs: ph ? 12 : 14.5, op: ez(win(pp, .75, 1)) });
-          T5(ph ? 32 : U[0] - rx2 - 20, ph ? 76 : U[1] - ry2 - 22, ph ? 'EVERY CURRENCY TIED TO THE DOLLAR' : 'EVERY CURRENCY TIED TO THE DOLLAR, THE DOLLAR TO GOLD', { a: 'start', c: 'l i2', fs: fs * .86 });
+          if (pp > .75) T5(ph ? 32 : q0[0] - 14, ph ? G2.t + 34 : q0[1] - 30, 'only the debtors adjust', { a: ph ? 'start' : 'end', c: 's red', fs: ph ? 12 : 14.5, op: ez(win(pp, .75, 1)) });
+          T5(ph ? 32 : U[0] - rx2 - 20, ph ? G2.t + 18 : U[1] - ry2 - 22, ph ? 'EVERY CURRENCY TIED TO THE DOLLAR' : 'EVERY CURRENCY TIED TO THE DOLLAR, THE DOLLAR TO GOLD', { a: 'start', c: 'l i2', fs: fs * .86 });
           T5(ph ? U[0] + 44 : U[0] - 8, U[1] - ur - (ph ? 50 : 30), '1944 · BRETTON WOODS', { a: ph ? 'middle' : 'start', fs: fs * 1.02 });
           var bars = ph ? 10 : 15, nb2 = Math.round(bars * ez(win(pp, .05, .5))), bw2 = ph ? 12 : 17, bh2 = ph ? 5.5 : 7.5, gx = ph ? U[0] + 50 : U[0] + (SU[0] - U[0]) * .5 - bw2 * 2.5, gy = ph ? U[1] + 134 : U[1] + 92;
           for (var i = 0; i < nb2; i++) { var row = i < 5 ? 0 : i < 9 ? 1 : i < 12 ? 2 : i < 14 ? 3 : 4, r0 = [0, 5, 9, 12, 14][row], x = gx + (i - r0) * bw2 + row * bw2 / 2, y = gy - row * bh2;
@@ -665,7 +683,7 @@
         at('gbLoopT', cx, cy + ryA + 26 / Vw.k);
         at('gbPrefT', cx, cy - (ryA + ryB) / 2 - 9 / Vw.k); at('gbSterT', cx, cy + (ryA + ryB) / 2 + 18 / Vw.k);
         ev5('lend', [cx, cy], 1, -1); var tp5 = has('gbFence') && Q13._tips;   /* EN-5c: inside the fence the dates stand outside the fort's walls, at its lower bastions */
-        if (tp5) { ev5('ott', tp5[3], 1, 1); ev5('gold', [tp5[5][0] + (tp5[4][0] - tp5[5][0]) * .45, tp5[5][1] + (tp5[4][1] - tp5[5][1]) * .45], -1, 1); ev5('dev', tp5[3], 1, 1); } else { ev5('ott', pos.can, -1, -1); ev5('gold', [cx, cy], -1, 1, 2.6); ev5('dev', [cx, cy], 1, 1); }
+        if (tp5) { var a5 = !(ph || T.compact) && pick5('ott', tp5), b5 = !(ph || T.compact) && pick5('gold', tp5); if (a5) ev5('ott', a5[1], a5[2][0], a5[2][1], a5[2][2]); else ev5('ott', tp5[3], 1, 1); if (b5) ev5('gold', b5[1], b5[2][0], b5[2][1], b5[2][2]); else ev5('gold', tp5[5], -1, 1); ev5('dev', tp5[3], 1, 1); } else { ev5('ott', pos.can, -1, -1); ev5('gold', [cx, cy], -1, 1, 2.6); ev5('dev', [cx, cy], 1, 1); }
       }
       if (sc === 'cw') {
         var U = g.Uc || [cx, cy], S = [cx + (ph ? 0 : L.rx[4] * .86), cy + (ph ? L.ry[4] * 1.5 : 0)], gone = has('cwGone');

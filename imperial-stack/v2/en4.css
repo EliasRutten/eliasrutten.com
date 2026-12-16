@@ -509,5 +509,5 @@
 #isx-root[data-era="telex"] .nrb[data-mode="intro"] .nrb-line { text-transform: none; font-size: calc(var(--nrb-s, 19px) * .86); letter-spacing: 0; line-height: 1.62; }
 #isx-root[data-era="telex"]:not([data-film]) .orr.en .orr-stage > :is(svg.orr-svg, svg.orr-enhs) { filter: grayscale(1) invert(1) contrast(1.12) brightness(.95); }
 #isx-root[data-era="telex"] .orr.en .orr-svg text { letter-spacing: .03em; stroke-width: 5px !important; stroke-linejoin: round; }
-#isx-root[data-era="telex"] .orr.en .orr-svg text.ent-ev5 { font-size: 14.5px !important; font-weight: 600; }
-#isx-root[data-era="telex"] .orr.en .orr-svg text.ent-ev5s { font-family: "Old Standard TT", Georgia, serif !important; font-style: italic; font-weight: 400; font-size: 14px !important; letter-spacing: 0; }
+#isx-root[data-era="telex"] .orr.en .orr-svg text.ent-ev5 { font-size: 14.5px; font-weight: 600; }   /* no !important on the sizes: a phone's caption is fitted to the screen by an inline size (orderin.js ev5) */
+#isx-root[data-era="telex"] .orr.en .orr-svg text.ent-ev5s { font-family: "Old Standard TT", Georgia, serif !important; font-style: italic; font-weight: 400; font-size: 14px; letter-spacing: 0; }
