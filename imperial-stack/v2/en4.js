@@ -35,6 +35,16 @@
     mwh: ['arch/1914-mount-washington-hotel.webp', 1600, 536, 'pano', 'The Mount Washington Hotel, Bretton Woods', 'Photographic postcard, “Mt. Washington hotel in Bretton Wood, New Hampshire #2”, 1914; copyright Hollis Walton Blair. Library of Congress, Prints and Photographs Division, LCCN 2013646542, via Wikimedia Commons. Public domain (published 1914).'],
     fact: ['arch/1944-final-act-signatures.webp', 1061, 1600, 'frame', 'The Final Act, signed 22 July 1944', 'United Nations Monetary and Financial Conference, “Final Act and Related Documents”, US Government Printing Office, 1944, page 25 (the opening of the signatures). Digitized by FRASER, Federal Reserve Bank of St. Louis. Public domain (a US government work).']
   };
+  /* EN-5c-pick3 (Elias, 16 Dec: “unfolded as on the story mode; slower; each one telling something in order, not decorating”): the newsreel's
+     four front pages become four pages of the telling, each paper on the words that name it. A paper is an A4 sheet of newsprint made from
+     the scan (prototypes/en-5/pick3/sheets-order.py: the masthead, the headline and its decks as printed, the article as grey bars, no
+     photographs); it arrives folded in three and opens; the scan itself opens larger on a click. */
+  A.p1914a = ['arch/1914-sarajevo.webp', 486, 300, 'paper', 'Austrian heir assassinated', 'A newspaper report of the Sarajevo assassination, 28 June 1914 (paper not identified).'];
+  A.p1914b = ['arch/1914-birmingham-gazette.webp', 640, 173, 'paper', 'England and Germany at war', 'Birmingham Gazette, 5 August 1914.'];
+  A.p1917 = ['arch/1917-nyt-russia.webp', 1100, 561, 'paper', 'Revolution in Russia; Czar abdicates', 'The New York Times, 16 March 1917.'];
+  A.p1918 = ['arch/1918-scioto-armistice.webp', 678, 452, 'paper', 'War is now over', 'The Scioto Gazette, Chillicothe, Ohio, 11 November 1918.'];
+  var SHEET = { p1914a: 'arch/sheet-p1914a.webp', p1914b: 'arch/sheet-p1914b.webp', p1917: 'arch/sheet-p1917.webp', p1918: 'arch/sheet-p1918.webp', nixon: 'arch/sheet-nixon.webp', ap45: 'arch/sheet-ap45.webp' };
+  var YEAR = { p1914a: '1914', p1914b: '1914', p1917: '1917', p1918: '1918' };
   var REEL = { war: [
     ['arch/1914-sarajevo.webp', 486, 300, '1914', 'Austrian heir assassinated', 'A newspaper report of the Sarajevo assassination, 28 June 1914 (paper not identified).'],
     ['arch/1914-birmingham-gazette.webp', 640, 173, '1914', 'England and Germany at war', 'Birmingham Gazette, 5 August 1914.'],
@@ -71,7 +81,7 @@
   function card(k) {
     if (k === 'britain') return '<div class="k">Part one</div><div class="orn">· ❦ ·</div><div class="t">Britain’s Order</div><div class="s">the workshop of the world, and its banker</div>';
     if (k === 'rivals') return '<div class="k">Part two</div><div class="orn">· ❦ ·</div><div class="t">The Challengers</div><div class="s">and the crash, 1870 to 1945</div>';
-    if (k === 'y1944') { var a = A.ap45; return '<div class="k">Part three · America’s Order</div><div class="clip"><img alt="" decoding="async" src="' + url(a[0]) + '" width="' + a[1] + '" height="' + a[2] + '"></div><div class="src">' + esc(a[5]) + '</div>'; }
+    if (k === 'y1944') { var a = A.ap45; return '<div class="k">Part three · America’s Order</div><div class="clip pap">' + sheetH('ap45') + '</div><div class="src">' + esc(a[5]) + '</div>'; }   /* EN-5c-pick3: the AP's page as a sheet that unfolds */
     if (k === 'y1991') return '<div class="boot"><p>WORLD ORDER BIOS · 26 DEC 1991</p><p>&nbsp;</p><p>&gt; USSR ................ <b>DISSOLVED</b></p><p>&gt; CAMPS ............... <b>1</b></p><p>&gt; LOADING ONE WORLD MARKET</p><p>&gt; WTO.SYS (1 JAN 1995) .. <b>READY</b></p><p>&nbsp;</p><p>&gt; <span class="cur"></span></p></div>';
     return '<div class="k">2001 · today</div><div class="t">One market, two poles</div><div class="s">the order as it stands</div><div class="ln"></div>';
   }
@@ -90,7 +100,8 @@
     fuku: ['Book', '1992', 'The book that gave the 1990s its name for the American moment: history, it said, had reached its end point.', 'us'],
     nixon: ['Front page', '16 August 1971', 'The day the dollar’s link to gold was cut. The dollar stayed at the centre, now without the constraint.', 'us'],
     mwh: ['Photographic postcard', '1914', 'Where the order was written: the White Mountains resort hotel that housed the 44 delegations in July 1944.', 'us'],
-    fact: ['Printed record', '22 July 1944', 'The page where the signatures begin: 44 delegations signed the Final Act, which carried the articles of the IMF and the World Bank.', 'us']
+    fact: ['Printed record', '22 July 1944', 'The page where the signatures begin: 44 delegations signed the Final Act, which carried the articles of the IMF and the World Bank.', 'us'],
+    p1914a: ['Newspaper', '28 June 1914', '', ''], p1914b: ['Front page', '5 August 1914', '', 'gb'], p1917: ['Front page', '16 March 1917', '', ''], p1918: ['Front page', '11 November 1918', '', '']
   };
   function layer(stage) {
     if (L && L.parentNode === stage) return L;
@@ -126,19 +137,58 @@
     t.style.left = Math.max(28, Math.round(x)) + 'px'; t.style.top = Math.round(y) + 'px';
   }
   var plateAt = 0, ldT = 0;
+  function sheetH(k) { return '<span class="sheet" style="--img:url(' + url(SHEET[k]) + ')"><i class="pp t"><u></u></i><i class="pp m"></i><i class="pp b"><u></u></i></span>'; }
   function itemH(k) { var a = A[k], c = CX[k] || ['', '', '', ''];
+    if (SHEET[k]) return '<div class="it pap" data-k="' + k + '" data-kind="sheet" style="--ar:.7074"><button type="button" class="pl"><span class="sr">Open larger: </span><figure>' + sheetH(k)
+      + '<figcaption><span class="kd">' + esc(c[0] + ' · ' + c[1]) + '</span><b>' + esc(a[4]) + '</b>' + (c[2] ? '<span class="why">' + esc(c[2]) + '</span>' : '') + '</figcaption></figure></button></div>';
     return '<div class="it" data-k="' + k + '" data-kind="' + a[3] + '" style="--ar:' + (a[1] / a[2]).toFixed(3) + '"><button type="button" class="pl"><span class="sr">Open larger: </span><figure><span class="ph"><img alt="' + esc(a[4]) + '" decoding="async" width="' + a[1] + '" height="' + a[2] + '" src="' + url(a[0]) + '"></span>'
       + '<figcaption><span class="kd">' + esc(c[0] + ' · ' + c[1]) + '</span><b>' + esc(a[4]) + '</b><span class="why">' + esc(c[2]) + '</span></figcaption></figure></button></div>'; }
+  /* EN-5c-pick3 (Elias, 16 Dec: “one at a time … each landing on the words that name it … then folded away before the next”): the stage holds
+     one piece; when the line names the next, the one before folds away (a paper) or steps back (a poster, a tin, a book), then the next arrives */
+  function unfold(it, D) { if (rm() || !it || !it.animate || document.hidden) return; var sh = it.querySelector('.sheet'); if (!sh) return; var T = sh.querySelector('.t'), B = sh.querySelector('.b'), cap = it.querySelector('figcaption');
+    sh.animate([{ opacity: 0, transform: 'translate(0, 70px) scale(.5) rotate(12deg)' }, { opacity: 1, transform: 'none', offset: .3, easing: 'cubic-bezier(.2,.8,.2,1)' }, { opacity: 1, transform: 'none' }], { duration: D, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    T.animate([{ transform: 'rotateX(-178deg)' }, { transform: 'rotateX(-178deg)', offset: .3 }, { transform: 'rotateX(8deg)', offset: .62 }, { transform: 'rotateX(0deg)', offset: .7 }, { transform: 'rotateX(0deg)' }], { duration: D, easing: 'ease-in-out', fill: 'backwards' });
+    B.animate([{ transform: 'rotateX(178deg)' }, { transform: 'rotateX(178deg)', offset: .52 }, { transform: 'rotateX(-7deg)', offset: .88 }, { transform: 'rotateX(0deg)' }], { duration: D, easing: 'ease-in-out', fill: 'backwards' });
+    if (cap) cap.animate([{ opacity: 0 }, { opacity: 0, offset: .8 }, { opacity: 1 }], { duration: D + 200 }); }
+  function goAway(it, done) { if (!it) { done(); return; } if (rm() || !it.animate || document.hidden) { if (it.parentNode) it.parentNode.removeChild(it); done(); return; }
+    var sh = it.querySelector('.sheet'), cap = it.querySelector('figcaption'), D = 520, a;
+    if (cap) cap.style.opacity = '0';
+    if (sh) { sh.querySelector('.b').animate([{ transform: 'rotateX(0deg)' }, { transform: 'rotateX(178deg)' }], { duration: D * .45, fill: 'forwards', easing: 'ease-in' });
+      sh.querySelector('.t').animate([{ transform: 'rotateX(0deg)' }, { transform: 'rotateX(0deg)', offset: .4 }, { transform: 'rotateX(-178deg)' }], { duration: D * .8, fill: 'forwards', easing: 'ease-in' });
+      a = sh.animate([{ opacity: 1, transform: 'none' }, { opacity: 1, transform: 'none', offset: .7 }, { opacity: 0, transform: 'translate(0, 40px) scale(.6) rotate(-8deg)' }], { duration: D, fill: 'forwards', easing: 'cubic-bezier(.5,0,.7,.4)' }); }
+    else a = it.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translate(14px, 6px) rotate(2deg)' }], { duration: 320, fill: 'forwards', easing: 'ease-in' });
+    var fin = function () { if (it.parentNode) it.parentNode.removeChild(it); done(); }; a.finished.then(fin, fin); }
+  var plateGo = 0;
   function showPlate(ks) {
-    var p = q('.en4-plate'); if (!p) return; var k = (ks || []).join(','); if (k === plateK) { fitPlate(); return; } var was = plateK ? plateK.split(',') : []; plateK = k;
-    if (!k) { p.classList.remove('on'); clearInterval(ldT); ldT = 0; leader(); return; }
-    var keep = was.length && ks.slice(0, was.length).join(',') === was.join(',');   /* a second piece joins the first: the first stays where it is */
-    if (keep) { ks.slice(was.length).forEach(function (x) { p.insertAdjacentHTML('beforeend', itemH(x)); var it = p.lastElementChild; it.classList.add('new'); void it.offsetWidth; it.classList.remove('new'); }); }
-    else { p.innerHTML = ks.map(itemH).join(''); p.classList.remove('on'); void p.offsetWidth; p.classList.add('on'); }
-    p.dataset.n = ks.length; plateAt = performance.now();
-    p.querySelectorAll('.pl').forEach(function (b) { if (b.__on) return; b.__on = 1; b.addEventListener('click', function () { big(b.parentNode.dataset.k, b); }); });
-    fitPlate(); clearInterval(ldT); var n = 0; ldT = setInterval(function () { if (!plateK || ++n > 40) { clearInterval(ldT); ldT = 0; } fitPlate(); }, 120);   /* the camera may still travel: the leader follows it for a few seconds */
+    var p = q('.en4-plate'); if (!p) return; ks = (ks || []).slice(-1); var k = ks.join(','); if (k === plateK) { fitPlate(); return; } plateK = k; var me = ++plateGo;
+    var old = p.querySelector('.it');
+    if (!k) { goAway(old, function () { if (me !== plateGo) return; p.classList.remove('on'); clearInterval(ldT); ldT = 0; leader(); }); return; }
+    var put = function () { if (me !== plateGo || !L) return; p.querySelectorAll('.it').forEach(function (e) { e.parentNode.removeChild(e); }); p.insertAdjacentHTML('beforeend', itemH(k)); var it = p.lastElementChild;
+      p.dataset.n = 1; p.classList.add('on'); plateAt = performance.now();
+      if (SHEET[k]) unfold(it, 1500); else if (it.animate && !rm()) it.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 450, easing: 'cubic-bezier(.2,.8,.2,1)' });
+      if (YEAR[k] && X.orrEnLive && X.orrEnLive.clockTo) X.orrEnLive.clockTo(YEAR[k]);
+      it.querySelector('.pl').addEventListener('click', function () { big(k, it.querySelector('.pl')); });
+      fitPlate(); clearInterval(ldT); var n = 0; ldT = setInterval(function () { if (!plateK || ++n > 40) { clearInterval(ldT); ldT = 0; } fitPlate(); }, 120);   /* the camera may still travel: the leader follows it for a few seconds */
+      if (k === 'mwh') fullFrame(k); };
+    if (old) goAway(old, put); else put();
   }
+  /* EN-5c-pick3 (Elias, 16 Dec: “be creative in thinking about potential historical imagery to add full-screen. I think that should barely ever
+     happen”): once in the telling, the archive takes the whole frame. At “at Bretton Woods” the reel cuts to the Mount Washington Hotel, the
+     photograph drifting slowly as a newsreel's camera would, for about three seconds; then it settles into its spliced frame. Forward only;
+     none under reduced motion, Pause motion or Back; a press ends it. */
+  var FF = null;
+  function fullFrame(k, n) {
+    if (FL.run) { var b0 = cur; if ((n || 0) < 40) setTimeout(function () { if (cur === b0 && plateK === k) fullFrame(k, (n || 0) + 1); }, 200); return; }   /* the newsreel's own opening first; the cut comes after its title card */
+    ffOff(); var st = stageEl; if (!st || rm() || X.orrPaused || document.hidden || !(cur && cur.__fwd)) return; var a = A[k];
+    var g = st.querySelector('.en5-strip .gate'), sr = st.getBoundingClientRect(), r = g && g.getClientRects().length ? g.getBoundingClientRect() : sr;
+    var o = document.createElement('div'); o.className = 'en5-ff'; o.setAttribute('aria-hidden', 'true'); Object.assign(o.style, { left: (r.left - sr.left) + 'px', top: (r.top - sr.top) + 'px', width: r.width + 'px', height: r.height + 'px' });
+    o.innerHTML = '<i style="background-image:url(' + url(a[0]) + ')"></i><p><b>' + esc(a[4]) + '</b> · ' + esc((CX[k] || [])[1] || '') + '</p>'; st.appendChild(o); FF = { el: o, A: [] };
+    var im = o.querySelector('i'); if (!o.animate) return;
+    FF.A.push(o.animate([{ opacity: 0 }, { opacity: 1, offset: .12 }, { opacity: 1, offset: .84 }, { opacity: 0 }], { duration: 3600, fill: 'forwards' }));
+    FF.A.push(im.animate([{ transform: 'scale(1.12) translateX(2.5%)' }, { transform: 'scale(1.02) translateX(-2%)' }], { duration: 3600, easing: 'linear', fill: 'forwards' }));
+    FF.A[0].finished.then(ffOff, function () { /* ended by a press */ });
+  }
+  function ffOff() { if (!FF) return false; var f = FF; FF = null; f.A.forEach(function (a) { try { a.cancel(); } catch (e) { /* gone */ } }); if (f.el.parentNode) f.el.parentNode.removeChild(f.el); return true; }
   /* the pieces stand at the stage's right, clear of the box under them; the leader runs from each to its place on the picture */
   function fitPlate() {
     var p = q('.en4-plate'); if (!p || !stageEl || !plateK) { leader(); return; }
@@ -151,6 +201,7 @@
   }
   function target(where) {
     var s = stageEl; if (!s) return null; var e = where === 'gb' ? s.querySelector('.orr-en .en-gb.en-core') : s.querySelector('.orr-sun.u');
+    if (X.root.classList.contains('en5-mapon')) { e = s.querySelector('.en5-mk.full .st.hub .dt'); if (!e) return null; }   /* EN-5c-pick3: on a map the leader runs to the place itself */
     if (!e || !e.getClientRects().length) return null; var r = e.getBoundingClientRect(), sr = s.getBoundingClientRect();
     if (r.width > 80) { var best = null; e.querySelectorAll('circle').forEach(function (c) { var q = c.getBoundingClientRect(); if (q.width > 4 && q.width < 80 && getComputedStyle(c).opacity !== '0' && (!best || q.width < best.width)) best = q; }); if (best) r = best; else r = { left: r.left + r.width / 2 - 14, top: r.top + r.height / 2 - 14, width: 28, height: 28 }; }   /* a sun's glow is wide: aim at its core */
     return { x: r.left + r.width / 2 - sr.left, y: r.top + r.height / 2 - sr.top, r: Math.max(6, Math.min(26, r.width / 2 + 4)) };
@@ -158,7 +209,7 @@
   function leader() {
     var g = q('.en4-ld'); if (!g) return; if (!plateK || !stageEl) { g.innerHTML = ''; return; }
     var sr = stageEl.getBoundingClientRect(), h = '';
-    q('.en4-plate').querySelectorAll('.it').forEach(function (it, i) { var c = CX[it.dataset.k], t = c && target(c[3]); if (!t) return; var r = it.querySelector('.ph').getBoundingClientRect();
+    q('.en4-plate').querySelectorAll('.it').forEach(function (it, i) { var c = CX[it.dataset.k], t = c && target(c[3]); if (!t) return; var ph = it.querySelector('.ph, .sheet'); if (!ph) return; var r = ph.getBoundingClientRect();
       var x0 = r.left - sr.left - 2, y0 = r.top - sr.top + r.height * .5; if (t.x > x0 - 30) return;   /* the place sits under the piece: no line */
       var a = Math.atan2(y0 - t.y, x0 - t.x), x1 = t.x + Math.cos(a) * t.r, y1 = t.y + Math.sin(a) * t.r, mx = (x0 + x1) / 2;
       h += '<path class="l" d="M' + x0.toFixed(1) + ' ' + y0.toFixed(1) + 'C' + (mx).toFixed(1) + ' ' + y0.toFixed(1) + ' ' + (mx).toFixed(1) + ' ' + y1.toFixed(1) + ' ' + x1.toFixed(1) + ' ' + y1.toFixed(1) + '"/><circle class="r" cx="' + t.x.toFixed(1) + '" cy="' + t.y.toFixed(1) + '" r="' + t.r.toFixed(1) + '"/><circle class="d" cx="' + x0.toFixed(1) + '" cy="' + y0.toFixed(1) + '" r="2.2"/>'; });
@@ -284,7 +335,7 @@
 
   /* ---------- a beat (called by v2/orderin.js after the stage has taken the beat's picture) ---------- */
   function beat(b, F, era, ctx) {
-    if (!b || !ctx || !ctx.stage) return; layer(ctx.stage); var was = cur; cur = b;
+    if (!b || !ctx || !ctx.stage) return; layer(ctx.stage); var was = cur; cur = b; if (was !== b) { b.__fwd = !!(was && idx(was) < idx(b)); ffOff(); }
     if (R && R.b !== b) finishR();   /* Back, or a press, during a rupture: it ends at once */
     var est = b.est || '', isReel = !!b.reel, c = q('.en4-card');
     X.root.classList.toggle('en4-cardbeat', !!(est || isReel)); X.root.dataset.en4 = est ? 'est-' + est : isReel ? 'reel' : '';
@@ -303,7 +354,7 @@
     if (isReel) { if (!(was && was.id === b.id)) reel(b.reel, was && was.id && idx(was) > idx(b)); }
     else { var r = q('.en4-reel'); if (r && r.classList.contains('on')) { r.classList.remove('on'); reelT.forEach(clearTimeout); reelT = []; reelOn = false; } }
     /* the archive's insert: the last A: flag fired on this beat */
-    var ks = []; (F || []).forEach(function (f) { var m = /^A:(\w+)$/.exec(f); if (m && A[m[1]] && ks.indexOf(m[1]) < 0) ks.push(m[1]); }); showPlate(est || isReel ? [] : ks.slice(-2));
+    var ks = []; (F || []).forEach(function (f) { var m = /^A:(\w+)$/.exec(f); if (m && A[m[1]] && ks.indexOf(m[1]) < 0) ks.push(m[1]); }); showPlate(est || isReel ? [] : ks.slice(-1));
     /* the film's motion */
     motion(era); film5(b, F, was);
     lastEra = era;
@@ -313,7 +364,7 @@
   function triOf(b) { if (b.era !== 'type' && b.era !== 'telex') return ''; var B = X.LINES.profit.intro, i = B.indexOf(b), k = ''; for (var j = 0; j <= i; j++) if (B[j].est) k = B[j].est; return k; }
   function entrance(c, k, delay) {
     if (rm() || !c.animate) return;
-    if (k === 'y1944') { var sa = spinIn(c.querySelector('.clip'), delay ? 1000 : 900, delay); if (sa && R) R.A.push(sa); return; }
+    if (k === 'y1944') { var cl = c.querySelector('.clip'); if (delay) { cl.style.visibility = 'hidden'; setTimeout(function () { cl.style.visibility = ''; unfold(cl, 1500); }, delay); } else unfold(cl, 1500); return; }
     if (k === 'y1991') { c.querySelectorAll('.boot p').forEach(function (p, i) { p.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 60, delay: delay + 120 + i * 110, fill: 'backwards', easing: 'steps(2)' }); }); return; }
     c.animate([{ opacity: 0, transform: 'translate(-50%, -48%) scale(.985)' }, { opacity: 1, transform: 'translate(-50%, -50%)' }], { duration: 520, delay: delay, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' });
   }
@@ -363,8 +414,8 @@
     }
     return true;
   }
-  function hold() { if (R) { finishR(); return true; } if (mapEnd()) return true; if (FL.run) { filmOff(); return true; } return reelEnd(); }
-  function end() { mapOff(); MP.el = null; filmOff(); bigOff(true); clearInterval(ldT); ldT = 0; plateK = ''; finishR(); reelT.forEach(clearTimeout); reelT = []; reelOn = false; cur = null; X.root.classList.remove('en4-cardbeat', 'en4-run'); X.root.dataset.en4 = ''; if (L && L.parentNode) L.parentNode.removeChild(L); L = null; plateK = ''; }
+  function hold() { if (R) { finishR(); return true; } if (ffOff()) return true; if (mapEnd()) return true; if (FL.run) { filmOff(); return true; } return reelEnd(); }
+  function end() { ffOff(); mapOff(); MP.el = null; filmOff(); bigOff(true); clearInterval(ldT); ldT = 0; plateK = ''; finishR(); reelT.forEach(clearTimeout); reelT = []; reelOn = false; cur = null; X.root.classList.remove('en4-cardbeat', 'en4-run'); X.root.dataset.en4 = ''; if (L && L.parentNode) L.parentNode.removeChild(L); L = null; plateK = ''; }
 
   /* ---------- the end card and the choice (Elias, 14 Dec, phase 4: the first screen “is odd”; what it said is wanted, “as an option at
      the END of the telling, not the start”). The order opens straight into the telling; when it has been told, the card says what this
@@ -457,6 +508,6 @@
   }, true);
 
   X.en4 = { intro: function (o) { if (X.view && X.view !== 'profit') return false; return landOn(Object.assign({}, o, { intro: true })); }, introUp: function () { return !!(land && land.parentNode && !land.hidden && land.classList.contains('intro')); },
-    busy: function () { return !!R || reelOn || MP.run || FL.run; }, extra: function () { var c = L && L.querySelector('.en4-card.on'); if (plateK && performance.now() - plateAt < 9000) return 1800; return c ? 700 : 0; }, mark: function (names) { return (names || []).some(function (n) { return /^A:/.test(n) && A[n.slice(2)]; }); }, big: big,
+    busy: function () { return !!R || reelOn || MP.run || FL.run || !!FF; }, extra: function () { var c = L && L.querySelector('.en4-card.on'); if (plateK && performance.now() - plateAt < 9000) return 1800; return c ? 700 : 0; }, mark: function (names) { return (names || []).some(function (n) { return /^A:/.test(n) && A[n.slice(2)]; }); }, big: big,
     land: function (o) { if (X.view && X.view !== 'profit') return false; return landOn(o); }, landOff: function (q) { landOff(q); pickOff(true); }, pick: function (o) { if (X.view && X.view !== 'profit') return false; return pickOn(o); }, beat: beat, rupture: rupture, hold: hold, end: end, A: A, REEL: REEL };
 })();

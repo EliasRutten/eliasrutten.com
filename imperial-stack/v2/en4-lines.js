@@ -53,7 +53,13 @@
   var ADD = {
     E1: { id: 'e-britain', t: 'Britain’s Order', est: 'britain', y: 0, clk: '18  ', scene: 'gb', on: ['gbSun'], pages: [{ s: 'Part one. Britain’s Order: the workshop of the world, and its banker.', tag: 'n' }] },
     E2: { id: 'e-rivals', t: 'The Challengers', est: 'rivals', y: 0, clk: '1870', scene: 'gb', on: ['gbSun', 'gbRing', 'gbLoop'], pages: [{ s: 'Part two. The Challengers, and the crash, 1870 to 1945.', tag: 'n' }] },
-    R1: { id: 'war', t: '1914 to 1918', reel: 'war', y: 0, clk: '1914', scene: 'gb', on: ['gbSun', 'gbRing', 'gbLoop', 'gbRiv'], pages: [{ s: '1914 to 1918: the war, and the revolution in Russia.', tag: 'n' }] },
+    /* EN-5c-pick3 (Elias, 16 Dec): the newsreel becomes a story told in order: one paper a page, on the words that name it, with one line of
+       what it meant for the order (drafts). The first page keeps its sentence. */
+    R1: { id: 'war', t: '1914 to 1918', y: 0, clk: '1914', scene: 'gb', on: ['gbSun', 'gbRing', 'gbLoop', 'gbRiv'], pages: [{ s: '1914 to 1918: the war, and the revolution in Russia.', tag: 'n' },
+      { s: '28 June 1914: the heir to Austria-Hungary is shot in Sarajevo. Within six weeks the powers that had grown rich inside Britain’s open order were at war with one another.', tag: 'n', cue: [['shot in Sarajevo', 'A:p1914a']] },
+      { s: '5 August 1914: Britain is at war with Germany, the rival that now made more steel than it did.', tag: 'n', cue: [['at war with Germany', 'A:p1914b']] },
+      { s: 'March 1917: revolution in Russia. Within a year a state stood outside the world market altogether, the first crack in an order that would later split the world in two.', tag: 'n', cue: [['revolution in Russia', 'A:p1917']] },
+      { s: '11 November 1918: the war is over. Britain won it in debt to the United States: the world’s banker now owed money to New York.', tag: 'n', cue: [['the war is over', 'A:p1918']] }] },
     E3: { id: 'e-y1944', t: 'America’s Order', est: 'y1944', y: 0, clk: '1944', scene: 'cw', on: ['us'], cam: 'us', pages: [{ s: 'Part three. America’s Order. “Bretton Woods Foes Concede Acceptance”: the Associated Press, 16 July 1945.', tag: 'n' }] },
     E4: { id: 'e-y1991', t: 'One world market', est: 'y1991', y: 0, clk: '1991', scene: 'cw', on: ['us', 'al', 'alp', 'cwPole', 'cwBloc'], cam: 'all', pages: [{ s: 'World order BIOS, 26 December 1991. USSR: dissolved. Camps: one. Loading one world market. WTO, 1 January 1995: ready.', tag: 'n' }] },
     /* EN-5c, 16 Dec: the cross-cut (EN-5a's order 2, set by the build handoff; Elias did not remember choosing 1949, and this is why): the war's claims on London

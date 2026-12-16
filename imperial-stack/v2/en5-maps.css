@@ -1,0 +1,94 @@
+/* The Imperial Stack v2 · en5-maps.css (round EN-5c-pick3, 16 Dec 2026): the maps (v2/en5-mapkit.js, v2/en5-maps.js), drawn in each era's own
+   inks: the 1800s engraved on paper, the newspaper's ink, the terminal's phosphor, today's night blue and gold. One system: land and coast are
+   structure; a route is red (the 1800s), ink, green or gold by era; the warm accent marks what the line is about (the hub, the route that moves). */
+.en5-mk { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; pointer-events: none;
+  --mk-land: rgba(236, 231, 218, .9); --mk-coast: #2b2620; --mk-grat: rgba(25, 22, 18, .16); --mk-ink: #191612; --mk-ink2: #3d372f; --mk-halo: #ece7da;
+  --mk-r1: #8f2617; --mk-r2: #191612; --mk-r3: #685f53; --mk-hub: #8f2617; --mk-a: rgba(25, 22, 18, .26); --mk-b: rgba(143, 38, 23, .26); --mk-bs: rgba(143, 38, 23, .55);
+  --mk-n: 15px/1 "IM Fell English SC", "IM Fell English", Georgia, serif; --mk-d: italic 13px/1 var(--e5-fell, "IM Fell English", Georgia, serif); --mk-nls: .12em; --mk-wl: 1; }
+.en5-mk.full { opacity: 0; visibility: hidden; transition: opacity .6s cubic-bezier(.2, .8, .2, 1), visibility 0s .6s; }
+.en5-mk.full.on { opacity: 1; visibility: visible; transition: opacity .6s cubic-bezier(.2, .8, .2, 1); }
+.en5-mk svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.en5-mk .gr { fill: none; stroke: var(--mk-grat); stroke-width: .7; vector-effect: non-scaling-stroke; }
+.en5-mk .wl path { fill: none; stroke: var(--mk-coast); stroke-linejoin: round; vector-effect: non-scaling-stroke; opacity: calc(var(--mk-wl) * .06); stroke-width: 8; }
+.en5-mk .wl .w1, .en5-mk .wl .w2 { display: none; } .en5-mk .wl .w3 { stroke-width: 4; opacity: calc(var(--mk-wl) * .08); }
+.en5-mk :is(.ld, .ld2) { fill: var(--mk-land); stroke: var(--mk-coast); stroke-width: .9; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.en5-mk .cs path { fill: var(--mk-a); stroke: var(--mk-coast); stroke-width: .5; stroke-opacity: .6; vector-effect: non-scaling-stroke; opacity: 0; }
+.en5-mk .bl.b path { fill: var(--mk-b); } .en5-mk .bl.s path { fill: var(--mk-bs); fill: url(#none); fill: repeating-linear-gradient(45deg, var(--mk-a) 0 2px, var(--mk-b) 2px 4px); fill: var(--mk-a); stroke-dasharray: 3 2; }
+.en5-mk .rt { fill: none; stroke: var(--mk-r1); stroke-width: 2; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.en5-mk .gd .rt { stroke: var(--mk-r1); } .en5-mk .mf .rt { stroke: var(--mk-r2); stroke-dasharray: calc(var(--u, 1) * 9px) calc(var(--u, 1) * 4px); }
+.en5-mk .ln .rt { stroke: var(--mk-r3); stroke-width: 1.8; stroke-dasharray: calc(var(--u, 1) * 2px) calc(var(--u, 1) * 5px); }
+.en5-mk .ah { fill: none; stroke: var(--mk-r1); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.en5-mk .mf .ah { stroke: var(--mk-r2); } .en5-mk .ln .ah { stroke: var(--mk-r3); }
+.en5-mk .gl { fill: var(--mk-ink); stroke: var(--mk-ink); stroke-width: 1; stroke-linejoin: round; vector-effect: non-scaling-stroke; opacity: 0; }
+.en5-mk .gl[d^="M0-6"] { fill: none; stroke-width: 1.6; }
+#isx-root .en5-mk text { fill: var(--mk-ink) !important; paint-order: stroke; stroke: var(--mk-halo) !important; stroke-width: 4px; stroke-linejoin: round; font-style: normal; }
+#isx-root .en5-mk .n { font: var(--mk-n) !important; letter-spacing: var(--mk-nls) !important; } #isx-root .en5-mk :is(.d, .ln) { font: var(--mk-d) !important; letter-spacing: .01em !important; fill: var(--mk-ink2) !important; }
+#isx-root .en5-mk .ln { font-size: 14px !important; fill: var(--mk-ink) !important; }
+.en5-mk .st .dt { fill: var(--mk-ink); stroke: var(--mk-halo); stroke-width: 1.5; } .en5-mk .st .rg { fill: none; stroke: var(--mk-ink); stroke-width: 1.1; opacity: .5; }
+.en5-mk .st.hub .dt { fill: var(--mk-hub); r: 5.5px; } .en5-mk .st.hub .rg { stroke: var(--mk-hub); r: 11px; opacity: .85; }
+.en5-mk .st.sm .dt { r: 3.2px; } .en5-mk .st.sm .rg { display: none; } .en5-mk .st.sm .n { font-size: 12.5px; letter-spacing: .06em; }
+.en5-mk .st.past .dt { fill: var(--mk-r3); } .en5-mk .st.past .rg { stroke: var(--mk-r3); }
+#isx-root .en5-mk .bln .n { font-size: 18px !important; letter-spacing: .08em !important; } #isx-root .en5-mk .la.sm .n { font-size: 11.5px !important; } #isx-root .en5-mk .la.sm .d { font-size: 12px !important; }
+#isx-root .en5-mk .st.sm .n { font-size: 13px !important; letter-spacing: .05em !important; }
+.en5-mk .cap { position: absolute; left: 50%; top: 30px; transform: translateX(-50%); width: min(640px, calc(100% - 48px)); margin: 0; text-align: center; color: var(--mk-ink);
+  font: 16px/1.3 var(--e5-fell, "IM Fell English", Georgia, serif); text-shadow: 0 0 6px var(--mk-halo), 0 0 3px var(--mk-halo); }
+.en5-mk .cap[hidden] { display: none; } .en5-mk .cap b { display: block; font-weight: 400; } .en5-mk .cap span { display: block; margin-top: 4px; font-size: 12.5px; font-style: italic; color: var(--mk-ink2); }
+/* the stage under a full map: the orrery steps aside, its clock, footnote, triad and the archive stay */
+#isx-root.en5-mapon .orr.en .orr-stage > :is(svg.orr-svg, canvas.orr-light, .orr-en5w) { opacity: 0 !important; transition: opacity .5s cubic-bezier(.2, .8, .2, 1); }
+
+/* ---------- the newspaper's ink (the 1940s to the 1980s) ---------- */
+.en5-mk[data-era="telex"], .en5-mini[data-era="telex"] .en5-mk { --mk-land: rgba(250, 248, 242, .82); --mk-coast: #26231f; --mk-grat: rgba(20, 18, 16, .12); --mk-ink: #141210; --mk-ink2: #3a3631; --mk-halo: #f3f0e8;
+  --mk-r1: #b8322a; --mk-r2: #141210; --mk-r3: #6a645a; --mk-hub: #141210; --mk-a: rgba(20, 18, 16, .34); --mk-b: rgba(184, 50, 42, .4);
+  --mk-n: 600 15px/1 "Oswald", "Arial Narrow", sans-serif; --mk-d: italic 13px/1 "Old Standard TT", Georgia, serif; --mk-nls: .04em; }
+.en5-mk[data-era="telex"] .st.b .dt, .en5-mk[data-era="telex"] .st.hub.b .dt { fill: #b8322a; } .en5-mk[data-era="telex"] .st.hub.b .rg { stroke: #b8322a; }
+.en5-mk[data-era="telex"] .cap { font-family: "Old Standard TT", Georgia, serif; }
+/* ---------- the terminal's phosphor (the 1990s) ---------- */
+.en5-mk[data-era="term"], .en5-mini[data-era="term"] .en5-mk { --mk-land: rgba(60, 255, 140, .06); --mk-coast: rgba(90, 255, 160, .55); --mk-grat: rgba(90, 255, 160, .1); --mk-ink: #9dffc4; --mk-ink2: #5fd28f; --mk-halo: #04140b;
+  --mk-r1: #c8ffde; --mk-r2: #6dfaa5; --mk-r3: #3f9e69; --mk-hub: #e9fff2; --mk-a: rgba(90, 255, 160, .16); --mk-b: rgba(200, 255, 222, .24);
+  --mk-n: 19px/1 "VT323", ui-monospace, monospace; --mk-d: 16px/1 "VT323", ui-monospace, monospace; --mk-nls: .04em; --mk-wl: 0; }
+.en5-mk[data-era="term"] .cap { font-family: "VT323", ui-monospace, monospace; font-size: 19px; }
+/* ---------- today: night blue and gold (the introduction and 2001 on) ---------- */
+.en5-mk[data-era="now"], .en5-mini[data-era="now"] .en5-mk { --mk-land: rgba(120, 150, 205, .085); --mk-coast: rgba(150, 180, 232, .42); --mk-grat: rgba(150, 180, 232, .07); --mk-ink: #e6ecf7; --mk-ink2: #a9b6cc; --mk-halo: #070c16;
+  --mk-r1: #e8b44a; --mk-r2: #8fb4ec; --mk-r3: #e8b44a; --mk-hub: #f0c25c; --mk-a: rgba(232, 180, 74, .2); --mk-b: rgba(120, 220, 235, .2);
+  --mk-n: 600 13px/1 var(--o-lab, "Chakra Petch", sans-serif); --mk-d: 12.5px/1 "Saira", system-ui, sans-serif; --mk-nls: .14em; --mk-wl: 0; }
+.en5-mk[data-era="now"] .gl { fill: none; stroke: #f0c25c; stroke-width: 1.4; } .en5-mk[data-era="now"] .st.b .dt { fill: #8fe6f2; } .en5-mk[data-era="now"] .st.hub.b .rg { stroke: #8fe6f2; }
+.en5-mk[data-era="now"] .st.past .dt { fill: #8a96ab; } .en5-mk[data-era="now"] .st.past .rg { stroke: #8a96ab; }
+.en5-mk[data-era="now"] .cap { font-family: "Saira", system-ui, sans-serif; font-size: 13px; letter-spacing: .02em; } .en5-mk[data-era="now"] .cap b { font: 600 11px/1.2 var(--o-lab, "Chakra Petch", sans-serif); letter-spacing: .16em; text-transform: uppercase; color: #f0c25c; }
+
+/* ---------- the small map beside the orrery (the left column) ---------- */
+.en5-mini { position: absolute; left: 16px; top: 300px; width: min(300px, 23%); height: 176px; margin: 0; z-index: 3; border-radius: 14px; overflow: hidden; opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity .5s cubic-bezier(.2, .8, .2, 1), visibility 0s .5s; background: rgba(6, 11, 22, .82); border: 1px solid rgba(160, 190, 240, .16); box-shadow: 0 14px 30px rgba(0, 0, 0, .45); }
+.en5-mini.on { opacity: 1; visibility: visible; transition: opacity .5s cubic-bezier(.2, .8, .2, 1); }
+.en5-mini figcaption { position: absolute; left: 12px; right: 12px; top: 9px; z-index: 2; display: flex; flex-direction: column; gap: 2px; pointer-events: none; }
+.en5-mini figcaption b { font: 600 10.5px/1.2 var(--o-lab, "Chakra Petch", sans-serif); letter-spacing: .16em; text-transform: uppercase; color: #f0c25c; }
+.en5-mini figcaption span { font: 12px/1.25 "Saira", system-ui, sans-serif; color: #c4cfe0; }
+#isx-root .en5-mini .mh { position: absolute; inset: 0; } #isx-root .en5-mini .en5-mk .n { font-size: 11px !important; } #isx-root .en5-mini .en5-mk :is(.d, .ln) { font-size: 11.5px !important; }
+@media (max-width: 640px) { .en5-mini { left: auto; right: 10px; top: 112px; width: 46vw; height: 108px; } .en5-mini figcaption span { display: none; } }
+
+/* ---------- the introduction: the world behind the entry screen ---------- */
+#en4-land.intro.mapped > :not(.en5-introbg) { position: relative; z-index: 1; }
+.en5-introbg { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.en5-introbg .en5-mk { -webkit-mask: linear-gradient(180deg, #000 0, #000 52%, rgba(0, 0, 0, .25) 70%, transparent 86%); mask: linear-gradient(180deg, #000 0, #000 52%, rgba(0, 0, 0, .25) 70%, transparent 86%); }
+.en5-introbg .en5-mk .cap { top: 16px; left: auto; right: 30px; transform: none; text-align: right; width: min(520px, 46%); text-shadow: none; }
+.en5-introbg .en5-mk .cap span { font-size: 11.5px; }
+.en5-introbg .en5-mk { --mk-land: rgba(120, 150, 205, .12); --mk-coast: rgba(150, 180, 232, .5); }
+.en5-mk .st.far .d { display: none; }
+@media (min-width: 641px) { #en4-land.intro.mapped .hero5 { grid-template-columns: minmax(84px, 128px) minmax(0, 470px); gap: 26px; justify-content: start; padding-left: max(48px, calc((100% - 1120px) / 2 + 48px)); }
+#en4-land.intro.mapped .por { max-height: 24vh; } }
+#en4-land.intro.mapped .hero5 .tx { text-shadow: 0 1px 12px #060a13, 0 0 2px #060a13; }
+@media (max-width: 640px) { .en5-introbg .en5-mk .cap { display: none; } }
+@media (prefers-reduced-motion: reduce) { .en5-mk.full, .en5-mini, #isx-root.en5-mapon .orr.en .orr-stage > * { transition: none !important; } }
+
+/* ---------- EN-5c-pick3, the full set: the orrery's event tags set on the map; a camp gone; 1944 inside the film's frame ---------- */
+#isx-root .en5-mk .la.ev .n { font-size: 14px !important; letter-spacing: .06em !important; } #isx-root .en5-mk .la.ev .d { font-size: 12.5px !important; }
+.en5-mk .bl.x path { fill: none; stroke: var(--mk-r3); stroke-width: 1; stroke-dasharray: 3 3; }
+.en5-mk.ingate { border-radius: inherit; }
+#isx-root[data-film="c"] .en5-mk[data-era="telex"] { --mk-land: rgba(236, 214, 170, .55); --mk-coast: #2a2016; --mk-halo: #e9dcc0; --mk-r2: #1c3a60; --mk-hub: #1c3a60; --mk-a: rgba(28, 58, 96, .3); --mk-b: rgba(184, 50, 42, .32); }
+@media (max-width: 640px) { #isx-root .en5-mk .st.sm .n { font-size: 11px !important; } #isx-root .en5-mk :is(.d, .ln) { font-size: 11.5px !important; } #isx-root .en5-mk .n { font-size: 12.5px !important; } #isx-root .en5-mk .bln .n { font-size: 14px !important; } .en5-mk .cap { top: 64px; font-size: 13px; } .en5-mk .cap span { font-size: 11px; } }
+@media (max-width: 640px) {
+  #en4-land.intro.mapped .hero5 { padding-top: calc(29vh + 6px); }
+  .en5-introbg { bottom: auto; height: 31vh; }
+  .en5-introbg .en5-mk { -webkit-mask: linear-gradient(180deg, #000 0, #000 80%, transparent 100%); mask: linear-gradient(180deg, #000 0, #000 80%, transparent 100%); }
+  #en4-land.intro.mapped .hero5 .tx { text-shadow: none; }
+}
+/* the longue durée's list of seats (v2/orderin.js, “Where the centre stood”) stands in the left column while the map shows the seats */

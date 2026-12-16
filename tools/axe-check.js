@@ -435,6 +435,13 @@ const base = process.argv[2] || 'http://127.0.0.1:8731/imperial-stack/';
     await run('EN-5c' + t + ': 1944, the peg (colour film B)', '#profit', { ...seen, 'isx-film': 'b' }, w, h, en4('y1944', 2));
     await run('EN-5c' + t + ': 1949, the devaluation', '#profit', seen, w, h, en4('y1949'));
     await run('EN-5c' + t + ': the Cold War page, legibility', '#profit', seen, w, h, en4('two'));
+    /* EN-5c-pick3 (16 Dec 2026): the entry screen on the world map; a map scene; the small map beside the orrery; a paper mid-unfold */
+    await run('EN-5c-pick3' + t + ': the entry screen on the world map', '#profit', seen, w, h, async p => { await p.waitForFunction(() => ISX.orrEnLive && ISX.en4, null, { timeout: 30000 }); await p.evaluate(() => { if (!document.querySelector('#en4-land.intro')) ISX.orrEnLive.intro(); }); await p.waitForSelector('#en4-land.intro .en5-introbg', { timeout: 15000 }); await p.waitForTimeout(6000); });
+    await run('EN-5c-pick3' + t + ': a map scene (Moscow and Beijing)', '#profit', seen, w, h, en4('moscow', 1));
+    await run('EN-5c-pick3' + t + ': the small map beside the orrery (the iPhone)', '#profit', seen, w, h, en4('trips', 2));
+    await run('EN-5c-pick3' + t + ': a paper mid-unfold (5 August 1914)', '#profit', seen, w, h, async p => { await p.waitForFunction(() => ISX.orrEnLive && ISX.en4, null, { timeout: 30000 }); await p.evaluate(() => ISX.orrEnLive.start(0, 'pattern')); await p.waitForTimeout(900);
+      await p.evaluate(() => { const B = ISX.LINES.profit.beatsOf('pattern'); ISX.narrator.go(B.findIndex(b => b.id === 'war')); }); await p.waitForTimeout(400); for (let i = 0; i < 2; i++) { await p.evaluate(() => { if (window.LINE) LINE.finish(); ISX.narrator.next(); }); await p.waitForTimeout(250); }
+      await p.evaluate(() => { if (window.LINE) LINE.finish(); }); await p.waitForSelector('.en4-plate .it.pap', { timeout: 8000 }); await p.waitForTimeout(500); });
     await run('EN-4' + t + ': “Tell it again”, the choice of depth', '#profit', seen, w, h, async p => { await p.waitForFunction(() => ISX.orrEnLive && ISX.en4, null, { timeout: 30000 }); await p.evaluate(() => ISX.orrEnLive.pick()); await p.waitForTimeout(600); }); }
   await run('EN-4: the help menu without “About this map”, with the analytics notice', '#circuit', seen, 1440, 900, async p => { await p.click('#isx-helpb'); await p.waitForTimeout(300); });
   await b.close();

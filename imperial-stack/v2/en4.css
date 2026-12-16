@@ -631,3 +631,25 @@
   .en4-plate .it[data-kind="pano"] figure { grid-template-columns: 1fr; gap: 0; } .en4-plate .it[data-kind="pano"] figcaption { margin-top: 5px; }
   .en4-plate .it:is([data-kind="frame"], [data-kind="pano"]) figure { padding: 6px 12px 7px; background-size: 9px 9px, 9px 9px, auto; }
   .en4-plate .it:is([data-kind="frame"], [data-kind="pano"]) .why { display: none; } }
+
+/* ---------- EN-5c-pick3 · the papers as sheets of A4, folded in three, opening (as the story's papers do, SJ-6); one piece at a time ---------- */
+.en4-plate .it.pap { --kw: clamp(200px, 17vw, 262px); }
+.en4-plate .it.pap figure { background: none !important; border: 0 !important; padding: 0 !important; box-shadow: none !important; }
+.en4-plate .it.pap .ph, .en4-plate .it.pap img { display: none; }
+.en4-plate .sheet, #isx-root .en4-card .clip.pap .sheet { position: relative; display: block; width: 100%; aspect-ratio: 660 / 933; perspective: 1100px; filter: drop-shadow(0 16px 26px rgba(0, 0, 0, .55)); }
+.en4-plate .pp, #isx-root .en4-card .clip.pap .pp { position: absolute; left: 0; width: 100%; height: 33.45%; transform-style: preserve-3d; }
+.en4-plate .pp::before, #isx-root .en4-card .clip.pap .pp::before { content: ""; position: absolute; inset: 0; background: #eee8d8 var(--img) 0 0 / 100% 299%; backface-visibility: hidden; }
+.en4-plate .pp.t, .en4-card .clip.pap .pp.t { top: 0; transform-origin: 50% 100%; } .en4-plate .pp.m, .en4-card .clip.pap .pp.m { top: 33.33%; } .en4-plate .pp.b, .en4-card .clip.pap .pp.b { top: 66.55%; transform-origin: 50% 0; }
+.en4-plate .pp.m::before, #isx-root .en4-card .clip.pap .pp.m::before { background-position: 0 50%; } .en4-plate .pp.b::before, #isx-root .en4-card .clip.pap .pp.b::before { background-position: 0 100%; }
+.en4-plate .pp u, .en4-card .clip.pap .pp u { position: absolute; inset: 0; background: linear-gradient(180deg, #dcd5c4, #cbc4b2); transform: rotateX(180deg); backface-visibility: hidden; }
+.en4-plate .sheet::after, .en4-card .clip.pap .sheet::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, transparent 33%, rgba(0, 0, 0, .1) 33.3%, rgba(255, 255, 255, .3) 33.7%, transparent 34.4%, transparent 66.3%, rgba(0, 0, 0, .1) 66.6%, rgba(255, 255, 255, .3) 67%, transparent 67.7%); }
+.en4-plate .it.pap figcaption { margin-top: 9px; padding: 7px 10px 8px; border-radius: 8px; background: rgba(243, 240, 232, .94); box-shadow: 0 8px 20px -8px rgba(0, 0, 0, .45); }
+#isx-root[data-era="term"] .en4-plate .it.pap figcaption { background: rgba(2, 18, 8, .92); }
+.en4-card .clip.pap { width: min(300px, 26vw); background: none !important; padding: 0 !important; box-shadow: none !important; transform: rotate(-1.2deg); }
+@media (max-width: 640px) { .en4-plate .it.pap { --kw: 42vw; } .en4-card .clip.pap { width: 46vw; } }
+/* the one full frame: the archive photograph across the film's gate, for one sentence's first seconds */
+.en5-ff { position: absolute; z-index: 6; overflow: hidden; pointer-events: none; border-radius: 10px; background: #120d08; }
+.en5-ff i { position: absolute; inset: 0; background: center / cover no-repeat; filter: sepia(.35) contrast(1.06) brightness(.96); }
+.en5-ff::after { content: ""; position: absolute; inset: 0; background: radial-gradient(120% 100% at 50% 45%, transparent 55%, rgba(10, 6, 2, .55) 100%); }
+.en5-ff p { position: absolute; left: 22px; bottom: 16px; z-index: 1; margin: 0; padding: 5px 10px; font: 13px/1.2 "Old Standard TT", Georgia, serif; color: #f3e9d2; background: rgba(18, 12, 6, .6); border-radius: 4px; }
+.en5-ff p b { font-weight: 400; letter-spacing: .04em; }

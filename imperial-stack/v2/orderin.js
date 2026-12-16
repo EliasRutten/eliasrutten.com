@@ -614,7 +614,7 @@
       /* the longue durée's first pages (EN-4 phase 5): where the centre stood, after Arrighi. The page's own centre is marked, the rest stay pale */
       H.arr = hx(gH, 'g', 'arr'); hx(H.arr, 'rect', 'plate', { x: 0, y: 0, width: PW + 64, height: 160, rx: 14 }); hx(H.arr, 'text', 'hd', { x: 14, y: 22 }, 'WHERE THE CENTRE STOOD');
       hx(H.arr, 'path', 'spine', { d: 'M22 40V' + (40 + 3 * 26) }); H.arrR = [];
-      [['GENOA', '15th to early 17th century'], ['AMSTERDAM', 'late 16th to late 18th century'], ['LONDON', 'mid-18th to early 20th century'], ['THE UNITED STATES', 'late 19th century to today']].forEach(function (r, i) {
+      [['GENOA', '15th to early 17th century'], ['AMSTERDAM', 'late 16th to most of the 18th c.'], ['LONDON', 'mid-18th to early 20th century'], ['THE UNITED STATES', 'late 19th century to today']].forEach(function (r, i) {
         var g = hx(H.arr, 'g', 'row'); hx(g, 'circle', 'dot', { cx: 22, cy: 40 + i * 26, r: 4.5 }); hx(g, 'text', 'sm lb', { x: 36, y: 40 + i * 26 - 1 }, r[0]); hx(g, 'text', 'sm dt', { x: 36, y: 40 + i * 26 + 11 }, r[1]); H.arrR.push(g); });
       hx(H.arr, 'text', 'sm dim', { x: 14, y: 150 }, T.compact ? 'ARRIGHI, 1994' : 'ARRIGHI, THE LONG TWENTIETH CENTURY, 1994');
       H.yr = hx(gH, 'text', 'yr', { x: 2, y: -8 }, ''); H.nt = hx(gH, 'text', 'nt', { x: 2, y: 10 }, '');
