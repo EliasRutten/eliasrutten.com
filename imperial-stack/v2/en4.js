@@ -75,7 +75,10 @@
     rivals: ['The challengers', [['bolt', 'electricity, chemicals, the assembly line'], ['wall', 'protection and empire'], ['lock', 'imperial preference, the sterling area']]],
     y1944: ['America’s order', [['derrick', 'oil, the jet, the container'], ['jet', 'embedded liberalism and anti-communism'], ['pillars', 'Bretton Woods, the IMF, GATT, NATO']]],
     y1991: ['One world market', [['chip', 'the chip, the internet, fibre'], ['globe', 'the end of history, the Washington Consensus'], ['seal', 'the WTO, TRIPS, open capital flows']]],
-    now: ['Today', [['cloud', 'cloud, AI, the chokepoints'], ['shield', 'economic security: interdependence as a weapon'], ['curtain', 'Pax Silica, export controls, sanctions']]]
+    /* EN-5c-pick3b (Elias, 16 Dec: “wrong to say 2001 was already economic interdependence as a weapon … call it ‘calm before the storm’”): drafts. The old
+       triad (cloud, AI, the chokepoints · interdependence as a weapon · Pax Silica, export controls, sanctions) is kept as now14, for an era from 2014 if he wants one (pick4) */
+    now: ['The calm before the storm', [['cloud', 'the smartphone, the cloud, global supply chains'], ['shield', 'change through trade: Wandel durch Handel'], ['curtain', 'the WTO with China inside it; dollar reserves as insurance']]],
+    now14: ['Today', [['cloud', 'cloud, AI, the chokepoints'], ['shield', 'economic security: interdependence as a weapon'], ['curtain', 'Pax Silica, export controls, sanctions']]]
   };
   var ESTERA = { britain: 'type', rivals: 'type', y1944: 'telex', y1991: 'term', now: 'now' };
   function card(k) {
@@ -83,7 +86,7 @@
     if (k === 'rivals') return '<div class="k">Part two</div><div class="orn">· ❦ ·</div><div class="t">The Challengers</div><div class="s">and the crash, 1870 to 1945</div>';
     if (k === 'y1944') { var a = A.ap45; return '<div class="k">Part three · America’s Order</div><div class="clip pap">' + sheetH('ap45') + '</div><div class="src">' + esc(a[5]) + '</div>'; }   /* EN-5c-pick3: the AP's page as a sheet that unfolds */
     if (k === 'y1991') return '<div class="boot"><p>WORLD ORDER BIOS · 26 DEC 1991</p><p>&nbsp;</p><p>&gt; USSR ................ <b>DISSOLVED</b></p><p>&gt; CAMPS ............... <b>1</b></p><p>&gt; LOADING ONE WORLD MARKET</p><p>&gt; WTO.SYS (1 JAN 1995) .. <b>READY</b></p><p>&nbsp;</p><p>&gt; <span class="cur"></span></p></div>';
-    return '<div class="k">2001 · today</div><div class="t">One market, two poles</div><div class="s">the order as it stands</div><div class="ln"></div>';
+    return '<div class="k">From 2001</div><div class="t">The calm before the storm</div><div class="s">one market, two poles</div><div class="ln"></div>';   /* pick3b: draft (was “2001 · today · One market, two poles · the order as it stands”) */
   }
   function tri(k) { var T = TRI[k]; return '<div class="hd">' + esc(T[0]) + '</div>' + T[1].map(function (t, i) { return '<div class="it"><svg viewBox="0 0 38 38" aria-hidden="true">' + IC[t[0]] + '</svg><div><div class="l">' + LAB[i] + '</div><div class="v">' + esc(t[1]) + '</div></div></div>'; }).join(''); }
 
@@ -137,21 +140,56 @@
     t.style.left = Math.max(28, Math.round(x)) + 'px'; t.style.top = Math.round(y) + 'px';
   }
   var plateAt = 0, ldT = 0;
-  function sheetH(k) { return '<span class="sheet" style="--img:url(' + url(SHEET[k]) + ')"><i class="pp t"><u></u></i><i class="pp m"></i><i class="pp b"><u></u></i></span>'; }
+  /* EN-5c-pick3b (Elias, 16 Dec: “the new presentation is liked, but now too small, and the whole image should not have been removed. It should look
+     like paper uncrumpling from a ball into the headline”): the scan itself again, larger, arriving as a crumpled ball that opens flat over 1.5 s;
+     the creases stay faintly. The made-up A4 sheets (arch/sheet-*.webp) are no longer drawn. */
+  function sheetH(k) { var a = A[k]; return '<span class="crum" data-k="' + k + '"><img alt="' + esc(a[4]) + '" decoding="async" width="' + a[1] + '" height="' + a[2] + '" src="' + url(a[0]) + '"><i class="crz"></i></span>'; }
+  var CRZ = '';   /* the creases: one texture of facets, drawn once (seeded, so every visit sees the same paper) */
+  function creases() { if (CRZ) return CRZ; try { var c = document.createElement('canvas'), n = 9, W = 600, x = c.getContext('2d'), sd = 1971; c.width = c.height = W;
+      var R = function () { sd = (sd * 16807) % 2147483647; return (sd - 1) / 2147483646; }, P = [];
+      x.fillStyle = '#808080'; x.fillRect(0, 0, W, W);
+      for (var i = 0; i <= n; i++) { P[i] = []; for (var j = 0; j <= n; j++) P[i][j] = [j * W / n + (j % n ? (R() - .5) * W / n * .8 : 0), i * W / n + (i % n ? (R() - .5) * W / n * .8 : 0)]; }
+      var tri = function (a, b, d) { var v = Math.round(128 + (R() - .5) * 70); x.fillStyle = 'rgb(' + v + ',' + v + ',' + v + ')'; x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.lineTo(d[0], d[1]); x.closePath(); x.fill(); };
+      for (i = 0; i < n; i++) for (j = 0; j < n; j++) { var a = P[i][j], b = P[i][j + 1], d = P[i + 1][j], e = P[i + 1][j + 1]; if (R() < .5) { tri(a, b, e); tri(a, e, d); } else { tri(a, b, d); tri(b, e, d); } }
+      x.lineWidth = 1.1; for (i = 0; i < 46; i++) { var r = P[1 + Math.floor(R() * (n - 1))][1 + Math.floor(R() * (n - 1))], t = P[Math.floor(R() * (n + 1))][Math.floor(R() * (n + 1))]; x.strokeStyle = R() < .5 ? 'rgba(40,40,40,.55)' : 'rgba(235,235,235,.6)'; x.beginPath(); x.moveTo(r[0], r[1]); x.lineTo(t[0], t[1]); x.stroke(); }
+      CRZ = c.toDataURL('image/jpeg', .82); } catch (e) { CRZ = 'none'; } return CRZ; }
+  /* the ball's outline and the sheet's, as polygons of the same 20 points (so the one can become the other) */
+  function shapes(k) { var N = 20, sd = 0, ball = [], flat = [], i; for (i = 0; i < k.length; i++) sd = (sd * 31 + k.charCodeAt(i)) % 2147483647; sd = sd || 7;
+    var R = function () { sd = (sd * 16807) % 2147483647; return (sd - 1) / 2147483646; };
+    for (i = 0; i < N; i++) { var t = i / N, pr = t * 4, sx, sy; if (pr < 1) { sx = pr; sy = 0; } else if (pr < 2) { sx = 1; sy = pr - 1; } else if (pr < 3) { sx = 3 - pr; sy = 1; } else { sx = 0; sy = 4 - pr; }
+      flat.push((sx * 100).toFixed(1) + '% ' + (sy * 100).toFixed(1) + '%'); var an = Math.atan2(sy - .5, sx - .5), rr = .2 + R() * .09; ball.push((50 + Math.cos(an) * rr * 100).toFixed(1) + '% ' + (50 + Math.sin(an) * rr * 100 * 1.25).toFixed(1) + '%'); }
+    return ['polygon(' + ball.join(',') + ')', 'polygon(' + flat.join(',') + ')']; }
+  var FLT = null;   /* one displacement filter, its strength stepped while a paper opens or closes */
+  function filt() { if (FLT && FLT.isConnected) return FLT; var d = document.createElement('div'); d.setAttribute('aria-hidden', 'true'); d.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden';
+    d.innerHTML = '<svg width="0" height="0"><filter id="en4-crf" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="0" xChannelSelector="R" yChannelSelector="G"/></filter></svg>';
+    document.body.appendChild(d); FLT = d.querySelector('feDisplacementMap'); return FLT; }
+  function crumple(it, D, closing, done) {   /* closing: back into a ball (when the line names the next piece) */
+    var cr = it.querySelector('.crum'), cap = it.querySelector('figcaption'); if (!cr) { if (done) done(); return null; }
+    var z = cr.querySelector('.crz'), S = shapes(cr.dataset.k || 'p'), f = filt(), t0 = performance.now(), k0 = closing ? 0 : 1;
+    z.style.backgroundImage = 'url(' + creases() + ')';
+    var B0 = { clipPath: S[0], transform: 'translate(0, 30px) scale(.22) rotate(-38deg)', filter: 'brightness(.84)' }, B1 = { clipPath: S[0], transform: 'translate(0, 12px) scale(.3) rotate(-14deg)', filter: 'brightness(.86)' }, F1 = { clipPath: S[1], transform: 'none', filter: 'brightness(1)' };
+    /* opening: the ball lands and turns (the first fifth), then the paper spreads out to its edges; closing: the reverse, quicker */
+    var a = closing ? cr.animate([F1, Object.assign({ offset: .45 }, B1), B0], { duration: D, easing: 'cubic-bezier(.5,0,.75,.35)', fill: 'forwards' })
+      : cr.animate([Object.assign({ easing: 'cubic-bezier(.2,.7,.3,1)' }, B0), Object.assign({ offset: .2, easing: 'cubic-bezier(.45,.05,.2,1)' }, B1), F1], { duration: D, fill: 'backwards' });
+    z.animate(closing ? [{ opacity: .18 }, { opacity: .95 }] : [{ opacity: .95 }, { opacity: .9, offset: .3 }, { opacity: .18 }], { duration: D, easing: 'ease-out', fill: closing ? 'forwards' : 'backwards' });
+    cr.style.filter = 'url(#en4-crf)';
+    /* the creases' displacement follows the animation's own clock (so a slowed or paused animation stays in step) */
+    var step = function () { var ct = a.currentTime == null ? D : +a.currentTime, u = Math.max(0, Math.min(1, ct / D)), v = closing ? u * u : (u < .2 ? 1 : 1 - Math.pow((u - .2) / .8, .7)); f.setAttribute('scale', (Math.max(0, v) * 42).toFixed(1));
+      if (u < 1 && it.isConnected && a.playState !== 'finished') requestAnimationFrame(step); else { f.setAttribute('scale', '0'); if (!closing) cr.style.filter = ''; } };
+    requestAnimationFrame(step);
+    if (cap) cap.animate(closing ? [{ opacity: 1 }, { opacity: 0 }] : [{ opacity: 0 }, { opacity: 0, offset: .78 }, { opacity: 1 }], { duration: closing ? D * .4 : D + 200, fill: closing ? 'forwards' : 'backwards' });
+    if (done) a.finished.then(done, done); return a; }
   function itemH(k) { var a = A[k], c = CX[k] || ['', '', '', ''];
-    if (SHEET[k]) return '<div class="it pap" data-k="' + k + '" data-kind="sheet" style="--ar:.7074"><button type="button" class="pl"><span class="sr">Open larger: </span><figure>' + sheetH(k)
+    if (SHEET[k]) return '<div class="it pap" data-k="' + k + '" data-kind="sheet" style="--ar:' + (a[1] / a[2]).toFixed(3) + '"><button type="button" class="pl"><span class="sr">Open larger: </span><figure>' + sheetH(k)
       + '<figcaption><span class="kd">' + esc(c[0] + ' · ' + c[1]) + '</span><b>' + esc(a[4]) + '</b>' + (c[2] ? '<span class="why">' + esc(c[2]) + '</span>' : '') + '</figcaption></figure></button></div>';
     return '<div class="it" data-k="' + k + '" data-kind="' + a[3] + '" style="--ar:' + (a[1] / a[2]).toFixed(3) + '"><button type="button" class="pl"><span class="sr">Open larger: </span><figure><span class="ph"><img alt="' + esc(a[4]) + '" decoding="async" width="' + a[1] + '" height="' + a[2] + '" src="' + url(a[0]) + '"></span>'
       + '<figcaption><span class="kd">' + esc(c[0] + ' · ' + c[1]) + '</span><b>' + esc(a[4]) + '</b><span class="why">' + esc(c[2]) + '</span></figcaption></figure></button></div>'; }
   /* EN-5c-pick3 (Elias, 16 Dec: “one at a time … each landing on the words that name it … then folded away before the next”): the stage holds
      one piece; when the line names the next, the one before folds away (a paper) or steps back (a poster, a tin, a book), then the next arrives */
-  function unfold(it, D) { if (rm() || !it || !it.animate || document.hidden) return; var sh = it.querySelector('.sheet'); if (!sh) return; var T = sh.querySelector('.t'), B = sh.querySelector('.b'), cap = it.querySelector('figcaption');
-    sh.animate([{ opacity: 0, transform: 'translate(0, 70px) scale(.5) rotate(12deg)' }, { opacity: 1, transform: 'none', offset: .3, easing: 'cubic-bezier(.2,.8,.2,1)' }, { opacity: 1, transform: 'none' }], { duration: D, easing: 'cubic-bezier(.2,.8,.2,1)' });
-    T.animate([{ transform: 'rotateX(-178deg)' }, { transform: 'rotateX(-178deg)', offset: .3 }, { transform: 'rotateX(8deg)', offset: .62 }, { transform: 'rotateX(0deg)', offset: .7 }, { transform: 'rotateX(0deg)' }], { duration: D, easing: 'ease-in-out', fill: 'backwards' });
-    B.animate([{ transform: 'rotateX(178deg)' }, { transform: 'rotateX(178deg)', offset: .52 }, { transform: 'rotateX(-7deg)', offset: .88 }, { transform: 'rotateX(0deg)' }], { duration: D, easing: 'ease-in-out', fill: 'backwards' });
-    if (cap) cap.animate([{ opacity: 0 }, { opacity: 0, offset: .8 }, { opacity: 1 }], { duration: D + 200 }); }
+  function unfold(it, D) { var cr = it && it.querySelector && it.querySelector('.crum'); if (cr) cr.querySelector('.crz').style.backgroundImage = 'url(' + creases() + ')'; if (rm() || !it || !it.animate || document.hidden) return; crumple(it, D, false); }
   function goAway(it, done) { if (!it) { done(); return; } if (rm() || !it.animate || document.hidden) { if (it.parentNode) it.parentNode.removeChild(it); done(); return; }
     var sh = it.querySelector('.sheet'), cap = it.querySelector('figcaption'), D = 520, a;
+    if (it.querySelector('.crum')) { crumple(it, 560, true, function () { if (it.parentNode) it.parentNode.removeChild(it); done(); }); return; }   /* pick3b: a paper crumples back into its ball */
     if (cap) cap.style.opacity = '0';
     if (sh) { sh.querySelector('.b').animate([{ transform: 'rotateX(0deg)' }, { transform: 'rotateX(178deg)' }], { duration: D * .45, fill: 'forwards', easing: 'ease-in' });
       sh.querySelector('.t').animate([{ transform: 'rotateX(0deg)' }, { transform: 'rotateX(0deg)', offset: .4 }, { transform: 'rotateX(-178deg)' }], { duration: D * .8, fill: 'forwards', easing: 'ease-in' });

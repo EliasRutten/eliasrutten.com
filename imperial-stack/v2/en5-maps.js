@@ -42,39 +42,43 @@
        { k: 'view', box: [-80, 30, 30, 60], pbox: [-78, 32, 16, 58] }, { k: 'seat', id: 'us', at: P.newyork, n: 'THE UNITED STATES', d: 'today', side: 'b', cls: 'hub b', delay: 1200 }],
       [{ k: 'leg', id: 'a', a: P.genoa, b: P.amsterdam, bow: -.22, cls: 'mf', ms: 900 }, { k: 'leg', id: 'b', a: P.amsterdam, b: P.london, bow: .35, cls: 'mf', ms: 600, delay: 900 }, { k: 'leg', id: 'c', a: P.london, b: P.newyork, bow: .16, cls: 'mf', ms: 1300, delay: 1500 }],
       [{ k: 'lab', id: 'seq', at: [-30, 37.5], n: 'TRADE · PRODUCTION · FINANCE · THE STATE', d: 'the sequence, each time', cls: 'sm' }]] },
-    l2: { form: 'map', pages: [
-      [{ k: 'view', box: [-6, 36, 62, 54], pbox: [0, 38, 52, 52] }, { k: 'seat', id: 'ge', at: P.genoa, n: 'GENOA', d: '15th to early 17th century', side: 'l', cls: 'hub' }],
-      [{ k: 'seat', id: 'cf', at: P.caffa, n: 'CRIMEA', d: 'the western end of the overland route', side: 'b', cls: 'sm', delay: 700, until: 3 }, { k: 'leg', id: 'bs', a: P.genoa, b: P.caffa, bow: .12, g: 'ship', cls: 'mf', ms: 1600, delay: 300, until: 3 },
-       { k: 'view', box: [-6, 34, 90, 56], pbox: [0, 36, 82, 54] }, { k: 'leg', id: 'ch', a: P.caffa, b: [84, 42.5], bow: -.08, g: 'box', n: 'the overland route to China, kept open by the Mongol empire', lt: .5, ly: -12, cls: 'mf', ms: 1800, delay: 1900, until: 3 }],
+    /* EN-5c-pick3b · indexed by sentence (by: 's'): 0 the 13th century (its second half, sub 1, takes the map east), 1 the getting, 2 war as the sink,
+       3–6 the intermezzo (Elias, 16 Dec: the wars of Italy and what their money bought), 7 Spain, 8 the asientos, 9 the silver and the Spanish Road */
+    l2: { form: 'map', by: 's', pages: [
+      [{ k: 'view', box: [-6, 36, 62, 54], pbox: [0, 38, 52, 52] }, { k: 'seat', id: 'ge', at: P.genoa, n: 'GENOA', d: '15th to early 17th century', side: 'l', cls: 'hub', until: 2 },
+       { k: 'view', sub: 1, box: [-6, 34, 90, 56], pbox: [0, 36, 82, 54] },
+       { k: 'seat', sub: 1, id: 'cf', at: P.caffa, n: 'CRIMEA', d: 'the western end of the overland route', side: 'b', cls: 'sm', delay: 700, until: 2 }, { k: 'leg', sub: 1, id: 'bs', a: P.genoa, b: P.caffa, via: [[12.6, 37.9], [19.5, 36.4], [26, 37.6], [26.4, 40.2], [29.1, 41.2], [31.5, 43.4]], g: 'carrack', cls: 'mf', ms: 2000, delay: 300, until: 2 },
+       { k: 'leg', sub: 1, id: 'ch', a: P.caffa, b: [84, 42.5], bow: -.08, g: 'box', n: 'the overland route to China, kept open by the Mongol empire', lt: .5, ly: -12, cls: 'mf', ms: 1800, delay: 2300, until: 2 }],
       [],
-      [{ k: 'lab', id: 'war', at: [10, 49.5], n: 'the protection-producing industry', d: 'war, after Frederic Lane', cls: 'sm', until: 3 }],
-      /* EN-5c-pick3b · the intermezzo (Elias, 16 Dec): the wars of Italy, then Genoa financing Spain's, then Russia–Ukraine (l2x). Page indices UNCHECKED against the box's pagination */
-      [{ k: 'view', box: [6.2, 39.4, 17.6, 47.4], pbox: [7, 39, 17, 47.5] },
-       { k: 'seat', id: 'mi', at: P.milan, n: 'MILAN', side: 'l', delay: 100, until: 8 }, { k: 'seat', id: 've', at: P.venice, n: 'VENICE', side: 'r', delay: 250, until: 8 },
-       { k: 'seat', id: 'fl', at: P.florence, n: 'FLORENCE', side: 'l', dy: 4, delay: 400, until: 8 }, { k: 'seat', id: 'ro', at: P.rome, n: 'THE PAPACY', side: 'l', delay: 550, until: 8 },
-       { k: 'seat', id: 'na', at: P.naples, n: 'NAPLES', side: 'r', delay: 700, until: 8 },
-       { k: 'seat', id: 'w1', at: [12.28, 45.22], war: 1, n: 'Chioggia', d: '1378–81', side: 'r', cls: 'sm', delay: 1100, until: 8 }, { k: 'seat', id: 'w2', at: [11.87, 44.33], war: 1, n: 'Zagonara', d: '1424', side: 'r', cls: 'sm', delay: 1350, until: 8 },
-       { k: 'seat', id: 'w3', at: [10.04, 45.48], war: 1, n: 'Maclodio', d: '1427', side: 't', cls: 'sm', delay: 1600, until: 8 }, { k: 'seat', id: 'w4', at: [12.05, 43.54], war: 1, n: 'Anghiari', d: '1440', side: 'r', cls: 'sm', delay: 1850, until: 8 },
-       { k: 'seat', id: 'w5', at: [9.64, 45.5], war: 1, n: 'Caravaggio', d: '1448', side: 'b', cls: 'sm', delay: 2100, until: 8 }, { k: 'lab', id: 'lodi', at: [9.5, 46.45], n: 'Peace of Lodi, 1454', cls: 'sm', delay: 2500, until: 8 }],
-      [{ k: 'lab', id: 'cd', at: [14.6, 46.6], n: 'the condottieri', d: 'hired companies, paid with borrowed money', cls: 'sm', until: 8 }],
-      [{ k: 'rise', id: 'ar', at: P.milan, q: 1, ox: -34, oy: 46, n: 'ARMOUR', d: 'the workshops of Milan', until: 8 }, { k: 'rise', id: 'gl', at: P.venice, q: 1, ox: 22, oy: -46, n: 'GALLEYS', d: 'the Arsenal of Venice', delay: 500, until: 8 }],
-      [{ k: 'rise', id: 'tw', at: P.florence, q: 1, ox: 38, oy: 34, n: 'HORSES, BREAD, CLOTH', d: 'wherever the companies camped', until: 8 }],
-      [{ k: 'view', box: [-100, -22, 90, 58], pbox: [-90, -20, 82, 56] }, { k: 'seat', id: 'sp', at: P.seville, n: 'SPAIN', d: 'the military muscle', side: 'l', dy: 6 }, { k: 'leg', id: 'cq', a: P.seville, b: P.mexico, bow: .18, g: 'ship', n: 'global conquest', ly: -10, cls: 'gd', ms: 1700, delay: 300 },
-       { k: 'leg', id: 'fi', a: P.genoa, b: P.seville, bow: .3, g: 'coin', n: 'the financial management', lt: .45, ly: 22, cls: 'ln', ms: 800 }],
-      [{ k: 'view', box: [-80, -26, 30, 56], pbox: [-75, -24, 24, 56] }, { k: 'leg', id: 'ag', a: P.potosi, b: P.seville, via: [[-70, -10], [-45, 5], [-25, 25]], g: 'ship', n: 'American silver', lt: .55, ly: -10, cls: 'gd', ms: 2000 },
-       { k: 'lab', id: 'as', at: [-20, 47], n: 'asientos', d: 'loans to Philip 8, from the 1550s', cls: 'sm', delay: 1200 }],
+      [{ k: 'lab', id: 'war', at: [10, 49.5], n: 'the protection-producing industry', d: 'war, after Frederic Lane', cls: 'sm', until: 2 }],
+      /* pick3b, looked at: the battles carry their year only (their names are in the caption), so the north of Italy stays legible; the marks of what the money bought stand beside the places, not on them */
+      [{ k: 'view', box: [-4.5, 40.4, 19.6, 46.9], pbox: [6.6, 40.0, 18.6, 48.4] }, { k: 'seat', id: 'ge2', at: P.genoa, n: 'GENOA', side: 'l', cls: 'hub', dz: .6, far: 'r', ph: { side: 't' } },   /* Genoa from here on by its name alone */
+       { k: 'seat', id: 'mi', at: P.milan, n: 'MILAN', side: 'l', delay: 100, until: 6 }, { k: 'seat', id: 've', at: P.venice, n: 'VENICE', side: 'r', delay: 250, until: 6 },
+       { k: 'seat', id: 'fl', at: P.florence, n: 'FLORENCE', side: 'l', dy: 4, delay: 400, until: 6 }, { k: 'seat', id: 'ro', at: P.rome, n: 'THE PAPACY', side: 'l', delay: 550, until: 6 },
+       { k: 'seat', id: 'na', at: P.naples, n: 'NAPLES', side: 'r', delay: 700, until: 6 },
+       { k: 'seat', id: 'w1', at: [12.28, 45.22], war: 1, n: '1378–81', side: 'b', cls: 'sm yr', delay: 1100, until: 6 }, { k: 'seat', id: 'w2', at: [11.87, 44.33], war: 1, n: '1424', side: 'r', cls: 'sm yr', delay: 1350, until: 6 },
+       { k: 'seat', id: 'w3', at: [10.04, 45.48], war: 1, n: '1427', side: 't', cls: 'sm yr', delay: 1600, until: 6 }, { k: 'seat', id: 'w4', at: [12.05, 43.54], war: 1, n: '1440', side: 'r', cls: 'sm yr', delay: 1850, until: 6 },
+       { k: 'seat', id: 'w5', at: [9.64, 45.5], war: 1, n: '1448', side: 'b', cls: 'sm yr', delay: 2100, until: 6 }],
+      [{ k: 'lab', id: 'cd', at: [13.7, 42.5], la: 'start', n: 'the condottieri', d: 'hired companies, paid with borrowed money', cls: 'sm', until: 6, ph: { at: [15.4, 42.9], la: 'middle', d: '' } }],
+      [{ k: 'rise', id: 'ar', at: P.milan, q: 1, ox: -178, oy: -26, n: 'ARMOUR', d: 'the workshops of Milan', until: 6, ph: { ox: -30, oy: -50 } }, { k: 'rise', id: 'gl', at: P.venice, q: 1, ox: 52, oy: 44, n: 'GALLEYS', d: 'the Arsenal of Venice', delay: 500, until: 6, ph: { ox: 34, oy: -42 } }],
+      [{ k: 'rise', id: 'tw', at: P.florence, q: 1, ox: -104, oy: 62, n: 'HORSES, BREAD, CLOTH', d: 'wherever the companies camped', until: 6, ph: { ox: -86, oy: 44 } }],
+      [{ k: 'view', box: [-108, 6, 24, 52], pbox: [-100, 4, 20, 50] }, { k: 'seat', id: 'sp', at: P.seville, n: 'SPAIN', d: 'the military muscle', side: 'b', dy: 4 }, { k: 'leg', id: 'cq', a: P.seville, b: P.mexico, bow: .18, g: 'carrack', n: 'global conquest', ly: -10, cls: 'gd', ms: 1700, delay: 300, until: 8 },
+       { k: 'leg', id: 'fi', a: P.genoa, b: P.seville, bow: -.3, g: 'coin', n: 'the financial management', lt: .5, ly: -12, cls: 'ln', ms: 800, until: 8 }],
+      [{ k: 'view', box: [-75, -24, 22, 52], pbox: [-72, -24, 20, 54] }, { k: 'leg', id: 'ag', a: P.potosi, b: P.seville, via: [[-70, -10], [-45, 5], [-25, 25]], g: 'carrack', n: 'American silver', lt: .55, ly: -10, cls: 'gd', ms: 2000 },
+       { k: 'lab', id: 'as', at: [-24, 50], n: 'asientos', d: 'loans to Philip II, from the 1550s', cls: 'sm', delay: 1200, until: 8 }],
       [{ k: 'view', box: [-12, 34, 20, 54], pbox: [-10, 34, 18, 55] }, { k: 'leg', id: 'sv', a: P.seville, b: P.genoa, via: [[-2, 36.6], [4, 39.5]], g: 'coin', n: 'silver', lt: .5, ly: 18, cls: 'gd', ms: 1300 },
-       { k: 'leg', id: 'sr', a: P.genoa, b: P.brussels, via: [[9.19, 45.46], [7.5, 46.4], [6.02, 47.24], [5.9, 49.2]], g: 'tank', n: 'the Spanish Road', lt: .55, lx: 10, la: 'start', ly: 0, cls: 'mf', ms: 2200, delay: 1300 },
+       { k: 'leg', id: 'sr', a: P.genoa, b: P.brussels, via: [[9.19, 45.46], [7.5, 46.4], [6.02, 47.24], [5.9, 49.2]], g: 'flag', n: 'the Spanish Road', lt: .55, lx: 10, la: 'start', ly: 0, cls: 'mf', ms: 2200, delay: 1300 },
        { k: 'seat', id: 'fla', at: P.brussels, n: 'THE ARMY OF FLANDERS', d: 'paid through Genoa', side: 'l', delay: 3300 }]],
-      cap: [[4, '', 'The wars of Italy', 'Battles: Chioggia (1378–81), Zagonara (1424), Maclodio (1427), Anghiari (1440), Caravaggio (1448); the Peace of Lodi, 9 April 1454. War as the “protection-producing industry”: Frederic C. Lane, via Arrighi, <i>The Long Twentieth Century</i> (1994).'],
-        [9, '', 'Genoa and Spain', 'Asientos and the Army of Flanders: Álvarez-Nogal and Chamley, <i>European Review of Economic History</i> 25:4 (2021); Geoffrey Parker, <i>The Army of Flanders and the Spanish Road, 1567–1659</i> (1972).']] },
-    l2x: { form: 'map', pages: [
-      [{ k: 'view', box: [-98, 22, 70, 66], pbox: [-20, 30, 60, 64] }, { k: 'bloc', id: 'ua', iso: ['804'], cls: 'b' }, { k: 'seat', id: 'fr', at: [37.6, 47.9], war: 1, n: 'UKRAINE', d: 'invaded 24 February 2022', side: 'b' }],
-      [{ k: 'rise', id: 'ru', at: P.moscow, ox: 30, oy: -40, n: 'RUSSIA', d: 'shells, mortar rounds, rockets', v0: 7 / 17, v1: 7, a0: '≈0.4m', a1: '≈7m', y0: '2021', y1: '2025' }],
-      [{ k: 'rise', id: 'us', at: P.scranton, ox: -40, oy: -34, n: 'UNITED STATES', d: '155-mm shells a month', v0: 14, v1: 36, goal: 100, a0: '14,000', a1: '36,000', ag: '100,000', y0: 'Feb. 2022', y1: 'Mar. 2026', yg: 'goal' }],
-      [{ k: 'rise', id: 'de', at: P.unterluss, ox: 12, oy: -72, n: 'GERMANY · RHEINMETALL', d: 'artillery shells a year', v0: .07, v1: 1.1, a0: '70,000', a1: '1.1m', y0: '2022', y1: '2027, plan' },
-       { k: 'seat', id: 'ul', at: P.unterluss, n: 'Unterlüß', d: 'opened Aug. 2025', side: 'r', cls: 'sm' }],
-      [{ k: 'rise', id: 'nl', at: P.hague, ox: -34, oy: -30, n: 'NETHERLANDS', d: 'defence, share of GDP', v0: 1.4, v1: 2.59, a0: '1.4', a1: '2.6', y0: '2021', y1: '2025' }],
+      cap: [[3, '', 'The wars of Italy', 'Battles, by year: Chioggia 1378–81, Zagonara 1424, Maclodio 1427, Anghiari 1440, Caravaggio 1448; the Peace of Lodi, 9 April 1454. Arrighi, <i>The Long Twentieth Century</i> (2010 ed.), pp. 38–40.', 4],
+        [5, '', 'What the money bought', 'Soldiers’ pay spent in the towns, a small-scale “military Keynesianism”: Arrighi (2010 ed.), p. 39, after William McNeill (1984).', 6],
+        [8, '', 'Genoa and Spain', 'Asientos and the Army of Flanders: Álvarez-Nogal and Chamley, <i>European Review of Economic History</i> 25:4 (2021); Geoffrey Parker, <i>The Army of Flanders and the Spanish Road, 1567–1659</i> (1972).']] },
+    l2x: { form: 'map', by: 's', pages: [   /* pick3b, looked at: Europe close, out to the Atlantic for the United States, back, then Europe kept for the last words */
+      [{ k: 'view', box: [-14, 38, 62, 64], pbox: [-8, 40, 50, 62] }, { k: 'bloc', id: 'ua', iso: ['804'], cls: 'b' }, { k: 'seat', id: 'fr', at: [37.6, 47.9], war: 1, n: 'UKRAINE', d: 'invaded 24 February 2022', side: 'b' }],
+      [{ k: 'rise', id: 'ru', at: P.moscow, ox: 34, oy: -30, ph: { ox: -96, oy: 84, until: 1 }, n: 'RUSSIA', d: 'shells, mortar rounds, rockets', v0: 7 / 17, v1: 7, a0: '≈0.4m', a1: '≈7m', y0: '2021', y1: '2025' }],
+      [{ k: 'view', box: [-98, 24, 64, 64], pbox: [-90, 26, 40, 62] }, { k: 'rise', id: 'us', at: P.scranton, ox: -70, oy: -40, sp: 64, ph: { ox: -4, oy: 84, sp: 64, until: 2 }, n: 'UNITED STATES', d: '155-mm shells a month', v0: 14, v1: 36, goal: 100, a0: '14,000', a1: '36,000', ag: '100,000', y0: 'Feb. 2022', y1: 'Mar. 2026', yg: 'goal' }],
+      [{ k: 'view', box: [-14, 38, 62, 64], pbox: [-8, 40, 50, 62] }, { k: 'rise', id: 'de', at: P.unterluss, ox: 26, oy: -58, sp: 52, ph: { ox: -66, oy: 76, until: 3 }, n: 'GERMANY · RHEINMETALL', d: 'artillery shells a year', v0: .07, v1: 1.1, a0: '70,000', a1: '1.1m', y0: '2022', y1: '2027, plan' },
+       { k: 'seat', id: 'ul', at: P.unterluss, n: 'Unterlüß', d: 'opened Aug. 2025', side: 'r', dy: 6, cls: 'sm', ph: { until: 3 } }],
+      [{ k: 'rise', id: 'nl', at: P.hague, ox: -112, oy: -24, ph: { ox: -40, oy: 84 }, n: 'NETHERLANDS', d: 'defence, share of GDP', v0: 1.4, v1: 2.59, a0: '1.4%', a1: '2.6%', y0: '2021', y1: '2025' }],
       []],
       cap: [[1, '', 'Russia', 'Estonian Foreign Intelligence Service, annual report 2026, 11 February 2026: about 7 million in 2025, a more than seventeenfold rise since 2021 (2021 here: 7 ÷ 17).'],
         [2, '', 'United States', 'US Department of War Inspector General, DOWIG-2026-095, July 2026: 14,000 rounds a month before the invasion, 36,000 as of March 2026; goal 100,000 by October 2025.'],
@@ -196,14 +200,19 @@
   /* ---------- the driver: on every beat and cue (after v2/en4.js has drawn its layer) ---------- */
   var MAP = null, MINI = null, on = '', stageEl = null;
   /* the page the box is on, for this beat: the stage draws a new beat before the box has turned to it, so the page is found by its words */
-  function page(b) { try { var w = X.narrator && X.narrator.where && X.narrator.where(); if (!w) return 0; var D = X.LINES && X.LINES.profit; if (!D || !D.beatsOf) return w.page || 0;
-    var B = D.beatsOf(w.beats >= 40 ? 'longue' : 'pattern'), k = B.indexOf(b); return k >= 0 && k === w.beat ? (w.page || 0) : 0; } catch (e) { return 0; } }
+  /* EN-5c-pick3b: a scene marked by: 's' is indexed by SENTENCE, not by the box's page, because a long sentence is cut into more pages on a
+     narrow box; an item with sub: k waits for the k-th part of its sentence (or the last part, where the sentence is cut into fewer) */
+  var SUB = 0;
+  function page(b) { SUB = 0; try { var w = X.narrator && X.narrator.where && X.narrator.where(); if (!w) return 0; var D = X.LINES && X.LINES.profit; if (!D || !D.beatsOf) return w.page || 0;
+    var B = D.beatsOf(w.beats >= 40 ? 'longue' : 'pattern'), k = B.indexOf(b); if (!(k >= 0 && k === w.beat)) return 0;
+    var sp = S[b.id]; if (sp && sp.by === 's' && w.sent >= 0) { SUB = Math.max(w.sub || 0, (w.sub || 0) === (w.subs || 1) - 1 ? 99 : 0); return w.sent; } return w.page || 0; } catch (e) { return 0; } }
   /* the camera's flags (C:…) are taken by the stage before the beat reaches v2/en4.js: the box's own list of what fired is read too */
   function fired() { try { var w = X.narrator && X.narrator.where && X.narrator.where(); return (w && w.fired) || []; } catch (e) { return []; } }
   function itemsOf(sp, pg, F, pre) {
     var out = [], view = null, has = function (f) { return !f || (F || []).indexOf(f) >= 0; };
     (sp.pages || []).forEach(function (L, i) { if (i > pg) return; (L || []).forEach(function (it) {
-      if (!(i < pg || has(it.cue))) return; if (it.until != null && pg > it.until) return; if (it.k === 'view') view = PH() && it.pbox ? it.pbox : it.box; else out.push(Object.assign({}, it, { id: pre + ':' + it.k + ':' + it.id })); }); });
+      if (it.ph && PH()) it = Object.assign({}, it, it.ph);   /* pick3b: ph, what an item changes on a phone (offsets, place, until) */
+      if (!(i < pg || has(it.cue))) return; if (i === pg && it.sub && SUB < it.sub) return; if (it.until != null && pg > it.until) return; if (it.k === 'view') view = PH() && it.pbox ? it.pbox : it.box; else out.push(Object.assign({}, it, { id: pre + ':' + it.k + ':' + it.id })); }); });
     return { items: out, view: view, on: !!(sp.pages && sp.pages[pg]) };
   }
   /* the part of the stage a map may use: right of the left column and of the panels standing in it, left of an archive piece, above the box */
@@ -212,6 +221,7 @@
   function safeFull(R) {
     var s = stageEl, sr = s.getBoundingClientRect(), nb = document.getElementById('isx-nrb'), nr = nb && !nb.hidden && nb.getClientRects().length ? nb.getBoundingClientRect() : null;
     var b = nr && nr.top > sr.top + 160 ? nr.top - sr.top - 18 : R.h - 20, l = PH() ? 12 : Math.round(Math.min(R.w * .24, 300)), t = PH() ? 120 : 56, r = R.w - (PH() ? 12 : 40);
+    var cp = MAP && MAP.el.querySelector(':scope > .cap'), cq = cp && !cp.hidden ? vis(cp) : null; if (cq) t = Math.max(t, Math.round(cq.bottom - sr.top + 8));   /* pick3b: below the map's caption */
     if (!PH()) {
       s.querySelectorAll('.orr-enhs rect.enh-plate, .en4-tri.on').forEach(function (g) { var q = vis2(g); if (q && q.left - sr.left < 60 && q.top - sr.top < b) l = Math.max(l, q.right - sr.left + 18); });
       s.querySelectorAll('.en4-plate.on .it, .en4-plate.on .pl').forEach(function (g) { var q = vis(g); if (q && q.left - sr.left > R.w * .55) r = Math.min(r, q.left - sr.left - 18); });
@@ -238,7 +248,7 @@
     if ((!which || which === 'map') && MAP) { MAP.el.classList.remove('on'); MAP.stop(); X.root.classList.remove('en5-mapon'); }
     if ((!which || which === 'mini') && MINI) { MINI.host.classList.remove('on'); MINI.stop(); }
   }
-  function capOf(sp, pg, F) { var h = ''; (sp.cap || []).forEach(function (c) { if (pg > c[0] || (pg === c[0] && (!c[1] || (F || []).indexOf(c[1]) >= 0))) h = '<b>' + c[2] + '</b><span>' + c[3] + '</span>'; }); return h; }
+  function capOf(sp, pg, F) { var h = ''; (sp.cap || []).forEach(function (c) { if (c[4] != null && pg > c[4]) return; if (pg > c[0] || (pg === c[0] && (!c[1] || (F || []).indexOf(c[1]) >= 0))) h = '<b>' + c[2] + '</b><span>' + c[3] + '</span>'; }); return h; }
   var LAST = null;
   function hook() { if (hook.on || typeof X.emit !== 'function') return; hook.on = 1; var e0 = X.emit;
     X.emit = function (n, d) { var r = e0.apply(this, arguments); if (n === 'narrator' && d && d.act === 'page' && d.id === 'profit' && LAST) { var L0 = LAST; setTimeout(function () { if (LAST === L0) try { maps(L0[0], [], L0[1], L0[2], true); } catch (e) { /* the next beat draws it */ } }, 0); } return r; }; }
@@ -254,8 +264,9 @@
     M.el.dataset.era = era; if (sp.form === 'map') { M.el.classList.add('on'); M.el.classList.toggle('ingate', !!gate); X.root.classList.add('en5-mapon'); } else { M.host.classList.add('on'); M.host.dataset.era = era; M.host.querySelector('figcaption span').textContent = sp.title || ''; placeMini(); }
     if (fresh) M.set([], { instant: true });
     if (sp.form === 'map' && !PH()) setTimeout(arrAside, 60);
+    M.caption(capOf(sp, pg, F2));   /* pick3b: the caption first, so the camera fits the map below it (Elias, 16 Dec: captions kept legible) */
     if (r.view && (fresh || String(r.view) !== String(M.box))) M.view(r.view, fresh && !was ? 0 : 1300);
-    M.set(r.items, { instant: false }); M.caption(capOf(sp, pg, F2));
+    M.set(r.items, { instant: false });
     if (sp.form === 'map') { [450, 1500].forEach(function (ms) { setTimeout(function () { if (on === b.id + '#' + pg && M.box) M.refit(700); }, ms); }); }   /* a panel or an archive piece that arrives with the words: the camera makes room for it */
   }
   function placeMini() { if (!MINI || !stageEl) return; var h = MINI.host, sr = stageEl.getBoundingClientRect(), nb = document.getElementById('isx-nrb'), nr = nb && !nb.hidden && nb.getClientRects().length ? nb.getBoundingClientRect() : null;

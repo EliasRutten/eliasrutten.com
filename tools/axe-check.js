@@ -442,6 +442,11 @@ const base = process.argv[2] || 'http://127.0.0.1:8731/imperial-stack/';
     await run('EN-5c-pick3' + t + ': a paper mid-unfold (5 August 1914)', '#profit', seen, w, h, async p => { await p.waitForFunction(() => ISX.orrEnLive && ISX.en4, null, { timeout: 30000 }); await p.evaluate(() => ISX.orrEnLive.start(0, 'pattern')); await p.waitForTimeout(900);
       await p.evaluate(() => { const B = ISX.LINES.profit.beatsOf('pattern'); ISX.narrator.go(B.findIndex(b => b.id === 'war')); }); await p.waitForTimeout(400); for (let i = 0; i < 2; i++) { await p.evaluate(() => { if (window.LINE) LINE.finish(); ISX.narrator.next(); }); await p.waitForTimeout(250); }
       await p.evaluate(() => { if (window.LINE) LINE.finish(); }); await p.waitForSelector('.en4-plate .it.pap', { timeout: 8000 }); await p.waitForTimeout(500); });
+    /* EN-5c-pick3b (16 Dec 2026): the longue durée's war intermezzo (the wars of Italy, what their money bought) and Then and now (the rise charts) */
+    const deep = (id, keys) => async p => { await p.waitForFunction(() => ISX.orrEnLive && ISX.en4, null, { timeout: 30000 }); await p.evaluate(() => ISX.orrEnLive.start(0, 'longue')); await p.waitForTimeout(900);
+      await p.evaluate(id => { const B = ISX.LINES.profit.beatsOf('longue'); ISX.narrator.go(B.findIndex(b => b.id === id)); }, id); for (let i = 0; i < keys; i++) { await p.evaluate(() => { if (window.LINE) LINE.finish(); ISX.narrator.next(); }); await p.waitForTimeout(250); } await p.waitForTimeout(6500); };
+    await run('EN-5c-pick3b' + t + ': the wars of Italy, what the money bought', '#profit', seen, w, h, deep('l2', 7));
+    await run('EN-5c-pick3b' + t + ': Then and now, the rise charts', '#profit', seen, w, h, deep('l2x', 4));
     await run('EN-4' + t + ': “Tell it again”, the choice of depth', '#profit', seen, w, h, async p => { await p.waitForFunction(() => ISX.orrEnLive && ISX.en4, null, { timeout: 30000 }); await p.evaluate(() => ISX.orrEnLive.pick()); await p.waitForTimeout(600); }); }
   await run('EN-4: the help menu without “About this map”, with the analytics notice', '#circuit', seen, 1440, 900, async p => { await p.click('#isx-helpb'); await p.waitForTimeout(300); });
   await b.close();

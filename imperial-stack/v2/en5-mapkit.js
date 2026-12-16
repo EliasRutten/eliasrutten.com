@@ -26,7 +26,8 @@
     plane: 'M12 0 3-2-4-10h-3l3 8-7 1-3-3h-2l2 6-2 6h2l3-3 7 1-3 8h3l7-8z',
     box: 'M-13 4V-4h26v8zM-13 0h26M-6-4v8M1-4v8M8-4v8M-15 6h30l-3 4h-24z',
     coin: 'M0-6a6 6 0 1 0 .1 0zM0-3.2v6.4M-2 -1.6h3.2q1.6 0 1.6 1.6t-1.6 1.6',
-    tank: 'M-13 4h26l-3 4h-20zM-10 4c0-5 4-8 10-8s10 3 10 8M0-4V-9'
+    tank: 'M-13 4h26l-3 4h-20zM-10 4c0-5 4-8 10-8s10 3 10 8M0-4V-9',
+    flag: 'M-3 7V-13M-3-13h13l-3.5 4.5L10-4H-3M-7 7h8'   /* EN-5c-pick3b: a banner on its pole, for an army on the march (the Spanish Road) */
   };
   /* EN-5c-pick3b: the ships are drawn as on the period's own charts (Unger, Ships on Maps, 2010): dark hull, light bellied sails, a pennant; one per era.
      facing east, waterline at y 0, about 46 units long; .hl hull, .sl sail, .sh sail shading, .rg rigging, .fg pennant, .wk wake, .smk smoke */
@@ -122,12 +123,12 @@
       else if (it.k === 'rise') {   /* EN-5c-pick3b: what war spending made rise, at the place it was made: two bars (before, after) and a ghost for a goal, or, with q, a plain rising mark */
         g = el('g', { class: 'rs ' + (it.cls || '') }); var ox = it.ox || 0, oy = it.oy || 0, h = '<path class="ld" d="M0 0L' + ox + ' ' + oy + '"/><circle class="pd" r="2.6"/><g class="ch" transform="translate(' + ox + ' ' + oy + ')">';
         if (it.q) h += '<path class="qm" d="M0 0v-6h5v6M7 0v-11h5V0M14 0v-17h5V0M-1 0h21M10-21l4.5-5 4.5 5"/><text class="n" x="26" y="-12">' + esc(it.n) + '</text>' + (it.d ? '<text class="d" x="26" y="3">' + esc(it.d) + '</text>' : '');
-        else { var mx = Math.max(it.v1, it.goal || 0), H = it.H || 54, h0 = Math.max(2, H * it.v0 / mx), h1 = H * it.v1 / mx; it.h1 = h1;
+        else { var mx = Math.max(it.v1, it.goal || 0), H = it.H || 54, h0 = Math.max(2, H * it.v0 / mx), h1 = H * it.v1 / mx, sp = it.sp || 36, bw = 16, c0 = bw / 2, c1 = sp + bw / 2, c2 = 2 * sp + bw / 2; it.h1 = h1;   /* pick3b, looked at: bars set wider apart, so the years under them no longer run together */
           h += '<text class="n" x="0" y="' + (-H - 26) + '">' + esc(it.n) + '</text>' + (it.d ? '<text class="d u" x="0" y="' + (-H - 11) + '">' + esc(it.d) + '</text>' : '') +
-            '<rect class="b0" x="0" y="' + (-h0) + '" width="15" height="' + h0 + '"/><rect class="b1" x="23" y="0" width="15" height="0"/>' +
-            (it.goal ? '<rect class="bg" x="46" y="' + (-H) + '" width="15" height="' + H + '"/><text class="d v" x="53.5" y="' + (-H - 3) + '">' + esc(it.ag || '') + '</text><text class="d y" x="53.5" y="13">' + esc(it.yg || 'goal') + '</text>' : '') +
-            '<path class="bs" d="M-3 0H' + (it.goal ? 64 : 41) + '"/><text class="d v" x="7.5" y="' + (-h0 - 3) + '">' + esc(it.a0) + '</text><text class="d v v1" x="30.5" y="-3">' + esc(it.a1) + '</text>' +
-            '<text class="d y" x="7.5" y="13">' + esc(it.y0) + '</text><text class="d y" x="30.5" y="13">' + esc(it.y1) + '</text>'; }
+            '<rect class="b0" x="0" y="' + (-h0) + '" width="' + bw + '" height="' + h0 + '"/><rect class="b1" x="' + sp + '" y="0" width="' + bw + '" height="0"/>' +
+            (it.goal ? '<rect class="bg" x="' + 2 * sp + '" y="' + (-H) + '" width="' + bw + '" height="' + H + '"/><text class="d v" x="' + c2 + '" y="' + (-H - 3) + '">' + esc(it.ag || '') + '</text><text class="d y" x="' + c2 + '" y="13">' + esc(it.yg || 'goal') + '</text>' : '') +
+            '<path class="bs" d="M-3 0H' + ((it.goal ? 2 * sp : sp) + bw + 3) + '"/><text class="d v" x="' + c0 + '" y="' + (-h0 - 3) + '">' + esc(it.a0) + '</text><text class="d v v1" x="' + c1 + '" y="-3">' + esc(it.a1) + '</text>' +
+            '<text class="d y" x="' + c0 + '" y="13">' + esc(it.y0) + '</text><text class="d y" x="' + c1 + '" y="13">' + esc(it.y1) + '</text>'; }
         g.innerHTML = h + '</g>'; gS.appendChild(g); it.p = pt(W, it.at); }
       else if (it.k === 'lab') { g = el('g', { class: 'la ' + (it.cls || '') }); g.innerHTML = '<text class="n">' + esc(it.n) + '</text>' + (it.d ? '<text class="d">' + esc(it.d) + '</text>' : ''); gB.appendChild(g); it.p = pt(W, it.at); }
       it.g = it.g || ''; it.el = g; return it;

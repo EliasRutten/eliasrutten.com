@@ -653,3 +653,15 @@
 .en5-ff::after { content: ""; position: absolute; inset: 0; background: radial-gradient(120% 100% at 50% 45%, transparent 55%, rgba(10, 6, 2, .55) 100%); }
 .en5-ff p { position: absolute; left: 22px; bottom: 16px; z-index: 1; margin: 0; padding: 5px 10px; font: 13px/1.2 "Old Standard TT", Georgia, serif; color: #f3e9d2; background: rgba(18, 12, 6, .6); border-radius: 4px; }
 .en5-ff p b { font-weight: 400; letter-spacing: .04em; }
+/* EN-5c-pick3b (Elias, 16 Dec): the newspapers are the scans themselves again, larger, opening from a crumpled ball (v2/en4.js crumple); on a wide screen
+   the label stands beside the page, so the page can take the whole height above the box */
+.en4-plate .it.pap { --kw: clamp(300px, 36vw, 560px); --en5cap: 6px; }
+.en4-plate .it.pap figure { position: relative; }
+.en4-plate .it.pap .pl { filter: drop-shadow(0 16px 22px rgba(0, 0, 0, .42)); }
+.en4-plate .crum, #isx-root .en4-card .clip.pap .crum { position: relative; display: block; padding: 6px; background: #ebe5d3; transform-origin: 50% 55%; will-change: transform, clip-path; }
+#isx-root .en4-plate .it.pap .crum img, #isx-root .en4-card .clip.pap .crum img { display: block !important; width: 100%; height: auto; aspect-ratio: var(--ar, auto); background: #ddd6c4; -webkit-mask: none; mask: none; }
+.en4-plate .crz, #isx-root .en4-card .clip.pap .crz { position: absolute; inset: 0; background: center / cover no-repeat; mix-blend-mode: overlay; opacity: .18; pointer-events: none; }
+.en4-plate .it.pap figcaption { position: absolute; right: calc(100% + 14px); bottom: 2px; width: 172px; margin: 0; text-align: right; }
+#isx-root .en4-card .clip.pap { width: min(232px, 20vw); --ar: .675; }
+@media (max-width: 640px) { .en4-plate .it.pap { --kw: 64vw; --en5cap: 74px; } .en4-plate .it.pap figcaption { position: static; width: auto; margin-top: 8px; text-align: left; } #isx-root .en4-card .clip.pap { width: 40vw; } }
+@media (prefers-reduced-motion: reduce) { .en4-plate .crum { will-change: auto; } }

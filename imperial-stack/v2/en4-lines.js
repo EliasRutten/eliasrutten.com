@@ -67,7 +67,7 @@
        (run U, row 90) and the clock only runs forward. C1's line is a draft; C2's is his (l6), with “it” named as Britain for this place (draft). */
     C1: { id: 'war2', t: 'The war’s claims', y: 0, clk: '1945', scene: 'gb', era: 'type', on: ['gbSun', 'gbRing', 'gbLoop', 'gbRiv', 'gbFin', 'gbFence', 'gbPref', 'gbSter', 'gbWar'], play: ['gbWar'], pages: [{ s: 'During the war Britain paid its colonies in promises: claims on London, kept in London, that grew every year it fought.', tag: 'n' }] },
     C2: { id: 'y1949', t: '1949', y: 0, clk: '1949', scene: 'gb', era: 'telex', on: ['gbSun', 'gbRing', 'gbLoop', 'gbRiv', 'gbFin', 'gbFence', 'gbPref', 'gbSter', 'gbWar', 'gb49'], play: ['gb49'], pages: [{ s: 'After the war, Britain effectively shook down its former colonies: in 1949 it devalued sterling by 30 per cent while most of those balances were still unsettled, and what it owed them, measured in dollars, shrank by almost a third overnight.', tag: 'v', cue: [['devalued sterling by 30 per cent', 'ev5dev']] }] },
-    E5: { id: 'e-now', t: 'Today', est: 'now', y: 2001, lay: 'earn', scene: '', on: ['full', 'names'], cam: 'cn', pages: [{ s: '2001 to today. One market, two poles: the order as it stands.', tag: 'n' }] }
+    E5: { id: 'e-now', t: 'The calm before the storm', est: 'now', y: 2001, lay: 'earn', scene: '', on: ['full', 'names'], cam: 'cn', pages: [{ s: 'From 2001. The calm before the storm: one market, two poles.', tag: 'n' }] }   /* pick3b: draft (Elias, 16 Dec); was “Today” · “2001 to today. One market, two poles: the order as it stands.” */
   };
   /* ---------- the longue durée (deep: 1). [scene id, after which beat, era, clock, pages] ---------- */
   var DEEP = [
@@ -155,6 +155,7 @@
   var tAfter = function (id, ev) { for (var k = 0; k < D.time.length; k++) if (D.time[k][0] === id) { D.time.splice(k + 1, 0, ev); return; } };
   tAfter('rivals', ['war', '1914', 'The war']); tAfter('two', ['l10', '1971', 'The gold link severed']);
   D.time.unshift(['l1', '1300s', 'Three times before']);
+  tAfter('l1', ['l2x', '2026', 'Then and now']); tAfter('l2x', ['l3', '1689', 'Amsterdam']);   /* pick3b: the excursion to 2026 has its own mark, so the box no longer says 1300s over Ukraine (drafts) */
 
   /* EN-4 phase 5: the sources of the events' tags (drafts) */
   D.src.push('British capital abroad: about £3.8bn by 1914, some £1.5bn of it (40.7 per cent) in railways; Herbert Feis, Europe: The World’s Banker, 1870–1914 (1930), as given by David Fieldhouse (link not stored). George Paish’s estimate for the end of 1913 was not less than £4,000 million (1914).',

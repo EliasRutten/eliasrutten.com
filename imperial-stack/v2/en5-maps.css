@@ -124,3 +124,13 @@
 .en5-mk[data-era="now"] .rs .b1, .en5-mk[data-era="now"] .rs .pd { fill: #f0c25c; } .en5-mk[data-era="now"] .rs .b0 { fill: #8fa3bb; opacity: .6; }
 .en5-mk[data-era="now"] .rs :is(.bg, .qm) { stroke: #8fe6f2; } .en5-mk[data-era="now"] .rs .ld { stroke: #8fa3bb; } .en5-mk[data-era="now"] .rs .bs { stroke: #c9d4e2; }
 #isx-root .en5-mk[data-era="now"] .rs .v1 { fill: #f0c25c !important; } .en5-mk[data-era="now"] .st.war .sw { stroke: #ff8a6a; }
+/* EN-5c-pick3b, looked at on a phone: “Where the centre stood” stands across the middle of a phone's map band; while a map is on, it steps away (the map shows the seats), and comes back with the orrery */
+@media (max-width: 640px) { #isx-root.en5-mapon .orr-enhs g.enh-arr { opacity: 0 !important; transition: opacity .4s cubic-bezier(.2, .8, .2, 1); pointer-events: none; } }
+/* EN-5c-pick3b (Elias, 16 Dec: “the caption under ‘British capital abroad by 1914’ is slightly hard to read; keep such captions legible”): same font, larger and darker,
+   on a soft wash of the map's own paper so a coastline or a route never runs through the words */
+.en5-mk .cap:not([hidden]) { width: auto; max-width: min(640px, calc(100% - 48px)); padding: 7px 16px 8px; border-radius: 4px; background: color-mix(in srgb, var(--mk-halo) 82%, transparent);
+  box-shadow: 0 0 18px 8px color-mix(in srgb, var(--mk-halo) 70%, transparent); text-shadow: 0 0 2px var(--mk-halo), 0 0 6px var(--mk-halo); }
+.en5-mk .cap span { font-size: 14px; line-height: 1.32; color: var(--mk-ink); letter-spacing: .005em; }
+.en5-mk[data-era="now"] .cap span { font-size: 13px; } .en5-mk[data-era="term"] .cap span { font-size: 17px; }
+.en5-introbg .en5-mk .cap:not([hidden]) { background: none; box-shadow: none; padding: 0; }
+@media (max-width: 640px) { .en5-mk .cap:not([hidden]) { padding: 5px 10px 6px; } .en5-mk .cap span { font-size: 12px; } .en5-mk[data-era="now"] .cap span { font-size: 11.5px; } }
