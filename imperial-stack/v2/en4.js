@@ -91,10 +91,27 @@
     if (L && L.parentNode === stage) return L;
     if (L && L.parentNode) L.parentNode.removeChild(L);
     L = document.createElement('div'); L.className = 'en4-layer';   /* EN-5b: the archive's pieces can be opened, so only the decorative parts are hidden from assistive technology */
-    L.innerHTML = '<div class="en4-fx" aria-hidden="true"><i class="g"></i><i class="f"></i><i class="s"></i></div><div class="en4-tri" aria-hidden="true"></div><svg class="en4-ld" aria-hidden="true" focusable="false"></svg><div class="en4-plate"></div><div class="en4-reel" aria-hidden="true"></div><div class="en4-card" aria-hidden="true"></div>';
-    stage.appendChild(L); stageEl = stage; plateK = ''; return L;
+    L.innerHTML = '<div class="en4-fx" aria-hidden="true"><i class="g"></i><i class="f"></i><i class="s"></i><i class="d"></i></div><div class="en4-tri" aria-hidden="true"></div><svg class="en4-ld" aria-hidden="true" focusable="false"></svg><div class="en4-plate"></div><div class="en4-reel" aria-hidden="true"></div><div class="en4-card" aria-hidden="true"></div><button type="button" class="en5-fs" aria-pressed="false"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Full screen</span></button><p class="en5-fst" role="status" hidden></p>';
+    stage.appendChild(L); fsWire(); stageEl = stage; plateK = ''; if (typeof MP !== 'undefined' && MP.el) { MP.run = false; MP.el = null; } return L;
   }
   var q = function (s) { return L && L.querySelector(s); };
+  /* EN-5c-pick (Elias, 16 Dec: “on my laptop the screen seems a bit small for the level of detail, but that could also be because I cannot go
+     fullscreen in the artifact. Check that please”): the telling gets its own Full screen. Where the page sits in a frame that does not allow
+     it (an artifact's panel may not), the button says so and offers the page on its own, where the browser's full screen works. */
+  var fsEl = function () { return document.fullscreenElement || document.webkitFullscreenElement || null; };
+  function fsSync() { var b = L && L.querySelector('.en5-fs'); if (!b) return; var on = !!fsEl(); b.setAttribute('aria-pressed', String(on)); b.querySelector('span').textContent = on ? 'Leave full screen' : 'Full screen'; }
+  function fsTip(on) { var t = L && L.querySelector('.en5-fst'); if (!t) return; if (!on) { t.hidden = true; t.innerHTML = ''; return; }
+    t.innerHTML = 'Full screen is blocked inside this frame. Open the page on its own, then use your browser’s full screen (F11, or Control-Command-F on a Mac). <button type="button" class="o">Open on its own ↗</button> <button type="button" class="x" aria-label="Close this note">×</button>';
+    t.hidden = false; t.querySelector('.o').addEventListener('click', function () { try { window.open(location.href, '_blank', 'noopener'); } catch (e) { /* blocked too */ } fsTip(false); }); t.querySelector('.x').addEventListener('click', function () { fsTip(false); }); }
+  function fsWire() { var b = L.querySelector('.en5-fs'); fsSync();
+    b.addEventListener('click', function () {
+      if (fsEl()) { try { (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch (e) { /* gone */ } return; }
+      var d = document.documentElement, rq = d.requestFullscreen || d.webkitRequestFullscreen, ok = document.fullscreenEnabled !== false && document.webkitFullscreenEnabled !== false && rq;
+      if (!ok) { fsTip(true); return; }
+      try { var r = rq.call(d); if (r && r.catch) r.catch(function () { fsTip(true); }); } catch (e) { fsTip(true); } }); }
+  document.addEventListener('fullscreenchange', function () { fsSync(); fsTip(false); setTimeout(function () { window.dispatchEvent(new Event('resize')); }, 120); });
+  document.addEventListener('webkitfullscreenchange', fsSync);
+
   /* the triad stands in the stage's left column, its left edge on the clock's, under the clock's footnote (Elias, 14 Dec: on Britain's it sat badly in the margin) */
   function placeTri(ctx) {
     var t = q('.en4-tri'); if (!t) return; var sr = ctx.stage.getBoundingClientRect();
@@ -168,6 +185,98 @@
   }
   function reelEnd() { if (!reelOn) return false; reelT.forEach(clearTimeout); reelT = []; reelOn = false; var r = q('.en4-reel'); if (r) { r.querySelectorAll('.pg').forEach(function (f) { f.classList.add('flat'); }); var P = REEL.war, F = r.querySelectorAll('.pg'); F.forEach(function (f, j) { f.classList.toggle('now', j === F.length - 1); f.classList.toggle('was', j < F.length - 1); }); if (X.orrEnLive && X.orrEnLive.clockTo) X.orrEnLive.clockTo(P[P.length - 1][3]); } return true; }
 
+  /* ---------- EN-5c-pick · the opening of Britain's order (Elias, 16 Dec: “the beginning … is visually super boring and should have more
+     going on. Perhaps you could show a map of the world with the flows as described by Arrighi going from Genoa to Amsterdam to London to
+     the US”). An engraved chart of the Atlantic world under the title card: capital's home moves from Genoa to Amsterdam to London, a ship on
+     each passage; the camera then draws back and a steamer crosses to New York. Arrighi's four systemic cycles of accumulation, his dates.
+     Land: v2/en5-map.js (Natural Earth, Mercator). A press finishes it; reduced motion and Back show the end state. ---------- */
+  var MP = { el: null, raf: 0, t0: 0, run: false, sv: null };
+  var SEATS = [['genoa', 'Genoa', '15th to early 17th century'], ['amsterdam', 'Amsterdam', 'late 16th to late 18th century'], ['london', 'London', 'mid-18th to early 20th century'], ['newyork', 'New York', 'the United States, late 19th century on']];
+  var LEGS = [[0, 1, 1500, 2900, -0.22], [1, 2, 3100, 4100, 0.35], [2, 3, 5600, 7700, 0.16]];   /* [from, to, start ms, end ms, bow] */
+  var MEND = 8000, SHIP = 'M-11 3h22l-4 4H-7zM-1 3V-12M5 3V-8M-1-11l-8 11h8M5-7l5 9H5M-1-10l7 6', STEAM = 'M-12 3h24l-4 5H-8zM-9 3V0h16v3M-4 0v-6h4v6M3 0v-5h3v5M-3-8q2-2 1-4M4-7q2-2 1-4';
+  function mapBuild(stage) {
+    var M = X.en5Map; if (!M) return null; if (MP.el && MP.el.isConnected) return MP.el;
+    var el = document.createElement('div'); el.className = 'en5-map'; el.setAttribute('aria-hidden', 'true');
+    var leg = LEGS.map(function (g, i) { return '<path class="rt' + (i === 2 ? ' far' : '') + '" data-i="' + i + '"/><path class="sh" data-i="' + i + '" d="' + (i === 2 ? STEAM : SHIP) + '"/>'; }).join('');
+    var seat = SEATS.map(function (s, i) { var p = M.pts[s[0]]; return '<g class="st" data-i="' + i + '" data-x="' + p[0] + '" data-y="' + p[1] + '"><circle class="rg" r="9"/><circle class="dt" r="4.5"/><text class="n">' + esc(s[1].toUpperCase()) + '</text><text class="d">' + esc(s[2]) + '</text></g>'; }).join('');
+    el.innerHTML = '<svg viewBox="0 0 ' + M.W + ' ' + M.H + '" preserveAspectRatio="xMidYMid slice"><path class="gr" d="' + M.grat + '"/><g class="wl"><path class="w1" d="' + M.land + '"/><path class="w2" d="' + M.land + '"/><path class="w3" d="' + M.land + '"/><path class="w4" d="' + M.land + '"/></g><path class="ld" d="' + M.land + '"/>' + leg + seat + '</svg>'
+      + '<p class="cap"><b>Capital’s home has moved before: Genoa, Amsterdam, London, then across the Atlantic.</b><span>After Giovanni Arrighi, <i>The Long Twentieth Century</i> (1994): the four systemic cycles of accumulation. * Dates as he gives them; to be checked against the book.</span></p>';
+    L.insertBefore(el, L.querySelector('.en4-tri')); MP.el = el; MP.sv = el.querySelector('svg'); return el;
+  }
+  /* the two views, in the map's units, fitted to the stage's shape: close on the North Sea and the Ligurian coast, then the Atlantic */
+  function mapView(k) { var M = X.en5Map, r = (MP.sv || stageEl).getBoundingClientRect(), a = r.width / Math.max(1, r.height), ph = PH();
+    var V = k ? (ph ? [330, 0, 1000] : [-80, 0, 1500]) : (ph ? [985, 0, 320] : [788, 206, 694]);   /* [x, y, width]: the height follows the map's box */
+    var w = V[2], h = w / a; if (k) return [V[0], ph ? 264 : (M.H - h) / 2 + 40, w, h]; return [V[0], ph ? 425 - h / 2 : V[1], w, h]; }
+  function qpt(a, b, bow, t) { var mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, dx = b[0] - a[0], dy = b[1] - a[1], cx = mx - dy * bow, cy = my + dx * bow, u = 1 - t; return [u * u * a[0] + 2 * u * t * cx + t * t * b[0], u * u * a[1] + 2 * u * t * cy + t * t * b[1]]; }
+  var ease = function (x) { x = Math.max(0, Math.min(1, x)); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+  function mapDraw(t) {
+    var sv = MP.sv, M = X.en5Map; if (!sv || !stageEl) return; var r = sv.getBoundingClientRect();
+    var A0 = mapView(0), A1 = mapView(1), k = ease((t - 4300) / 2000), v = A0.map(function (x, i) { return x + (A1[i] - x) * k; });
+    sv.setAttribute('viewBox', v.map(function (x) { return x.toFixed(1); }).join(' ')); var u = v[2] / Math.max(1, r.width); sv.style.setProperty('--u', u.toFixed(4));
+    var P = SEATS.map(function (s) { return M.pts[s[0]]; });
+    LEGS.forEach(function (g, i) { var p = (t - g[2]) / (g[3] - g[2]), f = Math.max(0, Math.min(1, p)), rt = sv.querySelector('.rt[data-i="' + i + '"]'), sh = sv.querySelector('.sh[data-i="' + i + '"]'), d = '';
+      if (f > 0) { var n = Math.max(2, Math.round(48 * f)); for (var j = 0; j <= n; j++) { var q = qpt(P[g[0]], P[g[1]], g[4], f * j / n); d += (j ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1); } }
+      rt.setAttribute('d', d || 'M0 0');
+      var s = ease(f), q2 = qpt(P[g[0]], P[g[1]], g[4], s), west = P[g[1]][0] < P[g[0]][0];
+      sh.setAttribute('transform', 'translate(' + q2[0].toFixed(1) + ' ' + q2[1].toFixed(1) + ') scale(' + (u * (i === 2 ? 1.25 : 1.1) * (west ? -1 : 1)).toFixed(3) + ' ' + (u * (i === 2 ? 1.25 : 1.1)).toFixed(3) + ')');
+      sh.style.opacity = p > 0 && p < 1 ? Math.min(1, p * 6, (1 - p) * 6).toFixed(2) : 0; });
+    var at = [900, 2900, 4100, 7600];
+    sv.querySelectorAll('.st').forEach(function (g, i) { var on = t >= at[i], x = +g.dataset.x, y = +g.dataset.y, nx = i === 3 ? at.length : i + 1, past = i < 2 && t >= at[nx] + 200;
+      g.classList.toggle('on', on); g.classList.toggle('past', past); g.classList.toggle('now', on && !past && i === 2); g.classList.toggle('next', i === 3);
+      g.setAttribute('transform', 'translate(' + x + ' ' + y + ') scale(' + u.toFixed(4) + ')');
+      var dx = i === 2 ? -14 : 13, an = i === 2 ? 'end' : 'start', dy = i === 1 ? -12 : i === 2 ? 22 : i === 3 ? 22 : 4;
+      if (i === 2 && k > .5) dy = -12;   /* London's name rises clear of the Channel once the camera has drawn back */
+      var tight = PH() && k > .5 && i < 2; if (tight) { an = 'end'; dx = -11; dy = i === 1 ? -36 : 22; }   /* a phone: the past seats' names turn inland, their dates rest */
+      g.classList.toggle('tight', tight);
+      g.querySelectorAll('text').forEach(function (tx, j) { tx.setAttribute('x', dx); tx.setAttribute('y', dy + j * 17); tx.setAttribute('text-anchor', an); }); });
+    MP.el.classList.toggle('wide', k > .5); MP.el.style.setProperty('--fade', Math.min(1, Math.max(0, (t - 200) / 700)).toFixed(3));
+  }
+  function mapTick(now) { MP.raf = 0; if (!MP.run) return; var t = now - MP.t0; mapDraw(Math.min(MEND, t)); if (t >= MEND) { MP.run = false; return; } MP.raf = requestAnimationFrame(mapTick); }
+  function mapOn(b, whole) {
+    var el = mapBuild(stageEl); if (!el) return; el.classList.add('on'); var c = q('.en4-card');
+    cancelAnimationFrame(MP.raf); MP.raf = 0;
+    if (whole || rm() || document.hidden) { MP.run = false; c.classList.add('up'); mapDraw(MEND); return; }
+    c.classList.remove('up'); MP.run = true; MP.t0 = performance.now(); mapDraw(0);
+    setTimeout(function () { if (MP.run && cur === b) c.classList.add('up'); }, 500); MP.raf = requestAnimationFrame(mapTick);
+  }
+  function mapEnd() { if (!MP.run) return false; MP.run = false; cancelAnimationFrame(MP.raf); MP.raf = 0; var c = q('.en4-card'); if (c) c.classList.add('up'); mapDraw(MEND); return true; }
+  function mapOff() { MP.run = false; cancelAnimationFrame(MP.raf); MP.raf = 0; if (MP.el) MP.el.classList.remove('on'); var c = q('.en4-card'); if (c) c.classList.remove('up'); }
+  window.addEventListener('resize', function () { if (MP.el && MP.el.classList.contains('on') && !MP.run) mapDraw(MEND); });
+
+  /* ---------- EN-5c-pick · 1944 as a reel being played (look C, v2/orderin.js filmLook). Coming forward into the Bretton Woods pages the film
+     starts as a newsreel did: the leader counts down, then the title card, with one line from the conference's own record; between pages the
+     film is pulled down a frame. Dust and a hair on the print and the running perforations are CSS (v2/en4.css). A press finishes the opening;
+     none of it under reduced motion, Pause motion or Back. ---------- */
+  var FL = { k: '', el: null, T: [], A: [], run: false };
+  var MORG = ['“That sort of extreme nationalism belongs to an era that is dead.”', 'Henry Morgenthau Jr., US Secretary of the Treasury, closing the conference, 22 July 1944'];
+  function gateBox() { var g = stageEl && stageEl.querySelector('.en5-strip .gate'); if (!g || !g.getClientRects().length) return null; var r = g.getBoundingClientRect(), sr = stageEl.getBoundingClientRect(); return { l: r.left - sr.left, t: r.top - sr.top, w: r.width, h: r.height }; }
+  function filmOff() { FL.T.forEach(clearTimeout); FL.T = []; FL.A.forEach(function (a) { try { a.finish(); } catch (e) { /* gone */ } }); FL.A = []; FL.run = false; if (FL.el && FL.el.parentNode) FL.el.parentNode.removeChild(FL.el); FL.el = null; }
+  function opening(b) {
+    filmOff(); var G = gateBox(); if (!G || !stageEl) return; var o = document.createElement('div'); o.className = 'en5-lead'; o.setAttribute('aria-hidden', 'true');
+    Object.assign(o.style, { left: G.l + 'px', top: G.t + 'px', width: G.w + 'px', height: G.h + 'px' });
+    o.innerHTML = '<div class="ldr"><i class="sw"></i><i class="c1"></i><i class="c2"></i><i class="x"></i><b>3</b></div><div class="ttl"><div class="fr"><p class="k">A newsreel · July 1944</p><p class="t">Bretton Woods, N.H.</p><p class="s">44 nations meet at the Mount Washington Hotel</p><p class="q">' + esc(MORG[0]) + '</p><p class="by">' + esc(MORG[1]) + '</p></div></div><i class="fl"></i>';
+    stageEl.appendChild(o); FL.el = o; FL.run = true; var at = function (ms, fn) { FL.T.push(setTimeout(function () { if (FL.el === o) fn(); }, ms)); };
+    var n = o.querySelector('.ldr b'), ldr = o.querySelector('.ldr'), ttl = o.querySelector('.ttl'), fl = o.querySelector('.fl');
+    if (o.animate) FL.A.push(o.querySelector('.sw').animate([{ transform: 'rotate(0turn)' }, { transform: 'rotate(1turn)' }], { duration: 620, iterations: 2, easing: 'linear' }));
+    at(620, function () { n.textContent = '2'; });
+    at(1240, function () { ldr.style.display = 'none'; if (fl.animate) FL.A.push(fl.animate([{ opacity: .95 }, { opacity: 0 }], { duration: 160, fill: 'forwards' })); ttl.classList.add('on'); });
+    at(4900, function () { if (o.animate) FL.A.push(o.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 420, fill: 'forwards', easing: 'ease-in' })); });
+    at(5340, function () { filmOff(); });
+  }
+  function advance() {
+    var st = stageEl && stageEl.querySelector('.en5-strip'), g = st && st.querySelector('.gate'); if (!g || !g.animate || rm() || document.hidden) return;
+    var h = g.offsetHeight + 14, o = { duration: 260, easing: 'cubic-bezier(.55,0,.25,1)' };
+    g.animate([{ transform: 'translateY(' + h + 'px)' }, { transform: 'none' }], o);
+    ['::before', '::after'].forEach(function (pe) { try { st.animate([{ transform: 'translateY(' + h + 'px)' }, { transform: 'none' }], Object.assign({ pseudoElement: pe }, o)); } catch (e) { /* no pseudo animation */ } });
+    stageEl.querySelectorAll(':scope > svg.orr-svg, :scope > .orr-en5w').forEach(function (e) { e.animate([{ opacity: 0, transform: 'translateY(' + Math.round(h * .5) + 'px)', filter: 'blur(3px)' }, { opacity: 0, offset: .55 }, { opacity: 1, transform: 'none', filter: 'none' }], { duration: 380, easing: 'cubic-bezier(.3,0,.2,1)' }); });
+  }
+  function film5(b, F, was) {
+    if (!(X.root.dataset.film === 'c' && b.id === 'y1944')) { filmOff(); FL.k = ''; return; }
+    var sig = ['cw44', 'cwPole', 'ev5peg'].filter(function (f) { return (F || []).indexOf(f) >= 0; }).join(',');
+    if (was !== b) { FL.k = sig; if (was && idx(was) < idx(b) && !rm() && !document.hidden && !X.orrPaused) setTimeout(function () { if (cur === b) opening(b); }, 60); return; }
+    if (sig !== FL.k) { FL.k = sig; if (!FL.run) advance(); }
+  }
+
   /* ---------- a beat (called by v2/orderin.js after the stage has taken the beat's picture) ---------- */
   function beat(b, F, era, ctx) {
     if (!b || !ctx || !ctx.stage) return; layer(ctx.stage); var was = cur; cur = b;
@@ -178,6 +287,7 @@
     if (est) { if (c.dataset.k !== est) { c.dataset.k = est; c.className = 'en4-card ' + ESTERA[est]; c.innerHTML = card(est); }
       c.classList.add('on'); c.classList.toggle('wait', !!(R && R.b === b && R.kind !== 'burn')); if (was !== b) entrance(c, est, R && R.b === b ? { burn: 650, tear: 1150, crt: 700 }[R.kind] : 0); }
     else { c.classList.remove('on'); c.dataset.k = ''; }
+    if (est === 'britain' && X.en5Map) { if (was !== b || !MP.el || !MP.el.isConnected || !MP.el.classList.contains('on')) mapOn(b, !!(was && idx(was) > idx(b))); } else mapOff();   /* EN-5c-pick: Arrighi's map under Part one's card */
     /* the triad: on the establishing scene, and on through the drawn scenes of the film and the newspaper, where the left column is free */
     var busy = (F || []).some(function (f) { return /^(gbSteel|count|pil|ghost|iph|arr)$/.test(f); });   /* the left column's own panels (v2/orderin.js) have the room then */
     var tk = est || (b.y || busy ? '' : triOf(b)), t = q('.en4-tri');
@@ -190,7 +300,7 @@
     /* the archive's insert: the last A: flag fired on this beat */
     var ks = []; (F || []).forEach(function (f) { var m = /^A:(\w+)$/.exec(f); if (m && A[m[1]] && ks.indexOf(m[1]) < 0) ks.push(m[1]); }); showPlate(est || isReel ? [] : ks.slice(-2));
     /* the film's motion */
-    motion(era);
+    motion(era); film5(b, F, was);
     lastEra = era;
   }
   function idx(b) { var B = X.LINES && X.LINES.profit && X.LINES.profit.intro; return B ? B.indexOf(b) : 0; }
@@ -248,8 +358,8 @@
     }
     return true;
   }
-  function hold() { if (R) { finishR(); return true; } return reelEnd(); }
-  function end() { bigOff(true); clearInterval(ldT); ldT = 0; plateK = ''; finishR(); reelT.forEach(clearTimeout); reelT = []; reelOn = false; cur = null; X.root.classList.remove('en4-cardbeat', 'en4-run'); X.root.dataset.en4 = ''; if (L && L.parentNode) L.parentNode.removeChild(L); L = null; plateK = ''; }
+  function hold() { if (R) { finishR(); return true; } if (mapEnd()) return true; if (FL.run) { filmOff(); return true; } return reelEnd(); }
+  function end() { mapOff(); MP.el = null; filmOff(); bigOff(true); clearInterval(ldT); ldT = 0; plateK = ''; finishR(); reelT.forEach(clearTimeout); reelT = []; reelOn = false; cur = null; X.root.classList.remove('en4-cardbeat', 'en4-run'); X.root.dataset.en4 = ''; if (L && L.parentNode) L.parentNode.removeChild(L); L = null; plateK = ''; }
 
   /* ---------- the end card and the choice (Elias, 14 Dec, phase 4: the first screen “is odd”; what it said is wanted, “as an option at
      the END of the telling, not the start”). The order opens straight into the telling; when it has been told, the card says what this
@@ -342,6 +452,6 @@
   }, true);
 
   X.en4 = { intro: function (o) { if (X.view && X.view !== 'profit') return false; return landOn(Object.assign({}, o, { intro: true })); }, introUp: function () { return !!(land && land.parentNode && !land.hidden && land.classList.contains('intro')); },
-    busy: function () { return !!R || reelOn; }, extra: function () { var c = L && L.querySelector('.en4-card.on'); if (plateK && performance.now() - plateAt < 9000) return 1800; return c ? 700 : 0; }, mark: function (names) { return (names || []).some(function (n) { return /^A:/.test(n) && A[n.slice(2)]; }); }, big: big,
+    busy: function () { return !!R || reelOn || MP.run || FL.run; }, extra: function () { var c = L && L.querySelector('.en4-card.on'); if (plateK && performance.now() - plateAt < 9000) return 1800; return c ? 700 : 0; }, mark: function (names) { return (names || []).some(function (n) { return /^A:/.test(n) && A[n.slice(2)]; }); }, big: big,
     land: function (o) { if (X.view && X.view !== 'profit') return false; return landOn(o); }, landOff: function (q) { landOff(q); pickOff(true); }, pick: function (o) { if (X.view && X.view !== 'profit') return false; return pickOn(o); }, beat: beat, rupture: rupture, hold: hold, end: end, A: A, REEL: REEL };
 })();

@@ -111,9 +111,10 @@
       }
       go();
     }
-    /* EN-5c: the 1944 pages' film, A (the stage graded to colour film) or B (a strip of colour film on the newspaper), his pick of 16 Dec pending:
-       ?film=a or ?film=b in the address, kept for the visit; A until he chooses */
-    function filmLook() { var q = /[?&]film=([ab])\b/.exec(location.search), U = X.util; if (q && U && U.stSet) U.stSet('isx-film', q[1]); var v = q ? q[1] : U && U.stGet ? U.stGet('isx-film') : ''; return v === 'b' ? 'b' : 'a'; }
+    /* EN-5c: the 1944 pages' film, A (the stage graded to colour film) or B (a strip of colour film on the newspaper). EN-5c-pick (Elias, 16 Dec:
+       “B is more fitting … A is more immersive … make the whole thing look like a film … like a filmroll being played”): C, B's strip played as a
+       reel (v2/en4.js film5), is the default; A and B stay behind ?film=a and ?film=b, kept for the visit (existing features go only on his word) */
+    function filmLook() { var q = /[?&]film=([abc])\b/.exec(location.search), U = X.util; if (q && U && U.stSet) U.stSet('isx-film', q[1]); var v = q ? q[1] : U && U.stGet ? U.stGet('isx-film') : ''; return v === 'a' || v === 'b' ? v : 'c'; }
     function apply(jump) {
       var s = stateOf(S0.k, S0.fired), hk = -1;
       s.F.forEach(function (f) { if (/^hl\d$/.test(f)) hk = +f.charAt(2); });
@@ -482,11 +483,13 @@
       var sd = document.createElement('div'); sd.className = 'en5-strip'; sd.setAttribute('aria-hidden', 'true'); sd.innerHTML = '<i class="gate"></i><b class="edge">NEWSREEL · 1944</b>'; stage.insertBefore(sd, stage.firstChild); W44.strip = sd; }
     var xe = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
     /* the film's gate (B: the picture's part of the stage, clear of the left column and the box), measured once a beat and a size; the key of Britain's places stands above its foot */
-    function gate5() { if (!W44) return; var rk = innerWidth + 'x' + innerHeight + '|' + S0.k; if (W44.rk === rk) return; W44.rk = rk;
-      var R = stage.getBoundingClientRect(), nb = document.getElementById('isx-nrb'), bT = nb && nb.getBoundingClientRect().height ? nb.getBoundingClientRect().top - R.top : R.height - 260, ph0 = !!(L.ph || T.compact);
+    function gate5() { if (!W44) return; var nb = document.getElementById('isx-nrb'), nbT = nb && nb.getBoundingClientRect().height ? Math.round(nb.getBoundingClientRect().top / 4) : -1, rk = innerWidth + 'x' + innerHeight + '|' + S0.k + '|' + nbT + (X.root.dataset.film === 'c' ? 'c' : ''); if (W44.rk === rk) return; W44.rk = rk;   /* EN-5c-pick: and again when the box has moved (from a card scene) */
+      var R = stage.getBoundingClientRect(), bT = nb && nb.getBoundingClientRect().height ? nb.getBoundingClientRect().top - R.top : R.height - 260, ph0 = !!(L.ph || T.compact);
       W44.R = [R.width, R.height]; W44.gate = ph0 ? { l: 24, t: 58, r: R.width - 24, b: bT - 12 } : { l: HP[0] + PW + 22, t: 42, r: R.width - 30, b: Math.min(bT - 16, R.height - 40) };
       var G = W44.gate; stage.style.setProperty('--en5-gate', 'inset(' + G.t + 'px ' + (R.width - G.r) + 'px ' + (R.height - G.b) + 'px ' + G.l + 'px round 16px)');
-      var pad = ph0 ? 17 : 26; Object.assign(W44.strip.style, { left: G.l - pad + 'px', top: G.t - 10 + 'px', width: G.r - G.l + pad * 2 + 'px', height: G.b - G.t + 20 + 'px' }); W44.strip.style.setProperty('--pad', pad + 'px'); }
+      var pad = ph0 ? 17 : 26, reel = X.root.dataset.film === 'c', sT = reel ? -14 : G.t - 10, sH = reel ? R.height + 28 : G.b - G.t + 20;   /* C: the strip runs off the stage at both ends, the frames before and after showing past the frame lines */
+      Object.assign(W44.strip.style, { left: G.l - pad + 'px', top: sT + 'px', width: G.r - G.l + pad * 2 + 'px', height: sH + 'px' }); W44.strip.style.setProperty('--pad', pad + 'px');
+      W44.strip.style.setProperty('--gt', G.t - sT + 'px'); W44.strip.style.setProperty('--gb', sT + sH - G.b + 'px'); }
     function draw44(g) {
       if (!W44) return; var sc = wrap.dataset.scene || '', hand = sc === 'cw' && has('cw44') && !has('cwPole') && !has('ev5peg'), peg = sc === 'cw' && has('ev5peg'), out = [];
       gate5();
