@@ -427,7 +427,11 @@ const base = process.argv[2] || 'http://127.0.0.1:8731/imperial-stack/';
     await run('EN-5c' + t + ': 1932, the chains', '#profit', seen, w, h, en4('late', 1, cue5(['gbFence', 'C:all'])));
     await run('EN-5c' + t + ': 1932, the fort landed', '#profit', seen, w, h, en4('late', 1, cue5(['gbFence', 'gbPref', 'gbSter', 'ev5ott', 'ev5gold', 'C:all'])));
     await run('EN-5c' + t + ': 1945, the war’s claims on London', '#profit', seen, w, h, en4('war2'));
-    await run('EN-5c' + t + ': 1944, the handover (colour film A)', '#profit', seen, w, h, en4('y1944'));
+    await run('EN-5c' + t + ': 1944, the handover (colour film A)', '#profit', { ...seen, 'isx-film': 'a' }, w, h, en4('y1944'));
+    /* EN-5c-pick (16 Dec 2026): Britain's opening map under Part one's card; 1944 in look C (the default); the telling's Full screen note */
+    await run('EN-5c-pick' + t + ': Britain’s opening, Arrighi’s chart', '#profit', seen, w, h, en4('e-britain', 0, async p => { await p.evaluate(() => ISX.en4.hold()); await p.waitForTimeout(900); }));
+    await run('EN-5c-pick' + t + ': 1944, the handover (colour film C, the reel)', '#profit', seen, w, h, en4('y1944'));
+    if (w > 640) await run('EN-5c-pick' + t + ': the Full screen note (a frame that blocks it)', '#profit', seen, w, h, en4('y1944', 0, async p => { await p.evaluate(() => { Object.defineProperty(document, 'fullscreenEnabled', { value: false, configurable: true }); document.querySelector('.en5-fs').click(); }); await p.waitForTimeout(400); }));
     await run('EN-5c' + t + ': 1944, the peg (colour film B)', '#profit', { ...seen, 'isx-film': 'b' }, w, h, en4('y1944', 2));
     await run('EN-5c' + t + ': 1949, the devaluation', '#profit', seen, w, h, en4('y1949'));
     await run('EN-5c' + t + ': the Cold War page, legibility', '#profit', seen, w, h, en4('two'));

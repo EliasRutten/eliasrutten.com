@@ -607,7 +607,7 @@
 
 /* ---------- EN-5c-pick · the telling's own Full screen, top left above the clock; on a phone the browser's own controls do this ---------- */
 .en4-layer .en5-fs { position: absolute; left: 16px; top: 14px; z-index: 14; pointer-events: auto; display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 12px 0 10px; border-radius: 15px;
-  border: 1px solid rgba(25, 22, 18, .28); background: rgba(240, 234, 222, .82); color: #2b2620; font: 500 12px/1 "Oswald", "Arial Narrow", sans-serif; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; opacity: .78; transition: opacity .3s; }
+  border: 1px solid rgba(25, 22, 18, .28); background: rgba(240, 234, 222, .82); color: #2b2620; font: 500 12px/1 "Oswald", "Arial Narrow", sans-serif; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; cursor: pointer; opacity: .78; transition: opacity .3s; }
 .en4-layer .en5-fs:hover, .en4-layer .en5-fs:focus-visible { opacity: 1; } .en4-layer .en5-fs:focus-visible { outline: 2px solid #8f2617; outline-offset: 2px; }
 #isx-root:is([data-era="term"], [data-era="now"]) .en4-layer .en5-fs { background: rgba(10, 16, 26, .72); color: #dfe8f2; border-color: rgba(223, 232, 242, .3); }
 .en4-layer .en5-fst { position: absolute; left: 16px; top: 52px; z-index: 14; pointer-events: auto; width: min(340px, calc(100% - 32px)); margin: 0; padding: 12px 14px; border-radius: 12px; background: #f3eee3; color: #2b2620; box-shadow: 0 10px 30px -10px rgba(0, 0, 0, .45); font: 13.5px/1.45 "Saira", system-ui, sans-serif; }

@@ -97,12 +97,12 @@
   var q = function (s) { return L && L.querySelector(s); };
   /* EN-5c-pick (Elias, 16 Dec: “on my laptop the screen seems a bit small for the level of detail, but that could also be because I cannot go
      fullscreen in the artifact. Check that please”): the telling gets its own Full screen. Where the page sits in a frame that does not allow
-     it (an artifact's panel may not), the button says so and offers the page on its own, where the browser's full screen works. */
+     it (an artifact's panel may not), the button says so and how to open the page on its own, where the browser's full screen works. */
   var fsEl = function () { return document.fullscreenElement || document.webkitFullscreenElement || null; };
   function fsSync() { var b = L && L.querySelector('.en5-fs'); if (!b) return; var on = !!fsEl(); b.setAttribute('aria-pressed', String(on)); b.querySelector('span').textContent = on ? 'Leave full screen' : 'Full screen'; }
   function fsTip(on) { var t = L && L.querySelector('.en5-fst'); if (!t) return; if (!on) { t.hidden = true; t.innerHTML = ''; return; }
-    t.innerHTML = 'Full screen is blocked inside this frame. Open the page on its own, then use your browser’s full screen (F11, or Control-Command-F on a Mac). <button type="button" class="o">Open on its own ↗</button> <button type="button" class="x" aria-label="Close this note">×</button>';
-    t.hidden = false; t.querySelector('.o').addEventListener('click', function () { try { window.open(location.href, '_blank', 'noopener'); } catch (e) { /* blocked too */ } fsTip(false); }); t.querySelector('.x').addEventListener('click', function () { fsTip(false); }); }
+    t.innerHTML = 'Full screen is blocked inside this frame. Open the page on its own (in the Claude app: the artifact’s own link, in a browser tab), then use your browser’s full screen: F11, or Control-Command-F on a Mac. <button type="button" class="x" aria-label="Close this note">×</button>';
+    t.hidden = false; t.querySelector('.x').addEventListener('click', function () { fsTip(false); }); }
   function fsWire() { var b = L.querySelector('.en5-fs'); fsSync();
     b.addEventListener('click', function () {
       if (fsEl()) { try { (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch (e) { /* gone */ } return; }
@@ -192,8 +192,8 @@
      Land: v2/en5-map.js (Natural Earth, Mercator). A press finishes it; reduced motion and Back show the end state. ---------- */
   var MP = { el: null, raf: 0, t0: 0, run: false, sv: null };
   var SEATS = [['genoa', 'Genoa', '15th to early 17th century'], ['amsterdam', 'Amsterdam', 'late 16th to late 18th century'], ['london', 'London', 'mid-18th to early 20th century'], ['newyork', 'New York', 'the United States, late 19th century on']];
-  var LEGS = [[0, 1, 1500, 2900, -0.22], [1, 2, 3100, 4100, 0.35], [2, 3, 5600, 7700, 0.16]];   /* [from, to, start ms, end ms, bow] */
-  var MEND = 8000, SHIP = 'M-11 3h22l-4 4H-7zM-1 3V-12M5 3V-8M-1-11l-8 11h8M5-7l5 9H5M-1-10l7 6', STEAM = 'M-12 3h24l-4 5H-8zM-9 3V0h16v3M-4 0v-6h4v6M3 0v-5h3v5M-3-8q2-2 1-4M4-7q2-2 1-4';
+  var LEGS = [[0, 1, 1000, 2100, -0.22], [1, 2, 2200, 2900, 0.35], [2, 3, 4000, 5600, 0.16]];   /* [from, to, start ms, end ms, bow] */
+  var MEND = 5900, SHIP = 'M-11 3h22l-4 4H-7zM-1 3V-12M5 3V-8M-1-11l-8 11h8M5-7l5 9H5M-1-10l7 6', STEAM = 'M-12 3h24l-4 5H-8zM-9 3V0h16v3M-4 0v-6h4v6M3 0v-5h3v5M-3-8q2-2 1-4M4-7q2-2 1-4';
   function mapBuild(stage) {
     var M = X.en5Map; if (!M) return null; if (MP.el && MP.el.isConnected) return MP.el;
     var el = document.createElement('div'); el.className = 'en5-map'; el.setAttribute('aria-hidden', 'true');
@@ -211,7 +211,7 @@
   var ease = function (x) { x = Math.max(0, Math.min(1, x)); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
   function mapDraw(t) {
     var sv = MP.sv, M = X.en5Map; if (!sv || !stageEl) return; var r = sv.getBoundingClientRect();
-    var A0 = mapView(0), A1 = mapView(1), k = ease((t - 4300) / 2000), v = A0.map(function (x, i) { return x + (A1[i] - x) * k; });
+    var A0 = mapView(0), A1 = mapView(1), k = ease((t - 3000) / 1600), v = A0.map(function (x, i) { return x + (A1[i] - x) * k; });
     sv.setAttribute('viewBox', v.map(function (x) { return x.toFixed(1); }).join(' ')); var u = v[2] / Math.max(1, r.width); sv.style.setProperty('--u', u.toFixed(4));
     var P = SEATS.map(function (s) { return M.pts[s[0]]; });
     LEGS.forEach(function (g, i) { var p = (t - g[2]) / (g[3] - g[2]), f = Math.max(0, Math.min(1, p)), rt = sv.querySelector('.rt[data-i="' + i + '"]'), sh = sv.querySelector('.sh[data-i="' + i + '"]'), d = '';
@@ -220,7 +220,7 @@
       var s = ease(f), q2 = qpt(P[g[0]], P[g[1]], g[4], s), west = P[g[1]][0] < P[g[0]][0];
       sh.setAttribute('transform', 'translate(' + q2[0].toFixed(1) + ' ' + q2[1].toFixed(1) + ') scale(' + (u * (i === 2 ? 1.25 : 1.1) * (west ? -1 : 1)).toFixed(3) + ' ' + (u * (i === 2 ? 1.25 : 1.1)).toFixed(3) + ')');
       sh.style.opacity = p > 0 && p < 1 ? Math.min(1, p * 6, (1 - p) * 6).toFixed(2) : 0; });
-    var at = [900, 2900, 4100, 7600];
+    var at = [600, 2100, 2900, 5600];
     sv.querySelectorAll('.st').forEach(function (g, i) { var on = t >= at[i], x = +g.dataset.x, y = +g.dataset.y, nx = i === 3 ? at.length : i + 1, past = i < 2 && t >= at[nx] + 200;
       g.classList.toggle('on', on); g.classList.toggle('past', past); g.classList.toggle('now', on && !past && i === 2); g.classList.toggle('next', i === 3);
       g.setAttribute('transform', 'translate(' + x + ' ' + y + ') scale(' + u.toFixed(4) + ')');
