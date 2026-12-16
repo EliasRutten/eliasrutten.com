@@ -30,7 +30,10 @@
     abdulla: ['arch/abdulla-imperial-preference.webp', 768, 539, 'object', 'Imperial preference, sold as a brand', 'Abdulla & Co., London: a tin of “Imperial Preference” tobacco, between the wars (date not checked).'],
     fuku: ['arch/1992-end-of-history.webp', 520, 779, 'book', 'The end of history', 'Francis Fukuyama, “The End of History and the Last Man”, Free Press, 1992 (the essay: 1989).'],
     nixon: ['arch/1971-nyt-nixon.webp', 1048, 669, 'paper', 'Nixon severs the link between dollar and gold', 'The New York Times, 16 August 1971.'],
-    ap45: ['arch/1945-bretton-woods-ap.webp', 438, 649, 'paper', 'Bretton Woods Foes Concede Acceptance', 'The Associated Press, 16 July 1945, in a Biddeford, Maine, newspaper.']
+    ap45: ['arch/1945-bretton-woods-ap.webp', 438, 649, 'paper', 'Bretton Woods Foes Concede Acceptance', 'The Associated Press, 16 July 1945, in a Biddeford, Maine, newspaper.'],
+    /* EN-5c-pick2 (16 Dec): pieces of the 1944 reel, spliced in as frames (kind 'frame', and 'pano' for a wide one, its words beside it; drafts). Public domain, checked on the file page. */
+    mwh: ['arch/1914-mount-washington-hotel.webp', 1600, 536, 'pano', 'The Mount Washington Hotel, Bretton Woods', 'Photographic postcard, “Mt. Washington hotel in Bretton Wood, New Hampshire #2”, 1914; copyright Hollis Walton Blair. Library of Congress, Prints and Photographs Division, LCCN 2013646542, via Wikimedia Commons. Public domain (published 1914).'],
+    fact: ['arch/1944-final-act-signatures.webp', 1061, 1600, 'frame', 'The Final Act, signed 22 July 1944', 'United Nations Monetary and Financial Conference, “Final Act and Related Documents”, US Government Printing Office, 1944, page 25 (the opening of the signatures). Digitized by FRASER, Federal Reserve Bank of St. Louis. Public domain (a US government work).']
   };
   var REEL = { war: [
     ['arch/1914-sarajevo.webp', 486, 300, '1914', 'Austrian heir assassinated', 'A newspaper report of the Sarajevo assassination, 28 June 1914 (paper not identified).'],
@@ -85,7 +88,9 @@
     empire: ['Poster', '1927', 'The fence, advertised: the state asked Britons to buy from inside the empire.', 'gb'],
     abdulla: ['Tobacco tin', 'London, between the wars', 'Imperial preference was a policy popular enough to sell under its own name.', 'gb'],
     fuku: ['Book', '1992', 'The book that gave the 1990s its name for the American moment: history, it said, had reached its end point.', 'us'],
-    nixon: ['Front page', '16 August 1971', 'The day the dollar’s link to gold was cut. The dollar stayed at the centre, now without the constraint.', 'us']
+    nixon: ['Front page', '16 August 1971', 'The day the dollar’s link to gold was cut. The dollar stayed at the centre, now without the constraint.', 'us'],
+    mwh: ['Photographic postcard', '1914', 'Where the order was written: the White Mountains resort hotel that housed the 44 delegations in July 1944.', 'us'],
+    fact: ['Printed record', '22 July 1944', 'The page where the signatures begin: 44 delegations signed the Final Act, which carried the articles of the IMF and the World Bank.', 'us']
   };
   function layer(stage) {
     if (L && L.parentNode === stage) return L;
@@ -191,7 +196,7 @@
      each passage; the camera then draws back and a steamer crosses to New York. Arrighi's four systemic cycles of accumulation, his dates.
      Land: v2/en5-map.js (Natural Earth, Mercator). A press finishes it; reduced motion and Back show the end state. ---------- */
   var MP = { el: null, raf: 0, t0: 0, run: false, sv: null };
-  var SEATS = [['genoa', 'Genoa', '15th to early 17th century'], ['amsterdam', 'Amsterdam', 'late 16th to late 18th century'], ['london', 'London', 'mid-18th to early 20th century'], ['newyork', 'New York', 'the United States, late 19th century on']];
+  var SEATS = [['genoa', 'Genoa', '15th to early 17th century'], ['amsterdam', 'Amsterdam', 'late 16th to most of the 18th c.'], ['london', 'London', 'mid-18th to early 20th century'], ['newyork', 'New York', 'the United States, late 19th century on']];
   var LEGS = [[0, 1, 1000, 2100, -0.22], [1, 2, 2200, 2900, 0.35], [2, 3, 4000, 5600, 0.16]];   /* [from, to, start ms, end ms, bow] */
   var MEND = 5900, SHIP = 'M-11 3h22l-4 4H-7zM-1 3V-12M5 3V-8M-1-11l-8 11h8M5-7l5 9H5M-1-10l7 6', STEAM = 'M-12 3h24l-4 5H-8zM-9 3V0h16v3M-4 0v-6h4v6M3 0v-5h3v5M-3-8q2-2 1-4M4-7q2-2 1-4';
   function mapBuild(stage) {
@@ -200,7 +205,7 @@
     var leg = LEGS.map(function (g, i) { return '<path class="rt' + (i === 2 ? ' far' : '') + '" data-i="' + i + '"/><path class="sh" data-i="' + i + '" d="' + (i === 2 ? STEAM : SHIP) + '"/>'; }).join('');
     var seat = SEATS.map(function (s, i) { var p = M.pts[s[0]]; return '<g class="st" data-i="' + i + '" data-x="' + p[0] + '" data-y="' + p[1] + '"><circle class="rg" r="9"/><circle class="dt" r="4.5"/><text class="n">' + esc(s[1].toUpperCase()) + '</text><text class="d">' + esc(s[2]) + '</text></g>'; }).join('');
     el.innerHTML = '<svg viewBox="0 0 ' + M.W + ' ' + M.H + '" preserveAspectRatio="xMidYMid slice"><path class="gr" d="' + M.grat + '"/><g class="wl"><path class="w1" d="' + M.land + '"/><path class="w2" d="' + M.land + '"/><path class="w3" d="' + M.land + '"/><path class="w4" d="' + M.land + '"/></g><path class="ld" d="' + M.land + '"/>' + leg + seat + '</svg>'
-      + '<p class="cap"><b>Capital’s home has moved before: Genoa, Amsterdam, London, then across the Atlantic.</b><span>After Giovanni Arrighi, <i>The Long Twentieth Century</i> (1994): the four systemic cycles of accumulation. * Dates as he gives them; to be checked against the book.</span></p>';
+      + '<p class="cap"><b>Capital’s home has moved before: Genoa, Amsterdam, London, then across the Atlantic.</b><span>After Giovanni Arrighi, <i>The Long Twentieth Century</i> (1994): the four systemic cycles of accumulation. * Dates as he gives them (Introduction, 2010 edition, pp. 7–8).</span></p>';
     L.insertBefore(el, L.querySelector('.en4-tri')); MP.el = el; MP.sv = el.querySelector('svg'); return el;
   }
   /* the two views, in the map's units, fitted to the stage's shape: close on the North Sea and the Ligurian coast, then the Atlantic */

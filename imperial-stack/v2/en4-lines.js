@@ -22,6 +22,7 @@
   cue('late', 1, 'fenced it in', 'A:empire');
   cue('late', 1, 'imperial preference', 'A:abdulla');
   cue('history', 1, 'The end of history', 'A:fuku');
+  cue('y1944', 0, 'at Bretton Woods', 'A:mwh');   /* EN-5c-pick2: the reel's pieces (look C and the others alike) */
 
   /* ---------- EN-4 phase 5 (Elias, 15 Dec): where a sentence has an event, the camera goes to it (C:…, v2/stage8.js) and the picture shows it (ev5…,
      v2/orderin.js EV: a dated tag with its source). Sentences unchanged; the cues ride on words already in them. ---------- */
@@ -45,6 +46,7 @@
 
   /* ---------- the two added pages ---------- */
   at('y1944').pages.push({ s: 'What came out instead was a system built on the dollar, pegged to gold at $35 an ounce, in which only the debtors had to adjust.', tag: 'v', cue: [['pegged to gold at $35 an ounce', 'ev5peg']] });
+  cue('y1944', 2, 'a system built on the dollar', 'A:fact');   /* EN-5c-pick2: on the page just added */
   at('two').pages.push({ s: 'Europe was recovering from the Second World War, could export to American markets, and the Americans provided the security umbrella. This was of course not without self-interest, as the Americans needed a thriving bulwark against communism.', tag: 'v', cue: [['the security umbrella', 'C:iso:USA+GBR+FRA+DEU']] });
 
   /* ---------- the scenes the telling adds (est: a title card; reel: the newsreel) ---------- */
@@ -140,7 +142,7 @@
     'Articles of Agreement of the International Monetary Fund, Bretton Woods, 22 July 1944: par values expressed in gold or in the US dollar of the gold content of 1 July 1944, that is $35 an ounce (the price set on 31 January 1934).',
     'The Agreement on Trade-Related Aspects of Intellectual Property Rights (TRIPS), Annex 1C of the Marrakesh Agreement Establishing the World Trade Organization, signed 15 April 1994, in force 1 January 1995 (link not stored).',
     'The North Atlantic Treaty, Washington, 4 April 1949. The Warsaw Pact (Treaty of Friendship, Co-operation and Mutual Assistance), Warsaw, 14 May 1955. The Treaty on European Union, Maastricht, 7 February 1992.',
-    'Where the centre stood: Giovanni Arrighi’s systemic cycles of accumulation, The Long Twentieth Century (1994): the Genoese (fifteenth to early seventeenth century), the Dutch (late sixteenth to late eighteenth), the British (mid-eighteenth to early twentieth), the American (late nineteenth to today); the dates are his and approximate.');
+    'Where the centre stood: Giovanni Arrighi’s systemic cycles of accumulation, The Long Twentieth Century (1994): the Genoese (fifteenth to early seventeenth century), the Dutch (late sixteenth through most of the eighteenth), the British (mid-eighteenth to early twentieth), the American (late nineteenth to today); the dates are his and approximate.');
   /* the two depths: the pattern leaves out the deep scenes */
   D.depths = {
     pattern: { name: 'The pattern', line: 'The cycle every order runs through, and where we stand in it.' },
