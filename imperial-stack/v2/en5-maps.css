@@ -92,3 +92,35 @@
   #en4-land.intro.mapped .hero5 .tx { text-shadow: none; }
 }
 /* the longue durée's list of seats (v2/orderin.js, “Where the centre stood”) stands in the left column while the map shows the seats */
+
+/* EN-5c-pick3b: the ships (v2/en5-mapkit.js V), engraved: dark hull, paper sails, hairline rigging */
+.en5-mk g.gl.vs { fill: none; stroke: none; }
+.en5-mk .vs :is(.hl, .sl, .rg, .hp, .sh, .fg, .wk, .pt, .ct) { vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
+.en5-mk .vs .hl { fill: var(--mk-ink); stroke: var(--mk-ink); stroke-width: .9; }
+.en5-mk .vs .hp { fill: none; stroke: var(--mk-halo); stroke-width: .6; opacity: .7; }
+.en5-mk .vs .sl { fill: var(--mk-halo); stroke: var(--mk-ink); stroke-width: .9; }
+.en5-mk .vs .sh { fill: none; stroke: var(--mk-ink); stroke-width: .5; opacity: .55; }
+.en5-mk .vs .rg { fill: none; stroke: var(--mk-ink); stroke-width: .6; }
+.en5-mk .vs .fg { fill: var(--mk-hub); stroke: var(--mk-ink); stroke-width: .5; transform-box: fill-box; transform-origin: 0% 50%; }
+.en5-mk .vs .wk { fill: none; stroke: var(--mk-ink2); stroke-width: .8; stroke-dasharray: 5 3; opacity: .75; }
+.en5-mk .vs .wk.bw { stroke-dasharray: none; }
+.en5-mk .vs .pt { stroke: var(--mk-halo); stroke-width: 1.3; }
+.en5-mk .vs .smk circle { fill: var(--mk-ink2); stroke: none; opacity: 0; }
+.en5-mk .vs .ct { fill: var(--mk-halo); stroke: var(--mk-ink); stroke-width: .55; } .en5-mk .vs .ct.gc { fill: var(--mk-hub); } .en5-mk .vs .ct.cc { fill: var(--mk-ink2); }
+.en5-mk[data-era="now"] .vs .hl { fill: #0c1a2c; stroke: #f0c25c; }
+.en5-mk[data-era="now"] .vs :is(.sl, .ct) { fill: #13243a; stroke: #f0c25c; } .en5-mk[data-era="now"] .vs :is(.rg, .sh, .wk) { stroke: #f0c25c; }
+.en5-mk[data-era="now"] .vs .hp { stroke: #f0c25c; opacity: .45; } .en5-mk[data-era="now"] .vs .pt { stroke: #8fe6f2; }
+.en5-mk[data-era="now"] .vs .ct.gc { fill: #f0c25c; } .en5-mk[data-era="now"] .vs .ct.cc { fill: #8fe6f2; } .en5-mk[data-era="now"] .vs .fg { fill: #f0c25c; stroke: none; }
+.en5-mk[data-era="now"] .vs .smk circle { fill: #8fa3bb; }
+
+/* EN-5c-pick3b: battles (crossed swords) and what war made rise */
+.en5-mk .st.war .sw { fill: none; stroke: var(--mk-hub); stroke-width: 2; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.en5-mk .rs .ld { fill: none; stroke: var(--mk-ink2); stroke-width: .8; stroke-dasharray: 2 2.5; vector-effect: non-scaling-stroke; } .en5-mk .rs .pd { fill: var(--mk-ink); }
+.en5-mk .rs .b0 { fill: var(--mk-ink2); opacity: .45; } .en5-mk .rs .b1 { fill: var(--mk-hub); } .en5-mk .rs .bg { fill: none; stroke: var(--mk-hub); stroke-width: 1; stroke-dasharray: 3 2.5; vector-effect: non-scaling-stroke; }
+.en5-mk .rs .bs { fill: none; stroke: var(--mk-ink); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.en5-mk .rs .qm { fill: none; stroke: var(--mk-hub); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+#isx-root .en5-mk .rs .n { font: var(--mk-n) !important; font-size: 13px !important; letter-spacing: .08em !important; }
+#isx-root .en5-mk .rs .d { font-size: 12.5px !important; } #isx-root .en5-mk .rs :is(.v, .y) { text-anchor: middle; } #isx-root .en5-mk .rs .v1 { fill: var(--mk-hub) !important; font-style: normal; font-weight: 600; }
+.en5-mk[data-era="now"] .rs .b1, .en5-mk[data-era="now"] .rs .pd { fill: #f0c25c; } .en5-mk[data-era="now"] .rs .b0 { fill: #8fa3bb; opacity: .6; }
+.en5-mk[data-era="now"] .rs :is(.bg, .qm) { stroke: #8fe6f2; } .en5-mk[data-era="now"] .rs .ld { stroke: #8fa3bb; } .en5-mk[data-era="now"] .rs .bs { stroke: #c9d4e2; }
+#isx-root .en5-mk[data-era="now"] .rs .v1 { fill: #f0c25c !important; } .en5-mk[data-era="now"] .st.war .sw { stroke: #ff8a6a; }

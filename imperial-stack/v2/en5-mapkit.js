@@ -28,6 +28,32 @@
     coin: 'M0-6a6 6 0 1 0 .1 0zM0-3.2v6.4M-2 -1.6h3.2q1.6 0 1.6 1.6t-1.6 1.6',
     tank: 'M-13 4h26l-3 4h-20zM-10 4c0-5 4-8 10-8s10 3 10 8M0-4V-9'
   };
+  /* EN-5c-pick3b: the ships are drawn as on the period's own charts (Unger, Ships on Maps, 2010): dark hull, light bellied sails, a pennant; one per era.
+     facing east, waterline at y 0, about 46 units long; .hl hull, .sl sail, .sh sail shading, .rg rigging, .fg pennant, .wk wake, .smk smoke */
+  var SAILS = function (x, w, y0, y1) { var m = x + w / 2, b = (y1 - y0) * .16; return '<path class="sl" d="M' + x + ' ' + y0 + 'Q' + m + ' ' + (y0 + 2) + ' ' + (x + w) + ' ' + y0 + 'Q' + (x + w + b) + ' ' + ((y0 + y1) / 2) + ' ' + (x + w) + ' ' + y1 + 'Q' + m + ' ' + (y1 + 1.6) + ' ' + x + ' ' + y1 + 'Q' + (x + b) + ' ' + ((y0 + y1) / 2) + ' ' + x + ' ' + y0 + 'Z"/><path class="sh" d="M' + (x + 1.5) + ' ' + (y0 * .35 + y1 * .65) + 'Q' + m + ' ' + (y0 * .35 + y1 * .65 + 1.2) + ' ' + (x + w - 1.5) + ' ' + (y0 * .35 + y1 * .65) + 'M' + (x + w * .62) + ' ' + (y0 - 1) + 'q' + b * .8 + ' ' + (y1 - y0) / 2 + ' 0 ' + (y1 - y0) + '"/>'; };
+  var WAKE = '<path class="wk" d="M-21 1Q-32-1-46-3M-21 2.6Q-32 4.5-46 7.5M-19 3.2q-6 .8-12 .4"/><path class="wk bw" d="M22-1.5q3 1.2 5.5 3.6"/>';
+  var V = {
+    carrack: WAKE + '<g class="bob"><path class="rg" d="M-1-6V-35M11-9V-28M-12-11V-27M19-8l9-5M-1-35 19-8M-1-35-12-27M11-28l16 15.5M-1-35l-2 14"/>' +
+      SAILS(-8, 14, -23, -13.5) + SAILS(-5.5, 9, -31, -24.5) + SAILS(6, 9.5, -24, -12) + SAILS(7.3, 6.7, -28, -24.6) +
+      '<path class="sl" d="M-7-11-15-27-20-10Q-14-12.5-7-11Z"/><path class="rg" d="M-9-23H7M-9-13.5H7M-6.5-31H4.5M5-24h11M5-12h11"/>' +
+      '<path class="hl" d="M-21-11h5l1 5H9l2-3h8l3 4-5 6Q2 4-15 2L-19-3Z"/><path class="hp" d="M-17-2Q1 1 18-2M-16-4.3H19.5"/>' +
+      '<path class="fg" d="M-1-35q3.5-1.6 8 0q-4 1.4-8 3.2Z"/></g>',
+    fluyt: WAKE + '<g class="bob"><path class="rg" d="M-2-6V-37M10-6V-31M-13-10V-26M18-5l9-4M-2-37 18-5M-2-37-13-26M10-31l17 22"/>' +
+      SAILS(-9, 14, -24, -13) + SAILS(-7, 10, -32.5, -25.5) + SAILS(4.5, 11, -25, -12.5) + SAILS(6, 8, -30.5, -26) + SAILS(-16.5, 7, -24.5, -14) +
+      '<path class="rg" d="M-10-24H6M-10-13H6M-8-32.5H4M3.5-25h13M3.5-12.5h13"/>' +
+      '<path class="hl" d="M-21-12Q-18-13.5-16-12l1 6 27 1q7 0 10 2l-4 4Q2 4-15 2-21-3-21-12Z"/><path class="hp" d="M-18-2Q1 1 19-2M-17-4.5Q0-3.5 20-3.5"/>' +
+      '<path class="fg" d="M-2-37q3.5-1.6 8 0q-4 1.4-8 3.2Z"/></g>',
+    steam: '<g class="smk"><circle r="2"/><circle r="2"/><circle r="2"/><circle r="2"/></g>' + WAKE + '<g class="bob"><path class="rg" d="M-17-6V-26M15-6V-24M-17-26 15-24M-17-26-24-6M15-24l9 17"/>' +
+      '<path class="sl" d="M-17.5-24-23-8h5.5Z"/><path class="sl" d="M14.5-22.5 9-8h5.5Z"/>' +
+      '<path class="hl fn" d="M-5-9l1.5-11h5.5L.5-9ZM5-9l1.5-10.5H12L10.5-9Z"/><path class="sl" d="M-13-6v-3.5h22V-6Z"/><path class="hp" d="M-4.3-16.5h5.6M5.9-16h5.6"/>' +
+      '<path class="hl" d="M-25-6h45l4-2-4 9Q0 3-21 1Z"/><path class="pt" d="M-19-2.6h.1M-15-2.6h.1M-11-2.6h.1M-7-2.6h.1M-3-2.6h.1M1-2.6h.1M5-2.6h.1M9-2.6h.1M13-2.6h.1"/>' +
+      '<path class="fg" d="M-17-26q-3.5-1.6-8 0q4 1.4 8 3.2Z"/></g>',
+    box: WAKE + '<g class="bob"><path class="hl" d="M-26-5H21q4 0 4.5 2.5L22 2H-23Z"/><path class="hp" d="M-24-2.4H23"/>' +
+      '<path class="sl br" d="M-23-5v-13h7v13ZM-24.5-18h10"/><path class="rg" d="M-20-18v-4"/>' +
+      (function () { var o = '', c = 0; for (var x = -13; x < 19; x += 6.4) { var h = [3, 4, 4, 3, 4, 3][c % 6]; for (var k = 0; k < h; k++) o += '<rect class="ct' + ((c * 3 + k) % 5 === 0 ? ' gc' : (c + k) % 7 === 0 ? ' cc' : '') + '" x="' + x.toFixed(1) + '" y="' + (-8 - k * 3) + '" width="6" height="3"/>'; c++; } return o; })() +
+      '</g>'
+  };
+  var VK = { ship: 'carrack', carrack: 'carrack', fluyt: 'fluyt', steam: 'steam', box: 'box' };
   var ARW = 'M-7-4.5 0 0l-7 4.5';   /* an arrow's head, facing east */
 
   function proj(W, lon, lat) {
@@ -37,12 +63,18 @@
   /* a place is [lon, lat], or the name of a point the world carries (W.pts), or [x, y, 'xy'] in the world's own units */
   function pt(W, p) { if (typeof p === 'string') return W.pts && W.pts[p] ? W.pts[p].slice(0, 2) : [0, 0]; if (p[2] === 'xy') return [p[0], p[1]]; return proj(W, p[0], p[1]); }
   function qpt(a, b, bow, t) { var mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, dx = b[0] - a[0], dy = b[1] - a[1], cx = mx - dy * bow, cy = my + dx * bow, u = 1 - t; return [u * u * a[0] + 2 * u * t * cx + t * t * b[0], u * u * a[1] + 2 * u * t * cy + t * t * b[1]]; }
+  /* EN-5c-pick3b: a leg may pass through waypoints (via: [[lon, lat], …]); then it is a smooth curve through them, travelled at even speed */
+  function poly(pp) { var o = [], N = 18; for (var i = 0; i < pp.length - 1; i++) { var p0 = pp[Math.max(0, i - 1)], p1 = pp[i], p2 = pp[i + 1], p3 = pp[Math.min(pp.length - 1, i + 2)];
+      for (var j = 0; j < N; j++) { var t = j / N, t2 = t * t, t3 = t2 * t; o.push([.5 * (2 * p1[0] + (-p0[0] + p2[0]) * t + (2 * p0[0] - 5 * p1[0] + 4 * p2[0] - p3[0]) * t2 + (-p0[0] + 3 * p1[0] - 3 * p2[0] + p3[0]) * t3), .5 * (2 * p1[1] + (-p0[1] + p2[1]) * t + (2 * p0[1] - 5 * p1[1] + 4 * p2[1] - p3[1]) * t2 + (-p0[1] + 3 * p1[1] - 3 * p2[1] + p3[1]) * t3)]); } }
+    o.push(pp[pp.length - 1]); var L = [0]; for (var k = 1; k < o.length; k++) L.push(L[k - 1] + Math.hypot(o[k][0] - o[k - 1][0], o[k][1] - o[k - 1][1])); return { p: o, L: L }; }
+  function LP(it, t) { if (!it.pl) return qpt(it.pa, it.pb, it.bow || .18, t); var P = it.pl.p, L = it.pl.L, d = Math.max(0, Math.min(1, t)) * L[L.length - 1], i = 1; while (i < L.length - 1 && L[i] < d) i++; var u = (d - L[i - 1]) / Math.max(1e-6, L[i] - L[i - 1]); return [P[i - 1][0] + (P[i][0] - P[i - 1][0]) * u, P[i - 1][1] + (P[i][1] - P[i - 1][1]) * u]; }
+  function LT(it, t) { if (!it.pl) return qtan(it.pa, it.pb, it.bow || .18, t); var a = LP(it, Math.max(0, t - .01)), b = LP(it, Math.min(1, t + .01)); return Math.atan2(b[1] - a[1], b[0] - a[0]); }
   function qtan(a, b, bow, t) { var mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, dx = b[0] - a[0], dy = b[1] - a[1], cx = mx - dy * bow, cy = my + dx * bow; return Math.atan2(2 * (1 - t) * (cy - a[1]) + 2 * t * (b[1] - cy), 2 * (1 - t) * (cx - a[0]) + 2 * t * (b[0] - cx)); }
   function el(n, a) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); return e; }
 
   function make(host, o) {
     o = o || {}; var W = o.world || X.en5World; if (!W || !host) return null;
-    var root = document.createElement('div'); root.className = 'en5-mk ' + (o.cls || ''); root.setAttribute('aria-hidden', 'true');
+    var root = document.createElement('div'); root.className = 'en5-mk ' + (o.cls || ''); root.setAttribute('aria-hidden', 'true'); var M0vsz = /mini/.test(o.cls || '') ? .62 : /intro/.test(o.cls || '') ? 1.45 : 1.1;
     var sv = el('svg', { preserveAspectRatio: 'xMidYMid meet' }), defs = '';
     var land = '<path class="ld" id="' + (o.id || 'mk' + Math.random().toString(36).slice(2, 7)) + '-l" d="' + W.land + '"/>';
     var wrap = W.K ? '<use class="ld2" href="#' + land.match(/id="([^"]+)"/)[1] + '" x="' + W.W + '"/><use class="ld2" href="#' + land.match(/id="([^"]+)"/)[1] + '" x="' + (-W.W) + '"/>' : '';
@@ -50,7 +82,7 @@
     root.appendChild(sv); var cap = document.createElement('p'); cap.className = 'cap'; root.appendChild(cap);
     host.appendChild(root);
     var gC = sv.querySelector('.cs'), gL = sv.querySelector('.lg'), gS = sv.querySelector('.se'), gB = sv.querySelector('.lb');
-    var M = { el: root, sv: sv, W: W, items: [], cam: null, cam0: null, camT0: 0, camMs: 0, raf: 0, box: null, safe: o.safe, u: 1, k: '' };
+    var M = { el: root, sv: sv, W: W, items: [], cam: null, cam0: null, camT0: 0, camMs: 0, raf: 0, box: null, safe: o.safe, u: 1, k: '', vsz: M0vsz };
     M.proj = function (lon, lat) { return proj(W, lon, lat); };
 
     /* ---------- the camera: a box in the world's units, fitted into the free part of the host ---------- */
@@ -82,11 +114,21 @@
     /* ---------- the items ---------- */
     function build(it) {
       var g;
-      if (it.k === 'seat') { var p = pt(W, it.at); g = el('g', { class: 'st ' + (it.cls || '') }); g.innerHTML = '<circle class="rg" r="9"/><circle class="dt" r="4.5"/>' + (it.n ? '<text class="n">' + esc(it.n) + '</text>' : '') + (it.d ? '<text class="d">' + esc(it.d) + '</text>' : ''); gS.appendChild(g); it.p = p; }
+      if (it.k === 'seat') { var p = pt(W, it.at); g = el('g', { class: 'st ' + (it.cls || '') + (it.war ? ' war' : '') }); g.innerHTML = (it.war ? '<path class="sw" d="M-7-7 7 7M7-7-7 7M-9-4.5-4.5-9M4.5-9 9-4.5M-7 7l-2.2 2.2M7 7l2.2 2.2"/>' : '<circle class="rg" r="9"/><circle class="dt" r="4.5"/>') + (it.n ? '<text class="n">' + esc(it.n) + '</text>' : '') + (it.d ? '<text class="d">' + esc(it.d) + '</text>' : ''); gS.appendChild(g); it.p = p; }
       else if (it.k === 'leg') { var a = pt(W, it.a), b = pt(W, it.b); if (it.east && b[0] < a[0]) b = [b[0] + W.W, b[1]]; if (it.west && b[0] > a[0]) b = [b[0] - W.W, b[1]];
-        g = el('g', { class: 'lgg ' + (it.cls || '') }); g.innerHTML = '<path class="rt"/><path class="ah" d="' + ARW + '"/>' + (it.g ? '<path class="gl" d="' + G[it.g] + '"/>' : '') + (it.n ? '<text class="ln">' + esc(it.n) + '</text>' : ''); gL.appendChild(g); it.pa = a; it.pb = b; }
+        g = el('g', { class: 'lgg ' + (it.cls || '') }); g.innerHTML = '<path class="rt"/><path class="ah" d="' + ARW + '"/>' + (it.g ? (VK[it.g] ? '<g class="gl vs vs-' + VK[it.g] + '">' + V[VK[it.g]] + '</g>' : '<path class="gl" d="' + G[it.g] + '"/>') : '') + (it.n ? '<text class="ln">' + esc(it.n) + '</text>' : ''); gL.appendChild(g); it.pa = a; it.pb = b; if (it.via) it.pl = poly([a].concat(it.via.map(function (v) { return pt(W, v); })).concat([b])); }
       else if (it.k === 'bloc') { g = el('g', { class: 'bl ' + (it.cls || '') }); var h = ''; (it.iso || []).forEach(function (c, i) { var d = W.c && W.c[c]; if (!d) return; h += '<path data-i="' + i + '" d="' + d + '"/>'; if (W.K && it.wrap) h += '<path data-i="' + i + '" d="' + d + '" transform="translate(' + W.W + ' 0)"/>'; }); g.innerHTML = h; gC.appendChild(g);
         if (it.n) { var t = el('g', { class: 'bln ' + (it.cls || '') }); t.innerHTML = '<text class="n">' + esc(it.n) + '</text>' + (it.d ? '<text class="d">' + esc(it.d) + '</text>' : ''); gB.appendChild(t); it.t = t; it.p = pt(W, it.lab); } }
+      else if (it.k === 'rise') {   /* EN-5c-pick3b: what war spending made rise, at the place it was made: two bars (before, after) and a ghost for a goal, or, with q, a plain rising mark */
+        g = el('g', { class: 'rs ' + (it.cls || '') }); var ox = it.ox || 0, oy = it.oy || 0, h = '<path class="ld" d="M0 0L' + ox + ' ' + oy + '"/><circle class="pd" r="2.6"/><g class="ch" transform="translate(' + ox + ' ' + oy + ')">';
+        if (it.q) h += '<path class="qm" d="M0 0v-6h5v6M7 0v-11h5V0M14 0v-17h5V0M-1 0h21M10-21l4.5-5 4.5 5"/><text class="n" x="26" y="-12">' + esc(it.n) + '</text>' + (it.d ? '<text class="d" x="26" y="3">' + esc(it.d) + '</text>' : '');
+        else { var mx = Math.max(it.v1, it.goal || 0), H = it.H || 54, h0 = Math.max(2, H * it.v0 / mx), h1 = H * it.v1 / mx; it.h1 = h1;
+          h += '<text class="n" x="0" y="' + (-H - 26) + '">' + esc(it.n) + '</text>' + (it.d ? '<text class="d u" x="0" y="' + (-H - 11) + '">' + esc(it.d) + '</text>' : '') +
+            '<rect class="b0" x="0" y="' + (-h0) + '" width="15" height="' + h0 + '"/><rect class="b1" x="23" y="0" width="15" height="0"/>' +
+            (it.goal ? '<rect class="bg" x="46" y="' + (-H) + '" width="15" height="' + H + '"/><text class="d v" x="53.5" y="' + (-H - 3) + '">' + esc(it.ag || '') + '</text><text class="d y" x="53.5" y="13">' + esc(it.yg || 'goal') + '</text>' : '') +
+            '<path class="bs" d="M-3 0H' + (it.goal ? 64 : 41) + '"/><text class="d v" x="7.5" y="' + (-h0 - 3) + '">' + esc(it.a0) + '</text><text class="d v v1" x="30.5" y="-3">' + esc(it.a1) + '</text>' +
+            '<text class="d y" x="7.5" y="13">' + esc(it.y0) + '</text><text class="d y" x="30.5" y="13">' + esc(it.y1) + '</text>'; }
+        g.innerHTML = h + '</g>'; gS.appendChild(g); it.p = pt(W, it.at); }
       else if (it.k === 'lab') { g = el('g', { class: 'la ' + (it.cls || '') }); g.innerHTML = '<text class="n">' + esc(it.n) + '</text>' + (it.d ? '<text class="d">' + esc(it.d) + '</text>' : ''); gB.appendChild(g); it.p = pt(W, it.at); }
       it.g = it.g || ''; it.el = g; return it;
     }
@@ -105,7 +147,7 @@
     M.stop = function () { cancelAnimationFrame(M.raf); M.raf = 0; };
     M.finish = function () { M.items.forEach(function (it) { it.on = -1e9; }); M.cam0 = null; draw(performance.now()); };
     M.busy = function () { var now = performance.now(); return !!M.cam0 || M.items.some(function (it) { return now - it.on < dur(it); }); };
-    function dur(it) { return it.k === 'leg' ? (it.ms || 1600) : it.k === 'bloc' ? 520 + ((it.iso || []).length - 1) * (it.step || 90) : 520; }
+    function dur(it) { return it.k === 'rise' ? 1500 : it.k === 'leg' ? (it.ms || 1600) : it.k === 'bloc' ? 520 + ((it.iso || []).length - 1) * (it.step || 90) : 520; }
     function kick() { if (!M.raf) M.raf = requestAnimationFrame(tick); }
     function tick(now) { M.raf = 0; draw(now); if (!still() && M.busy()) M.raf = requestAnimationFrame(tick); else if (still()) { M.items.forEach(function (it) { if (now - it.on < dur(it)) it.on = -1e9; }); M.cam0 = null; draw(now); } }
 
@@ -120,13 +162,24 @@
           var far = it.dz && u > it.dz; g.classList.toggle('far', !!far); if (far && it.far) { sd = it.far; dx = sd === 'l' ? -11 : sd === 'r' ? 11 : 0; an = sd === 'l' ? 'end' : sd === 'r' ? 'start' : 'middle'; dy = sd === 't' ? -13 : sd === 'b' ? 21 : 5; }
           g.querySelectorAll('text').forEach(function (tx, j) { tx.setAttribute('x', dx); tx.setAttribute('y', dy + j * 17); tx.setAttribute('text-anchor', an); }); }
         else if (it.k === 'leg') { var a = it.pa, b = it.pb, bow = it.bow || .18, rt = g.querySelector('.rt'), ah = g.querySelector('.ah'), gl = g.querySelector('.gl'), ln = g.querySelector('.ln'), d = '';
-          if (f > 0) { var n = Math.max(2, Math.round(56 * f)); for (var j = 0; j <= n; j++) { var q = qpt(a, b, bow, f * j / n); d += (j ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1); } }
-          rt.setAttribute('d', d || 'M0 0'); var e = ease(f), q2 = qpt(a, b, bow, f), an2 = qtan(a, b, bow, Math.max(.001, f));
+          var e = ease(f), fr = gl ? e : f;   /* the line and what travels on it share one parameter */
+          if (fr > 0) { var n = Math.max(2, Math.round(56 * fr)); for (var j = 0; j <= n; j++) { var q = LP(it, fr * j / n); d += (j ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1); } }
+          rt.setAttribute('d', d || 'M0 0'); var q2 = LP(it, fr), an2 = LT(it, Math.max(.001, fr));
           ah.setAttribute('transform', 'translate(' + q2[0].toFixed(1) + ' ' + q2[1].toFixed(1) + ') rotate(' + (an2 * 180 / Math.PI).toFixed(1) + ') scale(' + (u * 1.1).toFixed(4) + ')'); ah.style.opacity = f >= 1 ? 1 : 0;
-          if (gl) { var q3 = qpt(a, b, bow, e), west = b[0] < a[0]; gl.setAttribute('transform', 'translate(' + q3[0].toFixed(1) + ' ' + q3[1].toFixed(1) + ') scale(' + (u * 1.15 * (west ? -1 : 1)).toFixed(4) + ' ' + (u * 1.15).toFixed(4) + ')'); gl.style.opacity = f > 0 && f < 1 ? Math.min(1, f * 6, (1 - f) * 6).toFixed(2) : (it.stay && f >= 1 ? 1 : 0); }
-          if (ln) { var m = qpt(a, b, bow, it.lt != null ? it.lt : .5); ln.setAttribute('transform', 'translate(' + m[0].toFixed(1) + ' ' + m[1].toFixed(1) + ') scale(' + u.toFixed(4) + ')'); ln.setAttribute('x', it.lx || 0); ln.setAttribute('y', it.ly != null ? it.ly : -9); ln.setAttribute('text-anchor', it.la || 'middle'); ln.style.opacity = Math.max(0, Math.min(1, (f - .55) / .3)).toFixed(2); } }
+          if (gl && gl.classList.contains('vs')) { var west = b[0] < a[0], hd = LT(it, Math.max(.001, Math.min(.999, e))) * 180 / Math.PI; if (west) hd = hd > 0 ? hd - 180 : hd + 180; hd = Math.max(-8, Math.min(8, hd));
+            var vs = u * (M.vsz || .95), sail = f > 0 && f < 1 && !still(), ph = now / 1000;
+            gl.setAttribute('transform', 'translate(' + q2[0].toFixed(1) + ' ' + q2[1].toFixed(1) + ') rotate(' + hd.toFixed(1) + ') scale(' + (vs * (west ? -1 : 1)).toFixed(4) + ' ' + vs.toFixed(4) + ')');
+            var bb = gl.querySelector('.bob'); if (bb) bb.setAttribute('transform', sail ? 'translate(0 ' + (Math.sin(ph * 4.4) * .7).toFixed(2) + ') rotate(' + (Math.sin(ph * 2.2) * 3.2).toFixed(2) + ')' : '');
+            var fg = gl.querySelector('.fg'); if (fg) fg.style.transform = sail ? 'skewY(' + (Math.sin(ph * 7) * 9).toFixed(1) + 'deg) scaleX(' + (.9 + .1 * Math.sin(ph * 5.3)).toFixed(3) + ')' : '';
+            gl.querySelectorAll('.wk').forEach(function (w) { w.style.strokeDashoffset = (sail ? (ph * 22) % 8 : 0).toFixed(2); w.style.opacity = sail ? '' : 0; });
+            gl.querySelectorAll('.smk circle').forEach(function (c, i) { var pp = ((ph * .75) + i / 4) % 1; c.setAttribute('cx', (2 - pp * 20 + (i % 2) * 6).toFixed(1)); c.setAttribute('cy', (-21 - pp * 7).toFixed(1)); c.setAttribute('r', (1.6 + pp * 4).toFixed(2)); c.style.opacity = sail ? ((1 - pp) * .55).toFixed(2) : 0; });
+            gl.style.opacity = f > 0 && f < 1 ? Math.min(1, f * 6, (1 - f) * 6).toFixed(2) : (it.stay && f >= 1 ? 1 : 0); }
+          else if (gl) { var q3 = LP(it, e), west = b[0] < a[0]; gl.setAttribute('transform', 'translate(' + q3[0].toFixed(1) + ' ' + q3[1].toFixed(1) + ') scale(' + (u * 1.15 * (west ? -1 : 1)).toFixed(4) + ' ' + (u * 1.15).toFixed(4) + ')'); gl.style.opacity = f > 0 && f < 1 ? Math.min(1, f * 6, (1 - f) * 6).toFixed(2) : (it.stay && f >= 1 ? 1 : 0); }
+          if (ln) { var m = LP(it, it.lt != null ? it.lt : .5); ln.setAttribute('transform', 'translate(' + m[0].toFixed(1) + ' ' + m[1].toFixed(1) + ') scale(' + u.toFixed(4) + ')'); ln.setAttribute('x', it.lx || 0); ln.setAttribute('y', it.ly != null ? it.ly : -9); ln.setAttribute('text-anchor', it.la || 'middle'); ln.style.opacity = Math.max(0, Math.min(1, (f - .55) / .3)).toFixed(2); } }
         else if (it.k === 'bloc') { var P = g.querySelectorAll('path'), st = it.step || 90; P.forEach(function (p) { var k = +p.dataset.i, o2 = Math.max(0, Math.min(1, (t - k * st) / 420)); p.style.opacity = o2.toFixed(2); });
           if (it.t) { it.t.setAttribute('transform', 'translate(' + it.p[0].toFixed(1) + ' ' + it.p[1].toFixed(1) + ') scale(' + u.toFixed(4) + ')'); it.t.style.opacity = Math.max(0, Math.min(1, (t - 200) / 400)).toFixed(2); it.t.querySelectorAll('text').forEach(function (tx, j) { tx.setAttribute('x', 0); tx.setAttribute('y', j * 17); tx.setAttribute('text-anchor', it.la || 'middle'); }); } }
+        else if (it.k === 'rise') { g.setAttribute('transform', 'translate(' + it.p[0].toFixed(1) + ' ' + it.p[1].toFixed(1) + ') scale(' + u.toFixed(4) + ')'); g.style.opacity = Math.max(0, Math.min(1, t / 400)).toFixed(2);
+          var b1 = g.querySelector('.b1'), v1 = g.querySelector('.v1'); if (b1) { var hh = it.h1 * out((t - 350) / 1000); b1.setAttribute('y', (-hh).toFixed(1)); b1.setAttribute('height', Math.max(0, hh).toFixed(1)); if (v1) { v1.setAttribute('y', (-hh - 3).toFixed(1)); v1.style.opacity = Math.max(0, Math.min(1, (t - 1000) / 300)).toFixed(2); } } }
         else if (it.k === 'lab') { g.setAttribute('transform', 'translate(' + it.p[0].toFixed(1) + ' ' + it.p[1].toFixed(1) + ') scale(' + u.toFixed(4) + ')'); g.style.opacity = Math.max(0, Math.min(1, t / 500)).toFixed(2); g.querySelectorAll('text').forEach(function (tx, j) { tx.setAttribute('x', 0); tx.setAttribute('y', j * 16); tx.setAttribute('text-anchor', it.la || 'middle'); }); }
       });
     }
@@ -134,5 +187,5 @@
     M.destroy = function () { M.stop(); if (root.parentNode) root.parentNode.removeChild(root); };
     return M;
   }
-  X.mapkit = { make: make, proj: proj, G: G };
+  X.mapkit = { make: make, proj: proj, G: G, V: V };
 })();

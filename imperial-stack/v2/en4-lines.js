@@ -80,8 +80,21 @@
       'In the 13th century, numerous Italian city-states expanded their trading efforts in the east. The Genoese in particular made their fortunes on the overland route to China, which the Mongol empire kept open and safe, and on their near-monopoly over its western end on the Black Sea, in Crimea.',
       'The getting was good as long as there were goods to be gotten, and everyone became more prosperous in the process.',
       'War became the sink for excess capital, part of what the historian Frederic Lane, on whom Arrighi draws, called the ‘protection-producing industry’.',
-      'Spain provided the military muscle for global conquest, while Genoa provided the financial management, launching what Arrighi counts as the first global cycle of capitalism.']],
-    ['l3', 'Amsterdam', 'l2', 'type', '1689', [
+      'Picture Italy in the century before the Peace of Lodi in 1454: Milan, Venice, Florence, the Papacy and Naples at war almost without pause.',
+      'They fought with hired companies under captains called condottieri, paid for with borrowed money.',
+      'That money did not vanish. It bought armour in Milan and galleys at the Arsenal of Venice.',
+      'Wherever the companies camped, it bought horses, bread and cloth. War kept the workshops busy.',
+      'Spain provided the military muscle for global conquest, while Genoa provided the financial management, launching what Arrighi counts as the first global cycle of capitalism.',
+      'From the 1550s Genoese bankers lent Philip II the money for his wars, to be repaid in American silver.',
+      'The silver landed in Seville, crossed to Genoa, and paid the Army of Flanders, which marched north along the Spanish Road.']],
+    ['l2x', 'Then and now', 'l2', 'now', '2026', [
+      'The pattern has not gone away. Since Russia invaded Ukraine on 24 February 2022, war has set the pace of factories again.',
+      'Russia made about seven million artillery shells, mortar rounds and rockets in 2025, more than seventeen times its output of 2021.',
+      'The US Army’s plants made 14,000 shells of 155 mm a month before the invasion, and 36,000 by March 2026, against a goal of 100,000.',
+      'In Germany, Rheinmetall made about 70,000 artillery shells in 2022 and plans 1.1 million for 2027. Its new plant at Unterlüß opened in August 2025.',
+      'The Netherlands raised its defence spending from 1.4 to 2.6 per cent of GDP between 2021 and 2025, but has no large shell factory of its own: much of that money buys output made elsewhere.',
+      'War as an industry is no relic of Renaissance Italy. Back now to the city that took Genoa’s place.']],
+    ['l3', 'Amsterdam', 'l2x', 'type', '1689', [
       'The chokepoint that undid them was a law.',
       'Unable to stop England’s rise, Dutch capital bought a share in it: it invested in the English national debt and in English stock, all the more after a Dutch prince, William of Orange, took the English throne in 1689. The old centre financed the new one.']],
     ['l4', 'London', 'l3', 'type', '18  ', ['Britain inherited the method and scaled it up to the whole world.']],
