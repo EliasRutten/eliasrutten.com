@@ -54,6 +54,11 @@
     R1: { id: 'war', t: '1914 to 1918', reel: 'war', y: 0, clk: '1914', scene: 'gb', on: ['gbSun', 'gbRing', 'gbLoop', 'gbRiv'], pages: [{ s: '1914 to 1918: the war, and the revolution in Russia.', tag: 'n' }] },
     E3: { id: 'e-y1944', t: 'America’s Order', est: 'y1944', y: 0, clk: '1944', scene: 'cw', on: ['us'], cam: 'us', pages: [{ s: 'Part three. America’s Order. “Bretton Woods Foes Concede Acceptance”: the Associated Press, 16 July 1945.', tag: 'n' }] },
     E4: { id: 'e-y1991', t: 'One world market', est: 'y1991', y: 0, clk: '1991', scene: 'cw', on: ['us', 'al', 'alp', 'cwPole', 'cwBloc'], cam: 'all', pages: [{ s: 'World order BIOS, 26 December 1991. USSR: dissolved. Camps: one. Loading one world market. WTO, 1 January 1995: ready.', tag: 'n' }] },
+    /* EN-5c, 16 Dec: the cross-cut (EN-5a's order 2, set by the build handoff; Elias did not remember choosing 1949, and this is why): the war's claims on London
+       come after 1932; 1949 lands inside the dollar order, after the 1944 pages, because on 18 September 1949 sterling was devalued from $4.03 to $2.80
+       (run U, row 90) and the clock only runs forward. C1's line is a draft; C2's is his (l6), with “it” named as Britain for this place (draft). */
+    C1: { id: 'war2', t: 'The war’s claims', y: 0, clk: '1945', scene: 'gb', era: 'type', on: ['gbSun', 'gbRing', 'gbLoop', 'gbRiv', 'gbFin', 'gbFence', 'gbPref', 'gbSter', 'gbWar'], play: ['gbWar'], pages: [{ s: 'During the war Britain paid its colonies in promises: claims on London, kept in London, that grew every year it fought.', tag: 'n' }] },
+    C2: { id: 'y1949', t: '1949', y: 0, clk: '1949', scene: 'gb', era: 'telex', on: ['gbSun', 'gbRing', 'gbLoop', 'gbRiv', 'gbFin', 'gbFence', 'gbPref', 'gbSter', 'gbWar', 'gb49'], play: ['gb49'], pages: [{ s: 'After the war, Britain effectively shook down its former colonies: in 1949 it devalued sterling by 30 per cent while most of those balances were still unsettled, and what it owed them, measured in dollars, shrank by almost a third overnight.', tag: 'v', cue: [['devalued sterling by 30 per cent', 'ev5dev']] }] },
     E5: { id: 'e-now', t: 'Today', est: 'now', y: 2001, lay: 'earn', scene: '', on: ['full', 'names'], cam: 'cn', pages: [{ s: '2001 to today. One market, two poles: the order as it stands.', tag: 'n' }] }
   };
   /* ---------- the longue durée (deep: 1). [scene id, after which beat, era, clock, pages] ---------- */
@@ -74,9 +79,8 @@
     ['l5', 'What the hegemon does next', 'late', 'type', '1932', [
       'Instead, capital owners pull back from production and start investing in high-return specialised production, or simply start speculating globally.',
       'A rising power thinks like an engineer. A ruling power thinks like an investor.']],
-    ['l6', 'Legacy assets', 'l5', 'type', '1949', [
-      'Where the earlier empire had ruled through economic superiority, this so-called sterling area was ruled by force and coercion.',
-      'After the war, it effectively shook down its former colonies: in 1949 it devalued sterling by 30 per cent while most of those balances were still unsettled, and what it owed them, measured in dollars, shrank by almost a third overnight.'], [['devalued sterling by 30 per cent', 'ev5dev', 'C:gb:lon']]],
+    ['l6', 'Legacy assets', 'l5', 'type', null, [
+      'Where the earlier empire had ruled through economic superiority, this so-called sterling area was ruled by force and coercion.']],   /* EN-5c: its second sentence, 1949, moved to the cross-cut's 1949 (y1949), after the 1944 pages */
     ['l7', 'The bancor', 'y1944', 'telex', '1944', [
       'Keynes had proposed an international clearing union with its own currency, the bancor, and a rule that cut both ways: countries that piled up surpluses would be penalised as severely as those that ran deficits. The United States, then the world’s great creditor, vetoed it.',
       'It did prove serviceable. The question is to whom.']],
@@ -110,6 +114,7 @@
   var before = function (id, b) { var k = pos(id); out.splice(k < 0 ? out.length : k, 0, b); };
   var after = function (id, b) { var k = pos(id); out.splice(k < 0 ? out.length : k + 1, 0, b); };
   before('britain', ADD.E1); before('rivals', ADD.E2); before('late', ADD.R1); before('y1944', ADD.E3); before('y1991', ADD.E4); before('billion', ADD.E5);
+  after('late', ADD.C1); after('y1944', ADD.C2);   /* EN-5c: the cross-cut */
   /* a deep beat stands on the picture its scene comes after: the beat's own flags and every flag its lines fired */
   var inherit = function (b) { var o = (b.on || []).slice(); (b.pages || []).forEach(function (p) { (p.on || []).forEach(function (f) { o.push(f); }); (p.cue || []).forEach(function (c) { c.slice(1).forEach(function (f) { if (!/^A:/.test(f)) o.push(f); }); }); }); return o; };
   DEEP.forEach(function (d) {

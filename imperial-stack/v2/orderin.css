@@ -218,3 +218,33 @@ html.isx-erax::view-transition { pointer-events: none; }   /* a press during the
 #isx-root:is([data-era="type"], [data-era="telex"]) .orr.en .orr-dock { background: none; }
 #isx-root[data-era="term"] .orr.en .orr-dock { background: linear-gradient(to top, rgba(1, 8, 4, .9), rgba(1, 8, 4, 0)); }
 @media (prefers-reduced-motion: reduce) { html.isx-erax::view-transition-group(root) { animation-duration: 0s; } }
+
+/* ================= EN-5c, 16 Dec 2026: Britain's places by kind of control, the chains, the fort, the war's claims, 1949 (orderin.js draw13) =================
+   Formal rule: a solid tether and a seal. Informal control: a dashed gold tether and how it was held (a ring for debt, a paper for a treaty, a gunboat).
+   These are the dark stage's inks; the 1800s plate sets its own in en4.css, and the newspaper turns these to ink by its filter. */
+#isx-root .orr-svg .en-gb.en-t13 :is(.en-tl, .en-c1, .en-c3) { stroke: #e3d3b6; stroke-linecap: round; }
+#isx-root .orr-svg .en-gb.en-t13 .en-inf :is(.en-tl, .en-c1, .en-c3) { stroke: #e9b860; }
+#isx-root .orr-svg .en-gb.en-t13 .en-inf .en-tl { stroke-dasharray: 7 4; stroke-linecap: butt; }
+#isx-root .orr-svg .en-gb.en-t13 .en-c2 { stroke: #060b12; stroke-linecap: round; }
+#isx-root .orr-svg .en-gb.en-t13 :is(.en-gl, .en-gc) { fill: none; stroke: #a89779; stroke-dasharray: 1.5 3; }
+#isx-root .orr-svg .en-gb.en-t13 :is(.en-cl, .en-dot) { fill: #e3d3b6; }
+#isx-root .orr-svg .en-gb.en-t13 .en-seal { fill: #d4553f; stroke: #3d0f08; } #isx-root .orr-svg .en-gb.en-t13 .en-seal2 { stroke: #f0d2b8; }
+#isx-root .orr-svg .en-gb.en-t13 .en-how { fill: none; stroke: #e9b860; } #isx-root .orr-svg .en-gb.en-t13 .en-how.en-fillh { fill: #e9b860; }
+#isx-root .orr-svg .en-gb.en-fort .en-fsh { fill: none; stroke: rgba(0, 0, 0, .18); stroke-width: 18px; stroke-linejoin: round; }
+#isx-root .orr-svg .en-gb.en-fort .en-fsd { stroke: rgba(0, 0, 0, .35); stroke-linejoin: miter; }
+#isx-root .orr-svg .en-gb.en-fort .en-fw { stroke: #7d6a4b; stroke-linejoin: miter; } #isx-root .orr-svg .en-gb.en-fort .en-fp { stroke: #c9b48f; stroke-linejoin: miter; }
+#isx-root .orr-svg .en-gb.en-fort .en-fm { stroke: #a89779; stroke-dasharray: 2 4; } #isx-root .orr-svg .en-gb.en-fort .en-fcr { stroke: #d4553f; stroke-linejoin: bevel; }
+#isx-root .orr-svg .en-gb.en-fort .en-rivets circle { fill: #efe2c4; }
+#isx-root .orr-svg .en-gb.en-dust circle { fill: rgb(200, 180, 150); }
+#isx-root .orr-svg .en-gb.en-lock .en-shk { stroke: #e3d3b6; } #isx-root .orr-svg .en-gb.en-lock .en-lkb { fill: #e3d3b6; } #isx-root .orr-svg .en-gb.en-lock .en-lkh { fill: #060b12; }
+#isx-root .orr-svg .en-gb.en-rvb .en-rl { stroke: #a99a80; } #isx-root .orr-svg .en-gb.en-rvb .en-rx { stroke: #d4553f; stroke-linejoin: bevel; }
+#isx-root .orr-svg .en-gb.en-ves .en-vb { fill: rgba(6, 11, 18, .5); stroke: #e3d3b6; } #isx-root .orr-svg .en-gb.en-ves .en-vf { fill: #e9b860; } #isx-root .orr-svg .en-gb.en-ves .en-vl { stroke: #e3d3b6; }
+#isx-root .orr-svg .ent-gb:is(.ent-t13h, .ent-vesn, .ent-t13n) { font: 500 10.5px/1 var(--sans, "Saira", sans-serif); letter-spacing: 0; fill: #e9b860; }
+#isx-root .orr-svg .ent-gb:is(.ent-vesh, .ent-ves49) { fill: #f0c477; } #isx-root .orr-svg .ent-gb.ent-vest { fill: #c9b48f; }
+#isx-root .orr-svg .en5-key text { font: 500 11px/1 var(--sans, "Saira", sans-serif); letter-spacing: 0; fill: #e3d3b6; } #isx-root .orr-svg .en5-key .en5-kt2 { fill: #e9b860; }
+#isx-root .orr-svg .en5-key .en5-ks { fill: #d4553f; } #isx-root .orr-svg .en5-key .en5-kd { fill: #e3d3b6; }
+#isx-root .orr-svg .en5-key .en5-kl1 { stroke: #e3d3b6; stroke-width: 2; } #isx-root .orr-svg .en5-key .en5-kl2 { stroke: #e9b860; stroke-width: 2; stroke-dasharray: 7 4; }
+#isx-root .orr-svg .en5-key { transition: opacity .5s cubic-bezier(.2, .8, .2, 1); pointer-events: none; }
+/* the fort's landing shakes the picture, once (never under reduced motion: the end state is drawn at once) */
+#isx-root .orr.en .orr-stage.en5-shk > svg.orr-svg { animation: en5-shk .3s linear; }
+@keyframes en5-shk { 0% { transform: translate(0, 0); } 15% { transform: translate(2.6px, -2px); } 30% { transform: translate(-2.2px, 1.6px); } 45% { transform: translate(1.6px, 1.2px); } 60% { transform: translate(-1.1px, -.9px); } 80% { transform: translate(.5px, .4px); } 100% { transform: translate(0, 0); } }

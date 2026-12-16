@@ -123,6 +123,8 @@
     var sr = stageEl.getBoundingClientRect(), nb = document.getElementById('isx-nrb'), nr = nb && !nb.hidden && nb.getClientRects().length ? nb.getBoundingClientRect() : null;
     var top = PH() ? 64 : Math.round(sr.height * .07), room = (nr && nr.top > sr.top + 120 ? nr.top - sr.top : sr.height) - top - 14;
     p.style.top = top + 'px'; p.style.maxHeight = Math.max(120, room) + 'px'; p.style.setProperty('--room', Math.max(120, room) + 'px');
+    var cl = !PH() && X.orrEnLive && X.orrEnLive.clear ? X.orrEnLive.clear() : 0;   /* EN-5c: the pieces stay clear of Britain's fort (orderin.js) */
+    if (cl) p.style.setProperty('--kwc', Math.max(140, Math.round(sr.width * .955 - cl - (p.dataset.n === '2' ? 62 : 8))) + 'px'); else p.style.removeProperty('--kwc');
     leader();
   }
   function target(where) {
@@ -204,7 +206,7 @@
   function spinIn(el, d, delay) { if (!el || !el.animate || rm()) return null; return el.animate([{ transform: 'rotate(-900deg) scale(.04)', opacity: 0 }, { opacity: 1, offset: .12 }, { transform: 'rotate(-1.2deg) scale(1.02)', offset: .86 }, { transform: 'rotate(-1.2deg) scale(1)', opacity: 1 }], { duration: d, delay: delay || 0, easing: 'cubic-bezier(.22,.7,.3,1)', fill: 'both' }); }
 
   /* ---------- the film's motion (the 1800s only) ---------- */
-  function motion(era) { var on = era === 'type' && !rm() && !X.orrPaused && !document.hidden; X.root.classList.toggle('en4-run', on); }
+  function motion(era) { var on = (era === 'type' || !!X.root.dataset.film) && !rm() && !X.orrPaused && !document.hidden; X.root.classList.toggle('en4-run', on); }
   document.addEventListener('visibilitychange', function () { if (cur) motion(lastEra); });
   setInterval(function () { if (cur && X.root.classList.contains('orr-en-on')) motion(lastEra); }, 1000);   /* Pause motion and reduced motion are read once a second: cheap, and nothing has to tell this file */
 

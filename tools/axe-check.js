@@ -421,6 +421,16 @@ const base = process.argv[2] || 'http://127.0.0.1:8731/imperial-stack/';
     await run('EN-5b' + t + ': Play for me on, in the box', '#profit', seen, w, h, en4('britain', 0, async p => { await p.evaluate(() => ISX.narrator.auto(true)); await p.waitForTimeout(600); }));
     await run('EN-5b' + t + ': two archive pieces with their leaders and the marker', '#profit', seen, w, h, en4('late', 2));
     await run('EN-5b' + t + ': an archive piece opened larger', '#profit', seen, w, h, en4('late', 2, async p => { await p.evaluate(() => document.querySelector('.en4-plate .it:last-child .pl').click()); await p.waitForSelector('#en5-ins', { timeout: 5000 }); await p.waitForTimeout(500); }));
+    /* EN-5c (16 Dec 2026): Britain's places by kind of control (1913), the chains alone and then the fort (1932), the war's claims (1945), 1944's handover and peg in colour film, 1949, the Cold War page */
+    const cue5 = f => async p => { await p.evaluate(f => ISX.orrEnLive.cue(f), f); await p.waitForTimeout(6000); };
+    await run('EN-5c' + t + ': Britain, 1913: formal and informal control, the key', '#profit', seen, w, h, en4('machine'));
+    await run('EN-5c' + t + ': 1932, the chains', '#profit', seen, w, h, en4('late', 1, cue5(['gbFence', 'C:all'])));
+    await run('EN-5c' + t + ': 1932, the fort landed', '#profit', seen, w, h, en4('late', 1, cue5(['gbFence', 'gbPref', 'gbSter', 'ev5ott', 'ev5gold', 'C:all'])));
+    await run('EN-5c' + t + ': 1945, the war’s claims on London', '#profit', seen, w, h, en4('war2'));
+    await run('EN-5c' + t + ': 1944, the handover (colour film A)', '#profit', seen, w, h, en4('y1944'));
+    await run('EN-5c' + t + ': 1944, the peg (colour film B)', '#profit', { ...seen, 'isx-film': 'b' }, w, h, en4('y1944', 2));
+    await run('EN-5c' + t + ': 1949, the devaluation', '#profit', seen, w, h, en4('y1949'));
+    await run('EN-5c' + t + ': the Cold War page, legibility', '#profit', seen, w, h, en4('two'));
     await run('EN-4' + t + ': “Tell it again”, the choice of depth', '#profit', seen, w, h, async p => { await p.waitForFunction(() => ISX.orrEnLive && ISX.en4, null, { timeout: 30000 }); await p.evaluate(() => ISX.orrEnLive.pick()); await p.waitForTimeout(600); }); }
   await run('EN-4: the help menu without “About this map”, with the analytics notice', '#circuit', seen, 1440, 900, async p => { await p.click('#isx-helpb'); await p.waitForTimeout(300); });
   await b.close();
