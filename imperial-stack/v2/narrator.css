@@ -549,3 +549,9 @@
 #isx-root[data-era="term"] .nrb[data-shape="lens"][data-mode="intro"]:not(.nrb-end) .nrb-next:hover { background: rgba(90, 255, 150, .12) !important; filter: none; }
 #isx-root:is([data-era="type"], [data-era="telex"], [data-era="term"]) .nrb[data-shape="lens"][data-mode="intro"]:not(.nrb-end) .nrb-next:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 @media (max-width: 640px) { #isx-root:is([data-era="type"], [data-era="telex"], [data-era="term"]) .nrb[data-shape="lens"][data-mode="intro"]:not(.nrb-end) .nrb-next { height: 44px; padding: 0 10px 0 12px; } }
+/* the worded keys are wider than the round one: the words keep clear of them */
+@media (min-width: 641px) { #isx-root:is([data-era="type"], [data-era="telex"], [data-era="term"]) .nrb[data-shape="lens"][data-mode="intro"]:not(.nrb-end) .nrb-main { padding-right: max(13%, 128px); } }
+#isx-root .nrb .nrb-era .nrb-es { display: none; }
+@media (max-width: 640px) { #isx-root .nrb .nrb-era .nrb-el { display: none; } #isx-root .nrb .nrb-era .nrb-es { display: inline; } #isx-root .nrb .nrb-era { flex: none; padding: 0 6px; }
+  #isx-root .nrb[data-mode="intro"] .nrb-bar .nrb-next { flex: none; } }
+@media (min-width: 641px) { #isx-root:is([data-era="type"], [data-era="telex"], [data-era="term"]) .nrb[data-shape="lens"][data-mode="intro"]:not(.nrb-end) .nrb-main { padding-right: max(13%, calc(4.4% + 134px)) !important; } }
