@@ -187,7 +187,7 @@
       cap: [[0, '', 'Opening the borders to money', 'Helleiner (1994), ch. 5; Daunton (2023), ch. 17. Pages not collected.']] },
     l10b: { form: 'map', by: 's', pages: [
       [{ k: 'view', box: [-100, 4, 72, 58], pbox: [-84, 8, 56, 50] }, { k: 'seat', id: 'gf', at: P.gulf, n: 'THE GULF', d: 'the oil price ×4, 1973–74', side: 'l' }],
-      [{ k: 'seat', id: 'wa', at: P.washington, n: 'WASHINGTON', side: 'l', cls: 'hub' }, { k: 'lab', id: 'imf', at: [-77, 31], n: 'RECYCLING THROUGH THE IMF', d: 'vetoed: January 1974, and again in 1975', cls: 'ev', delay: 400, ph: { at: [-79, 31], la: 'start' } }],
+      [{ k: 'seat', id: 'wa', at: P.washington, n: 'WASHINGTON', side: 'l', cls: 'hub' }, { k: 'lab', id: 'imf', at: [-77, 31], n: 'RECYCLING THROUGH THE IMF', d: 'vetoed: January 1974, and again in 1975', cls: 'ev', delay: 400, ph: { at: [-46, 47], la: 'middle' } }],
       [{ k: 'seat', id: 'ny', at: P.newyork, n: 'NEW YORK', side: 't', cls: 'sm' }, { k: 'leg', id: 'om', a: P.gulf, b: P.newyork, bow: .18, g: 'coin', n: 'the largest share, expected in July 1974', ly: -10, cls: 'ln', ms: 1600 },
        { k: 'lab', id: 'sa', at: [P.gulf[0] - 4, P.gulf[1] - 8], n: '83 % IN DOLLARS', d: 'Saudi assets, late 1970s', cls: 'ev', delay: 1500, ph: { at: [P.gulf[0] + 2, P.gulf[1] - 9], la: 'end' } }]],
       cap: [[1, '', 'Who banks the oil money', 'Helleiner (1994), ch. 5, after Spiro (1989); Daunton (2023), ch. 19. Pages not collected.']] },
