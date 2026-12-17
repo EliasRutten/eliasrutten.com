@@ -217,6 +217,13 @@
       if (testOff()) { S0.chose = 'test'; handOver(); why('working view because of the check scripts’ switch (isx-tips-sim)'); showChip(); return; }
       if (S0.back != null) { var bk = S0.back; S0.back = null; start(bk.k, bk.d); return; }
       if (seen() || off()) { toCard(seen() ? 'met it before' : 'no introductions'); return; }
+      /* EN-5c-pick5 (Elias, 17 Dec: the file opened on the old telling at 1995): a first visit never plays the telling by itself. If the entry screen could not
+         open at the stage's first drawing (the route still switching, the film not yet there), it is asked again here, and again every 300 ms, rather than
+         falling through to start(0). Only a page that has no entry screen at all (or a view that is not the order) plays the telling, after about 6 s. */
+      if (X.view === 'profit' && X.en4 && X.en4.intro) {
+        if (X.en4.introUp() || X.en4.intro(landOpts())) { S0.due = false; S0.chose = 'intro'; S0.intro = true; st.intro = true; wrap.classList.add('intro', 'en'); wrap.dataset.scene = 'gb'; why('intro (asked again)'); return; }
+        if ((first.n = (first.n || 0) + 1) < 20) { S0.due = true; arm(300); return; }
+      }
       start(0);
     }
     /* the telling's end state without the telling: the stage handed over in 2026, the chip, and the end card over it */
