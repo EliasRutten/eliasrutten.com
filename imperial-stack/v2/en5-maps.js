@@ -36,7 +36,7 @@
     cd: ['The condottieri', 'Captains who sold their companies’ service to a city by contract, the condotta; the cities paid them with borrowed money.', 'Giovanni Arrighi, The Long Twentieth Century (2010 ed.), pp. 38–40.'],
     ar: ['The Arsenal of Venice', 'The Venetian Republic’s own shipyard, where its war galleys were built and fitted out. On this map it stands for what the war money bought: an illustration. Arrighi’s point, after McNeill, is the soldiers’ pay spent in the towns.', 'Arrighi (2010 ed.), p. 39, after William McNeill (1984). A source for the galleys themselves: not collected.'],
     as: ['The asientos', 'Contracts by which Genoese bankers advanced money to the Spanish crown, to be repaid from the American silver landing at Seville. They paid for Philip II’s wars, the Army of Flanders among them.', 'Carlos Álvarez-Nogal and Christophe Chamley, European Review of Economic History 25:4 (2021).'],
-    mnb: ['The Moscow Narodny Bank', 'A Soviet-owned bank in London. After the Soviet invasion of Hungary in 1956, Moscow feared its dollars could be frozen in New York and kept them in London instead; the London banker George Bolton welcomed the deposits. Some of the first eurodollars were Soviet.', 'Martin Daunton, The Economic Government of the World, 1933–2023 (2023), ch. 21 (page not collected).']
+    mnb: ['The Moscow Narodny Bank', 'A Soviet bank in London, registered as a British company since 1919 and a central player in the eurodollar market. Communist countries would not keep their dollars in New York, where they could be frozen, as happened after the Soviet invasion of Hungary in 1956. George Bolton, chairman of the Bank of London and South America and a pioneer of the market, welcomed them as a way to build interdependence between the blocs.', 'Martin Daunton, The Economic Government of the World, 1933–2023 (2023), ch. 21, p. 608.']
   };
   /* the 44 delegations of July 1944, at their capitals (the Final Act's signatories; Chongqing for China, Ottawa for Canada) */
   var D44 = [[149.13, -35.28], [4.35, 50.85], [-68.15, -16.5], [-43.2, -22.9], [-75.7, 45.42], [-70.67, -33.45], [106.55, 29.56], [-74.07, 4.71], [-84.09, 9.93], [-82.37, 23.13], [14.42, 50.09], [-69.93, 18.49], [-78.47, -.18], [31.24, 30.04], [-89.19, 13.69], [38.75, 9.03],
@@ -168,7 +168,7 @@
       [{ k: 'leg', id: 'mp', a: P.washington, b: P.frankfurt, bow: -.34, g: 'coin', n: 'Marshall aid, 1948–52', ly: -10, cls: 'ln', ms: 1500, cue: 'bwM' }],
       [{ k: 'lab', id: 'dm', at: [P.frankfurt[0], P.frankfurt[1] - 7], n: 'DM 4.20 = $1', d: 'from September 1949', cls: 'ev', cue: 'bwP' }, { k: 'lab', id: 'yen', at: [P.tokyo[0], P.tokyo[1] - 7], n: '¥360 = $1', d: 'from 25 April 1949', cls: 'ev', delay: 400, cue: 'bwP' }],
       [{ k: 'lab', id: 'ab', at: [-77, 30.5], n: 'THE ABSORBER', d: 'the American state, sending dollars abroad', cls: 'sm', la: 'middle' }]],
-      cap: [[0, '', 'The semi-planned order', 'Eric Helleiner, <i>States and the Reemergence of Global Finance</i> (1994), ch. 2–3; Martin Daunton, <i>The Economic Government of the World</i> (2023). The pegs: ¥360 from 25 April 1949, DM 4.20 from September 1949. Pages not collected.']] },
+      cap: [[0, '', 'The semi-planned order', 'Eric Helleiner, <i>States and the Reemergence of Global Finance</i> (1994), pp. 45–46, 58–61; Martin Daunton, <i>The Economic Government of the World</i> (2023), pp. 200, 475. The pegs: ¥360 from 25 April 1949 (Daunton, p. 475, gives the year), DM 4.20 from September 1949 (link not stored).']] },
     l9: { form: 'map', by: 's', pages: [
       [{ k: 'view', box: [-90, 25, 30, 62], pbox: [-78, 30, 10, 58] }, { k: 'seat', id: 'lo', at: P.london, n: 'LONDON', d: 'the eurodollar market', side: 'r', cls: 'hub' }, { k: 'seat', id: 'ny', at: P.newyork, n: 'NEW YORK', side: 'b', cls: 'sm' },
        { k: 'leg', id: 'd', a: P.newyork, b: P.london, bow: -.14, g: 'coin', n: 'dollars, offshore', ly: -10, cls: 'ln', ms: 1500 }, { k: 'lab', id: 'r', at: [-22, 36], n: 'OUTSIDE EVERY STATE’S RULEBOOK', d: 'tolerated, then encouraged, by Washington', cls: 'sm' }],
@@ -177,20 +177,20 @@
        { k: 'lab', id: 'mnb', at: [5, 56.5], n: 'MOSCOW NARODNY BANK', d: 'Soviet dollars, kept in London', cls: 'sm', delay: 1200, card: CARD.mnb, ph: { at: [10, 57.5] } }],
       [{ k: 'view', box: [-90, 25, 62, 64], pbox: [-78, 30, 44, 62] }, { k: 'leg', id: 'us', a: P.newyork, b: P.london, bow: .2, g: 'coin', n: 'US banks follow, from 1963', ly: 16, cls: 'gd', ms: 1500 },
        { k: 'lab', id: 'iet', at: [-74, 33.5], n: 'INTEREST EQUALIZATION TAX', d: 'US capital controls, July 1963', cls: 'ev' }]],
-      cap: [[1, '', 'The eurodollar market', 'Helleiner (1994), ch. 4; Daunton (2023), ch. 21. Pages not collected.']] },
+      cap: [[1, '', 'The eurodollar market', 'Helleiner (1994), pp. 81–91; Daunton (2023), p. 608.']] },
     l10a: { form: 'map', by: 's', pages: [
       [{ k: 'view', box: [-100, 18, 40, 62], pbox: [-86, 22, 18, 58] }, { k: 'seat', id: 'wa', at: P.washington, n: 'WASHINGTON', side: 'l', cls: 'hub' }, { k: 'seat', id: 'eu', at: P.brussels, n: 'WESTERN EUROPE', d: 'and Japan', side: 't', cls: 'sm' },
        { k: 'lab', id: 'c20', at: [-20, 45], n: 'JOINT CAPITAL CONTROLS', d: 'proposed in the C-20, 1972–74; refused', cls: 'sm', delay: 500 },
        { k: 'lab', id: 'us74', at: [-74, 33], n: 'US CONTROLS END · JANUARY 1974', d: 'announced February 1973', cls: 'ev', la: 'start', delay: 1100 }],
-      [{ k: 'lab', id: 'con', at: [-36, 56], n: '“OUR CURRENCY, BUT YOUR PROBLEM”', d: 'John Connally, Treasury Secretary, 1971', cls: 'sm' }],
-      [{ k: 'lab', id: 'a4', at: [-74, 27.5], n: 'SECOND AMENDMENT · 1976', d: 'the IMF’s Article IV: goods, services and capital', cls: 'ev', la: 'start' }]],
-      cap: [[0, '', 'Opening the borders to money', 'Helleiner (1994), ch. 5; Daunton (2023), ch. 17. Pages not collected.']] },
+      [{ k: 'lab', id: 'con', at: [-36, 56], n: '“OUR CURRENCY BUT IT’S YOUR PROBLEM”', d: 'John Connally to the Group of Ten, 1971', cls: 'sm', ph: { at: [-42, 53.5], la: 'middle' } }],
+      [{ k: 'lab', id: 'a4', at: [-74, 27.5], n: 'SECOND AMENDMENT · 1976', d: 'in force 1978; Article IV: goods, services and capital', cls: 'ev', la: 'start' }]],
+      cap: [[0, '', 'Opening the borders to money', 'Helleiner (1994), pp. 106–13; Daunton (2023), p. 494. The Second Amendment in force from 1 April 1978: IMF (link not stored).']] },
     l10b: { form: 'map', by: 's', pages: [
-      [{ k: 'view', box: [-100, 4, 72, 58], pbox: [-84, 8, 56, 50] }, { k: 'seat', id: 'gf', at: P.gulf, n: 'THE GULF', d: 'the oil price ×4, 1973–74', side: 'l' }],
-      [{ k: 'seat', id: 'wa', at: P.washington, n: 'WASHINGTON', side: 'l', cls: 'hub' }, { k: 'lab', id: 'imf', at: [-77, 31], n: 'RECYCLING THROUGH THE IMF', d: 'vetoed: January 1974, and again in 1975', cls: 'ev', delay: 400, ph: { at: [-46, 47], la: 'middle' } }],
+      [{ k: 'view', box: [-100, 4, 72, 58], pbox: [-84, 8, 56, 50] }, { k: 'seat', id: 'gf', at: P.gulf, n: 'THE GULF', d: '$3.02 → $11.60 a barrel, late 1973', side: 'l' }],
+      [{ k: 'seat', id: 'wa', at: P.washington, n: 'WASHINGTON', side: 'l', cls: 'hub' }, { k: 'lab', id: 'imf', at: [-77, 31], n: 'RECYCLING THROUGH THE IMF', d: 'Witteveen’s plans, 1974 and 1975: vetoed', cls: 'ev', delay: 400, ph: { at: [-40, 35], la: 'middle' } }],
       [{ k: 'seat', id: 'ny', at: P.newyork, n: 'NEW YORK', side: 't', cls: 'sm' }, { k: 'leg', id: 'om', a: P.gulf, b: P.newyork, bow: .18, g: 'coin', n: 'the largest share, expected in July 1974', ly: -10, cls: 'ln', ms: 1600 },
-       { k: 'lab', id: 'sa', at: [P.gulf[0] - 4, P.gulf[1] - 8], n: '83 % IN DOLLARS', d: 'Saudi assets, late 1970s', cls: 'ev', delay: 1500, ph: { at: [P.gulf[0] + 2, P.gulf[1] - 9], la: 'end' } }]],
-      cap: [[1, '', 'Who banks the oil money', 'Helleiner (1994), ch. 5, after Spiro (1989); Daunton (2023), ch. 19. Pages not collected.']] },
+       { k: 'lab', id: 'sa', at: [P.gulf[0] - 4, P.gulf[1] - 8], n: '83 % IN DOLLARS', d: 'Saudi assets, late 1970s', cls: 'ev', delay: 1500, ph: { at: [P.gulf[0] + 2, P.gulf[1] - 14], la: 'end' } }]],
+      cap: [[1, '', 'Who banks the oil money', 'Daunton (2023), p. 538; Helleiner (1994), pp. 111–14, after Spiro (1989).']] },
     l11: { form: 'map', pages: [
       [{ k: 'view', box: [-110, -40, 70, 50], pbox: [-90, -40, 60, 45] }, { k: 'seat', id: 'gf', at: P.gulf, n: 'THE GULF', d: 'oil money', side: 'r' }, { k: 'seat', id: 'ws', at: P.newyork, n: 'WALL STREET', d: 'the absorber', side: 'l', cls: 'hub' },
        { k: 'leg', id: 'o', a: P.gulf, b: P.newyork, bow: .16, g: 'coin', cls: 'ln', ms: 1600 },
@@ -200,10 +200,10 @@
        { k: 'rise', id: 'cpi', at: P.washington, ox: 34, oy: 150, n: 'US INFLATION, CPI', v0: 13.5, v1: 3.2, a0: '13.5 %', a1: '3.2 %', y0: '1980', y1: '1983', H: 54, until: 1, ph: { ox: -150, oy: 130 } }],
       [{ k: 'seat', id: 'mx', at: P.mexico, n: 'MEXICO CITY', side: 'l', cls: 'b' }, { k: 'rise', id: 'rr', at: P.mexico, ox: 190, oy: 20, n: 'REAL INTEREST RATE', v0: .8, v1: 11, a0: '0.8 %', a1: '11.0 %', y0: '1971–80', y1: '1982', H: 64, until: 1, ph: { ox: 70, oy: -20 } }],
       [{ k: 'leg', id: 'call', a: P.mexico, b: P.washington, bow: .22, n: '12 August 1982: Silva Herzog’s call', lt: .42, la: 'end', lx: -10, ly: 0, cls: 'mf', ms: 1300 }, { k: 'lab', id: 'owe', at: [P.mexico[0], P.mexico[1] - 2.6], n: 'OWING MORE THAN $80BN', cls: 'ev', delay: 900 }],
-      [{ k: 'leg', id: 'br', a: P.washington, b: P.mexico, bow: .1, g: 'coin', n: '$1bn for oil · $1.85bn via the BIS', lt: .5, la: 'start', lx: 12, ly: 4, cls: 'ln', ms: 1400 },
+      [{ k: 'leg', id: 'br', a: P.washington, b: P.mexico, bow: .1, g: 'coin', n: '$1bn for oil · $1.85bn via the BIS', lt: .5, la: 'start', lx: 12, ly: 4, cls: 'ln', ms: 1400, ph: { lt: .74 } },
        { k: 'leg', id: 'fl', a: P.mexico, b: P.newyork, bow: -.22, g: 'coin', n: 'about $30bn fled, 1978–82', lt: .62, la: 'start', lx: 12, ly: 4, cls: 'gd', ms: 1600, delay: 700 }],
-      [{ k: 'lab', id: 'nat', at: [-91, 18], n: '1 SEPTEMBER · BANKS NATIONALISED', d: 'and exchange controls', cls: 'ev', la: 'start' }, { k: 'lab', id: 'rev', at: [-91, 15.4], n: '1 DECEMBER · REVERSED', d: 'an IMF programme, the condition for new money', cls: 'ev', la: 'start', delay: 900 }]],
-      cap: [[1, '', 'Mexico, 1982', 'Helleiner (1994), ch. 8; inflation: BLS, CPI-U annual averages. Pages not collected.']] },
+      [{ k: 'lab', id: 'nat', at: [-91, 18], n: '1 SEPTEMBER · BANKS NATIONALISED', d: 'and exchange controls', cls: 'ev', la: 'start', ph: { at: [-105, 33.5] } }, { k: 'lab', id: 'rev', at: [-91, 15.4], n: '1 DECEMBER · CONTROLS DROPPED', d: 'the IMF lent once the banks did', cls: 'ev', la: 'start', delay: 900, ph: { at: [-105, 31] } }]],
+      cap: [[1, '', 'Mexico, 1982', 'Helleiner (1994), pp. 175–79; inflation: BLS, CPI-U annual averages (link not stored).']] },
     y1991: { form: 'map', pages: [
       [{ k: 'view', box: W1, pbox: W1p }, { k: 'seat', id: 'wa', at: P.washington, n: 'WASHINGTON', side: 'l', cls: 'hub' }, { k: 'bloc', id: 'nato', iso: NATO49, cls: 'a' }]
         .concat([{ k: 'bloc', id: 'wp', iso: WP55, cls: 'x' }, { k: 'lab', id: 'g', at: [80, 63], n: 'THE SOVIET UNION · DISSOLVED', d: '26 December 1991: one camp left', cls: '', cue: 'cwGone' }])] },
