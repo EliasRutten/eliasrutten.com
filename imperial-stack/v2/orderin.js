@@ -132,7 +132,7 @@
     }
     /* the clock at the upper left: a data beat shows the picture's year; a drawn scene the date its lines give (clk in v2/lines.js) */
     var hold = null;
-    function clock(k) { var yr = C.counters && C.counters.querySelector('.orr-yr'); hold = k == null ? null : (B[k].clk != null ? B[k].clk : null); if (!yr || !X.flip) return; yr._hold = hold; X.flip(yr, String(Math.round(st.yf))); }
+    function clock(k) { var yr = C.counters && C.counters.querySelector('.orr-yr'); hold = k == null ? null : (X.en5Clk && B[k] && X.en5Clk.id === B[k].id ? X.en5Clk.t : B[k].clk != null ? B[k].clk : null);   /* pick6: a map page's own year (en5-maps.js) */ if (!yr || !X.flip) return; yr._hold = hold; X.flip(yr, String(Math.round(st.yf))); }
     function lit(on) { clearTimeout(litT); if (C.play) C.play.classList.toggle('nrb-lit', !!on); if (on) { if (!(S0.lit > performance.now())) S0.lit = performance.now() + 6000; litT = setTimeout(function () { lit(false); }, Math.max(300, S0.lit - performance.now())); } else S0.lit = 0; }
 
     /* ---------- the telling ---------- */

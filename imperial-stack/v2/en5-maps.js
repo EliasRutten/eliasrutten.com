@@ -22,6 +22,9 @@
     scranton: [-75.66, 41.41], unterluss: [10.29, 52.83], hague: [4.3, 52.08], biysk: [85.21, 52.54] };
   /* ---------- members (ISO 3166-1 numeric, world-atlas): only lists with a date and a document ---------- */
   var NATO49 = ['840', '124', '826', '250', '056', '528', '442', '578', '208', '352', '380', '620'];   /* the North Atlantic Treaty, Washington, 4 April 1949: its twelve signatories */
+  /* EN-5c-pick6 (Elias, 17 Dec: “I think you missed some”): the socialist states, as the Cold War set them, on today's borders: the Warsaw Pact's
+     (WP55, below), China (1949), Mongolia, North Korea, Vietnam (the North from 1954; whole from 1976) and Cuba (1959); Yugoslavia apart (YU) */
+  var SOC = ['156', '496', '408', '704', '192'], YU = ['705', '191', '070', '688', '499', '807'];
   var WP55 = ['643', '804', '112', '440', '428', '233', '498', '268', '051', '031', '398', '860', '795', '417', '762', '616', '203', '703', '348', '642', '100', '008'];   /* the Warsaw Pact, 14 May 1955: the Soviet Union (its republics, today's borders), Poland, Czechoslovakia (today's Czechia and Slovakia), Hungary, Romania, Bulgaria, Albania; East Germany below */
   var OTT32 = ['826', '124', '036', '554', '710', '356', '586', '050', '104', '716', '372'];   /* the Ottawa agreements, 1932 (the site's tag: 21 July to 20 August 1932): the United Kingdom, Canada (Newfoundland with it today), Australia, New Zealand, South Africa, British India (today's India, Pakistan, Bangladesh, Myanmar), Southern Rhodesia (Zimbabwe), the Irish Free State */
   var EURO99 = ['276', '250', '380', '724', '528', '056', '040', '620', '246', '372', '442'];   /* the euro's eleven, 1 January 1999 */
@@ -49,39 +52,47 @@
   var S = {
     /* the long version's prologue: three times before */
     l1: { form: 'map', pages: [
-      [{ k: 'view', box: [-12, 36, 22, 57], pbox: [-6, 40, 14, 56] }, { k: 'seat', id: 'lo', at: P.london, n: 'LONDON', d: 'Ricardo’s England', side: 'l', cls: 'hub' }],
-      [{ k: 'seat', id: 'ge', at: P.genoa, n: 'GENOA', side: 'r', delay: 0 }, { k: 'seat', id: 'am', at: P.amsterdam, n: 'AMSTERDAM', side: 'r', dy: -12, delay: 500 },
+      [{ k: 'clk', t: '1944' }, { k: 'view', box: [-12, 36, 22, 57], pbox: [-6, 40, 14, 56] }, { k: 'seat', id: 'lo', at: P.london, n: 'LONDON', d: 'Ricardo’s England', side: 'l', cls: 'hub' }],
+      [{ k: 'clk', t: '13  ' }, { k: 'seat', id: 'ge', at: P.genoa, n: 'GENOA', side: 'r', delay: 0 }, { k: 'seat', id: 'am', at: P.amsterdam, n: 'AMSTERDAM', side: 'r', dy: -12, delay: 500 },
        { k: 'view', box: [-80, 30, 30, 60], pbox: [-78, 32, 16, 58] }, { k: 'seat', id: 'us', at: P.newyork, n: 'THE UNITED STATES', d: 'today', side: 'b', cls: 'hub b', delay: 1200 }],
       [{ k: 'leg', id: 'a', a: P.genoa, b: P.amsterdam, bow: -.22, cls: 'mf', ms: 900 }, { k: 'leg', id: 'b', a: P.amsterdam, b: P.london, bow: .35, cls: 'mf', ms: 600, delay: 900 }, { k: 'leg', id: 'c', a: P.london, b: P.newyork, bow: .16, cls: 'mf', ms: 1300, delay: 1500 }],
       [{ k: 'lab', id: 'seq', at: [-30, 37.5], n: 'TRADE · PRODUCTION · FINANCE · THE STATE', d: 'the sequence, each time', cls: 'sm' }]] },
     /* EN-5c-pick3b · indexed by sentence (by: 's'): 0 the 13th century (its second half, sub 1, takes the map east), 1 the getting, 2 war as the sink,
        3–6 the intermezzo (Elias, 16 Dec: the wars of Italy and what their money bought), 7 Spain, 8 the asientos, 9 the silver and the Spanish Road */
     l2: { form: 'map', by: 's', pages: [
-      [{ k: 'view', box: [-6, 36, 62, 54], pbox: [0, 38, 52, 52] }, { k: 'seat', id: 'ge', at: P.genoa, n: 'GENOA', d: '15th to early 17th century', side: 'l', cls: 'hub', until: 2 },
+      [{ k: 'clk', t: '13  ' }, { k: 'view', box: [-6, 36, 62, 54], pbox: [0, 38, 52, 52] }, { k: 'seat', id: 'ge', at: P.genoa, n: 'GENOA', d: '15th to early 17th century', side: 'l', cls: 'hub', until: 2 },
        { k: 'view', sub: 1, box: [-6, 34, 90, 56], pbox: [0, 36, 82, 54] },
        { k: 'seat', sub: 1, id: 'cf', at: P.caffa, n: 'CRIMEA', d: 'the western end of the overland route', side: 'b', cls: 'sm', delay: 700, until: 2 }, { k: 'leg', sub: 1, id: 'bs', a: P.genoa, b: P.caffa, via: [[12.6, 37.9], [19.5, 36.4], [26, 37.6], [26.4, 40.2], [29.1, 41.2], [31.5, 43.4]], g: 'carrack', cls: 'mf', ms: 2000, delay: 300, until: 2 },
+       /* EN-5c-pick6 (Elias, 17 Dec: “at the moment of the mongol empire, the relevant powers should be shown … generalized names instead of granular detail”):
+          the four khanates of c. 1300 as one empire, the Mamluks, and names for Byzantium, the Latin West and the Italian city-states; today's borders, approximate */
+       { k: 'bloc', sub: 1, id: 'mo', iso: ['156', '496', '398', '860', '795', '417', '762', '004', '364', '368', '031', '051', '268', '643', '804'], cls: 'b', step: 60, n: 'THE MONGOL EMPIRE', d: 'four khanates, c. 1300', lab: [62, 47.5], delay: 400, until: 1, ph: { lab: [58, 49.5] } },
+       { k: 'bloc', sub: 1, id: 'ml', iso: ['818', '760', '422', '376', '275', '400'], cls: 'a', step: 60, n: 'THE MAMLUKS', lab: [31, 35.2], delay: 900, until: 1 },
+       { k: 'lab', sub: 1, id: 'bz', at: [27.5, 39.2], n: 'BYZANTIUM', cls: 'sm', delay: 1100, until: 1 },
+       { k: 'lab', sub: 1, id: 'lw', at: [2.5, 47.2], n: 'THE LATIN WEST', cls: 'sm', delay: 1200, until: 1 },
+       { k: 'lab', sub: 1, id: 'it', at: [12.4, 41.6], n: 'THE ITALIAN CITY-STATES', cls: 'sm', delay: 1300, until: 1 },
        { k: 'leg', sub: 1, id: 'ch', a: P.caffa, b: [84, 42.5], bow: -.08, g: 'box', n: 'the overland route to China, kept open by the Mongol empire', lt: .5, ly: -12, cls: 'mf', ms: 1800, delay: 2300, until: 2 }],
-      [],
-      [{ k: 'lab', id: 'war', at: [10, 49.5], n: 'the protection-producing industry', d: 'war, after Frederic Lane', cls: 'sm', until: 2 }],
+      [{ k: 'clk', t: '13  ' }],
+      [{ k: 'clk', t: '14  ' }, { k: 'lab', id: 'war', at: [10, 49.5], n: 'the protection-producing industry', d: 'war, after Frederic Lane', cls: 'sm', until: 2 }],
       /* pick3b, looked at: the battles carry their year only (their names are in the caption), so the north of Italy stays legible; the marks of what the money bought stand beside the places, not on them */
-      [{ k: 'view', box: [-4.5, 40.4, 19.6, 46.9], pbox: [6.6, 40.0, 18.6, 48.4] }, { k: 'seat', id: 'ge2', at: P.genoa, n: 'GENOA', side: 'l', cls: 'hub', dz: .6, far: 'r', ph: { side: 't' } },   /* Genoa from here on by its name alone */
+      [{ k: 'clk', t: '1378' }, { k: 'view', box: [-4.5, 40.4, 19.6, 46.9], pbox: [6.6, 40.0, 18.6, 48.4] }, { k: 'seat', id: 'ge2', at: P.genoa, n: 'GENOA', side: 'l', cls: 'hub', dz: .6, far: 'r', ph: { side: 't' } },   /* Genoa from here on by its name alone */
        { k: 'seat', id: 'mi', at: P.milan, n: 'MILAN', side: 'l', delay: 100, until: 6 }, { k: 'seat', id: 've', at: P.venice, n: 'VENICE', side: 'r', delay: 250, until: 6 },
        { k: 'seat', id: 'fl', at: P.florence, n: 'FLORENCE', side: 'l', dy: 4, delay: 400, until: 6 }, { k: 'seat', id: 'ro', at: P.rome, n: 'THE PAPACY', side: 'l', delay: 550, until: 6 },
        { k: 'seat', id: 'na', at: P.naples, n: 'NAPLES', side: 'r', delay: 700, until: 6 },
        { k: 'seat', id: 'w1', at: [12.28, 45.22], war: 1, n: '1378–81', side: 'b', cls: 'sm yr', delay: 1100, until: 6 }, { k: 'seat', id: 'w2', at: [11.87, 44.33], war: 1, n: '1424', side: 'r', cls: 'sm yr', delay: 1350, until: 6 },
        { k: 'seat', id: 'w3', at: [10.04, 45.48], war: 1, n: '1427', side: 't', cls: 'sm yr', delay: 1600, until: 6 }, { k: 'seat', id: 'w4', at: [12.05, 43.54], war: 1, n: '1440', side: 'r', cls: 'sm yr', delay: 1850, until: 6 },
        { k: 'seat', id: 'w5', at: [9.64, 45.5], war: 1, n: '1448', side: 'b', cls: 'sm yr', delay: 2100, until: 6 }],
-      [{ k: 'lab', id: 'cd', at: [13.7, 42.5], la: 'start', n: 'the condottieri', d: 'hired companies, paid with borrowed money', cls: 'sm', until: 6, card: CARD.cd, ph: { at: [15.4, 42.9], la: 'middle', d: '' } }],
-      [{ k: 'rise', id: 'ar', at: P.milan, q: 1, ox: -178, oy: -26, n: 'ARMOUR', d: 'the workshops of Milan', until: 6, ph: { ox: -30, oy: -50 } }, { k: 'rise', id: 'gl', at: P.venice, q: 1, ox: 52, oy: 44, n: 'GALLEYS', d: 'the Arsenal of Venice', delay: 500, until: 6, card: CARD.ar, ph: { ox: 34, oy: -42 } }],
-      [{ k: 'rise', id: 'tw', at: P.florence, q: 1, ox: -104, oy: 62, n: 'HORSES, BREAD, CLOTH', d: 'wherever the companies camped', until: 6, ph: { ox: -86, oy: 44 } }],
-      [{ k: 'view', box: [-108, 6, 24, 52], pbox: [-100, 4, 20, 50] }, { k: 'seat', id: 'sp', at: P.seville, n: 'SPAIN', d: 'the military muscle', side: 'b', dy: 4 }, { k: 'leg', id: 'cq', a: P.seville, b: P.mexico, bow: .18, g: 'carrack', n: 'global conquest', ly: -10, cls: 'gd', ms: 1700, delay: 300, until: 8 },
+      [{ k: 'clk', t: '1424' }, { k: 'lab', id: 'cd', at: [13.7, 42.5], la: 'start', n: 'the condottieri', d: 'hired companies, paid with borrowed money', cls: 'sm', until: 6, card: CARD.cd, ph: { at: [15.4, 42.9], la: 'middle', d: '' } }],
+      [{ k: 'clk', t: '1440' }, { k: 'rise', id: 'ar', at: P.milan, q: 1, ox: -178, oy: -26, n: 'ARMOUR', d: 'the workshops of Milan', until: 6, ph: { ox: -30, oy: -50 } }, { k: 'rise', id: 'gl', at: P.venice, q: 1, ox: 52, oy: 44, n: 'GALLEYS', d: 'the Arsenal of Venice', delay: 500, until: 6, card: CARD.ar, ph: { ox: 34, oy: -42 } }],
+      [{ k: 'clk', t: '1454' }, { k: 'rise', id: 'tw', at: P.florence, q: 1, ox: -104, oy: 62, n: 'HORSES, BREAD, CLOTH', d: 'wherever the companies camped', until: 6, ph: { ox: -86, oy: 44 } }],
+      [{ k: 'clk', t: '15  ' }, { k: 'view', box: [-108, 6, 24, 52], pbox: [-100, 4, 20, 50] }, { k: 'seat', id: 'sp', at: P.seville, n: 'SPAIN', d: 'the military muscle', side: 'b', dy: 4 }, { k: 'leg', id: 'cq', a: P.seville, b: P.mexico, bow: .18, g: 'carrack', n: 'global conquest', ly: -10, cls: 'gd', ms: 1700, delay: 300, until: 8 },
        { k: 'leg', id: 'fi', a: P.genoa, b: P.seville, bow: -.3, g: 'coin', n: 'the financial management', lt: .5, ly: -12, cls: 'ln', ms: 800, until: 8 }],
-      [{ k: 'view', box: [-75, -24, 22, 52], pbox: [-72, -24, 20, 54] }, { k: 'leg', id: 'ag', a: P.potosi, b: P.seville, via: [[-70, -10], [-45, 5], [-25, 25]], g: 'carrack', n: 'American silver', lt: .55, ly: -10, cls: 'gd', ms: 2000 },
+      [{ k: 'clk', t: '155 ' }, { k: 'view', box: [-75, -24, 22, 52], pbox: [-72, -24, 20, 54] }, { k: 'leg', id: 'ag', a: P.potosi, b: P.seville, via: [[-70, -10], [-45, 5], [-25, 25]], g: 'carrack', n: 'American silver', lt: .55, ly: -10, cls: 'gd', ms: 2000 },
        { k: 'lab', id: 'as', at: [-24, 50], n: 'asientos', d: 'loans to Philip II, from the 1550s', cls: 'sm', delay: 1200, until: 8, card: CARD.as }],
-      [{ k: 'view', box: [-12, 34, 20, 54], pbox: [-10, 34, 18, 55] }, { k: 'leg', id: 'sv', a: P.seville, b: P.genoa, via: [[-2, 36.6], [4, 39.5]], g: 'coin', n: 'silver', lt: .5, ly: 18, cls: 'gd', ms: 1300 },
+      [{ k: 'clk', t: '1567' }, { k: 'view', box: [-12, 34, 20, 54], pbox: [-10, 34, 18, 55] }, { k: 'leg', id: 'sv', a: P.seville, b: P.genoa, via: [[-2, 36.6], [4, 39.5]], g: 'coin', n: 'silver', lt: .5, ly: 18, cls: 'gd', ms: 1300 },
        { k: 'leg', id: 'sr', a: P.genoa, b: P.brussels, via: [[9.19, 45.46], [7.5, 46.4], [6.02, 47.24], [5.9, 49.2]], g: 'flag', n: 'the Spanish Road', lt: .55, lx: 10, la: 'start', ly: 0, cls: 'mf', ms: 2200, delay: 1300 },
        { k: 'seat', id: 'fla', at: P.brussels, n: 'THE ARMY OF FLANDERS', d: 'paid through Genoa', side: 'l', delay: 3300 }]],
-      cap: [[3, '', 'The wars of Italy', 'Battles, by year: Chioggia 1378–81, Zagonara 1424, Maclodio 1427, Anghiari 1440, Caravaggio 1448; the Peace of Lodi, 9 April 1454. Arrighi, <i>The Long Twentieth Century</i> (2010 ed.), pp. 38–40.', 4],
+      cap: [[0, '', 'The powers, c. 1300', 'The four khanates of the Mongol empire (Golden Horde, Chagatai, Ilkhanate, Yuan) drawn as one, on today’s borders, approximate: Simeon Netchev, “Map of the Four Khanates of the Mongol Empire, c. 1300”, World History Encyclopedia, 15 July 2025. The empire kept the Central Asian route to China open and safe; Genoa held its Black Sea end: Arrighi, <i>The Long Twentieth Century</i> (2010 ed.), pp. 116–17.', 1],
+        [3, '', 'The wars of Italy', 'Battles, by year: Chioggia 1378–81, Zagonara 1424, Maclodio 1427, Anghiari 1440, Caravaggio 1448; the Peace of Lodi, 9 April 1454. Arrighi, <i>The Long Twentieth Century</i> (2010 ed.), pp. 38–40.', 4],
         [5, '', 'What the money bought', 'Soldiers’ pay spent in the towns, a small-scale “military Keynesianism”: Arrighi (2010 ed.), p. 39, after William McNeill (1984).', 6],
         [8, '', 'Genoa and Spain', 'Asientos and the Army of Flanders: Álvarez-Nogal and Chamley, <i>European Review of Economic History</i> 25:4 (2021); Geoffrey Parker, <i>The Army of Flanders and the Spanish Road, 1567–1659</i> (1972).']] },
     l2x: { form: 'map', by: 's', pages: [   /* pick3b, looked at: Europe close, out to the Atlantic for the United States, back, then Europe kept for the last words */
@@ -91,11 +102,13 @@
       [{ k: 'view', box: [-14, 38, 62, 64], pbox: [-8, 40, 50, 62] }, { k: 'rise', id: 'de', at: P.unterluss, ox: 26, oy: -58, sp: 52, ph: { ox: -66, oy: 76, until: 3 }, n: 'GERMANY · RHEINMETALL', d: 'artillery shells a year', v0: .07, v1: 1.1, a0: '70,000', a1: '1.1m', y0: '2022', y1: '2027, plan' },
        { k: 'seat', id: 'ul', at: P.unterluss, n: 'Unterlüß', d: 'opened Aug. 2025', side: 'r', dy: 6, cls: 'sm', ph: { until: 3 } }],
       [{ k: 'rise', id: 'nl', at: P.hague, ox: -112, oy: -24, ph: { ox: -40, oy: 84 }, n: 'NETHERLANDS', d: 'defence, share of GDP', v0: 1.4, v1: 2.59, a0: '1.4%', a1: '2.6%', y0: '2021', y1: '2025' }],
+      [{ k: 'seat', id: 'born', at: [5.82, 51.0], n: 'Born · VDL', d: 'Ukrainian drones, licence 16 Apr. 2026', side: 'r', dy: 6, cls: 'sm' }],   /* pick6 (Elias, 16–17 Dec: the Netherlands makes drones now) */
       []],
       cap: [[1, '', 'Russia', 'Estonian Foreign Intelligence Service, annual report 2026, 11 February 2026: about 7 million in 2025, a more than seventeenfold rise since 2021 (2021 here: 7 ÷ 17).'],
         [2, '', 'United States', 'US Department of War Inspector General, DOWIG-2026-095, July 2026: 14,000 rounds a month before the invasion, 36,000 as of March 2026; goal 100,000 by October 2025.'],
         [3, '', 'Germany', 'Rheinmetall: about 70,000 shells in 2022, 1.1 million planned for 2027 (company graphic, Handelsblatt, via Kyiv Post); plant at Unterlüß opened 27 August 2025 (Rheinmetall).'],
-        [4, '', 'Netherlands', 'NATO: 2.59 per cent of GDP in 2025 (via NL Times, 26 March 2026); 2021: 1.38 per cent, NATO Defence Planning Capability Review 2021/2022. No large-scale national ammunition factory: Tweede Kamer, 36 800 X, nr. 46 (2026).']] },
+        [4, '', 'Netherlands', 'NATO: 2.59 per cent of GDP in 2025 (via NL Times, 26 March 2026); 2021: 1.38 per cent, NATO Defence Planning Capability Review 2021/2022. No large-scale national ammunition factory: Tweede Kamer, 36 800 X, nr. 46 (2026).'],
+        [5, '', 'Born', 'VDL’s licence with Ukraine’s GreentechHarvest for two drone types in Born, signed 16 April 2026: Aanhangsel Handelingen II 2025–2026, nr. 1944 (answers received 19 May 2026). €248 million for drones produced in the Netherlands and Ukraine: Defensie, 22 April 2026; Reuters, 15 April 2026.']] },
     l3: { form: 'map', pages: [
       [{ k: 'view', box: [-10, 44, 16, 58], pbox: [-6, 46, 10, 56] }, { k: 'seat', id: 'am', at: P.amsterdam, n: 'AMSTERDAM', d: 'late 16th to most of the 18th c.', side: 'r', cls: 'hub' }, { k: 'seat', id: 'lo', at: P.london, n: 'ENGLAND', side: 'l', cls: 'sm' }],
       [{ k: 'lab', id: 'wo', at: [-3.2, 53.2], n: 'WILLIAM OF ORANGE · 1689', d: 'the Dutch prince on the English throne', cls: 'sm', la: 'end' },
@@ -144,8 +157,9 @@
         .concat(TETH.map(function (q, i) { return { k: 'leg', id: 't' + i, a: q, b: P.washington, bow: q[0] > 0 ? -.1 : .12, cls: 'mf', ms: 1400, delay: 120 * i, cue: 'cw44' }; }))
         .concat(TETH.map(function (q, i) { return { k: 'seat', id: 's' + i, at: q, n: TETHN[i], side: i ? 'b' : 't', cls: 'sm', delay: 120 * i, cue: 'cw44' }; }))
         .concat([ev('bw', P.bw, '1944 · BRETTON WOODS', 'Britain’s tethers, re-tied to Washington', 'cw44', 'r')]),
-      [{ k: 'bloc', id: 'out', iso: WP55.concat(['156']), cls: 'b', step: 30 }, { k: 'lab', id: 'o', at: [92, 58], n: 'OUTSIDE IT', d: 'for almost half a century', cls: '' }],
-      [ev('peg', [-77, 30], '$35 = ONE OUNCE OF GOLD', 'par values in gold or dollars: IMF Articles of Agreement, 22 July 1944', 'ev5peg', 'r')]] },
+      [{ k: 'view', box: [-25, -8, 175, 74], pbox: [20, 0, 150, 72] }, { k: 'bloc', id: 'out', iso: WP55.concat(SOC), cls: 'b', step: 30 }, { k: 'bloc', id: 'yu', iso: YU, cls: 's', step: 30, delay: 700 }, { k: 'lab', id: 'o', at: [84, 46], n: 'OUTSIDE IT', d: 'the socialist states, for almost half a century', cls: '' }],
+      [ev('peg', [-77, 30], '$35 = ONE OUNCE OF GOLD', 'par values in gold or dollars: IMF Articles of Agreement, 22 July 1944', 'ev5peg', 'r')]],
+      cap: [[2, '', 'The socialist states', 'On today’s borders: the Warsaw Pact of 1955 (East Germany not drawn); China, North Korea, North Vietnam (Daunton, p. 342); Cuba from 1959 (p. 400); Mongolia (link not stored). Hatched: Yugoslavia, outside the Pact; in GATT from 1966 (p. 392).', 2]] },
     l8: { form: 'map', pages: [
       [{ k: 'view', box: [-128, 4, 150, 74], pbox: W1p }, { k: 'bloc', id: 'su', iso: WP55, cls: 'x' }, { k: 'lab', id: 'su', at: [80, 63], n: 'THE SOVIET UNION', d: 'at Bretton Woods in 1944; never ratified', cls: '' }, { k: 'seat', id: 'wa', at: P.washington, n: 'WASHINGTON', d: 'one bloc’s constitution', side: 'l', cls: 'hub' }]] },
     y1949: { form: 'map', pages: [
@@ -217,9 +231,23 @@
     l12: { form: 'mini', title: 'After 1997: reserves as self-insurance', pages: [
       [{ k: 'view', box: [92, -12, 290, 46] }, { k: 'seat', id: 'kr', at: P.seoul, n: 'Seoul', side: 'r', cls: 'sm' }, { k: 'seat', id: 'th', at: P.bangkok, n: 'Bangkok', side: 'l', cls: 'sm' }, { k: 'seat', id: 'id', at: P.jakarta, n: 'Jakarta', side: 'b', cls: 'sm' },
        { k: 'seat', id: 'us', at: [P.washington[0] + 360, P.washington[1]], n: 'DOLLAR RESERVES', side: 'b', cls: 'hub' }, { k: 'leg', id: 'r', a: P.bangkok, b: [P.washington[0] + 360, P.washington[1]], bow: -.14, g: 'coin', cls: 'ln', ms: 1800, delay: 300 }]] },
-    l13: { form: 'map', pages: [
-      [{ k: 'view', box: [-14, 34, 34, 62], pbox: [-10, 36, 26, 60] }, { k: 'bloc', id: 'eu', iso: EURO99, cls: 'a', step: 70, n: 'THE EURO', d: '1 January 1999 · its eleven', lab: [-4.5, 43.8] }],
-      [ev('maas', P.maastricht, 'MAASTRICHT · 7 FEBRUARY 1992', 'the Treaty on European Union, signed', 'ev5maas', 'r')]] },
+    /* EN-5c-pick6 · the euro's prelude: reunification and the Treuhand (by sentence), then the euro, Hartz and where the surplus went */
+    l13a: { form: 'map', by: 's', pages: [
+      [{ k: 'clk', t: '1990' }, { k: 'view', box: [-2, 44.5, 24, 56.5], pbox: [4, 46, 18, 56] }, { k: 'bloc', id: 'de', iso: ['276'], cls: 'b', n: 'GERMANY', d: 'reunified, 3 October 1990', lab: [10.2, 54.6] }],
+      [{ k: 'clk', t: '1990' }, { k: 'lab', id: 'th', at: [12.6, 51.2], n: 'THE TREUHAND', d: 'East German firms sold, 1990–94', cls: 'sm' }],
+      [{ k: 'clk', t: '1994' }, { k: 'lab', id: 'dm', at: [12.6, 49.2], n: 'ABOUT DM 270 BN', d: 'its debts at closing, socialised', cls: 'sm' }],
+      [{ k: 'clk', t: '1994' }]],
+      cap: [[2, '', 'The Treuhand', 'Around 270 billion Deutschmarks: his figure (A Civilisation Worth Defending, 27 June 2026); bpb, after Marcus Böick, <i>Die Treuhand</i> (2018): a deficit of 270 bn DM; the Treuhand’s final accounts for 1994: 256.4 bn DM (Bundestag, Drucksache 13/1834). It closed on 30–31 December 1994.']] },
+    l13: { form: 'map', by: 's', pages: [
+      [{ k: 'clk', t: '1999' }, { k: 'view', box: [-14, 34, 34, 62], pbox: [-10, 36, 26, 60] }, { k: 'bloc', id: 'eu', iso: EURO99, cls: 'a', step: 70, n: 'THE EURO', d: '1 January 1999 · its eleven', lab: [-4.5, 43.8] }],
+      [{ k: 'clk', t: '1992' }, ev('maas', P.maastricht, 'MAASTRICHT · 7 FEBRUARY 1992', 'the Treaty on European Union, signed', 'ev5maas', 'r')],
+      [{ k: 'clk', t: '1999' }],
+      [{ k: 'clk', t: '2003' }, { k: 'lab', id: 'hz', at: [16.5, 53.4], n: 'HARTZ · 2003–05', d: 'wages held down, exports up', cls: 'sm', la: 'start' }],
+      [{ k: 'clk', t: '20  ' }, { k: 'view', box: [-80, 26, 34, 62], pbox: [-30, 30, 30, 60] }, { k: 'seat', id: 'fr', at: [8.68, 50.11], n: 'GERMAN SURPLUS', side: 't', cls: 'hub' },
+       { k: 'leg', id: 'es', a: [8.68, 50.11], b: [-3.7, 40.42], bow: .18, g: 'coin', cls: 'gd', ms: 1100 }, { k: 'leg', id: 'gr', a: [8.68, 50.11], b: [23.73, 37.98], bow: -.16, g: 'coin', cls: 'gd', ms: 1100, delay: 250 }, { k: 'leg', id: 'ie', a: [8.68, 50.11], b: [-6.26, 53.35], bow: -.2, g: 'coin', cls: 'gd', ms: 900, delay: 500 },
+       { k: 'seat', id: 'per', at: [-3.7, 40.42], n: 'SPAIN, GREECE, IRELAND', d: 'cheap credit', side: 'b', cls: 'sm', delay: 900 },
+       { k: 'leg', id: 'mbs', a: [8.68, 50.11], b: P.newyork, bow: .14, g: 'coin', n: 'mortgage-backed securities', lt: .5, ly: -12, cls: 'ln', ms: 1700, delay: 700 }, { k: 'seat', id: 'ny', at: P.newyork, n: 'NEW YORK', side: 'l', cls: 'sm', delay: 1800 }]],
+      cap: [[3, '', 'Hartz', 'The Hartz laws, 2003–05; Hartz IV in force from 1 January 2005 (link not stored).', 3], [4, '', 'Where the surplus went', 'From his essay A Civilisation Worth Defending (27 June 2026); the flows are drawn as an illustration, not measured.']] },
     billion: { form: 'map', pages: [
       [{ k: 'view', box: [-20, -12, 150, 66], pbox: [20, -10, 140, 60] }, { k: 'bloc', id: 'cn', iso: ['156'], cls: 'a', cue: 'count' }, { k: 'seat', id: 'cn', at: P.shanghai, n: 'CHINA', d: 'the WTO, 2001', side: 'r', cls: 'hub', cue: 'count' },
        { k: 'bloc', id: 'in', iso: ['356'], cls: 'a', cue: 'count', delay: 500 }, { k: 'seat', id: 'in', at: P.delhi, n: 'INDIA', d: 'opens, 1991', side: 'l', cue: 'count', delay: 500 },
@@ -261,11 +289,11 @@
   /* the camera's flags (C:…) are taken by the stage before the beat reaches v2/en4.js: the box's own list of what fired is read too */
   function fired() { try { var w = X.narrator && X.narrator.where && X.narrator.where(); return (w && w.fired) || []; } catch (e) { return []; } }
   function itemsOf(sp, pg, F, pre) {
-    var out = [], view = null, has = function (f) { return !f || (F || []).indexOf(f) >= 0; };
+    var out = [], view = null, clk = null, has = function (f) { return !f || (F || []).indexOf(f) >= 0; };
     (sp.pages || []).forEach(function (L, i) { if (i > pg) return; (L || []).forEach(function (it) {
       if (it.ph && PH()) it = Object.assign({}, it, it.ph);   /* pick3b: ph, what an item changes on a phone (offsets, place, until) */
-      if (!(i < pg || has(it.cue))) return; if (i === pg && it.sub && SUB < it.sub) return; if (it.until != null && pg > it.until) return; if (it.k === 'view') view = PH() && it.pbox ? it.pbox : it.box; else out.push(Object.assign({}, it, { id: pre + ':' + it.k + ':' + it.id })); }); });
-    return { items: out, view: view, on: !!(sp.pages && sp.pages[pg]) };
+      if (!(i < pg || has(it.cue))) return; if (i === pg && it.sub && SUB < it.sub) return; if (it.until != null && pg > it.until) return; if (it.k === 'view') view = PH() && it.pbox ? it.pbox : it.box; else if (it.k === 'clk') clk = it.t; else out.push(Object.assign({}, it, { id: pre + ':' + it.k + ':' + it.id })); }); });
+    return { items: out, view: view, clk: clk, on: !!(sp.pages && sp.pages[pg]) };
   }
   /* the part of the stage a map may use: right of the left column and of the panels standing in it, left of an archive piece, above the box */
   function vis(e) { if (!e || !e.getClientRects().length) return null; var cs = getComputedStyle(e); if (cs.visibility === 'hidden' || +cs.opacity < .05 || cs.display === 'none') return null; var r = e.getBoundingClientRect(); return r.width > 4 && r.height > 4 ? r : null; }
@@ -331,7 +359,7 @@
   function maps(b, F, era, ctx, viaPage) {
     if (!b || !ctx || !ctx.stage) return; stageEl = ctx.stage; LAST = [b, era, ctx]; hook(); var sp = S[b.id];
     try { ledger(b, sp ? page(b) : 0, ctx.stage); } catch (e) { /* the map goes on */ }
-    if (!sp) { off(); on = ''; return; }
+    if (!sp) { off(); on = ''; X.en5Clk = null; return; }
     var pg = page(b), F2 = (F || []).concat(fired()), r = itemsOf(sp, pg, F2, b.id);
     if (!r.on) { off(); on = b.id + '#' + pg; return; }
     var gate = sp.gate && X.root.dataset.film === 'c' ? ctx.stage.querySelector('.en5-strip .gate') : null, host = gate || ctx.stage;
@@ -344,6 +372,9 @@
     M.caption(capOf(sp, pg, F2));   /* pick3b: the caption first, so the camera fits the map below it (Elias, 16 Dec: captions kept legible) */
     if (r.view && (fresh || String(r.view) !== String(M.box))) M.view(r.view, fresh && !was ? 0 : 1300);
     M.set(r.items, { instant: false });
+    X.en5Clk = r.clk != null ? { id: b.id, t: r.clk } : null;
+    if (r.clk != null && X.orrEnLive && X.orrEnLive.clockTo && maps.clk !== b.id + r.clk) { maps.clk = b.id + r.clk; X.orrEnLive.clockTo(r.clk); }   /* EN-5c-pick6 (Elias, 17 Dec: the 1300s' time did not move with the map): a page may set the clock ({ k: 'clk', t }) */
+    else if (r.clk == null) maps.clk = '';
     if (sp.form === 'map') { [450, 1500].forEach(function (ms) { setTimeout(function () { if (on === b.id + '#' + pg && M.box) M.refit(700); }, ms); }); }   /* a panel or an archive piece that arrives with the words: the camera makes room for it */
   }
   function placeMini() { if (!MINI || !stageEl) return; var h = MINI.host, sr = stageEl.getBoundingClientRect(), nb = document.getElementById('isx-nrb'), nr = nb && !nb.hidden && nb.getClientRects().length ? nb.getBoundingClientRect() : null;

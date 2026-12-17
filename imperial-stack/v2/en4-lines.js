@@ -100,7 +100,8 @@
       'Russia made about seven million artillery shells, mortar rounds and rockets in 2025, more than seventeen times its output of 2021.',
       'The US Army’s plants made 14,000 shells of 155 mm a month before the invasion, and 36,000 by March 2026, against a goal of 100,000.',
       'In Germany, Rheinmetall made about 70,000 artillery shells in 2022 and plans 1.1 million for 2027. Its new plant at Unterlüß opened in August 2025.',
-      'The Netherlands raised its defence spending from 1.4 to 2.6 per cent of GDP between 2021 and 2025, but has no large shell factory of its own: much of that money buys output made elsewhere.',
+      'The Netherlands raised its defence spending from 1.4 to 2.6 per cent of GDP between 2021 and 2025, and still has no large shell factory of its own.',
+      'But it has begun to build drones. On 16 April 2026 VDL signed a licence to make two Ukrainian drone types at the former Nedcar car plant in Born; that week The Hague set aside €248 million for drones made in the Netherlands and in Ukraine.',
       'War as an industry is no relic of Renaissance Italy. Back now to the city that took Genoa’s place.']],
     ['l3', 'Amsterdam', 'l2x', 'type', '1689', [
       'The chokepoint that undid them was a law.',
@@ -146,17 +147,49 @@
       'Within two days Washington bridged the gap: $1 billion paid in advance for Mexican oil, and a $1.85 billion loan from the central banks of the Bank for International Settlements, about half of it American. About $30 billion had already fled Mexico since 1978.',
       'On 1 September the president, José López Portillo, nationalised the banks and imposed exchange controls. On 1 December his successor, Miguel de la Madrid, took office and dropped the controls; the IMF released its loan only once the banks had put in new money.']],
     ['l12', '1997', 'again', 'term', null, ['The same playbook ran during the Asian financial crisis of 1997, after which many countries, wary of ever needing the IMF again, started to run surpluses and pile up dollar reserves as self-insurance, and thus reinforced the same system.']],
-    ['l13', 'The euro', 'l12', 'term', null, [
+    /* EN-5c-pick6 (Elias, 17 Dec: “a little bit more of a prelude to what would eventually cause the huge imbalances within the Eurozone. I described that in my essay”):
+       reunification, the Treuhand, the burden on workers, Maastricht, the euro, Hartz and the surplus abroad, in his order and from his sentences (A Civilisation Worth Defending, 27 June 2026) */
+    ['l13a', 'Reunification', 'l12', 'term', '1990', [
+      'To understand the crisis of European liberalism, we must return to the fall of the wall and German reunification: for it was there that Europe’s ordering power forged the imbalance that would eventually consume it.',
+      'Between 1990 and 1994, formerly state-owned East German enterprises were sold off at extraordinary speed.',
+      'The so-called “Treuhandanstalt” closed in 1994 having accumulated debts of around 270 billion Deutschmarks, which were socialised onto the German public.',
+      'The cost of reunification was enormous, and rather than raise taxes on capital or wealth to cover it, the burden was shifted onto workers and welfare recipients.']],
+    ['l13', 'The euro', 'l13a', 'term', '1992', [
       'In fact, as I argued in A Civilisation Worth Defending, the euro was the crystallisation of the same imperial logic of open capital flows, only within the EU.',
-      'When Maastricht enshrined that asymmetry in 1992 — removing the last monetary safety valves without building the fiscal architecture to replace them — it didn’t complete the European project. It perverted it.'], [['When Maastricht enshrined', 'ev5maas', 'C:iso:DEU+FRA']]],
-    ['l14', 'Each fix the next crisis', 'recycle', 'now', null, ['So: the state under Bretton Woods, the banks in the petrodollar years, the household through its mortgage, and then the state again through its deficit. Each was the answer to the crisis before it.']],
-    ['l15', '2014', 'l14', 'now', null, ['2014 is also the year in which the world’s central banks stopped adding to their American debt. That is where the present cycle begins.']],
+      'When Maastricht enshrined that asymmetry in 1992 — removing the last monetary safety valves without building the fiscal architecture to replace them — it didn’t complete the European project. It perverted it.',
+      'The euro arrived in 1999 and removed the last adjustment mechanism: before it, a country running a large trade deficit with Germany could at least devalue its currency. The euro made that impossible.',
+      'High unemployment numbers set the stage for the infamous Hartz reforms under Schröder, from 2003 to 2005. Real wages fell, corporate profits rose, and the resulting surplus that German workers could no longer spend at home went abroad as exports.',
+      'Surplus German capital needed outlets. It flooded into mortgage-backed securities in the United States, and was pressed onto the periphery — Spain, Greece, Ireland — as cheap credit.'], [['When Maastricht enshrined', 'ev5maas', 'C:iso:DEU+FRA']]],
+    /* EN-5c-pick6 (Elias, 17 Dec: “you also completely lose the fact that since 2014 central banks were net sellers of treasuries and profit took its place”):
+       the five bands of claims (guide spine P11, R5, P12), checked against TIC (E1) and Klein and Pettis; drafts except where marked as his */
+    ['l14', 'Each fix the next crisis', 'recycle', 'now', '2008', [
+      'Each era produced different claims for the world to hold. From 1944 to 1971, dollars tied to gold. From 1974 to 1982, oil money, recycled through private banks.',
+      'After the Asian crisis of 1997, governments piled up dollars as insurance against ever needing the IMF again: about $970 billion in dollar reserve assets on the eve of the crisis, $5.2 trillion by the middle of 2008.',
+      'The federal budget was in surplus from 1998 to 2001, so new Treasuries ran short. Buyers took the bonds of the mortgage agencies, and about $2.5 trillion of private mortgage-backed securities between 2001 and mid-2007: American households issued the claims, by borrowing against their homes.',
+      'From 2008 the government’s own debt took over, and central banks bought it.',
+      'So: the state under Bretton Woods, the banks in the petrodollar years, the household through its mortgage, and then the state again through its deficit. Each was the answer to the crisis before it.']],
+    ['l15', '2014', 'l14', 'now', '2014', [
+      '2014 is also the year in which the world’s central banks stopped adding to their American debt.',
+      'In the US Treasury’s own count, foreign official holders were net sellers of Treasury notes, bonds and bills in every year from 2014 to 2022, about $1.7 trillion in all. They bought a little back from 2023 to 2025, and were selling again in 2026.',
+      'Profit took their place. Private foreigners kept buying American claims, more and more of them shares: a net $686 billion of US shares in 2025 alone.',
+      'At home, the federal deficit became the largest source of US profits: 6.3 per cent of GDP a year since 2014, against 4.5 per cent from firms’ net investment.',
+      'That is where the present cycle begins.']],
+    /* EN-5c-pick6 (Elias, 17 Dec: “You also randomly introduce multiplexity without any reason to”): his structure (Acharya, then Farrell and Newman, then
+       Klein and Pettis, “Each describes a shared mechanism, but no one was able to connect the dots. I have”), at 2016; the cinema sentence moves here from l17.
+       His words: sentence 4, the second half of 5 and 6 (log 6 Oct), 7 (MIN). Acharya's date: 2017 (the article that answers Brexit and Trump); his own book is 2014. */
+    ['lmx', 'Multiplex imperialism', 'west', 'now', '2017', [
+      'In 2017, in answer to the rise of populism, Brexit and Donald Trump, the political scientist Amitav Acharya called the order that was coming a “multiplex” world.',
+      'In 2019 Henry Farrell and Abraham Newman named weaponised interdependence: the networks of the world economy turned into chokepoints by the states at their hubs.',
+      'In 2020 Matthew Klein and Michael Pettis published Trade Wars Are Class Wars: the imbalances between countries as the outcome of inequality within them.',
+      'Each describes a shared mechanism, but no one was able to connect the dots. I have; I call this multiplex imperialism.',
+      'Multiplex refers to a cinema in which several films play at once on different screens. International society is now organised around those frontlines.',
+      'The imperialism part is my addition to Acharya’s interesting but flawed concept. It shows that economics and class struggle have been the driving force of this development.',
+      'Alliances form on some terrains while the same states fight on others.']],
     ['l16', 'Pax Silica, the new sterling area', 'crisis', 'now', null, [
       'Pax Americana has ended. The American ruling class has admitted as much by naming the new age Pax Silica.',
       'It is the WTO’s aim, made coercive and informal.']],
     ['l17', 'More Concert of Europe than Cold War', 'l16', 'now', null, [
-      'Multiplex refers to a cinema in which several films play at once on different screens.',
-      'The better comparison is the Concert of Europe.',
+      'The better comparison is not the Cold War but the Concert of Europe.',
       'Picture the Concert of Europe, hyperglobalised and hypertechnological: an order that has taken something from each of its two predecessors and is neither.']],
     ['l18', 'Every order', 'l17', 'now', null, ['Each settlement resolved the crisis before it and seeded the one after. Every peace carried the seeds of the next conflict; every order the logic of its own undoing.']]
   ];
@@ -188,9 +221,12 @@
   tAfter('rivals', ['war', '1914', 'The war']); tAfter('two', ['l10', '1971', 'The gold link severed']);
   D.time.unshift(['l1', '1300s', 'Three times before']);
   tAfter('l10', ['l11b', '1982', 'Mexico']); for (var tk = 0; tk < D.time.length; tk++) if (D.time[tk][0] === 'west') { D.time.splice(tk, 0, ['e-14', '2014', 'A weapon']); break; }   /* pick4 (drafts) */
-  tAfter('l1', ['l2x', '2026', 'Then and now']); tAfter('l2x', ['l3', '1689', 'Amsterdam']);   /* pick3b: the excursion to 2026 has its own mark, so the box no longer says 1300s over Ukraine (drafts) */
+  tAfter('l1', ['l2x', '2026', 'Then and now']);   /* pick6: Genoa's pages turn the clock (en5-maps.js, k: 'clk'); no extra mark, the bar's left end is full */ tAfter('l2x', ['l3', '1689', 'Amsterdam']);   /* pick3b: the excursion to 2026 has its own mark, so the box no longer says 1300s over Ukraine (drafts) */
 
   /* EN-4 phase 5: the sources of the events' tags (drafts) */
+  D.src.push('EN-5c-pick6 · The five bands: Bretton Woods to 2008 as in the guide (P11, R5). Dollar reserve assets of about $970bn on the eve of the Asian crisis and $5.2tn by mid-2008; about $2.5tn of private-label mortgage-backed securities from the start of 2001 to mid-2007: Matthew C. Klein and Michael Pettis, Trade Wars Are Class Wars (2020), ch. “The American Exception”. Budget surpluses 1998–2001: OMB Historical Table 1.1 (FRED, FYFSD).',
+    'Foreign official net sales of US Treasury notes and bonds (transactions) plus the change in official holdings of bills, by calendar year, US Treasury TIC history table npr_history (file of 13 Oct 2026, read 17 Nov 2026): 2014 −$18bn, 2015 −$229bn, 2016 −$371bn, 2017 −$130bn, 2018 −$181bn, 2019 −$378bn, 2020 −$75bn, 2021 −$161bn, 2022 −$182bn (2014–22: −$1.72tn); 2023 +$64bn, 2024 +$30bn, 2025 +$53bn; January–August 2026 −$37bn. Private foreign net purchases of US shares, 2025: $685.6bn (same table). The deficit’s part of US profits, 2014–2025 average, 6.3% of GDP against 4.5% from net investment: BEA NIPA, as computed for the profit tab (guide P12).',
+    'The Treuhand: around 270 billion Deutschmarks is his figure (A Civilisation Worth Defending, 27 June 2026); bpb after Marcus Böick, Die Treuhand (2018): 270 bn DM; the Treuhand’s final accounts for 1994: 256.4 bn DM (Bundestag, Drucksache 13/1834). VDL’s drone licence, 16 April 2026: Aanhangsel Handelingen II 2025–2026, nr. 1944.');
   D.src.push('British capital abroad: about £3.8bn by 1914, some £1.5bn of it (40.7 per cent) in railways; Herbert Feis, Europe: The World’s Banker, 1870–1914 (1930), as given by David Fieldhouse (link not stored). George Paish’s estimate for the end of 1913 was not less than £4,000 million (1914).',
     'The pound left the gold standard on 21 September 1931. The British Empire Economic Conference, Ottawa, 21 July to 20 August 1932. Sterling devalued from $4.03 to $2.80 on 18 September 1949.',
     'Articles of Agreement of the International Monetary Fund, Bretton Woods, 22 July 1944: par values expressed in gold or in the US dollar of the gold content of 1 July 1944, that is $35 an ounce (the price set on 31 January 1934).',
