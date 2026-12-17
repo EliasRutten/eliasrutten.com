@@ -273,3 +273,4 @@ html.isx-erax::view-transition { pointer-events: none; }   /* a press during the
 #isx-root[data-era="type"] .nrb .nrb-sub { color: #6e1d12; border-radius: 2px; font: italic 600 12px/1.2 "IM Fell English", Georgia, serif; letter-spacing: 0; background: rgba(110, 29, 18, .06); }
 #isx-root[data-era="telex"] .nrb .nrb-sub { color: #9e2a22; border-radius: 3px; font: 600 11px/1.2 "Courier Prime", "Courier New", monospace; letter-spacing: .04em; text-transform: uppercase; }
 #isx-root[data-era="term"] .nrb .nrb-sub { color: #6fe895; border-radius: 0; font: 500 11px/1.2 "Departure Mono", ui-monospace, monospace; text-shadow: 0 0 6px rgba(90, 255, 150, .5); }
+@media (min-width: 641px) { #isx-root .nrb[data-shape="lens"] .nrb-sub { margin-right: 44px; max-width: min(40%, 300px); } }

@@ -39,6 +39,7 @@
      telling, or the end card for a reader who has met it) is kept here, outside any stage, and waits for whatever is missing without end;
      the working view is a first drawing only by the reader's choice (an address that names a year) or the checks' switch.
      X.orderWhy says which gate decided (p4/preview-report.js prints it; tools/entrance-check.js runs the matrix). */
+  var unveilNow = function () { document.documentElement.classList.remove('isx-ordv'); };   /* before the entry screen takes focus (a hidden page cannot hold it); the screen is drawn in the same task, so nothing shows between */
   var unveil = function () { var d = document.documentElement; if (d.classList.contains('isx-ordv')) requestAnimationFrame(function () { d.classList.remove('isx-ordv'); }); };   /* EN-5c-pick6: index.html darkens an order address from its first paint; the gate lifts it once something of the order is drawn */
   var why = function (w) { if (/^(intro|telling|the final build|end card|working view because)/.test(w)) unveil(); X.orderWhy = w; (window.__isxOrderWhy = window.__isxOrderWhy || []).push(w + ' @' + Math.round(performance.now())); };
   var arm = function (d) { if (arm.t) return; var t0 = performance.now(), tick = function () { arm.t = 0; if (!S0.due || S0.on) return; if (X.view !== 'profit') return;   /* the tab's next drawing arms it again */
@@ -214,7 +215,7 @@
       /* EN-5b (Elias, 15 Dec): the order opens on an entry screen every time it is opened: the long version, the short one, or today's order on
          one's own. It is drawn here, in the same frame as the stage's first drawing, and opaque, so no frame of the stage shows before it.
          A reader who left mid-telling in this visit goes back into it (the wait below); the checks' switch still gives the working view. */
-      if (S0.back == null && !testOff() && X.en4 && X.en4.intro) { S0.due = false; if (X.en4.introUp()) { X.en4.intro(landOpts()); return true; } if (X.en4.intro(landOpts())) { S0.chose = 'intro'; S0.intro = true; why('intro'); return true; } }
+      if (S0.back == null && !testOff() && X.en4 && X.en4.intro) { S0.due = false; unveilNow(); if (X.en4.introUp()) { X.en4.intro(landOpts()); return true; } if (X.en4.intro(landOpts())) { S0.chose = 'intro'; S0.intro = true; why('intro'); return true; } }
       S0.due = true;
       if (!X.orderWhy || !/^waiting/.test(X.orderWhy)) X.orderWhy = 'waiting';
       arm(reduce() ? 0 : 350);
@@ -229,7 +230,7 @@
       /* EN-5c-pick5 (Elias, 17 Dec: the file opened on the old telling at 1995): a first visit never plays the telling by itself. If the entry screen could not
          open at the stage's first drawing (the route still switching, the film not yet there), it is asked again here, and again every 300 ms, rather than
          falling through to start(0). Only a page that has no entry screen at all (or a view that is not the order) plays the telling, after about 6 s. */
-      if (X.view === 'profit' && X.en4 && X.en4.intro) {
+      if (X.view === 'profit' && X.en4 && X.en4.intro) { unveilNow();
         if (X.en4.introUp() || X.en4.intro(landOpts())) { S0.due = false; S0.chose = 'intro'; S0.intro = true; st.intro = true; wrap.classList.add('intro', 'en'); wrap.dataset.scene = 'gb'; why('intro (asked again)'); return; }
         if ((first.n = (first.n || 0) + 1) < 20) { S0.due = true; arm(300); return; }
       }

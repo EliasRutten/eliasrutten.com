@@ -531,7 +531,7 @@
    One key per era, cut from the box's own material: the 1800s a paper plate in the box's double rule and its small capitals; the American era
    a typed ink stamp on the strip; the 1990s a bracketed phosphor prompt. Today's gold lens key is unchanged. The word “Next” shows beside the
    chevron; the box's corner, edge and type are the key's; the focus ring stays; 44 px tall on a phone. */
-#isx-root:is([data-era="type"], [data-era="telex"], [data-era="term"]) .nrb[data-shape="lens"][data-mode="intro"]:not(.nrb-end) .nrb-next { width: auto; height: 40px; min-width: 0; padding: 0 10px 0 14px; gap: 6px; justify-content: center; }
+#isx-root:is([data-era="type"], [data-era="telex"], [data-era="term"]) .nrb[data-shape="lens"][data-mode="intro"]:not(.nrb-end) .nrb-next { width: auto; height: 40px; min-width: 0; padding: 0 10px 0 14px; gap: 6px; justify-content: center; margin-right: 7%; }
 #isx-root:is([data-era="type"], [data-era="telex"], [data-era="term"]) .nrb[data-shape="lens"][data-mode="intro"]:not(.nrb-end) .nrb-next small { display: inline; position: static; width: auto; height: auto; clip-path: none; overflow: visible; opacity: 1; }
 #isx-root:is([data-era="type"], [data-era="telex"], [data-era="term"]) .nrb[data-shape="lens"][data-mode="intro"]:not(.nrb-end) .nrb-next b { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 #isx-root[data-era="type"] .nrb[data-shape="lens"][data-mode="intro"]:not(.nrb-end) .nrb-next { border-radius: 2px; border: 0; background: url("look/en5-paper.webp") 31px 47px / 768px 768px, #ebe6da !important; color: var(--e5-ink, #191612) !important;
@@ -548,10 +548,12 @@
 #isx-root[data-era="term"] .nrb[data-shape="lens"][data-mode="intro"]:not(.nrb-end) .nrb-next::after { content: "]"; font: 500 13px/1 "Departure Mono", ui-monospace, monospace; }
 #isx-root[data-era="term"] .nrb[data-shape="lens"][data-mode="intro"]:not(.nrb-end) .nrb-next:hover { background: rgba(90, 255, 150, .12) !important; filter: none; }
 #isx-root:is([data-era="type"], [data-era="telex"], [data-era="term"]) .nrb[data-shape="lens"][data-mode="intro"]:not(.nrb-end) .nrb-next:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
-@media (max-width: 640px) { #isx-root:is([data-era="type"], [data-era="telex"], [data-era="term"]) .nrb[data-shape="lens"][data-mode="intro"]:not(.nrb-end) .nrb-next { height: 44px; padding: 0 10px 0 12px; } }
+@media (max-width: 640px) { #isx-root:is([data-era="type"], [data-era="telex"], [data-era="term"]) .nrb[data-shape="lens"][data-mode="intro"]:not(.nrb-end) .nrb-next { height: 44px; padding: 0 10px 0 12px; margin-right: 0; } }
 /* the worded keys are wider than the round one: the words keep clear of them */
 @media (min-width: 641px) { #isx-root:is([data-era="type"], [data-era="telex"], [data-era="term"]) .nrb[data-shape="lens"][data-mode="intro"]:not(.nrb-end) .nrb-main { padding-right: max(13%, 128px); } }
 #isx-root .nrb .nrb-era .nrb-es { display: none; }
 @media (max-width: 640px) { #isx-root .nrb .nrb-era .nrb-el { display: none; } #isx-root .nrb .nrb-era .nrb-es { display: inline; } #isx-root .nrb .nrb-era { flex: none; padding: 0 6px; }
   #isx-root .nrb[data-mode="intro"] .nrb-bar .nrb-next { flex: none; } }
-@media (min-width: 641px) { #isx-root:is([data-era="type"], [data-era="telex"], [data-era="term"]) .nrb[data-shape="lens"][data-mode="intro"]:not(.nrb-end) .nrb-main { padding-right: max(13%, calc(4.4% + 134px)) !important; } }
+@media (min-width: 641px) { #isx-root:is([data-era="type"], [data-era="telex"], [data-era="term"]) .nrb[data-shape="lens"][data-mode="intro"]:not(.nrb-end) .nrb-main { padding-right: max(13%, calc(7% + 134px)) !important; } }
+/* EN-5c-pick6: with four lines the lens is taller and its upper corners come closer to the rail's start: the words step in from the left a little */
+@media (min-width: 641px) { #isx-root .nrb[data-shape="lens"][data-mode="intro"] .nrb-main { padding-left: 15%; } }

@@ -56,7 +56,7 @@
       + '<div class="nrb-says"><div class="nrb-lwrap"><div class="nrb-linner"><p class="nrb-line" aria-hidden="true"></p><i class="nrb-car" aria-hidden="true"></i></div></div><i class="nrb-scan" aria-hidden="true"></i><p class="nrb-sr" aria-live="polite"></p><p class="nrb-line nrb-meas whole" aria-hidden="true"></p></div></div>'
       + '<nav class="nrb-bar" aria-label="The narrator’s controls"><button type="button" class="nrb-b nrb-back" title="Back (←)" aria-label="Back">' + CHEVL + '<span>Back</span></button>'
       + '<span class="nrb-keys" aria-hidden="true"><kbd>Space</kbd>goes on</span><button type="button" class="nrb-b plain nrb-auto" aria-pressed="false" title="Play for me: the pages turn by themselves at a reading pace (Space)" hidden><i class="nrb-ai" aria-hidden="true"></i><span>Play for me</span></button><span class="nrb-pg" aria-hidden="true"></span><div class="nrb-time" role="group" aria-label="The introduction’s timeline" hidden></div><span class="nrb-sp"></span>'
-      + '<button type="button" class="nrb-b plain nrb-era" hidden><span class="nrb-el">Skip to the next era</span><span class="nrb-es" aria-hidden="true">Skip era</span></button><button type="button" class="nrb-b plain nrb-skip"></button><button type="button" class="nrb-next"><small>Next</small><b>Continue</b>' + CHEV + '</button></nav>'
+      + '<button type="button" class="nrb-b plain nrb-era" hidden><span class="nrb-el">Skip to the next era</span><span class="nrb-es">Skip era</span></button><button type="button" class="nrb-b plain nrb-skip"></button><button type="button" class="nrb-next"><small>Next</small><b>Continue</b>' + CHEV + '</button></nav>'
       + '<div class="nrb-cf" role="alertdialog" aria-modal="false" aria-labelledby="nrb-cf-q" hidden><p id="nrb-cf-q">The argument rests on the whole cycle; skip anyway?</p><div class="nrb-cfb"><button type="button" class="nrb-b nrb-cf-keep">Keep watching</button><button type="button" class="nrb-b plain nrb-cf-go"></button></div></div>';
     root.appendChild(el);
     var q = function (s) { return el.querySelector(s); };
@@ -156,7 +156,7 @@
     if (!cur) return; var intro = cur.mode !== 'line', B = cur.beats[bi], lastB = bi === cur.beats.length - 1, lastP = pi === pg.length - 1;
     parts.back.disabled = bi === 0 && pi === 0; parts.back.hidden = !intro && pg.length < 2;
     parts.skip.hidden = intro ? (cur.noSkip || (lastB && lastP)) : !cur.alt; parts.x.hidden = intro;
-    var ej = intro ? eraNext() : -1; parts.era.hidden = ej < 0; if (ej >= 0) { var ey = eraYear(ej); parts.era.setAttribute('aria-label', 'Skip to the next era' + (ey ? ', ' + ey : '')); parts.era.title = 'Skip to the next era' + (ey ? ' (' + ey + ')' : '') + '. The argument rests on the whole cycle.'; }
+    var ej = intro ? eraNext() : -1; parts.era.hidden = ej < 0; if (ej >= 0) { var ey = eraYear(ej); parts.era.title = 'Skip to the next era' + (ey ? ' (' + ey + ')' : '') + '. The argument rests on the whole cycle.'; }
     if (!parts.cf.hidden && ej < 0) eraAsk(false, true);
     parts.pgn.textContent = softOf(cur.who) && intro ? (bi + 1) + ' of ' + cur.beats.length : pg.length > 1 ? (pi + 1) + '/' + pg.length : '';
     el.classList.toggle('nrb-end', lastB && lastP);
@@ -167,7 +167,7 @@
     parts.meta.innerHTML = cur.meta ? cur.meta(B, bi, ev) : '';
     /* EN-5c-pick6: a Substack piece that covers this scene, as a small link in the era's own look */
     var lk = cur.mode !== 'line' && cur.link ? cur.link(bi) : null; parts.sub.hidden = !lk;
-    if (lk && parts.sub.getAttribute('href') !== lk[1]) { parts.sub.setAttribute('href', lk[1]); parts.sub.querySelector('span').textContent = 'Related · ' + lk[0]; parts.sub.setAttribute('aria-label', 'Related piece: ' + lk[0] + ', on Substack (opens in a new tab)'); parts.sub.title = lk[0] + ' · ' + lk[2] + ' · on Substack'; }
+    if (lk && parts.sub.getAttribute('href') !== lk[1]) { parts.sub.setAttribute('href', lk[1]); parts.sub.querySelector('span').textContent = 'Related · ' + lk[0]; parts.sub.setAttribute('aria-label', 'Related · ' + lk[0] + ' · a piece on Substack, opens in a new tab'); parts.sub.title = lk[0] + ' · ' + lk[2] + ' · on Substack'; }
   }
   /* ---------- the timeline: one bar under the caption; an event unlocks when the telling first reaches its beat, and an unlocked one is a way back ---------- */
   function evOf(i) { var T = cur.time, e = 0; for (var k = 0; k < T.length; k++) if (T[k].at <= i) e = k; return e; }
