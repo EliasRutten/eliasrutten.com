@@ -161,7 +161,8 @@
       'High unemployment numbers set the stage for the infamous Hartz reforms under Schröder, from 2003 to 2005. Real wages fell, corporate profits rose, and the resulting surplus that German workers could no longer spend at home went abroad as exports.',
       'Surplus German capital needed outlets. It flooded into mortgage-backed securities in the United States, and was pressed onto the periphery — Spain, Greece, Ireland — as cheap credit.'], [['When Maastricht enshrined', 'ev5maas', 'C:iso:DEU+FRA']]],
     /* EN-5c-pick6 (Elias, 17 Dec: “you also completely lose the fact that since 2014 central banks were net sellers of treasuries and profit took its place”):
-       the five bands of claims (guide spine P11, R5, P12), checked against TIC (E1) and Klein and Pettis; drafts except where marked as his */
+       the five bands of claims (guide spine P11, R5, P12), checked against TIC (E1) and Klein and Pettis; drafts except where marked as his.
+       EN-5c-land (Elias, 17 Dec): the 2014 Treasuries sentence says only that demand dried up since then (TIC E1: net official selling 2014–22, small buying 2023–25). */
     ['l14', 'Each fix the next crisis', 'recycle', 'now', '2008', [
       'Each era produced different claims for the world to hold. From 1944 to 1971, dollars tied to gold. From 1974 to 1982, oil money, recycled through private banks.',
       'After the Asian crisis of 1997, governments piled up dollars as insurance against ever needing the IMF again: about $970 billion in dollar reserve assets on the eve of the crisis, $5.2 trillion by the middle of 2008.',
@@ -170,7 +171,7 @@
       'So: the state under Bretton Woods, the banks in the petrodollar years, the household through its mortgage, and then the state again through its deficit. Each was the answer to the crisis before it.']],
     ['l15', '2014', 'l14', 'now', '2014', [
       '2014 is also the year in which the world’s central banks stopped adding to their American debt.',
-      'In the US Treasury’s own count, foreign official holders were net sellers of Treasury notes, bonds and bills in every year from 2014 to 2022, about $1.7 trillion in all. They bought a little back from 2023 to 2025, and were selling again in 2026.',
+      'Since then, in the US Treasury’s own count, their demand for Treasury notes, bonds and bills has dried up.',
       'Profit took their place. Private foreigners kept buying American claims, more and more of them shares: a net $686 billion of US shares in 2025 alone.',
       'At home, the federal deficit became the largest source of US profits: 6.3 per cent of GDP a year since 2014, against 4.5 per cent from firms’ net investment.',
       'That is where the present cycle begins.']],
