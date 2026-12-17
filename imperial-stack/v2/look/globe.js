@@ -18,6 +18,11 @@
   const R = Math.PI / 180;
   const dist = (a, b) => { const p1 = a[0] * R, p2 = b[0] * R, dl = (b[1] - a[1]) * R; return Math.acos(Math.max(-1, Math.min(1, Math.sin(p1) * Math.sin(p2) + Math.cos(p1) * Math.cos(p2) * Math.cos(dl)))); };
   const brg = (a, b) => { const p1 = a[0] * R, p2 = b[0] * R, dl = (b[1] - a[1]) * R; return Math.atan2(Math.sin(dl) * Math.cos(p2), Math.cos(p1) * Math.sin(p2) - Math.sin(p1) * Math.cos(p2) * Math.cos(dl)) / R; };
+  /* EN-5c-land (Elias, 17 Dec: the flow from Australia to Wall Street dives through the globe): globe.gl draws an arc as a cubic
+     Bézier whose two control points stand 1.5 × alt above the great circle at a quarter and three quarters of the way. For flows wider
+     than about 100° the heights below put the curve's middle inside the earth (Australia → Wall Street, 152°: 0.86 of the radius), so
+     it vanished and came out of the ocean. altFloor(x, h) is the height at which the middle stands h radii above the surface. */
+  const altFloor = (x, h) => ((1 + h - .25 * Math.cos(x / 2)) / (.75 * Math.cos(x / 4)) - 1) / 1.5;
   let CFG = null;
   window.RD3G = window.RD2 = function (cfg) {
     const ISX = window.ISX, g = ISX && ISX.globe; if (!g) return 'no globe';
@@ -40,7 +45,7 @@
     };
     if (!g.__rd2) { g.__rd2 = 1;
       Object.keys(W).forEach(m => { const o = g[m].bind(g); g[m] = function (fn) { if (!arguments.length) return o(); return o(f => W[m](f, typeof fn === 'function' ? fn(f) : fn)); }; });
-      g.arcAltitude(d => (d.alt == null ? null : d.alt));
+      g.arcAltitude(d => { if (!d.s || !d.e) return d.alt == null ? null : d.alt; const x = dist(d.s, d.e); return Math.max(d.alt == null ? x / 2 * .3 : d.alt, altFloor(x, .04)); });   /* .3: the page's own arcAltitudeAutoScale */
       ISX.globeLayer(G => { const cfg = CFG; if (!cfg || !cfg.flow) return;
         const LL = ISX.data.LL, key = G.step && G.step.key, ks = {}; try { ISX.flows(key).forEach(f => { ks[f.from + '>' + f.to] = f.k; }); } catch (e) {}
         /* 1. the flows, once each (the page draws a track and up to three marks per flow) */
@@ -64,7 +69,7 @@
         fl.sort((x, y) => x.k - y.k);
         const out = [];
         fl.forEach((f, i) => { const a = f.a, sc = f.n > 1 ? .2 + .26 * (1 - f.rank / (f.n - 1)) : .3;
-          const sp = cfg.spread == null ? .26 : cfg.spread, sc2 = f.n > 1 ? .2 + sp * (1 - f.rank / (f.n - 1)) : .3; const alt = Math.max(.012, f.d / 2 * sc2 * (cfg.altK || 1));
+          const sp = cfg.spread == null ? .26 : cfg.spread, sc2 = f.n > 1 ? .2 + sp * (1 - f.rank / (f.n - 1)) : .3; const alt = Math.max(.012, f.d / 2 * sc2 * (cfg.altK || 1), altFloor(f.d, .04 + .25 * (sc2 - .2)));   /* strands of one long corridor keep apart */
           const mk = o => Object.assign({ s: a.s, e: a.e, label: a.label, from: a.from, to: a.to, on: a.on, dl: 1, dg: 0, ig: 0, time: 0, alt }, o);
           const list = cfg.flow({ k: f.k, rel: f.k / kmax, col: f.col, lead: f.k >= .45, on: a.on, trunk: f.trunk, rank: f.rank, n: f.n, sum: f.sum, near, cap, i, d: f.d, rgba: al => A(f.col, a.on ? al : al * .22) }) || [];
           list.forEach(o => { const m = mk(o); if (f.care) { m.care = 1; if (o.track) { m.dl = .016; m.dg = .011; m.time = 0; } } if (still) m.time = 0; out.push(m); }); });
