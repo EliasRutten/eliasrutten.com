@@ -1,7 +1,7 @@
 /* The Imperial Stack v2 · orderin.js (round EN-1, 12 Dec 2026; handoff claude/handoffs/en-1-entrance-build-12-dec.md §2.4 and §2.5)
    THE ORDER'S ENTRANCE. It replaces the tab's entry screen (v2/enter.js, 'profit') and the prologue (IN in v2/stage8.js): the order's own
    stage comes to life beat by beat while Elias tells it in the shared box (v2/narrator.js), in his own sentences (v2/lines.js, 'profit').
-   Nothing stands in front of the stage; the telling cannot be skipped (his word, 13 Dec: the argument is the progression). EN-5a (15 Dec): a reader who has met it before
+   Nothing stands in front of the stage. EN-5c-pick6 (Elias, 17 Dec): an era can be skipped, after a warning that the argument rests on the whole cycle (13 Dec’s “cannot be skipped” is reversed); EN-5c-pick6 also makes every way in end on the telling’s own final build (rest(), below), never the pre-EN-4 working view. EN-5a (15 Dec): a reader who has met it before
    gets the end card over the telling's end state (the old landing's content, 14 Dec: the order “opens first, whenever the tab is opened”), never the working view as a first drawing; the chip
    (“Elias Rutten · the introduction”) brings back the beat that belongs to the chapter they are in.
    The stage (v2/stage8.js) hands this file its tools once per instance (X.orrEntrance(ctx)) and asks it three things: opening() when the
@@ -36,7 +36,8 @@
      telling, or the end card for a reader who has met it) is kept here, outside any stage, and waits for whatever is missing without end;
      the working view is a first drawing only by the reader's choice (an address that names a year) or the checks' switch.
      X.orderWhy says which gate decided (p4/preview-report.js prints it; tools/entrance-check.js runs the matrix). */
-  var why = function (w) { X.orderWhy = w; (window.__isxOrderWhy = window.__isxOrderWhy || []).push(w + ' @' + Math.round(performance.now())); };
+  var unveil = function () { var d = document.documentElement; if (d.classList.contains('isx-ordv')) requestAnimationFrame(function () { d.classList.remove('isx-ordv'); }); };   /* EN-5c-pick6: index.html darkens an order address from its first paint; the gate lifts it once something of the order is drawn */
+  var why = function (w) { if (/^(intro|telling|the final build|end card|working view because)/.test(w)) unveil(); X.orderWhy = w; (window.__isxOrderWhy = window.__isxOrderWhy || []).push(w + ' @' + Math.round(performance.now())); };
   var arm = function (d) { if (arm.t) return; var t0 = performance.now(), tick = function () { arm.t = 0; if (!S0.due || S0.on) return; if (X.view !== 'profit') return;   /* the tab's next drawing arms it again */
       var lv = X.orrEnLive, sg = lv && lv.stage && lv.stage(), miss = !X.util ? 'the page’s helpers' : !X.narrator ? 'the narrator' : !X.en4 ? 'the film (en4.js)' : !lv || !sg || !sg.isConnected ? 'a stage on screen' : document.hidden ? 'the page to be shown' : (X.enter && X.enter.on) || X.root.classList.contains('op-on') ? 'the screen in front to close' : '';
       if (miss) { if (performance.now() - t0 > 1500) X.orderWhy = 'waiting for ' + miss; arm.t = setTimeout(tick, 300); return; }
@@ -150,7 +151,7 @@
       if (!X.narrator) return false;
       if (depth || !S0.depth) { S0.depth = depth || S0.depth || 'pattern'; if (D.beatsOf) { B = D.beatsOf(S0.depth); N = B.length; TIME = timeOf(); } }   /* EN-4: the depth the reader chose on the landing */
       if (X.en4) X.en4.landOff();
-      T.filmStop(); S0.on = true; S0.k = clamp(k || 0, 0, N - 1); S0.fired = []; S0.seen = true; X.orrOpened = true; S0.due = false; S0.chose = null; S0.back = null; why('telling');
+      T.filmStop(); if (!start.rest) { S0.rest = false; X.root.classList.remove('orr-en-rest'); } S0.on = true; S0.k = clamp(k || 0, 0, N - 1); S0.fired = []; S0.seen = true; X.orrOpened = true; S0.due = false; S0.chose = start.rest ? 'rest' : null; S0.back = null; why(start.rest ? 'the final build (' + start.rest + ')' : 'telling');
       if (X.util) X.util.stSet(KEY, '1');
       st.intro = true; st.reach = false; if (st.step) C.setStep(null); if (st.sel) C.unpick();
       if (chip) X.narrator.chipOff('profit');
@@ -158,7 +159,7 @@
       /* EN-1b (13 Dec): the box speaks to whichever stage is drawn NOW (X.orrEnLive), not to the one that opened it. The page draws the stage
          again when its room changes (a resize; the rows under the board stepping aside); the box then still held the old, detached stage:
          its place was measured on nothing (the lens left through the top of a laptop's window) and its cues changed a picture nobody saw. */
-      X.narrator.open({ id: 'profit', who: D.who, beats: B, at: S0.k, meta: meta, autoplay: true, mark: function (n) { return !!(X.en4 && X.en4.mark && X.en4.mark(n)); }, extra: function () { return X.en4 && X.en4.extra ? X.en4.extra() : 0; }, busy: function () { return !!(X.en4 && X.en4.busy && X.en4.busy()) || anRun(); }, pace: function (k) { return PACE[eraOf(k)]; }, place: function (ph, mode) { return X.orrEnLive.place(ph, mode); }, time: TIME, free: !!(X.util && X.util.stGet && X.util.stGet(KEY + '-done')), noSkip: true, endLabel: D.end, hold: function () { return !!(X.en4 && X.en4.hold()); },
+      X.narrator.open({ id: 'profit', who: D.who, beats: B, at: S0.k, meta: meta, autoplay: true, mark: function (n) { return !!(X.en4 && X.en4.mark && X.en4.mark(n)); }, extra: function () { return X.en4 && X.en4.extra ? X.en4.extra() : 0; }, busy: function () { return !!(X.en4 && X.en4.busy && X.en4.busy()) || anRun(); }, pace: function (k) { return PACE[eraOf(k)]; }, place: function (ph, mode) { return X.orrEnLive.place(ph, mode); }, time: TIME, free: !!S0.free || !!(X.util && X.util.stGet && X.util.stGet(KEY + '-done')), noSkip: true, eraOf: eraOf, endLabel: D.end, hold: function () { return !!(X.en4 && X.en4.hold()); },
         onBeat: function (i, dir) { X.orrEnLive.beat(i, dir); },
         onCue: function (i, names, pi, all) { X.orrEnLive.cue(all); },
         onEnd: function (how) { X.orrEnLive.end(how, true); } });
@@ -167,7 +168,11 @@
     }
     /* the hand-over: the order as it stands in the year the telling reached (Skip: 2026, the whole picture), the working controls back */
     function end(how, fromBox) {
-      if (!S0.on) return; S0.on = false; cancelAnimationFrame(tw); tw = 0; S0.chose = how === 'done' ? 'card' : 'reader';   /* EN-5a: from here the view below is the reader's (leaving the tab mid-telling undoes this: see the view handler) */
+      if (!S0.on) return;
+      /* EN-5c-pick6 (Elias, 17 Dec: “ends on the same build as the last order, not the old build”): told to its end, the telling stays on its last
+         scene, every date of its bar open, and the end card comes over it; closing the card leaves that scene, never the working view. */
+      if (how === 'done' && !testOff()) { if (X.util) X.util.stSet(KEY + '-done', '1'); S0.on = false; rest('told to the end', N - 1, true); return; }
+      X.root.classList.remove('orr-en-rest'); S0.rest = false; S0.on = false; cancelAnimationFrame(tw); tw = 0; S0.chose = how === 'done' ? 'card' : 'reader';   /* EN-5a: from here the view below is the reader's (leaving the tab mid-telling undoes this: see the view handler) */
       /* EN-1, 13 Dec (motion check): the introduction's picture and the working view are two layouts (on a phone the whole picture re-flows, the clock moves 83 px),
          so a bare swap is a jump. Where the browser can, the hand-over cross-fades (a view transition, .45 s); elsewhere, and with reduced motion, it is the plain swap. */
       if (X.en4) X.en4.end();
@@ -198,8 +203,9 @@
       if (S0.on) { resume(); return true; }
       if (S0.chose === 'intro' && X.en4 && X.en4.introUp()) { st.intro = true; wrap.classList.add('intro', 'en'); wrap.dataset.scene = 'gb'; T.set(new Set(), -1, 'earn'); T.calm(); clock(0); X.en4.intro(landOpts()); return true; }
       if (S0.chose === 'intro') S0.chose = null;   /* the entry screen went (the reader left the tab with it up): it comes again */
-      if (S0.chose && !S0.due) { if (!/^working/.test(X.orderWhy || '')) why('working view because the reader chose it (' + S0.chose + ')'); showChip(); if (S0.lit > performance.now()) lit(true); return false; }
-      if (asked && !X.orrOpened) { X.orrOpened = true; S0.chose = 'address'; why('working view because the address names a year or a step'); showChip(); return false; }
+      if (S0.chose && S0.chose !== 'rest' && !S0.due) { if (!/^working/.test(X.orderWhy || '')) why('working view because the reader chose it (' + S0.chose + ')'); showChip(); if (S0.lit > performance.now()) lit(true); return false; }
+      if (asked && !X.orrOpened && testOff()) { X.orrOpened = true; S0.chose = 'address'; why('working view because the address names a year (checks only)'); showChip(); return false; }
+      if (asked && !X.orrOpened) { X.orrOpened = true; var ya = /(?:y=|\/)(1[6-9]\d\d|20\d\d)\b/.exec(location.hash + location.pathname); S0.due = false; S0.depth = S0.depth || 'longue'; if (D.beatsOf) { B = D.beatsOf(S0.depth); N = B.length; TIME = timeOf(); } rest('the address names ' + (ya ? ya[1] : 'a step'), ya ? beatOfYear(+ya[1]) : N - 1); return true; }
       X.orrOpened = true; S0.chose = null;
       st.intro = true; wrap.classList.add('intro', 'en'); wrap.dataset.scene = 'gb'; T.set(new Set(), -1, 'earn'); T.calm(); clock(0);
       /* EN-5b (Elias, 15 Dec): the order opens on an entry screen every time it is opened: the long version, the short one, or today's order on
@@ -215,7 +221,7 @@
     function first() {
       if (window.__isxReplay && X.util) { X.util.stSet(KEY, null); X.util.stSet(KEY + '-done', null); }
       if (testOff()) { S0.chose = 'test'; handOver(); why('working view because of the check scripts’ switch (isx-tips-sim)'); showChip(); return; }
-      if (S0.back != null) { var bk = S0.back; S0.back = null; start(bk.k, bk.d); return; }
+      if (S0.back != null) { var bk = S0.back; S0.back = null; if (bk.r) { S0.depth = bk.d; rest('back from another tab', bk.k); return; } start(bk.k, bk.d); return; }
       if (seen() || off()) { toCard(seen() ? 'met it before' : 'no introductions'); return; }
       /* EN-5c-pick5 (Elias, 17 Dec: the file opened on the old telling at 1995): a first visit never plays the telling by itself. If the entry screen could not
          open at the stage's first drawing (the route still switching, the film not yet there), it is asked again here, and again every 300 ms, rather than
@@ -228,13 +234,20 @@
     }
     /* the telling's end state without the telling: the stage handed over in 2026, the chip, and the end card over it */
     function handOver() { st.intro = false; wrap.classList.remove('intro', 'en', 'en-yr'); delete wrap.dataset.scene; delete wrap.dataset.en; ENF.forEach(function (f) { wrap.classList.remove('b-' + f); }); X.root.classList.remove('orr-en-on'); delete X.root.dataset.era; delete X.root.dataset.film; clock(null); }
-    function toCard(w) { handOver(); if (Math.abs(st.yf - 2026) > .01) C.stepTo(2026); T.endIntro('done'); showChip(); S0.chose = 'card';
-      if (X.en4 && X.en4.land(Object.assign(landOpts(), { ret: true }))) why('end card (' + w + ')'); else why('working view because the end card could not open'); }
-    function today() { S0.chose = 'own'; S0.intro = false; handOver(); if (Math.abs(st.yf - 2026) > .01) C.stepTo(2026); T.endIntro('done'); showChip(); why('working view because the reader chose to explore today’s order'); }
+    function toCard(w) { rest('end card, ' + w, N - 1, true); }
+    /* EN-5c-pick6 · THE FINAL BUILD. Every way into the order that is not the telling itself ends here: the telling's last scene (2026, the new map
+       and stage, the narrator's bar with every date open), the page below the stage scrollable again (the steps, the dock, support). k: a beat
+       (an address that names a year lands on the scene of that year); card: the end card over it. */
+    function rest(w, k, card) { S0.free = true; S0.rest = true; S0.intro = false; X.root.classList.add('orr-en-rest'); start.rest = w;
+      try { start(k == null ? N - 1 : k, S0.depth || 'pattern'); } finally { start.rest = null; }
+      if (X.narrator && X.narrator.auto && X.narrator.auto()) X.narrator.auto(false);
+      if (card && X.en4 && X.view === 'profit') setTimeout(function () { if (S0.rest && X.view === 'profit') X.en4.land(Object.assign(landOpts(), { ret: w !== 'told to the end' })); }, reduce() ? 0 : 520); }
+    function beatOfYear(y) { var k = N - 1; TIME.forEach(function (e) { if (e.y != null && +String(e.y).slice(0, 4) <= y) k = e.at; }); return k; }
+    function today() { S0.chose = 'own'; rest('the reader chose to explore today’s order'); }
     function landOpts() { return { go: function (depth) { S0.intro = false; start(0, depth); }, today: today, own: function () { var m = document.getElementById('isx-v-map'); if (m) m.click(); }, told: S0.depth || 'pattern', D: D, stage: X.orrEnLive && X.orrEnLive.stage ? X.orrEnLive.stage() : stage }; }
     function resume() { if (!S0.on) return; st.intro = true; apply(true); T.calm(); if (X.narrator && X.narrator.on === 'profit') X.narrator.relay(); }
     if (X.on && !X.orrEnBound) { X.orrEnBound = true;
-      X.on('view', function (v) { if (v === 'profit') return; var lu = document.getElementById('en4-land'), up = !!lu && !lu.hidden, was = S0.on ? { k: S0.k, d: S0.depth } : null;
+      X.on('view', function (v) { if (v === 'profit') return; var lu = document.getElementById('en4-land'), up = !!lu && !lu.hidden, was = S0.on ? { k: S0.k, d: S0.depth, r: S0.rest } : null;
         if (X.en4) X.en4.landOff(); if (S0.on && X.orrEnLive) X.orrEnLive.end('skip'); if (X.narrator && X.narrator.on === 'profit') X.narrator.close('close');
         /* EN-5a: a reader who leaves mid-telling comes back into it where they were; one who leaves with the end card up gets it again */
         if (was) { S0.back = was; S0.chose = null; S0.due = true; } else if (up && S0.chose === 'card') { S0.chose = null; S0.due = true; } else if (S0.chose === 'intro') S0.chose = null; }); }
@@ -732,8 +745,8 @@
     }
     function note() {
       if (!S0.on) return ''; var sc = wrap.dataset.scene || '';
-      if (sc === 'gb') return '* An illustration: the British order is drawn, not measured. The picture’s figures begin in 1995.';
-      if (sc === 'cw') return '* An illustration: the two camps are drawn in. The picture’s figures begin in 1995.';
+      if (sc === 'gb') return '* An illustration: the British order is drawn, not measured.';
+      if (sc === 'cw') return '* An illustration: the two camps are drawn in.';
       if (has('roy')) return '* Illustrative: the direction in which fees for patents and brands are paid. It carries no figure.';
       return '';
     }

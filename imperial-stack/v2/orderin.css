@@ -147,6 +147,7 @@ html:has(#isx-root.orr-en-on.v-profit) { overflow: hidden !important; overscroll
 body:has(#isx-root.orr-en-on.v-profit) { overflow: hidden !important; overscroll-behavior: none; }
 #isx-root.orr-en-on.v-profit :is(.pf-top, #isx-wlban, #isx-tabs) { visibility: hidden !important; }
 #isx-root.orr-en-on.v-profit :is(#isx-b4row, #isx-dock, #isx-pf-text, .wrap > .sep, .ctarow6, #isx-method, #isx-support, .wrap > footer) { display: none !important; }
+/* EN-5c-pick6 · the final build (orderin.js rest(): .orr-en-rest) is the telling's own last scene, so it keeps the telling's frame; its way on is the end card */
 body:has(#isx-root.orr-en-on.v-profit) .er-about { display: none !important; }
 /* …and after it: on the order's tab the chip “Elias Rutten · the introduction” is the way back to an explanation, so the Circuit tour's “New here?” offer,
    which took the reader away to another tab and covered the tab's title on a phone, stands aside there (it stays on every other tab) */
@@ -248,3 +249,15 @@ html.isx-erax::view-transition { pointer-events: none; }   /* a press during the
 /* the fort's landing shakes the picture, once (never under reduced motion: the end state is drawn at once) */
 #isx-root .orr.en .orr-stage.en5-shk > svg.orr-svg { animation: en5-shk .3s linear; }
 @keyframes en5-shk { 0% { transform: translate(0, 0); } 15% { transform: translate(2.6px, -2px); } 30% { transform: translate(-2.2px, 1.6px); } 45% { transform: translate(1.6px, 1.2px); } 60% { transform: translate(-1.1px, -.9px); } 80% { transform: translate(.5px, .4px); } 100% { transform: translate(0, 0); } }
+
+/* EN-5c-pick6 · “Skip to the next era” and its confirm (narrator.js eraAsk), in the box's own colours */
+#isx-root .nrb .nrb-era span { white-space: nowrap; }
+#isx-root .nrb .nrb-cf { position: absolute; z-index: 5; left: 50%; bottom: calc(100% + 10px); transform: translateX(-50%); width: min(440px, calc(100vw - 28px)); box-sizing: border-box; padding: 14px 16px 12px; border-radius: 10px; background: var(--e6-cf-bg, rgba(10, 14, 22, .96)); color: var(--e6-cf-ink, #f1e7d6); border: 1px solid var(--e6-cf-edge, rgba(242, 184, 75, .45)); box-shadow: 0 14px 34px -10px rgba(0, 0, 0, .7); font: 500 15px/1.4 "Source Serif 4", Georgia, serif; text-align: left; }
+#isx-root .nrb .nrb-cf p { margin: 0 0 10px; }
+#isx-root .nrb .nrb-cfb { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
+#isx-root .nrb .nrb-cf .nrb-b { min-height: 36px; padding: 0 14px; }
+#isx-root .nrb .nrb-cf .nrb-cf-keep { background: var(--e6-cf-edge, rgba(242, 184, 75, .9)); color: var(--e6-cf-bg, #0a0e16); border-radius: 6px; font-weight: 600; }
+@media (max-width: 640px) { #isx-root .nrb .nrb-cf .nrb-b { min-height: 44px; } }
+#isx-root[data-era="type"] .nrb { --e6-cf-bg: #e9e3d6; --e6-cf-ink: #191612; --e6-cf-edge: #191612; }
+#isx-root[data-era="telex"] .nrb { --e6-cf-bg: #11201b; --e6-cf-ink: #e8efe9; --e6-cf-edge: #9fd3b8; }
+#isx-root[data-era="term"] .nrb { --e6-cf-bg: #04140a; --e6-cf-ink: #c9ffd9; --e6-cf-edge: #6fe895; }

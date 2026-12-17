@@ -480,7 +480,7 @@
       + '<div class="three" role="group" aria-label="How to go through it">'
       + card('longue', 'The long version', D.depths.longue.name + ' · about ' + M.longue.min + ' minutes', D.depths.longue.line, 'Tell the long version', 'data-depth="longue"', ERAS)
       + card('pattern', 'The short version', D.depths.pattern.name + ' · about ' + M.pattern.min + ' minutes', D.depths.pattern.line, 'Tell the short version', 'data-depth="pattern"', [ERAS[0], ERAS[3]])
-      + card('today', 'Today’s order, on my own', 'Explore · the working view, 2026', 'The order as it stands in 2026: drag the years, open the powers, read the figures. The telling stays one press away.', 'Explore on my own', 'data-to="today"', [ERAS[3]])
+      + card('today', 'Today’s order, on my own', 'Explore · the order in 2026', 'The telling’s last picture, the order as it stands in 2026, with every date on its bar open: go back to any era yourself.', 'Explore on my own', 'data-to="today"', [ERAS[3]])
       + '</div><p class="auto5"><button type="button" class="ap" role="switch" aria-checked="' + AU + '"><i aria-hidden="true"></i><b>Play for me</b><span>The pages turn by themselves at a reading pace. Space pauses.</span></button></p>';
   }
   function landOn(o) {
@@ -506,7 +506,7 @@
       + '<p class="src">From “A Civilisation Worth Defending”, 27 June 2026</p></div>'
       + '<button type="button" class="cue">Where to go next<i aria-hidden="true"></i></button></div>'
       + '<div class="depths"><h3 class="dh">Two depths of the same telling</h3><div class="cards">' + cardH(told === 'pattern' ? 'longue' : 'pattern') + cardH(told) + '</div>'
-      + '<p class="skip"><button type="button" class="sk" data-to="work"><b>Go to the working view</b> <span aria-hidden="true">→</span></button><button type="button" class="sk" data-to="own"><b>Explore on my own</b> <span aria-hidden="true">→</span></button></p></div>';
+      + '<p class="skip"><button type="button" class="sk" data-to="work"><b>Stay on today’s order</b> <span aria-hidden="true">→</span></button><button type="button" class="sk" data-to="own"><b>Explore on my own</b> <span aria-hidden="true">→</span></button></p></div>';
     keep(); X.root.appendChild(land); X.root.classList.add('en4-landing'); fitLand(o.stage);
     land.querySelectorAll('[data-depth]').forEach(function (b) { b.addEventListener('click', function () { var g = landO && landO.go; landOff(); if (g) g(b.dataset.depth); }); });
     land.querySelectorAll('[data-to]').forEach(function (b) { b.addEventListener('click', function () { var own = b.dataset.to === 'own', f = landO && landO.own; landOff(); if (own) { if (f) f(); } else give(); }); });

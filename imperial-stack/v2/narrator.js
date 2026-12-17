@@ -56,16 +56,22 @@
       + '<div class="nrb-says"><div class="nrb-lwrap"><div class="nrb-linner"><p class="nrb-line" aria-hidden="true"></p><i class="nrb-car" aria-hidden="true"></i></div></div><i class="nrb-scan" aria-hidden="true"></i><p class="nrb-sr" aria-live="polite"></p><p class="nrb-line nrb-meas whole" aria-hidden="true"></p></div></div>'
       + '<nav class="nrb-bar" aria-label="The narrator’s controls"><button type="button" class="nrb-b nrb-back" title="Back (←)" aria-label="Back">' + CHEVL + '<span>Back</span></button>'
       + '<span class="nrb-keys" aria-hidden="true"><kbd>Space</kbd>goes on</span><button type="button" class="nrb-b plain nrb-auto" aria-pressed="false" title="Play for me: the pages turn by themselves at a reading pace (Space)" hidden><i class="nrb-ai" aria-hidden="true"></i><span>Play for me</span></button><span class="nrb-pg" aria-hidden="true"></span><div class="nrb-time" role="group" aria-label="The introduction’s timeline" hidden></div><span class="nrb-sp"></span>'
-      + '<button type="button" class="nrb-b plain nrb-skip"></button><button type="button" class="nrb-next"><small>Next</small><b>Continue</b>' + CHEV + '</button></nav>';
+      + '<button type="button" class="nrb-b plain nrb-era" hidden><span>Skip to the next era</span></button><button type="button" class="nrb-b plain nrb-skip"></button><button type="button" class="nrb-next"><small>Next</small><b>Continue</b>' + CHEV + '</button></nav>'
+      + '<div class="nrb-cf" role="alertdialog" aria-modal="false" aria-labelledby="nrb-cf-q" hidden><p id="nrb-cf-q">The argument rests on the whole cycle; skip anyway?</p><div class="nrb-cfb"><button type="button" class="nrb-b nrb-cf-keep">Keep watching</button><button type="button" class="nrb-b plain nrb-cf-go"></button></div></div>';
     root.appendChild(el);
     var q = function (s) { return el.querySelector(s); };
     parts = { time: q('.nrb-time'), pane: q('.nrb-pane'), face: q('.nrb-face'), img: q('.nrb-pane img'), mono: q('.nrb-pane b'), name: q('.nrb-name'), meta: q('.nrb-meta'), dots: q('.nrb-dots'), x: q('.nrb-x'), says: q('.nrb-says'), wrap: q('.nrb-lwrap'), inner: q('.nrb-linner'),
-      line: q('.nrb-line'), car: q('.nrb-car'), scan: q('.nrb-scan'), sr: q('.nrb-sr'), meas: q('.nrb-meas'), back: q('.nrb-back'), keys: q('.nrb-keys'), pgn: q('.nrb-pg'), skip: q('.nrb-skip'), auto: q('.nrb-auto'), next: q('.nrb-next'), nextS: q('.nrb-next small'), nextL: q('.nrb-next b') };
+      line: q('.nrb-line'), car: q('.nrb-car'), scan: q('.nrb-scan'), sr: q('.nrb-sr'), meas: q('.nrb-meas'), back: q('.nrb-back'), keys: q('.nrb-keys'), pgn: q('.nrb-pg'), skip: q('.nrb-skip'), era: q('.nrb-era'), cf: q('.nrb-cf'), cfKeep: q('.nrb-cf-keep'), cfGo: q('.nrb-cf-go'), auto: q('.nrb-auto'), next: q('.nrb-next'), nextS: q('.nrb-next small'), nextL: q('.nrb-next b') };
     parts.next.addEventListener('click', function () { next(); });
     parts.auto.addEventListener('click', function () { auto(!AU.on); });
     el.addEventListener('pointerenter', function (e) { if (e.pointerType === 'touch') return; AU.hover = true; autoHold(); });
     el.addEventListener('pointerleave', function () { if (!AU.hover) return; AU.hover = false; autoResume(1200); });
     parts.back.addEventListener('click', function () { back(); });
+    /* EN-5c-pick6 (Elias, 17 Dec: “it should be possible to skip to the next era rather than waiting for the whole thing to finish, but make sure it warns
+       that the argument rests on the full historical cycle”): an introduction that gives eraOf gets “Skip to the next era” and a short confirm, Keep watching first. */
+    parts.era.addEventListener('click', function () { eraAsk(true); });
+    parts.cfKeep.addEventListener('click', function () { eraAsk(false); });
+    parts.cfGo.addEventListener('click', function () { var j = eraNext(); eraAsk(false, true); if (j > 0) { autoClear(); go(j); } });
     parts.skip.addEventListener('click', function () { if (cur && cur.mode === 'line' && cur.alt) { var a = cur.alt; close('alt'); try { a.fn(); } catch (e) { /* ignore */ } return; } skip(); });
     parts.x.addEventListener('click', function () { close('close'); });
     parts.says.addEventListener('click', function (e) { if (e.target.closest('dfn')) return; next(); });
@@ -137,6 +143,12 @@
   }
 
   /* ---------- showing a page ---------- */
+  /* the next era: the first beat after this one whose era differs and goes on for more than one beat (a one-beat look ahead, such as the longue durée's “Then and now”, is not an era) */
+  function eraNext() { if (!cur || !cur.eraOf || cur.mode === 'line') return -1; var e0 = cur.eraOf(bi), n = cur.beats.length; for (var j = bi + 1; j < n; j++) { var e = cur.eraOf(j); if (e !== e0 && (j === n - 1 || cur.eraOf(j + 1) === e)) return j; } return -1; }
+  function eraYear(j) { var t = cur && cur.time || []; for (var i = 0; i < t.length; i++) if (t[i].at >= j) return String(t[i].y); return ''; }
+  function eraAsk(on, quiet) { if (!el) return; var j = eraNext(); if (on && j < 0) return; parts.cf.hidden = !on; el.classList.toggle('nrb-cfon', !!on);
+    if (on) { var y = eraYear(j); parts.cfGo.textContent = y ? 'Skip to ' + y : 'Skip anyway'; if (AU.on) auto(false); try { parts.cfKeep.focus({ preventScroll: true }); } catch (e) { /* no focus */ } }
+    else if (!quiet) { try { parts.era.focus({ preventScroll: true }); } catch (e) { /* no focus */ } } }
   function clearCues() { cueT.forEach(clearTimeout); cueT = []; }
   function fire(names) { if (!cur || !fired || !names || !names.length) return;   /* EN-1, 13 Dec: a cue can come before the first page has set up its list (seen once in entrance-check) */ names.forEach(function (n) { if (fired.indexOf(n) < 0) fired.push(n); }); if (cur.onCue) { try { cur.onCue(bi, names, pi, fired.slice()); } catch (e) { /* the box never breaks on a tab's cue */ } } }
   function fireAll() { clearCues(); var P = pg[pi]; if (!P) return; P.cue.forEach(function (c) { fire(c[1]); }); }
@@ -144,6 +156,8 @@
     if (!cur) return; var intro = cur.mode !== 'line', B = cur.beats[bi], lastB = bi === cur.beats.length - 1, lastP = pi === pg.length - 1;
     parts.back.disabled = bi === 0 && pi === 0; parts.back.hidden = !intro && pg.length < 2;
     parts.skip.hidden = intro ? (cur.noSkip || (lastB && lastP)) : !cur.alt; parts.x.hidden = intro;
+    var ej = intro ? eraNext() : -1; parts.era.hidden = ej < 0; if (ej >= 0) { var ey = eraYear(ej); parts.era.setAttribute('aria-label', 'Skip to the next era' + (ey ? ', ' + ey : '')); parts.era.title = 'Skip to the next era' + (ey ? ' (' + ey + ')' : '') + '. The argument rests on the whole cycle.'; }
+    if (!parts.cf.hidden && ej < 0) eraAsk(false, true);
     parts.pgn.textContent = softOf(cur.who) && intro ? (bi + 1) + ' of ' + cur.beats.length : pg.length > 1 ? (pi + 1) + '/' + pg.length : '';
     el.classList.toggle('nrb-end', lastB && lastP);
     var end = lastB && lastP, lab = end ? (B.next || cur.endLabel || (intro ? 'Start' : 'Carry on')) : 'Continue';
@@ -280,7 +294,7 @@
     if (!el) build();
     if (cur) drop('replace');
     var my = ++seq;
-    cur = { id: o.id, mode: mode, who: o.who, pace: o.pace || null, time: mode === 'intro' && o.time && o.time.length > 1 && skinOf(o.who) === 'lens' ? o.time : null, tmax: -1, beats: o.beats, meta: o.meta, onBeat: o.onBeat, onCue: o.onCue, onPage: o.onPage, onEnd: o.onEnd, hold: o.hold || null, place: o.place, endLabel: o.endLabel, speed: o.speed, alt: o.alt || null, noSkip: !!o.noSkip, autoplay: !!o.autoplay && mode === 'intro', mark: o.mark || null, extra: o.extra || null, busy: o.busy || null, rows: o.rows || (mode === 'line' ? 0 : (PH() ? (window.innerHeight >= 780 ? 6 : 5) : (softOf(o.who) ? 3 : 4))), back: document.activeElement && document.activeElement !== document.body ? document.activeElement : null, keep: !!o.keepFocus };
+    cur = { id: o.id, mode: mode, who: o.who, pace: o.pace || null, time: mode === 'intro' && o.time && o.time.length > 1 && skinOf(o.who) === 'lens' ? o.time : null, tmax: -1, beats: o.beats, meta: o.meta, onBeat: o.onBeat, onCue: o.onCue, onPage: o.onPage, onEnd: o.onEnd, hold: o.hold || null, eraOf: o.eraOf || null, place: o.place, endLabel: o.endLabel, speed: o.speed, alt: o.alt || null, noSkip: !!o.noSkip, autoplay: !!o.autoplay && mode === 'intro', mark: o.mark || null, extra: o.extra || null, busy: o.busy || null, rows: o.rows || (mode === 'line' ? 0 : (PH() ? (window.innerHeight >= 780 ? 6 : 5) : (softOf(o.who) ? 3 : 4))), back: document.activeElement && document.activeElement !== document.body ? document.activeElement : null, keep: !!o.keepFocus };
     el.dataset.mode = mode; el.dataset.tab = o.id; who(o.who);
     parts.skip.textContent = mode === 'line' ? (o.alt ? o.alt.label : '') : PH() ? 'Skip' : (o.skip || 'Skip the introduction');
     if (mode !== 'line' && o.skipLabel) parts.skip.setAttribute('aria-label', o.skipLabel); else parts.skip.removeAttribute('aria-label'); parts.skip.title = mode !== 'line' && o.skipLabel ? o.skipLabel + ' (Esc)' : '';
@@ -299,7 +313,7 @@
   }
   function drop(why) {
     if (!cur) return; var c = cur; cur = null; clearCues(); autoClear(); ++tok; if (window.LINE) { window.LINE.onDone = null; window.LINE.clear(); }
-    el.classList.remove('in', 'nrb-talk'); el.hidden = true;
+    el.classList.remove('in', 'nrb-talk', 'nrb-cfon'); el.hidden = true; if (parts.cf) parts.cf.hidden = true;
     X.emit('narrator', { id: c.id, act: why, mode: c.mode });
     return c;
   }
@@ -318,10 +332,11 @@
       else if (inBox && (k === 'ArrowRight' || k === 'ArrowLeft')) { e.preventDefault(); e.stopPropagation(); if (k === 'ArrowRight') next(); else back(); }
       return;
     }
-    if (k === 'Escape') { e.preventDefault(); e.stopPropagation(); skip(); return; }
+    if (k === 'Escape') { e.preventDefault(); e.stopPropagation(); if (parts.cf && !parts.cf.hidden) { eraAsk(false); return; } skip(); return; }
     if (ctl && ctl.matches('input, select, textarea')) return;
     if (k === 'ArrowRight' || k === 'ArrowLeft') { e.preventDefault(); e.stopPropagation(); if (k === 'ArrowRight') next(); else back(); return; }
     if (ctl && t.closest('.en5-hot') && (k === ' ' || k === 'Enter')) return;   /* EN-5c-pick4: a map's card button, or its card, keeps its own press */
+    if (parts.cf && !parts.cf.hidden && k !== 'Escape') { if (!(t && parts.cf.contains(t)) && (k === ' ' || k === 'Enter' || k === 'ArrowRight' || k === 'ArrowLeft')) e.preventDefault(); return; }   /* the era confirm takes the keys while it is up */
     if (k === ' ' && cur.autoplay) { if (inBox && ctl && ctl !== parts.next) return; e.preventDefault(); e.stopPropagation(); auto(!AU.on); return; }
     if (k === ' ' || k === 'Enter') { if (inBox && ctl) return;   /* a button of the box keeps its own press */ e.preventDefault(); e.stopPropagation(); next(); }
   }, true);
