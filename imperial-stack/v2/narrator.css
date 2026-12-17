@@ -526,3 +526,26 @@
 #isx-root[data-era="term"] .nrb[data-mode="intro"] .nrb-line .c.g { color: #e6ffec; }
 #isx-root[data-era="term"] .nrb[data-mode="intro"] .nrb-car { width: .55em; height: .9em; }
 @media (prefers-reduced-motion: reduce) { #isx-root[data-era] .nrb[data-mode="intro"] .nrb-line .h { display: none; } }
+
+/* ---------- EN-5c-pick6 (Elias, 17 Dec: the “next” buttons “should be polished further to make them look more integrated into the text box that looks like the era”) ----------
+   One key per era, cut from the box's own material: the 1800s a paper plate in the box's double rule and its small capitals; the American era
+   a typed ink stamp on the strip; the 1990s a bracketed phosphor prompt. Today's gold lens key is unchanged. The word “Next” shows beside the
+   chevron; the box's corner, edge and type are the key's; the focus ring stays; 44 px tall on a phone. */
+#isx-root:is([data-era="type"], [data-era="telex"], [data-era="term"]) .nrb[data-shape="lens"][data-mode="intro"]:not(.nrb-end) .nrb-next { width: auto; height: 40px; min-width: 0; padding: 0 10px 0 14px; gap: 6px; justify-content: center; }
+#isx-root:is([data-era="type"], [data-era="telex"], [data-era="term"]) .nrb[data-shape="lens"][data-mode="intro"]:not(.nrb-end) .nrb-next small { display: inline; position: static; width: auto; height: auto; clip-path: none; overflow: visible; opacity: 1; }
+#isx-root:is([data-era="type"], [data-era="telex"], [data-era="term"]) .nrb[data-shape="lens"][data-mode="intro"]:not(.nrb-end) .nrb-next b { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#isx-root[data-era="type"] .nrb[data-shape="lens"][data-mode="intro"]:not(.nrb-end) .nrb-next { border-radius: 2px; border: 0; background: url("look/en5-paper.webp") 31px 47px / 768px 768px, #ebe6da !important; color: var(--e5-ink, #191612) !important;
+  box-shadow: inset 0 0 0 1px #191612, inset 0 0 0 3px #ebe6da, inset 0 0 0 4px #191612 !important; }
+#isx-root[data-era="type"] .nrb[data-shape="lens"][data-mode="intro"]:not(.nrb-end) .nrb-next small { font: 400 15px/1 "IM Fell English SC", "IM Fell English", Georgia, serif; letter-spacing: .08em; text-transform: none; }
+#isx-root[data-era="type"] .nrb[data-shape="lens"][data-mode="intro"]:not(.nrb-end) .nrb-next:hover { background-color: #e2dccd !important; filter: none; }
+#isx-root[data-era="telex"] .nrb[data-shape="lens"][data-mode="intro"]:not(.nrb-end) .nrb-next { border-radius: 2px; background: transparent !important; color: #141210 !important; box-shadow: inset 0 0 0 1.5px #141210 !important; }
+#isx-root[data-era="telex"] .nrb[data-shape="lens"][data-mode="intro"]:not(.nrb-end) .nrb-next small { font: 700 12.5px/1 "Courier Prime", "Courier New", monospace; letter-spacing: .12em; text-transform: uppercase; }
+#isx-root[data-era="telex"] .nrb[data-shape="lens"][data-mode="intro"]:not(.nrb-end) .nrb-next:hover { background: #141210 !important; color: #f3f0e8 !important; filter: none; }
+#isx-root[data-era="telex"] .nrb[data-shape="lens"][data-mode="intro"]:not(.nrb-end) .nrb-next :is(svg, path) { stroke: currentColor !important; }
+#isx-root[data-era="term"] .nrb[data-shape="lens"][data-mode="intro"]:not(.nrb-end) .nrb-next { border-radius: 0; background: transparent !important; color: #8dffb4 !important; box-shadow: inset 0 0 0 1px rgba(110, 232, 149, .8), 0 0 12px -4px rgba(90, 255, 150, .6) !important; text-shadow: 0 0 6px rgba(90, 255, 150, .55); }
+#isx-root[data-era="term"] .nrb[data-shape="lens"][data-mode="intro"]:not(.nrb-end) .nrb-next small { font: 500 13px/1 "Departure Mono", ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase; }
+#isx-root[data-era="term"] .nrb[data-shape="lens"][data-mode="intro"]:not(.nrb-end) .nrb-next small::before { content: "[ "; } #isx-root[data-era="term"] .nrb[data-shape="lens"][data-mode="intro"]:not(.nrb-end) .nrb-next svg { margin-right: -2px; }
+#isx-root[data-era="term"] .nrb[data-shape="lens"][data-mode="intro"]:not(.nrb-end) .nrb-next::after { content: "]"; font: 500 13px/1 "Departure Mono", ui-monospace, monospace; }
+#isx-root[data-era="term"] .nrb[data-shape="lens"][data-mode="intro"]:not(.nrb-end) .nrb-next:hover { background: rgba(90, 255, 150, .12) !important; filter: none; }
+#isx-root:is([data-era="type"], [data-era="telex"], [data-era="term"]) .nrb[data-shape="lens"][data-mode="intro"]:not(.nrb-end) .nrb-next:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+@media (max-width: 640px) { #isx-root:is([data-era="type"], [data-era="telex"], [data-era="term"]) .nrb[data-shape="lens"][data-mode="intro"]:not(.nrb-end) .nrb-next { height: 44px; padding: 0 10px 0 12px; } }

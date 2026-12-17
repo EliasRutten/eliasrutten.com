@@ -665,3 +665,20 @@
 #isx-root .en4-card .clip.pap { width: min(232px, 20vw); --ar: .675; }
 @media (max-width: 640px) { .en4-plate .it.pap { --kw: 64vw; --en5cap: 74px; } .en4-plate .it.pap figcaption { position: static; width: auto; margin-top: 8px; text-align: left; } #isx-root .en4-card .clip.pap { width: 40vw; } }
 @media (prefers-reduced-motion: reduce) { .en4-plate .crum { will-change: auto; } }
+
+/* ---------- EN-5c-pick6 · the American era in colour film (1944 to the early 1980s; not the 1944 reel, which keeps its own film) ----------
+   A: Kodachrome – deep teal seas, warm sand land, strong reds. B: faded Eastmancolor – cyan gone to grey, a magenta cast, lifted blacks.
+   C: 1960s Technicolor print – teal and amber, punchy reds, a warm cast. All three: coarser grain than 1944's, a little halation, a warm vignette;
+   the grain moves by transform only (four positions a second), so it costs no repaint. */
+#isx-root[data-era="telex"]:not([data-film]) .orr.en .orr-stage { --am-sea: #2f5d73; --am-land: rgba(232, 205, 150, .96); --am-coast: #3b2a1a; --am-red: #c0392b; --am-ink: #1d140c; --am-cast: rgba(255, 196, 120, .10); --am-lift: rgba(30, 24, 40, .0); --am-hal: rgba(255, 170, 110, .22); --am-grain: .26;
+  background: radial-gradient(115% 95% at 50% 44%, transparent 50%, rgba(40, 20, 6, .55) 100%), var(--am-sea) !important; }
+#isx-root[data-era="telex"][data-am="b"]:not([data-film]) .orr.en .orr-stage { --am-sea: #7d979c; --am-land: rgba(236, 210, 190, .95); --am-coast: #5a3e40; --am-red: #b04a5a; --am-ink: #2a1c22; --am-cast: rgba(230, 120, 170, .10); --am-lift: rgba(70, 40, 60, .16); --am-hal: rgba(255, 150, 160, .18); --am-grain: .3; }
+#isx-root[data-era="telex"][data-am="c"]:not([data-film]) .orr.en .orr-stage { --am-sea: #2e7a80; --am-land: rgba(238, 218, 150, .97); --am-coast: #2a1d12; --am-red: #d23b1e; --am-ink: #1c140a; --am-cast: rgba(255, 176, 60, .14); --am-lift: rgba(20, 30, 30, .06); --am-hal: rgba(255, 190, 90, .26); --am-grain: .3; }
+#isx-root[data-era="telex"]:not([data-film]) .orr.en .en5-mk[data-era="telex"] { --mk-land: var(--am-land); --mk-coast: var(--am-coast); --mk-grat: rgba(255, 245, 225, .14); --mk-ink: var(--am-ink); --mk-halo: var(--am-land); --mk-r1: var(--am-red); --mk-hub: var(--am-ink); --mk-b: color-mix(in srgb, var(--am-red) 42%, transparent); --mk-a: rgba(29, 20, 12, .3); }
+#isx-root[data-era="telex"]:not([data-film]) .orr.en .orr-stage::after { content: ""; position: absolute; inset: -96px; z-index: 6; pointer-events: none; border-radius: 0;
+  background: url("look/film-grain.png") 0 0 / 192px 192px; opacity: var(--am-grain); mix-blend-mode: overlay; animation: am-grain 1s steps(4) infinite; }
+#isx-root[data-era="telex"]:not([data-film]) .orr.en .orr-stage > .en5-mk::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 5;
+  background: radial-gradient(60% 55% at 50% 45%, var(--am-hal), transparent 70%), linear-gradient(var(--am-cast), var(--am-cast)), linear-gradient(var(--am-lift), var(--am-lift)); mix-blend-mode: screen; }
+@keyframes am-grain { 0% { transform: translate(0, 0); } 25% { transform: translate(-41px, 23px); } 50% { transform: translate(29px, -37px); } 75% { transform: translate(-17px, -11px); } 100% { transform: translate(0, 0); } }
+@media (prefers-reduced-motion: reduce) { #isx-root[data-era="telex"] .orr.en .orr-stage::after { animation: none !important; } }
+#isx-root.rm[data-era="telex"] .orr.en .orr-stage::after { animation: none; }

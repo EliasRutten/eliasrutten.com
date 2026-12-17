@@ -220,6 +220,19 @@
   var tAfter = function (id, ev) { for (var k = 0; k < D.time.length; k++) if (D.time[k][0] === id) { D.time.splice(k + 1, 0, ev); return; } };
   tAfter('rivals', ['war', '1914', 'The war']); tAfter('two', ['l10', '1971', 'The gold link severed']);
   D.time.unshift(['l1', '1300s', 'Three times before']);
+  /* EN-5c-pick6 (Elias, 17 Dec: “link to my substack pieces whenever there is a relevant moment with a small button that is adjusted to the period of time”):
+     scene → piece; every URL opened on 17 Dec 2026 (S4 §4.2's six were opened on 13 Nov). A proposal: his to change, one table. */
+  var SUB = 'https://eliasrutten.substack.com/p/';
+  D.subs = {
+    l2x: ['$200 Oil and World War Four', SUB + '200-oil-and-world-war-four', 'Oct 2026'],
+    l10b: ['Why Oil Falls When Pipelines Burn', SUB + 'why-oil-falls-when-pipelines-burn', 'Nov 2026'],
+    l13: ['A Civilisation Worth Defending', SUB + 'a-civilisation-worth-defending', 'Jun 2026'],
+    l15: ['How Grandma is Funding the Imperial Stack', SUB + 'how-grandma-is-funding-the-imperial', 'Jun 2026'],
+    trips: ['Paul Krugman is right about AI. That’s why he’s wrong.', SUB + 'paul-krugman-is-right-about-ai-thats', 'Dec 2026'],
+    lmx: ['It’s War, but No One Sees It.', SUB + 'its-war-but-no-one-sees-it', 'Nov 2026'],
+    l16: ['Pax Silica and the “Silicon Curtain”', SUB + 'pax-silica-and-the-silicon-curtain', 'Nov 2026'],
+    interregnum: ['A Civilisation Worth Defending', SUB + 'a-civilisation-worth-defending', 'Jun 2026']
+  };
   tAfter('l10', ['l11b', '1982', 'Mexico']); for (var tk = 0; tk < D.time.length; tk++) if (D.time[tk][0] === 'west') { D.time.splice(tk, 0, ['e-14', '2014', 'A weapon']); break; }   /* pick4 (drafts) */
   tAfter('l1', ['l2x', '2026', 'Then and now']);   /* pick6: Genoa's pages turn the clock (en5-maps.js, k: 'clk'); no extra mark, the bar's left end is full */ tAfter('l2x', ['l3', '1689', 'Amsterdam']);   /* pick3b: the excursion to 2026 has its own mark, so the box no longer says 1300s over Ukraine (drafts) */
 

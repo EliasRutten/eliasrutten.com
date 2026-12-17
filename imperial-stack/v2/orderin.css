@@ -261,3 +261,15 @@ html.isx-erax::view-transition { pointer-events: none; }   /* a press during the
 #isx-root[data-era="type"] .nrb { --e6-cf-bg: #e9e3d6; --e6-cf-ink: #191612; --e6-cf-edge: #191612; }
 #isx-root[data-era="telex"] .nrb { --e6-cf-bg: #11201b; --e6-cf-ink: #e8efe9; --e6-cf-edge: #9fd3b8; }
 #isx-root[data-era="term"] .nrb { --e6-cf-bg: #04140a; --e6-cf-ink: #c9ffd9; --e6-cf-edge: #6fe895; }
+
+/* EN-5c-pick6 · the Substack link on a scene: small, in the rail, dressed by the era */
+#isx-root .nrb .nrb-sub { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; max-width: min(46%, 320px); min-height: 24px; padding: 2px 10px 2px 8px; border-radius: 999px; border: 1px solid currentColor; color: var(--nrb-hue-hi, #f2b84b); font: 600 11px/1.2 "Chakra Petch", system-ui, sans-serif; letter-spacing: .06em; text-decoration: none; white-space: nowrap; overflow: hidden; opacity: .85; }
+#isx-root .nrb .nrb-sub[hidden] { display: none; }
+#isx-root .nrb .nrb-sub span { overflow: hidden; text-overflow: ellipsis; }
+#isx-root .nrb .nrb-sub i { flex: none; width: 10px; height: 11px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 11'%3E%3Cpath d='M0 0h10v1.4H0zM0 2.6h10V4H0zM0 5.2h10V11L5 8.2 0 11z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 11'%3E%3Cpath d='M0 0h10v1.4H0zM0 2.6h10V4H0zM0 5.2h10V11L5 8.2 0 11z'/%3E%3C/svg%3E") center / contain no-repeat; }
+#isx-root .nrb .nrb-sub:hover, #isx-root .nrb .nrb-sub:focus-visible { opacity: 1; }
+#isx-root .nrb .nrb-sub:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+@media (max-width: 640px) { #isx-root .nrb .nrb-sub { min-height: 32px; max-width: 58%; } }
+#isx-root[data-era="type"] .nrb .nrb-sub { color: #6e1d12; border-radius: 2px; font: italic 600 12px/1.2 "IM Fell English", Georgia, serif; letter-spacing: 0; background: rgba(110, 29, 18, .06); }
+#isx-root[data-era="telex"] .nrb .nrb-sub { color: #9e2a22; border-radius: 3px; font: 600 11px/1.2 "Courier Prime", "Courier New", monospace; letter-spacing: .04em; text-transform: uppercase; }
+#isx-root[data-era="term"] .nrb .nrb-sub { color: #6fe895; border-radius: 0; font: 500 11px/1.2 "Departure Mono", ui-monospace, monospace; text-shadow: 0 0 6px rgba(90, 255, 150, .5); }

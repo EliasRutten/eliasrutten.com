@@ -52,7 +52,7 @@
       + '<linearGradient id="nrb-le" x1="0" x2="1" y1="0" y2="0"><stop offset="0" class="e0"/><stop offset=".5" class="e1"/><stop offset="1" class="e0"/></linearGradient><linearGradient id="nrb-li" x1="0" x2="0" y1="0" y2="1"><stop offset="0" class="i0"/><stop offset=".4" class="i1"/><stop offset="1" class="i1"/></linearGradient></defs><path class="g" d="' + lensPath(2.3) + '"/><path class="i" transform="translate(500 100) scale(.982 .925) translate(-500 -100)" d="' + lensPath(2.3) + '"/><path class="t" d="M9 100H24M976 100H991"/></svg>'
       + '<div class="nrb-holo" aria-hidden="true"><i class="nrb-hc"></i><span class="nrb-hg"><i class="nrb-hf"></i><i class="nrb-hy"></i></span><i class="nrb-he"></i></div>'
       + '<div class="nrb-pane" aria-hidden="true"><b></b><img alt="" decoding="async"><i class="nrb-face"></i></div>'
-      + '<div class="nrb-main"><div class="nrb-rail"><b class="nrb-name"></b><span class="nrb-meta"></span><span class="nrb-dots" aria-hidden="true"></span><button type="button" class="nrb-x" aria-label="Close" hidden>×</button></div>'
+      + '<div class="nrb-main"><div class="nrb-rail"><b class="nrb-name"></b><span class="nrb-meta"></span><span class="nrb-dots" aria-hidden="true"></span><a class="nrb-sub" target="_blank" rel="noopener" hidden><i aria-hidden="true"></i><span></span></a><button type="button" class="nrb-x" aria-label="Close" hidden>×</button></div>'
       + '<div class="nrb-says"><div class="nrb-lwrap"><div class="nrb-linner"><p class="nrb-line" aria-hidden="true"></p><i class="nrb-car" aria-hidden="true"></i></div></div><i class="nrb-scan" aria-hidden="true"></i><p class="nrb-sr" aria-live="polite"></p><p class="nrb-line nrb-meas whole" aria-hidden="true"></p></div></div>'
       + '<nav class="nrb-bar" aria-label="The narrator’s controls"><button type="button" class="nrb-b nrb-back" title="Back (←)" aria-label="Back">' + CHEVL + '<span>Back</span></button>'
       + '<span class="nrb-keys" aria-hidden="true"><kbd>Space</kbd>goes on</span><button type="button" class="nrb-b plain nrb-auto" aria-pressed="false" title="Play for me: the pages turn by themselves at a reading pace (Space)" hidden><i class="nrb-ai" aria-hidden="true"></i><span>Play for me</span></button><span class="nrb-pg" aria-hidden="true"></span><div class="nrb-time" role="group" aria-label="The introduction’s timeline" hidden></div><span class="nrb-sp"></span>'
@@ -61,7 +61,7 @@
     root.appendChild(el);
     var q = function (s) { return el.querySelector(s); };
     parts = { time: q('.nrb-time'), pane: q('.nrb-pane'), face: q('.nrb-face'), img: q('.nrb-pane img'), mono: q('.nrb-pane b'), name: q('.nrb-name'), meta: q('.nrb-meta'), dots: q('.nrb-dots'), x: q('.nrb-x'), says: q('.nrb-says'), wrap: q('.nrb-lwrap'), inner: q('.nrb-linner'),
-      line: q('.nrb-line'), car: q('.nrb-car'), scan: q('.nrb-scan'), sr: q('.nrb-sr'), meas: q('.nrb-meas'), back: q('.nrb-back'), keys: q('.nrb-keys'), pgn: q('.nrb-pg'), skip: q('.nrb-skip'), era: q('.nrb-era'), cf: q('.nrb-cf'), cfKeep: q('.nrb-cf-keep'), cfGo: q('.nrb-cf-go'), auto: q('.nrb-auto'), next: q('.nrb-next'), nextS: q('.nrb-next small'), nextL: q('.nrb-next b') };
+      line: q('.nrb-line'), car: q('.nrb-car'), scan: q('.nrb-scan'), sr: q('.nrb-sr'), meas: q('.nrb-meas'), back: q('.nrb-back'), keys: q('.nrb-keys'), pgn: q('.nrb-pg'), skip: q('.nrb-skip'), era: q('.nrb-era'), sub: q('.nrb-sub'), cf: q('.nrb-cf'), cfKeep: q('.nrb-cf-keep'), cfGo: q('.nrb-cf-go'), auto: q('.nrb-auto'), next: q('.nrb-next'), nextS: q('.nrb-next small'), nextL: q('.nrb-next b') };
     parts.next.addEventListener('click', function () { next(); });
     parts.auto.addEventListener('click', function () { auto(!AU.on); });
     el.addEventListener('pointerenter', function (e) { if (e.pointerType === 'touch') return; AU.hover = true; autoHold(); });
@@ -165,6 +165,9 @@
     if (intro) { var d = ''; for (var i = 0; i < cur.beats.length; i++) d += '<i class="' + (i < bi ? 'on' : i === bi ? 'now' : '') + '"></i>'; parts.dots.innerHTML = d; parts.dots.style.setProperty('--nrb-dw', Math.max(4, Math.min(12, Math.floor(220 / cur.beats.length) - 3)) + 'px'); } else parts.dots.innerHTML = '';
     var ev = cur.time ? timeSync() : null;
     parts.meta.innerHTML = cur.meta ? cur.meta(B, bi, ev) : '';
+    /* EN-5c-pick6: a Substack piece that covers this scene, as a small link in the era's own look */
+    var lk = cur.mode !== 'line' && cur.link ? cur.link(bi) : null; parts.sub.hidden = !lk;
+    if (lk && parts.sub.getAttribute('href') !== lk[1]) { parts.sub.setAttribute('href', lk[1]); parts.sub.querySelector('span').textContent = 'Related · ' + lk[0]; parts.sub.setAttribute('aria-label', 'Related piece: ' + lk[0] + ', on Substack (opens in a new tab)'); parts.sub.title = lk[0] + ' · ' + lk[2] + ' · on Substack'; }
   }
   /* ---------- the timeline: one bar under the caption; an event unlocks when the telling first reaches its beat, and an unlocked one is a way back ---------- */
   function evOf(i) { var T = cur.time, e = 0; for (var k = 0; k < T.length; k++) if (T[k].at <= i) e = k; return e; }
@@ -177,9 +180,13 @@
     var T = cur.time, e = evOf(bi), fresh = e > cur.tmax; if (fresh) cur.tmax = e;
     var a = T[e].at, z = e < T.length - 1 ? T[e + 1].at : cur.beats.length, fr = Math.min(1, (bi - a + (pg.length ? pi / pg.length : 0)) / Math.max(1, z - a));
     parts.time.style.setProperty('--nrb-tp', Math.min(100, (e + fr) / (T.length - 1) * 100).toFixed(2) + '%');
-    var tight = parts.time.clientWidth / (T.length - 1) < 43;
+    /* EN-5c-pick6: where the dates stand close (the longue durée's 22 on a laptop), a date shows only where it does not touch its neighbour; the date
+       of now always shows, and the dates beside it step back for it (before: every date of four or five letters showed, and they ran together) */
+    var nT = T.length, step = parts.time.clientWidth / Math.max(1, nT - 1), tight = step < 43, show = [];
+    if (tight) { var lw = function (x) { return String(T[x].y).length * 6.4 + 8; }, last = -1e9, lastW = 0; show[e] = 1;
+      for (var x = 0; x < nT; x++) { var px = x * step; if (x === e) { last = px; lastW = lw(x); continue; } if (px - last >= (lastW + lw(x)) / 2 + 3 && Math.abs(px - e * step) >= (lw(x) + lw(e)) / 2 + 3) { show[x] = 1; last = px; lastW = lw(x); } } }
     Array.prototype.forEach.call(parts.time.querySelectorAll('.nrb-ev'), function (b, k) {
-      var open = k <= cur.tmax, wide = function (x) { return T[x] && T[x].y.length > 5; }, hid = tight && k !== e && (wide(k) || (wide(e) && Math.abs(k - e) === 1));   /* where the dates stand close, a long one shows only while it is now, and its neighbours step back for it */
+      var open = k <= cur.tmax, hid = tight && !show[k];
       b.className = 'nrb-ev ' + (k === e ? 'now' : open ? 'done' : 'lock') + (hid ? ' hid' : '') + (fresh && k === e && !rm() ? ' pop' : ''); b.disabled = !open;
       b.title = open ? T[k].y + ' · ' + T[k].t : ''; b.setAttribute('aria-label', open ? T[k].y + ': ' + T[k].t + (k === e ? ' (now)' : '. Go back here') : 'Not reached yet'); if (k === e) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
     });
@@ -294,7 +301,7 @@
     if (!el) build();
     if (cur) drop('replace');
     var my = ++seq;
-    cur = { id: o.id, mode: mode, who: o.who, pace: o.pace || null, time: mode === 'intro' && o.time && o.time.length > 1 && skinOf(o.who) === 'lens' ? o.time : null, tmax: -1, beats: o.beats, meta: o.meta, onBeat: o.onBeat, onCue: o.onCue, onPage: o.onPage, onEnd: o.onEnd, hold: o.hold || null, eraOf: o.eraOf || null, place: o.place, endLabel: o.endLabel, speed: o.speed, alt: o.alt || null, noSkip: !!o.noSkip, autoplay: !!o.autoplay && mode === 'intro', mark: o.mark || null, extra: o.extra || null, busy: o.busy || null, rows: o.rows || (mode === 'line' ? 0 : (PH() ? (window.innerHeight >= 780 ? 6 : 5) : (softOf(o.who) ? 3 : 4))), back: document.activeElement && document.activeElement !== document.body ? document.activeElement : null, keep: !!o.keepFocus };
+    cur = { id: o.id, mode: mode, who: o.who, pace: o.pace || null, time: mode === 'intro' && o.time && o.time.length > 1 && skinOf(o.who) === 'lens' ? o.time : null, tmax: -1, beats: o.beats, meta: o.meta, onBeat: o.onBeat, onCue: o.onCue, onPage: o.onPage, onEnd: o.onEnd, hold: o.hold || null, eraOf: o.eraOf || null, link: o.link || null, place: o.place, endLabel: o.endLabel, speed: o.speed, alt: o.alt || null, noSkip: !!o.noSkip, autoplay: !!o.autoplay && mode === 'intro', mark: o.mark || null, extra: o.extra || null, busy: o.busy || null, rows: o.rows || (mode === 'line' ? 0 : (PH() ? (window.innerHeight >= 780 ? 6 : 5) : (softOf(o.who) ? 3 : 4))), back: document.activeElement && document.activeElement !== document.body ? document.activeElement : null, keep: !!o.keepFocus };
     el.dataset.mode = mode; el.dataset.tab = o.id; who(o.who);
     parts.skip.textContent = mode === 'line' ? (o.alt ? o.alt.label : '') : PH() ? 'Skip' : (o.skip || 'Skip the introduction');
     if (mode !== 'line' && o.skipLabel) parts.skip.setAttribute('aria-label', o.skipLabel); else parts.skip.removeAttribute('aria-label'); parts.skip.title = mode !== 'line' && o.skipLabel ? o.skipLabel + ' (Esc)' : '';

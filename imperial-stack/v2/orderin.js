@@ -19,6 +19,9 @@
   var X = window.ISX; if (!X) return;
   var KEY = 'isx-enter-profit';   /* the tab's one browser key: the same one the entry screen used, so nobody who has met the tab is made to sit through it */
   var S0 = X.orrEn = X.orrEn || { on: false, k: 0, fired: [], seen: false };
+  /* EN-5c-pick6 (Elias, 17 Dec: “the lack of change from the british era to the american one is problematic … reminiscent of movies from the 60's 70's in the
+     quality of the colour movies”): the American era (1944 to the early 1980s, data-era="telex") in colour film; three looks, ?am=a|b|c (kept), A by default */
+  (function () { try { var q = /[?&]am=([abc])\b/.exec(location.search), U = X.util; if (q && U && U.stSet) U.stSet('isx-am', q[1]); var v = q ? q[1] : U && U.stGet ? U.stGet('isx-am') : ''; X.root.dataset.am = v === 'b' || v === 'c' ? v : 'a'; } catch (e) { X.root.dataset.am = 'a'; } })();
   var SHORT = { full: ['us', 'al', 'alp', 'ru', 'cn', 'r0', 'r1', 'r2', 'r3', 'r4', 'rim', 'rimI', 'rimF'], names: ['rn0', 'rn1', 'rn2', 'rn3', 'nm0', 'nm1', 'nm2', 'nm3'], pilAll: ['pil', 'pil1', 'pil2', 'pil3', 'pilB', 'pilX1', 'pilX3'] };
   /* this file's own parts of the picture (the stage's flags are in stage8.js FLAGS) */
   var ENF = ['gbSun', 'gbRing', 'gbIn', 'gbOut', 'gbLoan', 'gbLoop', 'gbPulse', 'gbRiv', 'gbSteel', 'gbFin', 'gbFence', 'gbPref', 'gbSter', 'gbWar', 'gb49', 'cw44', 'cwPole', 'cwBloc', 'cwGone', 'conv', 'ghost', 'count', 'roy', 'iph',
@@ -159,7 +162,7 @@
       /* EN-1b (13 Dec): the box speaks to whichever stage is drawn NOW (X.orrEnLive), not to the one that opened it. The page draws the stage
          again when its room changes (a resize; the rows under the board stepping aside); the box then still held the old, detached stage:
          its place was measured on nothing (the lens left through the top of a laptop's window) and its cues changed a picture nobody saw. */
-      X.narrator.open({ id: 'profit', who: D.who, beats: B, at: S0.k, meta: meta, autoplay: true, mark: function (n) { return !!(X.en4 && X.en4.mark && X.en4.mark(n)); }, extra: function () { return X.en4 && X.en4.extra ? X.en4.extra() : 0; }, busy: function () { return !!(X.en4 && X.en4.busy && X.en4.busy()) || anRun(); }, pace: function (k) { return PACE[eraOf(k)]; }, place: function (ph, mode) { return X.orrEnLive.place(ph, mode); }, time: TIME, free: !!S0.free || !!(X.util && X.util.stGet && X.util.stGet(KEY + '-done')), noSkip: true, eraOf: eraOf, endLabel: D.end, hold: function () { return !!(X.en4 && X.en4.hold()); },
+      X.narrator.open({ id: 'profit', who: D.who, beats: B, at: S0.k, meta: meta, autoplay: true, mark: function (n) { return !!(X.en4 && X.en4.mark && X.en4.mark(n)); }, extra: function () { return X.en4 && X.en4.extra ? X.en4.extra() : 0; }, busy: function () { return !!(X.en4 && X.en4.busy && X.en4.busy()) || anRun(); }, pace: function (k) { return PACE[eraOf(k)]; }, place: function (ph, mode) { return X.orrEnLive.place(ph, mode); }, time: TIME, free: !!S0.free || !!(X.util && X.util.stGet && X.util.stGet(KEY + '-done')), noSkip: true, eraOf: eraOf, link: function (k) { return B[k] && D.subs && D.subs[B[k].id] || null; }, endLabel: D.end, hold: function () { return !!(X.en4 && X.en4.hold()); },
         onBeat: function (i, dir) { X.orrEnLive.beat(i, dir); },
         onCue: function (i, names, pi, all) { X.orrEnLive.cue(all); },
         onEnd: function (how) { X.orrEnLive.end(how, true); } });
