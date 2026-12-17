@@ -22,7 +22,7 @@
   cue('late', 1, 'fenced it in', 'A:empire');
   cue('late', 1, 'imperial preference', 'A:abdulla');
   cue('history', 1, 'The end of history', 'A:fuku');
-  cue('y1944', 0, 'at Bretton Woods', 'A:mwh');   /* EN-5c-pick2: the reel's pieces (look C and the others alike) */
+  /* EN-5c-pick4: the hotel's cue moved to 1944's new first page (below), where the reel opens on it */
 
   /* ---------- EN-4 phase 5 (Elias, 15 Dec): where a sentence has an event, the camera goes to it (C:…, v2/stage8.js) and the picture shows it (ev5…,
      v2/orderin.js EV: a dated tag with its source). Sentences unchanged; the cues ride on words already in them. ---------- */
@@ -47,6 +47,10 @@
   /* ---------- the two added pages ---------- */
   at('y1944').pages.push({ s: 'What came out instead was a system built on the dollar, pegged to gold at $35 an ounce, in which only the debtors had to adjust.', tag: 'v', cue: [['pegged to gold at $35 an ounce', 'ev5peg']] });
   cue('y1944', 2, 'a system built on the dollar', 'A:fact');   /* EN-5c-pick2: on the page just added */
+  /* EN-5c-pick4 (Elias, 17 Dec: transition “A then C”): the ledger turns at the end of the war's claims (war2, below; v2/en5-maps.js draws it),
+     and 1944 opens on the Mount Washington Hotel, full frame, with the 44 delegations arriving on the map as seats before any line on
+     Britain's debts. The sentence is a draft; the hotel and the count are the archive's own (the postcard; the Final Act, 22 July 1944). */
+  at('y1944').pages.unshift({ s: 'In July 1944, forty-four delegations met at a hotel in the White Mountains of New Hampshire, at Bretton Woods.', tag: 'n', cue: [['at Bretton Woods', 'A:mwh'], ['forty-four delegations', 'bw44']] });
   at('two').pages.push({ s: 'Europe was recovering from the Second World War, could export to American markets, and the Americans provided the security umbrella. This was of course not without self-interest, as the Americans needed a thriving bulwark against communism.', tag: 'v', cue: [['the security umbrella', 'C:iso:USA+GBR+FRA+DEU']] });
 
   /* ---------- the scenes the telling adds (est: a title card; reel: the newsreel) ---------- */
@@ -65,9 +69,13 @@
     /* EN-5c, 16 Dec: the cross-cut (EN-5a's order 2, set by the build handoff; Elias did not remember choosing 1949, and this is why): the war's claims on London
        come after 1932; 1949 lands inside the dollar order, after the 1944 pages, because on 18 September 1949 sterling was devalued from $4.03 to $2.80
        (run U, row 90) and the clock only runs forward. C1's line is a draft; C2's is his (l6), with “it” named as Britain for this place (draft). */
-    C1: { id: 'war2', t: 'The war’s claims', y: 0, clk: '1945', scene: 'gb', era: 'type', on: ['gbSun', 'gbRing', 'gbLoop', 'gbRiv', 'gbFin', 'gbFence', 'gbPref', 'gbSter', 'gbWar'], play: ['gbWar'], pages: [{ s: 'During the war Britain paid its colonies in promises: claims on London, kept in London, that grew every year it fought.', tag: 'n' }] },
+    C1: { id: 'war2', t: 'The war’s claims', y: 0, clk: '1945', scene: 'gb', era: 'type', on: ['gbSun', 'gbRing', 'gbLoop', 'gbRiv', 'gbFin', 'gbFence', 'gbPref', 'gbSter', 'gbWar'], play: ['gbWar'], pages: [{ s: 'During the war Britain paid its colonies in promises: claims on London, kept in London, that grew every year it fought.', tag: 'n' },
+      { s: 'By the end of 1945 the ledger ran to more than £3.5 billion. Its next page would be kept in dollars, and written in Washington.', tag: 'n' }] },   /* EN-5c-pick4: the ledger's turn (draft; the figure: Bank of England, see the sources) */
     C2: { id: 'y1949', t: '1949', y: 0, clk: '1949', scene: 'gb', era: 'telex', on: ['gbSun', 'gbRing', 'gbLoop', 'gbRiv', 'gbFin', 'gbFence', 'gbPref', 'gbSter', 'gbWar', 'gb49'], play: ['gb49'], pages: [{ s: 'After the war, Britain effectively shook down its former colonies: in 1949 it devalued sterling by 30 per cent while most of those balances were still unsettled, and what it owed them, measured in dollars, shrank by almost a third overnight.', tag: 'v', cue: [['devalued sterling by 30 per cent', 'ev5dev']] }] },
-    E5: { id: 'e-now', t: 'The calm before the storm', est: 'now', y: 2001, lay: 'earn', scene: '', on: ['full', 'names'], cam: 'cn', pages: [{ s: 'From 2001. The calm before the storm: one market, two poles.', tag: 'n' }] }   /* pick3b: draft (Elias, 16 Dec); was “Today” · “2001 to today. One market, two poles: the order as it stands.” */
+    E5: { id: 'e-now', t: 'The calm before the storm', est: 'now', y: 2001, lay: 'earn', scene: '', on: ['full', 'names'], cam: 'cn', pages: [{ s: 'From 2001. The calm before the storm: one market, two poles.', tag: 'n' }] },   /* pick3b: draft (Elias, 16 Dec); was “Today” · “2001 to today. One market, two poles: the order as it stands.” */
+    /* EN-5c-pick4 (Elias, 17 Dec: “Yes split, but I believe the current last portrait should stay as the last one”): an era from 2014, its own card,
+       the triad kept as now14 since pick3b; the narrator keeps the present portrait. Words: drafts. */
+    E6: { id: 'e-14', t: 'Interdependence as a weapon', est: 'y2014', y: 2014, lay: 'earn', scene: '', on: ['full', 'names'], cam: 'all', pages: [{ s: 'From 2014. Sanctions on Russia’s financial system: interdependence becomes a weapon.', tag: 'n' }] }
   };
   /* ---------- the longue durée (deep: 1). [scene id, after which beat, era, clock, pages] ---------- */
   var DEEP = [
@@ -107,12 +115,36 @@
       'Keynes had proposed an international clearing union with its own currency, the bancor, and a rule that cut both ways: countries that piled up surpluses would be penalised as severely as those that ran deficits. The United States, then the world’s great creditor, vetoed it.',
       'It did prove serviceable. The question is to whom.']],
     ['l8', 'One bloc', 'l7', 'telex', '1947', ['The bargain that was meant to include everyone became the economic constitution of one bloc.']],
-    ['l9', 'London, the hub', 'two', 'telex', '1960', ['This offshore pool of dollars, the eurodollar market, sat outside every state’s rulebook, and Washington tolerated and then encouraged it.']],
+    /* EN-5c-pick4: the semi-planned order (his words, thesis and Part III of the draft, first and last; the middle two drafts, after Helleiner ch. 2–3 and Daunton) */
+    ['l8b', 'The semi-planned order', 'l8', 'telex', '1949', [
+      'Bretton Woods enabled export-led growth in Western Europe and Japan through fixed exchange rates, capital controls, and guaranteed access to US markets.',
+      'The controls were meant: the conference endorsed them on purpose, and Marshall aid paid for what Europe could not yet earn.',
+      'Nothing obliged a surplus country to revalue. The pegs of 1949, 4.20 marks and 360 yen to the dollar, grew cheaper as Germany and Japan grew stronger.',
+      'The absorber of that era was the American state itself, sending dollars abroad.'], [['Marshall aid', 'bwM'], ['The pegs of 1949', 'bwP']]],
+    ['l9', 'London, the hub', 'two', 'telex', '1960', ['This offshore pool of dollars, the eurodollar market, sat outside every state’s rulebook, and Washington tolerated and then encouraged it.',
+      'It began in London in the late 1950s. After the sterling crisis of 1957, London’s bankers turned to lending in dollars, and the Bank of England let them.',
+      'Some of the first dollars were Soviet. After Hungary in 1956, Moscow feared a freeze in New York and kept its dollars in London instead.',
+      'When Washington taxed the outflow of capital from 1963, American banks followed the dollars to London, and Washington let them go: the market made the dollar attractive to hold.']],   /* pick4: pages 2–4 drafts, after Helleiner ch. 4 and Daunton ch. 21 */
     ['l10', '1971', 'l9', 'telex', '1971', ['In August 1971 the gold link was severed; the world economy remained dollar-centred, now without formal constraint on the US deficit. The result was not the resolution of contradiction but its reorganisation.'], [['the gold link was severed', 'A:nixon']]],
-    ['l11', 'The petrodollar and the bailiff', 'l10', 'telex', '1974', [
+    ['l10a', 'Opening the borders to money', 'l10', 'telex', '1974', [
+      'Then Washington chose to open the borders to money. It refused the joint capital controls that Western Europe and Japan proposed in 1972–74, and lifted its own in January 1974.',
+      'John Connally, Nixon’s Treasury Secretary, had told the Europeans: “the dollar may be our currency but it’s your problem.”',
+      'In 1976 the IMF’s Second Amendment named capital beside goods and services. Eric Helleiner calls the strategy the “dollar weapon”.']],   /* pick4: its own scene, so the 1971 front page keeps l10 (drafts, after Helleiner ch. 5 and Daunton ch. 17) */
+    ['l10b', 'The oil shock', 'l10a', 'telex', '1974', [
+      'In 1973 and 1974 the price of oil quadrupled, and the question became who would bank the exporters’ windfall.',
+      'Europe and the IMF’s managing director, Johannes Witteveen, wanted to recycle it through the Fund. The United States vetoed the plan in January 1974, and a second one in 1975.',
+      'An American report of July 1974 expected US markets to receive the largest share of the Arab money. By the late 1970s, 83 per cent of Saudi assets were held in dollars.']],   /* pick4: drafts, after Helleiner ch. 5 (Spiro 1989) and Daunton ch. 19 */
+    ['l11', 'The petrodollar and the bailiff', 'l10b', 'telex', '1974', [
       'The absorber was Wall Street: the banks lent the oil money on to the Global South.',
       'A financial crisis in the periphery does not weaken the regime; it feeds it.',
       'That is what I mean by the weaponisation of capital flows: they are not meant to balance. They are the imperial arm of American financial planning.']],
+    /* EN-5c-pick4: the debt crisis, told in order (drafts, after Helleiner ch. 8; inflation: BLS CPI-U annual averages) */
+    ['l11b', 'Mexico, 1982', 'l11', 'telex', '1982', [
+      'Then the Federal Reserve raised interest rates to break inflation, which fell from 13.5 per cent in 1980 to 3.2 per cent in 1983.',
+      'The real interest rate on bank loans to developing countries went from 0.8 per cent, the average of 1971–80, to 11.0 per cent in 1982.',
+      'On 12 August 1982 Mexico’s finance minister, Jesús Silva Herzog, called Washington: Mexico, owing more than $80 billion, could not pay.',
+      'Washington bridged the gap with $1 billion paid in advance for Mexican oil and $1.85 billion through the Bank for International Settlements. About $30 billion had already fled Mexico since 1978.',
+      'On 1 September the president, José López Portillo, nationalised the banks and imposed exchange controls. On 1 December his successor, Miguel de la Madrid, reversed course, and an IMF programme became the condition for the banks’ new money.']],
     ['l12', '1997', 'again', 'term', null, ['The same playbook ran during the Asian financial crisis of 1997, after which many countries, wary of ever needing the IMF again, started to run surpluses and pile up dollar reserves as self-insurance, and thus reinforced the same system.']],
     ['l13', 'The euro', 'l12', 'term', null, [
       'In fact, as I argued in A Civilisation Worth Defending, the euro was the crystallisation of the same imperial logic of open capital flows, only within the EU.',
@@ -135,7 +167,7 @@
   I.forEach(function (b) { out.push(b); });
   var before = function (id, b) { var k = pos(id); out.splice(k < 0 ? out.length : k, 0, b); };
   var after = function (id, b) { var k = pos(id); out.splice(k < 0 ? out.length : k + 1, 0, b); };
-  before('britain', ADD.E1); before('rivals', ADD.E2); before('late', ADD.R1); before('y1944', ADD.E3); before('y1991', ADD.E4); before('billion', ADD.E5);
+  before('britain', ADD.E1); before('rivals', ADD.E2); before('late', ADD.R1); before('y1944', ADD.E3); before('y1991', ADD.E4); before('billion', ADD.E5); before('west', ADD.E6);
   after('late', ADD.C1); after('y1944', ADD.C2);   /* EN-5c: the cross-cut */
   /* a deep beat stands on the picture its scene comes after: the beat's own flags and every flag its lines fired */
   var inherit = function (b) { var o = (b.on || []).slice(); (b.pages || []).forEach(function (p) { (p.on || []).forEach(function (f) { o.push(f); }); (p.cue || []).forEach(function (c) { c.slice(1).forEach(function (f) { if (!/^A:/.test(f)) o.push(f); }); }); }); return o; };
@@ -155,6 +187,7 @@
   var tAfter = function (id, ev) { for (var k = 0; k < D.time.length; k++) if (D.time[k][0] === id) { D.time.splice(k + 1, 0, ev); return; } };
   tAfter('rivals', ['war', '1914', 'The war']); tAfter('two', ['l10', '1971', 'The gold link severed']);
   D.time.unshift(['l1', '1300s', 'Three times before']);
+  tAfter('l10', ['l11b', '1982', 'Mexico']); for (var tk = 0; tk < D.time.length; tk++) if (D.time[tk][0] === 'west') { D.time.splice(tk, 0, ['e-14', '2014', 'A weapon']); break; }   /* pick4 (drafts) */
   tAfter('l1', ['l2x', '2026', 'Then and now']); tAfter('l2x', ['l3', '1689', 'Amsterdam']);   /* pick3b: the excursion to 2026 has its own mark, so the box no longer says 1300s over Ukraine (drafts) */
 
   /* EN-4 phase 5: the sources of the events' tags (drafts) */
@@ -163,6 +196,8 @@
     'Articles of Agreement of the International Monetary Fund, Bretton Woods, 22 July 1944: par values expressed in gold or in the US dollar of the gold content of 1 July 1944, that is $35 an ounce (the price set on 31 January 1934).',
     'The Agreement on Trade-Related Aspects of Intellectual Property Rights (TRIPS), Annex 1C of the Marrakesh Agreement Establishing the World Trade Organization, signed 15 April 1994, in force 1 January 1995 (link not stored).',
     'The North Atlantic Treaty, Washington, 4 April 1949. The Warsaw Pact (Treaty of Friendship, Co-operation and Mutual Assistance), Warsaw, 14 May 1955. The Treaty on European Union, Maastricht, 7 February 1992.',
+    'The sterling balances: £3,567 million at the end of 1945 (old series), £2,327 million of it held by overseas sterling countries; India and Egypt the largest holders. Bank of England, “Overseas sterling holdings”, Quarterly Bulletin, 1963. The Reserve Bank of India’s sterling holdings: £1,250.8 million on 28 December 1945 (Hansard, written answer, 17 April 1947). Egypt: £402 million in mid-1945 (Marcelo de Paiva Abreu, PUC-Rio discussion paper 661).',
+    'Bretton Woods to 1982 (pick4, drafts; page numbers not collected this round): Eric Helleiner, States and the Reemergence of Global Finance (1994), ch. 2–3 (controls endorsed; Marshall aid), ch. 4 (London from 1957; the Bank of England; US controls from July 1963), ch. 5 (the C-20, 1972–74; US controls ended January 1974; the vetoed IMF facilities of 1974 and 1975; the US report of July 1974; 83 per cent of Saudi assets in dollars, after Spiro 1989; the Second Amendment, 1976; the “dollar weapon”), ch. 8 (real rates 0.8 to 11.0 per cent; Mexico, 12 August to 1 December 1982). Martin Daunton, The Economic Government of the World, 1933–2023 (2023): undervalued pegs; Soviet dollars in London after 1956, the Moscow Narodny Bank (ch. 21); Connally (ch. 17); the oil price (ch. 19). The pegs: ¥360 from 25 April 1949; DM 4.20 from September 1949. US inflation: BLS, CPI-U annual averages (link not stored).',
     'Where the centre stood: Giovanni Arrighi’s systemic cycles of accumulation, The Long Twentieth Century (1994): the Genoese (fifteenth to early seventeenth century), the Dutch (late sixteenth through most of the eighteenth), the British (mid-eighteenth to early twentieth), the American (late nineteenth to today); the dates are his and approximate.');
   /* the two depths: the pattern leaves out the deep scenes */
   D.depths = {

@@ -432,7 +432,7 @@ const base = process.argv[2] || 'http://127.0.0.1:8731/imperial-stack/';
     await run('EN-5c-pick' + t + ': Britain’s opening, Arrighi’s chart', '#profit', seen, w, h, en4('e-britain', 0, async p => { await p.evaluate(() => ISX.en4.hold()); await p.waitForTimeout(900); }));
     await run('EN-5c-pick' + t + ': 1944, the handover (colour film C, the reel)', '#profit', seen, w, h, en4('y1944'));
     if (w > 640) await run('EN-5c-pick' + t + ': the Full screen note (a frame that blocks it)', '#profit', seen, w, h, en4('y1944', 0, async p => { await p.evaluate(() => { Object.defineProperty(document, 'fullscreenEnabled', { value: false, configurable: true }); document.querySelector('.en5-fs').click(); }); await p.waitForTimeout(400); }));
-    await run('EN-5c' + t + ': 1944, the peg (colour film B)', '#profit', { ...seen, 'isx-film': 'b' }, w, h, en4('y1944', 2));
+    await run('EN-5c' + t + ': 1944, the peg (colour film B)', '#profit', { ...seen, 'isx-film': 'b' }, w, h, en4('y1944', 3));   /* pick4: 1944 gained a first page, so the peg is page 4 */
     await run('EN-5c' + t + ': 1949, the devaluation', '#profit', seen, w, h, en4('y1949'));
     await run('EN-5c' + t + ': the Cold War page, legibility', '#profit', seen, w, h, en4('two'));
     /* EN-5c-pick3 (16 Dec 2026): the entry screen on the world map; a map scene; the small map beside the orrery; a paper mid-unfold */
@@ -447,6 +447,12 @@ const base = process.argv[2] || 'http://127.0.0.1:8731/imperial-stack/';
       await p.evaluate(id => { const B = ISX.LINES.profit.beatsOf('longue'); ISX.narrator.go(B.findIndex(b => b.id === id)); }, id); for (let i = 0; i < keys; i++) { await p.evaluate(() => { if (window.LINE) LINE.finish(); ISX.narrator.next(); }); await p.waitForTimeout(250); } await p.waitForTimeout(6500); };
     await run('EN-5c-pick3b' + t + ': the wars of Italy, what the money bought', '#profit', seen, w, h, deep('l2', 7));
     await run('EN-5c-pick3b' + t + ': Then and now, the rise charts', '#profit', seen, w, h, deep('l2x', 4));
+    /* EN-5c-pick4 (17 Dec 2026): the ledger turned; 1944's 44 delegations; a card open (the Moscow Narodny Bank); Mexico's charts; the 2014 card */
+    await run('EN-5c-pick4' + t + ': 1945, the ledger turned to dollars', '#profit', seen, w, h, en4('war2', 1));
+    await run('EN-5c-pick4' + t + ': 1944, the 44 delegations', '#profit', seen, w, h, en4('y1944'));
+    await run('EN-5c-pick4' + t + ': the eurodollar, a card open', '#profit', seen, w, h, async p => { await deep('l9', 3)(p); await p.evaluate(() => { const b = [...document.querySelectorAll('.en5-ck')].find(e => e.style.visibility !== 'hidden'); if (b) b.click(); }); await p.waitForTimeout(400); });
+    await run('EN-5c-pick4' + t + ': Mexico 1982, the charts', '#profit', seen, w, h, deep('l11b', 1));
+    await run('EN-5c-pick4' + t + ': from 2014, its card', '#profit', seen, w, h, en4('e-14'));
     await run('EN-4' + t + ': “Tell it again”, the choice of depth', '#profit', seen, w, h, async p => { await p.waitForFunction(() => ISX.orrEnLive && ISX.en4, null, { timeout: 30000 }); await p.evaluate(() => ISX.orrEnLive.pick()); await p.waitForTimeout(600); }); }
   await run('EN-4: the help menu without “About this map”, with the analytics notice', '#circuit', seen, 1440, 900, async p => { await p.click('#isx-helpb'); await p.waitForTimeout(300); });
   await b.close();

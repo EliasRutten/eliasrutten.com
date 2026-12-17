@@ -75,12 +75,14 @@
 
   function make(host, o) {
     o = o || {}; var W = o.world || X.en5World; if (!W || !host) return null;
-    var root = document.createElement('div'); root.className = 'en5-mk ' + (o.cls || ''); root.setAttribute('aria-hidden', 'true'); var M0vsz = /mini/.test(o.cls || '') ? .62 : /intro/.test(o.cls || '') ? 1.45 : 1.1;
+    var root = document.createElement('div'); root.className = 'en5-mk ' + (o.cls || '');   /* pick4: the drawing and its caption are hidden from assistive technology, the card buttons are not */ var M0vsz = /mini/.test(o.cls || '') ? .62 : /intro/.test(o.cls || '') ? 1.45 : 1.1;
     var sv = el('svg', { preserveAspectRatio: 'xMidYMid meet' }), defs = '';
     var land = '<path class="ld" id="' + (o.id || 'mk' + Math.random().toString(36).slice(2, 7)) + '-l" d="' + W.land + '"/>';
     var wrap = W.K ? '<use class="ld2" href="#' + land.match(/id="([^"]+)"/)[1] + '" x="' + W.W + '"/><use class="ld2" href="#' + land.match(/id="([^"]+)"/)[1] + '" x="' + (-W.W) + '"/>' : '';
     sv.innerHTML = defs + '<path class="gr" d="' + (W.grat || '') + '"/><g class="wl"><path class="w1" d="' + W.land + '"/><path class="w2" d="' + W.land + '"/><path class="w3" d="' + W.land + '"/><path class="w4" d="' + W.land + '"/></g>' + land + wrap + '<g class="cs"></g><g class="lb"></g><g class="lg"></g><g class="se"></g>';
-    root.appendChild(sv); var cap = document.createElement('p'); cap.className = 'cap'; root.appendChild(cap);
+    sv.setAttribute('aria-hidden', 'true'); sv.setAttribute('focusable', 'false');
+    root.appendChild(sv); var cap = document.createElement('p'); cap.className = 'cap'; cap.setAttribute('aria-hidden', 'true'); root.appendChild(cap);
+    var hot = document.createElement('div'); hot.className = 'en5-hot'; root.appendChild(hot);   /* EN-5c-pick4: the buttons of items that open a card */
     host.appendChild(root);
     var gC = sv.querySelector('.cs'), gL = sv.querySelector('.lg'), gS = sv.querySelector('.se'), gB = sv.querySelector('.lb');
     var M = { el: root, sv: sv, W: W, items: [], cam: null, cam0: null, camT0: 0, camMs: 0, raf: 0, box: null, safe: o.safe, u: 1, k: '', vsz: M0vsz };
@@ -123,7 +125,7 @@
       else if (it.k === 'rise') {   /* EN-5c-pick3b: what war spending made rise, at the place it was made: two bars (before, after) and a ghost for a goal, or, with q, a plain rising mark */
         g = el('g', { class: 'rs ' + (it.cls || '') }); var ox = it.ox || 0, oy = it.oy || 0, h = '<path class="ld" d="M0 0L' + ox + ' ' + oy + '"/><circle class="pd" r="2.6"/><g class="ch" transform="translate(' + ox + ' ' + oy + ')">';
         if (it.q) h += '<path class="qm" d="M0 0v-6h5v6M7 0v-11h5V0M14 0v-17h5V0M-1 0h21M10-21l4.5-5 4.5 5"/><text class="n" x="26" y="-12">' + esc(it.n) + '</text>' + (it.d ? '<text class="d" x="26" y="3">' + esc(it.d) + '</text>' : '');
-        else { var mx = Math.max(it.v1, it.goal || 0), H = it.H || 54, h0 = Math.max(2, H * it.v0 / mx), h1 = H * it.v1 / mx, sp = it.sp || 36, bw = 16, c0 = bw / 2, c1 = sp + bw / 2, c2 = 2 * sp + bw / 2; it.h1 = h1;   /* pick3b, looked at: bars set wider apart, so the years under them no longer run together */
+        else { var mx = Math.max(it.v0, it.v1, it.goal || 0), H = it.H || 54, h0 = Math.max(2, H * it.v0 / mx), h1 = H * it.v1 / mx, sp = it.sp || 36, bw = 16, c0 = bw / 2, c1 = sp + bw / 2, c2 = 2 * sp + bw / 2; it.h1 = h1;   /* pick3b, looked at: bars set wider apart, so the years under them no longer run together */
           h += '<text class="n" x="0" y="' + (-H - 26) + '">' + esc(it.n) + '</text>' + (it.d ? '<text class="d u" x="0" y="' + (-H - 11) + '">' + esc(it.d) + '</text>' : '') +
             '<rect class="b0" x="0" y="' + (-h0) + '" width="' + bw + '" height="' + h0 + '"/><rect class="b1" x="' + sp + '" y="0" width="' + bw + '" height="0"/>' +
             (it.goal ? '<rect class="bg" x="' + 2 * sp + '" y="' + (-H) + '" width="' + bw + '" height="' + H + '"/><text class="d v" x="' + c2 + '" y="' + (-H - 3) + '">' + esc(it.ag || '') + '</text><text class="d y" x="' + c2 + '" y="13">' + esc(it.yg || 'goal') + '</text>' : '') +
@@ -131,8 +133,34 @@
             '<text class="d y" x="' + c0 + '" y="13">' + esc(it.y0) + '</text><text class="d y" x="' + c1 + '" y="13">' + esc(it.y1) + '</text>'; }
         g.innerHTML = h + '</g>'; gS.appendChild(g); it.p = pt(W, it.at); }
       else if (it.k === 'lab') { g = el('g', { class: 'la ' + (it.cls || '') }); g.innerHTML = '<text class="n">' + esc(it.n) + '</text>' + (it.d ? '<text class="d">' + esc(it.d) + '</text>' : ''); gB.appendChild(g); it.p = pt(W, it.at); }
-      it.g = it.g || ''; it.el = g; return it;
+      it.g = it.g || ''; it.el = g;
+      if (it.card) {   /* EN-5c-pick4: one pattern for every card: a button beside the item; the card says what it is and where it comes from */
+        var bt = document.createElement('button'); bt.type = 'button'; bt.className = 'en5-ck'; bt.setAttribute('aria-expanded', 'false'); bt.setAttribute('aria-label', it.card[0] + ': open its card');
+        bt.innerHTML = '<span aria-hidden="true">+</span>'; bt.style.visibility = 'hidden'; hot.appendChild(bt); it.btn = bt;
+        bt.addEventListener('click', function (e) { e.stopPropagation(); if (M.cardOf === it) cardOff(true); else cardOn(it); });
+      }
+      return it;
     }
+    /* the card: one at a time; Escape, its own close button, a click elsewhere or the item leaving closes it; focus goes back to the button */
+    var cardEl = null; M.cardOf = null;
+    function cardOn(it) {
+      cardOff(false); var c = cardEl = document.createElement('div'), id = 'en5ck-' + Math.random().toString(36).slice(2, 7);
+      c.className = 'en5-ckc'; c.setAttribute('role', 'dialog'); c.setAttribute('aria-labelledby', id); c.tabIndex = -1;
+      c.innerHTML = '<p class="t" id="' + id + '">' + esc(it.card[0]) + '</p><p class="b">' + esc(it.card[1]) + '</p><p class="s">' + esc(it.card[2]) + '</p><button type="button" class="x" aria-label="Close the card">×</button>';
+      hot.appendChild(c); M.cardOf = it; it.btn.setAttribute('aria-expanded', 'true');
+      c.querySelector('.x').addEventListener('click', function (e) { e.stopPropagation(); cardOff(true); });
+
+      c.addEventListener('click', function (e) { e.stopPropagation(); });
+      placeCard(); c.querySelector('.x').focus({ preventScroll: true });
+      setTimeout(function () { document.addEventListener('click', outside, true); }, 0); window.addEventListener('keydown', escKey, true);   /* capture: the telling's own keys never see this Escape */
+    }
+    function escKey(e) { if (e.key === 'Escape' && cardEl) { e.stopImmediatePropagation(); e.preventDefault(); cardOff(true); } }
+    function outside(e) { if (cardEl && !cardEl.contains(e.target) && !(M.cardOf && M.cardOf.btn === e.target)) cardOff(false); }
+    function cardOff(back) { document.removeEventListener('click', outside, true); window.removeEventListener('keydown', escKey, true); if (!cardEl) return; var it = M.cardOf; if (cardEl.parentNode) cardEl.parentNode.removeChild(cardEl); cardEl = null; M.cardOf = null;
+      if (it && it.btn) { it.btn.setAttribute('aria-expanded', 'false'); if (back && it.btn.isConnected) it.btn.focus({ preventScroll: true }); } }
+    function placeCard() { if (!cardEl || !M.cardOf) return; var b = M.cardOf.btn, R = hostRect(), w = cardEl.offsetWidth, h = cardEl.offsetHeight, x = parseFloat(b.dataset.x) || 0, y = parseFloat(b.dataset.y) || 0;
+      var l = x + 18 + w > R.w - 8 ? x - 18 - w : x + 18; cardEl.style.left = Math.max(8, Math.min(R.w - w - 8, l)) + 'px'; cardEl.style.top = Math.max(8, Math.min(R.h - h - 8, y - 22)) + 'px'; }
+    M.cardOff = cardOff;
     /* set the list: items keep their element (and their start) when their id stays; a new id arrives now; an id gone leaves */
     M.set = function (list, opt) {
       opt = opt || {}; var now = performance.now(), inst = !!opt.instant || still(), keep = {};
@@ -141,7 +169,8 @@
       (list || []).forEach(function (s, j) { var id = s.id || (s.k + ':' + j), it = keep[id];
         if (!it) { it = build(Object.assign({}, s, { id: id, g: s.g })); it.on = inst ? -1e9 : now + (s.delay || 0); }
         delete keep[id]; next.push(it); });
-      Object.keys(keep).forEach(function (id) { var it = keep[id]; if (it.el && it.el.parentNode) it.el.parentNode.removeChild(it.el); if (it.t && it.t.parentNode) it.t.parentNode.removeChild(it.t); });
+      Object.keys(keep).forEach(function (id) { var it = keep[id]; if (it.el && it.el.parentNode) it.el.parentNode.removeChild(it.el); if (it.t && it.t.parentNode) it.t.parentNode.removeChild(it.t);
+        if (it.btn) { if (M.cardOf === it) cardOff(false); if (it.btn.parentNode) it.btn.parentNode.removeChild(it.btn); } });
       M.items = next; kick();
     };
     M.caption = function (h) { cap.innerHTML = h || ''; cap.hidden = !h; };
@@ -182,10 +211,17 @@
         else if (it.k === 'rise') { g.setAttribute('transform', 'translate(' + it.p[0].toFixed(1) + ' ' + it.p[1].toFixed(1) + ') scale(' + u.toFixed(4) + ')'); g.style.opacity = Math.max(0, Math.min(1, t / 400)).toFixed(2);
           var b1 = g.querySelector('.b1'), v1 = g.querySelector('.v1'); if (b1) { var hh = it.h1 * out((t - 350) / 1000); b1.setAttribute('y', (-hh).toFixed(1)); b1.setAttribute('height', Math.max(0, hh).toFixed(1)); if (v1) { v1.setAttribute('y', (-hh - 3).toFixed(1)); v1.style.opacity = Math.max(0, Math.min(1, (t - 1000) / 300)).toFixed(2); } } }
         else if (it.k === 'lab') { g.setAttribute('transform', 'translate(' + it.p[0].toFixed(1) + ' ' + it.p[1].toFixed(1) + ') scale(' + u.toFixed(4) + ')'); g.style.opacity = Math.max(0, Math.min(1, t / 500)).toFixed(2); g.querySelectorAll('text').forEach(function (tx, j) { tx.setAttribute('x', 0); tx.setAttribute('y', j * 16); tx.setAttribute('text-anchor', it.la || 'middle'); }); }
+        if (it.btn) {   /* pick4: the button stands at the end of the item's first line of words, in the host's pixels */
+          var tn = g.querySelector('text.n'), bb = null; try { bb = tn && tn.getBBox(); } catch (e) { bb = null; }
+          var px = (it.p[0] - v[0]) / u, py = (it.p[1] - v[1]) / u; if (it.k === 'rise') { px += (it.ox || 0); py += (it.oy || 0); }
+          if (bb && bb.width) { px += bb.x + bb.width + 14; py += bb.y + bb.height / 2; } else px += 16;
+          var op = +g.style.opacity; it.btn.dataset.x = px.toFixed(1); it.btn.dataset.y = py.toFixed(1); it.btn.style.transform = 'translate(' + px.toFixed(1) + 'px, ' + py.toFixed(1) + 'px)';
+          var vis = op > .6 && px > 0 && py > 0 && px < R.w && py < R.h; it.btn.style.visibility = vis ? '' : 'hidden'; if (!vis && M.cardOf === it) cardOff(false); }
       });
+      placeCard();
     }
     M.draw = function () { draw(performance.now()); };
-    M.destroy = function () { M.stop(); if (root.parentNode) root.parentNode.removeChild(root); };
+    M.destroy = function () { cardOff(false); M.stop(); if (root.parentNode) root.parentNode.removeChild(root); };
     return M;
   }
   X.mapkit = { make: make, proj: proj, G: G, V: V };

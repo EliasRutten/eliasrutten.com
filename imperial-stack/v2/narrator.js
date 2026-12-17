@@ -321,6 +321,7 @@
     if (k === 'Escape') { e.preventDefault(); e.stopPropagation(); skip(); return; }
     if (ctl && ctl.matches('input, select, textarea')) return;
     if (k === 'ArrowRight' || k === 'ArrowLeft') { e.preventDefault(); e.stopPropagation(); if (k === 'ArrowRight') next(); else back(); return; }
+    if (ctl && t.closest('.en5-hot') && (k === ' ' || k === 'Enter')) return;   /* EN-5c-pick4: a map's card button, or its card, keeps its own press */
     if (k === ' ' && cur.autoplay) { if (inBox && ctl && ctl !== parts.next) return; e.preventDefault(); e.stopPropagation(); auto(!AU.on); return; }
     if (k === ' ' || k === 'Enter') { if (inBox && ctl) return;   /* a button of the box keeps its own press */ e.preventDefault(); e.stopPropagation(); next(); }
   }, true);

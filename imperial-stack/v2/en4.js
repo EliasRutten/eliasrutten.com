@@ -80,12 +80,14 @@
     now: ['The calm before the storm', [['cloud', 'the smartphone, the cloud, global supply chains'], ['shield', 'change through trade: Wandel durch Handel'], ['curtain', 'the WTO with China inside it; dollar reserves as insurance']]],
     now14: ['Today', [['cloud', 'cloud, AI, the chokepoints'], ['shield', 'economic security: interdependence as a weapon'], ['curtain', 'Pax Silica, export controls, sanctions']]]
   };
-  var ESTERA = { britain: 'type', rivals: 'type', y1944: 'telex', y1991: 'term', now: 'now' };
+  TRI.y2014 = ['Interdependence as a weapon', TRI.now14[1]];   /* EN-5c-pick4 (Elias, 17 Dec: split at 2014): now14's lines, under the era's name (draft) */
+  var ESTERA = { britain: 'type', rivals: 'type', y1944: 'telex', y1991: 'term', now: 'now', y2014: 'now' };
   function card(k) {
     if (k === 'britain') return '<div class="k">Part one</div><div class="orn">· ❦ ·</div><div class="t">Britain’s Order</div><div class="s">the workshop of the world, and its banker</div>';
     if (k === 'rivals') return '<div class="k">Part two</div><div class="orn">· ❦ ·</div><div class="t">The Challengers</div><div class="s">and the crash, 1870 to 1945</div>';
     if (k === 'y1944') { var a = A.ap45; return '<div class="k">Part three · America’s Order</div><div class="clip pap">' + sheetH('ap45') + '</div><div class="src">' + esc(a[5]) + '</div>'; }   /* EN-5c-pick3: the AP's page as a sheet that unfolds */
     if (k === 'y1991') return '<div class="boot"><p>WORLD ORDER BIOS · 26 DEC 1991</p><p>&nbsp;</p><p>&gt; USSR ................ <b>DISSOLVED</b></p><p>&gt; CAMPS ............... <b>1</b></p><p>&gt; LOADING ONE WORLD MARKET</p><p>&gt; WTO.SYS (1 JAN 1995) .. <b>READY</b></p><p>&nbsp;</p><p>&gt; <span class="cur"></span></p></div>';
+    if (k === 'y2014') return '<div class="k">From 2014</div><div class="t">Interdependence as a weapon</div><div class="s">sanctions, chokepoints, export controls</div><div class="ln"></div>';   /* EN-5c-pick4: draft */
     return '<div class="k">From 2001</div><div class="t">The calm before the storm</div><div class="s">one market, two poles</div><div class="ln"></div>';   /* pick3b: draft (was “2001 · today · One market, two poles · the order as it stands”) */
   }
   function tri(k) { var T = TRI[k]; return '<div class="hd">' + esc(T[0]) + '</div>' + T[1].map(function (t, i) { return '<div class="it"><svg viewBox="0 0 38 38" aria-hidden="true">' + IC[t[0]] + '</svg><div><div class="l">' + LAB[i] + '</div><div class="v">' + esc(t[1]) + '</div></div></div>'; }).join(''); }

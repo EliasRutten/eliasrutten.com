@@ -134,3 +134,36 @@
 .en5-mk[data-era="now"] .cap span { font-size: 13px; } .en5-mk[data-era="term"] .cap span { font-size: 17px; }
 .en5-introbg .en5-mk .cap:not([hidden]) { background: none; box-shadow: none; padding: 0; }
 @media (max-width: 640px) { .en5-mk .cap:not([hidden]) { padding: 5px 10px 6px; } .en5-mk .cap span { font-size: 12px; } .en5-mk[data-era="now"] .cap span { font-size: 11.5px; } }
+/* EN-5c-pick4 · the 44 delegations as seats; things on the map that open a card; the ledger that turns (v2/en5-maps.js, v2/en5-mapkit.js) */
+.en5-mk .st.dg .dt { fill: var(--mk-hub); r: 3.4px; } .en5-mk .st.dg .rg { display: none; }
+.en5-hot { position: absolute; inset: 0; pointer-events: none; z-index: 6; }   /* above the orrery's drawing (z 1), which stays under the map */
+.en5-ck { position: absolute; left: 0; top: 0; width: 24px; height: 24px; margin: -12px 0 0 -12px; padding: 0; border-radius: 50%; border: 1.5px solid var(--mk-hub); background: var(--mk-halo); color: var(--mk-hub);
+  font: 700 16px/1 Georgia, serif; display: grid; place-items: center; cursor: pointer; pointer-events: auto; box-shadow: 0 1px 4px rgba(0, 0, 0, .22); transition: transform .2s cubic-bezier(.2, .8, .2, 1), background .2s; }
+.en5-ck span { display: block; transform: translateY(-1px); }
+.en5-ck:hover, .en5-ck[aria-expanded="true"] { background: var(--mk-hub); color: var(--mk-halo); }
+.en5-ck:focus-visible { outline: 2px solid var(--mk-ink); outline-offset: 2px; }
+.en5-ckc { position: absolute; width: min(300px, calc(100% - 16px)); box-sizing: border-box; padding: 12px 34px 12px 14px; pointer-events: auto; z-index: 5; border-radius: 4px;
+  background: var(--mk-halo); color: var(--mk-ink); border: 1px solid var(--mk-ink2); box-shadow: 0 6px 22px rgba(0, 0, 0, .28); font: 14px/1.4 Georgia, "IM Fell English", serif; }
+.en5-ckc p { margin: 0; } .en5-ckc .t { font: var(--mk-n); letter-spacing: var(--mk-nls); margin-bottom: 6px; color: var(--mk-hub); } .en5-ckc .s { margin-top: 8px; font-size: 12.5px; font-style: italic; color: var(--mk-ink2); }
+.en5-ckc .x { position: absolute; top: 4px; right: 4px; width: 26px; height: 26px; border: 0; background: none; color: var(--mk-ink); font: 20px/1 Georgia, serif; cursor: pointer; border-radius: 50%; }
+.en5-ckc .x:focus-visible { outline: 2px solid var(--mk-hub); }
+.en5-mk[data-era="term"] .en5-ckc, .en5-mk[data-era="now"] .en5-ckc { font-family: "Saira", system-ui, sans-serif; }
+.en5-ldg { position: absolute; right: 2.4%; top: 58px; width: clamp(270px, 27vw, 380px); margin: 0; z-index: 2; perspective: 1400px; opacity: 0; transform: translateY(10px) rotate(1.2deg); pointer-events: none;
+  transition: opacity .45s cubic-bezier(.2, .8, .2, 1), transform .45s cubic-bezier(.2, .8, .2, 1); }
+.en5-ldg.on { opacity: 1; transform: rotate(1.2deg); }
+.en5-ldg .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.en5-ldg .pg { box-sizing: border-box; padding: 14px 16px 12px 30px; background: #f1e9d4 repeating-linear-gradient(to bottom, transparent 0 23px, rgba(70, 110, 140, .22) 23px 24px) 0 62px / 100% calc(100% - 62px) no-repeat;
+  border: 1px solid #b9a988; box-shadow: 0 8px 24px rgba(40, 30, 15, .3); color: #231d16; font: 15px/24px Georgia, "IM Fell English", serif; }
+.en5-ldg .pg::before { content: ""; position: absolute; left: 22px; top: 0; bottom: 0; width: 1px; background: rgba(175, 60, 45, .55); }
+.en5-ldg .pg.b { position: relative; } .en5-ldg .pg.a { position: absolute; inset: 0; transform-origin: 0 50%; backface-visibility: hidden; transition: transform 1.15s cubic-bezier(.45, .05, .25, 1), filter 1.15s; }
+.en5-ldg.turned .pg.a { transform: rotateY(-178deg); filter: brightness(.7); }
+.en5-ldg.inst .pg.a { transition: none; }
+.en5-ldg .hd { font: 700 15px/1.2 "IM Fell English SC", Georgia, serif; letter-spacing: .14em; text-transform: uppercase; text-align: center; }
+.en5-ldg .sb { font: italic 12px/1.35 Georgia, serif; text-align: center; color: #5a5045; margin: 3px 0 8px; min-height: 32px; }
+.en5-ldg table { width: 100%; border-collapse: collapse; } .en5-ldg td { padding: 0; vertical-align: bottom; } .en5-ldg td + td { text-align: right; padding-left: 10px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.en5-ldg tr.t td { border-top: 1px solid #231d16; font-weight: 700; }
+.en5-ldg .pg.b { color: #1f3a68; font-style: italic; } .en5-ldg .pg.b .hd, .en5-ldg .pg.b .sb { color: #1f3a68; } .en5-ldg .pg.b td.h { text-align: left; padding-top: 6px; font-size: 13px; }
+.en5-ldg .nt { margin-top: 8px; font: italic 11px/1.35 Georgia, serif; color: #6a5f52; } .en5-ldg .pg.b .nt { color: #4b5f80; }
+@media (max-width: 640px) { .en5-ldg { right: 10px; top: 64px; width: 50vw; } .en5-ldg .pg { padding: 9px 9px 8px 20px; font-size: 11px; line-height: 18px; background-position: 0 52px; background-size: 100% calc(100% - 52px); }
+  .en5-ldg .pg::before { left: 14px; } .en5-ldg .hd { font-size: 12px; } .en5-ldg .sb { font-size: 10px; min-height: 26px; margin-bottom: 4px; } .en5-ldg .nt { display: none; } }
+@media (prefers-reduced-motion: reduce) { .en5-ldg .pg.a, .en5-ldg { transition: none; } }

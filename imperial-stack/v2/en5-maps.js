@@ -30,6 +30,18 @@
   var TETHN = ['Canada', 'Egypt', 'India', 'Argentina', 'West Africa', 'Australia', 'Malaya'];
   var W1 = [-128, 4, 150, 74], W1p = [-20, 20, 80, 70], AT = [-80, -40, 160, 64], ATp = [-30, 5, 40, 62];
   function tags(L) { return L; }
+  /* EN-5c-pick4 (Elias, 17 Dec: “Italy and Spain, Moscow Narodny Bank”): things on the map that open a sourced card, as the tobacco tin opens larger.
+     [title, what it is (drafts), source]; v2/en5-mapkit.js draws the button beside the item and the card. */
+  var CARD = {
+    cd: ['The condottieri', 'Captains who sold their companies’ service to a city by contract, the condotta; the cities paid them with borrowed money.', 'Giovanni Arrighi, The Long Twentieth Century (2010 ed.), pp. 38–40.'],
+    ar: ['The Arsenal of Venice', 'The Venetian Republic’s own shipyard, where its war galleys were built and fitted out. On this map it stands for what the war money bought: an illustration. Arrighi’s point, after McNeill, is the soldiers’ pay spent in the towns.', 'Arrighi (2010 ed.), p. 39, after William McNeill (1984). A source for the galleys themselves: not collected.'],
+    as: ['The asientos', 'Contracts by which Genoese bankers advanced money to the Spanish crown, to be repaid from the American silver landing at Seville. They paid for Philip II’s wars, the Army of Flanders among them.', 'Carlos Álvarez-Nogal and Christophe Chamley, European Review of Economic History 25:4 (2021).'],
+    mnb: ['The Moscow Narodny Bank', 'A Soviet-owned bank in London. After the Soviet invasion of Hungary in 1956, Moscow feared its dollars could be frozen in New York and kept them in London instead; the London banker George Bolton welcomed the deposits. Some of the first eurodollars were Soviet.', 'Martin Daunton, The Economic Government of the World, 1933–2023 (2023), ch. 21 (page not collected).']
+  };
+  /* the 44 delegations of July 1944, at their capitals (the Final Act's signatories; Chongqing for China, Ottawa for Canada) */
+  var D44 = [[149.13, -35.28], [4.35, 50.85], [-68.15, -16.5], [-43.2, -22.9], [-75.7, 45.42], [-70.67, -33.45], [106.55, 29.56], [-74.07, 4.71], [-84.09, 9.93], [-82.37, 23.13], [14.42, 50.09], [-69.93, 18.49], [-78.47, -.18], [31.24, 30.04], [-89.19, 13.69], [38.75, 9.03],
+    [2.35, 48.86], [23.73, 37.98], [-90.51, 14.63], [-72.34, 18.54], [-87.21, 14.07], [-21.94, 64.15], [77.21, 28.61], [51.39, 35.69], [44.37, 33.31], [-10.8, 6.3], [6.13, 49.61], [-99.13, 19.43], [4.9, 52.37], [174.78, -41.29], [-86.25, 12.13], [10.75, 59.91],
+    [-79.52, 8.98], [-57.58, -25.26], [-77.04, -12.05], [120.98, 14.6], [21.01, 52.23], [28.19, -25.75], [37.62, 55.75], [-.13, 51.51], [-77.04, 38.91], [-56.16, -34.9], [-66.9, 10.49], [20.46, 44.79]];
   /* the event tags of the orrery (v2/orderin.js EV), set on the map where they happened: the same words, the same dates */
   function ev(id, at, n, d, cue, side) { return { k: 'lab', id: id, at: at, n: n, d: d, cue: cue, cls: 'ev ' + (side || ''), la: side === 'l' ? 'end' : side === 'r' ? 'start' : 'middle' }; }
 
@@ -59,13 +71,13 @@
        { k: 'seat', id: 'w1', at: [12.28, 45.22], war: 1, n: '1378–81', side: 'b', cls: 'sm yr', delay: 1100, until: 6 }, { k: 'seat', id: 'w2', at: [11.87, 44.33], war: 1, n: '1424', side: 'r', cls: 'sm yr', delay: 1350, until: 6 },
        { k: 'seat', id: 'w3', at: [10.04, 45.48], war: 1, n: '1427', side: 't', cls: 'sm yr', delay: 1600, until: 6 }, { k: 'seat', id: 'w4', at: [12.05, 43.54], war: 1, n: '1440', side: 'r', cls: 'sm yr', delay: 1850, until: 6 },
        { k: 'seat', id: 'w5', at: [9.64, 45.5], war: 1, n: '1448', side: 'b', cls: 'sm yr', delay: 2100, until: 6 }],
-      [{ k: 'lab', id: 'cd', at: [13.7, 42.5], la: 'start', n: 'the condottieri', d: 'hired companies, paid with borrowed money', cls: 'sm', until: 6, ph: { at: [15.4, 42.9], la: 'middle', d: '' } }],
-      [{ k: 'rise', id: 'ar', at: P.milan, q: 1, ox: -178, oy: -26, n: 'ARMOUR', d: 'the workshops of Milan', until: 6, ph: { ox: -30, oy: -50 } }, { k: 'rise', id: 'gl', at: P.venice, q: 1, ox: 52, oy: 44, n: 'GALLEYS', d: 'the Arsenal of Venice', delay: 500, until: 6, ph: { ox: 34, oy: -42 } }],
+      [{ k: 'lab', id: 'cd', at: [13.7, 42.5], la: 'start', n: 'the condottieri', d: 'hired companies, paid with borrowed money', cls: 'sm', until: 6, card: CARD.cd, ph: { at: [15.4, 42.9], la: 'middle', d: '' } }],
+      [{ k: 'rise', id: 'ar', at: P.milan, q: 1, ox: -178, oy: -26, n: 'ARMOUR', d: 'the workshops of Milan', until: 6, ph: { ox: -30, oy: -50 } }, { k: 'rise', id: 'gl', at: P.venice, q: 1, ox: 52, oy: 44, n: 'GALLEYS', d: 'the Arsenal of Venice', delay: 500, until: 6, card: CARD.ar, ph: { ox: 34, oy: -42 } }],
       [{ k: 'rise', id: 'tw', at: P.florence, q: 1, ox: -104, oy: 62, n: 'HORSES, BREAD, CLOTH', d: 'wherever the companies camped', until: 6, ph: { ox: -86, oy: 44 } }],
       [{ k: 'view', box: [-108, 6, 24, 52], pbox: [-100, 4, 20, 50] }, { k: 'seat', id: 'sp', at: P.seville, n: 'SPAIN', d: 'the military muscle', side: 'b', dy: 4 }, { k: 'leg', id: 'cq', a: P.seville, b: P.mexico, bow: .18, g: 'carrack', n: 'global conquest', ly: -10, cls: 'gd', ms: 1700, delay: 300, until: 8 },
        { k: 'leg', id: 'fi', a: P.genoa, b: P.seville, bow: -.3, g: 'coin', n: 'the financial management', lt: .5, ly: -12, cls: 'ln', ms: 800, until: 8 }],
       [{ k: 'view', box: [-75, -24, 22, 52], pbox: [-72, -24, 20, 54] }, { k: 'leg', id: 'ag', a: P.potosi, b: P.seville, via: [[-70, -10], [-45, 5], [-25, 25]], g: 'carrack', n: 'American silver', lt: .55, ly: -10, cls: 'gd', ms: 2000 },
-       { k: 'lab', id: 'as', at: [-24, 50], n: 'asientos', d: 'loans to Philip II, from the 1550s', cls: 'sm', delay: 1200, until: 8 }],
+       { k: 'lab', id: 'as', at: [-24, 50], n: 'asientos', d: 'loans to Philip II, from the 1550s', cls: 'sm', delay: 1200, until: 8, card: CARD.as }],
       [{ k: 'view', box: [-12, 34, 20, 54], pbox: [-10, 34, 18, 55] }, { k: 'leg', id: 'sv', a: P.seville, b: P.genoa, via: [[-2, 36.6], [4, 39.5]], g: 'coin', n: 'silver', lt: .5, ly: 18, cls: 'gd', ms: 1300 },
        { k: 'leg', id: 'sr', a: P.genoa, b: P.brussels, via: [[9.19, 45.46], [7.5, 46.4], [6.02, 47.24], [5.9, 49.2]], g: 'flag', n: 'the Spanish Road', lt: .55, lx: 10, la: 'start', ly: 0, cls: 'mf', ms: 2200, delay: 1300 },
        { k: 'seat', id: 'fla', at: P.brussels, n: 'THE ARMY OF FLANDERS', d: 'paid through Genoa', side: 'l', delay: 3300 }]],
@@ -122,9 +134,12 @@
       [{ k: 'view', box: [-40, -12, 110, 60], pbox: [-15, 0, 90, 58] }, { k: 'seat', id: 'lo', at: P.london, n: 'LONDON', d: 'the claims, kept here', side: 'l', cls: 'hub' },
        { k: 'leg', id: 'in', a: P.delhi, b: P.london, bow: .18, g: 'coin', n: 'claims on London', ly: -10, cls: 'ln', ms: 1500 }, { k: 'leg', id: 'eg', a: P.cairo, b: P.london, bow: .12, g: 'coin', cls: 'ln', ms: 1200, delay: 300 },
        { k: 'leg', id: 'wa', a: P.lagos, b: P.london, bow: -.14, g: 'coin', cls: 'ln', ms: 1300, delay: 600 }, { k: 'leg', id: 'ma', a: P.kl, b: P.london, bow: .12, g: 'coin', cls: 'ln', ms: 1800, delay: 900 },
-       { k: 'seat', id: 'i', at: P.delhi, n: 'India', side: 'r', cls: 'sm' }, { k: 'seat', id: 'e', at: P.cairo, n: 'Egypt', side: 'b', cls: 'sm' }, { k: 'seat', id: 'w', at: P.lagos, n: 'West Africa', side: 'b', cls: 'sm' }, { k: 'seat', id: 'm', at: P.kl, n: 'Malaya', side: 'b', cls: 'sm' }]] },
+       { k: 'seat', id: 'i', at: P.delhi, n: 'India', side: 'r', cls: 'sm' }, { k: 'seat', id: 'e', at: P.cairo, n: 'Egypt', side: 'b', cls: 'sm' }, { k: 'seat', id: 'w', at: P.lagos, n: 'West Africa', side: 'b', cls: 'sm' }, { k: 'seat', id: 'm', at: P.kl, n: 'Malaya', side: 'b', cls: 'sm' }], []] },   /* pick4: page 2, the ledger turns (ledger(), below) */
     /* Part three: 1944 in its film; the map inside the frame (look C kept) */
     y1944: { form: 'map', gate: true, pages: [
+      /* EN-5c-pick4: the reel opens on the hotel (v2/en4.js full frame, A:mwh), then the 44 delegations arrive as seats, before Britain's tethers */
+      [{ k: 'view', box: [-128, -44, 178, 66], pbox: [-100, -40, 60, 62] }].concat(D44.map(function (q, i) { return { k: 'seat', id: 'd' + i, at: q, cls: 'dg', delay: 1100 + i * 55, cue: 'bw44', until: 0 }; }))
+        .concat([{ k: 'seat', id: 'bwh', at: P.bw, n: 'BRETTON WOODS', d: '1–22 July 1944', side: 'r', cls: 'hub', delay: 400, until: 0 }, { k: 'lab', id: 'n44', at: [-30, -24], n: '44 DELEGATIONS', d: 'the signatories of the Final Act, 22 July 1944', cls: 'sm', delay: 3600, cue: 'bw44', until: 0 }]),
       [{ k: 'view', box: [-115, -40, 160, 62], pbox: [-90, -10, 40, 60] }, { k: 'seat', id: 'wa', at: P.washington, n: 'WASHINGTON', side: 'l', cls: 'hub', cue: 'cw44' }, { k: 'seat', id: 'lo', at: P.london, n: 'LONDON', d: 'in debt to Washington', side: 'r', cls: 'past', cue: 'cw44' }]
         .concat(TETH.map(function (q, i) { return { k: 'leg', id: 't' + i, a: q, b: P.washington, bow: q[0] > 0 ? -.1 : .12, cls: 'mf', ms: 1400, delay: 120 * i, cue: 'cw44' }; }))
         .concat(TETH.map(function (q, i) { return { k: 'seat', id: 's' + i, at: q, n: TETHN[i], side: i ? 'b' : 't', cls: 'sm', delay: 120 * i, cue: 'cw44' }; }))
@@ -145,13 +160,50 @@
        { k: 'bloc', id: 'de', iso: ['276'], cls: 's', cue: 'cwBloc' }, { k: 'lab', id: 'del', at: [6, 61], n: 'GERMANY, DIVIDED', d: 'West in NATO, East in the Pact, both 1955', cls: 'sm', la: 'end', cue: 'cwBloc' }],
       [{ k: 'view', box: [-100, 20, 40, 66], pbox: [-80, 25, 25, 62] }, { k: 'leg', id: 'ex', a: [8, 50], b: P.newyork, bow: .14, g: 'ship', n: 'exports to American markets', ly: -11, cls: 'gd', ms: 1600 },
        { k: 'lab', id: 'um', at: [6, 59], n: 'THE SECURITY UMBRELLA', d: 'provided by the Americans', cls: '', cue: 'C:iso:USA+GBR+FRA+DEU' }]] },
-    l9: { form: 'map', pages: [
+    /* EN-5c-pick4: Bretton Woods thickened (sentences: v2/en4-lines.js, drafts; places and dates as the lines give them). Indexed by sentence. */
+    l8b: { form: 'map', by: 's', pages: [
+      [{ k: 'view', box: [-112, 8, 150, 64], pbox: [-20, 18, 145, 60] }, { k: 'seat', id: 'wa', at: P.washington, n: 'WASHINGTON', side: 'l', cls: 'hub' }, { k: 'seat', id: 'eu', at: P.frankfurt, n: 'WESTERN EUROPE', side: 't', delay: 200 },
+       { k: 'seat', id: 'jp', at: P.tokyo, n: 'JAPAN', side: 't', delay: 400 }, { k: 'leg', id: 'ex', a: P.frankfurt, b: P.newyork, bow: .16, g: 'ship', n: 'exports to American markets', ly: 14, cls: 'gd', ms: 1600, delay: 600 },
+       { k: 'lab', id: 'cc', at: [-35, 22], n: 'FIXED RATES · CAPITAL CONTROLS', d: 'endorsed at Bretton Woods, 1944', cls: 'sm', delay: 1400 }],
+      [{ k: 'leg', id: 'mp', a: P.washington, b: P.frankfurt, bow: -.34, g: 'coin', n: 'Marshall aid, 1948–52', ly: -10, cls: 'ln', ms: 1500, cue: 'bwM' }],
+      [{ k: 'lab', id: 'dm', at: [P.frankfurt[0], P.frankfurt[1] - 7], n: 'DM 4.20 = $1', d: 'from September 1949', cls: 'ev', cue: 'bwP' }, { k: 'lab', id: 'yen', at: [P.tokyo[0], P.tokyo[1] - 7], n: '¥360 = $1', d: 'from 25 April 1949', cls: 'ev', delay: 400, cue: 'bwP' }],
+      [{ k: 'lab', id: 'ab', at: [-77, 30.5], n: 'THE ABSORBER', d: 'the American state, sending dollars abroad', cls: 'sm', la: 'middle' }]],
+      cap: [[0, '', 'The semi-planned order', 'Eric Helleiner, <i>States and the Reemergence of Global Finance</i> (1994), ch. 2–3; Martin Daunton, <i>The Economic Government of the World</i> (2023). The pegs: ¥360 from 25 April 1949, DM 4.20 from September 1949. Pages not collected.']] },
+    l9: { form: 'map', by: 's', pages: [
       [{ k: 'view', box: [-90, 25, 30, 62], pbox: [-78, 30, 10, 58] }, { k: 'seat', id: 'lo', at: P.london, n: 'LONDON', d: 'the eurodollar market', side: 'r', cls: 'hub' }, { k: 'seat', id: 'ny', at: P.newyork, n: 'NEW YORK', side: 'b', cls: 'sm' },
-       { k: 'leg', id: 'd', a: P.newyork, b: P.london, bow: -.14, g: 'coin', n: 'dollars, offshore', ly: -10, cls: 'ln', ms: 1500 }, { k: 'lab', id: 'r', at: [-22, 36], n: 'OUTSIDE EVERY STATE’S RULEBOOK', d: 'tolerated, then encouraged, by Washington', cls: 'sm' }]] },
+       { k: 'leg', id: 'd', a: P.newyork, b: P.london, bow: -.14, g: 'coin', n: 'dollars, offshore', ly: -10, cls: 'ln', ms: 1500 }, { k: 'lab', id: 'r', at: [-22, 36], n: 'OUTSIDE EVERY STATE’S RULEBOOK', d: 'tolerated, then encouraged, by Washington', cls: 'sm' }],
+      [{ k: 'lab', id: 'sc', at: [-6, 45.5], n: 'THE STERLING CRISIS · 1957', d: 'London’s bankers turn to dollars', cls: 'ev', la: 'end' }],
+      [{ k: 'view', box: [-78, 30, 62, 64], pbox: [-14, 38, 44, 62] }, { k: 'seat', id: 'mo', at: P.moscow, n: 'MOSCOW', d: 'after Hungary, 1956', side: 'r', cls: 'b' }, { k: 'leg', id: 'sv', a: P.moscow, b: P.london, bow: .18, g: 'coin', n: 'Soviet dollars', ly: -10, cls: 'ln', ms: 1400, delay: 300 },
+       { k: 'lab', id: 'mnb', at: [5, 56.5], n: 'MOSCOW NARODNY BANK', d: 'Soviet dollars, kept in London', cls: 'sm', delay: 1200, card: CARD.mnb, ph: { at: [10, 57.5] } }],
+      [{ k: 'view', box: [-90, 25, 62, 64], pbox: [-78, 30, 44, 62] }, { k: 'leg', id: 'us', a: P.newyork, b: P.london, bow: .2, g: 'coin', n: 'US banks follow, from 1963', ly: 16, cls: 'gd', ms: 1500 },
+       { k: 'lab', id: 'iet', at: [-74, 33.5], n: 'INTEREST EQUALIZATION TAX', d: 'US capital controls, July 1963', cls: 'ev' }]],
+      cap: [[1, '', 'The eurodollar market', 'Helleiner (1994), ch. 4; Daunton (2023), ch. 21. Pages not collected.']] },
+    l10a: { form: 'map', by: 's', pages: [
+      [{ k: 'view', box: [-100, 18, 40, 62], pbox: [-86, 22, 18, 58] }, { k: 'seat', id: 'wa', at: P.washington, n: 'WASHINGTON', side: 'l', cls: 'hub' }, { k: 'seat', id: 'eu', at: P.brussels, n: 'WESTERN EUROPE', d: 'and Japan', side: 't', cls: 'sm' },
+       { k: 'lab', id: 'c20', at: [-20, 45], n: 'JOINT CAPITAL CONTROLS', d: 'proposed in the C-20, 1972–74; refused', cls: 'sm', delay: 500 },
+       { k: 'lab', id: 'us74', at: [-74, 33], n: 'US CONTROLS END · JANUARY 1974', d: 'announced February 1973', cls: 'ev', la: 'start', delay: 1100 }],
+      [{ k: 'lab', id: 'con', at: [-36, 56], n: '“OUR CURRENCY, BUT YOUR PROBLEM”', d: 'John Connally, Treasury Secretary, 1971', cls: 'sm' }],
+      [{ k: 'lab', id: 'a4', at: [-74, 27.5], n: 'SECOND AMENDMENT · 1976', d: 'the IMF’s Article IV: goods, services and capital', cls: 'ev', la: 'start' }]],
+      cap: [[0, '', 'Opening the borders to money', 'Helleiner (1994), ch. 5; Daunton (2023), ch. 17. Pages not collected.']] },
+    l10b: { form: 'map', by: 's', pages: [
+      [{ k: 'view', box: [-100, 4, 72, 58], pbox: [-84, 8, 56, 50] }, { k: 'seat', id: 'gf', at: P.gulf, n: 'THE GULF', d: 'the oil price ×4, 1973–74', side: 'l' }],
+      [{ k: 'seat', id: 'wa', at: P.washington, n: 'WASHINGTON', side: 'l', cls: 'hub' }, { k: 'lab', id: 'imf', at: [-77, 31], n: 'RECYCLING THROUGH THE IMF', d: 'vetoed: January 1974, and again in 1975', cls: 'ev', delay: 400, ph: { at: [-79, 31], la: 'start' } }],
+      [{ k: 'seat', id: 'ny', at: P.newyork, n: 'NEW YORK', side: 't', cls: 'sm' }, { k: 'leg', id: 'om', a: P.gulf, b: P.newyork, bow: .18, g: 'coin', n: 'the largest share, expected in July 1974', ly: -10, cls: 'ln', ms: 1600 },
+       { k: 'lab', id: 'sa', at: [P.gulf[0] - 4, P.gulf[1] - 8], n: '83 % IN DOLLARS', d: 'Saudi assets, late 1970s', cls: 'ev', delay: 1500, ph: { at: [P.gulf[0] + 2, P.gulf[1] - 9], la: 'end' } }]],
+      cap: [[1, '', 'Who banks the oil money', 'Helleiner (1994), ch. 5, after Spiro (1989); Daunton (2023), ch. 19. Pages not collected.']] },
     l11: { form: 'map', pages: [
       [{ k: 'view', box: [-110, -40, 70, 50], pbox: [-90, -40, 60, 45] }, { k: 'seat', id: 'gf', at: P.gulf, n: 'THE GULF', d: 'oil money', side: 'r' }, { k: 'seat', id: 'ws', at: P.newyork, n: 'WALL STREET', d: 'the absorber', side: 'l', cls: 'hub' },
        { k: 'leg', id: 'o', a: P.gulf, b: P.newyork, bow: .16, g: 'coin', cls: 'ln', ms: 1600 },
        { k: 'leg', id: 'm', a: P.newyork, b: P.mexico, bow: .2, cls: 'mf', ms: 1000, delay: 1600 }, { k: 'leg', id: 'b', a: P.newyork, b: P.brasilia, bow: -.12, cls: 'mf', ms: 1200, delay: 1800 }, { k: 'leg', id: 'a', a: P.newyork, b: P.buenos, bow: -.18, n: 'lent on to the Global South', lt: .8, la: 'start', lx: 10, ly: 4, cls: 'mf', ms: 1300, delay: 2000 }], null, null] },
+    l11b: { form: 'map', by: 's', pages: [
+      [{ k: 'view', box: [-110, 13, -64, 43], pbox: [-106, 12, -70, 42] }, { k: 'seat', id: 'wa', at: P.washington, n: 'WASHINGTON', d: 'the Federal Reserve', side: 'l', cls: 'hub' },
+       { k: 'rise', id: 'cpi', at: P.washington, ox: 34, oy: 150, n: 'US INFLATION, CPI', v0: 13.5, v1: 3.2, a0: '13.5 %', a1: '3.2 %', y0: '1980', y1: '1983', H: 54, until: 1, ph: { ox: -150, oy: 130 } }],
+      [{ k: 'seat', id: 'mx', at: P.mexico, n: 'MEXICO CITY', side: 'l', cls: 'b' }, { k: 'rise', id: 'rr', at: P.mexico, ox: 190, oy: 20, n: 'REAL INTEREST RATE', v0: .8, v1: 11, a0: '0.8 %', a1: '11.0 %', y0: '1971–80', y1: '1982', H: 64, until: 1, ph: { ox: 70, oy: -20 } }],
+      [{ k: 'leg', id: 'call', a: P.mexico, b: P.washington, bow: .22, n: '12 August 1982: Silva Herzog’s call', lt: .42, la: 'end', lx: -10, ly: 0, cls: 'mf', ms: 1300 }, { k: 'lab', id: 'owe', at: [P.mexico[0], P.mexico[1] - 2.6], n: 'OWING MORE THAN $80BN', cls: 'ev', delay: 900 }],
+      [{ k: 'leg', id: 'br', a: P.washington, b: P.mexico, bow: .1, g: 'coin', n: '$1bn for oil · $1.85bn via the BIS', lt: .5, la: 'start', lx: 12, ly: 4, cls: 'ln', ms: 1400 },
+       { k: 'leg', id: 'fl', a: P.mexico, b: P.newyork, bow: -.22, g: 'coin', n: 'about $30bn fled, 1978–82', lt: .62, la: 'start', lx: 12, ly: 4, cls: 'gd', ms: 1600, delay: 700 }],
+      [{ k: 'lab', id: 'nat', at: [-91, 18], n: '1 SEPTEMBER · BANKS NATIONALISED', d: 'and exchange controls', cls: 'ev', la: 'start' }, { k: 'lab', id: 'rev', at: [-91, 15.4], n: '1 DECEMBER · REVERSED', d: 'an IMF programme, the condition for new money', cls: 'ev', la: 'start', delay: 900 }]],
+      cap: [[1, '', 'Mexico, 1982', 'Helleiner (1994), ch. 8; inflation: BLS, CPI-U annual averages. Pages not collected.']] },
     y1991: { form: 'map', pages: [
       [{ k: 'view', box: W1, pbox: W1p }, { k: 'seat', id: 'wa', at: P.washington, n: 'WASHINGTON', side: 'l', cls: 'hub' }, { k: 'bloc', id: 'nato', iso: NATO49, cls: 'a' }]
         .concat([{ k: 'bloc', id: 'wp', iso: WP55, cls: 'x' }, { k: 'lab', id: 'g', at: [80, 63], n: 'THE SOVIET UNION · DISSOLVED', d: '26 December 1991: one camp left', cls: '', cue: 'cwGone' }])] },
@@ -224,7 +276,7 @@
     var cp = MAP && MAP.el.querySelector(':scope > .cap'), cq = cp && !cp.hidden ? vis(cp) : null; if (cq) t = Math.max(t, Math.round(cq.bottom - sr.top + 8));   /* pick3b: below the map's caption */
     if (!PH()) {
       s.querySelectorAll('.orr-enhs rect.enh-plate, .en4-tri.on').forEach(function (g) { var q = vis2(g); if (q && q.left - sr.left < 60 && q.top - sr.top < b) l = Math.max(l, q.right - sr.left + 18); });
-      s.querySelectorAll('.en4-plate.on .it, .en4-plate.on .pl').forEach(function (g) { var q = vis(g); if (q && q.left - sr.left > R.w * .55) r = Math.min(r, q.left - sr.left - 18); });
+      s.querySelectorAll('.en4-plate.on .it, .en4-plate.on .pl, .en5-ldg.on').forEach(function (g) { var q = vis(g); if (q && q.left - sr.left > R.w * .55) r = Math.min(r, q.left - sr.left - 18); });
       l = Math.min(l, R.w * .42); r = Math.max(r, l + R.w * .35);
     }
     return { l: l, t: t, r: r, b: Math.max(t + 80, b) };
@@ -252,8 +304,33 @@
   var LAST = null;
   function hook() { if (hook.on || typeof X.emit !== 'function') return; hook.on = 1; var e0 = X.emit;
     X.emit = function (n, d) { var r = e0.apply(this, arguments); if (n === 'narrator' && d && d.act === 'page' && d.id === 'profit' && LAST) { var L0 = LAST; setTimeout(function () { if (LAST === L0) try { maps(L0[0], [], L0[1], L0[2], true); } catch (e) { /* the next beat draws it */ } }, 0); } return r; }; }
+  /* EN-5c-pick4 (Elias, 17 Dec: “A then C”): the war's claims as a ledger kept in London; on the scene's second sentence its page turns, and
+     the next page is kept in dollars, in Washington's hand. Figures: the Bank of England and Hansard (the sources list); the par values: the
+     IMF's Articles of Agreement, 22 July 1944. Words on the pages: drafts. Reduced motion: the new page at once. */
+  var LDG = null;
+  function ledger(b, pg, stage) {
+    var want = b && b.id === 'war2' ? (pg >= 1 ? 'b' : 'a') : '';
+    if (!want) { if (LDG) { var o = LDG; LDG = null; o.classList.remove('on'); setTimeout(function () { if (o.parentNode) o.parentNode.removeChild(o); }, 420); } return; }
+    if (!LDG || !LDG.isConnected || LDG.parentNode !== stage) {
+      if (LDG && LDG.parentNode) LDG.parentNode.removeChild(LDG);
+      LDG = document.createElement('figure'); LDG.className = 'en5-ldg';
+      LDG.innerHTML = '<figcaption class="vh">A ledger page turning: the sterling balances held in London, then par values in dollars</figcaption>' +
+        '<div class="pg b"><div class="hd">Par values</div><div class="sb">in gold, or in US dollars of the weight and fineness in effect on 1 July 1944</div>' +
+        '<table><tr><td>Gold, one fine ounce</td><td>$35.00</td></tr><tr><td>Sterling, £1</td><td>$4.03</td></tr><tr><td class="h" colspan="2">44 delegations · Bretton Woods · 22 July 1944</td></tr></table>' +
+        '<div class="nt">IMF Articles of Agreement, Article IV, 22 July 1944. Sterling stayed at $4.03 until 18 September 1949.</div></div>' +
+        '<div class="pg a"><div class="hd">Sterling balances</div><div class="sb">held in London · £ million</div>' +
+        '<table><tr><td>India, Reserve Bank · 28 Dec 1945</td><td>1,251</td></tr><tr><td>Egypt · mid-1945</td><td>402</td></tr><tr class="t"><td>All overseas holders · end of 1945</td><td>3,567</td></tr></table>' +
+        '<div class="nt">Bank of England, Quarterly Bulletin, 1963; Hansard, 17 April 1947; M. de Paiva Abreu.</div></div>';
+      var ly = stage.querySelector(':scope > .en4-layer'); stage.insertBefore(LDG, ly || null);
+      requestAnimationFrame(function () { if (LDG) LDG.classList.add('on'); });
+    }
+    if (LDG.dataset.pg === want) return; var inst = !LDG.dataset.pg || X.reduce === true || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) || X.orrPaused;
+    LDG.dataset.pg = want; LDG.classList.toggle('inst', !!inst); LDG.classList.toggle('turned', want === 'b');
+    LDG.querySelector('.pg.a').setAttribute('aria-hidden', String(want === 'b')); LDG.querySelector('.pg.b').setAttribute('aria-hidden', String(want !== 'b'));
+  }
   function maps(b, F, era, ctx, viaPage) {
     if (!b || !ctx || !ctx.stage) return; stageEl = ctx.stage; LAST = [b, era, ctx]; hook(); var sp = S[b.id];
+    try { ledger(b, sp ? page(b) : 0, ctx.stage); } catch (e) { /* the map goes on */ }
     if (!sp) { off(); on = ''; return; }
     var pg = page(b), F2 = (F || []).concat(fired()), r = itemsOf(sp, pg, F2, b.id);
     if (!r.on) { off(); on = b.id + '#' + pg; return; }
@@ -311,7 +388,7 @@
   E.beat = function (b, F, era, ctx) { b0.apply(E, arguments); try { maps(b, F, era, ctx); } catch (e) { if (window.console) console.error(e); } };
   E.hold = function () { var r = h0.apply(E, arguments); [MAP, MINI].forEach(function (M) { if (M && M.busy()) M.finish(); }); return r; };   /* a press lands the map at once, and still goes on to the words: a map never takes a press for itself */
   E.busy = function () { return u0.apply(E, arguments) || !!(MAP && MAP.el.classList.contains('on') && MAP.busy()) || !!(MINI && MINI.host.classList.contains('on') && MINI.busy()); };
-  E.end = function () { e0.apply(E, arguments); off(); on = ''; if (MAP) { MAP.destroy(); MAP = null; } if (MINI) { MINI.destroy(); if (MINI.host.parentNode) MINI.host.parentNode.removeChild(MINI.host); MINI = null; } };
+  E.end = function () { e0.apply(E, arguments); off(); on = ''; ledger(null); if (MAP) { MAP.destroy(); MAP = null; } if (MINI) { MINI.destroy(); if (MINI.host.parentNode) MINI.host.parentNode.removeChild(MINI.host); MINI = null; } };
   E.intro = function () { var r = i0.apply(E, arguments); if (r) try { introOn(); } catch (e) { if (window.console) console.error(e); } return r; };
   E.landOff = function () { if (INTRO) { INTRO.destroy(); INTRO = null; } return o0.apply(E, arguments); };
   X.en5Maps = { S: S, intro: introOn };
