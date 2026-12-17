@@ -562,12 +562,12 @@
 #isx-root[data-film="c"] .en5-strip .gate::before { bottom: calc(100% + 14px); } #isx-root[data-film="c"] .en5-strip .gate::after { top: calc(100% + 14px); }
 #isx-root[data-film="c"] .en5-strip .edge { left: auto; right: 4px; bottom: auto; top: 50%; transform: translate(50%, -50%) rotate(90deg); transform-origin: center; color: rgba(236, 200, 128, .6); font-size: 9.5px; letter-spacing: .4em; }
 #isx-root.en4-run[data-film="c"] .en5-strip::before, #isx-root.en4-run[data-film="c"] .en5-strip::after { animation: en5-run 1.6s linear infinite; }
-@keyframes en5-run { from { background-position: 0 0; } to { background-position: 0 48px; } }
+@keyframes en5-run { from { transform: translateY(-24px); } to { transform: translateY(24px); } }   /* EN-5c-pick6 (part B): the sprockets run by transform (on the compositor) instead of background-position (a repaint every frame); the strips reach 48 px past both ends, two holes’ pitch, so the loop is seamless */
 /* the picture on the print: a touch soft, the lights blooming, the colour breathing */
 #isx-root[data-film="c"] .orr.en .orr-stage > svg.orr-svg, #isx-root[data-film="c"] .orr.en .orr-en5w { filter: blur(.35px) drop-shadow(0 0 2px rgba(255, 226, 170, .35)); }
 #isx-root[data-film="c"] .orr.en .orr-stage > svg.orr-svg { filter: invert(1) hue-rotate(180deg) saturate(1.15) sepia(.18) contrast(1.05) blur(.35px); }
 #isx-root[data-film="c"] .orr-en5w text { stroke: rgba(226, 206, 160, .85) !important; }
-#isx-root.en4-run[data-film="c"] .en5-strip .gate { animation: en5-breathe 6.5s ease-in-out infinite; }
+#isx-root.en4-run[data-film="c"] .en5-strip .gate { animation: en5-breathe 6.5s steps(13) infinite; }   /* EN-5c-pick6 (part B): a filter that moved on every frame repainted the whole gate 60 times a second; 2 steps a second look the same */
 @keyframes en5-breathe { 0%, 100% { filter: none; } 30% { filter: hue-rotate(-4deg) brightness(1.03); } 64% { filter: hue-rotate(3deg) brightness(.97) saturate(1.06); } }
 /* dust and a hair on the print: a few specks that jump with the frames */
 .en4-fx .d { position: absolute; inset: 0; opacity: 0; }

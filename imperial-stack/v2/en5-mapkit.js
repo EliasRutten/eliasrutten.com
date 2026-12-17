@@ -89,7 +89,9 @@
     M.proj = function (lon, lat) { return proj(W, lon, lat); };
 
     /* ---------- the camera: a box in the world's units, fitted into the free part of the host ---------- */
-    function hostRect() { var r = host.getBoundingClientRect(); return { w: Math.max(1, r.width), h: Math.max(1, r.height), l: r.left, t: r.top }; }
+    /* EN-5c-pick6 (part B): measured once per frame at most (draw asked it on every frame of a camera move, each a forced layout); a resize clears it */
+    var HR = null, HRt = -1; window.addEventListener('resize', function () { HR = null; });
+    function hostRect() { var f = M.frameNo || 0; if (HR && HRt === f) return HR; var r = host.getBoundingClientRect(); HRt = f; HR = { w: Math.max(1, r.width), h: Math.max(1, r.height), l: r.left, t: r.top }; return HR; }
     function fitBox(bx) {
       var R = hostRect(), S = (M.safe && M.safe(R)) || { l: 0, t: 0, r: R.w, b: R.h };
       var a = pt(W, [bx[0], bx[3]]), b = pt(W, [bx[2], bx[1]]);   /* [west, south, east, north] → upper left, lower right */
@@ -98,13 +100,13 @@
       var cx = (a[0] + b[0]) / 2, cy = (a[1] + b[1]) / 2;
       return [cx - ((S.l + S.r) / 2) / s, cy - ((S.t + S.b) / 2) / s, R.w / s, R.h / s];
     }
-    M.view = function (bx, ms) {
+    M.view = function (bx, ms) { HR = null;
       M.box = bx; var to = fitBox(bx);
       if (!M.cam || !ms || still()) { M.cam = to; M.cam0 = null; M.camMs = 0; }
       else { M.cam0 = (M.camNow || M.cam).slice(); M.cam = to; M.camT0 = performance.now(); M.camMs = ms; }
       kick();
     };
-    M.refit = function (ms) { if (!M.box) return; var to = fitBox(M.box), c = M.cam; if (c && Math.abs(to[0] - c[0]) + Math.abs(to[1] - c[1]) + Math.abs(to[2] - c[2]) < c[2] * .01) return; M.view(M.box, ms); };
+    M.refit = function (ms) { HR = null; if (!M.box) return; var to = fitBox(M.box), c = M.cam; if (c && Math.abs(to[0] - c[0]) + Math.abs(to[1] - c[1]) + Math.abs(to[2] - c[2]) < c[2] * .01) return; M.view(M.box, ms); };
     M.fit = function () { if (M.box) { M.cam = fitBox(M.box); M.cam0 = null; } draw(performance.now()); };
     function camAt(now) {
       if (!M.cam0) return M.cam; var k = ease((now - M.camT0) / M.camMs); if (k >= 1) { M.cam0 = null; return M.cam; }
@@ -179,7 +181,7 @@
     M.busy = function () { var now = performance.now(); return !!M.cam0 || M.items.some(function (it) { return now - it.on < dur(it); }); };
     function dur(it) { return it.k === 'rise' ? 1500 : it.k === 'leg' ? (it.ms || 1600) : it.k === 'bloc' ? 520 + ((it.iso || []).length - 1) * (it.step || 90) : 520; }
     function kick() { if (!M.raf) M.raf = requestAnimationFrame(tick); }
-    function tick(now) { M.raf = 0; draw(now); if (!still() && M.busy()) M.raf = requestAnimationFrame(tick); else if (still()) { M.items.forEach(function (it) { if (now - it.on < dur(it)) it.on = -1e9; }); M.cam0 = null; draw(now); } }
+    function tick(now) { M.raf = 0; M.frameNo = (M.frameNo || 0) + 1; draw(now); if (!still() && M.busy()) M.raf = requestAnimationFrame(tick); else if (still()) { M.items.forEach(function (it) { if (now - it.on < dur(it)) it.on = -1e9; }); M.cam0 = null; draw(now); } }
 
     function draw(now) {
       if (!M.cam) return; var v = camAt(now); M.camNow = v; var R = hostRect(), u = v[2] / R.w; M.u = u;

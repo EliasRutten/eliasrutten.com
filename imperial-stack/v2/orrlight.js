@@ -145,6 +145,8 @@
     function frame(now) {
       if (gone) return; if (!wrap.isConnected) { destroy(); return; }
       if (document.hidden || (X.view && X.view !== 'profit' && !C.full)) { lastNow = now; return; }
+      if (now - (frame.vt || 0) > 500) { frame.vt = now; const cs = getComputedStyle(cv); frame.off = cs.visibility === 'hidden' || cs.display === 'none' || +cs.opacity === 0; }   /* EN-5c-pick6 (part B): an era that hides the light (the 1800s' paper) no longer draws it every frame */
+      if (frame.off) { lastNow = now; return; }
       const rm = reduce();
       /* the pointer's parallax (step 3): on the dust only, which is drawn on its own canvas. Moving the SVG's stars made the browser paint the
          whole picture again on every frame (in this sandbox 25 ms a frame became 100 ms), so the stars stay where they are */

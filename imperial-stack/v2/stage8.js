@@ -649,7 +649,8 @@
       return moved;
     }
     function navSync() {
-      const i = st.ch, p = i > 0 ? CH[i - 1] : null, n = i < NCH - 1 ? CH[i + 1] : null;
+      if (X.root.classList.contains('orr-en-on')) { navSync.dirty = true; return; }   /* EN-5c-pick6 (part B): the working view's row is hidden under the order's telling; measuring it there forced a layout on every year (290 ms in 3 s at CPU 4×). It is measured when the row is back. */
+      navSync.dirty = false; const i = st.ch, p = i > 0 ? CH[i - 1] : null, n = i < NCH - 1 ? CH[i + 1] : null;
       bk.hidden = !p; if (p) { bk.textContent = compact ? '← Back' : '← Back: ' + (i === 8 ? 'The story, 2026' : p.s); bk.title = 'Chapter ' + i + ' of ' + NCH + ': ' + chTitle(i - 1); }   /* the button's words are its name; where it goes, in full, is its description */
       fw.textContent = 'Next: ' + (n ? (compact ? n.s : n.step ? n.t : chTitle(i + 1)) : (compact ? 'The full statistics' : 'For economists: the full statistics')) + ' →';
       fw.title = n ? 'Chapter ' + (i + 2) + ' of ' + NCH + ': ' + chTitle(i + 1) : 'For economists: the full statistics';
@@ -775,7 +776,7 @@
     svg.addEventListener('keydown', ev => { if (ev.key !== 'Enter' && ev.key !== ' ') return; const g = ev.target.closest && ev.target.closest('[data-b]'); if (g && isAsked(g.dataset.b)) setTimeout(() => answer('hand'), 0); });
 
     /* ---------- EN-1: the introduction is the tab's entrance (v2/orderin.js). The orrery asks for it on its first drawing at 1995 ---------- */
-    function endIntro() { st.intro = false; wrap.classList.remove('intro'); }
+    function endIntro() { st.intro = false; wrap.classList.remove('intro'); if (navSync.dirty) requestAnimationFrame(function () { if (navSync.dirty) navSync(); }); }
     function skipIntro() { if (EN && EN.on()) EN.end('skip'); }
     function opening(asked) { return !full && EN ? EN.opening(asked) : false; }
     /* what the entrance asks of the stage: set the flags in force (and the ring lit, the layer), and hand the stage back */
