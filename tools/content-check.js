@@ -193,7 +193,7 @@ const OFF = ['isx-tips-globe', 'isx-tour', 'isx-first', 'isx-insights', 'isx-sim
   ok(txt.length >= 4 && txt.some(t => t.includes('Click any actor or line for what it does and its sources.')), 'the tour runs to its end and keeps the line about clicking', txt.length + ' notes');
   ok(await p.evaluate(() => !ISX.simtour.on && localStorage.getItem('isx-simtour') === 'off' && ISX.sim.beat === 0), 'its last button ends it on that first card, and the tour is marked as seen');
   await p.evaluate(() => ISX.simtour.open()); await p.waitForTimeout(200); ok(await p.evaluate(() => ISX.simtour.on), 'the tour opens again when asked');
-  await p.keyboard.press('Escape'); await p.waitForTimeout(150); ok(!(await p.evaluate(() => ISX.simtour.on)), 'Esc ends the tour');
+  await p.focus('#isx-simtour .tgo'); await p.keyboard.press('Escape'); await p.waitForTimeout(150); ok(!(await p.evaluate(() => ISX.simtour.on)), 'Esc ends the tour');   /* EN-2f: opened by code, the card does not take the focus the button's click gave it, so the test puts it there */
   ok(!(await p.evaluate(() => !!document.getElementById('isx-stips'))), 'the old card “How to use the simulator” is gone');
 
   /* ---------- 8: the locks, and the Arm's door ---------- */
