@@ -685,3 +685,13 @@
 @keyframes am-grain { 0% { transform: translate(0, 0); } 25% { transform: translate(-41px, 23px); } 50% { transform: translate(29px, -37px); } 75% { transform: translate(-17px, -11px); } 100% { transform: translate(0, 0); } }
 @media (prefers-reduced-motion: reduce) { #isx-root[data-era="telex"] .orr.en .orr-stage::after { animation: none !important; } }
 #isx-root.rm[data-era="telex"] .orr.en .orr-stage::after { animation: none; }
+
+/* EN-5d: start the long version at an era (the entry screen's row under the three choices) */
+#en4-land.intro .eras5 { flex: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 10px; margin: 14px 0 0; text-align: center; font: 13px/1.3 var(--o-lab, "Chakra Petch", sans-serif); color: #9fb0c4; animation: en5-rise .5s cubic-bezier(.2, .8, .2, 1) .15s backwards; }
+#en4-land.intro .eras5 .lb { font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #e8edf4; font-size: 12px; margin-right: 4px; }
+#en4-land.intro .eras5 .er { height: 34px; padding: 0 16px; border-radius: 999px; font: inherit; font-weight: 600; letter-spacing: .08em; color: #f2f5f9; background: none; box-shadow: inset 0 0 0 1px rgba(236, 208, 143, .5); cursor: pointer; transition: background .25s, color .25s; }
+#en4-land.intro .eras5 .er:is(:hover, :focus-visible) { color: #1a1408; background: linear-gradient(#f4dfa6, #e3bd6c); }
+#en4-land.intro .eras5 .nt { flex-basis: 100%; font-size: 12px; color: #8a9bb0; }
+@media (prefers-reduced-motion: reduce) { #en4-land.intro .eras5 { animation: none; } }
+#isx-root.rm #en4-land.intro .eras5 { animation: none; }
+@media (max-width: 640px) { #en4-land.intro .eras5 { margin-top: 10px; } #en4-land.intro .eras5 .er { height: 44px; } }

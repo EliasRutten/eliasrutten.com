@@ -481,8 +481,11 @@
       + card('longue', 'The long version', D.depths.longue.name + ' · about ' + M.longue.min + ' minutes', D.depths.longue.line, 'Tell the long version', 'data-depth="longue"', ERAS)
       + card('pattern', 'The short version', D.depths.pattern.name + ' · about ' + M.pattern.min + ' minutes', D.depths.pattern.line, 'Tell the short version', 'data-depth="pattern"', [ERAS[0], ERAS[3]])
       + card('today', 'Today’s order, on my own', 'Explore · the order in 2026', 'The telling’s last picture, the order as it stands in 2026, with every date on its bar open: go back to any era yourself.', 'Explore on my own', 'data-to="today"', [ERAS[3]])
-      + '</div><p class="auto5"><button type="button" class="ap" role="switch" aria-checked="' + AU + '"><i aria-hidden="true"></i><b>Play for me</b><span>The pages turn by themselves at a reading pace. Space pauses.</span></button></p>';
+      + '</div>' + erasH(o) + '<p class="auto5"><button type="button" class="ap" role="switch" aria-checked="' + AU + '"><i aria-hidden="true"></i><b>Play for me</b><span>The pages turn by themselves at a reading pace. Space pauses.</span></button></p>';
   }
+  /* EN-5d (Elias, 18 Dec: “a reader can skip to a certain era like with the story”): the long version, begun at an era. orderin.js gives the eras (o.eras: e, k, y). */
+  function erasH(o) { var E = o.eras || []; if (!E.length || !o.goAt) return '';
+    return '<p class="eras5" role="group" aria-label="Start the long version at an era"><span class="lb">Or start the long version at an era</span>' + E.map(function (x) { return '<button type="button" class="er" data-k="' + x.k + '">' + esc(x.y || 'Today') + '</button>'; }).join('') + '<span class="nt">The argument rests on the whole cycle; starting later skips what it builds on.</span></p>'; }
   function landOn(o) {
     if (!o || !o.D || !o.D.depths) return false;
     pickOff(true); landO = o; var D = o.D, told = o.told === 'longue' ? 'longue' : 'pattern', M = { pattern: D.minutes('pattern'), longue: D.minutes('longue') };
@@ -491,6 +494,7 @@
     if (o.intro) {
       land.innerHTML = introH(o); keep(); X.root.appendChild(land); X.root.classList.add('en4-landing'); fitLand(o.stage);
       land.querySelectorAll('[data-depth]').forEach(function (b) { b.addEventListener('click', function () { var g = landO && landO.go; landOff(); if (g) g(b.dataset.depth); }); });
+      land.querySelectorAll('.eras5 .er').forEach(function (b) { b.addEventListener('click', function () { var g = landO && landO.goAt; landOff(); if (g) g('longue', +b.dataset.k); }); });
       land.querySelector('[data-to="today"]').addEventListener('click', function () { var f = landO && landO.today; landOff(); if (f) f(); });
       var ap = land.querySelector('.ap'); ap.addEventListener('click', function () { var on = ap.getAttribute('aria-checked') !== 'true'; ap.setAttribute('aria-checked', String(on)); if (X.narrator && X.narrator.auto) X.narrator.auto(on); });
       land.scrollTop = 0; land.hidden = false; var h0 = land.querySelector('.h'); try { h0.focus({ preventScroll: true }); } catch (e) { /* no focus */ }

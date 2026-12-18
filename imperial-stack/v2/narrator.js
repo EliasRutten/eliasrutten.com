@@ -56,12 +56,12 @@
       + '<div class="nrb-says"><div class="nrb-lwrap"><div class="nrb-linner"><p class="nrb-line" aria-hidden="true"></p><i class="nrb-car" aria-hidden="true"></i></div></div><i class="nrb-scan" aria-hidden="true"></i><p class="nrb-sr" aria-live="polite"></p><p class="nrb-line nrb-meas whole" aria-hidden="true"></p></div></div>'
       + '<nav class="nrb-bar" aria-label="The narrator’s controls"><button type="button" class="nrb-b nrb-back" title="Back (←)" aria-label="Back">' + CHEVL + '<span>Back</span></button>'
       + '<span class="nrb-keys" aria-hidden="true"><kbd>Space</kbd>goes on</span><button type="button" class="nrb-b plain nrb-auto" aria-pressed="false" title="Play for me: the pages turn by themselves at a reading pace (Space)" hidden><i class="nrb-ai" aria-hidden="true"></i><span>Play for me</span></button><span class="nrb-pg" aria-hidden="true"></span><div class="nrb-time" role="group" aria-label="The introduction’s timeline" hidden></div><span class="nrb-sp"></span>'
-      + '<button type="button" class="nrb-b plain nrb-era" hidden><span class="nrb-el">Skip to the next era</span><span class="nrb-es">Skip era</span></button><button type="button" class="nrb-b plain nrb-skip"></button><button type="button" class="nrb-next"><small>Next</small><b>Continue</b>' + CHEV + '</button></nav>'
-      + '<div class="nrb-cf" role="alertdialog" aria-modal="false" aria-labelledby="nrb-cf-q" hidden><p id="nrb-cf-q">The argument rests on the whole cycle; skip anyway?</p><div class="nrb-cfb"><button type="button" class="nrb-b nrb-cf-keep">Keep watching</button><button type="button" class="nrb-b plain nrb-cf-go"></button></div></div>';
+      + '<button type="button" class="nrb-b plain nrb-era" hidden><span class="nrb-el">Skip to an era</span><span class="nrb-es">Skip era</span></button><button type="button" class="nrb-b plain nrb-skip"></button><button type="button" class="nrb-next"><small>Next</small><b>Continue</b>' + CHEV + '</button></nav>'
+      + '<div class="nrb-cf" role="alertdialog" aria-modal="false" aria-labelledby="nrb-cf-q" hidden><p id="nrb-cf-q">The argument rests on the whole cycle; skip anyway?</p><div class="nrb-cfb"><button type="button" class="nrb-b nrb-cf-keep">Keep watching</button></div></div>';
     root.appendChild(el);
     var q = function (s) { return el.querySelector(s); };
     parts = { time: q('.nrb-time'), pane: q('.nrb-pane'), face: q('.nrb-face'), img: q('.nrb-pane img'), mono: q('.nrb-pane b'), name: q('.nrb-name'), meta: q('.nrb-meta'), dots: q('.nrb-dots'), x: q('.nrb-x'), says: q('.nrb-says'), wrap: q('.nrb-lwrap'), inner: q('.nrb-linner'),
-      line: q('.nrb-line'), car: q('.nrb-car'), scan: q('.nrb-scan'), sr: q('.nrb-sr'), meas: q('.nrb-meas'), back: q('.nrb-back'), keys: q('.nrb-keys'), pgn: q('.nrb-pg'), skip: q('.nrb-skip'), era: q('.nrb-era'), sub: q('.nrb-sub'), cf: q('.nrb-cf'), cfKeep: q('.nrb-cf-keep'), cfGo: q('.nrb-cf-go'), auto: q('.nrb-auto'), next: q('.nrb-next'), nextS: q('.nrb-next small'), nextL: q('.nrb-next b') };
+      line: q('.nrb-line'), car: q('.nrb-car'), scan: q('.nrb-scan'), sr: q('.nrb-sr'), meas: q('.nrb-meas'), back: q('.nrb-back'), keys: q('.nrb-keys'), pgn: q('.nrb-pg'), skip: q('.nrb-skip'), era: q('.nrb-era'), sub: q('.nrb-sub'), cf: q('.nrb-cf'), cfKeep: q('.nrb-cf-keep'), cfb: q('.nrb-cfb'), cfQ: q('.nrb-cf p'), auto: q('.nrb-auto'), next: q('.nrb-next'), nextS: q('.nrb-next small'), nextL: q('.nrb-next b') };
     parts.next.addEventListener('click', function () { next(); });
     parts.auto.addEventListener('click', function () { auto(!AU.on); });
     el.addEventListener('pointerenter', function (e) { if (e.pointerType === 'touch') return; AU.hover = true; autoHold(); });
@@ -71,7 +71,8 @@
        that the argument rests on the full historical cycle”): an introduction that gives eraOf gets “Skip to the next era” and a short confirm, Keep watching first. */
     parts.era.addEventListener('click', function () { eraAsk(true); });
     parts.cfKeep.addEventListener('click', function () { eraAsk(false); });
-    parts.cfGo.addEventListener('click', function () { var j = eraNext(); eraAsk(false, true); if (j > 0) { autoClear(); go(j); } });
+    /* EN-5d (Elias, 18 Dec: “a reader can skip to a certain era like with the story”): the confirm lists every other era, not only the next one */
+    parts.cfb.addEventListener('click', function (e) { var b = e.target.closest('.nrb-cf-go'); if (!b) return; var j = +b.dataset.j; eraAsk(false, true); if (j >= 0) { autoClear(); go(j); } });
     parts.skip.addEventListener('click', function () { if (cur && cur.mode === 'line' && cur.alt) { var a = cur.alt; close('alt'); try { a.fn(); } catch (e) { /* ignore */ } return; } skip(); });
     parts.x.addEventListener('click', function () { close('close'); });
     parts.says.addEventListener('click', function (e) { if (e.target.closest('dfn')) return; next(); });
@@ -146,8 +147,16 @@
   /* the next era: the first beat after this one whose era differs and goes on for more than one beat (a one-beat look ahead, such as the longue durée's “Then and now”, is not an era) */
   function eraNext() { if (!cur || !cur.eraOf || cur.mode === 'line') return -1; var e0 = cur.eraOf(bi), n = cur.beats.length; for (var j = bi + 1; j < n; j++) { var e = cur.eraOf(j); if (e !== e0 && (j === n - 1 || cur.eraOf(j + 1) === e)) return j; } return -1; }
   function eraYear(j) { var t = cur && cur.time || []; for (var i = 0; i < t.length; i++) if (t[i].at >= j) return String(t[i].y); return ''; }
-  function eraAsk(on, quiet) { if (!el) return; var j = eraNext(); if (on && j < 0) return; parts.cf.hidden = !on; el.classList.toggle('nrb-cfon', !!on);
-    if (on) { var y = eraYear(j); parts.cfGo.textContent = y ? 'Skip to ' + y : 'Skip anyway'; if (AU.on) auto(false); try { parts.cfKeep.focus({ preventScroll: true }); } catch (e) { /* no focus */ } }
+  /* EN-5d: the first beat of every era other than this one (an era of one beat counts only as the last beat), in the telling's order */
+  function eraTargets() { if (!cur || !cur.eraOf || cur.mode === 'line') return []; var n = cur.beats.length, e0 = cur.eraOf(bi), seen = {}, out = [];
+    for (var j = 0; j < n; j++) { var e = cur.eraOf(j); if (seen[e]) continue; if (j === n - 1 || cur.eraOf(j + 1) === e) { seen[e] = 1; if (e !== e0) out.push({ j: j, e: e, fwd: j > bi }); } }
+    return out; }
+  function eraAsk(on, quiet) { if (!el) return; var T = eraTargets(); if (on && !T.length) return; parts.cf.hidden = !on; el.classList.toggle('nrb-cfon', !!on);
+    if (on) { var fwd = T.some(function (t) { return t.fwd; });
+      parts.cfQ.textContent = fwd ? 'The argument rests on the whole cycle; skip anyway?' : 'Go back to an earlier era?';
+      Array.prototype.forEach.call(parts.cfb.querySelectorAll('.nrb-cf-go'), function (b) { parts.cfb.removeChild(b); });
+      T.forEach(function (t) { var y = eraYear(t.j), b = document.createElement('button'); b.type = 'button'; b.className = 'nrb-b plain nrb-cf-go'; b.dataset.j = String(t.j); b.textContent = (t.fwd ? 'Skip to ' : 'Back to ') + (y || 'this era'); parts.cfb.appendChild(b); });
+      if (AU.on) auto(false); try { parts.cfKeep.focus({ preventScroll: true }); } catch (e) { /* no focus */ } }
     else if (!quiet) { try { parts.era.focus({ preventScroll: true }); } catch (e) { /* no focus */ } } }
   function clearCues() { cueT.forEach(clearTimeout); cueT = []; }
   function fire(names) { if (!cur || !fired || !names || !names.length) return;   /* EN-1, 13 Dec: a cue can come before the first page has set up its list (seen once in entrance-check) */ names.forEach(function (n) { if (fired.indexOf(n) < 0) fired.push(n); }); if (cur.onCue) { try { cur.onCue(bi, names, pi, fired.slice()); } catch (e) { /* the box never breaks on a tab's cue */ } } }
@@ -156,8 +165,8 @@
     if (!cur) return; var intro = cur.mode !== 'line', B = cur.beats[bi], lastB = bi === cur.beats.length - 1, lastP = pi === pg.length - 1;
     parts.back.disabled = bi === 0 && pi === 0; parts.back.hidden = !intro && pg.length < 2;
     parts.skip.hidden = intro ? (cur.noSkip || (lastB && lastP)) : !cur.alt; parts.x.hidden = intro;
-    var ej = intro ? eraNext() : -1; parts.era.hidden = ej < 0; if (ej >= 0) { var ey = eraYear(ej); parts.era.title = 'Skip to the next era' + (ey ? ' (' + ey + ')' : '') + '. The argument rests on the whole cycle.'; }
-    if (!parts.cf.hidden && ej < 0) eraAsk(false, true);
+    var ets = intro ? eraTargets() : []; parts.era.hidden = !ets.length; if (ets.length) parts.era.title = 'Skip to an era: ' + ets.map(function (t) { return eraYear(t.j); }).filter(Boolean).join(', ') + '. The argument rests on the whole cycle.';
+    if (!parts.cf.hidden && !ets.length) eraAsk(false, true);
     parts.pgn.textContent = softOf(cur.who) && intro ? (bi + 1) + ' of ' + cur.beats.length : pg.length > 1 ? (pi + 1) + '/' + pg.length : '';
     el.classList.toggle('nrb-end', lastB && lastP);
     var end = lastB && lastP, lab = end ? (B.next || cur.endLabel || (intro ? 'Start' : 'Carry on')) : 'Continue';

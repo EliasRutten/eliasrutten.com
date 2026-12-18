@@ -248,7 +248,12 @@
       if (card && X.en4 && X.view === 'profit') setTimeout(function () { if (S0.rest && X.view === 'profit') X.en4.land(Object.assign(landOpts(), { ret: w !== 'told to the end' })); }, reduce() ? 0 : 520); }
     function beatOfYear(y) { var k = N - 1; TIME.forEach(function (e) { if (e.y != null && +String(e.y).slice(0, 4) <= y) k = e.at; }); return k; }
     function today() { S0.chose = 'own'; rest('the reader chose to explore today’s order'); }
-    function landOpts() { return { go: function (depth) { S0.intro = false; start(0, depth); }, today: today, own: function () { var m = document.getElementById('isx-v-map'); if (m) m.click(); }, told: S0.depth || 'pattern', D: D, stage: X.orrEnLive && X.orrEnLive.stage ? X.orrEnLive.stage() : stage }; }
+    /* EN-5d: where each era of a depth begins (its first beat, an era of one beat only as the last), with the year of the bar's first date at or after it */
+    function eraStarts(depth) { var Bd = D.beatsOf ? D.beatsOf(depth) : B, n = Bd.length, er = function (k) { return Bd[k] && Bd[k].era || 'now'; }, out = [], seen = {},
+        tm = (D.time || []).map(function (e) { var at = -1; Bd.forEach(function (b, k) { if (b.id === e[0]) at = k; }); return { at: at, y: e[1] }; }).filter(function (e) { return e.at >= 0; });
+      for (var j = 0; j < n; j++) { var e = er(j); if (seen[e]) continue; if (j === n - 1 || er(j + 1) === e) { seen[e] = 1; var y = ''; for (var i = 0; i < tm.length; i++) if (tm[i].at >= j) { y = String(tm[i].y); break; } out.push({ e: e, k: j, y: y }); } }
+      return out; }
+    function landOpts() { return { eras: eraStarts('longue').slice(1), goAt: function (depth, k) { S0.intro = false; start(k, depth); }, go: function (depth) { S0.intro = false; start(0, depth); }, today: today, own: function () { var m = document.getElementById('isx-v-map'); if (m) m.click(); }, told: S0.depth || 'pattern', D: D, stage: X.orrEnLive && X.orrEnLive.stage ? X.orrEnLive.stage() : stage }; }
     function resume() { if (!S0.on) return; st.intro = true; apply(true); T.calm(); if (X.narrator && X.narrator.on === 'profit') X.narrator.relay(); }
     if (X.on && !X.orrEnBound) { X.orrEnBound = true;
       X.on('view', function (v) { if (v === 'profit') return; var lu = document.getElementById('en4-land'), up = !!lu && !lu.hidden, was = S0.on ? { k: S0.k, d: S0.depth, r: S0.rest } : null;
