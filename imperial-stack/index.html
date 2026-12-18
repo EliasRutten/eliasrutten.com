@@ -5962,12 +5962,12 @@ const IND = (() => {
     I('ffr', 'Fed funds target', 'set', 'FED', G('Fed funds'), { s: 'Fed funds', rel: E('INF>FED', 'FED>Y10') }),
     I('res', 'Bank reserves', 'set', 'FED', G('Bank reserves'), { s: 'Reserves', rel: E('FED>BNK') }),
     I('bills', 'Bills share of debt', 'set', 'TSY', G('Bills'), { s: 'Bills share', rel: E('TSY>MMF', 'TSY>STB'), band: 'guide 15–20%' }),
-    I('y10', '10-year yield', 'conduit', 'Y10', Object.assign({}, G('10-year'), { delta: 'Oct 2026 average' }), { def: 'interest on 10-year US debt', sub: 'Oct 2026 average', slope: ['Slope, 10-year minus 2-year', '+0.39 points', 'Oct 2026 average', 'FRED T10Y2Y (St. Louis Fed), monthly average of daily values; above zero, long money costs more than short'] }),
+    I('y10', '10-year yield', 'conduit', 'Y10', Object.assign({}, G('10-year'), { delta: 'Oct 2026 average' }), { def: 'FRED · Oct 2026 average', sub: 'Oct 2026 average', slope: ['Slope, 10-year minus 2-year', '+0.39 points', 'Oct 2026 average', 'FRED T10Y2Y (St. Louis Fed), monthly average of daily values; above zero, long money costs more than short'] }),
     I('mtg', '30-year mortgage', 'conduit', 'MTG', GX.mtg, { sub: 'week to 12 Nov', tr: '▼' }),
-    I('yen', 'Yen', 'conduit', 'YEN', GX.yen, { sub: 'per $ · 30 Oct' }),
-    I('dxy', 'Dollar index', 'conduit', 'YEN', GX.dxy, { s: 'Dollar', sub: '5 Nov' }),
+    I('yen', 'Yen', 'conduit', 'YEN', GX.yen, { sub: '30 Oct 2026' }),
+    I('dxy', 'Dollar index', 'conduit', 'YEN', GX.dxy, { s: 'Dollar', sub: '5 Nov 2026' }),
     I('brent', 'Brent crude', 'conduit', 'OIL', Object.assign({}, G('Brent'), { delta: '5 Nov 2026' }), { sub: 'per barrel · 5 Nov', tr: '▼' }),
-    I('move', 'Bond volatility', 'stress', 'MOV', G('Bond volatility'), { def: 'expected swing in Treasury yields', sub: 'MOVE · Oct 2026', band: '92nd–94th percentile' }),
+    I('move', 'Bond volatility', 'stress', 'MOV', Object.assign({}, G('Bond volatility'), { delta: 'Week to 16 Oct 2026' }), { def: 'Cboe · week to 16 Oct 2026', sub: 'MOVE · Oct 2026', band: '92nd–94th percentile' }),
     I('off', 'Official Treasuries', 'outcome', 'OFF', G('Foreign official'), { s: 'Treasuries', rel: E('OFF>TSY', 'EXP>OFF', 'YEN>OFF', 'FED>OFF') }),
     I('stb', 'Dollar stablecoins', 'outcome', 'STB', GX.stb, { s: 'Tokens', rel: E('TSY>STB', 'CGR>STB', 'DUA>STB', 'WH>STB') }),
     /* content build (S2b): the leverage and the cushions. The haircut is an empty slot: it can flare in a chain, with no value */
@@ -6063,8 +6063,8 @@ function gaugeNode(k) {
   if (I.role === 'conduit') h += `<circle class="gport" cx="${l}" cy="${y}" r="2.6"/><circle class="gport" cx="${l + gw}" cy="${y}" r="2.6"/>`;
   if (T) {
     h += `<line class="gdiv" x1="${x + 6}" y1="${tp + 8}" x2="${x + 6}" y2="${tp + GH - 8}"/>`
-      + `<text class="gname" x="${l + 16}" y="${tp + 15}">${fe(I.s || I.k)}</text><text class="gval sm" data-gv="${I.id}" x="${l + 16}" y="${tp + 34}"></text>`
-      + `<text class="gname g2" x="${x + 14}" y="${tp + 15}">${fe(T.s || T.k)}</text><text class="gval sm" data-gv="${T.id}" x="${x + 14}" y="${tp + 34}"></text><text class="gnote" x="${x - 10}" y="${tp + 27}"></text>`;
+      + `<text class="gname" x="${l + 16}" y="${tp + 15}">${fe(I.s || I.k)}</text><text class="gval sm" data-gv="${I.id}" x="${l + 16}" y="${tp + 29}"></text><text class="gline gsub" data-gl="${I.id}" x="${l + 16}" y="${tp + 39.6}"></text>`
+      + `<text class="gname g2" x="${x + 14}" y="${tp + 15}">${fe(T.s || T.k)}</text><text class="gval sm" data-gv="${T.id}" x="${x + 14}" y="${tp + 29}"></text><text class="gline gsub" data-gl="${T.id}" x="${x + 14}" y="${tp + 39.6}"></text><text class="gnote" x="${x - 10}" y="${tp + 27}"></text>`;
   } else if (I.role === 'stress') {
     h += `<g class="gdial">${dialSVG(l + 25, tp + 25, 14)}</g><text class="gname" x="${l + 47}" y="${tp + 12.5}">${fe(I.k)}</text><text class="gval md" data-gv="${I.id}" x="${l + 47}" y="${tp + 29.5}"></text><text class="gline gdef" data-gl="${I.id}" x="${l + 11}" y="${tp + 40.5}"></text>`;
   } else {
@@ -6093,7 +6093,7 @@ function indApply(st) {
     const ids = g.dataset.ind.split(' '), I = INDX[ids[0]], S = st[I.id], c = g.classList, show = (S.reached || S.bor) && !S.sus, arr = ids.map(id => st[id].fl || st[id].sus).filter(Boolean)[0] || '';
     c.toggle('sock', !S.reached && !S.bor && !S.sus); c.toggle('bor', S.bor); c.toggle('play', S.play); c.toggle('new', S.isNew); c.toggle('sus', !!S.sus); c.toggle('flare', ids.some(id => st[id].fl));
     ids.forEach(id => { const J = INDX[id], T = st[id], sh = (T.reached || T.bor) && !T.sus;
-      put(g.querySelector(`[data-gv="${id}"]`), T.sus ? '?' : sh ? indVal(J, true) : ''); put(g.querySelector(`[data-gl="${id}"]`), sh ? J.def || J.sub || '' : T.sus ? T.susNote : ''); put(g.querySelector(`[data-gt="${id}"]`), sh && J.tr && !T.fl ? J.tr : '');
+      put(g.querySelector(`[data-gv="${id}"]`), T.sus ? '?' : sh ? indVal(J, true) : ''); put(g.querySelector(`[data-gl="${id}"]`), sh ? J.def || J.sub || '' : T.sus && !g.classList.contains('tw') ? T.susNote : ''); put(g.querySelector(`[data-gt="${id}"]`), sh && J.tr && !T.fl ? J.tr : '');
       const f = g.querySelector(`[data-gf="${id}"]`); if (f) attr(f, 'width', sh ? Math.max(1.5, +f.dataset.w * parseFloat(J.g.v) / 100).toFixed(1) : '0'); });
     put(g.querySelector('.gnote'), S.sus ? S.susNote : '');
     put(g.querySelector('.garr'), arr);
