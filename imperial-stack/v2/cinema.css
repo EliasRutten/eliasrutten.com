@@ -33,7 +33,7 @@ html.isx-cine body #isx-root #isx-frame #isx-scene-map { position: absolute !imp
 html.isx-cine body #isx-root #isx-frame #isx-scene-map > :not(.globebox) { display: none !important; }   /* zoom, hint, "Drag to turn", map modes, kicker */
 html.isx-cine body #isx-root #isx-frame #isx-scene-map .globebox { position: absolute !important; inset: 0 !important; width: auto !important; height: auto !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: transparent !important; aspect-ratio: auto !important; }
 html.isx-cine body #isx-root .globebox::before, html.isx-cine body #isx-root .globebox::after { display: none !important; }
-html.isx-cine body #isx-root .globebox > :not(#isx-globe) { display: none !important; }   /* the "loading" skeleton, the map-mode hint */
+html.isx-cine body #isx-root .globebox > :not(#isx-globe):not(.isx-stars) { display: none !important; }   /* the "loading" skeleton, the map-mode hint (CINE-2: the starfield stays) */
 html.isx-cine body #isx-root #isx-globe { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; }
 html.isx-cine body #isx-root #isx-globe canvas { display: block; }
 
@@ -50,3 +50,21 @@ html.isx-cine body #isx-root #isx-globe:active, html.isx-cine body #isx-root #is
 
 /* the page's door fade must never leave the clean view dark */
 html.isx-cine.isx-door body, html.isx-cine.isx-ordv body { opacity: 1 !important; visibility: visible !important; }
+
+/* ---------- CINE-2 (18 Dec 2026) ---------- */
+
+/* the starfield: two canvases (v2/cinema.js) a little larger than the box, behind the globe; they drift a few pixels as the camera turns */
+.isx-stars { display: none; }
+html.isx-cine .isx-stars { display: block; position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+html.isx-cine .isx-stars canvas { position: absolute; left: -5%; top: -5%; width: 110%; height: 110%; will-change: transform; }
+
+/* ?ambient=1: a background, not a page. Nothing can be pointed at, dragged, scrolled or focused, so the frame that holds it never takes the page's wheel or touch;
+   the globe and the stars fade in once the camera is in place (v2/cinema.js adds isx-ambient-on; the animation below is the fallback if it never does) */
+html.isx-ambient, html.isx-ambient body { pointer-events: none !important; user-select: none; -webkit-user-select: none; }
+html.isx-ambient body #isx-root, html.isx-ambient body #isx-root *, html.isx-ambient body #isx-root #isx-globe canvas { pointer-events: none !important; cursor: default !important; }
+html.isx-ambient body #isx-root #isx-globe, html.isx-ambient .isx-stars { opacity: 0; transition: opacity 1.8s ease; animation: isx-amb-in 1.8s ease 7s forwards; }
+html.isx-ambient.isx-ambient-on body #isx-root #isx-globe, html.isx-ambient.isx-ambient-on .isx-stars { opacity: 1; }
+@keyframes isx-amb-in { to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  html.isx-ambient body #isx-root #isx-globe, html.isx-ambient .isx-stars { transition: none; animation-duration: .01s; }
+}

@@ -23,7 +23,7 @@
   }
   var forced = null;
   try { forced = (location.search.match(/[?&]tier=(high|mid|low)\b/) || [])[1] || null; } catch (e) { /* ignore */ }
-  if (!forced && window.__ISX_CINE) forced = 'high';   /* CINE-1: the clean view is drawn at full quality and the watchdog leaves it alone */
+  if (!forced && window.__ISX_CINE && !window.__ISX_CINE.ambient) forced = 'high';   /* CINE-1: the clean view is drawn at full quality and the watchdog leaves it alone. CINE-2: not the ambient background, which keeps the device's own tier and the watchdog */
   var tier = forced || guess(), subs = [], loops = [], seen = new Map(), io = null;
   var rm = mq('(prefers-reduced-motion: reduce)');
 
@@ -67,11 +67,18 @@
      skip(camera) 30 pictures a second while the camera stands still, every picture the screen can show while it moves or is held;
      still(pos)   what lies under the pointer is looked up when the pointer or the camera has moved, not on every picture. ---- */
   var DOTS = { high: 3.2e6, mid: 2.2e6, low: 1.4e6 }, cut = 1, act = 0, drawn = 0, cam = '', ray = '', rayT = 0;
-  function px(w, h) { if (window.__ISX_CINE) return Math.min(2, window.devicePixelRatio || 1);   /* CINE-1: cinematic view honours the screen's own ratio, at most 2 */
+  function px(w, h) { if (window.__ISX_CINE && !window.__ISX_CINE.ambient) return Math.min(2, window.devicePixelRatio || 1);   /* CINE-1: cinematic view honours the screen's own ratio, at most 2 */
     return Math.max(.8, Math.min(1, cut * Math.sqrt(DOTS[tier] / Math.max(1, w * h * Math.pow(window.devicePixelRatio || 1, 2)))) * (window.devicePixelRatio || 1)); }
   function wake() { act = performance.now(); }
   function skip(c) {
-    if (window.__ISX_CINE) { drawn = performance.now(); return false; }   /* CINE-1: every picture, also while the camera stands still */
+    if (window.__ISX_CINE) {
+      var t0 = performance.now();
+      if (window.__ISX_CINE.ambient) {   /* CINE-2: the live background turns all the time, so the picture rate is capped by tier (about 60, 35 and 25 a second), and a still scene (reduced motion) is redrawn twice a second */
+        if (t0 - drawn < (rm.matches ? 500 : tier === 'high' ? 15 : tier === 'mid' ? 27 : 40)) return true;
+        drawn = t0; return false;
+      }
+      drawn = t0; return false;   /* CINE-1: every picture, also while the camera stands still */
+    }
     var now = performance.now(), p = c.position, k = p.x.toFixed(3) + ',' + p.y.toFixed(3) + ',' + p.z.toFixed(3);
     if (k !== cam) { cam = k; act = now; }
     if (now - act > 400 && now - drawn < 30) return true;

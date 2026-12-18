@@ -13,11 +13,12 @@
   const BUN = window.RD3BUNDLE || null;
   const PALS = [['b', 'claret', 'Claret and ink', '#1c1116', '#f4eadf'], ['c', 'teal', 'Slate teal', '#142a32', '#f1cd8c'], ['d', 'salmon', 'Ink and salmon', '#101924', '#f2a680'], ['e', 'substack', 'Substack', '#2a2018', '#F7E4CF']];
   const byName = n => PALS.find(p => p[0] === n || p[1] === n);
-  const get = k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, put = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+  const AMBI = !!(window.__ISX_CINE && window.__ISX_CINE.ambient);   /* CINE-2: the ambient background draws Original (unless the address asks otherwise) and never writes the visitor's saved look */
+  const get = k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, put = (k, v) => { if (AMBI) return; try { localStorage.setItem(k, v); } catch (e) {} };
   const root = () => document.getElementById('isx-root');
   const q = new URLSearchParams(location.search);
-  let look = (q.get('look') || get('rd3-look') || 'original') === 'editorial' ? 'editorial' : 'original';
-  let pal = (byName(q.get('pal') || get('rd3-pal') || 'b') || PALS[0])[0];
+  let look = (q.get('look') || (AMBI ? '' : get('rd3-look')) || 'original') === 'editorial' ? 'editorial' : 'original';
+  let pal = (byName(q.get('pal') || (AMBI ? '' : get('rd3-pal')) || 'b') || PALS[0])[0];
   /* the Substack palette's fix (RD-3 build): 'plate' (S1) or 'dusk' (S2); ?sub= overrides it for a test */
   const SUB = ((q.get('sub') || '').match(/^(plate|dusk|cream)$/) || [])[0] || 'dusk';
   const oSheet = () => document.getElementById('isx-look-o');
