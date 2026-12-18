@@ -10,7 +10,7 @@
 <meta name="tdm-reservation" content="1">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://eliasrutten.com/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; frame-src https://eliasrutten.substack.com; connect-src 'self' https://cloud.umami.is https://api-gateway.umami.dev; base-uri 'self'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; frame-src 'self' https://eliasrutten.substack.com; connect-src 'self' https://cloud.umami.is https://api-gateway.umami.dev; base-uri 'self'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#F5EBD8">
 <meta property="og:type" content="profile">
@@ -31,7 +31,7 @@
 <link rel="preload" as="image" fetchpriority="high" href="assets/img/portrait-1400.webp" imagesrcset="assets/img/portrait-900.webp 900w, assets/img/portrait-1400.webp 1400w, assets/img/portrait-2000.webp 2000w" imagesizes="(max-width: 599px) 88vw, (max-width: 1023px) 52vw, 42vw">
 <link rel="preload" href="assets/fonts/cinzel-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/baskervville-latin-wght-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=2026-12-13">
+<link rel="stylesheet" href="assets/site.css?v=2026-12-19">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -60,7 +60,7 @@
    "mainEntity": {
     "@id": "https://eliasrutten.com/#elias"
    },
-   "dateModified": "2026-12-13",
+   "dateModified": "2026-12-19",
    "primaryImageOfPage": "https://eliasrutten.com/assets/img/og.jpg"
   },
   {
@@ -299,8 +299,12 @@
 </header>
 
 <main id="main">
-  <section class="hero" aria-label="Introduction">
+  <section class="hero" id="hero" aria-label="Introduction">
     <div class="hero-grid">
+      <div class="h-orbit" id="h-orbit">
+        <img class="h-globe" src="assets/img/globe-1600.webp" srcset="assets/img/globe-1000.webp 1000w, assets/img/globe-1600.webp 1600w, assets/img/globe-2000.webp 2000w" sizes="(max-width: 599px) 110vw, (max-width: 1023px) 80vw, 64vw" width="2000" height="2000" alt="The imperial stack: a dark globe with money flows between the US, East Asia and the Americas" decoding="async">
+      </div>
+
       <div class="h-person">
         <img class="h-photo" src="assets/img/portrait-1400.webp" srcset="assets/img/portrait-900.webp 900w, assets/img/portrait-1400.webp 1400w, assets/img/portrait-2000.webp 2000w" sizes="(max-width: 599px) 88vw, (max-width: 1023px) 52vw, 42vw" width="2000" height="2662" alt="Elias Rutten" fetchpriority="high" decoding="sync">
         <div class="h-name">
@@ -314,14 +318,22 @@
       </div>
 
       <div class="h-stack" id="stack">
-        <img class="h-globe" src="assets/img/globe-1600.webp" srcset="assets/img/globe-1000.webp 1000w, assets/img/globe-1600.webp 1600w, assets/img/globe-2000.webp 2000w" sizes="(max-width: 599px) 110vw, (max-width: 1023px) 80vw, 64vw" width="2000" height="2000" alt="The imperial stack: a dark globe with money flows between the US, East Asia and the Americas" decoding="async">
-        <div class="st-top">
-          <span class="kick"><span class="live" aria-hidden="true"></span>Interactive</span>
-          <h2 class="stack-title" id="stack-h">The imperial <span>stack</span></h2>
-          <p>How US tech firms, the dollar and the American state work as one machine.</p>
-        </div>
-        <div class="st-bottom">
-          <a class="btn btn-line btn-line-amber stretch" href="/imperial-stack/">Open the interactive <span class="arr" aria-hidden="true">→</span></a>
+        <div class="st-card glass">
+          <div class="st-top">
+            <span class="kick"><span class="live" aria-hidden="true"></span>Interactive</span>
+            <h2 class="stack-title" id="stack-h">The imperial <span>stack</span></h2>
+            <p>How US tech firms, the dollar and the American state work as one machine.</p>
+          </div>
+          <div class="st-pills" id="st-pills" role="group" aria-label="Show a flow on the globe">
+            <a class="pill" href="/imperial-stack/#circuit" data-corridor="#globe">Overview</a>
+            <a class="pill" href="/imperial-stack/#circuit/01" data-corridor="#circuit/01">Rents &amp; Capex</a>
+            <a class="pill" href="/imperial-stack/#circuit/04" data-corridor="#circuit/04">Chips</a>
+            <a class="pill" href="/imperial-stack/#circuit/07" data-corridor="#circuit/07">Dollar Recycling</a>
+          </div>
+          <div class="st-bottom">
+            <a class="btn btn-line btn-line-amber" href="/imperial-stack/">Open the interactive <span class="arr" aria-hidden="true">→</span></a>
+            <button class="st-pause" id="globe-pause" type="button" aria-pressed="false" hidden>Pause globe</button>
+          </div>
         </div>
       </div>
     </div>
@@ -401,25 +413,26 @@
           <button type="button" data-f="investigation" aria-pressed="false">Investigations<span>3</span></button>
           <button type="button" data-f="interview" aria-pressed="false">Interviews<span>2</span></button>
         </div>
+        <p class="ix-topic" id="ix-topic" hidden><span class="mono">Topic</span><b id="ix-topic-name"></b><button type="button" id="ix-topic-clear" aria-label="Clear topic filter">Clear <span aria-hidden="true">×</span></button></p>
       </div>
       <ol class="ix-list" id="ix-list">
-          <li data-type="essay"><a href="https://eliasrutten.substack.com/p/their-golden-age-needs-your-obedience" target="_blank" rel="noopener"><time datetime="2026-12-11">11 Dec 2026</time><span class="ix-t"><span class="ix-h">Their Golden Age Needs Your Obedience</span><span class="ix-d"><span>The state and its tech oligarchs want the same thing, and the dollar now runs on AI profits.</span></span></span><span class="ix-m"><span class="cat">Essay</span></span><span class="ix-a" aria-hidden="true">→</span></a></li>
-          <li data-type="investigation"><a href="https://eliasrutten.substack.com/p/the-dutch-vs-congress-the-ai-cold" target="_blank" rel="noopener"><time datetime="2026-12-08">8 Dec 2026</time><span class="ix-t"><span class="ix-h">The Dutch vs. Congress: The AI Cold War Gets a New Front Line</span><span class="ix-d"><span>How the Netherlands joined Pax Silica, reported from inside the chokepoint.</span></span></span><span class="ix-m"><span class="cat">Report</span> <span class="ix-paid">Paid</span></span><span class="ix-a" aria-hidden="true">→</span></a></li>
+          <li data-type="essay" data-topics="dollar"><a href="https://eliasrutten.substack.com/p/their-golden-age-needs-your-obedience" target="_blank" rel="noopener"><time datetime="2026-12-11">11 Dec 2026</time><span class="ix-t"><span class="ix-h">Their Golden Age Needs Your Obedience</span><span class="ix-d"><span>The state and its tech oligarchs want the same thing, and the dollar now runs on AI profits.</span></span></span><span class="ix-m"><span class="cat">Essay</span></span><span class="ix-a" aria-hidden="true">→</span></a></li>
+          <li data-type="investigation" data-topics="europe"><a href="https://eliasrutten.substack.com/p/the-dutch-vs-congress-the-ai-cold" target="_blank" rel="noopener"><time datetime="2026-12-08">8 Dec 2026</time><span class="ix-t"><span class="ix-h">The Dutch vs. Congress: The AI Cold War Gets a New Front Line</span><span class="ix-d"><span>How the Netherlands joined Pax Silica, reported from inside the chokepoint.</span></span></span><span class="ix-m"><span class="cat">Report</span> <span class="ix-paid">Paid</span></span><span class="ix-a" aria-hidden="true">→</span></a></li>
           <li data-type="essay"><a href="https://eliasrutten.substack.com/p/the-new-pharaohs" target="_blank" rel="noopener"><time datetime="2026-12-07">7 Dec 2026</time><span class="ix-t"><span class="ix-h">The New Pharaohs</span><span class="ix-d"><span>How to Read the News in 2027, part 1 of 7: understanding modern geopolitics.</span></span></span><span class="ix-m"><span class="cat">Essay</span></span><span class="ix-a" aria-hidden="true">→</span></a></li>
-          <li data-type="interview"><a href="https://eliasrutten.substack.com/p/pax-silica-and-the-silicon-curtain" target="_blank" rel="noopener"><time datetime="2026-11-26">26 Nov 2026</time><span class="ix-t"><span class="ix-h">Pax Silica and the “Silicon Curtain”</span><span class="ix-d"><span>Researcher Jake Wright on the US-led Pax Silica alliance and why the Netherlands joined so eagerly.</span></span></span><span class="ix-m"><span class="cat">Interview</span></span><span class="ix-a" aria-hidden="true">→</span></a></li>
+          <li data-type="interview" data-topics="europe"><a href="https://eliasrutten.substack.com/p/pax-silica-and-the-silicon-curtain" target="_blank" rel="noopener"><time datetime="2026-11-26">26 Nov 2026</time><span class="ix-t"><span class="ix-h">Pax Silica and the “Silicon Curtain”</span><span class="ix-d"><span>Researcher Jake Wright on the US-led Pax Silica alliance and why the Netherlands joined so eagerly.</span></span></span><span class="ix-m"><span class="cat">Interview</span></span><span class="ix-a" aria-hidden="true">→</span></a></li>
           <li data-type="analysis"><a href="https://eliasrutten.substack.com/p/everyones-watching-anthropic-nobodys" target="_blank" rel="noopener"><time datetime="2026-11-18">18 Nov 2026</time><span class="ix-t"><span class="ix-h">Everyone’s Watching Anthropic. Nobody’s Watching Hormuz.</span><span class="ix-d"><span>The ingredients for a crash and a recession, lining up out of view.</span></span></span><span class="ix-m"><span class="cat">Analysis</span></span><span class="ix-a" aria-hidden="true">→</span></a></li>
-          <li data-type="analysis"><a href="https://eliasrutten.substack.com/p/why-oil-falls-when-pipelines-burn" target="_blank" rel="noopener"><time datetime="2026-11-10">10 Nov 2026</time><span class="ix-t"><span class="ix-h">Why Oil Falls When Pipelines Burn</span><span class="ix-d"><span>Peace talk, trading algorithms and the IPO window: how the oil market is being managed.</span></span></span><span class="ix-m"><span class="cat">Analysis</span></span><span class="ix-a" aria-hidden="true">→</span></a></li>
+          <li data-type="analysis" data-topics="statecraft"><a href="https://eliasrutten.substack.com/p/why-oil-falls-when-pipelines-burn" target="_blank" rel="noopener"><time datetime="2026-11-10">10 Nov 2026</time><span class="ix-t"><span class="ix-h">Why Oil Falls When Pipelines Burn</span><span class="ix-d"><span>Peace talk, trading algorithms and the IPO window: how the oil market is being managed.</span></span></span><span class="ix-m"><span class="cat">Analysis</span></span><span class="ix-a" aria-hidden="true">→</span></a></li>
           <li data-type="essay"><a href="https://eliasrutten.substack.com/p/ai-is-dead-labour-and-it-cant-love" target="_blank" rel="noopener"><time datetime="2026-11-07">7 Nov 2026</time><span class="ix-t"><span class="ix-h">AI Is Dead Labour, and It Can’t Love You Back</span><span class="ix-d"><span>AI, Substack and the fight over who commands the world’s labour.</span></span></span><span class="ix-m"><span class="cat">Essay</span></span><span class="ix-a" aria-hidden="true">→</span></a></li>
-          <li data-type="investigation"><a href="https://eliasrutten.substack.com/p/palantir-pilots-its-way-into-dutch" target="_blank" rel="noopener"><time datetime="2026-10-15">15 Oct 2026</time><span class="ix-t"><span class="ix-h">Palantir pilots its way into Dutch air force</span><span class="ix-d"><span>Documents show how deeply the US data group sits inside the Dutch armed forces.</span></span></span><span class="ix-m"><span class="cat">Investigation</span> <span class="ix-paid">Paid</span></span><span class="ix-a" aria-hidden="true">→</span></a></li>
-          <li data-type="analysis"><a href="https://eliasrutten.substack.com/p/200-oil-and-world-war-four" target="_blank" rel="noopener"><time datetime="2026-10-06">6 Oct 2026</time><span class="ix-t"><span class="ix-h">$200 Oil and World War Four</span><span class="ix-d"><span>Allies coerce each other, rivals cooperate, and Europe pays: the case for multiplex imperialism.</span></span></span><span class="ix-m"><span class="cat">Analysis</span></span><span class="ix-a" aria-hidden="true">→</span></a></li>
-          <li data-type="analysis"><a href="https://eliasrutten.substack.com/p/the-house-always-prints" target="_blank" rel="noopener"><time datetime="2026-09-18">18 Sep 2026</time><span class="ix-t"><span class="ix-h">The house always prints</span><span class="ix-d"><span>The Fed hiked, yet the money printer is still running.</span></span></span><span class="ix-m"><span class="cat">Analysis</span> <span class="ix-paid">Paid</span></span><span class="ix-a" aria-hidden="true">→</span></a></li>
-          <li data-type="analysis"><a href="https://eliasrutten.substack.com/p/spain-besieged-but-not-by-migrants" target="_blank" rel="noopener"><time datetime="2026-07-31">31 Jul 2026</time><span class="ix-t"><span class="ix-h">Spain besieged. But not by migrants.</span><span class="ix-d"><span>Sixty thousand crossings in a day, and a reaction whose timing deserves scrutiny.</span></span></span><span class="ix-m"><span class="cat">Analysis</span></span><span class="ix-a" aria-hidden="true">→</span></a></li>
-          <li data-type="analysis"><a href="https://eliasrutten.substack.com/p/crypto-came-to-kill-the-dollar-the" target="_blank" rel="noopener"><time datetime="2026-07-18">18 Jul 2026</time><span class="ix-t"><span class="ix-h">Trump’s Crypto Dollar Offensive</span><span class="ix-d"><span>Crypto was meant to kill the dollar. Instead the dollar swallowed crypto.</span></span></span><span class="ix-m"><span class="cat">Analysis</span> <span class="ix-paid">Paid</span></span><span class="ix-a" aria-hidden="true">→</span></a></li>
-          <li data-type="analysis"><a href="https://news.thehig.eu/cp/203535749" target="_blank" rel="noopener"><time datetime="2026-06-24">24 Jun 2026</time><span class="ix-t"><span class="ix-h">The Battle for the Digital Dollar: America’s Capital Struggle</span><span class="ix-d"><span>Washington’s internal fight over who gets to issue the digital dollar.</span></span></span><span class="ix-m"><span class="cat">Analysis</span><span class="ix-o">The Hague Institute for Geopolitics</span></span><span class="ix-a" aria-hidden="true">↗</span></a></li>
+          <li data-type="investigation" data-topics="surveillance"><a href="https://eliasrutten.substack.com/p/palantir-pilots-its-way-into-dutch" target="_blank" rel="noopener"><time datetime="2026-10-15">15 Oct 2026</time><span class="ix-t"><span class="ix-h">Palantir pilots its way into Dutch air force</span><span class="ix-d"><span>Documents show how deeply the US data group sits inside the Dutch armed forces.</span></span></span><span class="ix-m"><span class="cat">Investigation</span> <span class="ix-paid">Paid</span></span><span class="ix-a" aria-hidden="true">→</span></a></li>
+          <li data-type="analysis" data-topics="europe"><a href="https://eliasrutten.substack.com/p/200-oil-and-world-war-four" target="_blank" rel="noopener"><time datetime="2026-10-06">6 Oct 2026</time><span class="ix-t"><span class="ix-h">$200 Oil and World War Four</span><span class="ix-d"><span>Allies coerce each other, rivals cooperate, and Europe pays: the case for multiplex imperialism.</span></span></span><span class="ix-m"><span class="cat">Analysis</span></span><span class="ix-a" aria-hidden="true">→</span></a></li>
+          <li data-type="analysis" data-topics="dollar statecraft"><a href="https://eliasrutten.substack.com/p/the-house-always-prints" target="_blank" rel="noopener"><time datetime="2026-09-18">18 Sep 2026</time><span class="ix-t"><span class="ix-h">The house always prints</span><span class="ix-d"><span>The Fed hiked, yet the money printer is still running.</span></span></span><span class="ix-m"><span class="cat">Analysis</span> <span class="ix-paid">Paid</span></span><span class="ix-a" aria-hidden="true">→</span></a></li>
+          <li data-type="analysis" data-topics="europe"><a href="https://eliasrutten.substack.com/p/spain-besieged-but-not-by-migrants" target="_blank" rel="noopener"><time datetime="2026-07-31">31 Jul 2026</time><span class="ix-t"><span class="ix-h">Spain besieged. But not by migrants.</span><span class="ix-d"><span>Sixty thousand crossings in a day, and a reaction whose timing deserves scrutiny.</span></span></span><span class="ix-m"><span class="cat">Analysis</span></span><span class="ix-a" aria-hidden="true">→</span></a></li>
+          <li data-type="analysis" data-topics="stablecoins dollar statecraft"><a href="https://eliasrutten.substack.com/p/crypto-came-to-kill-the-dollar-the" target="_blank" rel="noopener"><time datetime="2026-07-18">18 Jul 2026</time><span class="ix-t"><span class="ix-h">Trump’s Crypto Dollar Offensive</span><span class="ix-d"><span>Crypto was meant to kill the dollar. Instead the dollar swallowed crypto.</span></span></span><span class="ix-m"><span class="cat">Analysis</span> <span class="ix-paid">Paid</span></span><span class="ix-a" aria-hidden="true">→</span></a></li>
+          <li data-type="analysis" data-topics="stablecoins dollar"><a href="https://news.thehig.eu/cp/203535749" target="_blank" rel="noopener"><time datetime="2026-06-24">24 Jun 2026</time><span class="ix-t"><span class="ix-h">The Battle for the Digital Dollar: America’s Capital Struggle</span><span class="ix-d"><span>Washington’s internal fight over who gets to issue the digital dollar.</span></span></span><span class="ix-m"><span class="cat">Analysis</span><span class="ix-o">The Hague Institute for Geopolitics</span></span><span class="ix-a" aria-hidden="true">↗</span></a></li>
           <li data-type="analysis"><a href="https://eliasrutten.substack.com/p/after-the-ayatollah-trump-drank-the" target="_blank" rel="noopener"><time datetime="2026-06-21">21 Jun 2026</time><span class="ix-t"><span class="ix-h">After the Ayatollah, Trump Drank the Poison</span><span class="ix-d"><span>Tehran won the war. Can it also win the peace?</span></span></span><span class="ix-m"><span class="cat">Analysis</span></span><span class="ix-a" aria-hidden="true">→</span></a></li>
           <li data-type="interview"><a href="https://eliasrutten.substack.com/p/the-eagles-graveyard-is-in-the-persian" target="_blank" rel="noopener"><time datetime="2026-06-15">15 Jun 2026</time><span class="ix-t"><span class="ix-h">The Eagle’s Graveyard is in the Persian Gulf</span><span class="ix-d"><span>Andrew Gawthorpe on institutional collapse and the end of US primacy in the Middle East.</span></span></span><span class="ix-m"><span class="cat">Interview</span></span><span class="ix-a" aria-hidden="true">→</span></a></li>
-          <li data-type="analysis"><a href="https://eliasrutten.substack.com/p/how-grandma-is-funding-the-imperial" target="_blank" rel="noopener"><time datetime="2026-06-13">13 Jun 2026</time><span class="ix-t"><span class="ix-h">How Grandma is Funding the Imperial Stack</span><span class="ix-d"><span>The SpaceX listing and who pays for the tech-military complex.</span></span></span><span class="ix-m"><span class="cat">Analysis</span></span><span class="ix-a" aria-hidden="true">→</span></a></li>
-          <li data-type="investigation"><a href="https://eliasrutten.substack.com/p/how-i-forced-the-dutch-government" target="_blank" rel="noopener"><time datetime="2026-06-04">4 Jun 2026</time><span class="ix-t"><span class="ix-h">How I forced the Dutch government to drop Peter Thiel’s Palantir</span><span class="ix-d"><span>A small victory in a much larger war, and how governments treat transparency requests.</span></span></span><span class="ix-m"><span class="cat">Investigation</span></span><span class="ix-a" aria-hidden="true">→</span></a></li>
+          <li data-type="analysis" data-topics="statecraft"><a href="https://eliasrutten.substack.com/p/how-grandma-is-funding-the-imperial" target="_blank" rel="noopener"><time datetime="2026-06-13">13 Jun 2026</time><span class="ix-t"><span class="ix-h">How Grandma is Funding the Imperial Stack</span><span class="ix-d"><span>The SpaceX listing and who pays for the tech-military complex.</span></span></span><span class="ix-m"><span class="cat">Analysis</span></span><span class="ix-a" aria-hidden="true">→</span></a></li>
+          <li data-type="investigation" data-topics="surveillance"><a href="https://eliasrutten.substack.com/p/how-i-forced-the-dutch-government" target="_blank" rel="noopener"><time datetime="2026-06-04">4 Jun 2026</time><span class="ix-t"><span class="ix-h">How I forced the Dutch government to drop Peter Thiel’s Palantir</span><span class="ix-d"><span>A small victory in a much larger war, and how governments treat transparency requests.</span></span></span><span class="ix-m"><span class="cat">Investigation</span></span><span class="ix-a" aria-hidden="true">→</span></a></li>
           <li data-type="essay"><a href="https://eliasrutten.substack.com/p/you-dont-hate-ai-you-hate-liberalism" target="_blank" rel="noopener"><time datetime="2026-05-30">30 May 2026</time><span class="ix-t"><span class="ix-h">You don’t hate AI. You hate liberalism.</span><span class="ix-d"><span>From Adam Smith to Pope Leo XIV: the political economy of the AI crisis.</span></span></span><span class="ix-m"><span class="cat">Essay</span></span><span class="ix-a" aria-hidden="true">→</span></a></li>
       </ol>
       <div class="ix-foot">
@@ -493,7 +506,7 @@
         </div>
         <dl class="facts" data-reveal>
           <dt>Based in</dt><dd>Leiden, the Netherlands</dd>
-          <dt>Writes on</dt><dd>Dollar hegemony, financial statecraft, stablecoins, surveillance technology, European political economy</dd>
+          <dt>Writes on</dt><dd class="topics"><a href="#writing" data-topic="dollar">Dollar hegemony</a><a href="#writing" data-topic="statecraft">Financial statecraft</a><a href="#writing" data-topic="stablecoins">Stablecoins</a><a href="#writing" data-topic="surveillance">Surveillance technology</a><a href="#writing" data-topic="europe">European political economy</a></dd>
           <dt>Outlets</dt><dd>Follow the Money, de Volkskrant, Het Financieele Dagblad, The Hague Institute for Geopolitics</dd>
           <dt>Education</dt><dd>MA Global Political Economy, cum laude, Leiden University · BSc International Relations and Organisations</dd>
           <dt>Languages</dt><dd>Dutch, English</dd>
@@ -511,6 +524,7 @@
       </div>
       <ul class="rows" data-reveal>
         <li><span class="k">Email</span><span class="v" id="email-box">For editors and readers<small>The address is shown on request, to keep it away from spam bots.</small></span><span class="acts" id="email-acts"><button class="btn btn-primary btn-sm" id="email-show" type="button">Show email</button></span>
+          <div class="intents" id="intents" role="group" aria-label="What is it about?"><span class="mono" aria-hidden="true">Subject</span><button type="button" class="pill-l" data-subject="Commission enquiry" aria-pressed="false">Commission</button><button type="button" class="pill-l" data-subject="Research &amp; advisory enquiry" aria-pressed="false">Research &amp; advisory</button><button type="button" class="pill-l" data-subject="Interview request" aria-pressed="false">Interview</button><button type="button" class="pill-l" data-subject="Speaking request" aria-pressed="false">Speaking</button></div>
           <noscript><span class="v">elias at eliasrutten dot com</span></noscript></li>
         <li><span class="k">Signal</span><span class="v">eliasrutten.59<small>For tips and sensitive material. Search the username in Signal.</small></span><span class="acts"><button class="btn btn-ghost btn-sm" type="button" data-copy="eliasrutten.59" data-label="Signal username">Copy</button></span></li>
         <li><span class="k">Newsletter</span><a class="v" href="https://eliasrutten.substack.com" target="_blank" rel="noopener">Power, Profit &amp; Politics<small>eliasrutten.substack.com</small></a><span class="acts"><a class="btn btn-ghost btn-sm" href="https://eliasrutten.substack.com" target="_blank" rel="noopener">Visit <span aria-hidden="true">↗</span></a></span></li>
@@ -532,6 +546,6 @@
 </footer>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="assets/site.js?v=2026-12-13" defer></script>
+<script src="assets/site.js?v=2026-12-19" defer></script>
 </body>
 </html>

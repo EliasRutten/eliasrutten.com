@@ -24,6 +24,7 @@
      ambient      ?ambient=1 (or ISX.setAmbient(true)): the clean view as a living background: the Overview, every flow, no chrome and no labels, the camera
                   turning slowly (?rate= degrees a second, default 1.5) at a wide elevated angle (?alt= camera height, default 2.4), no interaction,
                   paused when the tab is hidden or the frame is off screen, still under reduced motion, and drawn at the device's own tier (see perf.js).
+                  HOME-1 (19 Dec 2026): ?lat= and ?pitch= set the camera's angle, and the page that frames it can switch the step, pause and resume it by postMessage (see ambTell).
      ISX.setAmbient(on, { rate, altitude, lat, lng, pitch })   ISX.isAmbient()
      CINE-3 (18 Dec 2026): a 300 ms cross-fade between steps with the other steps' flows left as a 7% ghost, flow volume in the arcs' weight and light,
                   far-limb dimming, a swell at the hero hubs when a major corridor's comet arrives, and a faint colour-matched glow where major arcs land
@@ -395,20 +396,21 @@
   /* ---------- CINE-2: ambient ---------- */
   /* The camera turns about the polar axis (latitude, height and pitch stay), driven by the clock rather than by the frame count, so the pace is the same at 30 and 144 Hz.
      The page's own camera moves (steps, countries) are ignored while it runs; ISX.setCamera still works, and the turn goes on from wherever it leaves the camera. */
-  var AMB = { rate: 1.5, alt: 2.4, lat: 24, lng: -30, pitch: 4, started: false, on: false, vis: true, raf: 0, last: 0, seen: 0, io: null, hooked: false };
+  var AMB = { rate: 1.5, alt: 2.4, lat: 24, lng: -30, pitch: 4, started: false, on: false, vis: true, hold: false, raf: 0, last: 0, seen: 0, io: null, hooked: false };
   function ambParams() {
     var q = null; try { q = new URLSearchParams(W.location.search); } catch (e) { /* ignore */ }
     var get = function (k, d, lo, hi) { var v = q ? parseFloat(q.get(k)) : NaN; return isFinite(v) ? Math.max(lo, Math.min(hi, v)) : d; };
     AMB.rate = get('rate', AMB.rate, .2, 4); AMB.alt = get('alt', AMB.alt, 1.6, 4.5);
+    AMB.lat = get('lat', AMB.lat, -60, 75); AMB.pitch = get('pitch', AMB.pitch, -30, 30);   /* HOME-1: ?lat= and ?pitch= frame the background from higher up */
   }
   function ambAlt() {   /* a tall, narrow frame needs the camera further off, as the page's own steps do */
     var h = D.getElementById('isx-globe'), w = h ? h.clientWidth : W.innerWidth, t = h ? h.clientHeight : W.innerHeight, asp = w / Math.max(1, t), k = asp < .95 ? .95 / asp : 1;
     return (1 + AMB.alt) * k - 1;
   }
   function ambSync() {
-    AMB.on = AMB.started && AMB.vis && !D.hidden && !reduced();
+    AMB.on = AMB.started && AMB.vis && !AMB.hold && !D.hidden && !reduced();
     var G = globeOf(); if (!G || !AMB.started) return;
-    try { if (AMB.vis && !D.hidden) G.resumeAnimation(); else G.pauseAnimation(); } catch (e) { /* ignore */ }
+    try { if (AMB.vis && !AMB.hold && !D.hidden) G.resumeAnimation(); else G.pauseAnimation(); } catch (e) { /* ignore */ }
   }
   function ambLoop(now) {
     AMB.raf = requestAnimationFrame(ambLoop);
@@ -439,7 +441,7 @@
       var rt = 0; W.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (AMB.started && ambientOn()) { try { setNow({ altitude: ambAlt() }); } catch (e) { /* ignore */ } } }, 150); });
     }
     if (!AMB.raf) AMB.raf = requestAnimationFrame(ambLoop);
-    nextFrame().then(function () { setTimeout(function () { HTML.classList.add('isx-ambient-on'); }, 500); });
+    nextFrame().then(function () { setTimeout(function () { HTML.classList.add('isx-ambient-on'); ambTell('ready'); }, 500); });
     try { W.ISX.renderGlobe(false); } catch (e) { /* ignore */ }
   }
   function stopAmbient(G) {
@@ -466,6 +468,31 @@
     return on;
   }
   function isAmbient() { return ambientOn(); }
+  /* HOME-1 (19 Dec 2026): the homepage holds this background in a frame of its own address and talks to it with postMessage.
+     In:  { isx: 'ambient', hash: '#globe' | '#circuit/NN' }  shows that step of the Circuit and turns the globe to face it
+          { isx: 'ambient', paused: true | false }            holds or resumes the turn and the drawing
+          { isx: 'ambient', ping: true }                      asks for the state
+     Out: { isx: 'ambient', state: 'ready' | 'step' | 'loading', step: n }
+     Only the parent page, only from this site's own address, and only while the background is on. */
+  function ambTell(what) {
+    try { if (W.parent && W.parent !== W) W.parent.postMessage({ isx: 'ambient', state: what, step: W.ISX ? W.ISX.step : 0 }, W.location.origin); } catch (e) { /* ignore */ }
+  }
+  function ambGo(hash) {
+    var X = W.ISX; if (!X || !X.booted || X.view !== 'map' || !AMB.started) return;
+    var m = /^#\/?(globe|circuit)(?:\/(\d{1,2}))?\/?$/i.exec(hash); if (!m) return;
+    var n = m[2] ? +m[2] : 0, S = X.steps; if (!S || !(n >= 0 && n < S.length)) return;
+    if (n !== X.step) { try { X.stopPlay(); } catch (e) { /* ignore */ } X.setStep(n); }
+    var s = S[n];
+    if (n > 0 && s && s.pov && !reduced()) { try { setCamera({ lng: s.pov.lng }, 1600); } catch (e) { /* ignore */ } }
+    ambTell('step');
+  }
+  W.addEventListener('message', function (e) {
+    if (e.origin !== W.location.origin || e.source !== W.parent || e.source === W || !ambientOn()) return;
+    var d = e.data; if (!d || d.isx !== 'ambient') return;
+    if (d.paused != null) { AMB.hold = !!d.paused; ambSync(); }
+    if (typeof d.hash === 'string') ambGo(d.hash);
+    if (d.ping) ambTell(AMB.started && HTML.classList.contains('isx-ambient-on') ? 'ready' : 'loading');
+  });
 
   /* ---------- the clean view ---------- */
   function isCinematic() { return !!W.__ISX_CINE; }
