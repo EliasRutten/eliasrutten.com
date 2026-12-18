@@ -23,14 +23,14 @@
   const hue = c => { const p = pal(); if (!p.light) return c; const k = c + p.sea; if (memo[k]) return memo[k]; const v = window.RD2.rgb(c); let [h, s, l] = hsl(v[0], v[1], v[2]);
     if (s < .2) return (memo[k] = `rgb(${p.ink})`); s = Math.max(s, .72); l = Math.min(l, .42); let o = rgb(h, s, l); while (cr(o, p.bg) < 4.6 && l > .12) { l -= .01; o = rgb(h, s, l); } return (memo[k] = `rgb(${o[0]},${o[1]},${o[2]})`); };
   const flow = f => { const p = pal(), mark = p.light ? `rgba(${p.ink},.92)` : 'rgba(255,255,255,.95)', t = 3600 + f.d * 2600, o = [];
-    if (f.trunk) { o.push({ track: 1, color: [f.rgba(.95), f.rgba(.95)], stroke: .13 + .82 * f.k }); o.push({ color: [mark, mark], stroke: .15 + .84 * f.k, dl: .018, dg: f.near ? .23 : .48, ig: (f.i * .37) % 1, time: t }); }
+    if (f.trunk) { o.push({ track: 1, color: [f.rgba(.95), f.rgba(.95)], stroke: .13 + .82 * f.k }); o.push({ color: [mark, mark], stroke: .15 + .84 * f.k, dl: .045, dg: f.near ? .205 : .455, ig: (f.i * .37) % 1, time: t });   /* CINE-2: a longer mark (the same pitch as before), so the comet's tail has room to fade */ }
     else o.push({ track: 1, color: [f.rgba(.8), f.rgba(.8)], stroke: .08 + .5 * f.k, dl: .46, dg: .04, ig: (f.i * .23) % 1, time: t * 1.6 });
     return o; };
   const pov = () => { if (window.__rdPov) return window.__rdPov; const p = ISX.stepPov(); if (innerWidth < 761) return p; return { lat: p.lat, lng: p.lng + 2, altitude: Math.min(1.8, Math.max(1.2, p.altitude * .74)) }; };
   const go = () => { const p = pal(); return window.RD2({
     land: p.land, landUS: p.landUS, coast: p.coast, pax: p.pax, endorse: p.endorse, waico: p.waico, both: p.both, ai: p.ai,
     blocFill: p.light || p.warm ? 0 : .07, subjectFill: p.light ? .5 : .4, subjectStroke: 1, usStroke: p.us, alt: .004, tex: p.light ? [0, 0, 0] : [.02, .02, .025], emissive: [p.sea, 1], atmo: p.atmo === false || p.light ? false : ['#b9c4d0', .05], waicoDash: { color: p.light ? 'rgba(150,30,70,.95)' : 'rgba(255,120,150,.95)', both: p.light ? 'rgba(90,50,140,.95)' : 'rgba(205,165,255,.95)', alt: .0055, dash: .85 }, grat: p.grat, spin: false,
-    hue, flow, altK: .8,
+    hue, flow, altK: window.__ISX_CINE ? 1.2 : .8, spread: window.__ISX_CINE ? .3 : null,   /* CINE-2: the cinematic view lifts Editorial's corridors as high and as far apart as Original's, so a turning camera shows the same parallax */
     ring: r => Object.assign({}, r, { r: r.r * .5, period: 2600, color: /255,\s*255,\s*255|#fff/i.test(r.color) ? (p.light ? `rgb(${p.ink})` : r.color) : hue(r.color) }),
     point: pt => { if (p.light && /255,\s*255,\s*255|#fff/i.test(pt.color)) pt.color = /\.2\)/.test(pt.color) ? `rgba(${p.ink},.25)` : `rgb(${p.ink})`; },
     pov,

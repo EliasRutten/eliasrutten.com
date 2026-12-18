@@ -53,7 +53,7 @@
     blocFill: 0, subjectFill: .3, subjectStroke: .95, usStroke: 'rgba(220,235,255,.75)', alt: .005,
     capOf, strokeOf, side, altOf,
     waicoDash: { color: 'rgba(255,120,150,.95)', both: 'rgba(205,165,255,.95)', alt: relief() ? RA + .0012 : alg() === 'c' ? .0115 : .0068, dash: .85 },
-    tex: [1.22, 1.22, 1.3], emissive: ['#0a1a33', .7], atmo: ['#4a82cc', .2], grat: ['#7fb4e6', .1],
+    tex: [1.22, 1.22, 1.3], emissive: ['#0a1a33', .7], atmo: ['#4a82cc', .2], grat: ['#7fb4e6', window.__ISX_CINE ? .065 : .1],   /* CINE-2: in the clean view the graticule is a whisper over the dark sea */
     flow, near: 1.15, altK: window.__ISX_CINE ? 1.2 : .95, spread: window.__ISX_CINE ? .3 : .2, pov,   /* CINE-1: corridors rise further apart, so a turning camera shows real parallax (cinematic: more) */
   });
   /* the step's colour, for the card's rule, figure and kicker */
