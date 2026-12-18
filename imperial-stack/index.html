@@ -2394,6 +2394,7 @@ button.res:hover { transform: none; box-shadow: none; }
 <link rel="stylesheet" href="/imperial-stack/v2/arc.css">
 <link rel="stylesheet" href="/imperial-stack/v2/welcome.css">
 <link rel="stylesheet" href="/imperial-stack/v2/narrator.css">
+<link rel="stylesheet" href="/imperial-stack/v2/tbill.css">
 <link rel="stylesheet" href="/imperial-stack/v2/wip.css">
 <link rel="stylesheet" href="/imperial-stack/v2/firms.css">
 <link rel="stylesheet" href="/imperial-stack/v2/qf.css">
@@ -5540,7 +5541,7 @@ const FE = [
   ['REG', 'BNK', 'rule', 'Leverage rule eased: room for Treasuries'],
   ['CGR', 'STB', 'rule', 'GENIUS Act: tokens must hold cash and bills'],
   ['TSY', 'Y10', 'sig', 'Fewer long bonds in private hands', 'Cboe (19 Oct 2026) for the 5.33%', 'Michael Howell: without these operations, long yields would be higher; he calls it yield-curve control by stealth. Measured beside it: the 10-year still touched 5.33% intraday in October 2026'],
-  ['TSY', 'MOV', 'sig', 'Buybacks: up to $6bn per operation from 9 Sep 2026', 'Reuters (20 Aug and 4 Nov 2026)', 'measured'],
+  ['TSY', 'MOV', 'sig', 'Buybacks: the limit rose from $2bn to at least $4bn per operation from 9 Sep 2026; $6bn was set for 10 and 24 Sep', 'US Treasury, press release (19 Aug 2026; link not stored); The Hill (9 Sep 2026) for the $6bn operations; Reuters (20 Aug and 4 Nov 2026)', 'measured'],
   ['FED', 'Y10', 'sig', 'Rate hike on 16 September 2026'],
   ['Y10', 'PCR', 'sig', 'Sets the cost of credit'],
   ['SAV', 'BND', 'cash', 'Buy new bonds at issue, some in their own currencies: share not measured', '', 'the slot is measured as empty'],
@@ -5618,15 +5619,15 @@ const PSH = ['Cheap money', 'Data centre', 'Savings return', 'If it breaks', 'Th
 const PLAYS = [
   { t: 'The state keeps money cheap', ic: 'gap', c: '#ffd27a', steps: [
     ['Central banks step back', 'Foreign central banks sold $164bn of Treasuries, US government debt, in the year to August 2026. Someone else has to lend to the government.', E('OFF>TSY')],
-    ['Bills, not bonds', 'The Treasury funds itself more and more with bills, 23.0% of the debt it sells in the market (October 2026), and money funds, banks and stablecoin issuers, the firms behind dollar tokens, buy them readily because they hold bills as if they were cash.', E('TSY>MMF', 'TSY>BNK', 'TSY>STB'),
+    ['Bills, not bonds', 'The Treasury funds itself more and more with bills, 23.0% of its debt outstanding in the market by October 2026, and money funds, banks and stablecoin issuers, the firms behind dollar tokens, buy them readily because they hold bills as if they were cash.', E('TSY>MMF', 'TSY>BNK', 'TSY>STB'),
       { d: ['The GENIUS Act of July 2025 makes stablecoin issuers hold cash and short-term Treasuries. A stablecoin adds a new buyer of bills only where the money behind it was not already in bills or money funds: most clearly when it comes from abroad.'], src: 'GENIUS Act (18 Jul 2025).' }],
     ['Cash parked at the Fed', 'At the end of 2022 money funds had a record $2.55tn parked in the Fed’s reverse repo. Bills paid a little more, so the funds moved that cash into bills, and the Treasury could borrow without taking cash away from the banks.', E('MMF>FED', 'TSY>MMF', 'TSY>FED'),
       { d: ['By December 2024 less than $100bn was left in the reverse repo.', 'The Fed was shrinking its balance sheet at the same time (quantitative tightening, from June 2022), yet reserves held up, because the cash that left the reverse repo went into bills.', 'Another cushion helped: while the debt limit bound, the Treasury spent down its own account, to $23bn just before the limit was suspended on 3 June 2023.', 'Michael Howell calls this the first phase of a liquidity rebound engineered without QE (his reading).'],
         src: 'New York Fed data via Reuters (30 Dec 2022); Bloomberg (20 Dec 2024); GAO-26-107872 (Mar 2026).',
         /* clarity build (17 Nov 2026): a dated moment inside a core step opens as an episode in the card (w = when, t = what, x = paragraphs) */
         ep: [{ w: 'March 2023', t: 'Silicon Valley Bank fails', x: ['In March 2023, after Silicon Valley Bank failed, the Fed’s Bank Term Funding Program lent to banks against Treasuries at face value; about $165bn was extended before it closed to new loans on 11 March 2024.', 'It was one more cushion under bank reserves while the Treasury kept borrowing.'], src: 'Fed Financial Stability Report via Reuters (Apr 2024).' }] }],
-    ['The cushion runs out', 'After the debt limit was raised in July 2025 the Treasury refilled its account at the Fed to $1tn; with the reverse repo empty, that money came out of bank reserves, which fell below $3tn. Reserves are the cash banks lend one another overnight, so with less of it to lend and as much wanted, the price of a night’s loan rose: repo rates broke above the Fed’s ceiling at month-ends, when the demand for cash peaks.', E('TSY>FED', 'FED>BNK', 'BNK>HFD'),
-      { src: 'US Treasury (2025); TBAC minutes (4 Nov 2025); Fed H.4.1 via Bloomberg (23 Oct 2025).',
+    ['The cushion runs out', 'After the debt limit was raised in July 2025 the Treasury refilled its account at the Fed to $1tn; with the reverse repo empty, that money came out of bank reserves, and the Fed’s own run-off of its bonds, which ended on 1 December 2025, drained them too: they fell below $3tn. Reserves are the cash banks lend one another overnight, so with less of it to lend and as much wanted, the price of a night’s loan rose: repo rates broke above the Fed’s ceiling at month-ends, when the demand for cash peaks.', E('TSY>FED', 'FED>BNK', 'BNK>HFD'),
+      { src: 'US Treasury (2025); TBAC minutes (4 Nov 2025); Fed H.4.1 via Bloomberg (23 Oct 2025); New York Fed, “How Monetary Policy Tools Helped Limit Money Market Pressures at Year-End” (16 Jan 2026).',
         ep: [{ w: 'July to October 2025', t: 'The debt-limit summer', x: ['The Treasury’s account stood at $313bn in early July 2025, well below its own policy level, before the $5tn increase in the debt limit on 4 July; by 30 October it held $1tn.', 'Reserves fell to $2.93tn in the week to 22 October. On 29 October the Fed said runoff would end on 1 December. Use of its standing repo hit a record $50.35bn on 31 October.'], src: 'US Treasury (2025); TBAC minutes (4 Nov 2025); Fed H.4.1 via Bloomberg (23 Oct 2025); Reuters via StreetInsider (29 Dec 2025).' }] }],
     ['The regulators help', 'Banks must hold capital, money of their own, against everything they own. From April 2026 regulators lowered that requirement for the largest banks, giving the dealers room to hold more Treasuries and lend more against them. Governors Barr and Cook voted against, warning that the banks’ own cushion against losses was being thinned.', E('REG>BNK', 'TSY>BNK', 'CGR>STB', 'TSY>STB'),
       { d: ['A final rule of 25 November 2025, in force from 1 April 2026, cut the capital the largest banks’ deposit-taking arms must hold by 28%, $219bn.', 'The rule does more than add a buyer. When a bank buys a Treasury, or lends against one in repo, it pays with a deposit it creates. Easing the rule therefore adds room to create money, which is closer to monetising the debt than to borrowing someone’s savings.'], src: 'Federal Reserve, FDIC and OCC final rule (25 Nov 2025); statements by Governors Barr and Cook (25 Nov 2025).' }],
@@ -5634,9 +5635,9 @@ const PLAYS = [
     ['A calmer long end, mostly', 'Selling fewer long bonds and buying some back is meant to calm long-term rates and bond prices: the price of credit for everyone else. It does not always work: long-term rates kept climbing into October.', E('TSY>Y10', 'TSY>MOV', 'FED>Y10', 'Y10>PCR')],
     /* tiers build B (15 Nov 2026): what happened after the call “The repo backstop”, cut from the depth of “The cushion runs out” (spec §3.2).
        Appended, so no decision key but the one it answers changes; the play's own line follows PLAYS[0].ord */
-    ['The Fed opens the tap', 'On 10 December 2025 the Fed removed the $500bn cap on its standing repo and began buying about $40bn of bills a month: {{rmp|reserve management purchases}}. It pays for the bills with reserves it creates, so the banks have more cash to lend. Borrowing from the window hit a record at the year-end, and repo stayed close to the ceiling.', E('FED>BNK', 'BNK>HFD'),
+    ['The Fed opens the tap', 'On 10 December 2025 the Fed announced that it would remove the $500bn cap on its standing repo, effective the next day, and from 12 December it began buying about $40bn of bills a month: {{rmp|reserve management purchases}}. It pays for the bills with reserves it creates, so the banks have more cash to lend. Borrowing from the window hit a record at the year-end, and repo stayed close to the ceiling.', E('FED>BNK', 'BNK>HFD'),
       { d: ['Michael Howell reads what followed as a second phase: new money created through the Fed’s bill purchases and looser bank rules, rather than released from cushions of parked cash (his reading).', 'The Fed’s bill holdings stood at $580.7bn on 11 November 2026.'],
-        src: 'New York Fed (10 Dec 2025); Reuters via StreetInsider (29 Dec 2025); Reuters via Investing.com (2 Jan 2026); Fed H.4.1, 11 Nov 2026 level (FRED WSHOBL).' }],
+        src: 'New York Fed, operating policy statements of 10 Dec 2025 (operating_policy_251210, operating_policy_251210a); Reuters via StreetInsider (29 Dec 2025); Reuters via Investing.com (2 Jan 2026); Fed H.4.1, 11 Nov 2026 level (FRED WSHOBL).' }],
   ], ord: [0, 1, 2, 3, 7, 4, 5, 6] },
   { t: 'A data centre gets paid for', ic: 'capex', c: '#8fa3b6', steps: [
     ['A lab needs compute', 'AI labs sign contracts for computing power that run for years. About $200bn of Google’s contracts for its AI chips, called TPUs, depend on Anthropic’s lease payments.', E('LAB>HYP', 'HYP>LAB')],
@@ -5668,9 +5669,11 @@ const PLAYS = [
     ['If the consumer stops', 'Diesel at $6.53 a gallon and tariffs that raise prices at the till squeeze spending, and a weaker consumer buys fewer imports: smaller surpluses abroad, and less money coming back.', E('FUEL>CON', 'WH>CON')],
   ] },
   { t: 'Abroad: the dollar’s backstop', ic: 'rent', c: '#44d7ec', steps: [
-    ['Swaps for friends', 'In October 2025 the Treasury announced a $20bn swap framework with Argentina’s central bank: dollars lent against pesos, to be swapped back later. Swaps like this come from the Exchange Stabilization Fund, a Treasury fund of nearly $220bn.', E('TSY>GOV')],
+    ['Swaps for friends', 'In October 2025 the Treasury, not the Fed, announced a $20bn swap framework with Argentina’s central bank: dollars lent against pesos, to be swapped back later. The Exchange Stabilization Fund behind it is mostly IMF drawing rights (SDRs, $176.0bn).', E('TSY>GOV'),
+      { src: 'Argentina: the Treasury’s, signed 20 Oct 2025; link not stored. Fund: Congressional Research Service IF13200 (24 Apr 2026): SDRs $176.0bn, Treasury securities $23.5bn, currencies $4.3bn.' }],
     ['Joint action for the yen', 'On 31 July 2026 the US and Japan bought yen together, the first joint intervention since 2011. Japan holds $1.14tn of Treasuries; a yen in free fall could force it to sell them to defend its currency.', E('TSY>YEN', 'YEN>OFF')],
-    ['The Fed’s repo window', 'The Fed lets foreign central banks borrow up to $60bn for seven days against their Treasuries, so they need not sell them. Bessent urged the Fed to make the window bigger.', E('FED>OFF')],
+    ['The Fed’s repo window', 'The Fed lets foreign central banks borrow overnight against their Treasuries, up to $60bn each, so they need not sell them. Bessent urged the Fed to make the window bigger.', E('FED>OFF'),
+      { src: 'New York Fed, statement of 28 Jul 2021 (the overnight repo facility for foreign official accounts, limit $60bn per counterparty).' }],
     ['Tariffs buy investment', 'Tariff deals with Japan and South Korea pair a 15% tariff with pledges to invest $550bn and $350bn in US projects, picked with a US-led committee.', E('GOV>WH')],
   ] },
   { t: 'Oil squeezes the loop', ic: 'inputs', c: '#b7f36b', steps: [
@@ -5744,9 +5747,9 @@ PLAYS.push({ t: 'Bonds get yippy', ic: 'asset', c: '#ff8a5c',
     ['April 2025: tariffs meet the bond market', 'In April 2025 tariff news set off a smaller round of forced selling, and most of the tariffs were paused within a week.', E('MOV>HFD', 'TSY>HFD', 'TSY>Y10'),
       { d: ['The April 2025 unwind was of about $60bn of swap-spread trades, bets on the gap between two interest rates.', 'In the week after 2 April 2025 the 10-year yield rose about half a point, the biggest weekly rise since 2001. On 9 April most tariffs were paused for 90 days; Trump said bond investors “were getting yippy”.'],
         src: 'Monin, Fed FEDS Notes (22 Jun 2026); Bloomberg (11 Apr 2025, link not stored).' }],
-    ['The fixes nobody applies', 'Most analysts prescribe fixes for the basis trade, and the fixes are easy: trade through a clearing house that stands between buyer and seller, set a minimum safety margin on every loan, cap how much a fund can borrow. They are not applied, because these arrangements are ways to weaponise the financial system and to steer investment through finance, financialised industrial policy: the fragility is useful to the state.', E('BNK>HFD', 'TSY>HFD', 'REG>BNK'),
+    ['The fixes nobody applies', 'Most analysts prescribe fixes for the basis trade, and the fixes are easy: trade through a clearing house that stands between buyer and seller, set a minimum safety margin on every loan, cap how much a fund can borrow. The clearing rule was adopted in December 2023, but its start has been put back to 31 December 2026 (cash) and 30 June 2027 (repo); the other two are not applied. None bites yet, because these arrangements are ways to weaponise the financial system and to steer investment through finance, financialised industrial policy: the fragility is useful to the state.', E('BNK>HFD', 'TSY>HFD', 'REG>BNK'),
       { d: ['What the page can source: the clearing mandate exists, and both its deadlines were pushed back a year in February 2025; much Treasury repo still carries a zero haircut; and the leverage rule for the largest banks was eased, not tightened, from April 2026.', 'Leverage that depends on calm gives the state a market that absorbs its debt and funds the build-out, and the cost shows only when calm breaks.'],
-        nt: 'The delays and the rules are measured.', src: 'SEC via DTCC (25 Mar 2025); Monin, Fed FEDS Notes (22 Jun 2026); FSB (4 Feb 2026); Federal Reserve, FDIC and OCC final rule (25 Nov 2025).' }],
+        nt: 'The delays and the rules are measured.', src: 'SEC, “Treasury clearing implementation” (read 13 Dec 2026); SEC via DTCC (25 Mar 2025); Monin, Fed FEDS Notes (22 Jun 2026); FSB (4 Feb 2026); Federal Reserve, FDIC and OCC final rule (25 Nov 2025).' }],
   ] });
 /* content build (map logic): play 10, “Coordinate with the Fed”. It is a play only, not part of the guide. Its dotted line between
    the two desks exists only inside the view “the two desks”; on the map the two plates stay apart, with no line between them. */
@@ -5967,12 +5970,12 @@ const IND = (() => {
     I('ffr', 'Fed funds target', 'set', 'FED', G('Fed funds'), { s: 'Fed funds', rel: E('INF>FED', 'FED>Y10') }),
     I('res', 'Bank reserves', 'set', 'FED', G('Bank reserves'), { s: 'Reserves', rel: E('FED>BNK') }),
     I('bills', 'Bills share of debt', 'set', 'TSY', G('Bills'), { s: 'Bills share', rel: E('TSY>MMF', 'TSY>STB'), band: 'guide 15–20%' }),
-    I('y10', '10-year yield', 'conduit', 'Y10', Object.assign({}, G('10-year'), { delta: 'Oct 2026 average' }), { def: 'interest on 10-year US debt', sub: 'Oct 2026 average', slope: ['Slope, 10-year minus 2-year', '+0.39 points', 'Oct 2026 average', 'FRED T10Y2Y (St. Louis Fed), monthly average of daily values; above zero, long money costs more than short'] }),
+    I('y10', '10-year yield', 'conduit', 'Y10', Object.assign({}, G('10-year'), { delta: 'Oct 2026 average' }), { def: 'FRED · Oct 2026 average', sub: 'Oct 2026 average', slope: ['Slope, 10-year minus 2-year', '+0.39 points', 'Oct 2026 average', 'FRED T10Y2Y (St. Louis Fed), monthly average of daily values; above zero, long money costs more than short'] }),
     I('mtg', '30-year mortgage', 'conduit', 'MTG', GX.mtg, { sub: 'week to 12 Nov', tr: '▼' }),
-    I('yen', 'Yen', 'conduit', 'YEN', GX.yen, { sub: 'per $ · 30 Oct' }),
-    I('dxy', 'Dollar index', 'conduit', 'YEN', GX.dxy, { s: 'Dollar', sub: '5 Nov' }),
+    I('yen', 'Yen', 'conduit', 'YEN', GX.yen, { sub: '30 Oct 2026' }),
+    I('dxy', 'Dollar index', 'conduit', 'YEN', GX.dxy, { s: 'Dollar', sub: '5 Nov 2026' }),
     I('brent', 'Brent crude', 'conduit', 'OIL', Object.assign({}, G('Brent'), { delta: '5 Nov 2026' }), { sub: 'per barrel · 5 Nov', tr: '▼' }),
-    I('move', 'Bond volatility', 'stress', 'MOV', G('Bond volatility'), { def: 'expected swing in Treasury yields', sub: 'MOVE · Oct 2026', band: '92nd–94th percentile' }),
+    I('move', 'Bond volatility', 'stress', 'MOV', Object.assign({}, G('Bond volatility'), { delta: 'Week to 16 Oct 2026' }), { def: 'Cboe · week to 16 Oct 2026', sub: 'MOVE · Oct 2026', band: '92nd–94th percentile' }),
     I('off', 'Official Treasuries', 'outcome', 'OFF', G('Foreign official'), { s: 'Treasuries', rel: E('OFF>TSY', 'EXP>OFF', 'YEN>OFF', 'FED>OFF') }),
     I('stb', 'Dollar stablecoins', 'outcome', 'STB', GX.stb, { s: 'Tokens', rel: E('TSY>STB', 'CGR>STB', 'DUA>STB', 'WH>STB') }),
     /* content build (S2b): the leverage and the cushions. The haircut is an empty slot: it can flare in a chain, with no value */
@@ -6068,8 +6071,8 @@ function gaugeNode(k) {
   if (I.role === 'conduit') h += `<circle class="gport" cx="${l}" cy="${y}" r="2.6"/><circle class="gport" cx="${l + gw}" cy="${y}" r="2.6"/>`;
   if (T) {
     h += `<line class="gdiv" x1="${x + 6}" y1="${tp + 8}" x2="${x + 6}" y2="${tp + GH - 8}"/>`
-      + `<text class="gname" x="${l + 16}" y="${tp + 15}">${fe(I.s || I.k)}</text><text class="gval sm" data-gv="${I.id}" x="${l + 16}" y="${tp + 34}"></text>`
-      + `<text class="gname g2" x="${x + 14}" y="${tp + 15}">${fe(T.s || T.k)}</text><text class="gval sm" data-gv="${T.id}" x="${x + 14}" y="${tp + 34}"></text><text class="gnote" x="${x - 10}" y="${tp + 27}"></text>`;
+      + `<text class="gname" x="${l + 16}" y="${tp + 15}">${fe(I.s || I.k)}</text><text class="gval sm" data-gv="${I.id}" x="${l + 16}" y="${tp + 29}"></text><text class="gline gsub" data-gl="${I.id}" x="${l + 16}" y="${tp + 39.6}"></text>`
+      + `<text class="gname g2" x="${x + 14}" y="${tp + 15}">${fe(T.s || T.k)}</text><text class="gval sm" data-gv="${T.id}" x="${x + 14}" y="${tp + 29}"></text><text class="gline gsub" data-gl="${T.id}" x="${x + 14}" y="${tp + 39.6}"></text><text class="gnote" x="${x - 10}" y="${tp + 27}"></text>`;
   } else if (I.role === 'stress') {
     h += `<g class="gdial">${dialSVG(l + 25, tp + 25, 14)}</g><text class="gname" x="${l + 47}" y="${tp + 12.5}">${fe(I.k)}</text><text class="gval md" data-gv="${I.id}" x="${l + 47}" y="${tp + 29.5}"></text><text class="gline gdef" data-gl="${I.id}" x="${l + 11}" y="${tp + 40.5}"></text>`;
   } else {
@@ -6098,7 +6101,7 @@ function indApply(st) {
     const ids = g.dataset.ind.split(' '), I = INDX[ids[0]], S = st[I.id], c = g.classList, show = (S.reached || S.bor) && !S.sus, arr = ids.map(id => st[id].fl || st[id].sus).filter(Boolean)[0] || '';
     c.toggle('sock', !S.reached && !S.bor && !S.sus); c.toggle('bor', S.bor); c.toggle('play', S.play); c.toggle('new', S.isNew); c.toggle('sus', !!S.sus); c.toggle('flare', ids.some(id => st[id].fl));
     ids.forEach(id => { const J = INDX[id], T = st[id], sh = (T.reached || T.bor) && !T.sus;
-      put(g.querySelector(`[data-gv="${id}"]`), T.sus ? '?' : sh ? indVal(J, true) : ''); put(g.querySelector(`[data-gl="${id}"]`), sh ? J.def || J.sub || '' : T.sus ? T.susNote : ''); put(g.querySelector(`[data-gt="${id}"]`), sh && J.tr && !T.fl ? J.tr : '');
+      put(g.querySelector(`[data-gv="${id}"]`), T.sus ? '?' : sh ? indVal(J, true) : ''); put(g.querySelector(`[data-gl="${id}"]`), sh ? J.def || J.sub || '' : T.sus && !g.classList.contains('tw') ? T.susNote : ''); put(g.querySelector(`[data-gt="${id}"]`), sh && J.tr && !T.fl ? J.tr : '');
       const f = g.querySelector(`[data-gf="${id}"]`); if (f) attr(f, 'width', sh ? Math.max(1.5, +f.dataset.w * parseFloat(J.g.v) / 100).toFixed(1) : '0'); });
     put(g.querySelector('.gnote'), S.sus ? S.susNote : '');
     put(g.querySelector('.garr'), arr);
@@ -6199,10 +6202,10 @@ function renderFin() { dcSync();
        The three long lists (what it explains, what Washington did, shares and bonds sold) sit under the stage, in “The full picture”. */
     host.innerHTML = `<section class="cock s2" id="isx-cock" aria-label="The imperial machinery: the Scott Bessent Simulator">`
       + `<div class="s2stage" id="isx-stage"><div class="mapscroll"><svg id="isx-rmap" viewBox="-3 -3 ${MAPW + 6} ${MAPH + 6}" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Relations between abroad, the state, the financial sector, the AI build-out, households and energy"></svg></div></div>`
-      + `<header class="s2top"><div class="s2ttl"><div class="fk">Scott Bessent Simulator · data as of ${fe(LIVE.asof || '')}</div><div class="s2tr"><h2 class="b4sr">Scott Bessent Simulator</h2>${simBarHTML()}<button type="button" class="cb-tourb" id="isx-simtour-b" data-simtour aria-label="Take the tour of the Scott Bessent Simulator"><span aria-hidden="true">?</span>Tour</button><button type="button" class="cb-tourb cb-waysb" id="isx-ways-b" data-b1more="ways" aria-label="Three ways in: open the levels of the guide (Foundations, Fluent, Expert) or explore on your own"><span aria-hidden="true">↩</span>Three ways in</button><button type="button" class="cb-tourb tv-b0" id="isx-tv-b0" data-tv0 aria-pressed="false" aria-label="Just the thesis: the chain on the map, nothing to learn"><span aria-hidden="true">◆</span>Just the thesis</button><button type="button" class="cb-tourb cl-keyb" id="isx-cl-keyb" data-cl-key aria-expanded="false" aria-controls="isx-cl-key" aria-label="Key to the map: boxes, lines, colours and gauges"><span aria-hidden="true">◐</span>Key</button></div></div><div class="s2sw">${finSwitch()}</div></header>`
+      + `<header class="s2top"><div class="s2ttl"><div class="fk">Scott Bessent Simulator · data as of ${fe(LIVE.asof || '')}</div><div class="s2tr"><h2 class="b4sr">Scott Bessent Simulator</h2>${simBarHTML()}<button type="button" class="cb-tourb tv-b0" id="isx-tv-b0" data-tv0 aria-pressed="false" aria-label="Just the thesis: the chain on the map, nothing to learn"><span aria-hidden="true">◆</span>Just the thesis</button><button type="button" class="cb-tourb cl-keyb" id="isx-cl-keyb" data-cl-key aria-expanded="false" aria-controls="isx-cl-key" aria-label="Key to the map: boxes, lines, colours and gauges"><span aria-hidden="true">◐</span>Key</button></div></div><div class="s2sw">${finSwitch()}</div></header>`
       + `<button type="button" class="b1ind" id="isx-b1ind" data-tray="read" aria-expanded="false" aria-controls="isx-b1led"><span class="pips" aria-hidden="true">${RORD.map(r => `<i style="--rc:${ROLE[r][3]}"></i>`).join('')}</span>Indicators <b></b><span class="vh"> reached · open the role ledger</span></button>`
       + `<div class="b1play" id="isx-b1play" role="group" aria-label="Indicators in play at this step"></div><span class="scount" id="isx-scount" aria-live="off"></span>`
-      + `<aside class="b1led" id="isx-b1led" role="dialog" aria-label="Indicators by role" hidden></aside><aside class="tw-gs" id="isx-gsteps" role="dialog" aria-labelledby="isx-gs-h" hidden></aside><aside class="cl-key" id="isx-cl-key" role="dialog" aria-labelledby="isx-cl-key-h" hidden>${keyHTML()}</aside><div class="b1more" id="isx-b1more" role="group" aria-label="More" hidden><button type="button" data-b1more="ways">Three ways in</button><button type="button" data-tv0>Just the thesis</button><button type="button" data-tray="read">Indicators</button><button type="button" data-simtour>Take the tour</button><button type="button" class="tw-gsm" data-gsteps>Guide steps</button><button type="button" data-b1more="share">Share this view</button><button type="button" data-b1more="hints" hidden>Show hints again</button><a href="https://www.buymeacoffee.com/ruttenelias" target="_blank" rel="noopener">Support this free map</a></div>`
+      + `<aside class="b1led" id="isx-b1led" role="dialog" aria-label="Indicators by role" hidden></aside><aside class="tw-gs" id="isx-gsteps" role="dialog" aria-labelledby="isx-gs-h" hidden></aside><aside class="cl-key" id="isx-cl-key" role="dialog" aria-labelledby="isx-cl-key-h" hidden>${keyHTML()}</aside><div class="b1more" id="isx-b1more" role="group" aria-label="More" hidden><button type="button" data-tv0>Just the thesis</button><button type="button" data-tray="read">Indicators</button><button type="button" class="tw-gsm" data-gsteps>Guide steps</button><button type="button" data-b1more="share">Share this view</button><button type="button" data-b1more="hints" hidden>Show hints again</button><a href="https://www.buymeacoffee.com/ruttenelias" target="_blank" rel="noopener">Support this free map</a></div>`
       + simNarrHTML() + thxHTML() + tvHTML()
       + `<aside class="dossier" id="isx-rside" aria-live="polite" hidden></aside>`
       + `<div class="s2low" id="isx-s2low"><div class="s2tray tr-pick" id="isx-s2tray-pick" hidden><div class="sn-pick" id="isx-sn-pick"></div></div>`
@@ -7544,8 +7547,8 @@ const SNUM = {
   '8-0': { c: ['y10baa', '2016-04', [['2026-10', 'Oct 2026']]] },
   '7-0': { b: { k: 'What borrowing cost', d: '', r: [['10-year Treasury · Oct 2026 average', 5.13, '5.13%'], ['30-year mortgage · week to 12 Nov 2026', 7.11, '7.11%']] }, s: 'FRED, series DGS10 and MORTGAGE30US (Freddie Mac)' },
   '0-6': { c: ['y10', '2023-01', [['2026-09', 'Sep 2026: larger buybacks'], ['2026-10', '']]] },
-  '5-0': { t: [{ v: '$60bn', k: 'a foreign central bank can borrow, for seven days, against its Treasuries', d: 'as of Aug 2026', s: 'As stored on the Federal Reserve card; link not stored' }] },
-  '5-1': { t: [{ v: '$20bn', k: 'swap framework with Argentina’s central bank', d: 'October 2025', s: SN_NO }] },
+  '5-0': { t: [{ v: '$60bn', k: 'the most a foreign central bank can borrow overnight against its Treasuries', d: 'limit set 28 Jul 2021', s: 'New York Fed, statement of 28 Jul 2021' }] },
+  '5-1': { t: [{ v: '$20bn', k: 'Treasury swap framework with Argentina’s central bank', d: 'signed 20 Oct 2025', s: SN_NO }] },
   '5-6': { t: [['i', 'stb']] },
   '5-8': { t: [{ v: '4.3%', k: 'of GDP: stablecoin purchases in Turkey', d: '2023–24' }] },
   '1-0': { t: [{ v: '≈$200bn', k: 'of Google’s TPU contracts depend on Anthropic’s lease payments', d: '2026', s: SN_NO }] },
@@ -9125,7 +9128,7 @@ function tvBodyHTML() {
   return `<div class="tv-nav"><button type="button" class="tv-nb" data-tvn="-1"${b <= 0 ? ' disabled' : ''}>${sArrL}<span>Back</span></button>${last ? `<button type="button" class="tv-nb pri" data-tvn="r"><span>Play it again</span></button>` : `<button type="button" class="tv-nb pri" data-tvn="1"><span>Next</span>${sArrR}</button>`}</div>`
     + `<div class="tv-cur" id="isx-tv-cur" aria-live="polite" aria-atomic="true"><p class="tv-k">${fe(k)}</p>${h}</div>`
     + `<p class="tv-l" id="isx-tv-l">Light one group alone</p><div class="tv-chs" role="group" aria-labelledby="isx-tv-l">${TVC.map((C, i) => chip(i, C.s, C.c)).join('')}${chip(TVC.length, 'The state', TVSC)}</div>`
-    + `<div class="tv-out"><button type="button" class="s2lnk" data-tvx>Back to the full map</button><button type="button" class="s2lnk" data-tvg>Take the guide</button></div>`;
+    + `<div class="tv-out"><button type="button" class="s2lnk" data-tvx>Back to the full map</button><button type="button" class="s2lnk" data-tvg>Take T. Bill’s briefing</button></div>`;
 }
 function simTv() {
   const t = $('tv'), cock = $('cock'); if (!t || !cock) return;
@@ -9486,7 +9489,7 @@ function simMount() {
     if (d.tvn != null) { tvGo(d.tvn === 'r' ? 0 : SIM.tv + +d.tvn); if (e.detail === 0) sFocus(SIM.tv >= TVB.length - 1 ? '#isx-tv [data-tvn="r"]' : SIM.tv <= 0 ? '#isx-tv [data-tvn="1"]' : `#isx-tv [data-tvn="${d.tvn === 'r' ? 1 : d.tvn}"]`); return; }
     if (d.tvc != null) { tvPick(+d.tvc); return; }
     if (d.tvx != null) { tvOff(e.detail === 0); return; }
-    if (d.tvg != null) { tvOff(false); if (ISX.enter) ISX.enter.open('fin', true, 'levels'); return; }
+    if (d.tvg != null) { tvOff(false); if (ISX.tbill && ISX.tbill.start(null, true)) return; if (ISX.enter) ISX.enter.open('fin', true, 'levels'); return; }   /* EN-2d (14 Dec 2026): the thesis view's exit goes to T. Bill; the old level picker is only the fall-back */
     if (d.b1more === 'ways') { $('b1more').hidden = true; const mb = ROOT.querySelector('[data-s4more]'); if (mb) mb.setAttribute('aria-expanded', 'false'); if (ISX.enter) ISX.enter.open('fin', true, 'levels'); return; }   /* 19 Nov: the levels are on the tab's entry screen; the place in the guide is kept */
     if (d.b1more === 'hints') { if (window.ISX.hints) ISX.hints.reset(); else stSet('isx-hints-off', null); track('Hints', { on: 'again' });
       $('b1more').hidden = true; const mb = ROOT.querySelector('[data-s4more]'); if (mb) { mb.setAttribute('aria-expanded', 'false'); mb.focus({ preventScroll: true }); } return; }   /* clarity patch (round 5b's note 5): “Hide hints” is no longer final */
@@ -9708,6 +9711,7 @@ isxBooted = true; routeMute = false; ISXP.sync();
 <script defer src="/imperial-stack/v2/en5-world.js"></script>
 <script defer src="/imperial-stack/v2/en5-mapkit.js"></script>
 <script defer src="/imperial-stack/v2/en5-maps.js"></script>
+<script defer src="/imperial-stack/v2/tbill.js"></script>
 <script defer src="/imperial-stack/v2/stage8.js"></script>
 <script defer src="/imperial-stack/v2/orrlight.js"></script>
 <script defer src="/imperial-stack/v2/orrery.js"></script>

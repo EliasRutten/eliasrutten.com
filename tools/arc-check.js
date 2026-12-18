@@ -82,11 +82,11 @@ const ok = (c, t, x) => { n++; if (!c) { fail++; console.log('FAIL  ' + t + (x !
     await p.click('#isx-enter [data-en="levels"]'); r = await p.evaluate(() => [...document.querySelectorAll('#isx-en-more .en-ch')].map(x => x.dataset.enWay + ':' + (x.querySelector('.en-tb i') ? 'bar' : '') + ':' + (/\d+\s*min|minutes/i.test(x.textContent) ? 'mins' : '')));
     ok(r.join() === 'ground:bar:,guide:bar:,map:bar:', 'the three levels appear only after “Learn step by step”, with Time and Difficulty bars and no minutes', r);
     await p.click('#isx-en-more [data-en-way="guide"]'); await p.waitForTimeout(1200);
-    r = await p.evaluate(() => ({ on: ISX.enter.on, way: localStorage.getItem('isx-way'), mode: ISX.sim.mode, ge: !!document.querySelector('#isx-gentry'), pre: ISX.sim.lines[ISX.sim.line].pre && ISX.sim.beat === 0 })); ok(!r.on && r.way === 'guide' && r.mode === 'story' && !r.ge && r.pre, 'a level closes the screen and starts the guide at that level', r);
+    r = await p.evaluate(() => ({ on: ISX.enter.on, el: !!document.querySelector('#isx-enter'), mode: ISX.sim.mode, ge: !!document.querySelector('#isx-gentry'), offer: !!document.querySelector('.en-offer'), tour: ISX.simtour.on })); ok(!r.on && !r.el && r.mode === 'full' && !r.ge && !r.offer && !r.tour, 'EN-2f: a first visit to the machinery shows no entry screen (removed in EN-2): the full view opens at once, with no level to choose and no tour offer in the corner', r);
     await done(p);
-    p = await open('#simulator', { first: 1 }); await p.waitForTimeout(600); await p.click('#isx-enter [data-en="free"]'); await p.waitForTimeout(1200);
-    r = await p.evaluate(() => ({ on: ISX.enter.on, mode: ISX.sim.mode, offer: !!document.querySelector('.en-offer'), th: ISX.simThesis })); ok(!r.on && r.mode === 'full' && r.offer && !r.th, '“Explore on my own” opens the full view without the thesis and offers the tour in the corner', r);
-    await p.click('.en-offer [data-eo="tour"]'); await p.waitForTimeout(500); ok(await p.evaluate(() => ISX.simtour.on && !document.querySelector('.en-offer')), 'the offer starts the tour of the screen');
+    p = await open('#simulator', { first: 1 }); await p.waitForTimeout(1200);
+    r = await p.evaluate(() => ({ free: !!document.querySelector('[data-en="free"]'), levels: !!document.querySelector('#isx-en-more'), th: ISX.simThesis })); ok(!r.free && !r.levels && !r.th, 'EN-2f: “Explore on my own” and the levels are gone with the entry screen, and the full view opens without the thesis', r);
+    ok(await p.evaluate(() => { ISX.simtour.open(); return ISX.simtour.on; }), 'EN-2f: the tour still opens when asked, by code (its button and its offer are gone)');
     await done(p);
     /* a link to a place inside a tab never shows the screen; reduced motion and a click outside */
     p = await open('#profit/regime/sum', { first: 1 }); ok(!(await p.evaluate(() => ISX.enter.on)), 'a link to a place inside the tab does not show the entry screen'); await done(p);

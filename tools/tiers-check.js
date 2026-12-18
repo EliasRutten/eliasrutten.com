@@ -111,7 +111,8 @@ const NEWTIPS = ['deficit', 'debt', 'rate', 'surplus', 'treasuries', 'bond', 'yi
   st = await js(p, () => ({ way: localStorage.getItem('isx-way'), gnd: ISX.sim.lines[ISX.sim.line].gnd, beat: ISX.sim.beat, h3: document.querySelector('#isx-sn-body h3').textContent }));
   ok(st.way === 'ground' && st.gnd && st.beat === 0 && st.h3 === 'How to read the map', 'Foundations opens the primer at screen 1; isx-way = ground', st);
   ok(await js(p, async () => { ISX.route.next('sim'); const L = ISX.sim.lines; document.querySelector('#isx-s2bar [data-rt-t="0:0"]').click(); await new Promise(r => setTimeout(r, 300)); document.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true })); await new Promise(r => setTimeout(r, 300)); return ISX.sim.lines[ISX.sim.line].gnd && ISX.sim.beat === L.find(x => x.gnd).steps.length; }), 'Back from the guide’s first step goes to the close of the way in (here the basics), never to an old step −1');
-  ok(await js(p, async () => { document.querySelector('#isx-ways-b').click(); await new Promise(r => setTimeout(r, 300)); const on = ISX.enter.on === 'fin' && !document.getElementById('isx-en-more').hidden; ISX.enter.close(); return on && ISX.sim.mode === 'story'; }), '“Three ways in” opens the entry screen at its levels and leaves the place in the guide alone');
+  /* EN-2b (14 Dec 2026, Elias: “scrap the three ways in”): the button is gone from the header and from the phone's More menu; the levels' screen still opens when asked, and leaves the place in the guide alone */
+  ok(await js(p, async () => { const gone = !document.querySelector('#isx-ways-b') && !document.querySelector('[data-b1more="ways"]'); ISX.enter.open('fin', true, 'levels'); await new Promise(r => setTimeout(r, 300)); const on = ISX.enter.on === 'fin' && !document.getElementById('isx-en-more').hidden; ISX.enter.close(); return gone && on && ISX.sim.mode === 'story'; }), '“Three ways in” is gone; the levels’ screen, opened when asked, leaves the place in the guide alone');
   await js(p, () => ISX.enter.open('fin', true, 'levels')); await p.focus('#isx-enter [data-en-way="map"]'); await p.keyboard.press('Enter'); await p.waitForTimeout(900);
   st = await js(p, () => ({ way: localStorage.getItem('isx-way'), mode: ISX.sim.mode, th: ISX.simThesis, f: document.activeElement && document.activeElement.className }));
   ok(st.way === 'map' && st.mode === 'full' && st.th && /thx-ch/.test(st.f), 'Expert, by keyboard: the full view with the thesis, focus in the thesis panel; isx-way = map', st);
@@ -220,7 +221,8 @@ const NEWTIPS = ['deficit', 'debt', 'rate', 'surplus', 'treasuries', 'bond', 'yi
   const tap = async () => { const l = p.locator('#isx-thx .thx-t dfn[data-d="imbalance"]'); await l.scrollIntoViewIfNeeded(); const q = await l.boundingBox(); await p.touchscreen.tap(q.x + q.width / 2, q.y + q.height / 2); await p.waitForTimeout(200); return js(p, () => !document.getElementById('isx-tip6').hidden && /Global imbalance/.test(document.getElementById('isx-tip6').textContent)); };
   ok(await tap(), '390 px: a tap on a term shows its tip');
   ok(!(await tap()), '390 px: a second tap hides it');
-  await tap(); await p.touchscreen.tap(20, 300); await p.waitForTimeout(200);
+  /* EN-2d (14 Dec 2026): “elsewhere” is measured from the term, not a fixed y; the phone header lost a row with the Tour button and the term moved up 30 px, under the old (20, 300) */
+  await tap(); { const q = await p.locator('#isx-thx .thx-t dfn[data-d="imbalance"]').boundingBox(); await p.touchscreen.tap(20, Math.round(q.y + q.height + 70)); } await p.waitForTimeout(200);
   ok(await js(p, () => document.getElementById('isx-tip6').hidden), '390 px: a tap elsewhere hides it');
   ok(!p._errs.length, 'no page errors (tips, phone)', p._errs.join(' | '));
   await p.context().close();

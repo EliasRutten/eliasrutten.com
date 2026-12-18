@@ -151,7 +151,7 @@
     if (d.en === 'levels') { if (more('levels', b) === false) close('go'); return; }   /* the guide is already under way: nothing to choose */
     if (d.en === 'stops') { if (more('stops', b) === false) close('go'); return; }
     if (d.en === 'thesis') { close('thesis', function () { if (X.simChain) X.simChain(kb); }); return; }   /* 23 Nov 2026: the thesis view, the chain on the map (not a level, not the free map) */
-    if (d.en === 'free') { close('free', function () { if (X.simFree) X.simFree(kb); tourOffer(); }); return; }
+    if (d.en === 'free') { close('free', function () { if (X.simFree) X.simFree(kb); }); return; }
     if (d.en === 'tour') { close('tour', function () { if (X.hints && X.hints.replay) X.hints.replay(v); }); return; }
     if (d.en === 'lever') { close('lever', function () { var l = root.querySelector('#isx-scene-story [data-b3="ledger"]'); if (l) l.click(); }); return; }
     close('go', v === 'profit' ? function () { if (X.profit) X.profit.go(0); } : null);
@@ -166,16 +166,8 @@
       if (e.shiftKey && (document.activeElement === a || document.activeElement === el)) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
     }
   }
-  /* the machinery, after “Explore on my own”: a quiet offer in the corner, gone by itself */
+  /* EN-2d (14 Dec 2026): the machinery's quiet offer of the tour after “Explore on my own” is gone (the tour has no door left) */
   function dropOffer() { clearTimeout(offerT); if (offer && offer.parentNode) offer.parentNode.removeChild(offer); offer = null; }
-  function tourOffer() {
-    if (!X.simtour) return; dropOffer();
-    offer = document.createElement('div'); offer.className = 'en-offer'; offer.setAttribute('role', 'status');
-    offer.innerHTML = '<span>New here?</span><button type="button" data-eo="tour">A 40-second tour of the screen</button><button type="button" class="x" data-eo="x" aria-label="No, thanks">×</button>';
-    offer.addEventListener('click', function (e) { var b = e.target.closest('[data-eo]'); if (!b) return; var t = b.dataset.eo === 'tour'; dropOffer(); if (t) X.simtour.open(true); });
-    root.appendChild(offer); offerT = setTimeout(dropOffer, 14000);
-  }
-
   /* ---------- when: the first time a tab is entered at its door ---------- */
   function atDoor(v) {
     if (v === 'fin') return X.finMode === 'plumb' && !!X.simFresh;   /* nothing was started in the machinery: no level chosen, the guide at its first step */
@@ -190,6 +182,7 @@
       var v = X.view;
       if (live && live !== v) drop();
       if (!T[v] || live || off() || U.stGet(KEY + v) === '1') return;
+      if (v === 'fin' && X.tbill) return;   /* EN-2 (13 Dec 2026): the machinery has no entry screen any more; T. Bill meets the reader on the map (v2/tbill.js, same key) */
       if (root.classList.contains('op-on') || X.intro) return;        /* a first opening or the map's own introduction is playing: after it */
       if (!atDoor(v)) return;
       open(v);
@@ -208,12 +201,12 @@
     tx = document.createElement('button'); tx.type = 'button'; tx.className = 'aboutk en-tabx'; tx.id = 'isx-tabx'; tx.hidden = true; tx.setAttribute('aria-haspopup', 'dialog');
     tx.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg><span class="lg">How this tab works</span><span class="sm" aria-hidden="true">How it works</span>';
     ab.parentNode.insertBefore(tx, ab);
-    tx.addEventListener('click', function () { if (X.view === 'profit') { if (X.orrEnLive && !(X.orrEnLive.pick && X.orrEnLive.pick())) X.orrEnLive.start(0); return; } if (T[X.view]) open(X.view, true); });
+    tx.addEventListener('click', function () { if (X.view === 'profit') { if (X.orrEnLive && !(X.orrEnLive.pick && X.orrEnLive.pick())) X.orrEnLive.start(0); return; } if (X.view === 'fin' && X.tbill) { X.tbill.start(0, true); return; } if (T[X.view]) open(X.view, true); });
   }
   function syncTabx() {
     var c = T[X.view], pr = X.view === 'profit', lg = tx && tx.querySelector('.lg'), sm = tx && tx.querySelector('.sm');
-    if (tx) { tx.hidden = !c && !pr; var nm = pr ? 'Play the introduction' : 'How this tab works'; tx.setAttribute('aria-label', nm); if (lg && lg.textContent !== nm) { lg.textContent = nm; sm.textContent = pr ? 'Introduction' : 'How it works'; }
-      if (pr) { tx.removeAttribute('aria-expanded'); tx.removeAttribute('aria-haspopup'); tx.title = 'The introduction to the order, told on its own stage'; } else { tx.setAttribute('aria-haspopup', 'dialog'); tx.setAttribute('aria-expanded', String(!!live)); if (c) tx.title = 'The introduction to ' + c.k.replace(/^The /, 'the '); } }   /* the spoken name is the drawn one */
+    if (tx) { tx.hidden = !c && !pr; var tbl = X.view === 'fin' && !!X.tbill, nm = pr ? 'Play the introduction' : tbl ? 'T. Bill’s briefing, from the start' : 'How this tab works'; tx.setAttribute('aria-label', nm); if (lg && lg.textContent !== nm) { lg.textContent = nm; sm.textContent = pr ? 'Introduction' : tbl ? 'The briefing' : 'How it works'; }
+      if (pr || tbl) { tx.removeAttribute('aria-expanded'); tx.removeAttribute('aria-haspopup'); tx.title = pr ? 'The introduction to the order, told on its own stage' : 'T. Bill briefs you on the machinery, from the start'; } else { tx.setAttribute('aria-haspopup', 'dialog'); tx.setAttribute('aria-expanded', String(!!live)); if (c) tx.title = 'The introduction to ' + c.k.replace(/^The /, 'the '); } }   /* the spoken name is the drawn one */
     if (rb) rb.hidden = !pr;
   }
   X.on('view', syncTabx); syncTabx(); window.addEventListener('resize', syncTabx);
