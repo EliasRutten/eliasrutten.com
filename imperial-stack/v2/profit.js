@@ -969,7 +969,7 @@
     text(); board(); bar();
   }
   const first = i => (ST[i].views[0] || [null])[0];
-  const detail = () => cur().id === 'order' && vw() === 'orr' ? (OZ.step === 'pp' ? '/order/profit-and-production' : OZ.step === 'cl' ? '/order/clearing' : OZ.y !== 1995 ? '/order/' + OZ.y : '') : cur().id === 'order' && vw() === 'hyp' ? '/order/german-hypocrisy' : cur().id === 'order' && vw() === 'orb' ? '/order/' + (S.ord === 'ps' ? 'pax' : 'wto') : S.st === 0 && vw() === first(0) ? '' : '/' + cur().id + (vw() && vw() !== first(S.st) ? '/' + vw() : cur().q2 && S.ord === 'ps' ? '/pax' : '');   /* #profit/order/pax: the orbit view in its second state */
+  const detail = () => cur().id === 'order' && vw() === 'orr' ? (X.cmp && X.cmp.on ? X.cmp.addr() : OZ.step === 'pp' ? '/order/profit-and-production' : OZ.step === 'cl' ? '/order/clearing' : OZ.y !== 1995 ? '/order/' + OZ.y : '') : cur().id === 'order' && vw() === 'hyp' ? '/order/german-hypocrisy' : cur().id === 'order' && vw() === 'orb' ? '/order/' + (S.ord === 'ps' ? 'pax' : 'wto') : S.st === 0 && vw() === first(0) ? '' : '/' + cur().id + (vw() && vw() !== first(S.st) ? '/' + vw() : cur().q2 && S.ord === 'ps' ? '/pax' : '');   /* #profit/order/pax: the orbit view in its second state */
   /* the link: #profit/<station>/<view>. A link made before the arc still lands: “claims” is now part of “profits”, and a view that
      moved to another station is found there */
   function apply(hash) {
@@ -977,6 +977,9 @@
     const home = v => ST.findIndex(s => s.views.some(q => q[0] === v));
     if (i < 0 && id === 'claims') { if (!view) view = 'hold'; i = home(view); }
     if (id === 'order' && (view === 'pax' || view === 'wto')) { S.ord = view === 'pax' ? 'ps' : 'wto'; view = 'orb'; } else if (id === 'order' && !view) S.ord = 'wto';
+    /* EN-5d: #profit/order/compare/1913 (1944, 1995, 2026). On a first visit the order's gate opens it (v2/orderin.js opening); later, here */
+    if (id === 'order' && view === 'compare') { const a = (p[3] || '2026').toLowerCase(); view = 'orr'; if (X.cmp) { if (X.cmp.on) X.cmp.show(a); else if (X.orrOpened) setTimeout(() => { if (X.view === 'profit') X.cmp.open(a); }, 60); else X.cmpAsk = a; } }
+    else if (X.cmp && X.cmp.on && X.view === 'profit') X.cmp.close();
     if (id === 'order') OZ.step = null;
     if (id === 'order' && (view === 'profit-and-production' || view === 'clearing')) { OZ.step = view === 'clearing' ? 'cl' : 'pp'; OZ.y = 2026; view = 'orr'; }   /* OR7: the two steps after the story have their own address */
     else if (id === 'order' && /^(199[5-9]|20[0-2]\d)$/.test(view) && +view <= 2026) { OZ.y = +view; view = 'orr'; } else if (id === 'order' && view === 'german-hypocrisy') view = 'hyp';

@@ -1,0 +1,54 @@
+/* The Imperial Stack v2 · en5-compare.css (round EN-5d, 18 Dec 2026): the compare view (v2/en5-compare.js). The panel takes the look of the order it shows
+   (its own data-era, so it holds still under a held button), in the materials the narrator's box has in that era: aged paper and a double rule, newsprint,
+   the terminal's glass, today's night blue and gold. */
+#isx-root.orr-cmp :is(#isx-nrb, .en4-tri, .en4-plate, .en4-ld, .orr-enhs, .en5-mini, .en4-layer .en5-cb) { visibility: hidden !important; } #isx-root.orr-cmp .en4-tri * { visibility: hidden !important; }
+.en4-layer .en5-fs.en5-cb { display: none; left: 164px; } #isx-root.orr-en-rest:not(.orr-cmp) .en4-layer .en5-fs.en5-cb { display: inline-flex; opacity: 1; }
+.en4-layer .en5-fs[aria-pressed="true"] ~ .en5-cb { left: 214px; }
+@media (max-width: 640px) { #isx-root.orr-en-rest:not(.orr-cmp) .en4-layer .en5-fs.en5-cb { left: 10px; top: var(--cbt, 430px); height: 44px; border-radius: 22px; padding: 0 16px 0 13px; } }
+
+#isx-root .en5-cmp { --ink: #eef3f7; --dim: #9db0c1; --ac: #f2d999; --bg: #0a1424; --ln: #35506e; --on: linear-gradient(#f6e2ad, #d9b665); --onk: #1d1607; --ond: #4c3a10; --f: "Saira", system-ui, sans-serif; --fl: "Chakra Petch", "Saira", sans-serif; --fs: 15.5px; --ls: 12px; --r: 22px; --rr: 28px;
+  position: fixed; z-index: 70; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; padding: 16px 22px 13px; color: var(--ink); background: var(--bg); border: 1px solid var(--ln); border-radius: var(--rr); font: 400 var(--fs)/1.3 var(--f); box-shadow: 0 0 34px rgba(60, 110, 170, .18); }
+#isx-root .en5-cmp[hidden] { display: none; } #isx-root .en5-cmp *, .en5-cmpmk * { box-sizing: border-box; } #isx-root .en5-cmp p { margin: 0; }
+#isx-root .en5-cmp[data-era="type"] { --ink: #191612; --dim: #5b5145; --ac: #8f2617; --bg: #e9e4d7; --ln: #191612; --on: #191612; --onk: #f1ecdf; --ond: #d9cdb5; --f: "E5 Figures", "IM Fell English", "Old Standard TT", Georgia, serif; --fl: "E5 Figures", "IM Fell English SC", "IM Fell English", Georgia, serif; --fs: 17px; --ls: 13.5px; --r: 3px; --rr: 2px;
+  background: #e9e4d7 url("look/en5-paper.webp") center / cover; border: 3px double var(--ln); box-shadow: 0 5px 16px rgba(30, 20, 8, .32); }
+#isx-root .en5-cmp[data-era="telex"] { --ink: #161a1b; --dim: #4c5658; --ac: #b4402a; --bg: #efe9d6; --ln: #1e4152; --on: #1e4152; --onk: #f6ecd2; --ond: #e8c99a; --f: "IBM Plex Mono", ui-monospace, monospace; --fl: "Oswald", "Arial Narrow", sans-serif; --fs: 14px; --ls: 12.5px; --r: 3px; --rr: 2px; border-color: transparent; box-shadow: 0 6px 18px rgba(0, 0, 0, .35); }
+#isx-root .en5-cmp[data-era="term"] { --ink: #92ffb1; --dim: #5cc883; --ac: #92ffb1; --bg: #03160c; --ln: #3fae6b; --on: #92ffb1; --onk: #03160c; --ond: #0c4a27; --f: "VT323", ui-monospace, monospace; --fs: 20px; --ls: 12px; --r: 8px; --rr: 18px; border-width: 2px; box-shadow: inset 0 0 50px rgba(50, 200, 110, .13); }
+#isx-root .en5-cmp button { all: unset; box-sizing: border-box; cursor: pointer; -webkit-tap-highlight-color: transparent; } #isx-root .en5-cmp button:focus-visible { outline: 2px solid var(--ac); outline-offset: 2px; }
+#isx-root .en5-cmp .tabs { display: flex; gap: 8px; } #isx-root .en5-cmp .tab { flex: 1 1 0; min-width: 0; min-height: 44px; padding: 5px 10px; display: flex; align-items: center; justify-content: center; gap: 9px; border: 1px solid var(--ln); border-radius: var(--r); font: 500 14.5px/1.2 var(--fl); color: var(--ink); white-space: nowrap; transition: background-color .25s; }
+#isx-root .en5-cmp[data-era="type"] .tab { font-weight: 400; font-size: 16px; } #isx-root .en5-cmp .tab b { font-weight: inherit; color: var(--dim); } #isx-root .en5-cmp .tab i { display: none; font-style: normal; }
+#isx-root .en5-cmp .tab:hover { background: color-mix(in srgb, var(--ln) 18%, transparent); } #isx-root .en5-cmp .tab.on { background: var(--on); color: var(--onk); border-color: transparent; } #isx-root .en5-cmp .tab.on b { color: var(--ond); }
+#isx-root .en5-cmp .pan { outline: none; } #isx-root .en5-cmp .nm { display: none; font: 500 17px/1.2 var(--fl); } #isx-root .en5-cmp .nm b { font-weight: inherit; font-size: 14px; color: var(--dim); }
+#isx-root .en5-cmp .key { display: none; }
+#isx-root .en5-cmp .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; min-height: 108px; } #isx-root .en5-cmp .it { display: flex; gap: 12px; } #isx-root .en5-cmp .it > div { min-width: 0; }
+#isx-root .en5-cmp .it svg { width: 30px; height: 30px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; opacity: .85; }
+#isx-root .en5-cmp .l { font: 400 var(--ls)/1.2 var(--fl); letter-spacing: .04em; color: var(--dim); margin-bottom: 3px; } #isx-root .en5-cmp .v { font-size: var(--fs); line-height: 1.28; }
+#isx-root .en5-cmp .p { margin-top: 7px; padding-top: 6px; border-top: 1px dotted var(--dim); font-size: calc(var(--fs) - 2px); line-height: 1.28; color: var(--dim); } #isx-root .en5-cmp .p b { font-weight: inherit; color: var(--ac); margin-right: 3px; }
+#isx-root .en5-cmp .ft { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; font: 400 13.5px/1.2 var(--fl); color: var(--dim); } #isx-root .en5-cmp .bk { justify-self: start; padding: 8px 4px; } #isx-root .en5-cmp .bk:hover { color: var(--ink); } #isx-root .en5-cmp .ky { justify-self: end; }
+#isx-root .en5-cmp .hd { min-height: 34px; display: inline-flex; align-items: center; justify-content: center; min-width: 190px; padding: 6px 14px; border: 1px solid var(--ln); border-radius: var(--r); color: var(--ink); user-select: none; -webkit-user-select: none; touch-action: none; -webkit-touch-callout: none; } #isx-root .en5-cmp.peek .hd { background: var(--on); color: var(--onk); }
+#isx-root .en5-cmp.low { gap: 8px; padding-top: 10px; padding-bottom: 8px; } #isx-root .en5-cmp.low .cols { min-height: 0; } #isx-root .en5-cmp.low .it svg { display: none; } #isx-root .en5-cmp.low .p { margin-top: 3px; padding-top: 3px; border-top: 0; }
+
+/* the 1995 line on the 2026 tab: a ring where the one sun stood, and its words */
+.en5-cmpmk { position: fixed; z-index: 70; width: 0; height: 0; pointer-events: none; --ly: -200px; animation: cmpmk .5s .9s cubic-bezier(.2, .8, .2, 1) backwards; } .en5-cmpmk[hidden] { display: none; }
+.en5-cmpmk .r { position: absolute; left: -9px; top: -9px; width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid #bfead1; background: rgba(5, 14, 22, .5); }
+.en5-cmpmk .l { position: absolute; left: -.5px; width: 1px; background: #bfead1; top: calc(var(--ly) + 14px); height: calc(-1 * var(--ly) - 23px); } .en5-cmpmk.dn .l { top: 9px; height: calc(var(--ly) - 14px); }
+.en5-cmpmk span { position: absolute; left: 0; top: var(--ly); transform: translate(-50%, -6px); white-space: nowrap; padding: 3px 9px; border-radius: 8px; background: rgba(5, 14, 22, .88); color: #d4f3e0; font: 500 13px/1.25 "Chakra Petch", "Saira", sans-serif; }
+@keyframes cmpmk { from { opacity: 0; } }
+
+/* America's order without its map: the drawing in its film's colours (the newspaper's filter turned it near black), so the two camps can be told apart */
+#isx-root[data-era="telex"]:not([data-film]) .orr.en[data-en="cmp-cw"] .orr-stage > svg.orr-svg { filter: none; mix-blend-mode: normal; }
+#isx-root[data-era="telex"] .orr.en[data-en="cmp-cw"] .orr-svg text.ol { fill: #f6ecd2 !important; stroke: #1e4152 !important; } #isx-root[data-era="telex"] .orr.en[data-en="cmp-cw"] .orr-svg text.orr-ent { fill: #ffd9bd !important; stroke: #1e4152 !important; stroke-width: 3px; paint-order: stroke; }
+#isx-root[data-era="telex"] .orr.en[data-en="cmp-cw"] .orr-svg :is(.en-cw.en-core, .en-cw.en-bloc) { fill: #f08a5d !important; stroke: #f9d3bd !important; } #isx-root[data-era="telex"] .orr.en[data-en="cmp-cw"] .orr-svg :is(.us .c, .orr-sun .co) { fill: #f2e2bc !important; }
+
+#isx-root[data-era="telex"] .orr.en[data-en="cmp-cw"] :is(.orr-fn, .enh-nt) { fill: #f6ecd2 !important; color: #f6ecd2 !important; }
+
+@media (max-width: 640px) {
+  #isx-root .en5-cmp { gap: 9px; padding: 12px 13px 9px; --fs: 14.5px; --ls: 11.5px; } #isx-root .en5-cmp[data-era="type"] { --fs: 16px; --ls: 12.5px; } #isx-root .en5-cmp[data-era="telex"] { --fs: 13px; --ls: 11.5px; } #isx-root .en5-cmp[data-era="term"] { --fs: 18px; }
+  #isx-root .en5-cmp .tabs { gap: 6px; } #isx-root .en5-cmp .tab { padding: 4px 2px; font-size: 14px; } #isx-root .en5-cmp .tab :is(span, b) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } #isx-root .en5-cmp .tab { position: relative; } #isx-root .en5-cmp .tab i { display: inline; }
+  #isx-root .en5-cmp .nm { display: block; margin-bottom: 7px; } #isx-root .en5-cmp .cols { grid-template-columns: 1fr; gap: 8px; } #isx-root .en5-cmp .it { gap: 10px; } #isx-root .en5-cmp .it svg { width: 26px; height: 26px; }
+  #isx-root .en5-cmp .key { display: block; margin: -4px 0 7px; font-size: 13.5px; line-height: 1.2; color: var(--dim); white-space: nowrap; } #isx-root .en5-cmp .key i { display: inline-block; width: 20px; margin-right: 5px; vertical-align: middle; border-top: 1.5px solid #191612; } #isx-root .en5-cmp .key i.nf { margin-left: 9px; border-top: 1.5px dashed #8a6420; }
+  #isx-root .en5-cmp .l { margin: 0; } #isx-root .en5-cmp .p { margin: 0; padding: 1px 0 0; border: 0; } #isx-root .en5-cmp .ft { grid-template-columns: auto 1fr; } #isx-root .en5-cmp .ky { display: none; } #isx-root .en5-cmp .hd { order: -1; min-height: 44px; min-width: 150px; } #isx-root .en5-cmp .bk { justify-self: end; min-height: 44px; display: inline-flex; align-items: center; gap: 5px; }
+  #isx-root .en5-cmp.low .nm { display: none; } .en5-cmpmk span { font-size: 12px; }
+  /* Britain's names fit the phone's picture (they were cut at both edges, in the telling too) */
+  #isx-root .orr.en .orr-svg text.ent-gb.ent-nm { font-size: 11px !important; letter-spacing: .02em !important; }
+}
+@media (prefers-reduced-motion: reduce) { .en5-cmpmk { animation: none; } }

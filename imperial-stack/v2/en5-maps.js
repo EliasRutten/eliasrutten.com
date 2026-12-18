@@ -136,10 +136,8 @@
       [{ k: 'view', box: [-125, 18, 150, 66], pbox: [-20, 30, 40, 62] }, { k: 'bloc', id: 'gb', iso: ['826'], cls: 'b' }, { k: 'seat', id: 'lo', at: P.london, n: 'BRITAIN', side: 'l', cls: 'hub' },
        { k: 'bloc', id: 'r', iso: ['276', '840', '392'], cls: 'a', cue: 'gbRiv', step: 380 }, { k: 'seat', id: 'de', at: P.berlin, n: 'GERMANY', side: 'r', cue: 'gbRiv' },
        { k: 'seat', id: 'us', at: [-80, 40.4], n: 'THE UNITED STATES', side: 'b', cue: 'gbRiv', delay: 380 }, { k: 'seat', id: 'jp', at: P.tokyo, n: 'JAPAN', side: 'l', cue: 'gbRiv', delay: 760 }]] },
-    late: { form: 'map', pages: [null,
-      [{ k: 'view', box: [-115, -46, 180, 66], pbox: [-30, -40, 90, 62] }, { k: 'seat', id: 'lo', at: P.london, n: 'LONDON', d: 'the City', side: 'l', cls: 'hub' },
-       { k: 'bloc', id: 'ott', iso: OTT32, cls: 'b', cue: 'gbPref', step: 120 }, ev('ott', [-20, 22], 'OTTAWA · 21 JULY TO 20 AUGUST 1932', 'the British Empire Economic Conference: preference inside the empire', 'gbPref'),
-       ev('gold', [-12, 61.5], 'OFF GOLD · 21 SEPTEMBER 1931', 'the sterling area forms round the pound', 'gbSter')]] },
+    /* EN-5d (Elias, 18 Dec: the fort must show): 'late' keeps the orrery on “fenced it in”, where the chains go taut and the fort lands (v2/orderin.js draw13); a map stood
+       over them since EN-5c-pick3. The same map, Ottawa's members lit, comes one scene later (l6). */
     l6: { form: 'map', pages: [
       [{ k: 'view', box: [-115, -46, 180, 66], pbox: [-30, -40, 90, 62] }, { k: 'bloc', id: 'ott', iso: OTT32, cls: 'b' }, { k: 'seat', id: 'lo', at: P.london, n: 'LONDON', d: 'the sterling area’s centre', side: 'l', cls: 'hub' },
        { k: 'lab', id: 'f', at: [40, -8], n: 'BY FORCE AND COERCION', d: 'where the empire had ruled by economic superiority', cls: 'sm' }]] },
@@ -171,9 +169,9 @@
       [{ k: 'view', box: W1, pbox: W1p }, { k: 'seat', id: 'wa', at: P.washington, n: 'WASHINGTON', side: 'l', cls: 'hub' }, { k: 'seat', id: 'mo', at: P.moscow, n: 'MOSCOW', side: 'r', cls: 'hub b', cue: 'cwBloc' },
        { k: 'bloc', id: 'nato', iso: NATO49, cls: 'a', cue: 'al', n: 'NATO', d: '4 April 1949 · its twelve founders', lab: [-36, 36], step: 110 },
        { k: 'bloc', id: 'wp', iso: WP55, cls: 'b', cue: 'cwBloc', n: 'WARSAW PACT', d: '14 May 1955 · its eight members', lab: [76, 63], step: 45 },
-       { k: 'bloc', id: 'de', iso: ['276'], cls: 's', cue: 'cwBloc' }, { k: 'lab', id: 'del', at: [6, 61], n: 'GERMANY, DIVIDED', d: 'West in NATO, East in the Pact, both 1955', cls: 'sm', la: 'end', cue: 'cwBloc' }],
-      [{ k: 'view', box: [-100, 20, 40, 66], pbox: [-80, 25, 25, 62] }, { k: 'leg', id: 'ex', a: [8, 50], b: P.newyork, bow: .14, g: 'ship', n: 'exports to American markets', ly: -11, cls: 'gd', ms: 1600 },
-       { k: 'lab', id: 'um', at: [6, 59], n: 'THE SECURITY UMBRELLA', d: 'provided by the Americans', cls: '', cue: 'C:iso:USA+GBR+FRA+DEU' }]] },
+       { k: 'bloc', id: 'de', iso: ['276'], cls: 's', cue: 'cwBloc' }, { k: 'lab', id: 'del', at: [6, 61], n: 'GERMANY, DIVIDED', d: 'West in NATO, East in the Pact, both 1955', cls: 'sm', la: 'end', cue: 'cwBloc', until: 0 }],
+      [{ k: 'view', box: [-100, 20, 40, 66], pbox: [-80, 25, 25, 62] }, { k: 'leg', id: 'ex', a: [8, 50], b: P.newyork, bow: .24, g: 'ship', n: 'exports to American markets', ly: -11, cls: 'gd', ms: 1600 },
+       { k: 'dome', id: 'um', from: P.washington, at: [21, 53.5], span: [36, 67.5], lab: [-18, 64.6], ph: { lab: [-25, 66.4] }, n: 'THE SECURITY UMBRELLA', d: 'provided by the Americans', ms: 1700, cue: 'C:iso:USA+GBR+FRA+DEU' }]] },   /* EN-5d: the umbrella itself, held from Washington, opening over the allies */
     /* EN-5c-pick4: Bretton Woods thickened (sentences: v2/en4-lines.js, drafts; places and dates as the lines give them). Indexed by sentence. */
     l8b: { form: 'map', by: 's', pages: [
       [{ k: 'view', box: [-112, 8, 150, 64], pbox: [-20, 18, 145, 60] }, { k: 'seat', id: 'wa', at: P.washington, n: 'WASHINGTON', side: 'l', cls: 'hub' }, { k: 'seat', id: 'eu', at: P.frankfurt, n: 'WESTERN EUROPE', side: 't', delay: 200 },
@@ -220,7 +218,7 @@
       cap: [[1, '', 'Mexico, 1982', 'Helleiner (1994), pp. 175–79; inflation: BLS, CPI-U annual averages (link not stored).']] },
     y1991: { form: 'map', pages: [
       [{ k: 'view', box: W1, pbox: W1p }, { k: 'seat', id: 'wa', at: P.washington, n: 'WASHINGTON', side: 'l', cls: 'hub' }, { k: 'bloc', id: 'nato', iso: NATO49, cls: 'a' }]
-        .concat([{ k: 'bloc', id: 'wp', iso: WP55, cls: 'x' }, { k: 'lab', id: 'g', at: [80, 63], n: 'THE SOVIET UNION · DISSOLVED', d: '26 December 1991: one camp left', cls: '', cue: 'cwGone' }])] },
+        .concat([{ k: 'bloc', id: 'wp', iso: WP55, cls: 'b brk', step: 8, drift: 'cwGone', hub: '643' },   /* EN-5d: whole until “its victory of 1991”, then its pieces drift apart */ { k: 'lab', id: 'g', at: [80, 63], n: 'THE SOVIET UNION · DISSOLVED', d: '26 December 1991: one camp left', cls: '', cue: 'cwGone' }])] },
     /* 1995 on */
     market: { form: 'mini', title: 'Trade with Russia and China, to change them', pages: [null,
       [{ k: 'view', box: [-5, 20, 125, 62] }, { k: 'seat', id: 'de', at: P.berlin, n: 'GERMANY', side: 'l', cls: 'hub' }, { k: 'seat', id: 'ru', at: P.moscow, n: 'RUSSIA', side: 't', cls: 'b', cue: 'ru' }, { k: 'seat', id: 'cn', at: P.beijing, n: 'CHINA', side: 'b', cls: 'b', cue: 'cn' },
@@ -282,17 +280,19 @@
   /* the page the box is on, for this beat: the stage draws a new beat before the box has turned to it, so the page is found by its words */
   /* EN-5c-pick3b: a scene marked by: 's' is indexed by SENTENCE, not by the box's page, because a long sentence is cut into more pages on a
      narrow box; an item with sub: k waits for the k-th part of its sentence (or the last part, where the sentence is cut into fewer) */
+  /* EN-5d (18 Dec; found on “Two worlds”): every scene is now indexed by sentence. Indexed by the box's page, a map went away halfway through any sentence the
+     box had cut in two (three scenes on a laptop, eight on a small phone). by: 's' still says that the scene's items may wait for a part of their sentence (sub). */
   var SUB = 0;
   function page(b) { SUB = 0; try { var w = X.narrator && X.narrator.where && X.narrator.where(); if (!w) return 0; var D = X.LINES && X.LINES.profit; if (!D || !D.beatsOf) return w.page || 0;
     var B = D.beatsOf(w.beats >= 40 ? 'longue' : 'pattern'), k = B.indexOf(b); if (!(k >= 0 && k === w.beat)) return 0;
-    var sp = S[b.id]; if (sp && sp.by === 's' && w.sent >= 0) { SUB = Math.max(w.sub || 0, (w.sub || 0) === (w.subs || 1) - 1 ? 99 : 0); return w.sent; } return w.page || 0; } catch (e) { return 0; } }
+    var sp = S[b.id]; if (sp && sp.by === 's' && w.sent >= 0) { SUB = Math.max(w.sub || 0, (w.sub || 0) === (w.subs || 1) - 1 ? 99 : 0); return w.sent; } return w.sent >= 0 ? w.sent : w.page || 0; } catch (e) { return 0; } }
   /* the camera's flags (C:…) are taken by the stage before the beat reaches v2/en4.js: the box's own list of what fired is read too */
   function fired() { try { var w = X.narrator && X.narrator.where && X.narrator.where(); return (w && w.fired) || []; } catch (e) { return []; } }
   function itemsOf(sp, pg, F, pre) {
     var out = [], view = null, clk = null, has = function (f) { return !f || (F || []).indexOf(f) >= 0; };
     (sp.pages || []).forEach(function (L, i) { if (i > pg) return; (L || []).forEach(function (it) {
       if (it.ph && PH()) it = Object.assign({}, it, it.ph);   /* pick3b: ph, what an item changes on a phone (offsets, place, until) */
-      if (!(i < pg || has(it.cue))) return; if (i === pg && it.sub && SUB < it.sub) return; if (it.until != null && pg > it.until) return; if (it.k === 'view') view = PH() && it.pbox ? it.pbox : it.box; else if (it.k === 'clk') clk = it.t; else out.push(Object.assign({}, it, { id: pre + ':' + it.k + ':' + it.id })); }); });
+      if (!(i < pg || has(it.cue))) return; if (it.drift) it = Object.assign({}, it, { dr: i < pg || has(it.drift) }); if (i === pg && it.sub && SUB < it.sub) return; if (it.until != null && pg > it.until) return; if (it.k === 'view') view = PH() && it.pbox ? it.pbox : it.box; else if (it.k === 'clk') clk = it.t; else out.push(Object.assign({}, it, { id: pre + ':' + it.k + ':' + it.id })); }); });
     return { items: out, view: view, clk: clk, on: !!(sp.pages && sp.pages[pg]) };
   }
   /* the part of the stage a map may use: right of the left column and of the panels standing in it, left of an archive piece, above the box */

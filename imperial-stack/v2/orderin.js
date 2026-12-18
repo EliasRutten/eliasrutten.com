@@ -78,11 +78,21 @@
   X.orrEntrance = function (T) {
     var C = T.C, st = T.st, L = T.L, Vw = T.Vw, Sx = T.Sx, Sy = T.Sy, el = T.el, wrap = T.wrap, stage = T.stage, gV = T.gV, gT = T.gT, isoB = T.isoB, clamp = T.clamp, lerp = T.lerp, reduce = T.reduce;
     var D = X.LINES && X.LINES.profit; if (!D || T.full) return null;
-    var B = D.beatsOf ? D.beatsOf(S0.depth || 'pattern') : D.intro, N = B.length, tw = 0, chip = null, litT = 0;   /* EN-4: the telling has two depths (v2/en4-lines.js); B is the chosen one */
+    var B = D.beatsOf ? D.beatsOf(S0.depth || 'longue') : D.intro, N = B.length, tw = 0, chip = null, litT = 0;   /* EN-4: the telling has two depths (v2/en4-lines.js); B is the chosen one */
 
     /* ---------- what a beat shows ---------- */
+    /* EN-5d · COMPARE THE ORDERS (Elias, 15 Dec: “a toggle or tab selection where you can compare the various orders on your own”; 18 Dec: option A, the tabs). S0.cmp names the order
+       shown in place of the telling's beat; the telling keeps its place underneath. Each order is a picture the stage already draws: Britain's ties by kind of control, the two camps,
+       1995's pyramid, today's two poles. No new data and no new drawing. */
+    var CB = null;
+    function cmpB() { if (CB) return CB; var all = D.intro, of = function (id, n) { var b = all.filter(function (x) { return x.id === id; })[0], o = (b.on || []).slice(); b.pages.slice(0, n).forEach(function (p) { (p.on || []).concat([].concat.apply([], (p.cue || []).map(function (c) { return c.slice(1); }))).forEach(function (f) { if (!/^[AYLC]:|^hand$/.test(f)) o.push(f); }); }); return { b: b, on: o }; },
+        p = of('pyramid', 9), i = of('interregnum', 2);
+      CB = { gb: { id: 'cmp-gb', era: 'type', scene: 'gb', clk: '1913', on: ['gbSun', 'gbRing'] }, cw: { id: 'cmp-cw', era: 'telex', scene: 'cw', clk: '19  ', on: ['us', 'al', 'alp', 'aln', 'cwPole', 'cwBloc'] },
+        o95: { id: 'cmp-95', era: 'term', y: 1995, lay: p.b.lay, on: p.on }, o26: { id: 'cmp-26', era: 'now', y: 2026, lay: i.b.lay, on: i.on } };
+      Object.keys(CB).forEach(function (k) { CB[k].cam = 'all'; CB[k].pages = []; }); return CB; }
+    var beatNow = function () { return S0.cmp ? cmpB()[S0.cmp] : B[S0.k]; };
     function stateOf(k, fired) {
-      var b = B[k], F = [], y = b.y || 1995, lay = b.lay || 'earn', cam = b.cam || 'all';
+      var b = S0.cmp && k === S0.k ? beatNow() : B[k], F = [], y = b.y || 1995, lay = b.lay || 'earn', cam = b.cam || 'all';
       expand(b.on).concat(expand(fired)).forEach(function (f) { var m = /^([YLC]):(.+)$/.exec(f); if (!m) { if (F.indexOf(f) < 0) F.push(f); return; } if (m[1] === 'Y') y = +m[2]; else if (m[1] === 'L') lay = m[2]; else cam = m[2]; });
       return { F: F, y: y, lay: lay, cam: cam, scene: b.scene || '', data: !!b.y };
     }
@@ -121,14 +131,14 @@
        reel (v2/en4.js film5), is the default; A and B stay behind ?film=a and ?film=b, kept for the visit (existing features go only on his word) */
     function filmLook() { var q = /[?&]film=([abc])\b/.exec(location.search), U = X.util; if (q && U && U.stSet) U.stSet('isx-film', q[1]); var v = q ? q[1] : U && U.stGet ? U.stGet('isx-film') : ''; return v === 'a' || v === 'b' ? v : 'c'; }
     function apply(jump) {
-      var s = stateOf(S0.k, S0.fired), hk = -1;
+      var bn = beatNow(), s = stateOf(S0.k, S0.cmp ? [] : S0.fired), hk = -1;
       s.F.forEach(function (f) { if (/^hl\d$/.test(f)) hk = +f.charAt(2); });
-      wrap.classList.add('intro', 'en'); wrap.dataset.scene = s.scene; wrap.classList.toggle('en-yr', s.data); wrap.dataset.en = B[S0.k].id; X.root.classList.add('orr-en-on'); eraTo(eraOf(S0.k));   /* EN-1c/1d, 13 Dec (Elias): the box and the whole stage take the look of the era told */ if (window.scrollY) window.scrollTo(0, 0);   /* EN-1, 13 Dec: the telling stands alone (orderin.css: the page does not scroll under it) */
+      wrap.classList.add('intro', 'en'); wrap.dataset.scene = s.scene; wrap.classList.toggle('en-yr', s.data); wrap.dataset.en = bn.id; X.root.classList.add('orr-en-on'); eraTo((S0.cmp ? bn.era : eraOf(S0.k)));   /* EN-1c/1d, 13 Dec (Elias): the box and the whole stage take the look of the era told */ if (window.scrollY) window.scrollTo(0, 0);   /* EN-1, 13 Dec: the telling stands alone (orderin.css: the page does not scroll under it) */
       ENF.forEach(function (f) { wrap.classList.toggle('b-' + f, s.F.indexOf(f) >= 0); });
-      var was5 = apply.F || []; apply.F = s.F.slice(); anStart(s.F, was5, !!jump || reduce(), B[S0.k]);   /* EN-5c: the chains, the fort, the vessels, 1944's drawings run once when their flag comes up */
-      var fm = /^(e-y1944|y1944)$/.test(B[S0.k].id) ? filmLook() : ''; if (fm) X.root.dataset.film = fm; else delete X.root.dataset.film;   /* EN-5c: Bretton Woods in 1940s colour film */
+      var was5 = apply.F || []; apply.F = s.F.slice(); anStart(s.F, was5, !!jump || reduce(), bn);   /* EN-5c: the chains, the fort, the vessels, 1944's drawings run once when their flag comes up */
+      var fm = /^(e-y1944|y1944)$/.test(bn.id) ? filmLook() : ''; if (fm) X.root.dataset.film = fm; else delete X.root.dataset.film;   /* EN-5c: Bretton Woods in 1940s colour film */
       T.set(new Set(s.F), hk, s.lay); clock(S0.k);
-      if (X.en4) X.en4.beat(B[S0.k], s.F, eraOf(S0.k), { stage: stage, wrap: wrap, hp: HP });   /* EN-4: the establishing card, the newsreel, the archive's inserts, the film's motion */
+      if (X.en4) X.en4.beat(bn, s.F, (S0.cmp ? bn.era : eraOf(S0.k)), { stage: stage, wrap: wrap, hp: HP });   /* EN-4: the establishing card, the newsreel, the archive's inserts, the film's motion */
       fnAt();
       year(s.y, jump); var cw0 = apply.cam; apply.cam = s.cam; T.camTo(s.cam, jump || reduce() ? 0 : 1100, s.y, !jump && cw0 != null && cw0 !== s.cam && (/:/.test(s.cam) || /:/.test(cw0)));   /* EN-4 phase 5: to or from an event, the picture leans as the camera travels (v2/stage8.js lean) */
       C.render(st.yf);
@@ -136,7 +146,7 @@
     }
     /* the clock at the upper left: a data beat shows the picture's year; a drawn scene the date its lines give (clk in v2/lines.js) */
     var hold = null;
-    function clock(k) { var yr = C.counters && C.counters.querySelector('.orr-yr'); hold = k == null ? null : (X.en5Clk && B[k] && X.en5Clk.id === B[k].id ? X.en5Clk.t : B[k].clk != null ? B[k].clk : null);   /* pick6: a map page's own year (en5-maps.js) */ if (!yr || !X.flip) return; yr._hold = hold; X.flip(yr, String(Math.round(st.yf))); }
+    function clock(k) { var yr = C.counters && C.counters.querySelector('.orr-yr'); hold = k == null ? null : S0.cmp ? (beatNow().clk != null ? beatNow().clk : null) : (X.en5Clk && B[k] && X.en5Clk.id === B[k].id ? X.en5Clk.t : B[k].clk != null ? B[k].clk : null);   /* pick6: a map page's own year (en5-maps.js) */ if (!yr || !X.flip) return; yr._hold = hold; X.flip(yr, String(Math.round(st.yf))); }
     function lit(on) { clearTimeout(litT); if (C.play) C.play.classList.toggle('nrb-lit', !!on); if (on) { if (!(S0.lit > performance.now())) S0.lit = performance.now() + 6000; litT = setTimeout(function () { lit(false); }, Math.max(300, S0.lit - performance.now())); } else S0.lit = 0; }
 
     /* ---------- the telling ---------- */
@@ -153,7 +163,7 @@
     var TIME = timeOf();
     function start(k, depth) {
       if (!X.narrator) return false;
-      if (depth || !S0.depth) { S0.depth = depth || S0.depth || 'pattern'; if (D.beatsOf) { B = D.beatsOf(S0.depth); N = B.length; TIME = timeOf(); } }   /* EN-4: the depth the reader chose on the landing */
+      if (depth || !S0.depth) { S0.depth = 'longue'; if (D.beatsOf) { B = D.beatsOf(S0.depth); N = B.length; TIME = timeOf(); } }   /* EN-4: the depth the reader chose on the landing */
       if (X.en4) X.en4.landOff();
       T.filmStop(); if (!start.rest) { S0.rest = false; X.root.classList.remove('orr-en-rest'); } S0.on = true; S0.k = clamp(k || 0, 0, N - 1); S0.fired = []; S0.seen = true; X.orrOpened = true; S0.due = false; S0.chose = start.rest ? 'rest' : null; S0.back = null; why(start.rest ? 'the final build (' + start.rest + ')' : 'telling');
       if (X.util) X.util.stSet(KEY, '1');
@@ -172,7 +182,7 @@
     }
     /* the hand-over: the order as it stands in the year the telling reached (Skip: 2026, the whole picture), the working controls back */
     function end(how, fromBox) {
-      if (!S0.on) return;
+      if (!S0.on) return; S0.cmp = null;
       /* EN-5c-pick6 (Elias, 17 Dec: “ends on the same build as the last order, not the old build”): told to its end, the telling stays on its last
          scene, every date of its bar open, and the end card comes over it; closing the card leaves that scene, never the working view. */
       if (how === 'done' && !testOff()) { if (X.util) X.util.stSet(KEY + '-done', '1'); S0.on = false; rest('told to the end', N - 1, true); return; }
@@ -209,6 +219,7 @@
       if (S0.chose === 'intro') S0.chose = null;   /* the entry screen went (the reader left the tab with it up): it comes again */
       if (S0.chose && S0.chose !== 'rest' && !S0.due) { if (!/^working/.test(X.orderWhy || '')) why('working view because the reader chose it (' + S0.chose + ')'); showChip(); if (S0.lit > performance.now()) lit(true); return false; }
       if (asked && !X.orrOpened && testOff()) { X.orrOpened = true; S0.chose = 'address'; why('working view because the address names a year (checks only)'); showChip(); return false; }
+      if (asked && !X.orrOpened && X.cmpAsk && X.cmp) { var ck = X.cmpAsk; X.cmpAsk = null; X.orrOpened = true; S0.due = false; rest('the address compares the orders'); X.cmp.open(ck); return true; }   /* EN-5d: #profit/order/compare/1913 */
       if (asked && !X.orrOpened) { X.orrOpened = true; var ya = /(?:y=|\/)(1[6-9]\d\d|20\d\d)\b/.exec(location.hash + location.pathname); S0.due = false; S0.depth = S0.depth || 'longue'; if (D.beatsOf) { B = D.beatsOf(S0.depth); N = B.length; TIME = timeOf(); } rest('the address names ' + (ya ? ya[1] : 'a step'), ya ? beatOfYear(+ya[1]) : N - 1); return true; }
       X.orrOpened = true; S0.chose = null;
       st.intro = true; wrap.classList.add('intro', 'en'); wrap.dataset.scene = 'gb'; T.set(new Set(), -1, 'earn'); T.calm(); clock(0);
@@ -242,10 +253,13 @@
     /* EN-5c-pick6 · THE FINAL BUILD. Every way into the order that is not the telling itself ends here: the telling's last scene (2026, the new map
        and stage, the narrator's bar with every date open), the page below the stage scrollable again (the steps, the dock, support). k: a beat
        (an address that names a year lands on the scene of that year); card: the end card over it. */
-    function rest(w, k, card) { S0.free = true; S0.rest = true; S0.intro = false; X.root.classList.add('orr-en-rest'); start.rest = w;
-      try { start(k == null ? N - 1 : k, S0.depth || 'pattern'); } finally { start.rest = null; }
+    function rest(w, k, card) { S0.free = true; S0.rest = true; S0.intro = false; X.root.classList.add('orr-en-rest'); if (X.en4 && X.en4.cbAt) setTimeout(X.en4.cbAt, 400); start.rest = w;
+      try { start(k == null ? N - 1 : k, 'longue'); } finally { start.rest = null; }
       if (X.narrator && X.narrator.auto && X.narrator.auto()) X.narrator.auto(false);
       if (card && X.en4 && X.view === 'profit') setTimeout(function () { if (S0.rest && X.view === 'profit') X.en4.land(Object.assign(landOpts(), { ret: w !== 'told to the end' })); }, reduce() ? 0 : 520); }
+    /* the compare view's hands on the stage: show an order (quick: at once, for a held button), or give the telling its scene back */
+    function cmpShow(key, quick) { if (!key || !cmpB()[key]) return false; if (!S0.on) rest('the reader compares the orders'); if (!S0.on) return false; var e = X.root.dataset.era; S0.cmp = key; if (quick) { X.root.dataset.era = cmpB()[key].era; } apply(!!quick); if (T.calm) T.calm(); return e !== cmpB()[key].era; }
+    function cmpEnd() { if (!S0.cmp) return; S0.cmp = null; if (!S0.on) return; var w = X.narrator && X.narrator.where && X.narrator.where(); S0.fired = (w && w.beat === S0.k && w.fired) || []; apply(false); if (S0.rest && T.calm) setTimeout(T.calm, 80); }
     function beatOfYear(y) { var k = N - 1; TIME.forEach(function (e) { if (e.y != null && +String(e.y).slice(0, 4) <= y) k = e.at; }); return k; }
     function today() { S0.chose = 'own'; rest('the reader chose to explore today’s order'); }
     /* EN-5d: where each era of a depth begins (its first beat, an era of one beat only as the last), with the year of the bar's first date at or after it */
@@ -253,14 +267,14 @@
         tm = (D.time || []).map(function (e) { var at = -1; Bd.forEach(function (b, k) { if (b.id === e[0]) at = k; }); return { at: at, y: e[1] }; }).filter(function (e) { return e.at >= 0; });
       for (var j = 0; j < n; j++) { var e = er(j); if (seen[e]) continue; if (j === n - 1 || er(j + 1) === e) { seen[e] = 1; var y = ''; for (var i = 0; i < tm.length; i++) if (tm[i].at >= j) { y = String(tm[i].y); break; } out.push({ e: e, k: j, y: y }); } }
       return out; }
-    function landOpts() { return { eras: eraStarts('longue').slice(1), goAt: function (depth, k) { S0.intro = false; start(k, depth); }, go: function (depth) { S0.intro = false; start(0, depth); }, today: today, own: function () { var m = document.getElementById('isx-v-map'); if (m) m.click(); }, told: S0.depth || 'pattern', D: D, stage: X.orrEnLive && X.orrEnLive.stage ? X.orrEnLive.stage() : stage }; }
+    function landOpts() { return { compare: function () { S0.chose = 'own'; rest('the reader chose to compare the orders'); if (X.cmp) X.cmp.open('o26'); }, eras: eraStarts('longue').slice(1), goAt: function (depth, k) { S0.intro = false; start(k, depth); }, go: function (depth) { S0.intro = false; start(0, depth); }, today: today, own: function () { var m = document.getElementById('isx-v-map'); if (m) m.click(); }, told: 'longue', D: D, stage: X.orrEnLive && X.orrEnLive.stage ? X.orrEnLive.stage() : stage }; }
     function resume() { if (!S0.on) return; st.intro = true; apply(true); T.calm(); if (X.narrator && X.narrator.on === 'profit') X.narrator.relay(); }
     if (X.on && !X.orrEnBound) { X.orrEnBound = true;
       X.on('view', function (v) { if (v === 'profit') return; var lu = document.getElementById('en4-land'), up = !!lu && !lu.hidden, was = S0.on ? { k: S0.k, d: S0.depth, r: S0.rest } : null;
-        if (X.en4) X.en4.landOff(); if (S0.on && X.orrEnLive) X.orrEnLive.end('skip'); if (X.narrator && X.narrator.on === 'profit') X.narrator.close('close');
+        if (X.en4) X.en4.landOff(); if (X.cmp) X.cmp.close(true); if (S0.on && X.orrEnLive) X.orrEnLive.end('skip'); if (X.narrator && X.narrator.on === 'profit') X.narrator.close('close');
         /* EN-5a: a reader who leaves mid-telling comes back into it where they were; one who leaves with the end card up gets it again */
         if (was) { S0.back = was; S0.chose = null; S0.due = true; } else if (up && S0.chose === 'card') { S0.chose = null; S0.due = true; } else if (S0.chose === 'intro') S0.chose = null; }); }
-    X.orrEnLive = { end: end, start: start, first: first, place: place, intro: function () { return !!(X.en4 && X.en4.intro && X.en4.intro(landOpts())); }, land: function () { return X.en4 && X.en4.land(landOpts()); }, pick: function () { return X.en4 && X.en4.pick(landOpts()); }, stage: function () { return stage; }, clear: function () { return S0.on && wrap.dataset.scene === 'gb' && has('gbFence') && !L.ph ? F5.clear || 0 : 0; }, depth: function () { return S0.depth; }, clockTo: function (t) { var yr = C.counters && C.counters.querySelector('.orr-yr'); if (!yr || !X.flip) return; yr._hold = t; X.flip(yr, String(Math.round(st.yf))); }, beat: function (i, dir) { S0.k = i; S0.fired = []; apply(dir <= 0); }, cue: function (all) { S0.fired = all; apply(false); } };
+    X.orrEnLive = { compare: cmpShow, compareEnd: cmpEnd, centre: function () { var PB = C.pbox(); return { x: Sx(L.cx), y: Sy(L.cy), top: PB.oy, bottom: PB.oy + PB.hl, ry: L.ry[4], ph: !!(L.ph || T.compact) }; }, end: end, start: start, first: first, place: place, intro: function () { return !!(X.en4 && X.en4.intro && X.en4.intro(landOpts())); }, land: function () { return X.en4 && X.en4.land(landOpts()); }, pick: function () { return X.en4 && X.en4.pick(landOpts()); }, stage: function () { return stage; }, clear: function () { return S0.on && wrap.dataset.scene === 'gb' && has('gbFence') && !L.ph ? F5.clear || 0 : 0; }, depth: function () { return S0.depth; }, clockTo: function (t) { var yr = C.counters && C.counters.querySelector('.orr-yr'); if (!yr || !X.flip) return; yr._hold = t; X.flip(yr, String(Math.round(st.yf))); }, beat: function (i, dir) { S0.k = i; S0.fired = []; apply(dir <= 0); }, cue: function (all) { S0.fired = all; apply(false); } };
 
     /* ---------- the drawings ---------- */
     var NS = 'en-', gE = el('g', { class: 'orr-en', 'aria-hidden': 'true' }), gH = el('g', { class: 'orr-enh', 'aria-hidden': 'true' }), made = false, P = {}, TX = {}, H = {}, HP = [16, 200];
@@ -329,13 +343,13 @@
     /* 1932: Ottawa's and off gold's tags stand at whichever of the fort's bastions leaves them clear of the walls' names and of each other */
     function pick5(k, tips) { var g = E5[k]; if (!g || g.style.opacity === '0') return null; var pr = k === 'gold' ? E5.ott : null, ot = pr && pr.style.opacity !== '0' ? pr._rc : null;
       var key = tips.map(function (t) { return Math.round(Sx(t[0])) + ',' + Math.round(Sy(t[1])); }).join(';') + (ot ? '|' + ot.map(Math.round).join(':') : ''); var nw5 = performance.now(), run5 = anRun(); if (g._pv && run5 && nw5 - (g._pt || 0) < 250) return g._pv; if (g._pk === key && !run5 && !g._pr) return g._pv; g._pt = nw5; g._pr = run5;   /* PERF-2: while the fort is drawn, every name and body was measured again on every picture; four times a second, and once more at the end, is enough */
-      var O = obst5(g); if (ot) O.push(ot.slice(0, 4).concat([8])); if (F5.rq) F5.rq.forEach(function (q) { var x = Sx(q[0]), y = Sy(q[1]); O.push([x - 6, y - 6, x + 6, y + 6, .25]); });   /* the walls themselves (a tag may cross a wall before it crosses a name) */
-      var sr5 = stage.getBoundingClientRect(); ['gbPrefT', 'gbSterT', 'gbFinT', 'gbName'].forEach(function (id) { var t = TX[id]; if (!t || t.style.opacity === '0') return; var q = t.getBoundingClientRect(); if (q.width) O.push([q.left - sr5.left - 4, q.top - sr5.top - 4, q.right - sr5.left + 4, q.bottom - sr5.top + 4, 4]); });   /* the fence's own names, even while they fade in */
+      var O = obst5(g); if (ot) O.push(ot.slice(0, 4).concat([8])); if (F5.rq) F5.rq.forEach(function (q) { var x = Sx(q[0]), y = Sy(q[1]); O.push([x - 6, y - 6, x + 6, y + 6, 1.2]); });   /* the walls themselves (a tag may cross a wall before it crosses a name) */
+      var sr5 = stage.getBoundingClientRect(); ['gbPrefT', 'gbSterT', 'gbFinT', 'gbName', 'bjpn', 'bger', 'busa'].forEach(function (id) { var t = TX[id]; if (!t || t.style.opacity === '0') return; var q = t.getBoundingClientRect(); if (q.width) O.push([q.left - sr5.left - 4, q.top - sr5.top - 4, q.right - sr5.left + 4, q.bottom - sr5.top + 4, 4]); });   /* the fence's own names, even while they fade in */
       document.querySelectorAll('.en4-plate.on .it').forEach(function (it) { var q = it.getBoundingClientRect(); if (q.width) O.push([q.left - sr5.left - 8, q.top - sr5.top - 8, q.right - sr5.left + 8, q.bottom - sr5.top + 8, 6]); });   /* and the archive's pieces */ gate5(); var GR = W44.gate, wide = g._w || 330, best = null;
-      tips.forEach(function (t) { var x = Sx(t[0]), y = Sy(t[1]); [[1, 1, 1], [-1, 1, 1], [1, -1, 1], [-1, -1, 1], [1, 1, 1.7], [-1, 1, 1.7], [1, -1, 1.7], [-1, -1, 1.7]].forEach(function (c, i) {
+      tips.forEach(function (t) { var x = Sx(t[0]), y = Sy(t[1]); [[1, 1, 1], [-1, 1, 1], [1, -1, 1], [-1, -1, 1], [1, 1, 1.7], [-1, 1, 1.7], [1, -1, 1.7], [-1, -1, 1.7], [1, 1, 2.5], [-1, 1, 2.5], [1, -1, 2.5], [-1, -1, 2.5], [1, -1, 3.3], [-1, -1, 3.3]].forEach(function (c, i) {
         var tx0 = x + c[0] * 30, ty = y + c[1] * 34 * c[2], r = c[0] > 0 ? [tx0, ty - 17, tx0 + wide, ty + 21] : [tx0 - wide, ty - 17, tx0, ty + 21];
         var PB = C.pbox(); if ((c[0] > 0 && tx0 + wide > PB.ox + PB.wp - 8) || (c[0] < 0 && tx0 - wide < PB.ox + 8)) return;   /* where ev5 would turn the tag round */
-        var ov = Math.max(0, GR.l - 10 - r[0]) + Math.max(0, r[2] - GR.r - 10) + Math.max(0, GR.t - r[1]) + Math.max(0, r[3] - GR.b); if (ov > 8) return;
+        var ov = Math.max(0, GR.l - 10 - r[0]) + Math.max(0, r[2] - GR.r - 10) + Math.max(0, GR.t - 70 - r[1]) + Math.max(0, r[3] - GR.b); if (ov > 8) return; ov += Math.max(0, GR.t - r[1]) * .05;   /* EN-5d: the bare paper above the picture is free ground too */
         var n = hits5(r, O) * 10 + ov + i * .05; if (!best || n < best[0]) best = [n, t, c, r]; }); });
       g._pk = key; g._pv = best; g._rc = best ? best[3] : null; return best; }
     function lead5(g, x, y, ex, ey, PB) { var key = Math.round(x) + ',' + Math.round(y); if (g._lk === key) return g._lx; var O = obst5(g), half = Math.min(150, PB.wp / 2 - 20), best = ex, bn = 1e9;
@@ -355,7 +369,8 @@
        Elias, 15 Dec: “you were missing lots of relevant colonial territories. Also distinguish between formal control and informal control”;
        16 Dec, on the stills: “let the chain come first and then have the star fort appear after that”. Prototype: prototypes/en-5/c/draw.js (work repo).
        Y13: [key, name, angle on ring A, distance (1 = ring A), kind (f formal rule · i informal control), how informal control was held, places in a
-       cluster, named on a phone]. Names only, no dates: data run T has not checked them, and the key's asterisk says so. ================= */
+       cluster, named on a phone]. Names only, no dates. EN-5d (18 Dec): data run T (16 Dec, work repo wip/en-6t) found the formal places in the Statesman's Year-Book
+       of 1913 and the informal ones one by one; the key names the book, D.src the rest. ================= */
     var Y13 = [['can', 'Canada', 226, 1, 'f', '', 0, 1], ['car', 'The Caribbean', 194, 1, 'f', '', 4, 0], ['arg', 'Argentina', 162, 1.24, 'i', 'debt', 0, 1],
       ['waf', 'West Africa', 138, 1, 'f', '', 4, 0], ['saf', 'South Africa · Rhodesia', 114, 1, 'f', '', 0, 0], ['eaf', 'East Africa', 96, 1, 'f', '', 3, 0],
       ['aus', 'Australia', 76, 1, 'f', '', 0, 0], ['nz', 'New Zealand', 62, 1.08, 'f', '', 0, 0], ['mal', 'Malaya', 48, 1, 'f', '', 0, 0], ['cey', 'Ceylon', 38, 1.16, 'f', '', 0, 0],
@@ -365,7 +380,7 @@
     var y13 = function (k) { for (var i = 0; i < Y13.length; i++) if (Y13[i][0] === k) return Y13[i]; return null; };
     var ez = function (x) { return x <= 0 ? 0 : x >= 1 ? 1 : 1 - Math.pow(1 - x, 3); }, win = function (t, a, b) { return clamp((t - a) / (b - a), 0, 1); };
     /* the films of this round: [name, the flag that starts it, length in ms]. A flag that was already up, a step back or reduced motion: the end state at once */
-    var ANL = [['chain', 'gbFence', 2600], ['fort', 'gbSter', 2400], ['fill', 'gbWar', 2600], ['drop', 'gb49', 2200], ['hand', 'cw44', 3600], ['peg', 'ev5peg', 3200]], AN = {}, anRaf = 0, T13 = {}, F5 = {}, W44 = null;
+    var ANL = [['fin', 'gbFin', 2200], ['chain', 'gbFence', 2600], ['fort', 'gbSter', 2400], ['fill', 'gbWar', 2600], ['drop', 'gb49', 2200], ['hand', 'cw44', 3600], ['peg', 'ev5peg', 3200]], AN = {}, anRaf = 0, T13 = {}, F5 = {}, W44 = null;
     function anOf(n) { var a = AN[n]; return a ? clamp((performance.now() - a.t0) / a.d, 0, 1) : 1; }
     function anRun() { var now = performance.now(); for (var n in AN) if (now - AN[n].t0 < AN[n].d) return true; return false; }
     function anStart(F, was, jump, b) {
@@ -382,19 +397,35 @@
     function qd(a, b, k, u) { var dx = b[0] - a[0], dy = b[1] - a[1], c = [(a[0] + b[0]) / 2 - dy * k, (a[1] + b[1]) / 2 + dx * k]; u = u == null ? 1 : u;
       if (u < 1) { var c1 = [a[0] + (c[0] - a[0]) * u, a[1] + (c[1] - a[1]) * u], m = [c[0] + (b[0] - c[0]) * u, c[1] + (b[1] - c[1]) * u], e = [c1[0] + (m[0] - c1[0]) * u, c1[1] + (m[1] - c1[1]) * u]; c = c1; b = e; }
       return 'M' + a[0].toFixed(1) + ' ' + a[1].toFixed(1) + 'Q' + c[0].toFixed(1) + ' ' + c[1].toFixed(1) + ' ' + b[0].toFixed(1) + ' ' + b[1].toFixed(1); }
+    /* EN-5d · what travels along a line while its words are told (thread 5, amended 24 Nov: only flow lines move at rest, in the direction money and goods
+       travel): coins for money, crates for goods. One clock, the browser's own (SMIL), so a redraw never makes them jump; they stand still under reduced
+       motion, Pause motion and a hidden tab. L5: [from, to, bend, kind c|g, how many, seconds a trip] */
+    var BD = { k: null, t: 0 };
+    function qat(a, b, k, u) { var dx = b[0] - a[0], dy = b[1] - a[1], c = [(a[0] + b[0]) / 2 - dy * k, (a[1] + b[1]) / 2 + dx * k], v = 1 - u; return [v * v * a[0] + 2 * v * u * c[0] + u * u * b[0], v * v * a[1] + 2 * v * u * c[1] + u * u * b[1]]; }
+    function bdHold() { var sv = P.bd && P.bd.ownerSVGElement; if (!sv || !sv.pauseAnimations) return; var h = !!X.orrPaused || document.hidden; if (h && !sv.animationsPaused()) sv.pauseAnimations(); else if (!h && sv.animationsPaused()) sv.unpauseAnimations(); }
+    function beads(L5) {
+      var still = reduce(), z = Vw.k || 1, key = L5.length ? (still ? 's' : 'm') + z.toFixed(1) + L5.map(function (l) { return qd(l[0], l[1], l[2]) + l[3] + l[4]; }).join('|') : ''; if (BD.k === key) return; BD.k = key; P.bd.innerHTML = '';
+      clearInterval(BD.t); BD.t = 0; if (!key) return; var r = (L.ph || T.compact ? 3 : 4.2) / z;
+      L5.forEach(function (l) { for (var i = 0; i < l[4]; i++) { var g = el('g', { class: 'en-bead en-b' + l[3] }), u = (i + .5) / l[4];
+        if (l[3] === 'c') g.append(el('circle', { r: r, 'stroke-width': .9 / z }), el('circle', { r: r * .5, class: 'en-in2', fill: 'none', 'stroke-width': .8 / z })); else g.append(el('rect', { x: -r, y: -r * .8, width: r * 2, height: r * 1.6, 'stroke-width': .9 / z }), el('path', { d: 'M0 ' + (-r * .8) + 'V' + r * .8, 'stroke-width': .8 / z }));
+        if (still) { var q = qat(l[0], l[1], l[2], u); g.setAttribute('transform', 'translate(' + q[0].toFixed(1) + ' ' + q[1].toFixed(1) + ')'); }
+        else { var am = el('animateMotion', { dur: l[5] + 's', begin: (-l[5] * i / l[4]).toFixed(2) + 's', repeatCount: 'indefinite', path: qd(l[0], l[1], l[2]), calcMode: 'linear' }); g.appendChild(am); }
+        P.bd.appendChild(g); } });
+      if (!still) { bdHold(); BD.t = setInterval(bdHold, 500); } }
     var sa = function (n, a) { for (var k in a) { var v = typeof a[k] === 'number' ? a[k].toFixed(2) : a[k]; if (n.getAttribute(k) !== v) n.setAttribute(k, v); } };
     var op = function (n, o) { o = String(Math.round(o * 100) / 100); if (n.style.opacity !== o) n.style.opacity = o; };
     function make5() {
       /* the places and their tethers (the picture's own layer: they move with the camera) */
       P.t13 = mk('t13', 'g', 'gb t13');
       Y13.forEach(function (d) { var g = el('g', { class: 'en-t13p ' + (d[4] === 'f' ? 'en-frm' : 'en-inf') }), o = { g: g, cl: [] };
-        ['gl', 'tl', 'c1', 'c2', 'c3'].forEach(function (n) { o[n] = el('path', { class: 'en-' + n, fill: 'none' }); g.appendChild(o[n]); });
+        ['gl', 'tl', 'mn', 'c1', 'c2', 'c3'].forEach(function (n) { o[n] = el('path', { class: 'en-' + n, fill: 'none' }); g.appendChild(o[n]); });
         o.gc = el('circle', { class: 'en-gc' }); g.appendChild(o.gc);
         for (var j = 0; j < d[6]; j++) { var c = el('circle', { class: 'en-cl' }); g.appendChild(c); o.cl.push(c); }
         if (d[4] === 'f') { o.s1 = el('circle', { class: 'en-seal' }); o.s2 = el('circle', { class: 'en-seal2', fill: 'none' }); g.append(o.s1, o.s2); }
         else { o.dot = el('circle', { class: 'en-dot' }); o.hw = el('path', { class: 'en-how' }); g.append(o.dot, o.hw); }
         P.t13.appendChild(g); T13[d[0]] = o;
         tx('y13' + d[0], 'gb nm t13', d[1].toUpperCase()); if (d[5]) tx('y13h' + d[0], 'gb t13h', HOW[d[5]]); });
+      P.bd = mk('bd', 'g', 'gb beads');
       /* the fort (1932, on “the sterling area”), the dust of its landing, the lock at London (on “fenced it in”), the rivals' lines broken on its walls */
       P.fort = mk('fort', 'g', 'gb fort'); ['fsh', 'fsd', 'fw', 'fp', 'fm', 'fcr'].forEach(function (n) { F5[n] = el('path', { class: 'en-' + n, fill: 'none' }); P.fort.appendChild(F5[n]); });
       F5.rv = el('g', { class: 'en-rivets' }); P.fort.appendChild(F5.rv); for (var r = 0; r < 64; r++) F5.rv.appendChild(el('circle', { r: 1.6 }));
@@ -405,12 +436,12 @@
       P.ves = mk('ves', 'g', 'gb ves'); F5.ves = [];
       [['INDIA'], ['EGYPT'], ['COLONIES'], ['OTHERS']].forEach(function (v, i) { var g = el('g'), o = { g: g, b: el('rect', { class: 'en-vb' }), f: el('rect', { class: 'en-vf' }), l: el('path', { class: 'en-vl', fill: 'none' }) }; g.append(o.f, o.b, o.l); P.ves.appendChild(g); F5.ves.push(o); tx('ves' + i, 'gb vest', v[0]); });
       tx('vesT', 'gb vesh', 'OWED BY LONDON TO THE STERLING AREA'); tx('vesN', 'gb vesn', 'not drawn to scale: the balances were not collected'); tx('ves49', 'gb ves49', 'measured in dollars: about −30% overnight');
-      tx('y32n', 'gb t13n', '* Egypt after 1922 and Argentina’s 1933 treaty: to be checked');
+      tx('y32n', 'gb t13n', '* Egypt: the declaration of 28 February 1922. Argentina: the treaty of 1 May 1933.');
       /* the key, on the picture (screen layer) */
       F5.key = el('g', { class: 'orr-ent en5-key', 'aria-hidden': 'true' }); gT.appendChild(F5.key);
       ['ks', 'kl1', 'kd', 'kl2'].forEach(function (n) { F5[n] = el(n === 'ks' || n === 'kd' ? 'circle' : 'path', { class: 'en5-' + n, fill: n.charAt(1) === 'l' ? 'none' : null }); F5.key.appendChild(F5[n]); });
       ['kt1', 'kt2', 'kt3'].forEach(function (n) { F5[n] = el('text', { class: 'en5-' + n, 'text-anchor': 'start' }); F5.key.appendChild(F5[n]); });
-      [P.t13, P.fort, P.dust, P.lock, P.rvb, P.ves].forEach(function (n) { n.classList.add('en-x'); n.style.opacity = '0'; }); F5.key.style.opacity = '0';
+      [P.t13, P.bd, P.fort, P.dust, P.lock, P.rvb, P.ves].forEach(function (n) { n.classList.add('en-x'); n.style.opacity = '0'; }); F5.key.style.opacity = '0';
       ['y32n', 'vesT', 'vesN', 'ves49', 'ves0', 'ves1', 'ves2', 'ves3'].concat(Y13.map(function (d) { return 'y13' + d[0]; })).forEach(function (k) { TX[k].style.opacity = '0'; });
       Y13.forEach(function (d) { if (TX['y13h' + d[0]]) TX['y13h' + d[0]].style.opacity = '0'; });
       make44();
@@ -424,7 +455,7 @@
     /* the British order's places, chains, fort, vessels; returns the four places the older flows and the loop run to */
     function draw13(cx, cy, rxA, ryA, rxB, ryB, ph) {
       var k = Vw.k || 1, ring = has('gbRing'), fence = has('gbFence'), ster = has('gbSter'), war = has('gbWar'), y49 = has('gb49');
-      var cP = fence ? anOf('chain') : 0, fP = ster ? anOf('fort') : 0, dP = y49 ? anOf('drop') : 0;
+      var fin = has('gbFin') && !ster ? ez(anOf('fin')) * (fence ? 1 - ez(win(anOf('chain'), 0, .3)) : 1) : 0, mch = machOn(), MB = []; var cP = fence ? anOf('chain') : 0, fP = ster ? anOf('fort') : 0, dP = y49 ? anOf('drop') : 0;
       var u = fence ? ez(win(cP, .34, .62)) : 0, link = fence ? ez(win(cP, .08, .36)) : 0, slackE = y49 ? ez(dP) : 0;
       var pt = function (a, f) { var t = a * Math.PI / 180; return [cx + rxA * f * Math.cos(t), cy + ryA * f * Math.sin(t)]; };
       var s0 = (ph ? 3.4 : 4.6) / k, lw = function (w) { return (w / k).toFixed(2); }, Q = {}, ser = Sx(cx), sey = Sy(cy), cut0 = 17 / k;
@@ -435,7 +466,11 @@
         Q[key] = q; op(o.g, ring ? 1 - gone : 0); if (!ring) return;
         var dx = q[0] - cx, dy = q[1] - cy, dl = Math.hypot(dx, dy) || 1, a0 = [cx + dx / dl * cut0, cy + dy / dl * cut0];
         var bend = (inf ? -1 : 1) * (fence ? (u < 1 ? .2 * (1 - u) * (swing || 1) : 0) : (inf ? .1 : .07)) + (y49 ? (inf ? -1 : 1) * .16 * slackE : 0);
-        sa(o.tl, { d: qd(a0, q, bend), 'stroke-width': lw(fence ? (ph ? 2 : 2.6) : (ph ? 1.3 : 1.8)) }); op(o.tl, fence ? 1 - link * .85 : 1);
+        sa(o.tl, { d: qd(a0, q, bend), 'stroke-width': lw(fence ? (ph ? 2 : 2.6) : (ph ? 1.3 : 1.8)) }); op(o.tl, fence ? 1 - link * .85 : 1 - .62 * fin);
+        /* EN-5d (the zoom audit's “money tethers thicken, goods thin”): on “finance” the ties turn to money: the old line thins, a gold one runs out from London over it and thickens */
+        op(o.mn, fin); if (fin) { sa(o.tl, { 'stroke-width': lw((ph ? 1.3 : 1.8) * (1 - .5 * fin)) }); sa(o.mn, { d: qd(a0, q, bend, Math.max(.001, Math.min(1, fin * 1.15))), 'stroke-width': lw((ph ? 2.4 : 3.6) * fin + .4) }); }
+        if (fin > .5 && !fence && /^(can|arg|ind|aus|saf|egy|waf)$/.test(key)) MB.push([a0, q, bend, 'c', 2, 3.4]);
+        if (mch) op(o.g, key === 'arg' ? 1 : .2); if (mch && key === 'arg') op(o.tl, 0);
         if (fence) { var dc = qd(a0, q, bend, Math.max(.001, link)); sa(o.c1, { d: dc, 'stroke-width': lw(ph ? 3 : 4.2) }); sa(o.c2, { d: dc, 'stroke-width': lw(ph ? 1 : 1.5) }); sa(o.c3, { d: dc, 'stroke-width': lw(ph ? 1.2 : 1.6) });
           [o.c1, o.c2].forEach(function (c) { sa(c, { 'stroke-dasharray': (6 / k).toFixed(2) + ' ' + (4 / k).toFixed(2) }); }); sa(o.c3, { 'stroke-dasharray': (4 / k).toFixed(2) + ' ' + (6 / k).toFixed(2), 'stroke-dashoffset': (-5 / k).toFixed(2) }); }
         [o.c1, o.c2, o.c3].forEach(function (c) { op(c, fence ? 1 : 0); });
@@ -448,8 +483,11 @@
         var nm = TX['y13' + key], hd = TX['y13h' + key], named = ph ? !!d[7] : (!fence || SHOW32[key]), sx = Sx(q[0]), sy = Sy(q[1]), ddx = sx - ser, ddy = sy - sey, dd = Math.hypot(ddx, ddy) || 1;
         var off = (ph ? 9 : 12) + (inf && how ? 10 : 0), an = key === 'ott' ? 'end' : ddx > 14 ? 'start' : ddx < -14 ? 'end' : 'middle', lx = key === 'ott' ? sx - off : sx + ddx / dd * off, ly = key === 'ott' ? sy + 4 : sy + ddy / dd * off + 4;
         var txt = d[1].toUpperCase() + (d[6] && !ph ? ' (' + d[6] + ')' : ''); if (nm.textContent !== txt) nm.textContent = txt;
-        if (nm.getAttribute('text-anchor') !== an) nm.setAttribute('text-anchor', an); atS('y13' + key, lx, ly); op(nm, named ? 1 - gone : 0);
-        if (hd) { if (hd.getAttribute('text-anchor') !== an) hd.setAttribute('text-anchor', an); atS('y13h' + key, lx, ly + 12.5); op(hd, !ph && !fence ? 1 : 0); } });
+        /* EN-5d: a name the picture's edge would cut comes back inside it, and steps off its own dot (Argentina and Egypt on a phone, China's treaty ports at 1366) */
+        var wk = X.root.dataset.era + (S0.cmp || ''); if (nm._wk !== wk + txt) { nm._wk = wk + txt; try { nm._w = nm.getComputedTextLength(); } catch (e) { nm._w = 0; } }
+        var eR = stage.clientWidth - 14, cutR = false, nw = Math.max(nm._w || 0, txt.length * (ph ? 6.6 : 9.5));   /* the era's face may still be loading when it is measured */ if (nw && an === 'end' && lx - nw < 8) { lx = 8 + nw; ly += 19; } else if (nw && an === 'start' && lx + nw > eR) { lx = eR - nw; ly += ph ? -11 : 13; cutR = true; }
+        if (nm.getAttribute('text-anchor') !== an) nm.setAttribute('text-anchor', an); atS('y13' + key, lx, ly); op(nm, named ? (mch && key !== 'arg' ? 0 : 1 - gone) : 0);
+        if (hd) { var ah = cutR ? 'end' : an; if (hd.getAttribute('text-anchor') !== ah) hd.setAttribute('text-anchor', ah); atS('y13h' + key, cutR ? eR : lx, ly + 12.5); op(hd, !ph && !fence && !mch ? 1 : 0); } });
       /* the lock at London: it drops on as the chains go taut */
       var lk = fence ? ez(win(cP, .6, .72)) : 0, ls = (ph ? 7 : 10) / k, lx0 = cx + (ph ? 15 : 22) / k, ly0 = cy - (ph ? 24 : 32) / k - (1 - lk) * 40 / k;
       sa(P.lock.children[0], { d: 'M' + (lx0 - ls * .55) + ' ' + ly0 + 'v' + (-ls * .55) + 'a' + ls * .55 + ' ' + ls * .55 + ' 0 0 1 ' + ls * 1.1 + ' 0v' + ls * .55, 'stroke-width': lw(ph ? 1.8 : 2.4) });
@@ -495,14 +533,14 @@
         TX['ves' + i].setAttribute('text-anchor', 'end'); atS('ves' + i, vx - 8, y + th - 1); });
       [['vesT', -14], ['vesN', 4 * tg + 8], ['ves49', 4 * tg + 24]].forEach(function (v) { TX[v[0]].setAttribute('text-anchor', 'start'); atS(v[0], vx - lab, vy0 + v[1]); if (cap6) op(TX[v[0]], 0); });
       /* the key, on the picture */
-      gate5(); var PB = C.pbox(), fT = T.compact || ph, G5 = W44.gate, kx = fT ? PB.ox + 12 : G5.r - 330, ky = fT ? G5.b - 104 : G5.b - 50;
+      gate5(); var PB = C.pbox(), fT = T.compact || ph, G5 = W44.gate, kx = fT ? PB.ox + 12 : S0.cmp ? 24 : G5.r - 330, ky = fT ? G5.b - 104 : G5.b - (S0.cmp ? 66 : 50);   /* while the orders are compared it stands at the lower left, clear of the names (on a phone the panel carries it) */
       F5.key.setAttribute('transform', 'translate(' + kx.toFixed(1) + ' ' + ky.toFixed(1) + ')');
       sa(F5.ks, { cx: 6, cy: -2, r: 5 }); sa(F5.kl1, { d: 'M14 -2H40' }); sa(F5.kd, { cx: 6, cy: 16, r: 4 }); sa(F5.kl2, { d: 'M14 16H40' });
-      var kt = [[F5.kt1, 48, 2, fT ? 'RULED FROM LONDON' : 'FORMAL · ruled from London (the seal)'], [F5.kt2, 48, 20, fT ? 'HELD BY DEBT, TREATY, GUNBOAT' : 'INFORMAL · held by debt, treaty or gunboat'], [F5.kt3, 0, 38, fence ? '' : fT ? '* to be checked (data run T)' : '* places and kinds of control: to be checked (data run T)']];
+      var kt = [[F5.kt1, 48, 2, fT ? 'RULED FROM LONDON' : 'FORMAL · ruled from London (the seal)'], [F5.kt2, 48, 20, fT ? 'HELD BY DEBT, TREATY, GUNBOAT' : 'INFORMAL · held by debt, treaty or gunboat'], [F5.kt3, 0, 38, fence ? '' : fT ? '* after the Statesman’s Year-Book, 1913' : '* formal rule after the Statesman’s Year-Book, 1913']];
       kt.forEach(function (t) { sa(t[0], { x: t[1], y: t[2] }); if (t[0].textContent !== t[3]) t[0].textContent = t[3]; });
-      var cap5 = fT && ['ev5lend', 'ev5ott', 'ev5gold', 'ev5dev'].some(has), busyL = has('gbSteel') || has('count') || has('pil') || has('ghost') || has('arr') || cap5;   /* a phone's caption band (ev5) is where the key would stand */ op(F5.key, ring && !(fT && busyL) && !war ? 1 : 0);
+      var cap5 = fT && ['ev5lend', 'ev5ott', 'ev5gold', 'ev5dev'].some(has), busyL = has('gbSteel') || has('count') || has('pil') || has('ghost') || has('arr') || cap5;   /* a phone's caption band (ev5) is where the key would stand */ op(F5.key, ring && !(fT && (busyL || S0.cmp)) && !war ? 1 : 0);
       atS('y32n', G5.r - 4, G5.b - 12); TX.y32n.setAttribute('text-anchor', 'end'); if (fT) op(TX.y32n, 0);
-      Q._tips = tips; F5.clear = Sx(cx + fx * 1.27) + 14; return Q; }
+      Q._mb = MB; Q._tips = tips; F5.clear = Sx(cx + fx * 1.27) + 14; return Q; }
     /* ================= EN-5c · 1944 (Elias, 16 Dec: “it still looks messy like this … grainy coloured movies already existed around that period so
        perhaps you could make it look a bit more modern while retaining the characteristics of the period”). One claim a page: p0 the handover
        (Britain's tethers come loose from a faded London and re-tie at Washington; the IMF and the World Bank enter), p2 the peg (gold piles at
@@ -664,15 +702,16 @@
       make5();
     }
     var has = function (f) { return st.fl.has(f); };
+    var machOn = function () { return wrap.dataset.en === 'machine' && has('gbLoop'); };   /* EN-5d: “two halves of one machine” is told on one pair, London and Argentina; the other places step back while it is */
     /* what is on the picture: each drawing by the scene it belongs to and the flag that brings it (a number is its strength) */
     function vis(sc) {
       var gb = function (f) { return sc === 'gb' && has(f); }, cw = function (f) { return sc === 'cw' && has(f); }, gone = has('cwGone'), loop = has('gbLoop'), V = {};
-      ['gbRingA', 'gbRingB'].forEach(function (k) { V[k] = gb('gbRing'); }); V.gbFence = gb('gbFence') && !gb('gbSter') ? .95 : 0;   /* EN-5c: the stakes give way to the fort's walls */ V.gbOutP = gb('gbOut') ? (loop ? .2 : 1) : 0; V.gbLoopP = gb('gbLoop'); V.gbGl = V.gbCo = V.gbHalo = gb('gbSun'); V.gbCity = gb('gbFin');
-      GB.forEach(function (b) { V['b' + b[0]] = gb('gbRing') && !!b[3];   /* EN-5c: Britain's own places are drawn by kind of control (draw13) */ V['in' + b[0]] = !b[3] && gb('gbIn') ? (loop ? .2 : 1) : 0; V['ln' + b[0]] = !b[3] && gb('gbLoan') ? (loop ? .2 : 1) : 0; });
+      ['gbRingA', 'gbRingB'].forEach(function (k) { V[k] = gb('gbRing'); }); V.gbFence = gb('gbFence') && !gb('gbSter') ? .95 : 0;   /* EN-5c: the stakes give way to the fort's walls */ V.gbOutP = gb('gbOut') ? (machOn() ? 0 : loop ? .2 : 1) : 0; V.gbLoopP = gb('gbLoop'); V.gbGl = V.gbCo = V.gbHalo = gb('gbSun'); V.gbCity = gb('gbFin') || (machOn() && gb('gbPulse'));
+      GB.forEach(function (b) { V['b' + b[0]] = gb('gbRing') && !!b[3];   /* EN-5c: Britain's own places are drawn by kind of control (draw13) */ V['in' + b[0]] = !b[3] && gb('gbIn') ? (machOn() ? 0 : loop ? .2 : 1) : 0; V['ln' + b[0]] = !b[3] && gb('gbLoan') ? (machOn() ? 0 : loop ? .2 : 1) : 0; });
       var T2 = {}; GB.forEach(function (b) { T2['b' + b[0]] = gb('gbRing') && !!b[3]; });
-      V.t13 = gb('gbRing'); V.fort = V.dust = V.rvb = gb('gbSter'); V.lock = gb('gbFence'); V.ves = gb('gbWar'); Y13.forEach(function (d) { T2['y13' + d[0]] = gb('gbRing'); if (d[5]) T2['y13h' + d[0]] = gb('gbRing') && !gb('gbFence'); });
+      V.t13 = gb('gbRing'); V.bd = gb('gbRing') && !gb('gbFence') && (gb('gbFin') || machOn()) ? 1 : 0; V.fort = V.dust = V.rvb = gb('gbSter'); V.lock = gb('gbFence'); V.ves = gb('gbWar'); Y13.forEach(function (d) { T2['y13' + d[0]] = gb('gbRing'); if (d[5]) T2['y13h' + d[0]] = gb('gbRing') && !gb('gbFence'); });
       T2.vesT = T2.ves0 = T2.ves1 = T2.ves2 = T2.ves3 = gb('gbWar'); T2.vesN = gb('gbWar'); T2.ves49 = gb('gb49'); T2.y32n = gb('gbFence') && !gb('gbWar') && !L.ph; if (sc !== 'gb' && F5.key) op(F5.key, 0);
-      T2.gbName = T2.gbSub = gb('gbSun'); T2.gbInT = gb('gbIn') && !loop; T2.gbOutT = gb('gbOut') && !loop; T2.gbLoanT = gb('gbLoan') && !loop; T2.gbLoopT = gb('gbLoop') && !has('gbRiv');
+      T2.gbName = T2.gbSub = gb('gbSun'); T2.gbInT = gb('gbIn') && (!loop || machOn()); T2.gbOutT = gb('gbOut') && !loop; T2.gbLoanT = gb('gbLoan') && (!loop || machOn()); T2.gbLoopT = gb('gbLoop') && !has('gbRiv');
       T2.gbFinT = gb('gbFin'); T2.gbPrefT = gb('gbPref'); T2.gbSterT = gb('gbSter');
       T2.cw44T = cw('cw44') && !(has('cw44') && !has('cwPole')) && !has('ev5peg'); T2.cwUsT = cw('cw44');   /* EN-5c: on 1944's first and last pages the tag is merged into the drawing's own labels (draw44) */ V.cwGl = V.cwCo = cw('cwPole') && !gone; T2.cwName = T2.cwSub = cw('cwPole') && !gone; V.cwCn = V.cwVn = T2.cwCnT = T2.cwVnT = cw('cwBloc'); V.cwRu = V.cwKz = T2.cwRuT = T2.cwKzT = T2.cwDate = cw('cwGone');
       V.convR = V.convC = T2.convT = has('conv'); V.royP = T2.royT = has('roy'); if (has('ev5trips') && !has('iph') && E5.trips && E5.trips._sx > 0) T2.royT = false;   /* EN-4 zoom: where TRIPS's tag has no room on the left it stands where the fees' label would (the note under the year says what the line is) */ V.shdP = V.shdO = T2.shdT = has('shd'); V.lifeP = T2.lifeT = has('life'); T2.capT = has('cap'); T2.xiT = has('xi');
@@ -691,6 +730,7 @@
     }
     var bow = function (A, Bp, k) { var dx = Bp[0] - A[0], dy = Bp[1] - A[1], d = Math.hypot(dx, dy) || 1, mx = (A[0] + Bp[0]) / 2 - dy / d * k, my = (A[1] + Bp[1]) / 2 + dx / d * k; return 'M' + A[0].toFixed(1) + ' ' + A[1].toFixed(1) + 'Q' + mx.toFixed(1) + ' ' + my.toFixed(1) + ' ' + Bp[0].toFixed(1) + ' ' + Bp[1].toFixed(1); };
     var cut = function (A, Bp, ra, rb) { var dx = Bp[0] - A[0], dy = Bp[1] - A[1], d = Math.hypot(dx, dy) || 1; return [[A[0] + dx / d * ra, A[1] + dy / d * ra], [Bp[0] - dx / d * rb, Bp[1] - dy / d * rb]]; };
+    var V5 = function () { return P.bd.style.opacity === '1'; };
     function draw(g) {
       if (!S0.on) { if (made && H.ck) H.ck.style.display = 'none'; if (W44 && W44.s) { W44.s = ''; W44.sv.innerHTML = ''; } if (made && gE.style.display !== 'none') { gE.style.display = 'none'; gH.style.display = 'none'; Object.keys(TX).forEach(function (k) { TX[k].style.opacity = '0'; }); } return; }
       draw.g = g; if (!made) make(); gE.style.display = ''; gH.style.display = ''; if (H.ck) { H.ck.style.display = ''; H.ck.style.left = (HP[0] + 2) + 'px'; H.ck.style.top = (HP[1] - 36) + 'px'; }
@@ -705,20 +745,26 @@
         set('gbGl', { cx: cx, cy: cy, r: has('gbFin') ? 104 : 76 }); var hR = has('gbFin') ? 84 : 62, hC = P.gbHalo.children; for (var hj = 0; hj < hC.length; hj++) { var hq = hj / hC.length; hC[hj].setAttribute('cx', cx.toFixed(1)); hC[hj].setAttribute('cy', cy.toFixed(1)); hC[hj].setAttribute('r', (19 + (hR - 19) * (hj + 1) / hC.length).toFixed(1)); hC[hj].setAttribute('stroke-width', (.2 + .7 * Math.pow(1 - hq, 1.5)).toFixed(2)); hC[hj].setAttribute('stroke-opacity', (.08 + .5 * (1 - hq)).toFixed(2)); } set('gbCo', { cx: cx, cy: cy, r: 16 }); set('gbCity', { cx: cx, cy: cy, r: 30 });
         var Q13 = draw13(cx, cy, rxA, ryA, rxB, ryB, ph || !!T.compact);
         GB.forEach(function (b) { var p = pos[b[0]] = (!b[3] && Q13[b[0]]) || pt(b[2], b[3]), big = b[3] && has('gbRiv'); set('b' + b[0], { cx: p[0], cy: p[1], r: big ? (b[0] === 'usa' ? 15 : b[0] === 'ger' ? 12 : 9) : 6 });
-          var up = p[1] < cy; at('b' + b[0], p[0], p[1] + (up ? -1 : 1) * ((big ? 15 : 6) + 9) / Vw.k + (up ? 0 : 7 / Vw.k));
+          if (b[0] === 'ger') TX.bger.setAttribute('text-anchor', has('gbFence') && !(L.ph || T.compact) ? 'end' : 'middle');   /* EN-5d: in 1932 the archive's tin hangs over its right half */
+          var up = p[1] < cy && !(b[0] === 'usa' && (L.ph || T.compact)); /* a phone: under its dot, clear of Canada's name */ at('b' + b[0], p[0], p[1] + (up ? -1 : 1) * ((big ? 15 : 6) + 9) / Vw.k + (up ? 0 : 7 / Vw.k));
           var c1 = cut(p, [cx, cy], 9, 26), c2 = cut([cx, cy], p, 26, 10); set('in' + b[0], { d: bow(c1[0], c1[1], 14) }); set('ln' + b[0], { d: bow(c2[0], c2[1], 14) }); });
         var o1 = cut([cx, cy], pos.ind, 26, 10); set('gbOutP', { d: bow(o1[0], o1[1], -16) });
         /* one loop: Argentina's goods in and the City's loan out, closed */
-        var a1 = cut(pos.arg, [cx, cy], 9, 26), a2 = cut([cx, cy], pos.arg, 26, 9); set('gbLoopP', { d: bow(a1[0], a1[1], 14) + ' ' + bow(a2[0], a2[1], 14).replace(/^M[^Q]+/, 'L' + a2[0][0].toFixed(1) + ' ' + a2[0][1].toFixed(1)) + 'Z' });
+        var mO = machOn(), kO = mO ? Math.min(46, ryA * .36) : 14, a1 = cut(pos.arg, [cx, cy], 9, 26), a2 = cut([cx, cy], pos.arg, 26, 9); set('gbLoopP', { d: bow(a1[0], a1[1], kO) + ' ' + bow(a2[0], a2[1], kO).replace(/^M[^Q]+/, 'L' + a2[0][0].toFixed(1) + ' ' + a2[0][1].toFixed(1)) + 'Z' });
         at('gbName', cx, cy + 46 / Vw.k); at('gbSub', cx, cy + 60 / Vw.k); at('gbFinT', cx, cy - 42 / Vw.k);
         var mid = function (A, Bp, k, f) { var dx = Bp[0] - A[0], dy = Bp[1] - A[1], d = Math.hypot(dx, dy) || 1; return [A[0] + dx * f - dy / d * k, A[1] + dy * f + dx / d * k]; };
         var m1 = mid(pos.arg, [cx, cy], 24, .42), m2 = mid([cx, cy], pos.ind, -30, .6), m3 = mid([cx, cy], pos.can, 26, .62);
+        if (mO) { var d1 = Math.hypot(a1[1][0] - a1[0][0], a1[1][1] - a1[0][1]) || 1; m1 = mid(a1[0], a1[1], kO / 2, .5); m3 = mid(a2[0], a2[1], kO / 2, .5); m1[1] += (m1[1] > m3[1] ? 22 : -12) / Vw.k; m3[1] += (m1[1] > m3[1] ? -12 : 22) / Vw.k;   /* each half's name on its outer side */
+          Q13._mb = [[a2[0], a2[1], kO / d1, 'c', 3, 5.4], [a1[0], a1[1], kO / d1, 'g', has('gbPulse') ? 6 : 3, 5.4]]; }
+        op(P.gbLoopP, has('gbLoop') ? 1 - .8 * (has('gbFin') ? ez(anOf('fin')) : 0) : 0);   /* “finance”: the goods' old loop thins with the rest */
+        beads(V5() ? Q13._mb || [] : []);
         at('gbInT', m1[0], m1[1]); at('gbOutT', m2[0], m2[1]); at('gbLoanT', m3[0], m3[1]);
         at('gbLoopT', cx, cy + ryA + 26 / Vw.k);
         at('gbPrefT', cx, cy - (ryA + ryB) / 2 - 9 / Vw.k); at('gbSterT', cx, cy + (ryA + ryB) / 2 + 18 / Vw.k);
         ev5('lend', [cx, cy], 1, -1); var tp5 = has('gbFence') && Q13._tips;   /* EN-5c: inside the fence the dates stand outside the fort's walls, at its lower bastions */
         if (tp5) { var a5 = !(ph || T.compact) && pick5('ott', tp5), b5 = !(ph || T.compact) && pick5('gold', tp5); if (a5) ev5('ott', a5[1], a5[2][0], a5[2][1], a5[2][2]); else ev5('ott', tp5[3], 1, 1); if (b5) ev5('gold', b5[1], b5[2][0], b5[2][1], b5[2][2]); else ev5('gold', tp5[5], -1, 1); ev5('dev', tp5[3], 1, 1); } else { ev5('ott', pos.can, -1, -1); ev5('gold', [cx, cy], -1, 1, 2.6); ev5('dev', [cx, cy], 1, 1); }
       }
+      else beads([]);
       if (sc === 'cw') {
         var U = g.Uc || [cx, cy], S = [cx + (ph ? 0 : L.rx[4] * .86), cy + (ph ? L.ry[4] * 1.5 : 0)], gone = has('cwGone');
         at('cw44T', U[0], U[1] - 46 / Vw.k); at('cwUsT', U[0], U[1] + 44 / Vw.k);

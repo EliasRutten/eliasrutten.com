@@ -7,6 +7,8 @@
      leg   a route from a place to a place, drawn as it is travelled, with what travels on it (a ship, a steamer, a plane, a container, a coin)
      bloc  countries filled together (a camp, an empire, an alliance), lighting up in the order given
      lab   a line of words on the map (a sea, a flow's name)
+     dome  an umbrella held out from a place (its pole) and opening over others (EN-5d)
+     a bloc with drift: its countries, lit together, come apart from the one at their centre (hub) once dr is set (EN-5d)
    and a camera that travels between views (a box in longitude and latitude, fitted into the part of the stage the box and the left column
    leave free). Nothing moves at rest: an item moves while it arrives, the camera while it travels, then the drawing stops (thread 5).
    Reduced motion, Pause motion, Back and a hidden tab show the end state at once.
@@ -134,6 +136,13 @@
             '<path class="bs" d="M-3 0H' + ((it.goal ? 2 * sp : sp) + bw + 3) + '"/><text class="d v" x="' + c0 + '" y="' + (-h0 - 3) + '">' + esc(it.a0) + '</text><text class="d v v1" x="' + c1 + '" y="-3">' + esc(it.a1) + '</text>' +
             '<text class="d y" x="' + c0 + '" y="13">' + esc(it.y0) + '</text><text class="d y" x="' + c1 + '" y="13">' + esc(it.y1) + '</text>'; }
         g.innerHTML = h + '</g>'; gS.appendChild(g); it.p = pt(W, it.at); }
+      else if (it.k === 'dome') {   /* EN-5d: drawn along +x at one unit across: the pole runs in from the left, the canopy bulges to the right, away from the hand */
+        g = el('g', { class: 'dm ' + (it.cls || '') }); var fa = pt(W, it.from), ap = pt(W, it.at), ax = ap[0] - fa[0], ay = ap[1] - fa[1], sp = it.span ? Math.abs(pt(W, [it.at[0], it.span[0]])[1] - pt(W, [it.at[0], it.span[1]])[1]) : Math.hypot(ax, ay) * .5;
+        it.pf = fa; it.ap = ap; it.sp = sp; it.len = Math.hypot(ax, ay) / sp; it.ang = Math.atan2(ay, ax) * 180 / Math.PI;
+        var D = .36, rimY = [-.5, -.3, -.1, .1, .3, .5], cn = 'M' + (-D) + ' -.5C' + (-D * .28) + ' -.5 0 -.27 0 0C0 .27 ' + (-D * .28) + ' .5 ' + (-D) + ' .5', sc = ''; for (var si = 4; si >= 0; si--) sc += 'Q' + (-D + .075) + ' ' + ((rimY[si] + rimY[si + 1]) / 2).toFixed(2) + ' ' + (-D) + ' ' + rimY[si];
+        var rb = ''; rimY.slice(1, 5).forEach(function (y) { rb += 'M0 0C' + (-D * .1) + ' ' + (y * .62).toFixed(3) + ' ' + (-D * .42) + ' ' + (y * 1.02).toFixed(3) + ' ' + (-D) + ' ' + y; });
+        g.innerHTML = '<path class="dp"/><g class="dc"><path class="df" d="' + cn + sc + 'Z"/><path class="dr" d="' + rb + '"/><path class="do" d="' + cn + sc + 'Z"/></g><path class="dt"/>'; gL.appendChild(g);
+        var dt = el('g', { class: 'bln dml' }); dt.innerHTML = '<text class="n">' + esc(it.n) + '</text>' + (it.d ? '<text class="d">' + esc(it.d) + '</text>' : ''); gB.appendChild(dt); it.t = dt; it.p = pt(W, it.lab || it.at); }
       else if (it.k === 'lab') { g = el('g', { class: 'la ' + (it.cls || '') }); g.innerHTML = '<text class="n">' + esc(it.n) + '</text>' + (it.d ? '<text class="d">' + esc(it.d) + '</text>' : ''); gB.appendChild(g); it.p = pt(W, it.at); }
       it.g = it.g || ''; it.el = g;
       if (it.card) {   /* EN-5c-pick4: one pattern for every card: a button beside the item; the card says what it is and where it comes from */
@@ -169,7 +178,8 @@
       M.items.forEach(function (it) { keep[it.id] = it; });
       var next = [];
       (list || []).forEach(function (s, j) { var id = s.id || (s.k + ':' + j), it = keep[id];
-        if (!it) { it = build(Object.assign({}, s, { id: id, g: s.g })); it.on = inst ? -1e9 : now + (s.delay || 0); }
+        if (!it) { it = build(Object.assign({}, s, { id: id, g: s.g })); it.on = inst ? -1e9 : now + (s.delay || 0); if (it.dr) it.dr = -1e9; }
+        else if (it.drift) { if (s.dr && !it.dr) it.dr = inst ? -1e9 : Math.max(now, it.on + 260); else if (!s.dr) it.dr = 0; }   /* EN-5d: the break comes with its words; Back puts the pieces together again */
         delete keep[id]; next.push(it); });
       Object.keys(keep).forEach(function (id) { var it = keep[id]; if (it.el && it.el.parentNode) it.el.parentNode.removeChild(it.el); if (it.t && it.t.parentNode) it.t.parentNode.removeChild(it.t);
         if (it.btn) { if (M.cardOf === it) cardOff(false); if (it.btn.parentNode) it.btn.parentNode.removeChild(it.btn); } });
@@ -177,11 +187,12 @@
     };
     M.caption = function (h) { cap.innerHTML = h || ''; cap.hidden = !h; };
     M.stop = function () { cancelAnimationFrame(M.raf); M.raf = 0; };
-    M.finish = function () { M.items.forEach(function (it) { it.on = -1e9; }); M.cam0 = null; draw(performance.now()); };
-    M.busy = function () { var now = performance.now(); return !!M.cam0 || M.items.some(function (it) { return now - it.on < dur(it); }); };
-    function dur(it) { return it.k === 'rise' ? 1500 : it.k === 'leg' ? (it.ms || 1600) : it.k === 'bloc' ? 520 + ((it.iso || []).length - 1) * (it.step || 90) : 520; }
+    M.finish = function () { M.items.forEach(function (it) { it.on = -1e9; if (it.dr) it.dr = -1e9; }); M.cam0 = null; draw(performance.now()); };
+    M.busy = function () { var now = performance.now(); return !!M.cam0 || M.items.some(function (it) { return now - it.on < dur(it) || (it.dr && now - it.dr < DRIFT); }); };
+    var DRIFT = 2600;
+    function dur(it) { return it.k === 'rise' ? 1500 : it.k === 'leg' || it.k === 'dome' ? (it.ms || 1600) : it.k === 'bloc' ? 520 + ((it.iso || []).length - 1) * (it.step || 90) : 520; }
     function kick() { if (!M.raf) M.raf = requestAnimationFrame(tick); }
-    function tick(now) { M.raf = 0; M.frameNo = (M.frameNo || 0) + 1; draw(now); if (!still() && M.busy()) M.raf = requestAnimationFrame(tick); else if (still()) { M.items.forEach(function (it) { if (now - it.on < dur(it)) it.on = -1e9; }); M.cam0 = null; draw(now); } }
+    function tick(now) { M.raf = 0; M.frameNo = (M.frameNo || 0) + 1; draw(now); if (!still() && M.busy()) M.raf = requestAnimationFrame(tick); else if (still()) { M.items.forEach(function (it) { if (now - it.on < dur(it)) it.on = -1e9; if (it.dr) it.dr = -1e9; }); M.cam0 = null; draw(now); } }
 
     function draw(now) {
       if (!M.cam) return; var v = camAt(now); M.camNow = v; var R = hostRect(), u = v[2] / R.w; M.u = u;
@@ -209,7 +220,15 @@
           else if (gl) { var q3 = LP(it, e), west = b[0] < a[0]; gl.setAttribute('transform', 'translate(' + q3[0].toFixed(1) + ' ' + q3[1].toFixed(1) + ') scale(' + (u * 1.15 * (west ? -1 : 1)).toFixed(4) + ' ' + (u * 1.15).toFixed(4) + ')'); gl.style.opacity = f > 0 && f < 1 ? Math.min(1, f * 6, (1 - f) * 6).toFixed(2) : (it.stay && f >= 1 ? 1 : 0); }
           if (ln) { var m = LP(it, it.lt != null ? it.lt : .5); ln.setAttribute('transform', 'translate(' + m[0].toFixed(1) + ' ' + m[1].toFixed(1) + ') scale(' + u.toFixed(4) + ')'); ln.setAttribute('x', it.lx || 0); ln.setAttribute('y', it.ly != null ? it.ly : -9); ln.setAttribute('text-anchor', it.la || 'middle'); ln.style.opacity = Math.max(0, Math.min(1, (f - .55) / .3)).toFixed(2); } }
         else if (it.k === 'bloc') { var P = g.querySelectorAll('path'), st = it.step || 90; P.forEach(function (p) { var k = +p.dataset.i, o2 = Math.max(0, Math.min(1, (t - k * st) / 420)); p.style.opacity = o2.toFixed(2); });
+          if (it.drift) { var dq = it.dr ? ease((now - it.dr) / DRIFT) : 0; g.style.setProperty('--brk', dq.toFixed(3)); g.classList.toggle('gone', dq >= 1);
+            if (!it.dv) { var hb = null, hi = (it.iso || []).indexOf(it.hub); it.dv = []; P.forEach(function (p) { var b = null; try { b = p.getBBox(); } catch (e) { b = null; } var c = b ? [b.x + b.width / 2, b.y + b.height / 2] : [0, 0]; it.dv[+p.dataset.i] = c; }); hb = pt(W, [44, 55.5]);   /* from the heart of the Union (its west, where the pieces met), not from the middle of Siberia */
+              it.dv = it.dv.map(function (c, k) { if (!c || k === hi) return [0, 0]; var dx = c[0] - hb[0], dy = c[1] - hb[1], d = Math.hypot(dx, dy) || 1; return [dx / d, dy / d]; }); }
+            P.forEach(function (p) { var w = it.dv[+p.dataset.i] || [0, 0], a = 17 * u * dq; p.setAttribute('transform', dq ? 'translate(' + (w[0] * a).toFixed(2) + ' ' + (w[1] * a).toFixed(2) + ')' : ''); }); }
           if (it.t) { it.t.setAttribute('transform', 'translate(' + it.p[0].toFixed(1) + ' ' + it.p[1].toFixed(1) + ') scale(' + u.toFixed(4) + ')'); it.t.style.opacity = Math.max(0, Math.min(1, (t - 200) / 400)).toFixed(2); it.t.querySelectorAll('text').forEach(function (tx, j) { tx.setAttribute('x', 0); tx.setAttribute('y', j * 17); tx.setAttribute('text-anchor', it.la || 'middle'); }); } }
+        else if (it.k === 'dome') { var e1 = out(f / .45), e2 = ease((f - .3) / .7), x1 = it.pf[0] + (it.ap[0] - it.pf[0]) * e1, y1 = it.pf[1] + (it.ap[1] - it.pf[1]) * e1; g.style.opacity = f > 0 ? 1 : 0;
+          g.querySelector('.dp').setAttribute('d', 'M' + it.pf[0].toFixed(1) + ' ' + it.pf[1].toFixed(1) + 'L' + x1.toFixed(1) + ' ' + y1.toFixed(1));
+          g.querySelector('.dc').setAttribute('transform', 'translate(' + it.ap[0].toFixed(1) + ' ' + it.ap[1].toFixed(1) + ') rotate(' + it.ang.toFixed(1) + ') scale(' + it.sp.toFixed(2) + ') scale(' + (1.35 - .35 * e2).toFixed(3) + ' ' + (.08 + .92 * e2).toFixed(3) + ')'); g.querySelector('.dc').style.opacity = Math.max(0, Math.min(1, (f - .28) / .12)).toFixed(2);
+          it.t.setAttribute('transform', 'translate(' + it.p[0].toFixed(1) + ' ' + it.p[1].toFixed(1) + ') scale(' + u.toFixed(4) + ')'); it.t.style.opacity = Math.max(0, Math.min(1, (f - .45) / .3)).toFixed(2); it.t.querySelectorAll('text').forEach(function (tx, j) { tx.setAttribute('x', 0); tx.setAttribute('y', j * 17); tx.setAttribute('text-anchor', it.la || 'middle'); }); }
         else if (it.k === 'rise') { g.setAttribute('transform', 'translate(' + it.p[0].toFixed(1) + ' ' + it.p[1].toFixed(1) + ') scale(' + u.toFixed(4) + ')'); g.style.opacity = Math.max(0, Math.min(1, t / 400)).toFixed(2);
           var b1 = g.querySelector('.b1'), v1 = g.querySelector('.v1'); if (b1) { var hh = it.h1 * out((t - 350) / 1000); b1.setAttribute('y', (-hh).toFixed(1)); b1.setAttribute('height', Math.max(0, hh).toFixed(1)); if (v1) { v1.setAttribute('y', (-hh - 3).toFixed(1)); v1.style.opacity = Math.max(0, Math.min(1, (t - 1000) / 300)).toFixed(2); } } }
         else if (it.k === 'lab') { g.setAttribute('transform', 'translate(' + it.p[0].toFixed(1) + ' ' + it.p[1].toFixed(1) + ') scale(' + u.toFixed(4) + ')'); g.style.opacity = Math.max(0, Math.min(1, t / 500)).toFixed(2); g.querySelectorAll('text').forEach(function (tx, j) { tx.setAttribute('x', 0); tx.setAttribute('y', j * 16); tx.setAttribute('text-anchor', it.la || 'middle'); }); }
