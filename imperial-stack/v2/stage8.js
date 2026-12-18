@@ -129,7 +129,7 @@
           { s: 'And profit still flows to the centre.', on: ['fx'], h: 5.4 }],
         p: () => { const t = h1Top(); return ['On 16 July 2026 twenty-nine countries sign the agreement that founds the World Artificial Intelligence Cooperation Organization, in Shanghai: China’s list beside Washington’s.',
           'Pax Silica grows through the year: the State Department’s list, read on 21 Nov 2026, names 24 states and the European Union beside the United States, 26 parties in all.',
-          'Profit still flows to the centre: in the first half of 2026 US firms’ affiliates earned ' + bn1(t[1]) + ' in ' + (/^(Netherlands|United Kingdom)$/.test(nameOf(t[0])) ? 'the ' : '') + nameOf(t[0]) + ' alone (BEA).']; } },
+          'Profit still flows to the centre: in the first nine months of 2026 US firms’ affiliates earned ' + bn1(t[1]) + ' in ' + (/^(Netherlands|United Kingdom)$/.test(nameOf(t[0])) ? 'the ' : '') + nameOf(t[0]) + ' alone (BEA).']; } },
       { id: 'pp', step: 'pp', k: 'After the story', t: STEPS.pp.title, s: STEPS.pp.short, layer: null, cam: 'all',
         b: [{ s: 'US firms’ share of the profits of the world’s largest listed firms has risen.', on: ['ppU'], at: [[1.6, 'ppUw']], h: 5.6 },
           { s: 'China’s share of the world’s manufacturing has risen too.', on: ['ppC'], at: [[1.4, 'ppCw']], h: 4.6 },
@@ -362,7 +362,7 @@
       o.pu.setAttribute('d', d); o.pu.setAttribute('class', 'fpu ' + cls); o.pu.setAttribute('stroke-width', Math.max(1.2, w).toFixed(2)); o.pu.style.strokeDasharray = (9 / len).toFixed(4) + ' ' + (51 / len).toFixed(4); o.pu.style.setProperty('--per', (-60 / len).toFixed(4)); o.pu.style.display = '';
       return [(A[0] + B[0]) / 2 - uy * bow / 2, (A[1] + B[1]) / 2 + ux * bow / 2];
     }
-    /* what US firms' affiliates earned in an economy: the year's figure to 2025; in 2026 the first half (BEA has no full year yet) */
+    /* what US firms' affiliates earned in an economy: the year's figure to 2025; in 2026 the first nine months (BEA has no full year yet) */
     const half = yf => Math.round(yf) >= 2026;
     const inc = (q, yf) => { if (!q.d) return null; if (half(yf)) { const v = F.h1.out[q.iso]; return v ? v[1] : null; } return q.d.inc ? at(q.d.inc, yf) : null; };
     const NTOP = compact ? 3 : 5;
@@ -395,7 +395,7 @@
         const top = earnTop(), on = fxOn('fx');
         if (on) top.forEach(([v, q]) => sfx.set(q.id, ' · ' + bn1(v)));
         st.puTop = new Set(top.map(([, q]) => q.id));   /* only the largest lines carry a pulse: the flow reads as moving, and the picture is not repainted for dozens of them every frame */
-        cap = (half(st.yf) ? 'Grey lines: what US firms’ affiliates earned in each economy in the first half of 2026: six months, there is no full 2026 yet (BEA, 24 Sep 2026).'
+        cap = (half(st.yf) ? 'Grey lines: what US firms’ affiliates earned in each economy in the first nine months of 2026: nine months, there is no full 2026 yet (BEA, 18 Dec 2026).'
           : 'Grey lines: what US firms’ affiliates earned in each economy in ' + yr + ' (BEA' + (yr < 2006 ? ', net of withholding taxes' : '') + ').') + (st.pin ? ' The largest carry their figure.' : on ? ' The ' + top.length + ' largest are drawn, with their figures; pick “Earnings in” for every line.' : ' Pick “Earnings in” to draw them.') + ' Streams into China: not collected.';
       } else if (lay === 'paper') {
         const all = val(F.tic.world, yr), rows = Object.keys(F.tic.hold).map(iso => [val(F.tic.hold[iso], yr), node(iso)]).filter(x => x[0] != null && x[1] && x[1].p).sort((a, b) => b[0] - a[0]).slice(0, NTOP);
@@ -452,7 +452,7 @@
       if (st.step === 'cl' && st.fl.has('clS')) note = '* No pair of countries settles alone: surpluses meet deficits in one pool, and the pool buys dollar assets. Lines between the poles show a direction only.';   /* OR9: with the first line into the pool */   /* step 2's own starred lines */
       if (EN && EN.on()) note = EN.note();   /* EN-1: a drawn scene says that it is drawn */
       if (note !== fnote.textContent) { fnote.textContent = note; st.nk = ''; } fnote.hidden = !note || compact; st.note = note;
-      if (compact) { const tx = st.step ? '' : lay === 'earn' ? 'Grey lines: US firms’ affiliates’ income there, ' + (half(st.yf) ? 'first half of 2026' : yr) + ' (BEA)'
+      if (compact) { const tx = st.step ? '' : lay === 'earn' ? 'Grey lines: US firms’ affiliates’ income there, ' + (half(st.yf) ? 'first nine months of 2026' : yr) + ' (BEA)'
           : lay === 'paper' ? (yr < 2000 ? 'Gold lines: US Treasuries held abroad; none by country before 2000' : 'Gold lines: US Treasuries held there, ' + (yr >= 2026 ? 'Sep 2026' : 'end ' + yr) + ' (TIC)')
           : lay === 'clear' ? (yr <= 2025 ? 'Surpluses into one pool; gold: what it finances (IMF, ' + yr + ')' : 'The clearing pool is drawn to 2025 (IMF)') : '';   /* one line on a phone; the full caption is in the key */
         if (fc1.textContent !== tx) fc1.textContent = tx; fc1.hidden = !tx; }
