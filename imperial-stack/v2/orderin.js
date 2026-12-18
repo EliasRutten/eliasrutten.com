@@ -28,7 +28,7 @@
     'pil', 'pil1', 'pil2', 'pil3', 'pilB', 'pilX1', 'pilX3', 'pilBr3', 'pilH', 'cap', 'xi', 'life', 'hand', 'arr', 'arr1', 'arr2', 'arr3', 'ev5lend', 'ev5ott', 'ev5gold', 'ev5dev', 'ev5peg', 'ev5nato', 'ev5wp', 'ev5maas', 'shd', 'ev5trips'];
   var expand = function (a) { var o = []; (a || []).forEach(function (f) { if (SHORT[f]) SHORT[f].forEach(function (x) { o.push(x); }); else o.push(f); }); return o; };
   var off = function () { var U = X.util; return !!U && (U.stGet('isx-enter') === 'off' || U.stGet('isx-intro') === 'off'); };   /* a reader's own “no introductions” (the Circuit's tick): the end card, not the telling */
-  var testOff = function () { return !!X.util && X.util.stGet('isx-tips-sim') === 'off'; };   /* the check scripts' switch only (no page writes it): the working view, for the checks of the working view */
+  var testOff = function () { return !!X.util && navigator.webdriver === true && X.util.stGet('isx-tips-sim') === 'off'; };   /* the check scripts' switch only: an automated browser (navigator.webdriver) that sets isx-tips-sim = 'off'. A reader's own “tips off” tick writes the same key (index.html TKEY), so it must never count: Elias, 18 Dec, “when you enter the order view you should ALWAYS get the introduction”. */
   var seen = function () { return !!X.util && (X.util.stGet(KEY) === '1' || X.util.stGet(KEY + '-done') === '1'); };
   if (window.__isxReplay && X.util) { X.util.stSet(KEY, null); X.util.stSet(KEY + '-done', null); }
   /* EN-5a (Elias, 15 Dec: “the bug where it shows the old order is here again. Fix it once and for all”). The cause: the tab's first drawing
@@ -226,7 +226,7 @@
       if (window.__isxReplay && X.util) { X.util.stSet(KEY, null); X.util.stSet(KEY + '-done', null); }
       if (testOff()) { S0.chose = 'test'; handOver(); why('working view because of the check scripts’ switch (isx-tips-sim)'); showChip(); return; }
       if (S0.back != null) { var bk = S0.back; S0.back = null; if (bk.r) { S0.depth = bk.d; rest('back from another tab', bk.k); return; } start(bk.k, bk.d); return; }
-      if (seen() || off()) { toCard(seen() ? 'met it before' : 'no introductions'); return; }
+      /* EN-5d (Elias, 18 Dec, said many times): the order ALWAYS opens on the introduction. Having met the tab, or the “no introductions” tick, no longer sends a reader to the end card. */
       /* EN-5c-pick5 (Elias, 17 Dec: the file opened on the old telling at 1995): a first visit never plays the telling by itself. If the entry screen could not
          open at the stage's first drawing (the route still switching, the film not yet there), it is asked again here, and again every 300 ms, rather than
          falling through to start(0). Only a page that has no entry screen at all (or a view that is not the order) plays the telling, after about 6 s. */
