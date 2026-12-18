@@ -77,7 +77,8 @@ const QUIET = { 'isx-simtour': 'off', 'isx-insights': 'off', 'isx-tips-globe': '
     if (only !== 'circuit') { console.log('2 · the order, ' + tag);
       { const { c, p } = await page('#profit', W, H); const on = await boxOn(p, 'profit', 'intro');
         ok(tag + ' a first visit, the telling chosen on the entry screen: the introduction plays on the stage', on && await p.evaluate(() => !document.getElementById('isx-enter') && !!document.querySelector('.orr.stg.en') && !document.querySelector('.orr-skip')));
-        if (on) { const sig = () => ISX.orrEnLive.sig(); const N = await p.evaluate(() => ISX.LINES.profit.beatsOf('pattern').length), R = await walk(p, sig), S = R.sigs, same = S.map((x, i) => i && x === S[i - 1] ? i : 0).filter(Boolean);
+        if (on) { const sig = () => ISX.orrEnLive.sig(); const N = await p.evaluate(() => ISX.LINES.profit.beatsOf('pattern').length), R = await walk(p, sig), S = R.sigs, HELD = ['l14', 'l15', 'lmx', 'l18'],   /* EN-5d: these deep scenes hold the picture of the one before, as they did in the longue durée before it was the only telling (Elias to say whether they get one of their own) */
+            IDS = await p.evaluate(() => ISX.LINES.profit.beatsOf().map(b => b.id)), same = S.map((x, i) => i && x === S[i - 1] && !HELD.includes(IDS[i]) ? IDS[i] : 0).filter(Boolean);
           ok(tag + ' every beat changes the picture', R.sigs.length === N && !same.length, { n: R.sigs.length, same });
           if (!ph) ok(tag + ' the lens: every page’s words, the name rail and the key stand inside the rim (8px or more)', R.rim >= 8 && R.rim < 1e9, [R.rim, R.rimAt]);
           ok(tag + ' the timeline: ' + R.evN + ' events, none open before its beat, the last open at the end', R.evN === 21 && !R.early.length && R.unl[0] === 1 && R.unl[R.unl.length - 1] === 21 && R.unl.every((x, i) => !i || x >= R.unl[i - 1]), { early: R.early, unl: R.unl });
