@@ -25,6 +25,9 @@
                   turning slowly (?rate= degrees a second, default 1.5) at a wide elevated angle (?alt= camera height, default 2.4), no interaction,
                   paused when the tab is hidden or the frame is off screen, still under reduced motion, and drawn at the device's own tier (see perf.js).
      ISX.setAmbient(on, { rate, altitude, lat, lng, pitch })   ISX.isAmbient()
+     CINE-3 (18 Dec 2026): a 300 ms cross-fade between steps with the other steps' flows left as a 7% ghost, flow volume in the arcs' weight and light,
+                  far-limb dimming, a swell at the hero hubs when a major corridor's comet arrives, and a faint colour-matched glow where major arcs land
+                  (ISX_CINEMA.finish({ crossfade, ghost, ms, volume, limb, swell, bounce }))
      ISX_CINEMA.fx({ comets, rings, twilight, stars })   switches for the four looks above (true/false), ISX_CINEMA.twilight({ ... }) tunes the light */
 (function () {
   'use strict';
@@ -198,7 +201,7 @@
   function armGlow(X, G) {
     if (glowLayer) return;
     if (!G.__rd2 && !(armGlow.t0 && Date.now() - armGlow.t0 > 6000)) { armGlow.t0 = armGlow.t0 || Date.now(); return; }   /* after the look's own layer, which rebuilds the arcs */
-    glowLayer = true; X.globeLayer(haloLayer); X.globeLayer(hubLayer); X.globeLayer(ambientLayer);
+    glowLayer = true; X.globeLayer(volumeLayer); X.globeLayer(haloLayer); X.globeLayer(hubLayer); X.globeLayer(ambientLayer); X.globeLayer(finLayer);   /* CINE-3: volume weights before the glow twins are made; the cross-fade and the ghosts after everything else */
     try { X.renderGlobe(false); } catch (e) { /* ignore */ }
   }
 
@@ -308,7 +311,7 @@
       m.uniforms.uHead = { value: d.__halo || light ? 0 : 1 };
       m.uniforms.uHeadLen = { value: ph ? .36 : .24 };
       m.uniforms.uTail = { value: 1.5 };
-      m.__comet = 1; m.needsUpdate = true; n++;
+      m.__comet = 1; if (m.__fin) { m.__fin = 0; finPatchMat(m); } m.needsUpdate = true; n++;
     });
     return n;
   }
@@ -483,6 +486,255 @@
     return on;
   }
 
+  /* ---------- CINE-3 (18 Dec 2026): the finishing touches ---------- */
+  /* 1  cross-fade     a step's flows fade in over FIN.ms (300) while the last step's fade out; while one step is shown the other steps' flows stay as a ghost (FIN.ghost, 7%)
+     2  volume         stroke and core light follow the flow's dollar volume against every step's (ISX.flows(key)[i].v), a refined ±15 %, no labels needed
+     3  far limb       arc alpha and light ease off towards the horizon edge of the sphere (view angle, in the arc's own shader: uLimbK, uLimbFloor)
+     4  reception      a restrained, brief swell of the hub's surface glow when a comet of a major corridor arrives at Wall Street, Hsinchu, Seoul, Tokyo or Eindhoven
+     5  bounce         a whisper of colour-matched light on the surface where a major arc lifts off or lands
+     Every part is a switch: ISX_CINEMA.finish({ crossfade, ghost, ms, volume, limb, swell, bounce }) (ghost 0 = none). No part touches the comets' pace. */
+  var FIN = { crossfade: true, ghost: .07, ghostMax: 40, ms: 300, volume: true, limb: true, swell: true, bounce: true, floor: .42, floorPhone: .3,
+    key: null, t0: -1e9, last: [], outs: [], want: {}, anch: {}, arr: [], data: null, pend: false, fc: null, fcSteps: null, vr: null, raf: 0, lastT: 0, mode: -1, settled: true, lightFlag: null };
+  var ANCH_R = 6 * DEG0();
+  function DEG0() { return Math.PI / 180; }
+  function now0() { return (W.performance && performance.now) ? performance.now() : Date.now(); }
+  function clamp01(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+  function ease5(k) { k = clamp01(k); return k * k * k * (k * (k * 6 - 15) + 10); }
+  function rgbParse(c) {
+    var m = /rgba?\(([^)]+)\)/.exec(c || ''); if (m) { var p = m[1].split(','); return [+p[0], +p[1], +p[2], p.length > 3 ? parseFloat(p[3]) : 1]; }
+    m = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(String(c || '').trim()); if (!m) return null;
+    var h = m[1].length === 3 ? m[1].replace(/./g, '$&$&') : m[1], n = parseInt(h, 16); return [n >> 16, (n >> 8) & 255, n & 255, 1];
+  }
+  function rgbaOf(p, a) { return 'rgba(' + Math.round(p[0]) + ',' + Math.round(p[1]) + ',' + Math.round(p[2]) + ',' + Math.max(0, Math.min(1, a)).toFixed(3) + ')'; }
+  function liftCol(col, t, aMul) {   /* t of the way to a warm white, alpha × aMul (at most 1) */
+    var p = rgbParse(col); if (!p) return col;
+    return rgbaOf([p[0] + (255 - p[0]) * t, p[1] + (247 - p[1]) * t, p[2] + (232 - p[2]) * t], p[3] * aMul);
+  }
+  function hubIdx(ll) {   /* which hero hub (within 4.5 degrees) a point is, or -1 */
+    var best = -1, bd = 4.5 * DEG, la = ll[0] * DEG, lo = ll[1] * DEG;
+    HUBS.forEach(function (h, i) { var a = h.ll[0] * DEG, b = h.ll[1] * DEG, c = Math.sin(la) * Math.sin(a) + Math.cos(la) * Math.cos(a) * Math.cos(lo - b), d = Math.acos(Math.max(-1, Math.min(1, c))); if (d < bd) { bd = d; best = i; } });
+    return best;
+  }
+  function akey(ll) { return Math.round(ll[0]) + ',' + Math.round(ll[1]); }
+
+  /* flows of a step with their dollar volumes (cached; an empty answer is not kept, the page's data may not be there yet) */
+  function flowList(key) {
+    var X = W.ISX; if (!X) return [];
+    if (FIN.fcSteps !== X.steps) { FIN.fcSteps = X.steps; FIN.fc = {}; FIN.vr = null; }
+    if (FIN.fc[key]) return FIN.fc[key];
+    var out = []; try { out = X.flows(key) || []; } catch (e) { out = []; }
+    if (out.length) FIN.fc[key] = out;
+    return out;
+  }
+  function volRange() {
+    var X = W.ISX; if (!X) return null;
+    if (FIN.vr) return FIN.vr;
+    var hi = 0; (X.steps || []).forEach(function (s) { flowList(s.key).forEach(function (f) { if (f.v > hi) hi = f.v; }); });
+    if (!(hi > 20)) return null;
+    return (FIN.vr = [20, hi]);
+  }
+  function volW(v) { var r = volRange(); if (!r || !(v > 0)) return null; return clamp01(Math.log(v / r[0]) / Math.log(r[1] / r[0])); }
+
+  /* ---- the arc shader: a fade uniform and the far-limb attenuation, added to whichever fragment shader the arc has (the library's or the comet's) ---- */
+  var FIN_DECL = 'uniform float uFade; uniform float uLimbK; uniform float uLimbFloor; uniform float uLimbDark; varying vec3 vFinP;\n' +
+    'float finDepth() {\n' +
+    '  float L = length(cameraPosition);\n' +
+    '  float cd = dot(normalize(vFinP), cameraPosition / L);\n' +
+    '  float t = (cd - 100.0 / L) / (1.0 - 100.0 / L);\n' +
+    '  return mix(1.0, mix(uLimbFloor, 1.0, smoothstep(-0.14, 0.40, t)), uLimbK);\n}\n';
+  var FIN_TAIL = '  float fd = finDepth(); gl_FragColor.a *= fd * uFade; gl_FragColor.rgb *= mix(1.0, mix(0.78, 1.0, fd), uLimbDark);\n';
+  function limbFloor() { return W.innerWidth < 761 ? FIN.floorPhone : FIN.floor; }
+  function finPatchMat(m) {
+    if (!m || !m.isShaderMaterial || !m.uniforms || !m.uniforms.dashSize) return false;
+    var vs = m.vertexShader, fs = m.fragmentShader, ok = vs.indexOf('vFinP') >= 0;
+    if (!ok && vs.indexOf('vColor = color;') >= 0) { vs = 'varying vec3 vFinP;\n' + vs.replace('vColor = color;', 'vColor = color; vFinP = (modelMatrix * vec4(position, 1.0)).xyz;'); m.vertexShader = vs; ok = true; }
+    if (!ok) return false;
+    if (fs.indexOf('uFade') < 0) { var i = fs.lastIndexOf('}'); if (i < 0) return false; m.fragmentShader = FIN_DECL + fs.slice(0, i) + FIN_TAIL + fs.slice(i); }
+    var u = m.uniforms;
+    if (!u.uFade) u.uFade = { value: 1 };
+    if (!u.uLimbK) u.uLimbK = { value: FIN.limb ? 1 : 0 };
+    if (!u.uLimbFloor) u.uLimbFloor = { value: limbFloor() };
+    if (!u.uLimbDark) u.uLimbDark = { value: lightPal() ? 0 : 1 };
+    m.__fin = 1; m.needsUpdate = true; return true;
+  }
+  function matOf(o) { return o && o.children && o.children[0] && o.children[0].material || null; }
+
+  /* ---- 2. volume: the weights, then a refined stroke and light ---- */
+  function volumeLayer(G) {
+    if (!FIN.volume || !G || !G.arcs || G.rev || !G.step) return;
+    var list = flowList(G.step.key); if (!list.length) return;
+    var map = {}; list.forEach(function (f) { map[f.from + '>' + f.to] = f; });
+    G.arcs.forEach(function (a) {
+      var f = map[a.from + '>' + a.to]; if (!f || a.__halo) return;
+      var w = f.v != null ? volW(f.v) : null; if (w == null) w = .3;
+      a.__w = w;
+      a.stroke = a.stroke * (.88 + .30 * w);
+      if (Array.isArray(a.color)) a.color = [liftCol(a.color[0], .06 * w, .88 + .22 * w), liftCol(a.color[1], .20 * w, .92 + .12 * w)];
+      else a.color = liftCol(a.color, .14 * w, .9 + .15 * w);
+    });
+  }
+
+  /* ---- 1. the cross-fade and the ghost of the other steps ---- */
+  function fadeVal(a, t) {   /* an arc's fade factor now */
+    if (a.__ghost) return FIN.ghost;
+    var e = ease5((t - FIN.t0) / FIN.ms);
+    if (a.__out) return (a.__o0 == null ? 1 : a.__o0) * (1 - e);
+    if (a.__in) return e;
+    return 1;
+  }
+  function ghostArcs(G, cur) {
+    var X = W.ISX, key = G.step && G.step.key;
+    if (!(FIN.ghost > 0) || !X || G.rev || X.view !== 'map' || lowTier() || !key || key === 'all' || key === 'mall') return [];
+    var seen = {}, out = [], LL = X.data && X.data.LL; if (!LL) return [];
+    cur.forEach(function (a) { seen[a.from + '>' + a.to] = 1; });
+    (X.steps || []).forEach(function (st) {
+      if (!st || st.key === key || st.key === 'all' || st.key === 'mall') return;
+      var c = rgbParse(st.c) || [228, 235, 241, 1], col = rgbaOf(c, .9);
+      flowList(st.key).forEach(function (f) {
+        var id = f.from + '>' + f.to; if (seen[id] || !LL[f.from] || !LL[f.to]) return; seen[id] = 1;
+        out.push({ s: LL[f.from], e: LL[f.to], color: [col, col], stroke: Math.max(.3, (.12 + .95 * (f.k || .3)) * .8), dl: 1, dg: 0, ig: 0, time: 0, label: '', from: f.from, to: f.to, track: 1, on: true, __ghost: 1, __gk: (f.v || 0) + 1e3 * (f.k || 0) });
+      });
+    });
+    out.sort(function (x, y) { return y.__gk - x.__gk; });
+    return out.slice(0, FIN.ghostMax);   /* the strongest 40: a ghost is a whisper, not a second picture to draw */
+  }
+  function finLayer(G) {
+    if (!G || !G.arcs) return;
+    var t = now0(), key = G.rev ? 'rev' : (G.step && G.step.key) || '', arcs = G.arcs;
+    if (FIN.key !== null && key !== FIN.key && FIN.crossfade && !reduced()) {
+      var outs = [];
+      FIN.last.concat(FIN.outs).forEach(function (a) { if (outs.indexOf(a) >= 0) return; var v = fadeVal(a, t); if (v > .03) { a.__o0 = v; outs.push(a); } });
+      outs.forEach(function (a) { a.__out = 1; a.__in = 0; });
+      FIN.outs = outs; FIN.t0 = t; FIN.settled = false;
+    }
+    FIN.key = key;
+    var fading = FIN.crossfade && !reduced() && (t - FIN.t0) < FIN.ms;
+    if (fading) { arcs.forEach(function (a) { a.__in = 1; a.__out = 0; }); FIN.outs.forEach(function (a) { if (arcs.indexOf(a) < 0) arcs.push(a); }); }
+    else { FIN.outs.forEach(function (a) { a.__out = 0; a.__in = 0; }); FIN.outs = []; arcs.forEach(function (a) { a.__in = 0; a.__out = 0; }); }
+    var live = arcs.filter(function (a) { return !a.__out; });
+    FIN.last = live.slice();
+    ghostArcs(G, live).forEach(function (g) { arcs.push(g); });
+    /* the anchors: where the major corridors lift off and land (the surface glow and the hubs' swell are drawn from this) */
+    var want = {}, inFlux = false;
+    live.forEach(function (a) {
+      if (a.__halo || a.__ghost || a.__w == null || a.__w < .5) return;
+      [a.s, a.e].forEach(function (ll) { var k = akey(ll), r = want[k]; if (!r || a.__w > r.w) want[k] = { ll: ll, w: a.__w, col: rgbParse(Array.isArray(a.color) ? a.color[0] : a.color) || [200, 215, 235, 1], hub: hubIdx(ll) }; });
+    });
+    FIN.want = want;
+  }
+
+  /* ---- 4 and 5: the surface glow and the hubs' reception swell ---- */
+  var FIN_AV = 'varying vec3 vO; void main(){ vO = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }';
+  var FIN_AF = 'uniform vec3 uCol; uniform float uI; uniform float uR; varying vec3 vO;\n' +
+    'void main(){ float a = acos(clamp(vO.y / length(vO), -1.0, 1.0)); float g = 1.0 - smoothstep(0.0, uR, a); g *= g; gl_FragColor = vec4(uCol, g * uI); }';
+  function finGeo(k) { return FIN.geo || (FIN.geo = new k.Geo(100.8, 40, 6, 0, Math.PI * 2, 0, ANCH_R)); }
+  function mkAnchor(G, k, ent) {
+    var u = { uCol: { value: [1, 1, 1] }, uI: { value: 0 }, uR: { value: .04 } };
+    var mat = new k.Shader({ uniforms: u, vertexShader: FIN_AV, fragmentShader: FIN_AF, transparent: true, depthWrite: false, blending: lightPal() ? 1 : 2 });
+    var mesh = new k.Mesh(finGeo(k), mat);
+    mesh.renderOrder = 3; mesh.frustumCulled = false; mesh.raycast = function () { }; mesh.name = 'isx-anchor-glow'; mesh.visible = false;
+    var V = mesh.position.constructor, p = G.getCoords(ent.ll[0], ent.ll[1], 0), n = Math.sqrt(p.x * p.x + p.y * p.y + p.z * p.z) || 1;
+    mesh.quaternion.setFromUnitVectors(new V(0, 1, 0), new V(p.x / n, p.y / n, p.z / n));
+    G.scene().add(mesh);
+    return { mesh: mesh, u: u, lv: 0, tgt: 1, w: ent.w, col: ent.col, hub: ent.hub, t0: -1e9, amp: 0, ll: ent.ll };
+  }
+  function envOf(a, t) { var s = (t - a.t0) / 1000; if (s < 0) return 0; return a.amp * (s < .14 ? ease5(s / .14) : Math.exp(-(s - .14) / .38)); }
+  function syncAnchors(G, t, dt) {
+    var k = borrow(G), on = k && !lowTier() && (FIN.bounce || FIN.swell), light = lightPal();
+    var want = on ? FIN.want : {}, key;
+    for (key in want) { var ent = want[key], a = FIN.anch[key]; if (!a) { a = FIN.anch[key] = mkAnchor(G, k, ent); } a.tgt = 1; a.w = ent.w; a.col = ent.col; a.hub = ent.hub; }
+    var f = 1 - Math.exp(-dt / .11), n = 0;
+    for (key in FIN.anch) {
+      var an = FIN.anch[key]; if (!want[key]) an.tgt = 0;
+      an.lv += (an.tgt - an.lv) * f;
+      var env = FIN.swell && !reduced() ? envOf(an, t) : 0, base = FIN.bounce ? (.075 + .09 * an.w) * (light ? .8 : 1) : 0, c = an.col;
+      if (an.lv < .01 && an.tgt === 0 && env < .005) { an.mesh.visible = false; an.lv = 0; continue; }
+      var amb = ambientOn() ? 1.3 : 1, r = (1.5 + 2.3 * an.w) * (an.hub >= 0 ? 1.25 : 1) * amb * DEG * (1 + .22 * env);
+      an.u.uCol.value = [(c[0] + (255 - c[0]) * .22) / 255, (c[1] + (247 - c[1]) * .22) / 255, (c[2] + (232 - c[2]) * .22) / 255];
+      an.u.uI.value = an.lv * (base + env * .5); an.u.uR.value = Math.min(ANCH_R, r);
+      an.mesh.material.blending = light ? 1 : 2;
+      an.mesh.visible = an.u.uI.value > .004; n++;
+    }
+    FIN.nAnch = n;
+  }
+  function rebuildArrivals(data) {   /* the comets of a major corridor that end at a hero hub */
+    var arr = [];
+    for (var i = 0; i < data.length; i++) {
+      var d = data[i]; if (d.track || d.__halo || d.__ghost || d.__out || d.__w == null || d.__w < .45 || !(d.time > 0)) continue;
+      if (hubIdx(d.e) < 0) continue;
+      arr.push({ d: d, key: akey(d.e), w: d.__w, ph: null });
+    }
+    FIN.arr = arr;
+  }
+  function arrivals(t) {
+    if (!FIN.swell || reduced() || lowTier()) return;
+    for (var i = 0; i < FIN.arr.length; i++) {
+      var r = FIN.arr[i], o = r.d.__threeObjArc, m = matOf(o), u = m && m.uniforms; if (!u || !u.dashTranslate) continue;
+      var P = u.dashSize.value + u.gapSize.value; if (!(P > 0)) continue;
+      var ph = ((((u.dashTranslate.value - u.dashOffset.value) % P) + P) % P) / P;
+      if (r.ph != null && r.ph - ph > .5) {   /* the phase wrapped: a head has just reached the end of its flow */
+        var a = FIN.anch[r.key]; if (a && a.tgt) { var amp = .16 + .24 * r.w, cur = envOf(a, t); a.amp = Math.max(cur, amp); a.t0 = t; }
+      }
+      r.ph = ph;
+    }
+  }
+
+  /* ---- the frame loop: patches new arcs the frame after they exist, sets the fades, and runs the glow ---- */
+  function finStep(G, t, dt) {
+    var data = G.arcsData && G.arcsData() || [], fresh = false;
+    if (data !== FIN.data || FIN.pend) {
+      var miss = 0;
+      for (var i = 0; i < data.length; i++) {
+        var d = data[i], o = d.__threeObjArc; if (!o) { miss++; continue; }
+        if (!o.__finOk) { o.__finOk = 1; fresh = true; }
+      }
+      if (fresh) { try { cometPatch(G); } catch (e) { /* ignore */ } }
+      for (var j = 0; j < data.length; j++) { var oj = data[j].__threeObjArc, mj = matOf(oj); if (mj && !mj.__fin) finPatchMat(mj); }
+      if (data !== FIN.data) rebuildArrivals(data);
+      FIN.data = data; FIN.pend = miss > 0; fresh = true;
+    }
+    var fading = (t - FIN.t0) < FIN.ms + 40;
+    if (fresh || fading || !FIN.settled || FIN.mode !== 0) {
+      for (var k = 0; k < data.length; k++) {
+        var dk = data[k], ok = dk.__threeObjArc; if (!ok) continue;
+        var mk = matOf(ok), u = mk && mk.uniforms; if (!u || !u.uFade) continue;
+        var v = fadeVal(dk, t); u.uFade.value = v; ok.visible = v > .004;
+      }
+      FIN.mode = 0;
+      if (!fading && !FIN.settled) {   /* the fade is over: the last step's flows leave the scene (a hidden flow could still answer the pointer) */
+        FIN.settled = true; FIN.outs = [];
+        var keep = data.filter(function (x) { return !x.__out; });
+        if (keep.length !== data.length) { try { G.arcsData(keep); } catch (e) { /* ignore */ } }
+      }
+    }
+    var lp = lightPal() ? 0 : 1;
+    if (lp !== FIN.lightFlag) { FIN.lightFlag = lp; for (var q = 0; q < data.length; q++) { var mq = matOf(data[q].__threeObjArc), uq = mq && mq.uniforms; if (uq && uq.uLimbDark) uq.uLimbDark.value = lp; } }
+    arrivals(t);
+    syncAnchors(G, t, dt);
+  }
+  function finFrame() {
+    FIN.raf = W.requestAnimationFrame(finFrame);
+    var G = globeOf(); if (!G || D.hidden) { FIN.lastT = 0; return; }
+    if (ambientOn() && !AMB.on && AMB.started) return;
+    var t = now0(), dt = FIN.lastT ? Math.min(.25, (t - FIN.lastT) / 1000) : .016; FIN.lastT = t;
+    try { finStep(G, t, dt); } catch (e) { /* the finishing touches never break the globe */ }
+  }
+  function finInstall(G) {   /* once per globe: a quick look at new arcs the moment the page hands them over */
+    if (G.__cineFin) return; G.__cineFin = 1;
+    var o = G.arcsData.bind(G);
+    G.arcsData = function (d) { var r = o.apply(null, arguments); if (arguments.length) { FIN.pend = true; FIN.data = null; [0, 6, 16].forEach(function (ms) { setTimeout(function () { var T = now0(); try { finStep(G, T, .016); } catch (e) { /* ignore */ } }, ms); }); } return r; };
+    if (!FIN.raf) FIN.raf = W.requestAnimationFrame(finFrame);
+  }
+  function finSwitches(o) {
+    o = o || {}; for (var k in o) if (k in FIN && typeof FIN[k] !== 'object') FIN[k] = typeof FIN[k] === 'boolean' ? !!o[k] : +o[k];
+    var G = globeOf(); if (G) {
+      var d = G.arcsData && G.arcsData() || [];
+      for (var i = 0; i < d.length; i++) { var u = matOf(d[i].__threeObjArc); u = u && u.uniforms; if (u && u.uLimbK) { u.uLimbK.value = FIN.limb ? 1 : 0; u.uLimbFloor.value = limbFloor(); } }
+      FIN.mode = -1; try { W.ISX.renderGlobe(false); } catch (e) { /* ignore */ }
+    }
+    return FIN;
+  }
+
   /* ---------- wiring ---------- */
   var API = W.ISX_CINEMA = {
     setCamera: setCamera, getCamera: getCamera, setCinematic: setCinematic, isCinematic: isCinematic,
@@ -498,7 +750,7 @@
       return RIM;
     }
   };
-  API.setAmbient = setAmbient; API.isAmbient = isAmbient;
+  API.setAmbient = setAmbient; API.isAmbient = isAmbient; API.finish = finSwitches; API._fin = function () { return FIN; };
   API.fx = function (o) { o = o || {}; for (var k in o) if (k in FX) FX[k] = !!o[k]; var G = globeOf(); if (G) { syncTwi(G); try { W.ISX.renderGlobe(false); } catch (e) { /* ignore */ } ensureStars(); } return FX; };
   API.twilight = function (o) { o = o || {}; for (var k in o) if (k in TWI) TWI[k] = o[k]; var G = globeOf(); if (G) { syncTwi(G); try { W.ISX.renderGlobe(false); } catch (e) { /* ignore */ } } return TWI; };
   function attach(X) {
@@ -510,7 +762,7 @@
     installRim(G);
     texFix(G);
     if (W.__ISX_CINE && !ambientOn()) refit(G);
-    wrapRings(G);
+    wrapRings(G); finInstall(G);
     if (!AMB.seen) AMB.seen = Date.now();
     lastGlobe = G;
     if (readyWaiters.length) { var w = readyWaiters; readyWaiters = []; w.forEach(function (r) { r(getCamera()); }); }

@@ -9641,7 +9641,7 @@ window.ISX = {
   simLever(i) { if (!LEVERS[i] || !$('cock')) return; SIM.ftab = 'levers'; if (SIM.mode !== 'full') simSetMode('full'); simBar(); simTrays(); const lv = $('cock').querySelector(`.lv[data-l="${i}"]`); if (lv && !flev.has(i)) lv.click(); },
   get stackOpen() { return STACK_OPEN; },
   setFin(k) { if (k === finMode || !FINM.some(m => m[0] === k) || !fmOK(k)) return; finMode = k; if (view !== 'fin') { setView('fin'); return; } routeSync(); buildTabs(); renderFin(); narrate(); renderFinCard(); },
-  flows: k => flowsFor(k).map(f => ({ from: f.from, to: f.to, k: f.k })), stepPov, get lhold() { return LHOLD.map(H => ({ n: H[0], t: H[1], l: H[2].slice() })); }, get levers() { return [...flev]; },
+  flows: k => flowsFor(k).map(f => ({ from: f.from, to: f.to, k: f.k, v: f.v })), stepPov, get lhold() { return LHOLD.map(H => ({ n: H[0], t: H[1], l: H[2].slice() })); }, get levers() { return [...flev]; },
   get globe() { return globe; }, get globeLog() { return GLOG.slice(); }, get globeKicks() { return gKicks; }, globeMay, flowPhase, get reduce() { return reduce; }, get intro() { return !!introEl; }, get zoom() { return zLevel; }, get booted() { return isxBooted; },
   data: { CTY, FIRMS, LL, FLAG, C, HOLD5 },
   setView, setStep, stepBy, select, stopPlay, renderGlobe, repaint, renarrate: () => { narr6(); legend6(); }, recard: renderCountryCard, routeSync, introOpen, tipsOpen: () => { stSet(TKEY.globe, null, true); gtOpen(true); },
