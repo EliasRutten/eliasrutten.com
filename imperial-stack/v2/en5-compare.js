@@ -78,7 +78,7 @@
   C.open = open; C.show = show; C.close = close; C.place = place;
   window.addEventListener('keydown', function (e) {
     if (!C.on || e.metaKey || e.ctrlKey || e.altKey || document.getElementById('en4-land') && !document.getElementById('en4-land').hidden) return; var t = e.target, i = K.indexOf(C.key); if (t && t.matches && t.matches('input, select, textarea')) return;
-    if (!el.contains(t) && [].some.call(document.querySelectorAll('[aria-modal="true"]'), function (d) { return d.getClientRects().length > 0; })) return;   /* a dialog that is really open has the keys */
+    if (!el.contains(t) && [].some.call(document.querySelectorAll('[aria-modal="true"]'), function (d) { return d.getClientRects().length > 0 && getComputedStyle(d).visibility !== 'hidden' && getComputedStyle(d).opacity !== '0' && !d.closest('[inert], [aria-hidden="true"]'); })) return;   /* a dialog that is really open has the keys */
     if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); }
     else if (/^[1-4]$/.test(e.key)) { e.preventDefault(); e.stopPropagation(); show(K[+e.key - 1]); }
     else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); e.stopPropagation(); show(K[(i + (e.key === 'ArrowRight' ? 1 : 3)) % 4]); }
