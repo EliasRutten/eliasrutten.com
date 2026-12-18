@@ -634,7 +634,7 @@
     /* while the film plays the tools wait; they come back the moment the visitor takes over (or reaches for them with the keyboard) */
     function calmSync() { wrap.classList.toggle('calm', (st.intro || (!!run && run.film)) && !st.reach); contSync(); }
     function takeOver() { if (run && run.film) pause(); st.reach = true; calmSync(); }
-    stage.addEventListener('focusin', ev => { if (ev.target.matches && ev.target.matches(':focus-visible') && !ev.target.closest('.orr-svg')) { st.reach = true; calmSync(); } });
+    stage.addEventListener('focusin', ev => { if (ev.target.matches && ev.target.matches(':focus-visible') && !ev.target.closest('.orr-svg, .en5-cb')) { st.reach = true; calmSync(); } });
 
     /* ---------- chapters: by the film, by the strip, by the keys, or by the year under the slider ---------- */
     function chSync() {
