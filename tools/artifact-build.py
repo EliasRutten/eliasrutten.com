@@ -23,8 +23,9 @@ tag = re.search(r'<script async src="/imperial-stack/vendor/globe\.gl-2\.41\.4\.
 assert tag, 'globe script tag not found'
 s = s.replace(tag.group(0), '<script>' + lib + '\n</script>\n<script>window.__isxGlib="ok";window.ISX_ART=true;window.dispatchEvent(new Event("isx-glib"));</script>')
 # 2. the texture as a data URI
-rep('const TEX = "/imperial-stack/vendor/earth-night.jpg";',
-    'const TEX = "data:image/jpeg;base64,' + base64.b64encode(tex).decode() + '";')
+# (EN-5d: since CINE-1 the page chooses between this picture and a 4K one; a single file carries the light one, whatever the machine)
+TEXL = re.findall(r'const TEX = [^;\n]*earth-night[^;\n]*;', s); assert len(TEXL) == 1, 'globe texture line not found'
+rep(TEXL[0], 'const TEX = "data:image/jpeg;base64,' + base64.b64encode(tex).decode() + '";')
 # 3. the preload hint points at a file the artifact does not have
 s = re.sub(r'<link rel="preload" href="/imperial-stack/vendor/[^"]*" as="script">\n', '', s)
 # 4. the no-WebGL fallback picture as a data URI
