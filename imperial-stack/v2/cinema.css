@@ -1,0 +1,52 @@
+/* CINE-1 (18 Dec 2026) · the clean, cinematic view of the globe. (Selectors are long on purpose: look/original.css fixes the frame's size and the key's display with !important.)
+   On with ?cinematic=1 or window.ISX.setCinematic(true) (v2/cinema.js); the class `isx-cine` sits on <html>.
+   The globe fills the window and nothing else is drawn: no figures, card, tour, legend ("How we count", Relief), zoom, hint, tabs,
+   step bar, scroll cues, footer or map labels. Labels: data-cine-labels="none" (default) | "hubs" (the US hubs only) | "all".
+   Nothing here applies without the class, so the page is unchanged for every other visitor. */
+
+html.isx-cine,
+html.isx-cine body {
+  overflow: hidden !important;
+  height: 100% !important;
+  margin: 0 !important;
+  background: #04070b !important;
+  overscroll-behavior: none;
+}
+
+/* everything outside the dashboard (the written "about" block, scroll cues, banners) */
+html.isx-cine body > :not(#isx-root):not(script):not(style):not(link) { display: none !important; }
+html.isx-cine body #isx-root { position: fixed !important; inset: 0 !important; margin: 0 !important; padding: 0 !important; max-width: none !important; background: #04070b !important; overflow: hidden !important; }
+html.isx-cine body #isx-root::before, html.isx-cine body #isx-root::after { display: none !important; }
+html.isx-cine body #isx-root > :not(.wrap):not(.ownruler):not(.rd3-vh) { display: none !important; }
+
+/* inside the page: only the frame, only the map scene, only the globe */
+html.isx-cine body #isx-root .wrap { position: static !important; width: auto !important; max-width: none !important; margin: 0 !important; padding: 0 !important; }
+html.isx-cine body #isx-root .wrap > :not(#isx-frame) { display: none !important; }
+html.isx-cine body #isx-root #isx-frame {
+  position: fixed !important; inset: 0 !important; width: auto !important; height: auto !important; min-height: 0 !important; max-width: none !important;
+  margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; outline: 0 !important;
+  background: #04070b !important; overflow: hidden !important; z-index: 1 !important;
+}
+html.isx-cine body #isx-root #isx-frame::before, html.isx-cine body #isx-root #isx-frame::after { display: none !important; }
+html.isx-cine body #isx-root #isx-frame > :not(#isx-scene-map) { display: none !important; }
+html.isx-cine body #isx-root #isx-frame #isx-scene-map { position: absolute !important; inset: 0 !important; width: auto !important; height: auto !important; margin: 0 !important; padding: 0 !important; }
+html.isx-cine body #isx-root #isx-frame #isx-scene-map > :not(.globebox) { display: none !important; }   /* zoom, hint, "Drag to turn", map modes, kicker */
+html.isx-cine body #isx-root #isx-frame #isx-scene-map .globebox { position: absolute !important; inset: 0 !important; width: auto !important; height: auto !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: transparent !important; aspect-ratio: auto !important; }
+html.isx-cine body #isx-root .globebox::before, html.isx-cine body #isx-root .globebox::after { display: none !important; }
+html.isx-cine body #isx-root .globebox > :not(#isx-globe) { display: none !important; }   /* the "loading" skeleton, the map-mode hint */
+html.isx-cine body #isx-root #isx-globe { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; }
+html.isx-cine body #isx-root #isx-globe canvas { display: block; }
+
+/* map text on the globe: none by default, the hubs on request, all with labels=all */
+html.isx-cine .glab { display: none !important; }
+html.isx-cine[data-cine-labels="hubs"] .glab.hub { display: block !important; opacity: .78; }
+html.isx-cine[data-cine-labels="all"] .glab { display: block !important; }
+html.isx-cine .glab.o-hide { display: none !important; }
+
+/* hover tooltips and the pointer: the globe stays draggable, but nothing pops up over it */
+html.isx-cine .float-tooltip-kap, html.isx-cine .scene-tooltip { display: none !important; }
+html.isx-cine body #isx-root #isx-globe, html.isx-cine body #isx-root #isx-globe canvas { cursor: grab !important; }
+html.isx-cine body #isx-root #isx-globe:active, html.isx-cine body #isx-root #isx-globe canvas:active { cursor: grabbing !important; }
+
+/* the page's door fade must never leave the clean view dark */
+html.isx-cine.isx-door body, html.isx-cine.isx-ordv body { opacity: 1 !important; visibility: visible !important; }

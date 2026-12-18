@@ -23,6 +23,7 @@
   }
   var forced = null;
   try { forced = (location.search.match(/[?&]tier=(high|mid|low)\b/) || [])[1] || null; } catch (e) { /* ignore */ }
+  if (!forced && window.__ISX_CINE) forced = 'high';   /* CINE-1: the clean view is drawn at full quality and the watchdog leaves it alone */
   var tier = forced || guess(), subs = [], loops = [], seen = new Map(), io = null;
   var rm = mq('(prefers-reduced-motion: reduce)');
 
@@ -66,9 +67,11 @@
      skip(camera) 30 pictures a second while the camera stands still, every picture the screen can show while it moves or is held;
      still(pos)   what lies under the pointer is looked up when the pointer or the camera has moved, not on every picture. ---- */
   var DOTS = { high: 3.2e6, mid: 2.2e6, low: 1.4e6 }, cut = 1, act = 0, drawn = 0, cam = '', ray = '', rayT = 0;
-  function px(w, h) { return Math.max(.8, Math.min(1, cut * Math.sqrt(DOTS[tier] / Math.max(1, w * h * Math.pow(window.devicePixelRatio || 1, 2)))) * (window.devicePixelRatio || 1)); }
+  function px(w, h) { if (window.__ISX_CINE) return Math.min(2, window.devicePixelRatio || 1);   /* CINE-1: cinematic view honours the screen's own ratio, at most 2 */
+    return Math.max(.8, Math.min(1, cut * Math.sqrt(DOTS[tier] / Math.max(1, w * h * Math.pow(window.devicePixelRatio || 1, 2)))) * (window.devicePixelRatio || 1)); }
   function wake() { act = performance.now(); }
   function skip(c) {
+    if (window.__ISX_CINE) { drawn = performance.now(); return false; }   /* CINE-1: every picture, also while the camera stands still */
     var now = performance.now(), p = c.position, k = p.x.toFixed(3) + ',' + p.y.toFixed(3) + ',' + p.z.toFixed(3);
     if (k !== cam) { cam = k; act = now; }
     if (now - act > 400 && now - drawn < 30) return true;
