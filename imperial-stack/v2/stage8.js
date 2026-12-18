@@ -389,7 +389,7 @@
     function drawFx(g) {
       const yr = g.yr0, lay = st.step ? null : st.layer, sfx = new Map(), US = isoB('USA'), CN = isoB('CHN');
       fxP.forEach(o => { o.used = false; }); fxT.forEach(t => { t.__u = false; });
-      wrap.dataset.layer = lay || ''; let note = '', cap = '', P = null;
+      if (wrap.dataset.layer !== (lay || '')) wrap.dataset.layer = lay || '';   /* PERF-2: written on every picture, it had every rule under the stage (1,900 elements) looked at again */ let note = '', cap = '', P = null;
       const fxOn = k => st.pin || st.fl.has(k);   /* OR9: a layer's lines are drawn when the beat names them, or when the visitor has picked the layer */
       if (lay === 'earn') {
         const top = earnTop(), on = fxOn('fx');
@@ -629,7 +629,7 @@
       if (B) { (B.on || []).forEach(f => { if (/^hl\d$/.test(f)) hk = +f[2]; }); (B.at || []).forEach(a => { if (t >= a[0]) a.slice(1).forEach(f => { if (/^hl\d$/.test(f)) hk = +f[2]; }); }); }
       if (hk !== st.hk) { st.hk = hk; C.hl(hk, hk >= 0); }
       if (chg) { st.nk = ''; narr(Math.round(st.yf)); } sayLine();
-      if (was !== now) { capKey = ''; st.ob = null; if (!quiet) C.render(st.yf); }
+      if (was !== now) { capKey = ''; st.obT = 0; if (!quiet) C.render(st.yf); }
     }
     /* while the film plays the tools wait; they come back the moment the visitor takes over (or reaches for them with the keyboard) */
     function calmSync() { wrap.classList.toggle('calm', (st.intro || (!!run && run.film)) && !st.reach); contSync(); }
@@ -780,7 +780,7 @@
     function skipIntro() { if (EN && EN.on()) EN.end('skip'); }
     function opening(asked) { return !full && EN ? EN.opening(asked) : false; }
     /* what the entrance asks of the stage: set the flags in force (and the ring lit, the layer), and hand the stage back */
-    function enSet(F, hk, lay) { st.bt = { ch: -1, b: 0, t: 0 }; st.fl = F; FLAGS.forEach(f => wrap.classList.toggle('b-' + f, F.has(f))); if (hk !== st.hk) { st.hk = hk; C.hl(hk, hk >= 0); } st.layer = lay; st.pin = false; st.say = null; capKey = ''; btKey = ''; st.ob = null; st.nk = ''; }
+    function enSet(F, hk, lay) { st.bt = { ch: -1, b: 0, t: 0 }; st.fl = F; FLAGS.forEach(f => wrap.classList.toggle('b-' + f, F.has(f))); if (hk !== st.hk) { st.hk = hk; C.hl(hk, hk >= 0); } st.layer = lay; st.pin = false; st.say = null; capKey = ''; btKey = ''; st.obT = 0; st.nk = ''; }
     function enDone(how) { st.intro = false; wrap.classList.remove('intro'); st.reach = true; st.bt = null; st.resumeFirst = true; C.hl(-1, false); st.hk = -1; st.cam = 'all';
       if (how !== 'done' && Math.abs(st.yf - 1995) > .01) C.stepTo(1995);   /* Skip lands where a returning reader lands: chapter 1, told to its end */
       camTo('all', reduce() ? 0 : 700); calmSync(); chSync(); C.settle(); requestAnimationFrame(() => { if (wrap.isConnected && !run) C.render(st.yf); }); }
@@ -832,6 +832,7 @@
     }
 
     /* OR-B1: the light under the picture (v2/orrlight.js), one swappable layer; started on the first drawing and stopped when the stage goes */
+    function pre() { if (EN && EN.pre) EN.pre(); }   /* PERF-2: the telling's own measures, before the picture is drawn (orrery.js render) */
     function draw(g) { chSync(); maskSync(); drawRim(g); drawFx(g); if (EN) EN.draw(g); if (cue) cueAt(); if (askTag) tagAt();
       if (!LT && X.orrLight && !draw.tried) { draw.tried = true; LT = X.orrLight(C); } }
     /* OR-B1: on a laptop the card of the body picked floats at the right; where it would cover that very body (China in the prologue's close-up,
@@ -844,7 +845,7 @@
     function onStep() { chSync(); navSync(); capKey = ''; C.render(st.yf); }   /* the picture is drawn again so that its layer, its starred line and its names are the step's (or the chapter's) own */
     wrap.dataset.layer = st.layer;
     EN = X.orrEntrance ? X.orrEntrance({ C, st, L, Vw, Sx, Sy, el, h, wrap, stage, svg, hud, compact, ph, gV, gT, isoB, clamp, lerp, reduce, full, set: enSet, camTo, filmStop: () => { pause(); st.resumeFirst = false; }, calm: calmSync, endIntro: enDone, chapter: () => CH[st.ch < 0 ? idx() : st.ch].id }) : null;
-    return { en: EN, box, draw, narr, obstacles, inc, half, playToggle, filmStop, go, chTitle: () => chTitle(st.ch < 0 ? idx() : st.ch), idx, onSel, onStep, fillKey, camTo, dock, chs, nar, hud, wide, land, CH, setLayer, card,
+    return { en: EN, box, pre, draw, narr, obstacles, inc, half, playToggle, filmStop, go, chTitle: () => chTitle(st.ch < 0 ? idx() : st.ch), idx, onSel, onStep, fillKey, camTo, dock, chs, nar, hud, wide, land, CH, setLayer, card,
       IN, streamOn, nameMode, arcOk, opening, beats: () => ({ IN, CH: CH.map(c => ({ id: c.id, b: c.b })), asks: [IN].concat(CH).flatMap(c => c.b.filter(x => x.ask).map(x => ({ id: x.ask.id, kind: x.ask.kind, s: x.ask.s(), r: x.ask.r ? x.ask.r() : '', rh: x.ask.rh || 0 }))) }),
       where: () => ({ bt: st.bt, run: run ? { film: run.film, i: run.i, b: run.b, ph: run.ph, first: run.first } : null, intro: st.intro, fl: [...st.fl], ask: st.ask ? st.ask.id : null, say: st.say || '' }), skip: skipIntro, handY, yearDone, answer,
       light: () => LT, userView: () => { st.cam = 'user'; cancelAnimationFrame(camRaf); }, resetCam: () => { st.cam = CH[st.ch < 0 ? 0 : st.ch].cam; } };

@@ -2992,11 +2992,11 @@ function initGlobe() {
     if (typeof globe.onGlobeReady === 'function') globe.onGlobeReady(globeReady);
     if (COARSE) { try { globe.renderer().domElement.style.touchAction = 'pan-y'; ctr.rotateSpeed = 1.15; } catch (e) { /* ignore */ } }
     try { globe.renderer().setPixelRatio(globeDpr()); } catch (e) { /* ignore */ }
-    const fit = () => { const r = host.getBoundingClientRect(); if (!globe || r.width < 2 || r.height < 2) return; globe.width(r.width).height(r.height); };
+    const fit = () => { const r = host.getBoundingClientRect(); if (!globe || r.width < 2 || r.height < 2) return; globe.width(r.width).height(r.height); try { const q = globeDpr(); if (Math.abs(globe.renderer().getPixelRatio() - q) > .02) globe.renderer().setPixelRatio(q); } catch (e) { /* ignore */ } };
     fit(); new ResizeObserver(fit).observe(host);
   } catch (e) { host.innerHTML = '<div class="nogl">The 3D globe could not start in this browser (WebGL is needed).</div>'; globe = null; }
 }
-const globeDpr = () => Math.min(window.devicePixelRatio || 1, innerWidth < 761 ? Math.min(1.5, ISXP.k.dpr) : ISXP.k.dpr);
+const globeDpr = () => { const h = $('globe'), w = (h && h.clientWidth) || innerWidth, t = (h && h.clientHeight) || innerHeight; return Math.min(ISXP.px(w, t), innerWidth < 761 ? Math.min(1.5, ISXP.k.dpr) : ISXP.k.dpr); };   /* PERF-2: at most a set number of dots for the whole globe (v2/perf.js) */
 const REVPOV = { lat: 22, lng: -35, altitude: 2.15 };
 function stepPov() { const s = STEPS[step], r = $('globe').getBoundingClientRect(), asp = r.width / Math.max(1, r.height), k = asp < .95 ? .95 / asp : 1; return { lat: s.pov.lat, lng: s.pov.lng, altitude: (1 + s.pov.altitude) * k * (view === 'map' && window.innerWidth > 760 ? 1.05 : 1) - 1 }; }
 function renderGlobe(move) {
@@ -6433,7 +6433,7 @@ function finParticles(act) {
 }
 function finSample(p) { const N = 40, L = p.getTotalLength(), pts = new Float32Array((N + 1) * 2); for (let j = 0; j <= N; j++) { const q = p.getPointAtLength(L * j / N); pts[j * 2] = q.x; pts[j * 2 + 1] = q.y; } return pts; }
 function finPlace(q, u) { const x = u * 40, j = Math.min(39, x | 0), t = x - j, P = q.pts; q.c.setAttribute('cx', (P[j * 2] + (P[j * 2 + 2] - P[j * 2]) * t).toFixed(1)); q.c.setAttribute('cy', (P[j * 2 + 1] + (P[j * 2 + 3] - P[j * 2 + 1]) * t).toFixed(1)); }
-function finStart() { if (fOn || reduce || !fparts.length) return; fOn = true; (function f(now) { if (!fOn) return; for (const q of fparts) finPlace(q, (q.o + now * q.sp) % 1); fRAF = requestAnimationFrame(f); })(performance.now()); }
+function finStart() { if (fOn || reduce || !fparts.length) return; fOn = true; let was = 0; (function f(now) { if (!fOn) return; if (now - was > 45) { was = now; for (const q of fparts) finPlace(q, (q.o + now * q.sp) % 1); }   /* PERF-2: 20 a second; each one repaints the drawing */ fRAF = requestAnimationFrame(f); })(performance.now()); }
 function finStop() { fOn = false; cancelAnimationFrame(fRAF); }
 function finLoop() { finStop(); fparts.forEach(q => finPlace(q, reduce ? .5 : q.o % 1)); if (!reduce) ISXP.sync(); }
 
@@ -9665,7 +9665,8 @@ ISXP.loop({ name: 'sim', el: $('scene-fin'), want: () => view === 'fin', start: 
 ISXP.loop({ name: 'ring', el: $('scene-map'), want: () => ringOn && view === 'map' && ISXP.tier !== 'low' && !!$('ring') && $('ring').classList.contains('lit') && !ROOT.classList.contains('ring-ls'),
   start: () => { const h = $('ring'); if (h) h.classList.add('fl'); }, stop: () => { const h = $('ring'); if (h) h.classList.remove('fl'); } });
 /* the tier changed (slow frames), or the reader switched reduced motion on or off: redraw what moves with the new budget */
-ISXP.on(() => {
+ISXP.on((t, why) => {
+  if (why === 'sharpness') { try { if (globe) globe.renderer().setPixelRatio(globeDpr()); } catch (e) { /* ignore */ } return; }
   reduce = RMQ.matches;
   try { if (globe) { globe.renderer().setPixelRatio(globeDpr()); if (reduce) globe.controls().autoRotate = false; } } catch (e) { /* ignore */ }
   if (globeView()) renderGlobe(false);

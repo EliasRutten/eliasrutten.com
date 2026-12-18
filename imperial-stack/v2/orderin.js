@@ -271,8 +271,9 @@
     var pre = function (cls, p) { return cls.split(' ').map(function (c) { return p + c; }).join(' '); };
     var mk = function (id, tag, cls, a) { var n = el(tag, Object.assign({ class: pre(cls, NS) }, a || {})); gE.appendChild(n); P[id] = n; return n; };
     var tx = function (id, cls, t, anchor) { var n = el('text', { class: 'orr-ent ' + pre(cls, 'ent-'), 'text-anchor': anchor || 'middle' }, t); gT.appendChild(n); TX[id] = n; return n; };
-    var at = function (id, x, y) { var n = TX[id]; n.setAttribute('x', Sx(x).toFixed(1)); n.setAttribute('y', Sy(y).toFixed(1)); };
-    var atS = function (id, sx, sy) { var n = TX[id]; n.setAttribute('x', sx.toFixed(1)); n.setAttribute('y', sy.toFixed(1)); };
+    var put2 = function (n, x, y) { if (n.getAttribute('x') !== x) n.setAttribute('x', x); if (n.getAttribute('y') !== y) n.setAttribute('y', y); };   /* PERF-2: only what has moved is written */
+    var at = function (id, x, y) { put2(TX[id], Sx(x).toFixed(1), Sy(y).toFixed(1)); };
+    var atS = function (id, sx, sy) { put2(TX[id], sx.toFixed(1), sy.toFixed(1)); };
     /* EN-4 phase 5 · the events' tags: [picture, name and date, source, scene ('gb' the British order, 'cw' the camps, '' the stage)]. Drafts; sources in D.src (v2/en4-lines.js) */
     var EV = {
       lend: ['loco', 'BRITISH CAPITAL ABROAD BY 1914: ABOUT £3.8BN', 'some £1.5bn of it in railways · Feis, 1930, as given by Fieldhouse', 'gb'],
@@ -322,7 +323,7 @@
       g._fk = key; g._fr = best ? best[1] : [sx, sy, m]; g._rc = best ? best[2] : null; return g._fr; }
     /* 1932: Ottawa's and off gold's tags stand at whichever of the fort's bastions leaves them clear of the walls' names and of each other */
     function pick5(k, tips) { var g = E5[k]; if (!g || g.style.opacity === '0') return null; var pr = k === 'gold' ? E5.ott : null, ot = pr && pr.style.opacity !== '0' ? pr._rc : null;
-      var key = tips.map(function (t) { return Math.round(Sx(t[0])) + ',' + Math.round(Sy(t[1])); }).join(';') + (ot ? '|' + ot.map(Math.round).join(':') : ''); if (g._pk === key && !anRun()) return g._pv;
+      var key = tips.map(function (t) { return Math.round(Sx(t[0])) + ',' + Math.round(Sy(t[1])); }).join(';') + (ot ? '|' + ot.map(Math.round).join(':') : ''); var nw5 = performance.now(), run5 = anRun(); if (g._pv && run5 && nw5 - (g._pt || 0) < 250) return g._pv; if (g._pk === key && !run5 && !g._pr) return g._pv; g._pt = nw5; g._pr = run5;   /* PERF-2: while the fort is drawn, every name and body was measured again on every picture; four times a second, and once more at the end, is enough */
       var O = obst5(g); if (ot) O.push(ot.slice(0, 4).concat([8])); if (F5.rq) F5.rq.forEach(function (q) { var x = Sx(q[0]), y = Sy(q[1]); O.push([x - 6, y - 6, x + 6, y + 6, .25]); });   /* the walls themselves (a tag may cross a wall before it crosses a name) */
       var sr5 = stage.getBoundingClientRect(); ['gbPrefT', 'gbSterT', 'gbFinT', 'gbName'].forEach(function (id) { var t = TX[id]; if (!t || t.style.opacity === '0') return; var q = t.getBoundingClientRect(); if (q.width) O.push([q.left - sr5.left - 4, q.top - sr5.top - 4, q.right - sr5.left + 4, q.bottom - sr5.top + 4, 4]); });   /* the fence's own names, even while they fade in */
       document.querySelectorAll('.en4-plate.on .it').forEach(function (it) { var q = it.getBoundingClientRect(); if (q.width) O.push([q.left - sr5.left - 8, q.top - sr5.top - 8, q.right - sr5.left + 8, q.bottom - sr5.top + 8, 6]); });   /* and the archive's pieces */ gate5(); var GR = W44.gate, wide = g._w || 330, best = null;
@@ -689,7 +690,7 @@
       if (!S0.on) { if (made && H.ck) H.ck.style.display = 'none'; if (W44 && W44.s) { W44.s = ''; W44.sv.innerHTML = ''; } if (made && gE.style.display !== 'none') { gE.style.display = 'none'; gH.style.display = 'none'; Object.keys(TX).forEach(function (k) { TX[k].style.opacity = '0'; }); } return; }
       draw.g = g; if (!made) make(); gE.style.display = ''; gH.style.display = ''; if (H.ck) { H.ck.style.display = ''; H.ck.style.left = (HP[0] + 2) + 'px'; H.ck.style.top = (HP[1] - 36) + 'px'; }
       vis(wrap.dataset.scene || '');
-      var sc = wrap.dataset.scene || '', cx = L.cx, cy = L.cy, PB = C.pbox(), set = function (id, a) { var n = P[id]; Object.keys(a).forEach(function (k) { n.setAttribute(k, typeof a[k] === 'number' ? a[k].toFixed(1) : a[k]); }); };
+      var sc = wrap.dataset.scene || '', cx = L.cx, cy = L.cy, PB = C.pbox(), set = function (id, a) { var n = P[id]; Object.keys(a).forEach(function (k) { var v = typeof a[k] === 'number' ? a[k].toFixed(1) : String(a[k]); if (n.getAttribute(k) !== v) n.setAttribute(k, v); }); };
       var ph = !!L.ph, rxA = L.rx[4] * .9, ryA = L.ry[4] * .9, rxB = Math.min(L.rx[4] * 1.42, C.pbox().wp / 2 - 46), ryB = L.ry[4] * 1.42;   /* the drawn order has the stage to itself: as wide as the rim will be */
       if (sc === 'gb') {
         if (ph) { var ht = parseFloat(stage.style.getPropertyValue('--hudtop') || wrap.style.getPropertyValue('--hudtop')) || 62, ka = Sy(1) - Sy(0), yLim = ka ? (ht + 26 - Sy(0)) / ka : 0; ryB = Math.max(ryA * 1.12, Math.min(ryB, cy - yLim - 25 / Vw.k)); }   /* a small phone: the outer ring's top name stays under the page's caption */
@@ -740,7 +741,7 @@
         if (x0 < PB.ox + 6 || x0 + w > PB.ox + PB.wp - 6 || y - 11 < PB.oy || y + 4 > PB.oy + PB.hl) vz = 'hidden'; } if (t.style.visibility !== vz) t.style.visibility = vz; });
       draw44(g);
       /* the panels: under the year, in the left column */
-      gH.setAttribute('transform', 'translate(' + HP[0] + ' ' + HP[1] + ')'); var nt = T.compact ? 20 : note() && !has('pil') && !has('count') ? 46 : 0; H.pil.setAttribute('transform', 'translate(0 ' + (T.compact ? 6 : 0) + ')'); H.cnt.setAttribute('transform', 'translate(0 ' + (T.compact ? 6 : 0) + ')'); H.stl.setAttribute('transform', 'translate(0 ' + nt + ')'); H.gh.setAttribute('transform', 'translate(0 ' + nt + ')'); H.iph.setAttribute('transform', 'translate(0 ' + nt + ')');
+      var tH = 'translate(' + HP[0] + ' ' + HP[1] + ')'; if (gH.getAttribute('transform') !== tH) gH.setAttribute('transform', tH); var nt = T.compact ? 20 : note() && !has('pil') && !has('count') ? 46 : 0; H.pil.setAttribute('transform', 'translate(0 ' + (T.compact ? 6 : 0) + ')'); H.cnt.setAttribute('transform', 'translate(0 ' + (T.compact ? 6 : 0) + ')'); H.stl.setAttribute('transform', 'translate(0 ' + nt + ')'); H.gh.setAttribute('transform', 'translate(0 ' + nt + ')'); H.iph.setAttribute('transform', 'translate(0 ' + nt + ')');
       if (has('arr')) { var aS = T.compact ? 1 : 1.45, PBa = C.pbox(), aw = (PW + 64) * aS, ah = 160 * aS, free = !has('gbSun');   /* on the empty plate of the first pages it is the picture: large, in the middle */
         H.arr.setAttribute('transform', free ? 'translate(' + (PBa.ox + PBa.wp / 2 - aw / 2 - HP[0]).toFixed(1) + ' ' + (Sy(L.cy) - ah / 2 - HP[1]).toFixed(1) + ') scale(' + aS + ')' : 'translate(0 ' + nt + ')'); }
       if (has('pil')) { var hB = has('pilB');
@@ -758,7 +759,7 @@
     function srcNode(h) { var d = h('div', 'orr-ensrc'); d.append(h('p', 'k', 'Sources of the introduction')); D.src.forEach(function (t) { d.append(h('p', 'd', t)); }); return d; }
     /* EN-1b's re-arm of a stage drawn again (resume; the chip and Play's light) is opening()'s now: v2/orrery.js asks it on every drawing (EN-5a) */
     X.orrEnLive.sig = function () { var s = stateOf(S0.k, S0.fired); return S0.on ? s.scene + '|' + s.y + '|' + s.lay + '|' + s.cam + '|' + s.F.slice().sort().join(',') + '|' + (B[S0.k].est || B[S0.k].reel || '') : ''; }; X.orrEnLive.on = function () { return S0.on; };
-    return { opening: opening, draw: draw, note: note, srcNode: srcNode, start: start, end: end, camPts: camPts, on: function () { return S0.on; }, get k() { return S0.k; }, beats: B,
+    return { opening: opening, pre: function () { if (S0.on && W44) gate5(); }, draw: draw, note: note, srcNode: srcNode, start: start, end: end, camPts: camPts, on: function () { return S0.on; }, get k() { return S0.k; }, beats: B,
       flagsOf: function (k, fired) { return stateOf(k, fired || []); }, sig: function () { var s = stateOf(S0.k, S0.fired); return s.scene + '|' + s.y + '|' + s.lay + '|' + s.cam + '|' + s.F.slice().sort().join(',') + '|' + (B[S0.k].est || B[S0.k].reel || ''); }   /* EN-4: a title card or the newsreel is the beat's picture */, chip: function () { return chip; } };
   };
 })();

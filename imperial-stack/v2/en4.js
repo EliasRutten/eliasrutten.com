@@ -523,7 +523,7 @@
     var sc = document.getElementById('isx-scene-profit'), st = sc ? Math.max(0, Math.round(sc.getBoundingClientRect().top)) : 0;
     land.style.top = (st || Math.max(top, Math.round(hb))) + 'px'; }
   window.addEventListener('resize', function () { if (land && !land.hidden && landO) fitLand(landO.stage && landO.stage.isConnected ? landO.stage : document.querySelector('.orr-stage')); });
-  function landOff(quiet) { if (!land || !land.parentNode) return; land.classList.remove('in', 'intro'); land.hidden = true; X.root.classList.remove('en4-landing'); land.parentNode.removeChild(land); if (!quiet) landO = null; }
+  function landOff(quiet) { if (!land || !land.parentNode) return; land.classList.remove('in', 'intro'); land.hidden = true; X.root.classList.remove('en4-landing'); land.parentNode.removeChild(land); if (window.ISXP && ISXP.sync) ISXP.sync(); if (!quiet) landO = null; }
   /* the choice: two buttons on the stage, nothing else */
   function pickOn(o) {
     if (!o || !o.D || !o.D.depths || !o.stage) return false;

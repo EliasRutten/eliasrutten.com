@@ -104,7 +104,8 @@
     const c = g.controls(); if (cfg.spin === false) c.autoRotate = false;
     ISX.renderGlobe(false); ISX.repaint();
     const pov = typeof cfg.pov === 'function' ? cfg.pov() : cfg.pov;
-    if (pov) setTimeout(() => { c.autoRotate = false; g.pointOfView(pov, 0); ISX.relabel(); ISX.renderGlobe(false); if (cfg.after) cfg.after(pov); }, 60);
+    /* PERF-2: not on the Revenue map, which has its own view: this one is the Circuit's step, and landing second it turned the Revenue map to the empty Pacific */
+    if (pov && ISX.view !== 'arm') setTimeout(() => { c.autoRotate = false; g.pointOfView(pov, 0); ISX.relabel(); ISX.renderGlobe(false); if (cfg.after) cfg.after(pov); }, 60);
     return 'ok';
   };
   window.RD2.A = A; window.RD2.EUR = EUR; window.RD2.rgb = rgbOf;

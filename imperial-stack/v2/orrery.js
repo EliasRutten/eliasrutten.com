@@ -213,6 +213,9 @@
       /* mass */
       const share = (q, yf) => q.d ? at(q.d.share, yf) : null, kS = 28 / Math.sqrt(26) * (Math.max(WP, W * .72) / 1380) * (ph ? 1.25 : 1), kH = 28 / Math.sqrt(103) * (W / 1380) * (ph ? 1.25 : 1);
       function render(yf) {
+        if (st.ob) obstacles(); if (SG && SG.pre) SG.pre(); st.inR = true; try { draw1(yf); } finally { st.inR = false; } clearTimeout(st.obL); st.obL = setTimeout(() => { if (wrap.isConnected && st.ob) { st.obT = 0; placeLabels(); } }, 160); }
+      /* once the picture has come to rest the names are placed once more, on fresh measures (a panel may have arrived with the last picture) */
+      function draw1(yf) {   /* PERF-2: what has to be measured is measured here, before this picture's changes are written: asked in the middle of them (as before) it made the browser lay the whole page out an extra time, on every scene change */
         if (st.step && Math.round(yf) < maxY) leaveStep(); st.yf = yf; L.rot = st.rot; const yr0 = Math.round(yf), e = hyp ? 0 : tension(yf), u = ease((e - .85) / .15), f = L.f * clamp(e / .85, 0, 1), vx = L.v[0], vy = L.v[1];
         L.e = e; const Uc = u > 0 ? [lerp(L.cx - vx * f, L.U[0], u), lerp(L.cy - vy * f, L.U[1], u)] : [L.cx - vx * f, L.cy - vy * f], Cc = u > 0 ? [lerp(L.cx + vx * f, L.Cn[0], u), lerp(L.cy + vy * f, L.Cn[1], u)] : [L.cx + vx * f, L.cy + vy * f];
         for (let k = 0; k < 5; k++) {
@@ -233,23 +236,24 @@
         const chP = hyp || !chQ ? Cc : place(chQ, L, yf, e);
         placeSun(sunU, Uc, rU * 2.6 * rsc, rU * rsc); placeSun(sunC, chP, rC * 2.6 * rsc, rC * rsc); sunC.style.opacity = hyp ? 0 : clamp(e * 3 + (yf >= 2001 ? .35 : 0), 0, 1);
         let usP = Uc;
+        /* PERF-2: an attribute is written only when its value has changed; the same value written again still has the browser look up the body's rules again, for 60 bodies on every picture */
+        const sA = (n, k, v) => { if (n.getAttribute(k) !== v) n.setAttribute(k, v); }, sD = (n, k, v) => { if (n.dataset[k] !== v) n.dataset[k] = v; };
         list.forEach(q => {
           const p = place(q, L, yf, e), sh = hyp ? null : share(q, yf), sp = hyp && q.d ? at(q.d.sumpct, yf) : null;
-          q.p = p; q.g.setAttribute('transform', `translate(${p[0].toFixed(1)} ${p[1].toFixed(1)})`);
+          q.p = p; sA(q.g, 'transform', `translate(${p[0].toFixed(1)} ${p[1].toFixed(1)})`);
           let r = 3.2, mark = 'norm';
           if (q.core) { r = q.china ? rC : rU; if (hyp) r = 11; } else if (q.bk) { r = 4.4; mark = 'bk'; } else if (hyp) { if (sp == null) { mark = 'nodata'; } else { r = Math.max(3.2, kH * Math.sqrt(Math.abs(sp))); if (sp < 0) mark = 'neg'; } } else if (sh == null) mark = 'nodata'; else r = Math.max(3.2, kS * Math.sqrt(sh));
           if (hyp && q.core) mark = 'core'; if (!hyp && q.core) mark = 'core';
-          q.r = r; q.mark = mark; q.mass = q.core ? 1e3 : hyp ? (sp == null ? null : Math.abs(sp)) : sh; [q.c, q.c2].forEach(n => n.setAttribute('r', (r * rsc).toFixed(2))); q.hit.setAttribute('r', ((compact ? 16 : 12) / Vw.k).toFixed(2));
-          q.g.dataset.m = mark; q.g.dataset.s = q.core ? (q.china ? 'cn' : 'core') : u > .9 ? (q.b.sys === 'cn' ? 'cn' : q.b.sys === 'both' || q.b.sys === 'swing' || q.b.sys === 'open' ? (era < 2 ? 'btw' : q.b.sys === 'both' ? 'both' : 'sw') : era < 1 ? 'us' : q.py && q.py <= yr0 ? 'pax' : q.ty && q.ty <= yr0 ? 'tw' : 'usx') : 'us';
-          q.g.dataset.z = u > .9 && q.b.zone && q.b.sys !== 'core' ? '1' : '';
-          if (q.b.k === 'g') q.g.dataset.m = 'grp';
-          q.tx.dataset.m = q.g.dataset.m; q.tx.dataset.s = q.g.dataset.s;
+          q.r = r; q.mark = mark; q.mass = q.core ? 1e3 : hyp ? (sp == null ? null : Math.abs(sp)) : sh; [q.c, q.c2].forEach(n => sA(n, 'r', (r * rsc).toFixed(2))); sA(q.hit, 'r', ((compact ? 16 : 12) / Vw.k).toFixed(2));
+          sD(q.g, 'm', q.b.k === 'g' ? 'grp' : mark); sD(q.g, 's', q.core ? (q.china ? 'cn' : 'core') : u > .9 ? (q.b.sys === 'cn' ? 'cn' : q.b.sys === 'both' || q.b.sys === 'swing' || q.b.sys === 'open' ? (era < 2 ? 'btw' : q.b.sys === 'both' ? 'both' : 'sw') : era < 1 ? 'us' : q.py && q.py <= yr0 ? 'pax' : q.ty && q.ty <= yr0 ? 'tw' : 'usx') : 'us');
+          sD(q.g, 'z', u > .9 && q.b.zone && q.b.sys !== 'core' ? '1' : '');
+          sD(q.tx, 'm', q.g.dataset.m); sD(q.tx, 's', q.g.dataset.s);
           /* creditor / debtor rings (deep layer) */
-          if (mode === 'rings' && q.d && q.d.sum) { const v = at(q.d.sum, yf); if (v != null) { const t = clamp(.5 + Math.sqrt(Math.abs(v)) * .06, .6, 7); q.rg.setAttribute('r', (v > 0 ? r + 2 + t / 2 : Math.max(1.2, r - t / 2)).toFixed(2)); q.rg.setAttribute('stroke-width', t.toFixed(2)); q.rg.dataset.k = v > 0 ? 'cr' : 'db'; } else q.rg.dataset.k = ''; } else q.rg.dataset.k = '';
+          if (mode === 'rings' && q.d && q.d.sum) { const v = at(q.d.sum, yf); if (v != null) { const t = clamp(.5 + Math.sqrt(Math.abs(v)) * .06, .6, 7); q.rg.setAttribute('r', (v > 0 ? r + 2 + t / 2 : Math.max(1.2, r - t / 2)).toFixed(2)); q.rg.setAttribute('stroke-width', t.toFixed(2)); q.rg.dataset.k = v > 0 ? 'cr' : 'db'; } else sD(q.rg, 'k', ''); } else sD(q.rg, 'k', '');
           q.vis = !(q.b.k === 'g' && !q.d);
         });
         /* the streams: BEA income by host country, drawn inward to the US sun */
-        sPaths.forEach(q => { const v = SG ? SG.inc(q, yf) : at(q.d.inc, yf), p = q.p; if (!v || v <= 0 || (q.b.sys === 'cn' && u > .5) || q.core || (SG && !SG.streamOn(q))) { q.st.style.opacity = 0; q.pu.style.display = 'none'; return; }   /* OR9: on the stage a line is drawn when the story names it (stage8.js streamOn) */ const w = clamp(.5 + Math.sqrt(v / 1000) * .38, .5, 6), mx = (p[0] + usP[0]) / 2, my = (p[1] + usP[1]) / 2 + (L.ph ? 0 : 10);
+        sPaths.forEach(q => { const v = SG ? SG.inc(q, yf) : at(q.d.inc, yf), p = q.p; if (!v || v <= 0 || (q.b.sys === 'cn' && u > .5) || q.core || (SG && !SG.streamOn(q))) { if (q.st.style.opacity !== '0') q.st.style.opacity = 0; if (q.pu.style.display !== 'none') q.pu.style.display = 'none'; return; }   /* OR9: on the stage a line is drawn when the story names it (stage8.js streamOn) */ const w = clamp(.5 + Math.sqrt(v / 1000) * .38, .5, 6), mx = (p[0] + usP[0]) / 2, my = (p[1] + usP[1]) / 2 + (L.ph ? 0 : 10);
           q.st.setAttribute('d', `M${p[0].toFixed(1)} ${p[1].toFixed(1)}Q${mx.toFixed(1)} ${(my + (p[1] < usP[1] ? 12 : -12)).toFixed(1)} ${usP[0].toFixed(1)} ${usP[1].toFixed(1)}`); q.st.setAttribute('stroke-width', w.toFixed(2)); q.st.style.opacity = ''; q.st.dataset.on = '1';
           if (story && (stg || e >= .985) && !(stg && st.puTop && !st.puTop.has(q.id))) { const len = Math.max(20, Math.hypot(p[0] - usP[0], p[1] - usP[1]) * 1.03); q.pu.setAttribute('d', q.st.getAttribute('d')); q.pu.setAttribute('stroke-width', Math.max(1.2, w).toFixed(2)); q.pu.style.strokeDasharray = (7 / len).toFixed(4) + ' ' + (93 / len).toFixed(4); q.pu.style.setProperty('--per', (-100 / len).toFixed(4)); q.pu.style.display = ''; } else q.pu.style.display = 'none'; });
         /* OR7: China's own institutions as arcs round China, once the two systems have parted (u > 0); each ends at its name */
@@ -286,7 +290,7 @@
       const hit = (a, b) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
       /* what lies over the picture and is read as text: the counters and the buttons; a name never sits under them (rechecked every 0.3 s) */
       function obstacles() {
-        const t = performance.now(); if (st.ob && t - st.obT < 300) return st.ob; const r = svg.getBoundingClientRect(), z = W / (r.width || W), out = [];
+        const t = performance.now(); if (st.ob && (st.inR || t - st.obT < 300)) return st.ob; const r = svg.getBoundingClientRect(), z = W / (r.width || W), out = [];
         const add = n => { if (!n || !n.isConnected) return; const b = n.getBoundingClientRect(); if (b.width && b.height) out.push([(b.left - r.left) * z - 4, (b.top - r.top) * z - 3, (b.right - r.left) * z + 4, (b.bottom - r.top) * z + 3]); };
         if (SG) SG.obstacles(add, out); else if (!st.step) counters.querySelectorAll(':scope > div').forEach(add);
         add(fsb); if (rc) rc.querySelectorAll('.pf-tbtn').forEach(add); if (pm && !pm.hidden) add(pm); if (!full && keyB) { add(keyB); if (!keyP.hidden) add(keyP); } if (st.cap) add(st.cap); if (st.fn) add(st.fn); if (st.pp) st.pp.querySelectorAll('.orr-ch').forEach(add); if (tbar) tbar.querySelectorAll('button').forEach(add);
@@ -394,7 +398,7 @@
       /* ---------- OR7: the two steps after 2026 ---------- */
       function stepUI() { if (SG) SG.onStep(); }
       function stepClear() { gFlow.textContent = ''; flowT.forEach(n => n.remove()); flowT.length = 0; st.flows = null; st.flabs = null; st.ppL = null; if (st.pp) { st.pp.remove(); st.pp = null; } if (st.cap) { st.cap.remove(); st.cap = null; } if (st.fn) { st.fn.remove(); st.fn = null; } if (st.vn0 != null) R.vn.textContent = st.vn0; list.forEach(q => { q.g.classList.remove('keep'); q.tx.classList.remove('keep'); }); }
-      function leaveStep() { stepClear(); st.step = null; OZ.step = null; wrap.dataset.step = ''; st.nk = ''; stepUI(); st.ob = null; if (canStep) R.title.textContent = V.orr.title(); }
+      function leaveStep() { stepClear(); st.step = null; OZ.step = null; wrap.dataset.step = ''; st.nk = ''; stepUI(); st.obT = 0; if (canStep) R.title.textContent = V.orr.title(); }
       function setStep(s, quiet) {
         if (!canStep) return; s = s || null;
         if (s && Math.round(st.yf) < maxY) { cancelAnimationFrame(st.raf); st.raf = 0; render(maxY); st.lastInt = maxY; }
@@ -472,8 +476,8 @@
       /* the marks' key follows the lists' dates as the picture does */
       function syncMarks(era) { [full ? keyP : (story || compact ? R.lg : null), !full ? keyP : null].forEach(box => { if (!box) return; const mkk = box.querySelector('.orr-mk'); if (mkk && story) fillMarks(mkk, 'orr', era, compact); box.querySelectorAll('[data-band]').forEach(n => { n.lastChild.textContent = era < 2 ? 'Between the two systems' : n.dataset.band === '1' ? 'On both lists' : 'On neither list'; }); }); }
       const motion = { wants: () => story && (stg || st.split) && !st.opening && !reduce(),   /* OR8: the pulses on the flow lines run in every year; China's system turns only once the systems have parted */
-        step(dt, n) { if (!st.split) return; if (stg) { st.rdt = (st.rdt || 0) + dt; if (n % 2) return; dt = st.rdt; st.rdt = 0; }   /* OR8: the stage moves China's bodies 30 times a second (the turn is slow; the picture is repainted half as often) */
-          st.rot = (st.rot + dt * ROT) % (Math.PI * 2); X.orrRot = st.rot; L.rot = st.rot; moons.forEach(q => { const c = place(q, L, st.yf, L.e); q.p = c; q.g.setAttribute('transform', `translate(${c[0].toFixed(2)} ${c[1].toFixed(2)})`); }); if (n % (stg ? 30 : 6) === 0) placeLabels(); } };   /* OR8: the stage places the names twice a second (a body moves about 1 px in that time; each placement makes the browser lay out the whole picture again) */
+        step(dt, n) { if (!st.split) return; if (stg) { st.rdt = (st.rdt || 0) + dt; const bt = Math.floor(performance.now() / 50); if (bt === st.bt) return; st.bt = bt; n = st.bn = (st.bn || 0) + 1; dt = st.rdt; st.rdt = 0; }   /* PERF-2: 20 a second, in the same instants as the dust (orrlight.js), so the screen is put together once for both */   /* OR8: the stage moves China's bodies 30 times a second (the turn is slow; the picture is repainted half as often) */
+          st.rot = (st.rot + dt * ROT) % (Math.PI * 2); X.orrRot = st.rot; L.rot = st.rot; moons.forEach(q => { const c = place(q, L, st.yf, L.e); q.p = c; q.g.setAttribute('transform', `translate(${c[0].toFixed(2)} ${c[1].toFixed(2)})`); }); if (n % (stg ? 10 : 6) === 0) placeLabels(); } };   /* OR8: the stage places the names twice a second (a body moves about 1 px in that time; each placement makes the browser lay out the whole picture again) */
       /* the interaction */
       const pick = id => { st.sel = id; list.forEach(q => q.g.classList.toggle('sel', q.id === id)); infoFor(id); placeLabels(); };
       const unpick = () => { if (!st.sel) return; st.sel = null; list.forEach(q => q.g.classList.remove('sel')); infoFor(null); placeLabels(); };
@@ -686,7 +690,7 @@
        One loop in the registry: it stops when the tab or the page is hidden, off screen, paused by the visitor, or under reduced motion. ---------- */
     const PF = window.ISXP; let mraf = 0, mlast = 0, mtick = 0;
     const insts = () => [cur, FS && FS.o].filter(o => o && o.wrap && o.wrap.isConnected && o.motion);
-    const mwant = () => X.view === 'profit' && !X.orrPaused && !reduce() && insts().some(o => o.motion.wants());
+    const mwant = () => X.view === 'profit' && !X.root.classList.contains('en4-landing') && !X.orrPaused && !reduce() && insts().some(o => o.motion.wants());
     function mframe(now) { mraf = 0; const I = insts().filter(o => o.motion.wants()); if (!I.length || X.orrPaused || document.hidden) { mstop(); return; } const dt = mlast ? Math.min(.1, (now - mlast) / 1000) : 0; mlast = now; mtick++; I.forEach(o => o.motion.step(dt, mtick)); mraf = requestAnimationFrame(mframe); }
     function mstart() { insts().forEach(o => o.wrap.classList.toggle('run', o.motion.wants())); if (!mraf) { mlast = 0; mraf = requestAnimationFrame(mframe); } }
     function mstop() { if (mraf) cancelAnimationFrame(mraf); mraf = 0; [cur, FS && FS.o].forEach(o => { if (o && o.wrap) o.wrap.classList.remove('run'); }); }

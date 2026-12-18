@@ -40,7 +40,8 @@ let acc = 0, cnt = 0, slow = 0, calm = 0, ceil = 0, lastStep = 0, tried = 0;
 function setLevel(i, why) { i = Math.max(ceil, Math.min(P.levels.length - 1, i)); if (i === P.level) return; P.level = i; P.scale = P.levels[i]; lastStep = performance.now(); P.log.push([Math.round(lastStep), P.scale, why]); if (P.log.length > 40) P.log.shift();
   try { sessionStorage.setItem('sj4-scale', String(P.scale)); } catch (e) { /* storage may be missing */ } if (P.onScale) P.onScale(P.scale, why); }
 P.init = (force) => { P.dpr = window.devicePixelRatio || 1; P.levels = ladder(); ceil = 0; slow = calm = 0;
-  let want = P.levels.findIndex(v => v <= 1.5 + .001); if (want < 0) want = 0;                       /* start modest: at most one and a half */
+  const room = Math.max(1, Math.min(1.5, Math.sqrt(4.2e6 / Math.max(1, innerWidth * innerHeight))));   /* PERF-2 (18 Dec): on a very large window (his 4K screen) it starts lower still, at about four million dots, instead of stuttering down to it */
+  let want = P.levels.findIndex(v => v <= room + .001); if (want < 0) want = 0;                       /* start modest: at most one and a half */
   try { const s = +sessionStorage.getItem('sj4-scale'); if (s) { const k = P.levels.findIndex(v => Math.abs(v - s) < .01); if (k >= 0) want = k; } } catch (e) { /* ignore */ }
   if (force != null) { const k = P.levels.reduce((b, v, j) => Math.abs(v - force) < Math.abs(P.levels[b] - force) ? j : b, 0); want = k; }
   P.level = want; P.scale = P.levels[want]; if (P.onScale) P.onScale(P.scale, 'start'); };

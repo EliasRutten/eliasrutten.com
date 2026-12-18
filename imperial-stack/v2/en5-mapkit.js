@@ -90,8 +90,8 @@
 
     /* ---------- the camera: a box in the world's units, fitted into the free part of the host ---------- */
     /* EN-5c-pick6 (part B): measured once per frame at most (draw asked it on every frame of a camera move, each a forced layout); a resize clears it */
-    var HR = null, HRt = -1; window.addEventListener('resize', function () { HR = null; });
-    function hostRect() { var f = M.frameNo || 0; if (HR && HRt === f) return HR; var r = host.getBoundingClientRect(); HRt = f; HR = { w: Math.max(1, r.width), h: Math.max(1, r.height), l: r.left, t: r.top }; return HR; }
+    var HR = null, HRt = -1e9; window.addEventListener('resize', function () { HR = null; });
+    function hostRect() { var f = performance.now(); if (HR && f - HRt < (M.busy && M.busy() ? 200 : 0)) return HR;   /* PERF-2: five times a second while something moves, else fresh */ var r = host.getBoundingClientRect(); HRt = f; HR = { w: Math.max(1, r.width), h: Math.max(1, r.height), l: r.left, t: r.top }; return HR; }
     function fitBox(bx) {
       var R = hostRect(), S = (M.safe && M.safe(R)) || { l: 0, t: 0, r: R.w, b: R.h };
       var a = pt(W, [bx[0], bx[3]]), b = pt(W, [bx[2], bx[1]]);   /* [west, south, east, north] → upper left, lower right */

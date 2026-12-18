@@ -206,7 +206,7 @@
 #isx-root .orr.stg[data-layer="clear"] .orr-svg .ol.fx { fill: #e4ebf1; }
 #isx-root .orr.stg[data-step="pp"] .orr-svg .orr-fx, #isx-root .orr.stg[data-step="cl"] .orr-svg .orr-fx { display: none; }
 /* the pulses on the lines run in every year on the stage (they ran after the split only) */
-#isx-root .orr.stg .orr-svg .pls { opacity: .34; animation: orrflow 5s linear infinite; animation-play-state: paused; }
+#isx-root .orr.stg .orr-svg .pls { opacity: .34; animation: orrflow 5s steps(100) infinite; animation-play-state: paused; }
 #isx-root .orr.stg.run .orr-svg .pls, #isx-root .orr.stg.run .orr-svg .fl.why { animation-play-state: running; }
 #isx-root .orr.stg .orr-svg .orr-streams .st { opacity: .3; }
 /* what is not the chapter's subject steps back; nothing is taken away */

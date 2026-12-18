@@ -319,12 +319,21 @@
     MINI = X.mapkit.make(h.querySelector('.mh'), { cls: 'mini', id: 'mkm', safe: function (R) { return { l: 14, t: PH() ? 10 : 44, r: R.w - 14, b: R.h - 12 }; } }); MINI.host = h; return MINI;
   }
   /* the longue durée's “Where the centre stood” (v2/orderin.js) stands in the left column while the map shows the same seats; it goes back after */
-  function arrAside() { var g = stageEl && stageEl.querySelector('.orr-enhs g.enh-arr'); if (!g) return; g.style.transition = 'none'; g.style.transform = ''; if (!X.root.classList.contains('en5-mapon')) return;
-    var r = g.getBoundingClientRect(), sr = stageEl.getBoundingClientRect(); if (!r.width) return; var t = g.getAttribute('transform') || '', m = /translate\(\s*([-\d.]+)[ ,]+([-\d.]+)\s*\)/.exec(t), x0 = m ? +m[1] : 0, y0 = m ? +m[2] : 0;
-    var yr = stageEl.querySelector('.orr-fn'), fb = yr && yr.getClientRects().length ? yr.getBoundingClientRect() : null, tx = 18 - (r.left - sr.left), ty = (fb ? fb.bottom - sr.top + 16 : 230) - (r.top - sr.top);
-    void g.getBoundingClientRect(); g.style.transition = 'transform .5s cubic-bezier(.2,.8,.2,1)'; g.style.transform = 'translate(' + (x0 + tx).toFixed(1) + 'px, ' + (y0 + ty).toFixed(1) + 'px)'; }
+  /* PERF-2 (Elias, 18 Dec: “the card on the left keeps dashing across the screen with every new step”): every page cleared the card's place to
+     measure it, so it jumped back to the middle at full size and slid left again. Its place is now worked out from its group's own origin, and a
+     card that already stands there is left alone. */
+  function arrAside() { var g = stageEl && stageEl.querySelector('.orr-enhs g.enh-arr'); if (!g || !X.root.classList.contains('en5-mapon')) return;
+    var m = /translate\(\s*([-\d.]+)[ ,]+([-\d.]+)/.exec((g.parentNode && g.parentNode.getAttribute('transform')) || ''); if (!m) return;
+    var sr = stageEl.getBoundingClientRect(), yr = stageEl.querySelector('.orr-fn'), fb = yr && yr.getClientRects().length ? yr.getBoundingClientRect() : null;
+    var to = 'translate(' + (18 - m[1]).toFixed(1) + 'px, ' + ((fb ? fb.bottom - sr.top + 16 : 230) - m[2]).toFixed(1) + 'px)'; if (g.__aside === to && g.style.transform) return;
+    g.__aside = to; g.style.transition = g.style.opacity === '0' ? 'none' : 'transform .5s cubic-bezier(.2,.8,.2,1), opacity .4s cubic-bezier(.2,.8,.2,1)'; g.style.transform = to; }
+  /* off the map it goes back to the middle only while it is still shown; one that leaves with its page fades where it stands */
+  var arrT = 0;
+  function arrBack() { var g = stageEl && stageEl.querySelector('.orr-enhs g.enh-arr'); if (!g || !g.style.transform) return; clearTimeout(arrT);
+    arrT = setTimeout(function () { if (g.style.opacity !== '0') { if (!X.root.classList.contains('en5-mapon')) g.style.transform = ''; return; }
+      arrT = setTimeout(function () { if (g.style.opacity === '0') { g.style.transition = 'none'; g.style.transform = ''; void g.getBoundingClientRect(); g.style.transition = ''; } }, 600); }, 80); }
   function off(which) {
-    if (!which || which === 'map') { var ga = stageEl && stageEl.querySelector('.orr-enhs g.enh-arr'); if (ga) ga.style.transform = ''; }
+    if (!which || which === 'map') arrBack();
     if ((!which || which === 'map') && MAP) { MAP.el.classList.remove('on'); MAP.stop(); X.root.classList.remove('en5-mapon'); }
     if ((!which || which === 'mini') && MINI) { MINI.host.classList.remove('on'); MINI.stop(); }
   }

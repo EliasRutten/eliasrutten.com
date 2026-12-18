@@ -147,6 +147,7 @@
       if (document.hidden || (X.view && X.view !== 'profit' && !C.full)) { lastNow = now; return; }
       if (now - (frame.vt || 0) > 500) { frame.vt = now; const cs = getComputedStyle(cv); frame.off = cs.visibility === 'hidden' || cs.display === 'none' || +cs.opacity === 0; }   /* EN-5c-pick6 (part B): an era that hides the light (the 1800s' paper) no longer draws it every frame */
       if (frame.off) { lastNow = now; return; }
+      if (X.root && X.root.classList.contains('en4-landing')) { lastNow = now; return; }   /* PERF-2: behind the entry screen nothing is drawn */
       const rm = reduce();
       /* the pointer's parallax (step 3): on the dust only, which is drawn on its own canvas. Moving the SVG's stars made the browser paint the
          whole picture again on every frame (in this sandbox 25 ms a frame became 100 ms), so the stars stay where they are */
@@ -159,8 +160,8 @@
       const Gm = geom();
       const k2 = [Vw.k, Vw.x, Vw.y, Gm.U, Gm.rU, Gm.Cn, Gm.rC, Gm.oC.toFixed(2), Gm.A && [Gm.A.rx, Gm.A.ry], Gm.B && [Gm.B.c, Gm.B.rx], st.yf].join('|');
       if (k2 !== key) { key = k2; g.setTransform(dpr, 0, 0, dpr, 0, 0); drawLight(Gm, w, h); shade(); }
-      /* the dust drifts slowly: drawn every third frame (20 a second) unless an event is running */
-      fxN = (fxN + 1) % 3; if (fxN === 0 || wave || sweep || !fxOn) { gf.setTransform(dpf, 0, 0, dpf, 0, 0); drawFx(Gm, w, h, now); lastNow = now; }
+      /* the dust drifts slowly: drawn 10 times a second (PERF-2), unless an event is running */
+      const bt = Math.floor(performance.now() / 100); if (bt !== fxN || wave || sweep || !fxOn) { fxN = bt; gf.setTransform(dpf, 0, 0, dpf, 0, 0); drawFx(Gm, w, h, now); lastNow = now; }
     }
     function event(kind) { if (reduce() || X.orrMotion === false) return; const t0 = performance.now(); if (kind === 'wave') wave = { t0: t0 + 150 }; if (kind === 'sweep') sweep = { t0: t0 + 200 }; }
     function destroy() { if (gone) return; gone = true; layers.delete(api); stage.removeEventListener('pointermove', onMove); cv.remove(); fx.remove(); made.forEach(e => e.remove()); if (gRings) gRings.removeAttribute('mask'); C.list.forEach(q => { if (q.__sh) { q.__sh.remove(); q.__sh = null; } if (q.g) delete q.g.dataset.orlz; }); }

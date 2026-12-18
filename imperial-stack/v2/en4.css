@@ -37,6 +37,9 @@
 #isx-root[data-era="type"] .orr.en .orr-svg text { font-family: var(--e5-sc) !important; font-style: normal; font-weight: 400; letter-spacing: .1em; font-size: 12.5px; }
 #isx-root[data-era="type"] .orr.en .orr-svg text.ent-hd { font-size: 15px; letter-spacing: .14em; }
 #isx-root[data-era="type"] .orr.en .orr-svg text:is(.ent-sm, .ent-fl, .ent-loopt, .ent-rivt) { font-family: var(--e5-fell) !important; font-style: italic; letter-spacing: .02em; font-size: 13px; }
+/* PERF-2 (18 Dec): steps() counts per keyframe, not per run: the grain's steps(9) over nine keyframes moved it 90 times a second, so the whole
+   screen was put together again on every picture. One step a keyframe is the film's pace that was meant (7.5 a second); the flicker changes in the same
+   instants, so the screen is put together once for both; the gate and the American era's grain likewise, the sprockets 15 a second */
 /* the panels in the left column (steel in 1913, Britain's machine) as printed slips */
 #isx-root[data-era="type"] .orr.en .orr-enhs .enh-plate { fill: rgba(232, 227, 216, .94); stroke: rgba(25, 22, 18, .55); rx: 1px; }
 #isx-root[data-era="type"] .orr.en .orr-enhs text { fill: var(--e5-ink) !important; font-family: var(--e5-fell) !important; letter-spacing: .04em; }
@@ -80,15 +83,15 @@
 .en4-layer { position: absolute; inset: 0; z-index: 4; pointer-events: none; border-radius: inherit; overflow: hidden; }
 .en4-fx { position: absolute; inset: 0; display: none; }
 #isx-root[data-era="type"] .en4-fx { display: block; }
-.en4-fx .g { position: absolute; inset: -128px; background: url("look/film-grain.png") 0 0 / 256px 256px; opacity: .2; mix-blend-mode: multiply; }
+.en4-fx .g { position: absolute; inset: -128px; background: url("look/film-grain-k.png") 0 0 / 256px 256px; opacity: .2; }   /* PERF-2: the same grain as black with transparency: the picture is identical to the multiply it replaces, without the browser reading the whole screen back */
 .en4-fx .f { position: absolute; inset: 0; background: radial-gradient(80% 70% at 50% 45%, rgba(255, 255, 255, .5), transparent 75%); opacity: 0; }
 .en4-fx .s { position: absolute; top: -5%; bottom: -5%; left: 0; width: 1px; background: linear-gradient(transparent, rgba(30, 30, 30, .55) 20%, rgba(30, 30, 30, .4) 80%, transparent); opacity: 0; }
-#isx-root.en4-run .en4-fx .g { animation: en4-grain .9s steps(9) infinite; }
-#isx-root.en4-run .en4-fx .f { animation: en4-flick 3.7s linear infinite; }
-#isx-root.en4-run .en4-fx .s { animation: en4-scratch 9.5s linear infinite; }
-#isx-root.en4-run[data-era="type"] .orr.en .orr-stage > svg.orr-svg { animation: en4-weave 2.3s steps(1) infinite; will-change: transform; }
-@keyframes en4-grain { 0% { transform: translate(0, 0); } 11% { transform: translate(-61px, 37px); } 22% { transform: translate(43px, -82px); } 33% { transform: translate(-97px, -19px); } 44% { transform: translate(18px, 64px); } 55% { transform: translate(77px, 11px); } 66% { transform: translate(-29px, -71px); } 77% { transform: translate(102px, 53px); } 88% { transform: translate(-48px, 96px); } 100% { transform: translate(0, 0); } }
-@keyframes en4-flick { 0%, 100% { opacity: .05; } 7% { opacity: .12; } 9% { opacity: .03; } 23% { opacity: .08; } 41% { opacity: .02; } 43% { opacity: .1; } 58% { opacity: .05; } 76% { opacity: .11; } 79% { opacity: .04; } 92% { opacity: .07; } }
+#isx-root.en4-run .en4-fx .g { animation: en4-grain 1.2s steps(1) infinite; }
+#isx-root.en4-run .en4-fx .f { animation: en4-flick 3.6s steps(1) infinite; }
+#isx-root.en4-run .en4-fx .s { animation: en4-scratch 9.6s steps(6) infinite; }
+#isx-root.en4-run[data-era="type"] .orr.en .orr-stage > svg.orr-svg { animation: en4-weave 2.1333s steps(1) infinite; will-change: transform; }
+@keyframes en4-grain { 0.000% { transform: translate(0px, 0px); } 11.111% { transform: translate(-61px, 37px); } 22.222% { transform: translate(43px, -82px); } 33.333% { transform: translate(-97px, -19px); } 44.444% { transform: translate(18px, 64px); } 55.556% { transform: translate(77px, 11px); } 66.667% { transform: translate(-29px, -71px); } 77.778% { transform: translate(102px, 53px); } 88.889% { transform: translate(-48px, 96px); } 100% { transform: translate(0, 0); } }
+@keyframes en4-flick { 0.000% { opacity: 0.050; } 3.704% { opacity: 0.087; } 7.407% { opacity: 0.102; } 11.111% { opacity: 0.038; } 14.815% { opacity: 0.051; } 18.519% { opacity: 0.064; } 22.222% { opacity: 0.077; } 25.926% { opacity: 0.070; } 29.630% { opacity: 0.058; } 33.333% { opacity: 0.046; } 37.037% { opacity: 0.033; } 40.741% { opacity: 0.021; } 44.444% { opacity: 0.095; } 48.148% { opacity: 0.083; } 51.852% { opacity: 0.070; } 55.556% { opacity: 0.058; } 59.259% { opacity: 0.054; } 62.963% { opacity: 0.067; } 66.667% { opacity: 0.079; } 70.370% { opacity: 0.091; } 74.074% { opacity: 0.104; } 77.778% { opacity: 0.069; } 81.481% { opacity: 0.046; } 85.185% { opacity: 0.054; } 88.889% { opacity: 0.063; } 92.593% { opacity: 0.069; } 96.296% { opacity: 0.059; } 100% { opacity: .05; } }
 @keyframes en4-scratch { 0%, 61% { opacity: 0; transform: translateX(18vw); } 62% { opacity: 1; transform: translateX(18vw); } 66% { opacity: .8; transform: translateX(21vw); } 67%, 100% { opacity: 0; transform: translateX(21vw); } }
 @keyframes en4-weave { 0% { transform: translate(0, 0); } 25% { transform: translate(.4px, -.5px); } 50% { transform: translate(-.3px, .3px); } 75% { transform: translate(.2px, .6px); } }
 @media (prefers-reduced-motion: reduce) { #isx-root .en4-fx :is(.g, .f, .s), #isx-root .orr-stage > svg.orr-svg { animation: none !important; } }
@@ -486,7 +489,7 @@
 #isx-root[data-film] .orr.en .orr-stage > :is(svg.orr-svg, svg.orr-enhs) { filter: invert(1) hue-rotate(180deg) saturate(1.15) sepia(.16) contrast(1.06); }
 #isx-root[data-film] .orr.en .orr-stage > canvas.orr-light { filter: invert(1) hue-rotate(180deg) sepia(.5) saturate(1.1); -webkit-mask: none; mask: none; opacity: .5; }
 #isx-root[data-film] .en4-fx { display: block; }
-#isx-root.en4-run[data-film] .orr.en .orr-stage > :is(svg.orr-svg, .orr-en5w) { animation: en4-weave 2.3s steps(1) infinite; will-change: transform; }
+#isx-root.en4-run[data-film] .orr.en .orr-stage > :is(svg.orr-svg, .orr-en5w) { animation: en4-weave 2.1333s steps(1) infinite; will-change: transform; }
 #isx-root[data-film] .orr.en .orr-stage::after { content: ""; inset: 0; z-index: 5; border-radius: inherit; background: linear-gradient(180deg, rgba(255, 206, 140, .2), rgba(20, 84, 96, .18)); mix-blend-mode: soft-light; box-shadow: inset 0 0 120px rgba(40, 20, 6, .35); }
 /* A: the whole stage is the frame */
 #isx-root[data-film="a"] .orr.en .orr-stage { background: radial-gradient(120% 100% at 52% 40%, transparent 46%, rgba(18, 56, 62, .3) 80%, rgba(8, 34, 40, .58) 100%), radial-gradient(62% 52% at 55% 38%, rgba(255, 242, 214, .8), transparent 70%), linear-gradient(172deg, #ecd8ad 0%, #dcc596 48%, #b5b292 100%); }
@@ -561,13 +564,13 @@
 #isx-root[data-film="c"] .en5-strip .gate::before, #isx-root[data-film="c"] .en5-strip .gate::after { content: ""; position: absolute; left: 0; right: 0; height: 100%; border-radius: inherit; background: inherit; filter: brightness(.62) saturate(.8) blur(1.5px); opacity: .9; }
 #isx-root[data-film="c"] .en5-strip .gate::before { bottom: calc(100% + 14px); } #isx-root[data-film="c"] .en5-strip .gate::after { top: calc(100% + 14px); }
 #isx-root[data-film="c"] .en5-strip .edge { left: auto; right: 4px; bottom: auto; top: 50%; transform: translate(50%, -50%) rotate(90deg); transform-origin: center; color: rgba(236, 200, 128, .6); font-size: 9.5px; letter-spacing: .4em; }
-#isx-root.en4-run[data-film="c"] .en5-strip::before, #isx-root.en4-run[data-film="c"] .en5-strip::after { animation: en5-run 1.6s linear infinite; }
+#isx-root.en4-run[data-film="c"] .en5-strip::before, #isx-root.en4-run[data-film="c"] .en5-strip::after { animation: en5-run 1.6s steps(24) infinite; }
 @keyframes en5-run { from { transform: translateY(-24px); } to { transform: translateY(24px); } }   /* EN-5c-pick6 (part B): the sprockets run by transform (on the compositor) instead of background-position (a repaint every frame); the strips reach 48 px past both ends, two holes’ pitch, so the loop is seamless */
 /* the picture on the print: a touch soft, the lights blooming, the colour breathing */
 #isx-root[data-film="c"] .orr.en .orr-stage > svg.orr-svg, #isx-root[data-film="c"] .orr.en .orr-en5w { filter: blur(.35px) drop-shadow(0 0 2px rgba(255, 226, 170, .35)); }
 #isx-root[data-film="c"] .orr.en .orr-stage > svg.orr-svg { filter: invert(1) hue-rotate(180deg) saturate(1.15) sepia(.18) contrast(1.05) blur(.35px); }
 #isx-root[data-film="c"] .orr-en5w text { stroke: rgba(226, 206, 160, .85) !important; }
-#isx-root.en4-run[data-film="c"] .en5-strip .gate { animation: en5-breathe 6.5s steps(13) infinite; }   /* EN-5c-pick6 (part B): a filter that moved on every frame repainted the whole gate 60 times a second; 2 steps a second look the same */
+#isx-root.en4-run[data-film="c"] .en5-strip .gate { animation: en5-breathe 6.4s steps(2) infinite; }   /* EN-5c-pick6 (part B): a filter that moved on every frame repainted the whole gate 60 times a second; 2 steps a second look the same */
 @keyframes en5-breathe { 0%, 100% { filter: none; } 30% { filter: hue-rotate(-4deg) brightness(1.03); } 64% { filter: hue-rotate(3deg) brightness(.97) saturate(1.06); } }
 /* dust and a hair on the print: a few specks that jump with the frames */
 .en4-fx .d { position: absolute; inset: 0; opacity: 0; }
@@ -575,11 +578,11 @@
   background-image: radial-gradient(circle, rgba(20, 12, 4, .8) 0 1.2px, transparent 2px), radial-gradient(circle, rgba(20, 12, 4, .7) 0 .9px, transparent 1.6px), radial-gradient(circle, rgba(255, 246, 220, .9) 0 1.4px, transparent 2.2px), radial-gradient(ellipse 3px 1.5px, rgba(20, 12, 4, .6), transparent),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='40'%3E%3Cpath d='M4 30c8-14 14 6 22-6s12-10 18 2 8 4 12-10' fill='none' stroke='%23140c04' stroke-width='.9' opacity='.55'/%3E%3C/svg%3E");
   background-size: 4px 4px, 3px 3px, 5px 5px, 8px 4px, 60px 40px; background-position: 22% 31%, 71% 62%, 44% 78%, 83% 24%, 61% 41%; }
-#isx-root.en4-run[data-film="c"] .en4-fx .d { animation: en5-dust 1.25s steps(1) infinite; }
+#isx-root.en4-run[data-film="c"] .en4-fx .d { animation: en5-dust 1.2s steps(1) infinite; }
 @keyframes en5-dust {
-  0% { background-position: 22% 31%, 71% 62%, 44% 78%, 83% 24%, 61% 41%; opacity: .55; } 16% { background-position: 63% 18%, 12% 49%, 88% 66%, 37% 81%, 160% 160%; opacity: .4; }
-  33% { background-position: 9% 72%, 54% 33%, 27% 12%, 71% 58%, 160% 160%; opacity: .6; } 50% { background-position: 78% 84%, 35% 21%, 61% 44%, 15% 37%, 160% 160%; opacity: .35; }
-  66% { background-position: 47% 9%, 91% 76%, 6% 54%, 58% 69%, 26% 63%; opacity: .5; } 83% { background-position: 31% 57%, 66% 88%, 74% 27%, 42% 14%, 160% 160%; opacity: .45; } }
+  0% { background-position: 22% 31%, 71% 62%, 44% 78%, 83% 24%, 61% 41%; opacity: .55; } 22.222% { background-position: 63% 18%, 12% 49%, 88% 66%, 37% 81%, 160% 160%; opacity: .4; }
+  33.333% { background-position: 9% 72%, 54% 33%, 27% 12%, 71% 58%, 160% 160%; opacity: .6; } 55.556% { background-position: 78% 84%, 35% 21%, 61% 44%, 15% 37%, 160% 160%; opacity: .35; }
+  66.667% { background-position: 47% 9%, 91% 76%, 6% 54%, 58% 69%, 26% 63%; opacity: .5; } 88.889% { background-position: 31% 57%, 66% 88%, 74% 27%, 42% 14%, 160% 160%; opacity: .45; } }
 #isx-root[data-film="c"] .en4-fx .s { width: 1.5px; background: linear-gradient(transparent, rgba(255, 244, 214, .7) 15%, rgba(255, 244, 214, .5) 85%, transparent); }
 /* the opening: the leader counts down, then the title card */
 .en5-lead { position: absolute; z-index: 12; overflow: hidden; border-radius: 12px / 10px; pointer-events: none; }
@@ -676,7 +679,7 @@
 #isx-root[data-era="telex"][data-am="c"]:not([data-film]) .orr.en .orr-stage { --am-sea: #2e7a80; --am-land: rgba(238, 218, 150, .97); --am-coast: #2a1d12; --am-red: #d23b1e; --am-ink: #1c140a; --am-cast: rgba(255, 176, 60, .14); --am-lift: rgba(20, 30, 30, .06); --am-hal: rgba(255, 190, 90, .26); --am-grain: .3; }
 #isx-root[data-era="telex"]:not([data-film]) .orr.en .en5-mk[data-era="telex"] { --mk-land: var(--am-land); --mk-coast: var(--am-coast); --mk-grat: rgba(255, 245, 225, .14); --mk-ink: var(--am-ink); --mk-halo: var(--am-land); --mk-r1: var(--am-red); --mk-hub: var(--am-ink); --mk-b: color-mix(in srgb, var(--am-red) 42%, transparent); --mk-a: rgba(29, 20, 12, .3); }
 #isx-root[data-era="telex"]:not([data-film]) .orr.en .orr-stage::after { content: ""; position: absolute; inset: -96px; z-index: 6; pointer-events: none; border-radius: 0;
-  background: url("look/film-grain.png") 0 0 / 192px 192px; opacity: var(--am-grain); mix-blend-mode: overlay; animation: am-grain 1s steps(4) infinite; }
+  background: url("look/film-grain.png") 0 0 / 192px 192px; opacity: var(--am-grain); mix-blend-mode: overlay; animation: am-grain 1s steps(1) infinite; }
 #isx-root[data-era="telex"]:not([data-film]) .orr.en .orr-stage > .en5-mk::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 5;
   background: radial-gradient(60% 55% at 50% 45%, var(--am-hal), transparent 70%), linear-gradient(var(--am-cast), var(--am-cast)), linear-gradient(var(--am-lift), var(--am-lift)); mix-blend-mode: screen; }
 @keyframes am-grain { 0% { transform: translate(0, 0); } 25% { transform: translate(-41px, 23px); } 50% { transform: translate(29px, -37px); } 75% { transform: translate(-17px, -11px); } 100% { transform: translate(0, 0); } }
