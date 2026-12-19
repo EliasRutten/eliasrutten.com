@@ -700,3 +700,176 @@
 #isx-root .orr-svg .en-t13 .en-mn { stroke: #c9942f; stroke-linecap: round; opacity: 0; } #isx-root[data-era="type"] .orr.en .orr-svg .en-t13 .en-mn { stroke: #a9771f; }
 #isx-root .orr-svg .en-bead > * { stroke: #191612; } #isx-root .orr-svg .en-bead.en-bc > circle:first-child { fill: #d9a94a; } #isx-root .orr-svg .en-bead .en-in2 { stroke-opacity: .7; }
 #isx-root .orr-svg .en-bead.en-bg > rect { fill: #efe9da; }
+
+/* ================= EN-6 · 19 Dec 2026 · one set of controls in every era, the way out, the card, the reel, the lag =================
+   Elias, 19 Dec: never trap the reader in a nav-less cinema; one consistent, high-contrast grammar for Back, Next, Play for me, Skip to an era and the years;
+   the hologram kept but sober, his drawn eyes, the lit ones a wink; a sharper, grounded dark-glass card in place of the oval. Between two dark bars, as a film
+   in its letterbox, the era's own material is untouched. A phone keeps the site's header and the sheet's own row of buttons. */
+#en6-top, #en6-dock { display: none; }
+@media (min-width: 641px) {
+  #isx-root.v-profit:is(.orr-en-on, .en4-landing) #en6-top { display: flex; align-items: center; gap: 4px; position: fixed; left: 0; right: 0; top: 0; height: 44px; box-sizing: border-box; z-index: 76; padding: 0 14px 0 8px;
+    background: #0a0e15; border-bottom: 1px solid rgba(236, 208, 143, .26); font: 600 11.5px/1 var(--o-lab, "Chakra Petch", sans-serif); letter-spacing: .1em; text-transform: uppercase; color: #dfe7ef; }
+  #isx-root.orr-en-on:not(.en4-landing):not(.orr-cmp) #en6-dock { display: block; position: fixed; left: 0; right: 0; bottom: 0; height: 60px; z-index: 70; background: #0a0e15; border-top: 1px solid rgba(236, 208, 143, .2); pointer-events: none; }
+  #en6-top button { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 11px; border-radius: 4px; cursor: pointer; white-space: nowrap; color: inherit; transition: background-color .2s, color .2s; -webkit-tap-highlight-color: transparent; }
+  #en6-top button:hover { background: rgba(223, 231, 239, .1); color: #fff; } #en6-top button:focus-visible { outline: 2px solid #ecd08f; outline-offset: 1px; }
+  #en6-top .hm { color: #ecd08f; } #en6-top .hm:hover { color: #f8e6b8; }
+  #en6-top .tbs { display: inline-flex; gap: 2px; margin-left: 6px; padding-left: 10px; border-left: 1px solid rgba(223, 231, 239, .18); } #en6-top .tb { color: #aebccb; }
+  #en6-top .tb.now { color: #fff; cursor: default; background: none; box-shadow: inset 0 -2px 0 #ecd08f; border-radius: 0; }
+  #en6-top .sp { flex: 1; } #en6-top .r { display: inline-flex; gap: 6px; }
+  #en6-top .fr { color: #14100a; background: #ecd08f; margin-right: 6px; } #en6-top .fr:hover { color: #14100a; background: #f8e2a8; }
+  #isx-root:is(.orr-en-rest, .en4-landing) #en6-top .fr { display: none; }
+  #en6-top .en5-fs { box-shadow: inset 0 0 0 1px rgba(223, 231, 239, .26); }
+  #en6-top .en5-cb { display: none; } #isx-root:is(.orr-en-rest, .orr-en-on):not(.en4-landing) #en6-top .en5-cb { display: inline-flex; box-shadow: inset 0 0 0 1px rgba(236, 208, 143, .6); color: #f4e3b8; }
+  #isx-root:is(.orr-en-rest, .orr-en-on):not(.en4-landing) #en6-top .en5-cb[aria-pressed="true"] { background: #ecd08f; color: #14100a; box-shadow: none; } #en6-top .en5-cb[aria-pressed="true"]:hover { background: #f8e2a8; color: #14100a; }
+  #isx-root.en4-landing #en6-top .r { display: none; }
+  .en4-layer .en5-fst { top: 56px; left: auto; right: 16px; }
+
+  /* the row of controls: Back, Play for me, the years, Skip to an era; light ink on the dark ground in every era */
+  #isx-root.orr-en-on .nrb[data-shape="lens"][data-mode="intro"] { z-index: 71; bottom: 7px; gap: 16px 2px; grid-template-rows: auto 46px; }
+  #isx-root.orr-en-on .nrb[data-shape="lens"][data-mode="intro"] :is(.nrb-back, .nrb-auto, .nrb-era, .nrb-time) { grid-area: 2 / 1 / 3 / 3; align-self: center; }
+  #isx-root.orr-en-on .nrb[data-shape="lens"][data-mode="intro"] .nrb-b { height: 32px; margin: 0; padding: 0 11px; border-radius: 4px; display: inline-flex; align-items: center; gap: 7px; font: 600 11.5px/1 var(--o-lab, "Chakra Petch", sans-serif) !important; letter-spacing: .1em !important; text-transform: uppercase;
+    color: #dfe7ef !important; text-shadow: none !important; background: none; box-shadow: inset 0 0 0 1px rgba(223, 231, 239, .24); }
+  #isx-root.orr-en-on .nrb[data-shape="lens"][data-mode="intro"] .nrb-b:hover:not(:disabled) { background: rgba(223, 231, 239, .1); color: #fff !important; }
+  #isx-root.orr-en-on .nrb[data-shape="lens"][data-mode="intro"] .nrb-b:disabled { opacity: .45; }
+  #isx-root.orr-en-on .nrb[data-shape="lens"][data-mode="intro"] .nrb-b[hidden] { display: none; }
+  #isx-root.orr-en-on .nrb[data-shape="lens"][data-mode="intro"] .nrb-bar > .nrb-b:focus-visible, #isx-root.orr-en-on .nrb[data-mode="intro"] .nrb-ev:focus-visible { outline: 2px solid #ecd08f !important; outline-offset: 2px; }
+  #isx-root.orr-en-on .nrb[data-shape="lens"][data-mode="intro"] .nrb-back { justify-self: start; }
+  #isx-root.orr-en-on .nrb[data-shape="lens"][data-mode="intro"] .nrb-auto { justify-self: start; margin-left: 96px; } #isx-root.orr-en-on .nrb[data-shape="lens"][data-mode="intro"] .nrb-auto[aria-pressed="true"] { color: #14100a !important; background: #ecd08f; }
+  #isx-root.orr-en-on .nrb[data-shape="lens"][data-mode="intro"] .nrb-era { justify-self: end; }
+  #isx-root.orr-en-on .nrb[data-shape="lens"][data-mode="intro"] .nrb-cf .nrb-b { color: inherit !important; } #isx-root.orr-en-on .nrb[data-shape="lens"][data-mode="intro"] .nrb-cf .nrb-cf-keep { color: var(--e6-cf-bg, #0a0e16) !important; background: var(--e6-cf-edge, #f2b84b); }
+  #isx-root.orr-en-on .nrb .nrb-cf { bottom: 46px; left: auto; right: 0; transform: none; }
+  /* the years: the big ones at fixed places, dim until reached; the year that is told on the playhead above the line */
+  #isx-root.orr-en-on .nrb[data-shape="lens"][data-mode="intro"] .nrb-time { height: 46px; margin: 0 184px 0 278px; }
+  #isx-root.orr-en-on .nrb[data-mode="intro"] .nrb-time.fixed .nrb-tt { top: 25px; height: 2px; background: rgba(223, 231, 239, .26) !important; } #isx-root.orr-en-on .nrb[data-mode="intro"] .nrb-time.fixed .nrb-tf { height: 2px; background: #ecd08f !important; box-shadow: none !important; }
+  #isx-root.orr-en-on .nrb[data-mode="intro"] .nrb-time.fixed .nrb-ev { top: 16px; height: 30px; width: 24px; margin-left: -12px; grid-template-rows: 20px 12px; }
+  #isx-root.orr-en-on .nrb[data-mode="intro"] .nrb-time.fixed .nrb-ev i { width: 7px; height: 7px; background: #dfe7ef !important; box-shadow: 0 0 0 2px #0a0e15 !important; }
+  #isx-root.orr-en-on .nrb[data-mode="intro"] .nrb-time.fixed .nrb-ev.lock i { width: 5px; height: 5px; background: #6f7f90 !important; opacity: 1; }
+  #isx-root.orr-en-on .nrb[data-mode="intro"] .nrb-time.fixed .nrb-ev.anc i { width: 8px; height: 8px; } #isx-root.orr-en-on .nrb[data-mode="intro"] .nrb-time.fixed .nrb-ev.now i { width: 9px; height: 9px; background: #ecd08f !important; box-shadow: 0 0 0 2px #0a0e15, 0 0 0 4px rgba(236, 208, 143, .45) !important; }
+  #isx-root.orr-en-on .nrb[data-mode="intro"] .nrb-time.fixed .nrb-ev span { position: absolute; left: 50%; top: 19px; font: 600 11px/12px var(--o-lab, "Chakra Petch", sans-serif) !important; letter-spacing: .03em !important; color: #dfe7ef !important; transform: translateX(-50%) !important; opacity: 1; animation: none !important; }
+  #isx-root.orr-en-on .nrb[data-mode="intro"] .nrb-time.fixed .nrb-ev:not(.anc) span { opacity: 0; } #isx-root.orr-en-on .nrb[data-mode="intro"] .nrb-time.fixed .nrb-ev.anc.lock span { color: #98a7b6 !important; }
+  #isx-root.orr-en-on .nrb-ph { position: absolute; left: var(--nrb-tp, 0%); top: 0; transform: translateX(-50%); pointer-events: none; transition: left .45s cubic-bezier(.2, .8, .2, 1); }
+  #isx-root.orr-en-on .nrb-ph span { position: relative; display: block; padding: 2px 6px; border-radius: 3px; background: #ecd08f; color: #14100a; font: 700 12px/13px var(--o-lab, "Chakra Petch", sans-serif); letter-spacing: .04em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  #isx-root.orr-en-on .nrb-ph span::after { content: ""; position: absolute; left: 50%; top: 100%; margin-left: -3.5px; border: 3.5px solid transparent; border-top-color: #ecd08f; border-bottom: 0; }
+  /* a title card keeps its key and its controls */
+  #isx-root[data-era="type"] .orr.en .orr-stage::before { inset: 56px 15px 72px; }
+  #isx-root[data-era="telex"] .orr.en .orr-stage::before { content: none; }   /* the newspaper's double rule ran across the film and the maps */
+}
+.nrb-ph { display: none; } @media (min-width: 641px) { #isx-root.orr-en-on .nrb-ph { display: block; } }
+@media (prefers-reduced-motion: reduce) { #isx-root .nrb-ph { transition: none !important; } } #isx-root.rm .nrb-ph { transition: none !important; }
+
+/* ---------- today's narrator: the drawing in a dark-glass frame, a cool edge of screen light, his own eyes; the card square and grounded ---------- */
+#isx-root .nrb.nrb.nrb[data-who="elias"] .nrb-hy { opacity: 0; animation: none !important; transition: none; }   /* no !important on the opacity: it would outrank the wink itself */
+#isx-root[data-era="now"] .nrb.nrb.nrb[data-who="elias"][data-wink] .nrb-hy { animation: en6-wink 3.2s .5s cubic-bezier(.3, 0, .3, 1) both !important; }
+@keyframes en6-wink { 0%, 100% { opacity: 0; } 18%, 24% { opacity: 1; } 30% { opacity: .25; } 38%, 72% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { #isx-root .nrb.nrb.nrb[data-who="elias"][data-wink] .nrb-hy { animation: none !important; } } #isx-root.rm .nrb.nrb.nrb[data-who="elias"][data-wink] .nrb-hy { animation: none !important; }
+#isx-root[data-era="now"] .nrb[data-mode="intro"] .nrb-hf { background-image: url("narr/elias-holo.webp"); -webkit-mask: linear-gradient(to bottom, #000 80%, transparent 100%); mask: linear-gradient(to bottom, #000 80%, transparent 100%); }   /* the light drawing in both looks: the editorial's ink one was brown on black */
+#isx-root[data-era="now"] .nrb[data-mode="intro"] .nrb-hg { inset: 8px 7px 0; filter: drop-shadow(0 0 1.5px rgba(150, 200, 255, .6)); }
+#isx-root[data-era="now"] .nrb[data-mode="intro"] .nrb-holo::before { opacity: 1; border-radius: 6px; background: linear-gradient(180deg, #111c2c, #080d16); box-shadow: inset 0 0 0 1px rgba(168, 206, 255, .34), inset 14px 0 22px -18px rgba(140, 195, 255, .7), 0 12px 24px -8px rgba(0, 0, 0, .7); }
+@media (min-width: 641px) {
+  #isx-root[data-era="now"] .nrb[data-shape="lens"][data-mode="intro"] .nrb-lens > * { display: none; }
+  #isx-root[data-era="now"] .nrb[data-shape="lens"][data-mode="intro"] .nrb-lens { filter: none; box-sizing: border-box; border-radius: 6px; background: linear-gradient(180deg, rgba(16, 25, 39, .97), rgba(8, 13, 22, .98)); box-shadow: inset 0 0 0 1px rgba(168, 206, 255, .26), 0 18px 32px -14px rgba(0, 0, 0, .8); }
+  #isx-root[data-era="now"] .nrb[data-shape="lens"][data-mode="intro"] .nrb-holo { width: 112px; height: 182px; margin: -56px 0 0; justify-self: end; margin-right: 8px; }
+  #isx-root[data-era="now"] .nrb[data-shape="lens"][data-mode="intro"] .nrb-main { padding: 18px 160px 18px 28px; }
+  #isx-root[data-era="now"] .nrb[data-shape="lens"][data-mode="intro"]:not(.nrb-end) .nrb-next { width: auto; height: 40px; min-width: 0; padding: 0 12px 0 16px; gap: 7px; border-radius: 4px; margin: 0 28px 0 0; background: rgba(236, 208, 143, .08) !important; color: #f4e3b8 !important; box-shadow: inset 0 0 0 1.5px #ecd08f !important; }
+  #isx-root[data-era="now"] .nrb[data-shape="lens"][data-mode="intro"]:not(.nrb-end) .nrb-next:hover { background: #ecd08f !important; color: #14100a !important; filter: none; }
+  #isx-root[data-era="now"] .nrb[data-shape="lens"][data-mode="intro"]:not(.nrb-end) .nrb-next small { display: inline; position: static; width: auto; height: auto; clip-path: none; overflow: visible; opacity: 1; font: 600 13px/1 var(--o-lab, "Chakra Petch", sans-serif); letter-spacing: .12em; text-transform: uppercase; color: inherit; }
+  #isx-root[data-era="now"] .nrb[data-shape="lens"][data-mode="intro"]:not(.nrb-end) .nrb-next b { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #isx-root[data-era="now"] .nrb[data-mode="intro"] .nrb-next :is(svg, path) { stroke: currentColor !important; }
+  /* the last page's key says where it goes, on the card, where Next always stood */
+  #isx-root.orr-en-on .nrb[data-shape="lens"][data-mode="intro"].nrb-end .nrb-next { width: auto; height: 44px; padding: 0 14px 0 18px; gap: 8px; border-radius: 4px; margin: 0 24px 0 0; background: #ecd08f !important; color: #14100a !important; box-shadow: none !important; }
+  #isx-root.orr-en-on .nrb[data-shape="lens"][data-mode="intro"].nrb-end .nrb-next b { position: static; width: auto; height: auto; font: 600 12.5px/1.15 var(--o-lab, "Chakra Petch", sans-serif); letter-spacing: .08em; text-transform: uppercase; color: inherit; max-width: 104px; white-space: normal; text-align: left; }
+  #isx-root.orr-en-on .nrb[data-shape="lens"][data-mode="intro"].nrb-end .nrb-next small { display: none; }
+  #isx-root.orr-en-on .nrb[data-shape="lens"][data-mode="intro"].nrb-end .nrb-main { padding-right: 206px; }
+}
+@media (max-width: 640px) { #isx-root[data-era="now"] .nrb[data-shape="lens"][data-mode="intro"] { border-radius: 8px 8px 0 0; background: linear-gradient(180deg, #101927, #080d16); border-color: rgba(168, 206, 255, .3); }
+  #isx-root[data-era="now"] .nrb[data-shape="lens"][data-mode="intro"] .nrb-holo { width: 84px; height: 128px; top: -80px; }
+  #isx-root[data-era="now"] .nrb[data-shape="lens"][data-mode="intro"] .nrb-next { border-radius: 6px; } }
+
+/* ---------- the note of an illustration: at the foot of the card, or on a plate of its own under the clock; never bare on a coastline ---------- */
+.en4-tri.small { opacity: 1; }
+.en4-tri .nt { text-wrap: balance; margin: 1px 0 0; padding-top: 7px; border-top: 1px solid color-mix(in srgb, currentColor 30%, transparent); font-size: 12px; line-height: 1.3; font-style: italic; } .en4-tri .nt[hidden] { display: none; }
+.en4-tri.type .nt { font: italic 13px/1.25 var(--e5-fell, "IM Fell English", Georgia, serif); color: #3d372f; } .en4-tri.telex { background: #efe9d6; } .en4-tri.telex .nt { color: #2c2823; font-size: 12.5px; } .en4-tri.term .nt { font-size: 15px; font-style: normal; color: #7be69d; }
+@media (max-width: 640px) { .en4-tri .nt { display: none; } }
+@media (min-width: 641px) {
+  #isx-root .orr.stg.en.en6-tri .orr-fn { display: none; }
+  #isx-root .orr.stg.en .orr-fn { width: auto; max-width: 252px; margin-top: 4px; padding: 5px 9px; border-radius: 4px; background: rgba(8, 13, 22, .86); color: #d3dde7; text-shadow: none; font-size: 12px; line-height: 1.35; }
+  #isx-root[data-era="type"] .orr.en .orr-fn { background: rgba(236, 231, 219, .94) !important; color: #2b2620 !important; font-size: 13px !important; } #isx-root[data-era="telex"] .orr.en .orr-fn { background: #efe9d6 !important; color: #2c2823 !important; }
+  #isx-root[data-era="term"] .orr.en .orr-fn { background: rgba(1, 14, 7, .9) !important; color: #8dfcae !important; font-size: 15px !important; text-shadow: none !important; }
+}
+/* the three pillars: every name legible, also of the one that cracked and the one that fell */
+#isx-root .orr-enhs .orr-enh .enh-pil .enh-lb { font-size: 11px; font-weight: 600; fill: #eef3f7; } #isx-root .orr-enhs .orr-enh .enh-ill { fill: #b9c6d2; font-size: 11.5px; }
+#isx-root .orr.stg.b-pilX1 .enh-t1, #isx-root .orr.stg.b-pilX3 .enh-t3 { fill: #d5dee7; } #isx-root .orr.stg.b-pilBr3 .enh-t3 { fill: #c6d1dc; text-decoration-color: #f08a5d; } #isx-root .orr.stg.b-pilH .enh-t1 { fill: #ffd5c1; }
+#isx-root .orr.stg.b-pilX1 .enh-p1, #isx-root .orr.stg.b-pilX3 .enh-p3 { fill: #93a1b1; } #isx-root .orr.stg.b-pilBr3 .enh-p3 { fill: #7c8999; } #isx-root .orr.stg.b-pilH .enh-p1 { fill: #f08a5d; }
+#isx-root[data-era="now"] .orr-enhs .orr-enh .enh-plate { fill: rgba(8, 13, 22, .94); }
+
+/* ---------- the lag: what lay over the stage and was filtered again on every picture ---------- */
+/* a canvas or drawing that a map hides is taken off the page, not only made clear: at opacity 0 it was still filtered and blended */
+#isx-root.en5-mapon .orr.en .orr-stage > :is(svg.orr-svg, canvas.orr-light, .orr-en5w) { visibility: hidden; transition: opacity .5s cubic-bezier(.2, .8, .2, 1), visibility 0s .5s; }
+#isx-root:is([data-era="type"], [data-era="telex"], [data-era="term"]) .orr.en .orr-stage > canvas.orr-light.fx { display: none; }
+#isx-root[data-film] .orr.en .orr-stage > canvas.orr-light { visibility: hidden; }
+/* the American era without its reel: the drawing in its own light colours on the film's blue, no filter and no blend (it was turned grey, inverted and multiplied: near black on blue, and the costliest layer of the telling) */
+#isx-root[data-era="telex"]:not([data-film]) .orr.en .orr-stage > :is(svg.orr-svg, svg.orr-enhs) { filter: none; mix-blend-mode: normal; }
+#isx-root[data-era="telex"]:not([data-film]) .orr.en .orr-stage > canvas.orr-light { filter: none; mix-blend-mode: normal; -webkit-mask: none; mask: none; opacity: .5; }
+#isx-root[data-era="telex"]:not([data-film]) .orr.en .orr-svg text { fill: #f6ecd2 !important; stroke: #234a5e !important; stroke-width: 4px !important; paint-order: stroke; } #isx-root[data-era="telex"]:not([data-film]) .orr.en .orr-svg :is(.us .c, .orr-sun .co) { fill: #f2e2bc !important; }
+#isx-root[data-era="telex"]:not([data-film]) .orr.en .orr-svg :is(.en-cw.en-core, .en-cw.en-bloc) { fill: #f08a5d !important; stroke: #f9d3bd !important; } #isx-root[data-era="telex"]:not([data-film]) .orr.en .orr-svg :is(.ev5-l, .ev5-m, .ev5-ic path) { stroke: #f6ecd2 !important; }
+#isx-root[data-era="telex"]:not([data-film]) .orr-stage .orr-en5w { --w-ink: #f8efd8; --w-ink2: #dfe6d8; --w-red: #ffab8c; --w-au: #f5cd74; --w-auF: #e2a92c; --w-auD: #6b4e12; --w-gl: #f0c25c; --w-sep: #d9c39a; --w-halo: #24506a; --w-bld: #f0e4c4; }
+/* the grain: the same texture as black with transparency, moved by transform only, without the overlay blend that read the whole stage back */
+#isx-root[data-era="telex"]:not([data-film]) .orr.en .orr-stage::after { background-image: url("look/film-grain-k.png"); mix-blend-mode: normal; opacity: calc(var(--am-grain) * .55); will-change: transform; }
+/* the reel: its light breathes by opacity, its specks move by transform */
+@keyframes en5-breathe { 0%, 100% { opacity: 1; } 30% { opacity: .965; } 64% { opacity: .985; } }
+#isx-root[data-film="c"] .en4-fx .d { inset: -90px; } #isx-root.en4-run[data-film="c"] .en4-fx .d { animation: en6-dust 1.2s steps(1) infinite; will-change: transform; }
+@keyframes en6-dust { 0% { transform: none; opacity: .55; } 22.222% { transform: translate(71px, -38px); opacity: .4; } 33.333% { transform: translate(-64px, 52px); opacity: .6; } 55.556% { transform: translate(38px, 77px); opacity: .35; } 66.667% { transform: translate(-82px, -61px); opacity: .5; } 88.889% { transform: translate(55px, 24px); opacity: .45; } }
+#isx-root[data-film="c"] .orr.en .orr-stage > .orr-en5w { filter: none; }
+#isx-root.en4-run .orr.en .orr-stage > svg.orr-svg[style*="mask-image: linear"] { animation: none !important; }   /* a masked drawing is painted again at every step of the weave */
+
+/* ---------- the reel from edge to edge; the clock and the card on its frame; the archive under the bar ---------- */
+@media (min-width: 641px) {
+  #isx-root[data-film="c"] .orr.en .orr-ct { transform: translateX(34px); }
+  .en4-plate { top: 72px !important; }
+  #isx-root .en5-mk.full .cap { top: 58px; } #isx-root .en5-mk.full.ingate .cap { top: 14px; }
+}
+.en4-plate .it:is([data-kind="frame"], [data-kind="pano"]) figure::before { left: 8%; right: 62%; }   /* the tape holds the picture, not its caption */
+#isx-root .en5-mk .la .ldr { fill: none; stroke: var(--mk-ink); stroke-width: 1.2; vector-effect: non-scaling-stroke; } #isx-root .en5-mk .la .ldd { fill: var(--mk-ink); }
+/* the telex map's second lines: upright, larger, a thinner halo (thin italics in a thick halo could not be read on the sea) */
+#isx-root .en5-mk[data-era="telex"] { --mk-d: 600 13px/1 "Source Serif 4", "Old Standard TT", Georgia, serif; --mk-ink2: #33271a; } #isx-root[data-era="telex"]:not([data-film]) .orr.en .en5-mk[data-era="telex"] { --mk-ink2: #33271a; --mk-halo: #efdcae; } #isx-root .en5-mk[data-era="telex"] .la.sm .d { font-size: 12.5px !important; } #isx-root .en5-mk[data-era="telex"] .n { stroke-width: 4.5px; }
+
+/* ---------- the end card's way forward ---------- */
+#en4-land .go6 { display: flex; flex-wrap: wrap; gap: 12px; margin: 26px 0 0; }
+#en4-land .go6 .b { all: unset; box-sizing: border-box; min-height: 46px; padding: 0 20px; display: inline-flex; align-items: center; gap: 9px; border-radius: 4px; cursor: pointer; font: 600 13px/1.2 var(--o-lab, "Chakra Petch", sans-serif); letter-spacing: .1em; text-transform: uppercase; color: #f4e3b8; box-shadow: inset 0 0 0 1.5px rgba(236, 208, 143, .7); transition: background-color .2s, color .2s; }
+#en4-land .go6 .b.pri { background: #ecd08f; color: #14100a; box-shadow: none; } #en4-land .go6 .b:hover { background: #f8e2a8; color: #14100a; } #en4-land .go6 .b:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+@media (max-width: 640px) { #en4-land .go6 { margin-top: 18px; } #en4-land .go6 .b { width: 100%; justify-content: center; } }
+/* the orrery's names while it is told: crisp, and off where the scene is not about them */
+#isx-root .orr-svg .orr-rl.en6-off { display: none; } #isx-root .orr-svg .orr-ld6 { fill: none; stroke: #cfdae6; stroke-width: .8; opacity: .6; }
+#isx-root[data-era="now"] .orr.en .orr-svg .orr-rl { fill: #aebccb; opacity: 1; }
+.en4-plate .it:is([data-kind="frame"], [data-kind="pano"]) figcaption .kd { color: #e0c98f; line-height: 1.35; }
+@media (min-width: 641px) { #isx-root[data-film="c"] .en5-strip .edge { top: auto; bottom: calc(var(--gb) - 12px); right: 64px; transform: none; font-size: 9px; line-height: 10px; } }
+#isx-root[data-era="now"] .orr.en .orr-svg text.ol { fill: #e9eff5; }
+@media (min-width: 641px) { .en4-plate .it.pap { --kw: clamp(300px, 31vw, 480px); } }
+@media (max-width: 640px) { #isx-root .orr-enhs .orr-enh .enh-nt { paint-order: stroke; stroke: rgba(8, 13, 22, .85); stroke-width: 3.5px; stroke-linejoin: round; fill: #eef3f7 !important; } #isx-root[data-era="type"] .orr-enhs .orr-enh .enh-nt { stroke: #ece7da; fill: #2b2620 !important; } #isx-root[data-era="telex"] .orr-enhs .orr-enh .enh-nt { stroke: #24506a; fill: #f8efd8 !important; } #isx-root[data-era="telex"][data-film] .orr-enhs .orr-enh .enh-nt { stroke: none; fill: #101010 !important; } }
+@media (min-width: 641px) { #isx-root .orr.stg.en.b-hand .orr-dock .orr-pc { transform: translateY(-66px); } }   /* the last page's Play stands above the bar */
+@media (max-width: 640px) { #isx-root .nrb[data-shape="lens"][data-mode="intro"] .nrb-rail:has(.nrb-sub:not([hidden])) { flex-direction: row; flex-wrap: wrap; align-items: center; align-content: center; justify-content: flex-start; height: 34px; gap: 3px 8px; } #isx-root .nrb[data-shape="lens"][data-mode="intro"] .nrb-rail:has(.nrb-sub:not([hidden])) .nrb-name { flex: 0 0 100%; } #isx-root .nrb[data-shape="lens"][data-mode="intro"] .nrb-rail:has(.nrb-sub:not([hidden])) .nrb-meta { flex: 0 1 auto; max-width: 44%; } #isx-root .nrb[data-shape="lens"][data-mode="intro"] .nrb-rail .nrb-sub { flex: 0 1 auto; min-width: 0; max-width: 52%; margin: 0; height: 18px; padding: 0 8px; box-sizing: border-box; } }
+@media (max-width: 640px) {   /* a phone: the same word on the key in every era, and the last page's key inside the sheet */
+  #isx-root[data-era="now"] .nrb[data-shape="lens"][data-mode="intro"]:not(.nrb-end) .nrb-next small { display: inline; position: static; width: auto; height: auto; clip-path: none; overflow: visible; opacity: 1; font: 600 13px/1 var(--o-lab, "Chakra Petch", sans-serif); letter-spacing: .12em; text-transform: uppercase; color: inherit; }
+  #isx-root[data-era="now"] .nrb[data-shape="lens"][data-mode="intro"]:not(.nrb-end) .nrb-next b { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #isx-root.orr-en-on .nrb[data-shape="lens"][data-mode="intro"].nrb-end .nrb-next { flex: 0 1 auto; max-width: 138px; padding: 0 10px 0 12px; } #isx-root.orr-en-on .nrb[data-shape="lens"][data-mode="intro"].nrb-end .nrb-next b { white-space: normal; font-size: 11.5px; line-height: 1.15; letter-spacing: .06em; text-align: left; }
+}
+/* EN-6 · a short laptop screen: one card at a time on the left, and an archive piece that ends above the narrator's card */
+#isx-root[data-era="now"] .orr.stg.en[data-en="l2x"] .enh-arr { opacity: 0 !important; visibility: hidden; }   /* “where the centre stood” lay over the shells bars of the United States on the pages set in 2026 */
+@media (min-width: 641px) and (max-height: 780px) {
+  #isx-root .orr.stg.en:has(.en5-mini.on) .enh-pil { opacity: 0 !important; visibility: hidden; }
+  #isx-root .en4-plate.on .it figcaption .why { display: none; }
+}
+@media (max-width: 640px) {   /* EN-6 · a phone's title cards: the order's card stands under the row of beats, nothing is written through it, and no clock behind a newspaper */
+  #isx-root.en4-cardbeat .en4-tri.big { translate: 0 26px; }
+  #isx-root.en4-cardbeat .orr.en[data-en="e-y1944"] .orr-enck { translate: 0 92px; }
+  #isx-root.en4-cardbeat[data-era="telex"] .nrb[data-mode="intro"] :is(.nrb-b, .nrb-play, .nrb-era) { color: #16130f !important; opacity: 1 !important; }
+}
+#isx-root.en4-cardbeat .nrb[data-mode="intro"] :is(.nrb-says, .nrb-rail) * { visibility: hidden !important; }   /* a line that had been told to its end set its own letters visible again, through the card */
+#isx-root.orr-cmp #en6-top .fr { display: none !important; }   /* one lit key at a time: the open comparison */
+/* EN-6 · the entry screen under the top bar: one screen without a scroll on a laptop, its first line clear of the bar, the map's source beside the title, not through it */
+@media (min-width: 641px) and (max-height: 820px) {
+  #en4-land.intro .c3 .strip { height: 26px; margin-bottom: 8px; } #en4-land.intro .three { margin-top: 12px; } #en4-land.intro .c3 { padding-top: 11px; padding-bottom: 11px; }
+  #en4-land.intro .eras5 { margin-top: 9px; gap: 4px 10px; } #en4-land.intro .auto5 { margin-top: 8px; margin-bottom: 8px; }
+}
+/* EN-6 · the film leader’s title: its own grain without a blend */
+.en5-lead .ttl::after { mix-blend-mode: normal; opacity: .1; }

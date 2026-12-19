@@ -72,7 +72,7 @@
     parts.era.addEventListener('click', function () { eraAsk(true); });
     parts.cfKeep.addEventListener('click', function () { eraAsk(false); });
     /* EN-5d (Elias, 18 Dec: “a reader can skip to a certain era like with the story”): the confirm lists every other era, not only the next one */
-    parts.cfb.addEventListener('click', function (e) { var b = e.target.closest('.nrb-cf-go'); if (!b) return; var j = +b.dataset.j; eraAsk(false, true); if (j >= 0) { autoClear(); go(j); } });
+    parts.cfb.addEventListener('click', function (e) { var b = e.target.closest('.nrb-cf-go'); if (!b) return; var j = +b.dataset.j; eraAsk(false, true); if (j === -2) { if (cur && cur.freely) cur.freely(); return; } if (j >= 0) { autoClear(); go(j); } });
     parts.skip.addEventListener('click', function () { if (cur && cur.mode === 'line' && cur.alt) { var a = cur.alt; close('alt'); try { a.fn(); } catch (e) { /* ignore */ } return; } skip(); });
     parts.x.addEventListener('click', function () { close('close'); });
     parts.says.addEventListener('click', function (e) { if (e.target.closest('dfn')) return; next(); });
@@ -156,6 +156,7 @@
       parts.cfQ.textContent = fwd ? 'The argument rests on the whole cycle; skip anyway?' : 'Go back to an earlier era?';
       Array.prototype.forEach.call(parts.cfb.querySelectorAll('.nrb-cf-go'), function (b) { parts.cfb.removeChild(b); });
       T.forEach(function (t) { var y = eraYear(t.j), b = document.createElement('button'); b.type = 'button'; b.className = 'nrb-b plain nrb-cf-go'; b.dataset.j = String(t.j); b.textContent = (t.fwd ? 'Skip to ' : 'Back to ') + (y || 'this era'); parts.cfb.appendChild(b); });
+      if (cur.freely) { var fb = document.createElement('button'); fb.type = 'button'; fb.className = 'nrb-b plain nrb-cf-go'; fb.dataset.j = '-2'; fb.textContent = 'Explore freely'; parts.cfb.appendChild(fb); }   /* EN-6: the way out stands beside the eras, on a phone too */
       if (AU.on) auto(false); try { parts.cfKeep.focus({ preventScroll: true }); } catch (e) { /* no focus */ } }
     else if (!quiet) { try { parts.era.focus({ preventScroll: true }); } catch (e) { /* no focus */ } } }
   function clearCues() { cueT.forEach(clearTimeout); cueT = []; }
@@ -182,8 +183,10 @@
   function evOf(i) { var T = cur.time, e = 0; for (var k = 0; k < T.length; k++) if (T[k].at <= i) e = k; return e; }
   function timeBuild() {
     var T = cur.time, h = '<i class="nrb-tt"><i class="nrb-tf"></i></i>';
-    T.forEach(function (e, k) { h += '<button type="button" class="nrb-ev lock" data-k="' + k + '" style="left:' + (k / (T.length - 1) * 100).toFixed(2) + '%" disabled><i></i><span>' + esc(e.y) + '</span></button>'; });
-    parts.time.innerHTML = h; parts.time.hidden = false;
+    var an = cur.anchors || null;   /* EN-6 (19 Dec 2026): the big years stand at fixed places along the bar, dim until they are reached; the year that is told rides on the playhead (they used to move and vanish under the pointer) */
+    T.forEach(function (e, k) { h += '<button type="button" class="nrb-ev lock' + (an && (an.indexOf(String(e.y)) >= 0 && !(e.y === '2026' && k < T.length - 1)) ? ' anc' : '') + '" data-k="' + k + '" style="left:' + (k / (T.length - 1) * 100).toFixed(2) + '%" disabled><i></i><span>' + esc(e.y) + '</span></button>'; });
+    if (an) h += '<b class="nrb-ph" aria-hidden="true"><span></span></b>';
+    parts.time.classList.toggle('fixed', !!an); parts.time.innerHTML = h; parts.time.hidden = false;
   }
   function timeSync() {
     var T = cur.time, e = evOf(bi), fresh = e > cur.tmax; if (fresh) cur.tmax = e;
@@ -194,9 +197,10 @@
     var nT = T.length, step = parts.time.clientWidth / Math.max(1, nT - 1), tight = step < 43, show = [];
     if (tight) { var lw = function (x) { return String(T[x].y).length * 6.4 + 8; }, last = -1e9, lastW = 0; show[e] = 1;
       for (var x = 0; x < nT; x++) { var px = x * step; if (x === e) { last = px; lastW = lw(x); continue; } if (px - last >= (lastW + lw(x)) / 2 + 3 && Math.abs(px - e * step) >= (lw(x) + lw(e)) / 2 + 3) { show[x] = 1; last = px; lastW = lw(x); } } }
+    var an = cur.anchors, hd = parts.time.querySelector('.nrb-ph span'); if (hd) hd.textContent = cur.yearOf && cur.yearOf() || String(T[e].y);
     Array.prototype.forEach.call(parts.time.querySelectorAll('.nrb-ev'), function (b, k) {
-      var open = k <= cur.tmax, hid = tight && !show[k];
-      b.className = 'nrb-ev ' + (k === e ? 'now' : open ? 'done' : 'lock') + (hid ? ' hid' : '') + (fresh && k === e && !rm() ? ' pop' : ''); b.disabled = !open;
+      var open = k <= cur.tmax, anc = b.classList.contains('anc'), hid = an ? !anc : tight && !show[k];
+      b.className = 'nrb-ev ' + (anc ? 'anc ' : '') + (k === e ? 'now' : open ? 'done' : 'lock') + (hid ? ' hid' : '') + (fresh && k === e && !rm() ? ' pop' : ''); b.disabled = !open;
       b.title = open ? T[k].y + ' · ' + T[k].t : ''; b.setAttribute('aria-label', open ? T[k].y + ': ' + T[k].t + (k === e ? ' (now)' : '. Go back here') : 'Not reached yet'); if (k === e) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
     });
     return T[e];
@@ -314,7 +318,7 @@
     if (!el) build();
     if (cur) drop('replace');
     var my = ++seq;
-    cur = { id: o.id, mode: mode, who: o.who, pace: o.pace || null, time: mode === 'intro' && o.time && o.time.length > 1 && skinOf(o.who) === 'lens' ? o.time : null, tmax: -1, beats: o.beats, meta: o.meta, onBeat: o.onBeat, onCue: o.onCue, onPage: o.onPage, onEnd: o.onEnd, hold: o.hold || null, eraOf: o.eraOf || null, link: o.link || null, place: o.place, endLabel: o.endLabel, speed: o.speed, alt: o.alt || null, noSkip: !!o.noSkip, autoplay: !!o.autoplay && mode === 'intro', mark: o.mark || null, extra: o.extra || null, busy: o.busy || null, rows: o.rows || (mode === 'line' ? 0 : (PH() ? (window.innerHeight >= 780 ? 6 : 5) : (softOf(o.who) ? (window.innerHeight >= 740 ? 4 : 3) : 4))),   /* EN-5c-pick6 (Elias, 17 Dec: “the text box should be a little bit bigger”): the lens holds four lines where the window is tall enough, so fewer sentences break across pages */ back: document.activeElement && document.activeElement !== document.body ? document.activeElement : null, keep: !!o.keepFocus };
+    cur = { id: o.id, mode: mode, who: o.who, pace: o.pace || null, time: mode === 'intro' && o.time && o.time.length > 1 && skinOf(o.who) === 'lens' ? o.time : null, tmax: -1, beats: o.beats, meta: o.meta, onBeat: o.onBeat, onCue: o.onCue, onPage: o.onPage, onEnd: o.onEnd, hold: o.hold || null, eraOf: o.eraOf || null, link: o.link || null, place: o.place, endLabel: o.endLabel, speed: o.speed, alt: o.alt || null, noSkip: !!o.noSkip, yearOf: o.yearOf || null, anchors: o.anchors || null, freely: o.freely || null, autoplay: !!o.autoplay && mode === 'intro', mark: o.mark || null, extra: o.extra || null, busy: o.busy || null, rows: o.rows || (mode === 'line' ? 0 : (PH() ? (window.innerHeight >= 780 ? 6 : 5) : (softOf(o.who) ? (window.innerHeight >= 740 ? 4 : 3) : 4))),   /* EN-5c-pick6 (Elias, 17 Dec: “the text box should be a little bit bigger”): the lens holds four lines where the window is tall enough, so fewer sentences break across pages */ back: document.activeElement && document.activeElement !== document.body ? document.activeElement : null, keep: !!o.keepFocus };
     el.dataset.mode = mode; el.dataset.tab = o.id; who(o.who);
     parts.skip.textContent = mode === 'line' ? (o.alt ? o.alt.label : '') : PH() ? 'Skip' : (o.skip || 'Skip the introduction');
     if (mode !== 'line' && o.skipLabel) parts.skip.setAttribute('aria-label', o.skipLabel); else parts.skip.removeAttribute('aria-label'); parts.skip.title = mode !== 'line' && o.skipLabel ? o.skipLabel + ' (Esc)' : '';
@@ -377,6 +381,8 @@
     say: function (o) { return start({ id: o.id, who: o.who, beats: [{ pages: o.pages || [{ s: o.s }], next: o.next || 'Carry on' }], meta: o.meta, onEnd: o.onEnd, place: o.place, alt: o.alt, keepFocus: o.keepFocus !== false }, 'line'); },
     close: function (why) { close(why || 'close'); }, next: next, back: back, skip: skip, go: go, auto: function (on) { if (on == null) return AU.on; auto(on); return AU.on; }, chip: chip, chipOff: chipOff, ready: ready, relay: relay,
     skins: SK, get on() { return cur ? cur.id : null; }, get mode() { return cur ? cur.mode : null; },
+    /* EN-6: the year on the header and on the playhead, when the picture's own clock turns within a scene */
+    year: function (t) { if (!cur || cur.mode === 'line' || !cur.time) return; var b = parts.meta && parts.meta.querySelector('b'), p = parts.time.querySelector('.nrb-ph span'); if (b && b.textContent !== t) b.textContent = t; if (p && p.textContent !== t) p.textContent = t; },
     where: function () { return cur ? { id: cur.id, mode: cur.mode, beat: bi, beats: cur.beats.length, page: pi, pages: pg.length, sent: pg[pi] ? cur.beats[bi].pages.indexOf(pg[pi].src) : 0, sub: pg[pi] ? pg[pi].sub : 0, subs: pg.filter(function (q) { return pg[pi] && q.src === pg[pi].src; }).length, typing: !!(window.LINE && window.LINE.typing && window.LINE.typing()), text: pg[pi] ? pg[pi].s : '', fired: (fired || []).slice(), room: F.room, px: F.px, get rect() { var r = el.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)]; } } : null; },
     pagesOf: function (beat, rows) { if (!el) build(); var h = el.hidden; el.hidden = false; fit(rows || (PH() ? 5 : 4)); var r = paginate(beat, F.room).map(function (p) { return { s: p.s, cue: p.cue, h: tall(p.s) }; }); el.hidden = h; return { room: F.room, pages: r }; }
   };

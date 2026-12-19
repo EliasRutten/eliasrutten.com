@@ -39,7 +39,7 @@
 #isx-root[data-era="telex"] .orr.en[data-en="cmp-cw"] .orr-svg text.ol { fill: #f6ecd2 !important; stroke: #1e4152 !important; } #isx-root[data-era="telex"] .orr.en[data-en="cmp-cw"] .orr-svg text.orr-ent { fill: #ffd9bd !important; stroke: #1e4152 !important; stroke-width: 3px; paint-order: stroke; }
 #isx-root[data-era="telex"] .orr.en[data-en="cmp-cw"] .orr-svg :is(.en-cw.en-core, .en-cw.en-bloc) { fill: #f08a5d !important; stroke: #f9d3bd !important; } #isx-root[data-era="telex"] .orr.en[data-en="cmp-cw"] .orr-svg :is(.us .c, .orr-sun .co) { fill: #f2e2bc !important; }
 
-#isx-root[data-era="telex"] .orr.en[data-en="cmp-cw"] :is(.orr-fn, .enh-nt) { fill: #f6ecd2 !important; color: #f6ecd2 !important; }
+#isx-root[data-era="telex"] .orr.en[data-en="cmp-cw"] .enh-nt { fill: #f6ecd2 !important; }
 
 @media (max-width: 640px) {
   #isx-root .en5-cmp { gap: 9px; padding: 12px 13px 9px; --fs: 14.5px; --ls: 11.5px; } #isx-root .en5-cmp[data-era="type"] { --fs: 16px; --ls: 12.5px; } #isx-root .en5-cmp[data-era="telex"] { --fs: 13px; --ls: 11.5px; } #isx-root .en5-cmp[data-era="term"] { --fs: 18px; }
@@ -52,3 +52,31 @@
   #isx-root .orr.en .orr-svg text.ent-gb.ent-nm { font-size: 11px !important; letter-spacing: .02em !important; }
 }
 @media (prefers-reduced-motion: reduce) { .en5-cmpmk { animation: none; } }
+
+/* ================= EN-6 · 19 Dec 2026 · the four orders side by side, and the way out ================= */
+#isx-root .en6-scr { position: fixed; inset: 0; z-index: 70; cursor: pointer; background: linear-gradient(180deg, transparent 55%, rgba(3, 6, 12, .32)); } #isx-root .en6-scr[hidden] { display: none; }
+#isx-root .en5-cmp .en6-x { position: fixed; z-index: 77; right: 18px; top: 58px; height: 40px; padding: 0 16px 0 13px; display: inline-flex; align-items: center; gap: 7px; border-radius: 4px; background: #0a0e15; color: #f4e3b8; box-shadow: inset 0 0 0 1.5px #ecd08f, 0 8px 22px -8px rgba(0, 0, 0, .7); font: 600 12.5px/1 var(--o-lab, "Chakra Petch", "Saira", sans-serif); letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
+#isx-root .en5-cmp .en6-x span { font-size: 20px; line-height: 1; margin-top: -2px; } #isx-root .en5-cmp .en6-x i { font-style: normal; opacity: .55; } #isx-root .en5-cmp .en6-x b { font-weight: inherit; }
+#isx-root .en5-cmp .en6-x:hover { background: #ecd08f; color: #14100a; } #isx-root .en5-cmp .en6-x:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+#isx-root .en5-cmp .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+#isx-root .orr.en[data-en="cmp-cw"] .orr-stage > canvas.orr-light { visibility: hidden; }
+@media (min-width: 641px) {
+  #isx-root .en5-cmp.c4t { --g: 148px repeat(4, minmax(0, 1fr)); gap: 0; padding: 14px 18px 12px; }
+  #isx-root .en5-cmp.c4t .tabs { display: grid; grid-template-columns: var(--g); gap: 6px; } #isx-root .en5-cmp.c4t .tabs .tab:first-child { grid-column: 2; }
+  #isx-root .en5-cmp.c4t .tab { min-height: 42px; padding: 4px 8px; font-size: 14.5px; gap: 7px; } #isx-root .en5-cmp.c4t .tab.on { border-radius: var(--r) var(--r) 0 0; }
+  #isx-root .en5-cmp.c4t .ft { position: absolute; left: 18px; top: 14px; width: 142px; display: block; } #isx-root .en5-cmp.c4t .ft :is(.bk, .ky) { display: none; }
+  #isx-root .en5-cmp.c4t .hd { width: 100%; min-width: 0; min-height: 42px; padding: 3px 6px; font-size: 12px; line-height: 1.2; text-align: center; }
+  #isx-root .en5-cmp.c4t .rw { display: grid; grid-template-columns: var(--g); gap: 0 6px; } #isx-root .en5-cmp.c4t .rw + .rw > * { border-top: 1px solid color-mix(in srgb, var(--ln) 45%, transparent); }
+  #isx-root .en5-cmp.c4t .rw > .l { margin: 0; padding: 8px 8px 8px 0; display: flex; align-items: center; gap: 9px; color: var(--ink); font-size: 12.5px; line-height: 1.2; } #isx-root .en5-cmp.c4t .rw > .l svg { width: 24px; height: 24px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+  #isx-root .en5-cmp.c4t .ce { display: flex; align-items: center; padding: 8px 10px; gap: 0; cursor: pointer; min-height: 40px; } #isx-root .en5-cmp.c4t .ce .v { font-size: calc(var(--fs) - .5px); line-height: 1.24; color: var(--ink); }
+  #isx-root .en5-cmp.c4t .ce:hover { background: color-mix(in srgb, var(--ln) 12%, transparent); } #isx-root .en5-cmp.c4t .ce.on { background: color-mix(in srgb, var(--ac) 16%, transparent); box-shadow: inset 1px 0 0 var(--ln), inset -1px 0 0 var(--ln); cursor: default; } #isx-root .en5-cmp.c4t .ce.pk { background: color-mix(in srgb, var(--ac) 26%, transparent); }
+  #isx-root .en5-cmp.c4t .rw:last-child .ce.on { box-shadow: inset 1px 0 0 var(--ln), inset -1px 0 0 var(--ln), inset 0 -1px 0 var(--ln); }
+  #isx-root .en5-cmp.c4t[data-era="telex"] { --fs: 13.5px; } #isx-root .en5-cmp.c4t[data-era="term"] { --fs: 18px; } #isx-root .en5-cmp.c4t[data-era="type"] { --fs: 16px; }
+}
+@media (max-width: 640px) { #isx-root .en5-cmp .en6-x { right: 8px; top: 56px; height: 44px; } #isx-root .en5-cmp .en6-x :is(i, b) { display: none; } #isx-root.orr-cmp .orr.en .orr-fn { display: none; } }
+/* America's order, drawn in the grammar of Britain's plate (v2/orderin.js drawCmp) */
+#isx-root .orr-stage .orr-en5w .cring { fill: none; stroke: #f2e2bc; stroke-width: 1; opacity: .5; } #isx-root .orr-stage .orr-en5w .cring.red { stroke: #f4a582; stroke-dasharray: 3 4; opacity: .7; }
+#isx-root .orr-stage .orr-en5w .ctie { fill: none; stroke: #f6ecd2; stroke-width: 1.9; } #isx-root .orr-stage .orr-en5w .ctie.p { stroke: #f3c45a; stroke-dasharray: 6 4; } #isx-root .orr-stage .orr-en5w .ctie.w { stroke: #f08a5d; } #isx-root .orr-stage .orr-en5w .ctie.s { stroke: #f08a5d; stroke-dasharray: 5 4; }
+#isx-root .orr-stage .orr-en5w .cpl { fill: #f6ecd2; stroke: #1d3f50; stroke-width: 1.5; } #isx-root .orr-stage .orr-en5w .cpl.p { fill: #f3c45a; } #isx-root .orr-stage .orr-en5w .cpl:is(.w, .s) { fill: #f08a5d; }
+#isx-root .orr-stage .orr-en5w .chub { fill: #f6ecd2; stroke: #1d3f50; stroke-width: 2; } #isx-root .orr-stage .orr-en5w .chub.red { fill: #f08a5d; }
+#isx-root .orr-stage .orr-en5w text:is(.on, .ckey) { fill: #fbf3de; stroke: #24506a; stroke-width: 4px; } #isx-root .orr-stage .orr-en5w text.big { letter-spacing: .09em; } #isx-root .orr-stage .orr-en5w text.ckey { font-weight: 500; letter-spacing: .02em; }

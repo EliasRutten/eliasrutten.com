@@ -291,6 +291,8 @@
         const cyN = dx < 1 ? narT - 8 - b * Math.sqrt(Math.max(0, 1 - dx * dx)) : 1e9, cyB = barT - 8 - b, cy = Math.min(oy + hl / 2, cyN, cyB);
         hl = Math.max(160, Math.round(2 * (cy - oy)));
       }
+      /* EN-6 (19 Dec 2026): while the order is told (or compared) the box of words and its bar stand under the picture; the picture ends above them (the foot of Britain's ring, its names and 2025's rim lay behind the box) */
+      if (!compact && !full && X.orrTell && X.orrTell()) hl = Math.max(200, Math.min(hl, H - (innerHeight >= 740 ? 256 : 232) - oy));
       stage.style.setProperty('--boxw', wp + 'px'); stage.style.setProperty('--boxc', (ox + wp / 2) + 'px');
       const m = 'linear-gradient(to right, transparent ' + Math.max(0, ox - 26) + 'px, #000 ' + (ox + 6) + 'px, #000 ' + (W - oxr - 6) + 'px, transparent ' + Math.min(W, W - oxr + 26) + 'px), linear-gradient(to bottom, transparent ' + Math.max(0, oy - 12) + 'px, #000 ' + (oy + 4) + 'px, #000 ' + (oy + hl) + 'px, transparent ' + (oy + hl + 22) + 'px)';
       boxMask = m; maskOn = null; maskSync();
@@ -375,7 +377,12 @@
     const MAIN = 2.5;   /* % of world GDP: the phone's rule for a name that always shows */
     /* OR9: the economies named as context are a fixed set, the ones whose share reaches 2.5% in some year from 1995 to 2026 (eleven with the two centres), so no name appears or goes as the years move */
     const big = q => { if (q.__big === undefined) { const a = q.d && q.d.share ? q.d.share.filter(v => v != null) : []; q.__big = a.length ? Math.max.apply(null, a) >= MAIN : false; } return q.__big; };
+    /* EN-6 (19 Dec 2026): 2016's picture carried twenty names at once (the rings', China's institutions', the allies' and the havens'). While the order is told, a scene
+       shows the names it is about: which bodies (besides the two centres and the ends of its money lines), whether the rings are named, whether the institutions are */
+    const TELL = { l11: ['JPN', 'DEU', 'GBR', 'FRA', 'ITA', 'CAN'], billion: ['IND'], trips: [], moscow: ['RUS'], crisis: ['RUS'], l16: ['RUS'], l17: ['RUS'], l18: ['RUS'], interregnum: ['RUS', 'JPN', 'DEU', 'GBR', 'IND'], 'cmp-26': ['RUS'] }, RINGS6 = /^(pyramid|again|l12|trips|recycle|interregnum|cmp-95)$/, ARCS6 = /^(moscow|crisis|l16|l17|l18|interregnum|cmp-26)$/;
+    const telling = () => { if (full || !(EN && EN.on()) || !(X.orrTell && X.orrTell())) return null; const id = wrap.dataset.en || ''; return { id, names: TELL[id] || [], rings: RINGS6.test(id), arcs: ARCS6.test(id) }; };
     const nameMode = q => {
+      const t6 = telling(); if (t6 && !q.core && !q.bk && !st.fl.has('aln') && !(st.allNames || st.pin)) return t6.names.includes(q.iso) ? 'all' : 'off';
       if (q.core) return st.fl.has(q.china ? 'cn' : 'us') ? 'lit' : 'off';
       if (q.iso === 'RUS' && !q.bk) { if (!st.fl.has('ru')) return 'off'; if (st.fl.has('ruN')) return 'all'; }   /* OR10: Russia from the prologue's sentence that names it */
       if (st.fl.has('aln') && !q.bk && ALLY.has(q.iso)) return big(q) ? 'all' : 'off';   /* OR10: the prologue's allies, the largest of them named while the sentence is about them */
@@ -458,7 +465,7 @@
         if (fc1.textContent !== tx) fc1.textContent = tx; fc1.hidden = !tx; }
       /* after the split, the dark lane between the two systems carries its name */
       if (!st.step && g.e >= .9 && st.fl.has('curt')) { const PB = C.pbox(), t = word('curt', 'ctn'); t.textContent = 'Silicon curtain';
-        const yW = Sy(PB.oy + PB.hl * (compact ? .7 : .5)), short = compact && !L.ph && yW > Sy(PB.oy + PB.hl) - 96;   /* OR-B1: a short phone (360 × 740) has no room for the name upright between China's arcs and the rim's foot: it lies across the lane, just above the foot */
+        const yW = Sy(PB.oy + PB.hl * (compact ? .7 : X.cmp && X.cmp.on ? .76 : .5)), short = compact && !L.ph && yW > Sy(PB.oy + PB.hl) - 96;   /* OR-B1: a short phone (360 × 740) has no room for the name upright between China's arcs and the rim's foot: it lies across the lane, just above the foot */
         if (short) { const x = Sx(L.cx), y = Sy(PB.oy + PB.hl) - 34; t.removeAttribute('transform'); t.setAttribute('x', x.toFixed(1)); t.setAttribute('y', y.toFixed(1)); t.setAttribute('text-anchor', 'middle'); st.curtLab = [x - 62, y - 10, x + 62, y + 4]; }
         else if (!L.ph) { const x = Sx(L.cx), y = yW;   /* phones: below the names of China's arcs */ t.setAttribute('x', x.toFixed(1)); t.setAttribute('y', (y + 4).toFixed(1)); t.setAttribute('text-anchor', 'middle'); t.setAttribute('transform', 'rotate(-90 ' + x.toFixed(1) + ' ' + y.toFixed(1) + ')'); st.curtLab = [x - 8, y - 64, x + 8, y + 64]; }
         else { const x = Sx(PB.ox) + 12, y = Sy(PB.oy + PB.hl * .5) + 4; t.removeAttribute('transform'); t.setAttribute('x', x.toFixed(1)); t.setAttribute('y', y.toFixed(1)); t.setAttribute('text-anchor', 'start'); st.curtLab = [x - 4, y - 10, x + 124, y + 4]; }
@@ -846,7 +853,7 @@
     wrap.dataset.layer = st.layer;
     EN = X.orrEntrance ? X.orrEntrance({ C, st, L, Vw, Sx, Sy, el, h, wrap, stage, svg, hud, compact, ph, gV, gT, isoB, clamp, lerp, reduce, full, set: enSet, camTo, filmStop: () => { pause(); st.resumeFirst = false; }, calm: calmSync, endIntro: enDone, chapter: () => CH[st.ch < 0 ? idx() : st.ch].id }) : null;
     return { en: EN, box, pre, draw, narr, obstacles, inc, half, playToggle, filmStop, go, chTitle: () => chTitle(st.ch < 0 ? idx() : st.ch), idx, onSel, onStep, fillKey, camTo, dock, chs, nar, hud, wide, land, CH, setLayer, card,
-      IN, streamOn, nameMode, arcOk, opening, beats: () => ({ IN, CH: CH.map(c => ({ id: c.id, b: c.b })), asks: [IN].concat(CH).flatMap(c => c.b.filter(x => x.ask).map(x => ({ id: x.ask.id, kind: x.ask.kind, s: x.ask.s(), r: x.ask.r ? x.ask.r() : '', rh: x.ask.rh || 0 }))) }),
+      IN, streamOn, nameMode, telling, arcOk, opening, beats: () => ({ IN, CH: CH.map(c => ({ id: c.id, b: c.b })), asks: [IN].concat(CH).flatMap(c => c.b.filter(x => x.ask).map(x => ({ id: x.ask.id, kind: x.ask.kind, s: x.ask.s(), r: x.ask.r ? x.ask.r() : '', rh: x.ask.rh || 0 }))) }),
       where: () => ({ bt: st.bt, run: run ? { film: run.film, i: run.i, b: run.b, ph: run.ph, first: run.first } : null, intro: st.intro, fl: [...st.fl], ask: st.ask ? st.ask.id : null, say: st.say || '' }), skip: skipIntro, handY, yearDone, answer,
       light: () => LT, userView: () => { st.cam = 'user'; cancelAnimationFrame(camRaf); }, resetCam: () => { st.cam = CH[st.ch < 0 ? 0 : st.ch].cam; } };
   };

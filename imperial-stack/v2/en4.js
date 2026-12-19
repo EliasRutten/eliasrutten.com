@@ -104,7 +104,7 @@
     abdulla: ['Tobacco tin', 'London, between the wars', 'Imperial preference was a policy popular enough to sell under its own name.', 'gb'],
     fuku: ['Book', '1992', 'The book that gave the 1990s its name for the American moment: history, it said, had reached its end point.', 'us'],
     nixon: ['Front page', '16 August 1971', 'The day the dollar’s link to gold was cut. The dollar stayed at the centre, now without the constraint.', 'us'],
-    mwh: ['Photographic postcard', '1914', 'Where the order was written: the White Mountains resort hotel that housed the 44 delegations in July 1944.', 'us'],
+    mwh: ['From the archive', 'a postcard printed in 1914', 'The hotel thirty years before the conference. In July 1944 this White Mountains resort housed the 44 delegations.', 'us'],   /* EN-6: the bare “1914” under a 1944 scene read as a typing error */
     fact: ['Printed record', '22 July 1944', 'The page where the signatures begin: 44 delegations signed the Final Act, which carried the articles of the IMF and the World Bank.', 'us'],
     p1914a: ['Newspaper', '28 June 1914', '', ''], p1914b: ['Front page', '5 August 1914', '', 'gb'], p1917: ['Front page', '16 March 1917', '', ''], p1918: ['Front page', '11 November 1918', '', '']
   };
@@ -113,21 +113,39 @@
     if (L && L.parentNode) L.parentNode.removeChild(L);
     L = document.createElement('div'); L.className = 'en4-layer';   /* EN-5b: the archive's pieces can be opened, so only the decorative parts are hidden from assistive technology */
     L.innerHTML = '<div class="en4-fx" aria-hidden="true"><i class="g"></i><i class="f"></i><i class="s"></i><i class="d"></i></div><div class="en4-tri" aria-hidden="true"></div><svg class="en4-ld" aria-hidden="true" focusable="false"></svg><div class="en4-plate"></div><div class="en4-reel" aria-hidden="true"></div><div class="en4-card" aria-hidden="true"></div><button type="button" class="en5-fs" aria-pressed="false"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Full screen</span></button><button type="button" class="en5-fs en5-cb"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h16v14H4zM9.3 5v14M14.7 5v14"/></svg><span>Compare the orders</span></button><p class="en5-fst" role="status" hidden></p>';
-    stage.appendChild(L); fsWire(); stageEl = stage; plateK = ''; if (typeof MP !== 'undefined' && MP.el) { MP.run = false; MP.el = null; } return L;
+    stage.appendChild(L); topBar(); fsWire(); stageEl = stage; plateK = ''; if (typeof MP !== 'undefined' && MP.el) { MP.run = false; MP.el = null; } return L;
   }
   var q = function (s) { return L && L.querySelector(s); };
   /* EN-5c-pick (Elias, 16 Dec: “on my laptop the screen seems a bit small for the level of detail, but that could also be because I cannot go
      fullscreen in the artifact. Check that please”): the telling gets its own Full screen. Where the page sits in a frame that does not allow
      it (an artifact's panel may not), the button says so and how to open the page on its own, where the browser's full screen works. */
   var fsEl = function () { return document.fullscreenElement || document.webkitFullscreenElement || null; };
-  function fsSync() { var b = L && L.querySelector('.en5-fs'); if (!b) return; var on = !!fsEl(); b.setAttribute('aria-pressed', String(on)); b.querySelector('span').textContent = on ? 'Leave full screen' : 'Full screen'; }
+  /* ---------- EN-6 (19 Dec 2026) · the bar at the top. The telling covered the site's own header, so on a laptop nothing led back to the rest of the Imperial Stack.
+     One dark bar, the same in every era: the way back, the site's tabs (their own buttons, pressed for the reader), Explore freely while the order is told,
+     Compare the orders once it is the reader's, and Full screen. It stands over the entry screen and the end card too. A phone keeps the site's own header. ---------- */
+  var TOP = null, TABS = [['isx-v-map', 'Circuit'], ['isx-v-profit', 'The order'], ['isx-v-fin', 'Machinery'], ['isx-v-story', 'Arm'], ['isx-v-arm', 'Network']];
+  var press = function (id) { var t = document.getElementById(id); if (!t) return; if (fsEl() && id !== 'isx-v-profit') { /* full screen stays: it is the page's */ } t.click(); };
+  function topBar() {
+    if (!TOP) {
+      TOP = document.createElement('nav'); TOP.id = 'en6-top'; TOP.setAttribute('aria-label', 'The Imperial Stack: way out of the order');
+      TOP.innerHTML = '<button type="button" class="hm" data-v="isx-v-map"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg><span>Back to The Imperial Stack</span></button>'
+        + '<span class="tbs">' + TABS.map(function (t) { var now = t[0] === 'isx-v-profit'; return '<button type="button" class="tb' + (now ? ' now' : '') + '" data-v="' + t[0] + '"' + (now ? ' aria-current="page"' : '') + '>' + t[1] + '</button>'; }).join('') + '</span>'
+        + '<span class="sp"></span><button type="button" class="fr">Explore freely <span aria-hidden="true">›</span></button><span class="r"></span>';
+      TOP.addEventListener('click', function (e) { var b = e.target.closest('button[data-v]'); if (b && b.dataset.v !== 'isx-v-profit') { if (X.cmp) X.cmp.close(true); press(b.dataset.v); } });
+      TOP.querySelector('.fr').addEventListener('click', function () { if (land && !land.hidden) landOff(); if (X.orrEnLive && X.orrEnLive.today) X.orrEnLive.today(); });
+      X.root.appendChild(TOP); var dk = document.createElement('div'); dk.id = 'en6-dock'; dk.setAttribute('aria-hidden', 'true'); X.root.appendChild(dk);   /* the ground under the controls, the same in every era */
+    }
+    if (L && !PH()) { var r = TOP.querySelector('.r'); r.textContent = ''; L.querySelectorAll('.en5-cb, .en5-fs:not(.en5-cb)').forEach(function (b) { r.appendChild(b); }); var cb = r.querySelector('.en5-cb'); if (cb) { r.insertBefore(cb, r.firstChild); } }
+  }
+  var fsB = function () { return document.querySelector('#en6-top .en5-fs:not(.en5-cb)') || (L && L.querySelector('.en5-fs:not(.en5-cb)')); }, cbB = function () { return document.querySelector('#en6-top .en5-cb') || (L && L.querySelector('.en5-cb')); };
+  function fsSync() { var b = fsB(); if (!b) return; var on = !!fsEl(); b.setAttribute('aria-pressed', String(on)); b.querySelector('span').textContent = on ? 'Leave full screen' : 'Full screen'; }
   function fsTip(on) { var t = L && L.querySelector('.en5-fst'); if (!t) return; if (!on) { t.hidden = true; t.innerHTML = ''; return; }
     t.innerHTML = 'Full screen is blocked inside this frame. Open the page on its own (in the Claude app: the artifact’s own link, in a browser tab), then use your browser’s full screen: F11, or Control-Command-F on a Mac. <button type="button" class="x" aria-label="Close this note">×</button>';
     t.hidden = false; t.querySelector('.x').addEventListener('click', function () { fsTip(false); }); }
   /* EN-5d: on a phone the compare button stands under the picture, not on it */
-  function cbAt() { var b = L && L.querySelector('.en5-cb'), c = X.orrEnLive && X.orrEnLive.centre; if (b && c && window.innerWidth < 641) { try { b.style.setProperty('--cbt', Math.round(c().bottom + 12) + 'px'); } catch (e) { /* the picture is not laid out yet */ } } }
+  function cbAt() { var b = cbB(), c = X.orrEnLive && X.orrEnLive.centre; if (b && c && window.innerWidth < 641) { try { b.style.setProperty('--cbt', Math.round(c().bottom + 12) + 'px'); } catch (e) { /* the picture is not laid out yet */ } } }
   window.addEventListener('resize', function () { setTimeout(cbAt, 250); });
-  function fsWire() { var b = L.querySelector('.en5-fs'); fsSync(); L.querySelector('.en5-cb').addEventListener('click', function () { if (X.cmp) X.cmp.open('2026'); }); cbAt();
+  function fsWire() { var b = fsB(), cb0 = cbB(); fsSync(); cb0.setAttribute('aria-pressed', String(!!(X.cmp && X.cmp.on))); cb0.addEventListener('click', function () { if (!X.cmp) return; if (X.cmp.on) X.cmp.close(); else X.cmp.open('2026'); }); cbAt();   /* EN-6: the button is a toggle */
     b.addEventListener('click', function () {
       if (fsEl()) { try { (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch (e) { /* gone */ } return; }
       var d = document.documentElement, rq = d.requestFullscreen || d.webkitRequestFullscreen, ok = document.fullscreenEnabled !== false && document.webkitFullscreenEnabled !== false && rq;
@@ -201,17 +219,20 @@
       a = sh.animate([{ opacity: 1, transform: 'none' }, { opacity: 1, transform: 'none', offset: .7 }, { opacity: 0, transform: 'translate(0, 40px) scale(.6) rotate(-8deg)' }], { duration: D, fill: 'forwards', easing: 'cubic-bezier(.5,0,.7,.4)' }); }
     else a = it.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translate(14px, 6px) rotate(2deg)' }], { duration: 320, fill: 'forwards', easing: 'ease-in' });
     var fin = function () { if (it.parentNode) it.parentNode.removeChild(it); done(); }; a.finished.then(fin, fin); }
-  var plateGo = 0;
+  var plateGo = 0, UN = [];
+  /* EN-6: a name half under an archive piece reads as a fault; while the piece lies there, the names it touches step aside */
+  function under() { UN.forEach(function (t) { t.style.removeProperty('display'); }); UN = []; if (!stageEl || !stageEl.isConnected) return; var R = [].map.call(document.querySelectorAll('.en4-plate.on .it, .en5-mini.on'), function (e) { return e.getBoundingClientRect(); }).filter(function (r) { return r.width > 8; }); if (!R.length) return;
+    stageEl.querySelectorAll('svg.orr-svg text, .orr-en5w text').forEach(function (t) { if (t.querySelector('textPath') || !t.getClientRects().length) return; var r = t.getBoundingClientRect(); if (r.width > 2 && R.some(function (p) { return Math.min(r.right, p.right) - Math.max(r.left, p.left) > 3 && Math.min(r.bottom, p.bottom) - Math.max(r.top, p.top) > 3; })) UN.push(t); }); UN.forEach(function (t) { t.style.setProperty('display', 'none', 'important'); }); }
   function showPlate(ks) {
     var p = q('.en4-plate'); if (!p) return; ks = (ks || []).slice(-1); var k = ks.join(','); if (k === plateK) { fitPlate(); return; } plateK = k; var me = ++plateGo;
     var old = p.querySelector('.it');
-    if (!k) { goAway(old, function () { if (me !== plateGo) return; p.classList.remove('on'); clearInterval(ldT); ldT = 0; leader(); }); return; }
+    if (!k) { goAway(old, function () { if (me !== plateGo) return; p.classList.remove('on'); clearInterval(ldT); ldT = 0; leader(); under(); }); return; }
     var put = function () { if (me !== plateGo || !L) return; p.querySelectorAll('.it').forEach(function (e) { e.parentNode.removeChild(e); }); p.insertAdjacentHTML('beforeend', itemH(k)); var it = p.lastElementChild;
       p.dataset.n = 1; p.classList.add('on'); plateAt = performance.now();
       if (SHEET[k]) unfold(it, 1500); else if (it.animate && !rm()) it.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 450, easing: 'cubic-bezier(.2,.8,.2,1)' });
       if (YEAR[k] && X.orrEnLive && X.orrEnLive.clockTo) X.orrEnLive.clockTo(YEAR[k]);
       it.querySelector('.pl').addEventListener('click', function () { big(k, it.querySelector('.pl')); });
-      fitPlate(); clearInterval(ldT); var n = 0; ldT = setInterval(function () { if (!plateK || ++n > 40) { clearInterval(ldT); ldT = 0; } fitPlate(); }, 120);   /* the camera may still travel: the leader follows it for a few seconds */
+      fitPlate(); clearInterval(ldT); var n = 0; ldT = setInterval(function () { if (!plateK || ++n > 40) { clearInterval(ldT); ldT = 0; } fitPlate(); if (n === 5 || n === 16 || n === 40) under(); }, 120);   /* the camera may still travel: the leader follows it for a few seconds */
       if (k === 'mwh') fullFrame(k); };
     if (old) goAway(old, put); else put();
   }
@@ -253,7 +274,7 @@
     var g = q('.en4-ld'); if (!g) return; if (!plateK || !stageEl) { g.innerHTML = ''; return; }
     var sr = stageEl.getBoundingClientRect(), h = '';
     q('.en4-plate').querySelectorAll('.it').forEach(function (it, i) { var c = CX[it.dataset.k], t = c && target(c[3]); if (!t) return; var ph = it.querySelector('.ph, .sheet'); if (!ph) return; var r = ph.getBoundingClientRect();
-      var x0 = r.left - sr.left - 2, y0 = r.top - sr.top + r.height * .5; if (t.x > x0 - 30) return;   /* the place sits under the piece: no line */
+      var x0 = r.left - sr.left - 2, y0 = r.top - sr.top + r.height * .5; if (t.x > x0 - 30) return; var tb6 = q('.en4-tri.on'), tr6 = tb6 && tb6.getClientRects().length ? tb6.getBoundingClientRect() : null; if (tr6 && t.x + sr.left > tr6.left - 4 && t.x + sr.left < tr6.right + 4 && t.y + sr.top > tr6.top - 4 && t.y + sr.top < tr6.bottom + 4) return;   /* EN-6: nor a ring on the card */   /* the place sits under the piece: no line */
       var a = Math.atan2(y0 - t.y, x0 - t.x), x1 = t.x + Math.cos(a) * t.r, y1 = t.y + Math.sin(a) * t.r, mx = (x0 + x1) / 2;
       h += '<path class="l" d="M' + x0.toFixed(1) + ' ' + y0.toFixed(1) + 'C' + (mx).toFixed(1) + ' ' + y0.toFixed(1) + ' ' + (mx).toFixed(1) + ' ' + y1.toFixed(1) + ' ' + x1.toFixed(1) + ' ' + y1.toFixed(1) + '"/><circle class="r" cx="' + t.x.toFixed(1) + '" cy="' + t.y.toFixed(1) + '" r="' + t.r.toFixed(1) + '"/><circle class="d" cx="' + x0.toFixed(1) + '" cy="' + y0.toFixed(1) + '" r="2.2"/>'; });
     g.setAttribute('viewBox', '0 0 ' + Math.round(sr.width) + ' ' + Math.round(sr.height)); if (g.__h !== h) { g.__h = h; g.innerHTML = h; }
@@ -355,6 +376,7 @@
     Object.assign(o.style, { left: G.l + 'px', top: G.t + 'px', width: G.w + 'px', height: G.h + 'px' });
     o.innerHTML = '<div class="ldr"><i class="sw"></i><i class="c1"></i><i class="c2"></i><i class="x"></i><b>3</b></div><div class="ttl"><div class="fr"><p class="k">A newsreel · July 1944</p><p class="t">Bretton Woods, N.H.</p><p class="s">44 nations meet at the Mount Washington Hotel</p><p class="q">' + esc(MORG[0]) + '</p><p class="by">' + esc(MORG[1]) + '</p></div></div><i class="fl"></i>';
     stageEl.appendChild(o); FL.el = o; FL.run = true; var at = function (ms, fn) { FL.T.push(setTimeout(function () { if (FL.el === o) fn(); }, ms)); };
+    [90, 260, 520, 900, 1400].forEach(function (ms) { at(ms, function () { var g2 = gateBox(); if (g2) Object.assign(o.style, { left: g2.l + 'px', top: g2.t + 'px', width: g2.w + 'px', height: g2.h + 'px' }); }); });   /* EN-6: the frame finds its size as the card settles; the leader left a strip of map under it */
     var n = o.querySelector('.ldr b'), ldr = o.querySelector('.ldr'), ttl = o.querySelector('.ttl'), fl = o.querySelector('.fl');
     if (o.animate) FL.A.push(o.querySelector('.sw').animate([{ transform: 'rotate(0turn)' }, { transform: 'rotate(1turn)' }], { duration: 620, iterations: 2, easing: 'linear' }));
     at(620, function () { n.textContent = '2'; });
@@ -367,7 +389,7 @@
     var h = g.offsetHeight + 14, o = { duration: 260, easing: 'cubic-bezier(.55,0,.25,1)' };
     g.animate([{ transform: 'translateY(' + h + 'px)' }, { transform: 'none' }], o);
     ['::before', '::after'].forEach(function (pe) { try { st.animate([{ transform: 'translateY(' + h + 'px)' }, { transform: 'none' }], Object.assign({ pseudoElement: pe }, o)); } catch (e) { /* no pseudo animation */ } });
-    stageEl.querySelectorAll(':scope > svg.orr-svg, :scope > .orr-en5w').forEach(function (e) { e.animate([{ opacity: 0, transform: 'translateY(' + Math.round(h * .5) + 'px)', filter: 'blur(3px)' }, { opacity: 0, offset: .55 }, { opacity: 1, transform: 'none', filter: 'none' }], { duration: 380, easing: 'cubic-bezier(.3,0,.2,1)' }); });
+    stageEl.querySelectorAll(':scope > svg.orr-svg, :scope > .orr-en5w').forEach(function (e) { e.animate([{ opacity: 0, transform: 'translateY(' + Math.round(h * .5) + 'px)' }, { opacity: 0, offset: .55 }, { opacity: 1, transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.3,0,.2,1)' }); });
   }
   function film5(b, F, was) {
     if (!(X.root.dataset.film === 'c' && b.id === 'y1944')) { filmOff(); FL.k = ''; return; }
@@ -390,16 +412,16 @@
     /* the triad: on the establishing scene, and on through the drawn scenes of the film and the newspaper, where the left column is free */
     var busy = (F || []).some(function (f) { return /^(gbSteel|count|pil|ghost|iph|arr)$/.test(f); });   /* the left column's own panels (v2/orderin.js) have the room then */
     var tk = est || (b.y || busy ? '' : triOf(b)), t = q('.en4-tri');
-    if (tk) { if (t.dataset.k !== tk) { t.dataset.k = tk; t.innerHTML = tri(tk); } t.className = 'en4-tri on ' + (est ? 'big ' : 'small ') + era; placeTri(ctx); var late = !!(R && R.b === b); t.style.visibility = late ? 'hidden' : '';   /* during a rupture the clock is still on its way: the triad waits for its place */
+    if (tk) { if (t.dataset.k !== tk) { t.dataset.k = tk; t.innerHTML = tri(tk); } var nt0 = ctx.note || '', np = t.querySelector('.nt'); if (!np) { np = document.createElement('p'); np.className = 'nt'; t.appendChild(np); } np.textContent = nt0; np.hidden = !nt0; ctx.wrap.classList.add('en6-tri'); /* EN-6: the asterisk's note stands at the foot of the card, never on the map */ t.className = 'en4-tri on ' + (est ? 'big ' : 'small ') + era; placeTri(ctx); var late = !!(R && R.b === b); t.style.visibility = late ? 'hidden' : '';   /* during a rupture the clock is still on its way: the triad waits for its place */
       [450, 1900].forEach(function (ms) { setTimeout(function () { if (cur === b && L) { placeTri(ctx); if (ms > 1000 || !R) t.style.visibility = ''; } }, ms); }); }   /* again once the footnote's font has set its lines, and once a rupture has turned the era and the clock stands in its new place */
-    else { t.className = 'en4-tri'; t.dataset.k = ''; }
+    else { t.className = 'en4-tri'; t.dataset.k = ''; ctx.wrap.classList.remove('en6-tri'); }
     /* the newsreel */
     if (isReel) { if (!(was && was.id === b.id)) reel(b.reel, was && was.id && idx(was) > idx(b)); }
     else { var r = q('.en4-reel'); if (r && r.classList.contains('on')) { r.classList.remove('on'); reelT.forEach(clearTimeout); reelT = []; reelOn = false; } }
     /* the archive's insert: the last A: flag fired on this beat */
     var ks = []; (F || []).forEach(function (f) { var m = /^A:(\w+)$/.exec(f); if (m && A[m[1]] && ks.indexOf(m[1]) < 0) ks.push(m[1]); }); if (b.id === 'y1944' && ks[ks.length - 1] === 'mwh' && (F || []).indexOf('cwPole') >= 0) ks = [];   /* EN-5d: the hotel's postcard leaves with its two pages; it stood over the note on the socialist states */ showPlate(est || isReel ? [] : ks.slice(-1));
     /* the film's motion */
-    motion(era); film5(b, F, was);
+    motion(era); film5(b, F, was); [600, 2200].forEach(function (ms) { setTimeout(function () { if (cur === b && L) under(); }, ms); });
     lastEra = era;
   }
   function idx(b) { var B = X.LINES && X.LINES.profit && X.LINES.profit.intro; return B ? B.indexOf(b) : 0; }
@@ -512,13 +534,14 @@
       + '<h2 class="h" id="en4-land-h" tabindex="-1">What this is, and where to go next</h2>'
       + '<p class="q">“Each settlement resolved the crisis before it and seeded the one after. Every peace carried the seeds of the next conflict; every order the logic of its own undoing.”</p>'
       + '<p class="q">“Like in Gramsci’s time, we are currently not in a ‘new world order’ as many like to wishfully think, we are in an interregnum.”</p>'
-      + '<p class="src">From “A Civilisation Worth Defending”, 27 June 2026</p></div>'
+      + '<p class="src">From “A Civilisation Worth Defending”, 27 June 2026</p>'
+      + '<p class="go6"><button type="button" class="b pri" data-to="work">Explore today’s order <span aria-hidden="true">›</span></button><button type="button" class="b" data-to="arm">Next tab: The imperial arm <span aria-hidden="true">›</span></button></p></div>'   /* EN-6: the way forward stands first, under his words */
       + '<button type="button" class="cue">Where to go next<i aria-hidden="true"></i></button></div>'
       + '<div class="depths"><h3 class="dh">From here</h3><div class="cards">' + cmpH + cardH + '</div>'
       + '<p class="skip"><button type="button" class="sk" data-to="work"><b>Stay on today’s order</b> <span aria-hidden="true">→</span></button><button type="button" class="sk" data-to="own"><b>Explore on my own</b> <span aria-hidden="true">→</span></button></p></div>';
     keep(); X.root.appendChild(land); X.root.classList.add('en4-landing'); fitLand(o.stage);
     land.querySelectorAll('[data-depth]').forEach(function (b) { b.addEventListener('click', function () { var g = landO && landO.go; landOff(); if (g) g(b.dataset.depth); }); });
-    land.querySelectorAll('[data-to]').forEach(function (b) { b.addEventListener('click', function () { if (b.dataset.to === 'compare') { var fc = landO && landO.compare; landOff(); if (fc) fc(); return; } var own = b.dataset.to === 'own', f = landO && landO.own; landOff(); if (own) { if (f) f(); } else give(); }); });
+    land.querySelectorAll('[data-to]').forEach(function (b) { b.addEventListener('click', function () { if (b.dataset.to === 'compare') { var fc = landO && landO.compare; landOff(); if (fc) fc(); return; } if (b.dataset.to === 'arm') { landOff(); press('isx-v-story'); return; } var own = b.dataset.to === 'own', f = landO && landO.own; landOff(); if (own) { if (f) f(); } else give(); }); });
     land.querySelector('.cue').addEventListener('click', function () { var d = land.querySelector('.depths'); land.scrollTo({ top: d.offsetTop - 12, behavior: rm() ? 'auto' : 'smooth' }); });
     land.scrollTop = 0; land.hidden = false; requestAnimationFrame(function () { if (land) land.classList.add('in'); });
     var h = land.querySelector('.h'); try { h.focus({ preventScroll: true }); } catch (e) { /* no focus */ }
@@ -530,7 +553,7 @@
     /* the site's header stays in view: the card starts under the widest short bar at the window's top */
     var e = document.elementFromPoint(window.innerWidth / 2, 8), hb = 0; while (e && e !== document.body && e !== land) { var b = e.getBoundingClientRect(); if (b.width >= window.innerWidth * .9 && b.height < 120 && b.top <= 8) hb = Math.max(hb, b.bottom); e = e.parentElement; }
     var sc = document.getElementById('isx-scene-profit'), st = sc ? Math.max(0, Math.round(sc.getBoundingClientRect().top)) : 0;
-    land.style.top = (st || Math.max(top, Math.round(hb))) + 'px'; }
+    land.style.top = Math.max(PH() ? 0 : 44, st || Math.max(top, Math.round(hb))) + 'px'; }   /* EN-6: under the bar at the top, which keeps its way back */
   window.addEventListener('resize', function () { if (land && !land.hidden && landO) fitLand(landO.stage && landO.stage.isConnected ? landO.stage : document.querySelector('.orr-stage')); });
   function landOff(quiet) { if (!land || !land.parentNode) return; land.classList.remove('in', 'intro'); land.hidden = true; X.root.classList.remove('en4-landing'); land.parentNode.removeChild(land); if (window.ISXP && ISXP.sync) ISXP.sync(); if (!quiet) landO = null; }
   /* the choice: two buttons on the stage, nothing else */
@@ -552,11 +575,11 @@
   window.addEventListener('keydown', function (e) {
     var box = pick || (land && !land.hidden && land.parentNode ? land : null); if (!box || e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); if (pick) pickOff(); else if (land.classList.contains('intro')) { var f = landO && landO.today; landOff(); if (f) f(); } else { landOff(); give(); } return; }
-    if (e.key === 'Tab') { var F = [].slice.call(box.querySelectorAll('button')), i = F.indexOf(document.activeElement), n = F[(i + (e.shiftKey ? -1 : 1) + F.length) % F.length]; e.preventDefault(); if (n) n.focus(); return; }
+    if (e.key === 'Tab') { var F = (TOP && !PH() ? [].slice.call(TOP.querySelectorAll('button')).filter(function (x) { return x.getClientRects().length; }) : []).concat([].slice.call(box.querySelectorAll('button'))), i = F.indexOf(document.activeElement), n = F[(i + (e.shiftKey ? -1 : 1) + F.length) % F.length]; e.preventDefault(); if (n) n.focus(); return; }
     if (/^(Arrow|Page|Home|End| )/.test(e.key) && !(e.key === ' ' && document.activeElement && document.activeElement.tagName === 'BUTTON')) e.stopPropagation();   /* the stage's own keys rest while a dialog is open */
   }, true);
 
-  X.en4 = { cbAt: cbAt, triad: { of: TRI, ic: IC, lab: LAB }, intro: function (o) { if (X.view && X.view !== 'profit') return false; return landOn(Object.assign({}, o, { intro: true })); }, introUp: function () { return !!(land && land.parentNode && !land.hidden && land.classList.contains('intro')); },
+  X.en4 = { cbAt: cbAt, triad: { of: TRI, ic: IC, lab: LAB }, intro: function (o) { if (X.view && X.view !== 'profit') return false; return (topBar(), landOn(Object.assign({}, o, { intro: true }))); }, introUp: function () { return !!(land && land.parentNode && !land.hidden && land.classList.contains('intro')); },
     busy: function () { return !!R || reelOn || MP.run || FL.run || !!FF; }, extra: function () { var c = L && L.querySelector('.en4-card.on'); if (plateK && performance.now() - plateAt < 9000) return 1800; return c ? 700 : 0; }, mark: function (names) { return (names || []).some(function (n) { return /^A:/.test(n) && A[n.slice(2)]; }); }, big: big,
     land: function (o) { if (X.view && X.view !== 'profit') return false; return landOn(o); }, landOff: function (q) { landOff(q); pickOff(true); }, pick: function (o) { if (X.view && X.view !== 'profit') return false; return pickOn(o); }, beat: beat, rupture: rupture, hold: hold, end: end, A: A, REEL: REEL };
 })();

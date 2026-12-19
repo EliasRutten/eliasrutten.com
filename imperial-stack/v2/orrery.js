@@ -139,7 +139,7 @@
       const ripple = el('ellipse', { class: 'rip', opacity: 0 }); gR.append(ripple);
       const bod = list.map(q => {
         const g = el('g', { class: 'ob', 'data-b': q.id, 'data-r': q.b.wring, role: 'button', tabindex: 0, 'aria-label': q.name }), c = el('circle', { class: 'c', r: 4 }), c2 = el('circle', { class: 'c2', r: 4 }), rg = el('circle', { class: 'cr', r: 5, fill: 'none' }), dm = el('rect', { class: 'dm', width: 9, height: 9, x: -4.5, y: -4.5, transform: 'rotate(45)' });
-        const vt = q.core ? (q.china ? 'China' : 'US') : q.b.n, hit = el('circle', { r: 12, fill: 'transparent' }), tx = el('text', { class: 'ol', 'data-b': q.id }, vt); gT.append(tx); if (q.name !== vt && q.name.indexOf(vt) !== 0) g.setAttribute('aria-label', vt + ', ' + q.name);
+        const vt = q.core ? (q.china ? 'China' : 'US') : /United Kingdom Islands|^UK Islands/.test(q.b.n || '') ? 'UK Caribbean' : q.b.n, hit = el('circle', { r: 12, fill: 'transparent' }), tx = el('text', { class: 'ol', 'data-b': q.id }, vt); gT.append(tx); if (q.name !== vt && q.name.indexOf(vt) !== 0) g.setAttribute('aria-label', vt + ', ' + q.name);
         g.append(rg, c, c2, dm, hit); gB.append(g); q.g = g; q.c = c; q.rg = rg; q.dm = dm; q.tx = tx; q.c2 = c2; q.hit = hit; q.vt = vt; return q;
       });
       const sPaths = list.filter(q => q.d && q.d.inc).map((q, i) => { const p = el('path', { class: 'st', fill: 'none', pathLength: 1 }), pu = el('path', { class: 'pls', fill: 'none', pathLength: 1 }); pu.style.animationDelay = (-(i * .61) % 4).toFixed(2) + 's'; gStream.append(p, pu); q.st = p; q.pu = pu; return q; });
@@ -282,7 +282,7 @@
         inp.setAttribute('aria-valuetext', spoken(yr)); if (!st.drag && document.activeElement !== inp) inp.value = yf; else if (!st.drag) inp.value = yf;
         if (st.sel) infoFor(st.sel);
         if (full && !stg) { const ev = hyp ? null : evAt(yr), ins = story ? ownAt(yr) : null; evl.textContent = ev ? ev.year + ' · ' + ev.label : ''; if (ins) evl.append(h('span', 'own', 'China’s own · ' + ins.year + ' · ' + ins.n)); }
-        OZ[hyp ? 'hy' : 'y'] = yr; syncKey(); if (SG) SG.draw({ yf, yr0, e, u, f, Uc, Cc }); drawStep(); placeLabels(); if (canStep && cur && cur.wrap === wrap) R.title.textContent = V.orr.title();
+        OZ[hyp ? 'hy' : 'y'] = yr; syncKey(); if (SG) SG.draw({ yf, yr0, e, u, f, Uc, Cc }); drawStep(); placeLabels(); if (X.orrLightPoke) X.orrLightPoke(); if (canStep && cur && cur.wrap === wrap) R.title.textContent = V.orr.title();
       }
       /* ---------- the names: only the big ones on a phone, and never two on top of each other ---------- */
       const LBL_MIN = hyp ? 55 : 2.5;   /* a phone names a body above this mass: 2.5% of world GDP (hyp: 55% of GDP summed) */
@@ -297,13 +297,13 @@
         st.ob = out; st.obT = t; return out;
       }
       function placeLabels() {
-        const sel = st.sel ? list.find(x => x.id === st.sel) : null, k = Vw.k, near = new Set(), placed = obstacles().slice();
-        list.forEach(q => { if (!q.p || q.vis === false || (st.step && !q.g.classList.contains('keep'))) return; const rr = q.r * Math.sqrt(k) * (q.core ? .72 : 1); if (rr >= 6) { const x = Sx(q.p[0]), y = Sy(q.p[1]); placed.push([x - rr + 1, y - rr + 1, x + rr - 1, y + rr - 1]); } });   /* OR7: a name never sits on a large body */
+        const sel = st.sel ? list.find(x => x.id === st.sel) : null, k = Vw.k, near = new Set(), placed = obstacles().slice(), say6 = SG && SG.telling ? SG.telling() : null;   /* EN-6: while the order is told, the scene says which names belong to it (v2/stage8.js telling): the rings', the arcs' and the bodies' */
+        list.forEach(q => { if (!q.p || q.vis === false || (st.step && !q.g.classList.contains('keep'))) return; const rr = q.r * Math.sqrt(k) * (q.core ? .72 : 1); if (rr >= (say6 ? 1.5 : 6)) { const x = Sx(q.p[0]), y = Sy(q.p[1]); placed.push([x - rr + 1, y - rr + 1, x + rr - 1, y + rr - 1]); } });   /* OR7: a name never sits on a large body */
         if (sel && sel.p) list.forEach(q => { if (q !== sel && q.p) { const d = Math.hypot(Sx(q.p[0]) - Sx(sel.p[0]), Sy(q.p[1]) - Sy(sel.p[1])); if (d <= 90) near.add([d, q]); } });
         const nb = new Set([...near].sort((a, b) => a[0] - b[0]).slice(0, 4).map(a => a[1]));
         /* OR7: the names of China's arcs and of the step's lines are placed first; body names give way to them */
-        arcs.forEach(A => { if (!A.t.isConnected) return; const vis = A.on && !st.opening; A.t.classList.toggle('off', !vis); if (!vis) return; if (!A.tw) { try { A.tw = A.t.getComputedTextLength(); } catch (x) { A.tw = 0; } } const w = A.tw || A.t.textContent.length * 5.6, x = Sx(A.end[0]) + (A.rt ? 6 : -6), y = Sy(A.end[1]) + 3.5; if (Vw.k > 1.01 && ((A.rt ? x + w : x) > W - 2 || (A.rt ? x : x - w) < 2 || y - 9 < 0 || y + 3 > H)) { A.t.classList.add('off'); return; }   /* EN-4 zoom: a name the frame's edge would cut is left out while the camera is in close */ A.t.setAttribute('x', x.toFixed(1)); A.t.setAttribute('y', y.toFixed(1)); A.t.setAttribute('text-anchor', A.rt ? 'start' : 'end'); placed.push(A.rt ? [x - 2, y - 9, x + w + 2, y + 3] : [x - w - 2, y - 9, x + 2, y + 3]); });
-        if (arcH) { const vis = !!(arcs.length && arcs[0].on && !st.opening && st.ah) && (!stg || arcs.filter(A => A.on).length >= 4) && !(stg && !compact && HL < 250 && L.e < .9) && !(stg && compact && !ph);   /* OR8: the heading comes once there are several arcs to head (in a low box, once China's system stands on its own: before that the rings' names need the room) */ arcH.classList.toggle('off', !vis); if (vis) { const x = Sx(st.ah[0]), y = Sy(st.ah[1]), cutH = Vw.k > 1.01 && (x - 96 < 2 || x + 96 > W - 2 || y - 10 < 0 || y + 4 > H); if (cutH) arcH.classList.add('off'); else { arcH.setAttribute('x', x.toFixed(1)); arcH.setAttribute('y', y.toFixed(1)); placed.push([x - 96, y - 10, x + 96, y + 4]); } } }
+        arcs.forEach(A => { if (!A.t.isConnected) return; const vis = A.on && !st.opening && !(say6 && !say6.arcs); A.t.classList.toggle('off', !vis); if (!vis) return; if (!A.tw) { try { A.tw = A.t.getComputedTextLength(); } catch (x) { A.tw = 0; } } const w = A.tw || A.t.textContent.length * 5.6, x = Sx(A.end[0]) + (A.rt ? 6 : -6), y = Sy(A.end[1]) + 3.5; if (Vw.k > 1.01 && ((A.rt ? x + w : x) > W - 2 || (A.rt ? x : x - w) < 2 || y - 9 < 0 || y + 3 > H)) { A.t.classList.add('off'); return; }   /* EN-4 zoom: a name the frame's edge would cut is left out while the camera is in close */ A.t.setAttribute('x', x.toFixed(1)); A.t.setAttribute('y', y.toFixed(1)); A.t.setAttribute('text-anchor', A.rt ? 'start' : 'end'); placed.push(A.rt ? [x - 2, y - 9, x + w + 2, y + 3] : [x - w - 2, y - 9, x + 2, y + 3]); });
+        if (arcH) { const vis = !(say6 && !say6.arcs) && !!(arcs.length && arcs[0].on && !st.opening && st.ah) && (!stg || arcs.filter(A => A.on).length >= 4) && !(stg && !compact && HL < 250 && L.e < .9) && !(stg && compact && !ph);   /* OR8: the heading comes once there are several arcs to head (in a low box, once China's system stands on its own: before that the rings' names need the room) */ arcH.classList.toggle('off', !vis); if (vis) { const x = Sx(st.ah[0]), y = Sy(st.ah[1]), cutH = Vw.k > 1.01 && (x - 96 < 2 || x + 96 > W - 2 || y - 10 < 0 || y + 4 > H); if (cutH) arcH.classList.add('off'); else { arcH.setAttribute('x', x.toFixed(1)); arcH.setAttribute('y', y.toFixed(1)); placed.push([x - 96, y - 10, x + 96, y + 4]); } } }
         if (st.flabs) st.flabs.forEach(r => placed.push(r));
         /* OR8, a low box: no line is free above or below a band, so a band's name looks for the nearest free place beside its bodies (and keeps it while it stays free) */
         if (stg && !ph && HL < 250 && laneT.length && L.e >= .93 && !st.step) {
@@ -315,10 +315,11 @@
             t.__s = best; t.style.visibility = best ? '' : 'hidden'; if (best) { t.setAttribute('x', best[0].toFixed(1)); t.setAttribute('y', best[1].toFixed(1)); } });
         } else laneT.forEach(t => { if (t.__s) { t.__s = null; t.style.visibility = ''; } });
         /* the words that stay on the picture (desktop): ring names and the lane's, nudged apart */
-        ringT.concat(laneT).forEach(t => { if (stg && st.rimY && t.classList.contains('orr-rl')) { const out = +t.getAttribute('y') > st.rimY[1] - 3; t.style.visibility = out ? 'hidden' : ''; if (out) return; }   /* the camera has moved in: a ring whose foot lies outside the frame is not named under it */
-          if (!t.isConnected || t.style.opacity === '0' || +t.style.opacity < .05 && t.style.opacity !== '') return; const x = +t.getAttribute('x'), y0 = +t.getAttribute('y'), w = t.classList.contains('orr-lt') ? Math.max(120, t.textContent.length * 8.2) : (t.textContent.length * 7.4), anc = t.getAttribute('text-anchor') === 'middle' ? -w / 2 : t.getAttribute('text-anchor') === 'end' ? -w : 0, up = stg ? 9 : 10, dn = stg ? 2.5 : 3; let y = y0, r = [x + anc, y - up, x + anc + w, y + dn];
+        ringT.concat(laneT).forEach(t => { if (t.classList.contains('orr-rl')) { const o6 = say6 && !say6.rings; t.classList.toggle('en6-off', !!o6); if (o6) return; } if (stg && st.rimY && t.classList.contains('orr-rl')) { const out = +t.getAttribute('y') > st.rimY[1] - 3; t.style.visibility = out ? 'hidden' : ''; if (out) return; }   /* the camera has moved in: a ring whose foot lies outside the frame is not named under it */
+          if (!t.isConnected || t.style.opacity === '0' || +t.style.opacity < .05 && t.style.opacity !== '') return; const ya6 = +t.getAttribute('y'), x = +t.getAttribute('x'), y0 = t.__n6 && t.__n6[0] === ya6 ? t.__n6[1] : ya6 /* EN-6: a name nudged once is nudged again from its own place, not from where it was left (it wandered over the picture) */, w = t.classList.contains('orr-lt') ? Math.max(120, t.textContent.length * 8.2) : (t.textContent.length * 7.4), anc = t.getAttribute('text-anchor') === 'middle' ? -w / 2 : t.getAttribute('text-anchor') === 'end' ? -w : 0, up = stg ? 9 : 10, dn = stg ? 2.5 : 3; let y = y0, r = [x + anc, y - up, x + anc + w, y + dn];
           if (t.__s) { placed.push(r); return; }   /* a band's name that found its own place */
-          for (let n = 0; n < 6 && placed.some(p => hit(p, r)); n++) { y += 5; r = [x + anc, y - up, x + anc + w, y + dn]; } if (y !== y0) t.setAttribute('y', y.toFixed(1)); placed.push(r); });
+          const up6 = say6 && t.classList.contains('orr-lt') && y0 > Sy(L.cy) ? -5 : 5;   /* EN-6: the band's name at the foot steps up into the picture, not down onto the rim's own words */ if (up6 < 0) { y = y0 - 9; r = [x + anc, y - up, x + anc + w, y + dn]; }
+          for (let n = 0; n < 6 && placed.some(p => hit(p, r)); n++) { y += up6; r = [x + anc, y - up, x + anc + w, y + dn]; } t.__n6 = null; if (y !== y0) { t.setAttribute('y', y.toFixed(1)); t.__n6 = [+y.toFixed(1), y0]; } else if (ya6 !== y0) t.setAttribute('y', y0); placed.push(r); });
         const cand = list.map(q => { let pr = -1; if (!q.p) return null;
           /* OR8: a body at the end of a flow line carries the line's figure after its name, and is always named */
           const sf = st.sfx ? st.sfx.get(q.id) : null, txt = q.vt + (sf || ''); if (q.txt !== txt) { q.tx.textContent = txt; q.txt = txt; q.tw = 0; } q.tx.classList.toggle('fx', !!sf);
@@ -332,6 +333,7 @@
           const cx = Sx(q.p[0]), cy = Sy(q.p[1]), rr = q.r * Math.sqrt(k), w = measure(q), hh = 12, g = 4;
           const opts = [[cx + rr + g, cy, 'start'], [cx - rr - g, cy, 'end'], [cx, cy - rr - 9, 'middle'], [cx, cy + rr + 10, 'middle'], [cx + rr * .7 + g, cy - rr - 6, 'start'], [cx + rr * .7 + g, cy + rr + 8, 'start'], [cx - rr * .7 - g, cy - rr - 6, 'end'], [cx - rr * .7 - g, cy + rr + 8, 'end']];
           if (stg && pr >= 2.5e9) opts.push([cx + rr + g, cy - 14, 'start'], [cx + rr + g, cy + 14, 'start'], [cx - rr - g, cy - 14, 'end'], [cx - rr - g, cy + 14, 'end'], [cx, cy - rr - 22, 'middle'], [cx, cy + rr + 23, 'middle'], [cx + rr + g, cy - 27, 'start'], [cx + rr + g, cy + 27, 'start'], [cx - rr - g, cy - 27, 'end'], [cx - rr - g, cy + 27, 'end']);   /* OR8: a name that must show (a centre, the end of a flow line) has more places to stand */
+          if (say6 && pr >= 2.5e9 && !q.core) { const P8 = [[1, 0], [-1, 0], [.7, -.7], [-.7, -.7], [.7, .7], [-.7, .7], [0, -1], [0, 1]]; [40, 56, 74].forEach(R6 => P8.forEach(([ux, uy]) => opts.push([cx + ux * (rr + R6), cy + uy * R6, ux > .2 ? 'start' : ux < -.2 ? 'end' : 'middle']))); }   /* EN-6: no name lies over another: one without room beside its body stands farther out, on a thin line */
           let pick_ = null; const ord = stg && q.china && arcs.some(A => A.on) ? [opts[3], opts[5], opts[7]].concat(opts) : q.lo != null && q.b.sys === 'cn' ? [opts[q.lo]].concat(opts.filter((_, i) => i !== q.lo)) : opts;   /* OR8: China's name stands under it once its arcs are drawn: their names stand beside it */   /* a moon's name keeps its side while it fits there */
           for (const op of ord) { const [x, y, an] = op, x0 = an === 'start' ? x : an === 'end' ? x - w : x - w / 2, r = [x0 - 1, y - hh / 2, x0 + w + 1, y + hh / 2 + 1];
             if (r[0] < 2 || r[2] > W - 2 || r[1] < OY + 2 || r[3] > OY + HL - 2) continue; if (placed.some(p => hit(p, r))) continue; pick_ = [x, y, an, r]; q.lo = opts.indexOf(op); break; }
@@ -343,10 +345,11 @@
             pick_ = best.slice(1); }
           if (!pick_) return; placed.push(pick_[3]); on.add(q);
           q.tx.setAttribute('x', pick_[0].toFixed(1)); q.tx.setAttribute('y', (pick_[1] + 4).toFixed(1)); q.tx.setAttribute('text-anchor', pick_[2]);
+          if (say6 || q.ld6) { const r6 = pick_[3], nx = Math.max(r6[0], Math.min(cx, r6[2])), ny = Math.max(r6[1], Math.min(cy, r6[3])), d6 = Math.hypot(nx - cx, ny - cy), far = say6 && d6 > rr + 18; if (far && !q.ld6) { q.ld6 = document.createElementNS('http://www.w3.org/2000/svg', 'path'); q.ld6.setAttribute('class', 'orr-ld6'); q.tx.parentNode.insertBefore(q.ld6, q.tx); } if (q.ld6) q.ld6.setAttribute('d', far ? 'M' + (cx + (nx - cx) / d6 * (rr + 2)).toFixed(1) + ' ' + (cy + (ny - cy) / d6 * (rr + 2)).toFixed(1) + 'L' + nx.toFixed(1) + ' ' + ny.toFixed(1) : ''); }
         });
-        list.forEach(q => { q.tx.classList.toggle('off', !on.has(q)); q.tx.classList.toggle('sel', q === sel); });
+        list.forEach(q => { if (q.ld6 && !on.has(q)) q.ld6.setAttribute('d', ''); q.tx.classList.toggle('off', !on.has(q)); q.tx.classList.toggle('sel', q === sel); });
       }
-      function applyView() {
+      function applyView() { if (X.orrLightPoke) X.orrLightPoke();
         Vw.k = clamp(Vw.k, 1, 5); Vw.x = clamp(Vw.x, W - W * Vw.k, 0); Vw.y = clamp(Vw.y, H - H * Vw.k, 0);
         gV.setAttribute('transform', 'translate(' + Vw.x.toFixed(2) + ' ' + Vw.y.toFixed(2) + ') scale(' + Vw.k.toFixed(4) + ')'); render(st.yf);
       }
@@ -690,10 +693,11 @@
        One loop in the registry: it stops when the tab or the page is hidden, off screen, paused by the visitor, or under reduced motion. ---------- */
     const PF = window.ISXP; let mraf = 0, mlast = 0, mtick = 0;
     const insts = () => [cur, FS && FS.o].filter(o => o && o.wrap && o.wrap.isConnected && o.motion);
-    const mwant = () => X.view === 'profit' && !X.root.classList.contains('en4-landing') && !X.orrPaused && !reduce() && insts().some(o => o.motion.wants());
-    function mframe(now) { mraf = 0; const I = insts().filter(o => o.motion.wants()); if (!I.length || X.orrPaused || document.hidden) { mstop(); return; } const dt = mlast ? Math.min(.1, (now - mlast) / 1000) : 0; mlast = now; mtick++; I.forEach(o => o.motion.step(dt, mtick)); mraf = requestAnimationFrame(mframe); }
+    const mwant = () => X.view === 'profit' && !(X.orrFlat && X.orrFlat()) &&   /* EN-6: never over a flat map, a drawn scene or the comparison */ !X.root.classList.contains('en4-landing') && !X.orrPaused && !reduce() && insts().some(o => o.motion.wants());
+    function mframe(now) { mraf = 0; const I = insts().filter(o => o.motion.wants()); if (!I.length || X.orrPaused || document.hidden || (X.orrFlat && X.orrFlat())) { mstop(); return; } const dt = mlast ? Math.min(.1, (now - mlast) / 1000) : 0; mlast = now; mtick++; I.forEach(o => o.motion.step(dt, mtick)); mraf = requestAnimationFrame(mframe); }
     function mstart() { insts().forEach(o => o.wrap.classList.toggle('run', o.motion.wants())); if (!mraf) { mlast = 0; mraf = requestAnimationFrame(mframe); } }
     function mstop() { if (mraf) cancelAnimationFrame(mraf); mraf = 0; [cur, FS && FS.o].forEach(o => { if (o && o.wrap) o.wrap.classList.remove('run'); }); }
+    X.orrLoops = () => loopSync();
     function loopSync() { if (PF && PF.sync) PF.sync(); else if (mwant()) mstart(); else mstop(); }
     if (PF && PF.loop) PF.loop({ name: 'orrery', el: K.host, want: mwant, start: mstart, stop: mstop });
     X.on && X.on('view', () => loopSync()); X.on && X.on('motion', () => loopSync());

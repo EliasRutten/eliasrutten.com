@@ -52,7 +52,7 @@
   var S = {
     /* the long version's prologue: three times before */
     l1: { form: 'map', pages: [
-      [{ k: 'clk', t: '1944' }, { k: 'view', box: [-12, 36, 22, 57], pbox: [-6, 40, 14, 56] }, { k: 'seat', id: 'lo', at: P.london, n: 'LONDON', d: 'Ricardo’s England', side: 'l', cls: 'hub' }],
+      [{ k: 'clk', t: '13  ' }, { k: 'view', box: [-12, 36, 22, 57], pbox: [-6, 40, 14, 56] }, { k: 'seat', id: 'lo', at: P.london, n: 'LONDON', d: 'Ricardo’s England', side: 'l', cls: 'hub' }],
       [{ k: 'clk', t: '13  ' }, { k: 'seat', id: 'ge', at: P.genoa, n: 'GENOA', side: 'r', delay: 0 }, { k: 'seat', id: 'am', at: P.amsterdam, n: 'AMSTERDAM', side: 'r', dy: -12, delay: 500 },
        { k: 'view', box: [-80, 30, 30, 60], pbox: [-78, 32, 16, 58] }, { k: 'seat', id: 'us', at: P.newyork, n: 'THE UNITED STATES', d: 'today', side: 'b', cls: 'hub b', delay: 1200 }],
       [{ k: 'leg', id: 'a', a: P.genoa, b: P.amsterdam, bow: -.22, cls: 'mf', ms: 900 }, { k: 'leg', id: 'b', a: P.amsterdam, b: P.london, bow: .35, cls: 'mf', ms: 600, delay: 900 }, { k: 'leg', id: 'c', a: P.london, b: P.newyork, bow: .16, cls: 'mf', ms: 1300, delay: 1500 }],
@@ -150,7 +150,7 @@
     y1944: { form: 'map', gate: true, pages: [
       /* EN-5c-pick4: the reel opens on the hotel (v2/en4.js full frame, A:mwh), then the 44 delegations arrive as seats, before Britain's tethers */
       [{ k: 'view', box: [-128, -44, 178, 66], pbox: [-100, -40, 60, 62] }].concat(D44.map(function (q, i) { return { k: 'seat', id: 'd' + i, at: q, cls: 'dg', delay: 1100 + i * 55, cue: 'bw44', until: 0 }; }))
-        .concat([{ k: 'seat', id: 'bwh', at: P.bw, n: 'BRETTON WOODS', d: '1–22 July 1944', side: 'r', cls: 'hub', delay: 400, until: 0 }, { k: 'lab', id: 'n44', at: [-30, -24], n: '44 DELEGATIONS', d: 'the signatories of the Final Act, 22 July 1944', cls: 'sm', delay: 3600, cue: 'bw44', until: 0 }]),
+        .concat([{ k: 'seat', id: 'bwh', at: P.bw, n: 'BRETTON WOODS', d: '1–22 July 1944', side: 'r', cls: 'hub', delay: 400, until: 0 }, { k: 'lab', id: 'n44', at: [-11, -33], n: '44 DELEGATIONS', d: 'they signed the Final Act, 22 July 1944', cls: 'sm', delay: 3600, cue: 'bw44', until: 0 }]),
       [{ k: 'view', box: [-115, -40, 160, 62], pbox: [-90, -10, 40, 60] }, { k: 'seat', id: 'wa', at: P.washington, n: 'WASHINGTON', side: 'l', cls: 'hub', cue: 'cw44' }, { k: 'seat', id: 'lo', at: P.london, n: 'LONDON', d: 'in debt to Washington', side: 'r', cls: 'past', cue: 'cw44' }]
         .concat(TETH.map(function (q, i) { return { k: 'leg', id: 't' + i, a: q, b: P.washington, bow: q[0] > 0 ? -.1 : .12, cls: 'mf', ms: 1400, delay: 120 * i, cue: 'cw44' }; }))
         .concat(TETH.map(function (q, i) { return { k: 'seat', id: 's' + i, at: q, n: TETHN[i], side: i ? 'b' : 't', cls: 'sm', delay: 120 * i, cue: 'cw44' }; }))
@@ -169,7 +169,7 @@
       [{ k: 'view', box: W1, pbox: W1p }, { k: 'seat', id: 'wa', at: P.washington, n: 'WASHINGTON', side: 'l', cls: 'hub' }, { k: 'seat', id: 'mo', at: P.moscow, n: 'MOSCOW', side: 'r', cls: 'hub b', cue: 'cwBloc' },
        { k: 'bloc', id: 'nato', iso: NATO49, cls: 'a', cue: 'al', n: 'NATO', d: '4 April 1949 · its twelve founders', lab: [-36, 36], step: 110 },
        { k: 'bloc', id: 'wp', iso: WP55, cls: 'b', cue: 'cwBloc', n: 'WARSAW PACT', d: '14 May 1955 · its eight members', lab: [76, 63], step: 45 },
-       { k: 'bloc', id: 'de', iso: ['276'], cls: 's', cue: 'cwBloc' }, { k: 'lab', id: 'del', at: [6, 61], n: 'GERMANY, DIVIDED', d: 'West in NATO, East in the Pact, both 1955', cls: 'sm', la: 'end', cue: 'cwBloc', until: 0 }],
+       { k: 'bloc', id: 'de', iso: ['276'], cls: 's', cue: 'cwBloc' }, { k: 'lab', id: 'del', at: [-33, 52.5], ld: [10.4, 51.4], n: 'GERMANY, DIVIDED', d: 'West in NATO, East in the Pact, both 1955', cls: 'sm', la: 'middle', cue: 'cwBloc', until: 0 }],
       [{ k: 'view', box: [-100, 20, 40, 66], pbox: [-80, 25, 25, 62] }, { k: 'leg', id: 'ex', a: [8, 50], b: P.newyork, bow: .24, g: 'ship', n: 'exports to American markets', ly: -11, cls: 'gd', ms: 1600 },
        { k: 'dome', id: 'um', from: P.washington, at: [21, 53.5], span: [36, 67.5], lab: [-18, 64.6], ph: { lab: [-25, 66.4] }, n: 'THE SECURITY UMBRELLA', d: 'provided by the Americans', ms: 1700, cue: 'C:iso:USA+GBR+FRA+DEU' }]] },   /* EN-5d: the umbrella itself, held from Washington, opening over the allies */
     /* EN-5c-pick4: Bretton Woods thickened (sentences: v2/en4-lines.js, drafts; places and dates as the lines give them). Indexed by sentence. */
@@ -210,7 +210,7 @@
     l11b: { form: 'map', by: 's', pages: [
       [{ k: 'view', box: [-110, 13, -64, 43], pbox: [-106, 12, -70, 42] }, { k: 'seat', id: 'wa', at: P.washington, n: 'WASHINGTON', d: 'the Federal Reserve', side: 'l', cls: 'hub' },
        { k: 'rise', id: 'cpi', at: P.washington, ox: 34, oy: 150, n: 'US INFLATION, CPI', v0: 13.5, v1: 3.2, a0: '13.5 %', a1: '3.2 %', y0: '1980', y1: '1983', H: 54, until: 1, ph: { ox: -150, oy: 130 } }],
-      [{ k: 'seat', id: 'mx', at: P.mexico, n: 'MEXICO CITY', side: 'l', cls: 'b' }, { k: 'rise', id: 'rr', at: P.mexico, ox: 190, oy: 20, n: 'REAL INTEREST RATE', v0: .8, v1: 11, a0: '0.8 %', a1: '11.0 %', y0: '1971–80', y1: '1982', H: 64, until: 1, ph: { ox: 70, oy: -20 } }],
+      [{ k: 'seat', id: 'mx', at: P.mexico, n: 'MEXICO CITY', side: 'l', cls: 'b' }, { k: 'rise', id: 'rr', at: P.mexico, ox: 190, oy: 20, n: 'REAL INTEREST RATE', v0: .8, v1: 11, a0: '0.8 %', a1: '11.0 %', y0: '1971–80', y1: '1982', H: 64, sp: 62, until: 1, ph: { ox: 70, oy: -20 } }],
       [{ k: 'leg', id: 'call', a: P.mexico, b: P.washington, bow: .22, n: '12 August 1982: Silva Herzog’s call', lt: .42, la: 'end', lx: -10, ly: 0, cls: 'mf', ms: 1300 }, { k: 'lab', id: 'owe', at: [P.mexico[0], P.mexico[1] - 2.6], n: 'OWING MORE THAN $80BN', cls: 'ev', delay: 900 }],
       [{ k: 'leg', id: 'br', a: P.washington, b: P.mexico, bow: .1, g: 'coin', n: '$1bn for oil · $1.85bn via the BIS', lt: .5, la: 'start', lx: 12, ly: 4, cls: 'ln', ms: 1400, ph: { lt: .74 } },
        { k: 'leg', id: 'fl', a: P.mexico, b: P.newyork, bow: -.22, g: 'coin', n: 'about $30bn fled, 1978–82', lt: .62, la: 'start', lx: 12, ly: 4, cls: 'gd', ms: 1600, delay: 700 }],
@@ -311,7 +311,7 @@
   }
   function ensure(form, ctx, host) {
     if (form === 'map') { if (MAP && MAP.el.isConnected && MAP.el.parentNode === host) return MAP; if (MAP) MAP.destroy();
-      MAP = X.mapkit.make(host, { cls: 'full', id: 'mkf', safe: host === ctx.stage ? safeFull : function (R) { return { l: 16, t: 16, r: R.w - 16, b: R.h - 16 }; } });
+      MAP = X.mapkit.make(host, { cls: 'full', id: 'mkf', safe: host === ctx.stage ? safeFull : function (R) { var tr = !PH() && document.querySelector('.en4-tri.on'), q = tr && tr.getClientRects().length ? tr.getBoundingClientRect() : null; return { l: q ? Math.max(16, q.right - host.getBoundingClientRect().left + 14) : 16, t: 16, r: R.w - 16, b: R.h - 16 }; } });   /* EN-6: the reel is as wide as the stage now; the places stay clear of the card */
       var ly = host === ctx.stage ? ctx.stage.querySelector(':scope > .orr-rc, :scope > .orr-hud, :scope > .orr-enhs, :scope > .en4-layer') : null; if (ly) ctx.stage.insertBefore(MAP.el, ly); return MAP; }   /* under the clock, the panels and the archive: over the orrery's drawing only */
     if (MINI && MINI.el.isConnected && MINI.host.parentNode === ctx.stage) return MINI; if (MINI) { MINI.destroy(); if (MINI.host.parentNode) MINI.host.parentNode.removeChild(MINI.host); }
     var h = document.createElement('figure'); h.className = 'en5-mini'; h.innerHTML = '<figcaption><b>On the map</b><span></span></figcaption><div class="mh"></div>';

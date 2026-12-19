@@ -30,8 +30,16 @@
   /* one loop for every light on the page (the page and its full screen), in the site's registry (v2/perf.js): paused when the tab is
      hidden or the order is not shown. It runs under reduced motion too (still: true), but then it only redraws when the picture moves */
   const layers = new Set(); let raf = 0;
-  const tickAll = now => { raf = 0; layers.forEach(L => L.frame(now)); if (layers.size) raf = requestAnimationFrame(tickAll); };
-  const start = () => { if (!raf && layers.size) raf = requestAnimationFrame(tickAll); }, stop = () => { cancelAnimationFrame(raf); raf = 0; };
+  /* EN-6 (19 Dec 2026, the lag): the loop ran 60 times a second for as long as the tab was open: over the flat maps, over the drawn scenes of 1800–1971 and under
+     “Compare the orders”, where nothing of the light moves, and its canvases lie there under the era's filter and blend, so each new picture made the browser
+     filter the whole stage again (1971: 11 pictures a second in software, 51 without). Now the light is drawn when the picture moves (X.orrLightPoke, called at the
+     end of every drawing of the stage); the dust drifts on a 10 Hz clock, and only where it is seen (today's era and the working view). */
+  let tmo = 0;
+  const flat = () => !!(X.orrFlat && X.orrFlat()), alive = () => { let b = 0; layers.forEach(L => { b = Math.max(b, L.busy ? L.busy() : 0); }); return b; };
+  const tickAll = now => { raf = 0; layers.forEach(L => L.frame(now)); const b = layers.size && !document.hidden ? alive() : 0; if (b === 2) raf = requestAnimationFrame(tickAll); else if (b === 1) { clearTimeout(tmo); tmo = setTimeout(start, 100); } };
+  const start = () => { tmo = 0; if (!raf && layers.size) raf = requestAnimationFrame(tickAll); }, stop = () => { cancelAnimationFrame(raf); raf = 0; clearTimeout(tmo); tmo = 0; };
+  let tr1 = 0, tr2 = 0;
+  X.orrLightPoke = () => { if (!document.hidden && want()) { clearTimeout(tmo); start(); clearTimeout(tr1); clearTimeout(tr2); tr1 = setTimeout(() => want() && start(), 620); tr2 = setTimeout(() => want() && start(), 1800); } };   /* and twice more after the last call: a light that was still fading in, or a camera that came to rest later, left its old suns behind */
   const PF = window.ISXP, want = () => layers.size > 0 && (X.view === 'profit' || !!document.querySelector('#isx-root .orr-fs .orr.stg'));
   if (PF && PF.loop) PF.loop({ name: 'orrery-light', want, start, stop, still: true });
   const sync = () => { if (PF && PF.sync) PF.sync(); else if (want() && !document.hidden) start(); else stop(); };
@@ -117,7 +125,7 @@
     /* what moves on its own: the events, the dust (fx canvas, cleared when nothing runs) */
     let fxOn = false;
     function drawFx(Gm, w, h, now) {
-      const rm = reduce(), dustOn = ND > 0 && !rm && !X.orrPaused;
+      const rm = reduce(), dustOn = ND > 0 && !rm && !X.orrPaused && !flat();
       if (!dustOn && !wave && !sweep) { if (fxOn) { gf.clearRect(0, 0, w, h); fxOn = false; } return; }
       fxOn = true; gf.clearRect(0, 0, w, h);
       const { U, Cn, A, B, P } = Gm;
@@ -151,7 +159,7 @@
       const rm = reduce();
       /* the pointer's parallax (step 3): on the dust only, which is drawn on its own canvas. Moving the SVG's stars made the browser paint the
          whole picture again on every frame (in this sandbox 25 ms a frame became 100 ms), so the stars stay where they are */
-      if (PARALLAX > 0 && !rm && !X.orrPaused) { par.x += (par.tx - par.x) * .06; par.y += (par.ty - par.y) * .06; }
+      if (PARALLAX > 0 && !rm && !X.orrPaused) { par.x += (par.tx - par.x) * .3; par.y += (par.ty - par.y) * .3; }   /* EN-6: ten steps a second, not sixty */
       /* the light is soft (gradients only), so its canvas is drawn at half the CSS pixels and scaled up; the dust's at one pixel a CSS pixel.
          Both cost the same on every screen, whatever its pixel ratio (measured: the full-resolution light made a chapter change 70 % slower here) */
       const w = svg.clientWidth || C.W, h = svg.clientHeight || C.H, dpr = LRES, dpf = Math.min(1, devicePixelRatio || 1), sz = w + 'x' + h;
@@ -163,9 +171,10 @@
       /* the dust drifts slowly: drawn 10 times a second (PERF-2), unless an event is running */
       const bt = Math.floor(performance.now() / 100); if (bt !== fxN || wave || sweep || !fxOn) { fxN = bt; gf.setTransform(dpf, 0, 0, dpf, 0, 0); drawFx(Gm, w, h, now); lastNow = now; }
     }
-    function event(kind) { if (reduce() || X.orrMotion === false) return; const t0 = performance.now(); if (kind === 'wave') wave = { t0: t0 + 150 }; if (kind === 'sweep') sweep = { t0: t0 + 200 }; }
+    function event(kind) { if (reduce() || X.orrMotion === false) return; const t0 = performance.now(); if (kind === 'wave') wave = { t0: t0 + 150 }; if (kind === 'sweep') sweep = { t0: t0 + 200 }; start(); }
     function destroy() { if (gone) return; gone = true; layers.delete(api); stage.removeEventListener('pointermove', onMove); cv.remove(); fx.remove(); made.forEach(e => e.remove()); if (gRings) gRings.removeAttribute('mask'); C.list.forEach(q => { if (q.__sh) { q.__sh.remove(); q.__sh = null; } if (q.g) delete q.g.dataset.orlz; }); }
-    const api = { frame, event, destroy, canvases: [cv, fx] }; layers.add(api); sync(); start();
+    const busy = () => (wave || sweep ? 2 : ND > 0 && !reduce() && !X.orrPaused && !flat() && !(X.root && X.root.classList.contains('en4-landing')) ? 1 : 0);
+    const api = { frame, event, destroy, busy, canvases: [cv, fx] }; layers.add(api); sync(); start();
     return api;
   };
 })();

@@ -25,7 +25,7 @@
        leave before the last beat (Elias, 12 Dec: they conflicted with the last page). Cue words that start with a capital and a colon are orders to the stage: Y:2007 (the years glide there), L:clear (the
        layer), C:cn (the camera). Everything else is a part of the picture (v2/stage8.js names them). */
     profit: {
-      who: ELIAS, n: '03', tab: 'The order', chip: '<b>Elias Rutten</b> · the introduction', end: 'Play the years',
+      who: ELIAS, n: '03', tab: 'The order', chip: '<b>Elias Rutten</b> · the introduction', end: 'Where to go next',
       /* the timeline under the caption: an event unlocks when the telling reaches its beat. [beat id, date as shown, name]. A data beat's
          date is the picture's own year at that beat; the drawn scenes carry the dates their lines give (1913, 1932, 1944, 1991) */
       time: [['britain', '1800s', 'Britain’s order'], ['rivals', '1913', 'The rivals catch up'], ['late', '1932', 'Imperial preference'], ['y1944', '1944', 'Bretton Woods'],
@@ -100,7 +100,7 @@
         { id: 'crisis', t: 'Crisis as a tool', y: 2023, lay: 'earn', scene: '', on: ['full', 'names', 'pilAll', 'pilBr3', 'a2016', 'life'], cam: 'all', pages: [
           { s: 'The stability the order had provided made predictable capital accumulation possible — but once political preferences started diverging, predictability was no longer in the interest of the United States.', tag: 'v', cue: [['political preferences started diverging', 'Y:2025']] },
           { s: 'And when stability is no longer in the interest of the stabiliser, crisis becomes its preferred tool to maintain dominance.', face: 1, tag: 'v', cue: [['crisis becomes its preferred tool', 'curt', 'lane', 'pilH', 'fence2']] }] },
-        { id: 'interregnum', t: 'The interregnum', y: 2026, lay: 'earn', scene: '', on: ['full', 'names', 'a2016', 'a2026', 'curt', 'lane'], cam: 'all', next: 'Play the years', pages: [
+        { id: 'interregnum', t: 'The interregnum', y: 2026, lay: 'earn', scene: '', on: ['full', 'names', 'a2016', 'a2026', 'curt', 'lane'], cam: 'all', next: 'Where to go next', pages: [
           { s: '“The crisis consists precisely in the fact that the old is dying and the new cannot yet be born; in this interregnum a great variety of morbid symptoms appear.”', face: 2, tag: 'v', cue: [['morbid symptoms', 'lists']] },
           { s: 'Like in Gramsci’s time, we are currently not in a “new world order” as many like to wishfully think, we are in an interregnum.', tag: 'v', on: ['lists'], cue: [['we are in an interregnum', 'fx']] },
           { s: 'From here the years are yours: press play, or drag them.', face: 3, tag: 'n', on: ['lists', 'fx'], cue: [['press play', 'hand']] }] }

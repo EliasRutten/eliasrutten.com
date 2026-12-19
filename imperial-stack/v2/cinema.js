@@ -740,6 +740,8 @@
     syncAnchors(G, t, dt);
   }
   function finFrame() {
+    /* EN-6 (19 Dec 2026): another tab is open (the order, the Machinery): the Circuit's globe is not on screen, so its finishing loop stops; it starts again with the view */
+    if (W.ISX && W.ISX.view && W.ISX.view !== 'map' && !ambientOn()) { FIN.raf = 0; FIN.lastT = 0; if (!FIN.bound && W.ISX.on) { FIN.bound = true; W.ISX.on('view', function () { if (!FIN.raf) FIN.raf = W.requestAnimationFrame(finFrame); }); } if (FIN.bound) return; }
     FIN.raf = W.requestAnimationFrame(finFrame);
     var G = globeOf(); if (!G || D.hidden) { FIN.lastT = 0; return; }
     if (ambientOn() && !AMB.on && AMB.started) return;
