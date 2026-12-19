@@ -1,10 +1,10 @@
 /* Thesis view round (23 Nov 2026): checks on “Just the thesis”, the chain on the machinery's map (claude/specs/thesis-view-23-nov.md).
    Usage: node tools/thesis-check.js [baseUrl]. Needs `python3 -m http.server 8731` at the repo root. Exits 1 on a failed check.
-   1 the ways in: the entry screen's button and the header's button open it; the three levels and “Explore on my own” are still there
+   1 the ways in: the header's button opens it; no entry screen and no “Tour” door (EN-2, EN-2d)
    2 the data: five to seven complexes of existing actors, no actor in two; every lit line is a relation of the map; every state beat rests on existing crisis cards
    3 the beats: the map dims, complexes light in order (cumulative), only the named lines are lit; the state beats light the six state actors; the end lights it all
    4 the copy: one sentence per complex, per link and per state intervention; SMAIN.thesis word for word at the end; no figures in the new sentences
-   5 play: Back and Next (panel, bar, ← →), the marks, a complex alone (chip and actor), replay, Esc, “Back to the full map”, “Take the guide”
+   5 play: Back and Next (panel, bar, ← →), the marks, a complex alone (chip and actor), replay, Esc, “Back to the full map”, “Take T. Bill’s briefing”
    6 it is not a lesson: no trays, no Indicators button, no “More inside” tabs, no dossier, no guide card while it is open; all back after it
    7 phone width, keyboard focus, the live region, reduced motion (same content) */
 const { chromium } = require('playwright');
@@ -32,15 +32,12 @@ const ok = (c, t, x) => { if (c) pass++; else { fail++; console.log('FAIL  ' + t
 
   /* ---------- 1 ---------- */
   {
-    const p = await page();
-    ok(await p.evaluate(() => ISX.enter.on === 'fin'), 'the machinery opens on its entry screen');
-    const acts = await p.evaluate(() => [...document.querySelectorAll('#isx-enter .en-acts .en-btn')].map(x => [x.dataset.en, x.textContent]));
-    ok(acts.length === 4 && acts[0][0] === 'levels' && acts[1][0] === 'thesis' && /Just the thesis/.test(acts[1][1]) && acts[2][0] === 'free' && acts[3][0] === 'remind', 'the entry screen: the guide’s levels, “Just the thesis”, “Explore on my own”, the reminder', acts);
-    await p.evaluate(() => document.querySelector('#isx-enter [data-en="levels"]').click()); await p.waitForTimeout(300);
-    ok(await p.evaluate(() => document.querySelectorAll('#isx-enter .en-lv').length === 3), 'the three levels are still there');
-    await p.evaluate(() => document.querySelector('#isx-enter [data-en="thesis"]').click()); await p.waitForTimeout(1200);
+    /* EN-2d (14 Dec 2026): the machinery has no entry screen since EN-2; T. Bill meets a first visit on the map. The thesis view's doors are the header's button and “Just the thesis” in the More menu. */
+    const p = await page({ ls: { 'isx-enter-fin': '1' } });
+    ok(await p.evaluate(() => !ISX.enter.on && !document.querySelector('#isx-enter .en-lv') && !document.querySelector('#isx-simtour-b') && !document.querySelector('[data-simtour]')), 'no entry screen, and no “Tour” door in the header or the More menu');
+    await p.evaluate(() => document.querySelector('#isx-tv-b0').click()); await p.waitForTimeout(1200);
     let s = await st(p);
-    ok(s.on && s.beat === 0 && s.mode === 'full' && s.panel && !s.thx, 'the entry screen’s button opens the thesis view on the full map, at its first beat', s);
+    ok(s.on && s.beat === 0 && s.mode === 'full' && s.panel && !s.thx, 'the header’s button opens the thesis view on the full map, at its first beat', s);
     ok(await p.evaluate(() => !document.querySelector('.en-offer')), 'no offer of the tour after it');
     await p.evaluate(() => document.querySelector('#isx-tv [data-tvx]').click()); await p.waitForTimeout(600);
     s = await st(p); ok(!s.on && s.mode === 'full' && !s.panel && s.pressed === 'false', '“Back to the full map” leaves it', s);
@@ -137,10 +134,11 @@ const ok = (c, t, x) => { if (c) pass++; else { fail++; console.log('FAIL  ' + t
     ok(await p.evaluate(() => document.activeElement && document.activeElement.id === 'isx-tv-b0'), 'and focus returns to the header’s button');
     ok(await p.evaluate(() => document.querySelectorAll('#isx-rmap .fn.dim').length === 0), 'the full map is fully lit again');
     await p.evaluate(() => document.querySelector('#isx-tv-b0').click()); await p.waitForTimeout(400);
-    await p.evaluate(() => document.querySelector('#isx-tv [data-tvg]').click()); await p.waitForTimeout(700);
-    ok(await p.evaluate(() => ISX.enter.on === 'fin' && document.querySelectorAll('#isx-enter .en-lv').length === 3 && !ISX.chain.on), '“Take the guide” opens the entry screen at its three levels');
-    await p.evaluate(() => document.querySelector('#isx-enter [data-en-way="guide"]').click()); await p.waitForTimeout(900); s = await st(p);
-    ok(s.mode === 'story' && !s.on && !s.panel && s.card, 'a level starts the guide; the thesis view is gone', s);
+    /* EN-2d (14 Dec 2026): the thesis view's exit goes to T. Bill's briefing; the old level picker is no longer a door */
+    ok(await p.evaluate(() => document.querySelector('#isx-tv [data-tvg]').textContent.trim() === 'Take T. Bill’s briefing'), 'the thesis view’s exit is “Take T. Bill’s briefing”');
+    await p.evaluate(() => document.querySelector('#isx-tv [data-tvg]').click()); await p.waitForTimeout(900); s = await st(p);
+    ok(await p.evaluate(() => ISX.tbill.on && !ISX.enter.on && !document.querySelector('#isx-enter .en-lv') && !ISX.chain.on) && !s.panel, '“Take T. Bill’s briefing” starts T. Bill; the thesis view is gone and no level picker opens', s);
+    await p.evaluate(() => ISX.tbill.end('away')); await p.waitForTimeout(500);
     await p.evaluate(() => ISX.simChain()); await p.waitForTimeout(500); await p.evaluate(() => ISX.simWay('map')); await p.waitForTimeout(500); s = await st(p); ok(!s.on && s.thx, 'Expert after it: the thesis panel, not the chain');
     await p.evaluate(() => ISX.simChain()); await p.waitForTimeout(500); await p.evaluate(() => ISX.simFree()); await p.waitForTimeout(500); s = await st(p); ok(!s.on && !s.thx && !s.panel, '“Explore on my own” after it: the bare full map');
     /* 24 Nov 2026 (F20): the thesis view has an address of its own. A reload keeps it (the address is the memory); once the view is left, the address is plain again and a reload opens the full map; nothing is stored. */

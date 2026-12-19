@@ -714,7 +714,7 @@
       draw() {
         if (!need()) return; const o = mount('story'); K.reading('', '');
         if (OZ.y >= 2025) o.deep.classList.add('next');
-        o.opening(!X.orrOpened && (OZ.y !== 1995 || !!OZ.step));   /* EN-5a: every drawing asks the order's one gate (v2/orderin.js opening); an address that names a year or a step is the reader's choice */
+        o.opening(!X.orrOpened && (OZ.y !== 1995 || !!OZ.step || !!X.cmpAsk));   /* EN-5a: every drawing asks the order's one gate (v2/orderin.js opening); an address that names a year or a step is the reader's choice */
         o.render(OZ.y); R.title.textContent = V.orr.title();
         R.lg.textContent = ''; o.refreshKey();   /* OR8: the key is on the picture (the stage fills it), at every size */
         const oo = o.render; o.render = v => { oo(v); R.title.textContent = V.orr.title(); };

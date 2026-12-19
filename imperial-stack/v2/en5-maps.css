@@ -167,3 +167,10 @@
 @media (max-width: 640px) { .en5-ldg { right: 10px; top: 64px; width: 50vw; } .en5-ldg .pg { padding: 9px 9px 8px 20px; font-size: 11px; line-height: 18px; background-position: 0 52px; background-size: 100% calc(100% - 52px); }
   .en5-ldg .pg::before { left: 14px; } .en5-ldg .hd { font-size: 12px; } .en5-ldg .sb { font-size: 10px; min-height: 26px; margin-bottom: 4px; } .en5-ldg .nt { display: none; } }
 @media (prefers-reduced-motion: reduce) { .en5-ldg .pg.a, .en5-ldg { transition: none; } }
+
+/* ---------- EN-5d (18 Dec 2026): the umbrella held from Washington over the allies; the Soviet bloc coming apart on “its victory of 1991” ---------- */
+.en5-mk .dm path { vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; fill: none; stroke: var(--mk-hub); }
+.en5-mk .dm .dp { stroke-width: 2.6; } .en5-mk .dm .dt { stroke: none; }
+.en5-mk .dm .df { fill: var(--mk-hub); fill-opacity: .24; stroke: none; } .en5-mk .dm .dr { stroke-width: 1; stroke-opacity: .65; } .en5-mk .dm .do { stroke-width: 2.4; }
+.en5-mk .bl.brk path { fill-opacity: calc(1 - .85 * var(--brk, 0)); stroke-opacity: calc(.6 + .4 * var(--brk, 0)); stroke: var(--mk-r2); stroke-width: calc(.5px + .7px * var(--brk, 0)); }
+.en5-mk .bl.brk.gone path { stroke-dasharray: 3 3; }

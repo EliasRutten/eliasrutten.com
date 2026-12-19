@@ -8,6 +8,7 @@
    Also: a press never skips; Back gives the page before; no page is taller than the box's room; the words stand inside the lens's rim;
    no event of the timeline is open before its beat; Skip and the end hand the tab over; a returning reader and 'off' get the end card (EN-5a);
    EN-5a's matrix: no way of opening the order shows the working view as its first drawing unless the address names a year; reduced motion shows each page whole; the typing engine the dashboard loads is byte for byte the story's.
+   EN-2 (13 Dec 2026): part 3, the Machinery told by T. Bill (its rules stand above the part). --only=sim runs it alone.
    Usage: node tools/entrance-check.js [baseUrl] [--sizes=1366x768,390x844]   (no baseUrl: it serves the repo itself)
    Exits 1 on a failed check. Read the summary line and the FAIL lines only. */
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path'), http = require('http');
@@ -31,7 +32,7 @@ const QUIET = { 'isx-simtour': 'off', 'isx-insights': 'off', 'isx-tips-globe': '
     const p = await c.newPage(); p.on('pageerror', e => errors.push(String(e.message).slice(0, 160) + ' @ ' + String(e.stack || '').split('\n').slice(1, 3).join(' < ').replace(/http:\/\/[^/]+\/imperial-stack\//g, '').slice(0, 220)));
     await p.goto(base + '?map' + hash); await p.waitForFunction(() => window.ISX && ISX.booted, null, { timeout: 90000 });
     /* EN-5b: the order opens on its entry screen every time; the walks below choose the short version, as a reader would (o.keep: leave it up) */
-    if (!o.keep && /^#profit$/.test(hash)) { await p.waitForFunction(() => !!document.querySelector('#en4-land.intro') || (ISX.narrator && ISX.narrator.on === 'profit'), null, { timeout: 40000 }).catch(() => {}); await p.evaluate(() => { const b = document.querySelector('#en4-land.intro [data-depth="pattern"]'); if (b) b.click(); }); }
+    if (!o.keep && /^#profit$/.test(hash)) { await p.waitForFunction(() => !!document.querySelector('#en4-land.intro') || (ISX.narrator && ISX.narrator.on === 'profit'), null, { timeout: 40000 }).catch(() => {}); await p.evaluate(() => { const b = document.querySelector('#en4-land.intro [data-depth="longue"]'); if (b) b.click(); }); }
     return { c, p }; };
   const W8 = p => p.evaluate(() => ISX.narrator.where());
   const boxOn = (p, id, mode) => p.waitForFunction(([id, mode]) => { const w = window.ISX && ISX.narrator && ISX.narrator.where(); return w && w.id === id && w.mode === mode && w.text; }, [id, mode], { timeout: 40000 }).then(() => true, () => false);
@@ -52,7 +53,7 @@ const QUIET = { 'isx-simtour': 'off', 'isx-insights': 'off', 'isx-tips-globe': '
         const ev = [...box.querySelectorAll('.nrb-ev')]; o.n = ev.length; o.open = ev.filter(e => !e.disabled).length; o.now = ev.findIndex(e => e.classList.contains('now')); o.ahead = ev.some((e, k) => k > o.now && !e.disabled); return o; });
       if (lz) { if (lz.rim !== undefined && lz.rim < R.rim) { R.rim = lz.rim; R.rimAt = (w.beat + 1) + '/' + (w.page + 1); } if (lz.ahead) R.early.push(w.beat + 1); if (w.page === 0) R.unl.push(lz.open); R.evN = lz.n; }
       if (R.pages === 3 && R.backOk === null) { await p.keyboard.press('ArrowLeft'); await sleep(120); const wb = await W8(p); R.backOk = !!wb && (wb.beat < w.beat || wb.page < w.page) && !wb.typing; await p.keyboard.press('ArrowRight'); await sleep(120); const wf = await W8(p); if (wf && wf.typing) { await p.keyboard.press('ArrowRight'); await sleep(60); } }
-      if (w.page === w.pages - 1) { await sleep(260); R.sigs.push(await p.evaluate(sig));
+      if (w.page === w.pages - 1) { await sleep(260); R.sigs.push(await p.evaluate(sig) + '|' + await p.evaluate(() => { const st = document.querySelector('.orr-stage'); let h = 0; const add = t => { for (let i = 0; i < t.length; i += 7) h = (h * 31 + t.charCodeAt(i)) | 0; };   /* EN-5d: the one telling has every scene; a scene's map, its films, its archive pieces and its panels are the picture too */ if (st) document.querySelectorAll('.en5-mk.on, .en5-ck, .en5-ldg, .en4-plate.on, .en4-card, .en5-mini, .en4-film, .en4-tri.on').forEach(e => { if (e.getClientRects().length) add(e.textContent + e.className.baseVal + e.querySelectorAll('*').length + [...e.querySelectorAll('path')].slice(-40).map(x => (x.getAttribute('d') || '').slice(0, 60)).join()); }); return h; }));
         /* the left column at the beat's end: the clock's tiles, which guest panel stands, whether its words stay on its plate, the figures standing */
         R.guests.push(await p.evaluate(async () => { const on = [...document.querySelectorAll('.orr-enh > g')].filter(g => g.style.opacity === '1' && g.querySelector('.enh-plate')), o = { on: on.map(g => g.getAttribute('class').replace('enh-', '')), out: [] };
           if (o.on.includes('cnt')) await new Promise(r => setTimeout(r, 2700));
@@ -70,25 +71,27 @@ const QUIET = { 'isx-simtour': 'off', 'isx-insights': 'off', 'isx-tips-globe': '
     for (const k of ['profit']) D[k].intro.forEach(B => B.pages.forEach(P => { (P.cue || []).forEach(q => { if (q[0] && P.s.indexOf(q[0]) < 0) bad.push([k, B.id, q[0]]); }); if (!/^(v|vf|n)$/.test(P.tag || '')) untag.push([k, B.id]); if (!(P.cue || []).length && !(P.on || []).length && B.pages.length === 1 && B.id !== 'globe') long.push([k, B.id]); }));
     ok('every cue is named by words that stand in its page', !bad.length, bad); ok('every page says whose words it is (v, vf or n)', !untag.length, untag);
     const NB = await p.evaluate(() => [ISX.LINES.profit.beatsOf('pattern').length, ISX.LINES.profit.beatsOf('longue').length, ISX.LINES.profit.beatsOf('pattern').map(b => b.id)]);
-    ok('the order: the pattern 31 scenes, the longue durée 56 (EN-5c-pick6: reunification, multiplex imperialism; EN-5c: 1945 and 1949 added; EN-5c-pick3b: Then and now; EN-5c-pick4: 2014, the semi-planned order, opening the borders, the oil shock, Mexico 1982), a scene of the pattern for each chapter’s chip', NB[0] === 31 && NB[1] === 56 && Object.values(D.profit.steps).every(id => NB[2].includes(id)), NB.slice(0, 2));
+    ok('the order: EN-5d one telling (the short version is cut), 56 scenes, whatever depth an older call names (EN-5c-pick6: reunification, multiplex imperialism; EN-5c: 1945 and 1949 added; EN-5c-pick3b: Then and now; EN-5c-pick4: 2014, the semi-planned order, opening the borders, the oil shock, Mexico 1982), a scene of the pattern for each chapter’s chip', NB[0] === 56 && NB[1] === 56 && Object.values(D.profit.steps).every(id => NB[2].includes(id)), NB.slice(0, 2));
     await c.close(); }
 
-  for (const [W, H] of sizes) { const ph = W < 641, tag = W + '×' + H;
+  for (const [W, H] of (only === 'sim' ? [] : sizes)) { const ph = W < 641, tag = W + '×' + H;
     if (only !== 'circuit') { console.log('2 · the order, ' + tag);
       { const { c, p } = await page('#profit', W, H); const on = await boxOn(p, 'profit', 'intro');
-        ok(tag + ' a first visit, the short version chosen on the entry screen: the introduction plays on the stage', on && await p.evaluate(() => !document.getElementById('isx-enter') && !!document.querySelector('.orr.stg.en') && !document.querySelector('.orr-skip')));
-        if (on) { const sig = () => ISX.orrEnLive.sig(); const N = await p.evaluate(() => ISX.LINES.profit.beatsOf('pattern').length), R = await walk(p, sig), S = R.sigs, same = S.map((x, i) => i && x === S[i - 1] ? i : 0).filter(Boolean);
+        ok(tag + ' a first visit, the telling chosen on the entry screen: the introduction plays on the stage', on && await p.evaluate(() => !document.getElementById('isx-enter') && !!document.querySelector('.orr.stg.en') && !document.querySelector('.orr-skip')));
+        if (on) { const sig = () => ISX.orrEnLive.sig(); const N = await p.evaluate(() => ISX.LINES.profit.beatsOf('pattern').length), R = await walk(p, sig), S = R.sigs, HELD = ['l14', 'l15', 'lmx', 'l18'],   /* EN-5d: these deep scenes hold the picture of the one before, as they did in the longue durée before it was the only telling (Elias to say whether they get one of their own) */
+            IDS = await p.evaluate(() => ISX.LINES.profit.beatsOf().map(b => b.id)), same = S.map((x, i) => i && x === S[i - 1] && !HELD.includes(IDS[i]) ? IDS[i] : 0).filter(Boolean);
           ok(tag + ' every beat changes the picture', R.sigs.length === N && !same.length, { n: R.sigs.length, same });
           if (!ph) ok(tag + ' the lens: every page’s words, the name rail and the key stand inside the rim (8px or more)', R.rim >= 8 && R.rim < 1e9, [R.rim, R.rimAt]);
-          ok(tag + ' the timeline: ' + R.evN + ' events, none open before its beat, the last open at the end', R.evN === 16 && !R.early.length && R.unl[0] === 1 && R.unl[R.unl.length - 1] === 16 && R.unl.every((x, i) => !i || x >= R.unl[i - 1]), { early: R.early, unl: R.unl });
-          if (!ph) { const tb = await p.evaluate(async () => { const b = document.querySelectorAll('#isx-nrb .nrb-ev')[4]; b.click(); await new Promise(r => setTimeout(r, 500)); const w = ISX.narrator.where(), open = [...document.querySelectorAll('#isx-nrb .nrb-ev')].filter(e => !e.disabled).length, PB = ISX.LINES.profit.beatsOf('pattern'), id = PB[w.beat].id; ISX.narrator.go(PB.length - 1); await new Promise(r => setTimeout(r, 400)); while (ISX.narrator.where().page < ISX.narrator.where().pages - 1 || ISX.narrator.where().typing) { ISX.narrator.next(); await new Promise(r => setTimeout(r, 120)); } return { id, open, typing: w.typing }; });
-            ok(tag + ' the timeline: an open event is a way back (1944), whole, and what was unlocked stays unlocked', tb.id === 'y1944' && tb.open === 16 && !tb.typing, tb); await sleep(600); }
+          ok(tag + ' the timeline: ' + R.evN + ' events, none open before its beat, the last open at the end', R.evN === 21 && !R.early.length && R.unl[0] === 1 && R.unl[R.unl.length - 1] === 21 && R.unl.every((x, i) => !i || x >= R.unl[i - 1]), { early: R.early, unl: R.unl });
+          if (!ph) { const tb = await p.evaluate(async () => { const b = [...document.querySelectorAll('#isx-nrb .nrb-ev')].find(x => /1944/.test((x.getAttribute('aria-label') || '') + x.textContent)); b.click(); await new Promise(r => setTimeout(r, 500)); const w = ISX.narrator.where(), open = [...document.querySelectorAll('#isx-nrb .nrb-ev')].filter(e => !e.disabled).length, PB = ISX.LINES.profit.beatsOf('pattern'), id = PB[w.beat].id; ISX.narrator.go(PB.length - 1); await new Promise(r => setTimeout(r, 400)); while (ISX.narrator.where().page < ISX.narrator.where().pages - 1 || ISX.narrator.where().typing) { ISX.narrator.next(); await new Promise(r => setTimeout(r, 120)); } return { id, open, typing: w.typing }; });
+            ok(tag + ' the timeline: an open event is a way back (1944), whole, and what was unlocked stays unlocked', tb.id === 'y1944' && tb.open === 21 && !tb.typing, tb); await sleep(600); }
           { const BT = await p.evaluate(() => ISX.LINES.profit.beatsOf('pattern').map(b => [b.id, b.clk == null ? null : b.clk, !!b.reel])), G = R.guests, at = id => G[BT.findIndex(b => b[0] === id)] || { on: [] };
-            const clkBad = BT.map((b, i) => !G[i] || !G[i].clkOn || (b[2] ? !/^191[4-8]$/.test(G[i].clk) : b[1] != null ? G[i].clk !== b[1] : !/^(19|20)\d\d$/.test(G[i].clk)) ? [b[0], G[i] && G[i].clk] : 0).filter(Boolean);
+            const MCK = new Set([...fs.readFileSync(path.join(ROOT, 'imperial-stack/v2/en5-maps.js'), 'utf8').matchAll(/k: 'clk', t: '([^']*)'/g)].map(m => m[1]));   /* EN-5d: a scene's map may set the clock to the date it has come to */
+            const clkBad = BT.map((b, i) => !G[i] || !G[i].clkOn || !MCK.has(G[i].clk) && (b[2] ? !/^191[4-8]$/.test(G[i].clk) : b[1] != null ? G[i].clk !== b[1] : !/^(19|20)\d\d$/.test(G[i].clk)) ? [b[0], G[i] && G[i].clk] : 0).filter(Boolean);
             ok(tag + ' the flip clock: a drawn scene’s date (a blank tile where it gives none), then the picture’s year', !clkBad.length && G.length === N, [G.length].concat(clkBad.slice(0, 4)));
             const pilOn = BT.map((b, i) => G[i] && G[i].on.includes('pil') ? b[0] : 0).filter(Boolean);
             ok(tag + ' the left column’s guests: steel at the rivals, Britain’s machine, 29 figures at three billion, the iPhone; each leaves with its beat', at('rivals').on.includes('stl') && !at('late').on.includes('stl') && at('again').on.includes('gh') && at('billion').on.includes('cnt') && at('billion').fig === 29 && !at('trips').on.includes('cnt') && at('trips').on.includes('iph'), [at('rivals').on, at('again').on, at('billion').on, at('billion').fig, at('trips').on]);
-            ok(tag + ' the three pillars stand from their beat to the crisis and are gone on the last page', pilOn.join() === 'pillars,second,china,west,moscow,crisis', pilOn);
+            ok(tag + ' the three pillars stand from their beat to the crisis and its three scenes, and are gone on the last page', pilOn.join() === 'pillars,second,china,west,lmx,moscow,crisis,l16,l17,l18', pilOn);
             const out = G.map((g, i) => g.out.length ? [BT[i][0], g.out] : 0).filter(Boolean); ok(tag + ' no panel’s words leave its plate', !out.length, out.slice(0, 3));
             /* EN-1d (13 Dec): the lit eyes belong to today's drawing; the older eras show his era portrait (engraving, press photo, pixels) without them */
             { const E = await p.evaluate(() => { const b = document.getElementById('isx-nrb'), y = b.querySelector('.nrb-hy'), era = document.getElementById('isx-root').dataset.era || '', f = b.querySelector('.nrb-hf'), shown = !!y && getComputedStyle(y).display !== 'none';
@@ -98,7 +101,7 @@ const QUIET = { 'isx-simtour': 'off', 'isx-insights': 'off', 'isx-tips-globe': '
           ok(tag + ' the last beat hands over: Play is there and lit', await p.evaluate(() => { const b = document.querySelector('.orr-play'); return !!b && b.getClientRects().length > 0 && b.classList.contains('nrb-lit'); }));
           await p.keyboard.press('ArrowRight'); await sleep(2200);
           /* EN-4 phase 4 (Elias, 14 Dec): the first screen's content stands at the END: the end card, a dialog over the working view */
-          ok(tag + ' the end card after the last scene: “What this is, and where to go next”, the other depth first, stay on today’s order, explore on my own; focus inside', await p.evaluate(() => { const l = document.querySelector('#en4-land.en4-land'); if (!l) return false; const d = [...l.querySelectorAll('[data-depth]')].map(b => b.dataset.depth + ':' + b.textContent.trim().replace(/\s*›$/, '')), t = [...l.querySelectorAll('[data-to]')].map(b => b.textContent.trim().replace(/\s*→$/, '')); return /What this is, and where to go next/.test(l.querySelector('.h').textContent) && d.join('|') === 'longue:Tell the longer one|pattern:Tell it again' && t.join('|') === 'Stay on today’s order|Explore on my own' && l.contains(document.activeElement) && localStorage.getItem('isx-enter-profit-done') === '1'; }), await p.evaluate(() => { const l = document.getElementById('en4-land'); return l ? l.innerText.slice(0, 200) : 'no card'; }));
+          ok(tag + ' the end card after the last scene: “What this is, and where to go next”, EN-5d: compare the orders, tell it again, stay on today’s order, explore on my own; focus inside', await p.evaluate(() => { const l = document.querySelector('#en4-land.en4-land'); if (!l) return false; const d = [...l.querySelectorAll('[data-depth]')].map(b => b.dataset.depth + ':' + b.textContent.trim().replace(/\s*›$/, '')), t = [...l.querySelectorAll('[data-to]')].map(b => b.textContent.trim().replace(/\s*→$/, '')); return /What this is, and where to go next/.test(l.querySelector('.h').textContent) && d.join('|') === 'longue:Tell it again' && t.map(x => x.replace(/\s*›$/, '')).join('|') === 'Compare the orders|Stay on today’s order|Explore on my own' && l.contains(document.activeElement) && localStorage.getItem('isx-enter-profit-done') === '1'; }), await p.evaluate(() => { const l = document.getElementById('en4-land'); return l ? l.innerText.slice(0, 200) : 'no card'; }));
           ok(tag + ' the end card fits the window’s width and scrolls inside itself', await p.evaluate(() => { const l = document.getElementById('en4-land'); return !!l && l.scrollWidth <= l.clientWidth + 1 && document.documentElement.scrollWidth <= innerWidth + 1 && [...l.querySelectorAll('button')].every(b => { const r = b.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth + 1 && r.height >= (innerWidth < 641 ? 40 : 30); }); }));
           await p.keyboard.press('Escape'); await sleep(500);
           ok(tag + ' Escape closes the end card', await p.evaluate(() => !document.getElementById('en4-land')));
@@ -110,9 +113,18 @@ const QUIET = { 'isx-simtour': 'off', 'isx-insights': 'off', 'isx-tips-globe': '
         await p.evaluate(() => document.getElementById('isx-nrbchip-profit').click()); const l1 = await boxOn(p, 'profit', 'line'), w = l1 ? await W8(p) : null;
         ok(tag + ' the chip: what the introduction said of this chapter', !!w && /Under its umbrella/.test(w.text), w && w.text);
         await p.evaluate(() => document.querySelector('#isx-nrb .nrb-skip').click()); await sleep(500);
-        ok(tag + ' “Tell it again” asks one thing, which depth: two buttons, the first in focus; Escape closes it', await p.evaluate(() => { const k = document.getElementById('en4-pick'); return !!k && [...k.querySelectorAll('button')].map(b => b.dataset.depth).join() === 'pattern,longue' && document.activeElement === k.querySelector('button') && k.querySelectorAll('a, input, p, h2').length === 0; }) && await (async () => { await p.keyboard.press('Escape'); await sleep(300); const gone = await p.evaluate(() => !document.getElementById('en4-pick') && !ISX.narrator.on); await p.evaluate(() => ISX.orrEnLive.pick()); await sleep(300); return gone; })());
-        await p.evaluate(() => document.querySelector('#en4-pick [data-depth="longue"]').click());
-        ok(tag + ' the choice tells it again, in the depth chosen (the longue durée, 56 scenes)', await boxOn(p, 'profit', 'intro') && await p.evaluate(() => ISX.orrEnLive.depth() === 'longue' && ISX.narrator.where().beats === 56 && !document.getElementById('en4-pick'))); await c.close(); }
+        ok(tag + ' EN-5d · “Tell it again” tells it again at once, with nothing to choose (56 scenes)', await boxOn(p, 'profit', 'intro') && await p.evaluate(() => ISX.orrEnLive.depth() === 'longue' && ISX.narrator.where().beats === 56 && !document.getElementById('en4-pick'))); await c.close(); }
+      /* EN-5d (18 Dec 2026): the comparison. Four tabs, one picture, each order in its own era's look; the 1995 line on 2026; the held button; keys, address, Escape */
+      { const { c, p } = await page('#profit/order/compare/1944', W, H, {}, { keep: true }); await p.waitForFunction(() => ISX.cmp && ISX.cmp.on && !document.getElementById('en5-cmp').hidden, null, { timeout: 40000 }).catch(() => {}); await sleep(3200);
+        const V = () => p.evaluate(() => { const e = document.getElementById('en5-cmp'), r = e.getBoundingClientRect(), m = document.querySelector('.en5-cmpmk'), nb = document.getElementById('isx-nrb'); return { on: !!(ISX.cmp && ISX.cmp.on), key: ISX.cmp.key, era: ISX.root.dataset.era, en: document.querySelector('.orr.stg').dataset.en, sel: [...e.querySelectorAll('[role=tab]')].map(t => t.getAttribute('aria-selected')).join(), hash: location.hash, lines: e.querySelectorAll('.it .v').length, fits: r.left >= 0 && r.right <= innerWidth + 1 && r.bottom <= innerHeight + 1 && e.scrollWidth <= e.clientWidth + 1, mk: !m.hidden && m.textContent, tap: Math.min(...[...e.querySelectorAll('[role=tab], .hd')].map(t => t.getBoundingClientRect().height)), box: !nb || getComputedStyle(nb).visibility === 'hidden', cover: r.top >= document.querySelector('.orr-stage').getBoundingClientRect().top + ISX.orrEnLive.centre().y }; });
+        const a = await V(); ok(tag + ' EN-5d · the address opens America’s order: its tab, its era, its three lines, the narrator’s box away, the panel under the picture', a.on && a.key === 'cw' && a.era === 'telex' && a.en === 'cmp-cw' && a.sel === 'false,true,false,false' && a.lines === 3 && a.fits && a.box && a.cover && !a.mk && a.tap >= (ph ? 44 : 33), a);
+        const seen = []; for (const k of ['1', '3', '4']) { await p.keyboard.press(k); await sleep(2600); seen.push(await V()); }
+        ok(tag + ' EN-5d · keys 1, 3, 4: Britain’s order, 1995, 2026, each in its era’s look and with its address', seen.map(x => x.key + x.era + x.hash.split('/').pop()).join() === 'gbtype1913,o95term1995,o26now2026' && seen.every(x => x.fits && x.cover), seen);
+        ok(tag + ' EN-5d · the 1995 line stands on 2026 and nowhere else', seen[2].mk === '1995: the one centre stood here' && !seen[0].mk && !seen[1].mk, seen.map(x => x.mk));
+        await p.focus('#en5-cmp .hd'); await p.keyboard.down(' '); await sleep(700); const h = await V(); await p.keyboard.up(' '); await sleep(900); const h2 = await V();
+        ok(tag + ' EN-5d · the button, held, brings the order before back, and lets it go', h.era === 'term' && h.key === 'o26' && !h.mk && h2.era === 'now' && !!h2.mk, [h, h2]);
+        await p.keyboard.press('Escape'); await sleep(1800); ok(tag + ' EN-5d · Escape: back to today’s order, the box there, the comparison’s address gone', await p.evaluate(() => !ISX.cmp.on && document.getElementById('en5-cmp').hidden && !!ISX.narrator.on && ISX.root.classList.contains('orr-en-rest') && !/compare/.test(location.hash)));
+        ok(tag + ' EN-5d · “Compare the orders” stands on today’s order, inside the window', await p.evaluate(() => { const b = document.querySelector('.en5-cb'), r = b && b.getBoundingClientRect(), nb = document.querySelector('#isx-nrb').getBoundingClientRect(); return !!r && r.width > 60 && r.left >= 0 && r.right <= innerWidth && r.height >= (innerWidth < 641 ? 44 : 28) && (innerWidth > 640 || r.bottom <= nb.top + 60); })); await c.close(); }
       if (ph) { const { c, p } = await page('#profit', W, H); await boxOn(p, 'profit', 'intro');   /* EN-1b: the stage lay over the phone's top bar while the order was told */
         const open = await p.locator('#isx-ph-pickb').tap({ timeout: 6000 }).then(() => sleep(600)).then(() => p.evaluate(() => { const it = document.querySelector('.pp-i[data-for="isx-v-map"]'), r = it.getBoundingClientRect(), e = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return document.getElementById('isx-ph-pickb').getAttribute('aria-expanded') === 'true' && !!e && it.contains(e); }), () => false);
         ok(tag + ' while the order is told the top bar answers: the tab picker opens, above the telling', open);
@@ -136,8 +148,8 @@ const QUIET = { 'isx-simtour': 'off', 'isx-insights': 'off', 'isx-tips-globe': '
       { const { c, p } = await page('#profit', W, H, {}, { keep: true }); await p.waitForSelector('#en4-land.intro', { timeout: 40000 }).catch(() => {}); await sleep(800);
         const E = await p.evaluate(() => { const l = document.querySelector('#en4-land.intro'); if (!l) return null; const bs = [...l.querySelectorAll('.three .b')], r = bs.map(b => b.closest('.c3').getBoundingClientRect());
           return { three: bs.map(b => b.dataset.depth || b.dataset.to).join(), equal: r.length === 3 && (innerWidth < 641 ? r.every(x => Math.abs(x.width - r[0].width) < 2) : r.every(x => Math.abs(x.width - r[0].width) < 2 && Math.abs(x.height - r[0].height) < 2)), op: getComputedStyle(l).opacity, bg: getComputedStyle(l).backgroundImage !== 'none', focus: document.activeElement === l.querySelector('.h'), por: !!l.querySelector('.por'), sw: l.querySelector('.ap').getAttribute('aria-checked'), fits: innerWidth < 641 || l.scrollHeight <= l.clientHeight + 1 }; });
-        ok(tag + ' EN-5b · the entry screen: portrait, three equal choices (long, short, today), Play for me off, focus on its heading, opaque' + (ph ? '' : ', one screen without a scroll'), !!E && E.three === 'longue,pattern,today' && E.equal && E.op === '1' && E.bg && E.focus && E.por && E.sw === 'false' && E.fits, E);
-        await p.evaluate(() => document.querySelector('#en4-land.intro .ap').click()); await p.evaluate(() => document.querySelector('#en4-land.intro [data-depth="pattern"]').click());
+        ok(tag + ' EN-5b · the entry screen: portrait, three equal choices (EN-5d: the telling, the comparison, today), Play for me off, focus on its heading, opaque' + (ph ? '' : ', one screen without a scroll'), !!E && E.three === 'longue,compare,today' && E.equal && E.op === '1' && E.bg && E.focus && E.por && E.sw === 'false' && E.fits, E);
+        await p.evaluate(() => document.querySelector('#en4-land.intro .ap').click()); await p.evaluate(() => document.querySelector('#en4-land.intro [data-depth="longue"]').click());
         const on = await boxOn(p, 'profit', 'intro'); const t0 = await p.evaluate(() => { const w = ISX.narrator.where(); return w.beat + '/' + w.page; }); await sleep(9000);
         const A = await p.evaluate(() => { const w = ISX.narrator.where(), b = document.querySelector('#isx-nrb .nrb-auto'); return { at: w.beat + '/' + w.page, pressed: b && b.getAttribute('aria-pressed'), shown: !!b && b.getClientRects().length > 0, on: ISX.narrator.auto() }; });
         ok(tag + ' EN-5b · Play for me, chosen on the entry screen: the pages turn by themselves (no press in 9 s); the switch in the box says so', on && A.at !== t0 && A.pressed === 'true' && A.shown && A.on, [t0, A]);
@@ -166,7 +178,7 @@ const QUIET = { 'isx-simtour': 'off', 'isx-insights': 'off', 'isx-tips-globe': '
           ['the Circuit’s “no introductions”', '#profit', { 'isx-intro': 'off' }], ['the old entry screen’s off', '#profit', { 'isx-enter': 'off' }],
           ['the Circuit first, then the tab', '#map', {}, async (p) => { await sleep(2000); await p.evaluate(() => { location.hash = '#profit'; }); }],
           ['reload mid-telling', '#profit', {}, async (p) => { await sleep(3500); await p.reload(); await p.waitForFunction(() => window.ISX && ISX.booted, null, { timeout: 90000 }); }],
-          ['away mid-telling and back', '#profit', {}, async (p) => { await sleep(3000); await p.evaluate(() => { const b = document.querySelector('#en4-land.intro [data-depth="pattern"]'); if (b) b.click(); }); await sleep(2500); await p.evaluate(() => { location.hash = '#map'; }); await sleep(1500); await p.evaluate(() => { location.hash = '#profit'; }); }, false, 'tell'],
+          ['away mid-telling and back', '#profit', {}, async (p) => { await sleep(3000); await p.evaluate(() => { const b = document.querySelector('#en4-land.intro [data-depth="longue"]'); if (b) b.click(); }); await sleep(2500); await p.evaluate(() => { location.hash = '#map'; }); await sleep(1500); await p.evaluate(() => { location.hash = '#profit'; }); }, false, 'tell'],
           ['an address that names a year (EN-5c-pick6: the final build at that year)', '#profit/order/2010', {}, null, false, 'rest']];
         const tried = [];
         for (const [name, hash, ls, act, hid, want] of CELLS) { const c = await b.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: W < 641 ? 2 : 1, isMobile: W < 641, hasTouch: W < 641 });
@@ -177,6 +189,74 @@ const QUIET = { 'isx-simtour': 'off', 'isx-insights': 'off', 'isx-tips-globe': '
           const firstD = r.seq[0] || 'none', good = want === 'rest' ? firstD === 'tell' && /^the final build/.test(r.why || '') : want === 'work' ? firstD === 'work' : want === 'tell' ? firstD === 'intro' && r.seq.slice(1).every(s => s === 'tell') : firstD === 'intro';   /* EN-5b: the entry screen is every first drawing; back from another tab mid-telling, the telling again */
           tried.push(name + ': ' + r.seq.join('→')); ok(tag + ' EN-5b matrix · ' + name + ': first drawing ' + firstD + (want === 'work' ? ' (chosen by the address)' : ''), good, r); await c.close(); }
         console.log('  cells tried (' + tag + '): ' + tried.join(' · ')); } } }
+  /* ---------- 3 · the Machinery, told by T. Bill (EN-2, 13 Dec 2026; v2/tbill.js, v2/lines.js 'sim'). --only=sim runs this part alone ----------
+     His device is the tab's own: a secure line at the foot of the map and one decision ticket a call. The rules checked: no entry screen;
+     the whole machine lit as he begins; a press never skips; every page says something and (bar the choice and the records) changes the
+     picture; a ticket is one screen with three dated figures and two options, and moves on only by a signature; the stamp lands; the map
+     answers; Back from the first answer gives the ticket unsigned; the line never covers the map on a laptop; modern type (no pixel face);
+     the four signatures unlock the page's own printer; the end and Skip hand the tab over; a returning reader lands on the working view
+     with the chip; 'off' keeps everything away; reduced motion shows each page whole. */
+  if (!only || only === 'sim') for (const [W, H] of sizes) { const ph = W < 641, tag = 'sim ' + W + '×' + H; console.log('3 · the machinery, ' + tag);
+    const st = p => p.evaluate(() => { const T = ISX.tbill, pg = T.pageOf(T.k) || {}, l = document.querySelector('#isx-tbl'), say = l && l.querySelector('.tb-say'), tk = document.querySelector('#isx-tbk .tb-tk');
+      const low = Math.max(...[...document.querySelectorAll('#isx-rmap .fn rect, #isx-rmap .fzg rect')].map(r => r.getBoundingClientRect().bottom));
+      return { on: T.on, k: T.k, t: pg.t, part: pg.part, c: pg.c, typing: T.typing, lit: T.lit().join(','), nodes: [...document.querySelectorAll('#isx-rmap .fn.tb-n')].map(g => g.dataset.n).join(','), text: say ? say.textContent.trim() : '', top: l ? Math.round(l.getBoundingClientRect().top) : null, low: Math.round(low),
+        font: l ? getComputedStyle(say).fontFamily : '', tk: tk ? { bottom: Math.round(tk.getBoundingClientRect().bottom), figs: tk.querySelectorAll('.tb-fig').length, opts: tk.querySelectorAll('.tb-opt').length, font: getComputedStyle(tk.querySelector('h2')).fontFamily + ' ' + getComputedStyle(tk.querySelector('.tb-fig b')).fontFamily, scroll: document.querySelector('#isx-tbk').scrollHeight - document.querySelector('#isx-tbk').clientHeight } : null,
+        bar: (document.querySelector('#isx-s2bar .rt') || { dataset: {} }).dataset.id, enter: !!document.querySelector('#isx-enter'), chip: !!document.querySelector('#isx-tb-chip:not([hidden])') }; });
+    const press = async p => { await p.evaluate(() => ISX.tbill.go()); await sleep(60); };
+    { const { c, p } = await page('#simulator', W, H); await sleep(3600); let s = await st(p);
+      ok(tag + ' a first visit: T. Bill is on the line, no entry screen', s.on && s.k === 0 && !s.enter && s.top != null, s);
+      ok(tag + ' the whole machine is lit as he begins (75 lines)', s.lit.split(',').length === 75, s.lit.split(',').length);
+      if (!ph) ok(tag + ' the page’s one bar carries his route', s.bar === 'tb', s.bar);
+      ok(tag + ' modern type on the line (no pixel face)', /Saira/.test(s.font) && !/Departure|VT323|Plex/.test(s.font), s.font);
+      await p.evaluate(() => ISX.tbill.start(0, true)); await sleep(300); s = await st(p);
+      if (s.typing) { await press(p); const a = await st(p); ok(tag + ' a press never skips: the first press makes the line whole', a.k === 0 && !a.typing, a); }
+      await press(p); s = await st(p); ok(tag + ' the second press moves on', s.k === 1, s.k);
+      await p.keyboard.press('Escape'); await sleep(900); s = await st(p);
+      ok(tag + ' Escape hands the tab over: the working view, the page’s own bar, the chip', !s.on && s.top == null && s.chip && (ph || s.bar === 'sim'), s);
+      await p.evaluate(() => document.querySelector('#isx-tb-chip').click()); await sleep(900); s = await st(p);
+      ok(tag + ' the chip brings him back to the reader’s place', s.on && s.k === 1, s);
+      await c.close(); }
+    for (const picks of [['b', 'b', 'a', 'a'], ['a', 'a', 'b', 'b']]) { const { c, p } = await page('#simulator', W, H); await sleep(3200);
+      await p.evaluate(() => ISX.tbill.start(0, true)); await sleep(400);
+      const bad = { empty: [], long: [], same: [], cover: [], ticket: [], held: [], stamp: [], ans: [] }; let prev = null, n = 0, signed = 0, backOk = null, s;
+      for (let i = 0; i < 80; i++) { s = await st(p); if (!s.on) break; n++;
+        if (s.t === 'ticket') { await sleep(700); s = await st(p);
+          if (!s.tk || s.tk.figs !== 3 || s.tk.opts !== 2 || (!ph && (s.tk.bottom > H || s.tk.scroll > 1)) || /Departure|VT323/.test(s.tk.font)) bad.ticket.push([s.c, s.tk]);
+          await press(p); await press(p); const h = await st(p); if (h.k !== s.k) bad.held.push(s.c);
+          await p.evaluate(o => document.querySelector('#isx-tbk [data-sign="' + o + '"]').click(), picks[s.c]); await sleep(500);
+          if (!(await p.evaluate(() => !!document.querySelector('#isx-tbk .tb-opt.is-on .tb-stamp') && /Executed/.test(document.querySelector('#isx-tbk .tb-stamp').textContent)))) bad.stamp.push(s.c);
+          await sleep(2300); const a = await st(p); if (a.t !== 'ans' || !(a.lit || a.nodes) || !a.text) bad.ans.push([s.c, a.t, a.lit]); signed++;
+          if (backOk === null) { await p.evaluate(() => ISX.tbill.back()); await sleep(500); backOk = await p.evaluate(() => { const T = ISX.tbill; return T.pageOf(T.k).t === 'ticket' && !document.querySelector('#isx-tbk .tb-opt.is-on') && !Object.keys(T.pick).length; });
+            await sleep(700); await p.evaluate(o => document.querySelector('#isx-tbk [data-sign="' + o + '"]').click(), picks[0]); await sleep(2900); }
+          prev = null; continue; }
+        if (s.typing) { await press(p); s = await st(p); }
+        const words = s.text.split(/\s+/).filter(Boolean).length; if (!words) bad.empty.push(s.k); if (words > (s.t === 'rec' ? 60 : 36)) bad.long.push([s.k, words]);
+        const sig = s.text + '|' + s.lit + '|' + s.nodes; if (prev === sig) bad.same.push(s.k); prev = sig;
+        if (!ph && s.top < s.low) bad.cover.push([s.k, s.top, s.low]);
+        await press(p); await sleep(40); }
+      const end = await p.evaluate(() => ({ on: ISX.tbill.on, printer: JSON.parse(localStorage.getItem('isx-printer') || '[]').length, chip: !!document.querySelector('#isx-tb-chip:not([hidden])'), bar: (document.querySelector('#isx-s2bar .rt') || { dataset: {} }).dataset.id, lit: ISX.tbill.lit().length, th: ISX.root.classList.contains('tb-on') }));
+      const nm = tag + ' signing ' + picks.join('');
+      ok(nm + ': the route runs to its end by presses and four signatures', !end.on && signed === 4 && n > 20, { n, signed, end });
+      ok(nm + ': every page says something', !bad.empty.length, bad.empty);
+      ok(nm + ': one or two sentences a press (36 words at most; a record 60)', !bad.long.length, bad.long);
+      ok(nm + ': every press changes the line or the picture', !bad.same.length, bad.same);
+      if (!ph) ok(nm + ': the line never covers the map', !bad.cover.length, bad.cover.slice(0, 4));
+      ok(nm + ': a ticket is one screen: three figures, two options, modern type' + (ph ? '' : ', inside the window'), !bad.ticket.length, bad.ticket.slice(0, 2));
+      ok(nm + ': a ticket moves on only by a signature', !bad.held.length, bad.held);
+      ok(nm + ': the stamp “Executed” lands on the signed option', !bad.stamp.length, bad.stamp);
+      ok(nm + ': after the ticket the map answers and he reports', !bad.ans.length, bad.ans);
+      ok(nm + ': Back from the first answer gives the ticket unsigned', backOk === true, backOk);
+      ok(nm + ': the end hands the tab over; the four signatures unlocked the printer', end.printer === 4 && end.chip && !end.lit && !end.th && (ph || end.bar === 'sim'), end);
+      await c.close(); }
+    { const { c, p } = await page('#simulator', W, H, {}, { rm: true }); await sleep(3200); const s = await st(p);
+      ok(tag + ' reduced motion: the first line stands whole at once', s.on && !s.typing && /T\. Bill/.test(s.text), s); await press(p); const a = await st(p); ok(tag + ' reduced motion: one press moves on, whole', a.k === 1 && !a.typing, a);
+      if (!ph) { await p.click('#isx-v-map'); await sleep(1800); ok(tag + ' leaving for another tab ends the telling', await p.evaluate(() => ISX.view === 'map' && !ISX.tbill.on && !document.querySelector('#isx-tbl'))); }
+      await c.close(); }
+    { const { c, p } = await page('#simulator', W, H, { 'isx-enter-fin': '1' }); await sleep(3000); const s = await st(p);
+      ok(tag + ' a returning reader: the working view, no line, the chip', !s.on && s.top == null && s.chip && !s.enter, s); await c.close(); }
+    { const { c, p } = await page('#simulator', W, H, { 'isx-intro': 'off' }); await sleep(3000); const s = await st(p);
+      ok(tag + ' ‘off’ keeps him and the chip away', !s.on && s.top == null && !s.chip && !s.enter, s);
+      ok('his lines: “Mr President”, never “Mr Secretary”; no China on this tab', await p.evaluate(() => { const t = JSON.stringify(ISX.LINES.sim); return /Mr President/.test(t) && !/Mr Secretary/.test(t) && !/China|Chinese|Beijing/.test(t); })); await c.close(); } }
   ok('no page errors', !errors.length, errors.slice(0, 4));
   console.log(`\n${pass} passed, ${fail} failed`); await b.close(); if (srv) srv.close(); process.exit(fail ? 1 : 0);
 })().catch(e => { console.log('ERR', e.message); process.exit(1); });

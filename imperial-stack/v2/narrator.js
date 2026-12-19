@@ -345,7 +345,7 @@
 
   /* ---------- keys: Space, Enter and → go on, ← goes back, Escape skips (an introduction) or closes (a line) ---------- */
   window.addEventListener('keydown', function (e) {
-    if (!cur || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (!cur || e.metaKey || e.ctrlKey || e.altKey || (X.cmp && X.cmp.on)) return;   /* EN-5d: the compare view has the keys while it is up */
     var k = e.key, t = e.target, inBox = el.contains(t), ctl = t && t.closest && t.closest('button, a[href], input, select, textarea, [role="button"], [tabindex="0"]');
     if (cur.mode === 'line') {   /* a line never takes the tab's own keys: only Escape, and the keys pressed inside the box */
       if (k === 'Escape') { e.preventDefault(); e.stopPropagation(); close('close'); }
