@@ -46,7 +46,7 @@
     strip.dataset.v = v;
     fin.hidden = v !== 'fin';
     [].forEach.call(fin.querySelectorAll('[data-stfin]'), function (b) { b.setAttribute('aria-pressed', String(b.dataset.stfin === X.finMode)); });
-    var has = (v === 'map' && tgl && !tgl.hidden) || (v === 'arm' && msw && !msw.hidden) || v === 'fin';
+    var has = (v === 'map' && tgl && !tgl.hidden && !!tgl.querySelector('.trays2')) ||   /* 19 Dec: off the phone the Circuit's pills sit on the map, so the bar has no second segment there */ (v === 'arm' && msw && !msw.hidden) || v === 'fin';
     strip.classList.toggle('no-ctx', !has);
     place(cut === true);
   }

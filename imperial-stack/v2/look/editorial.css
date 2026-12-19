@@ -355,3 +355,16 @@ html:has(#isx-root[data-pal="e"][data-sub="dusk"]), html:has(#isx-root[data-pal=
   #isx-root .rt-host .rt.ph .tk-seg, #isx-root .rt-host .rt.ph .rt-cp i { background: color-mix(in srgb, var(--ink) 20%, transparent) !important; box-shadow: none !important; }
   #isx-root .rt-host .rt.ph small, #isx-root .rt-host .rt.ph .rt-pl span, #isx-root .rt-host .rt.ph .rt-pl em { color: var(--ink2) !important; }
 }
+
+/* 19 Dec 2026: Firms and Layers on the map (v2/chrome.js), under the zoom bar at the top right, in Editorial's own pill form */
+#isx-root { --ma-top: calc(var(--top) + var(--band) + 60px); --ma-right: var(--mx); }
+@media (min-width: 761px) {
+  #isx-root #isx-mapact .tp { height: 34px !important; padding: 0 14px !important; border-radius: 999px !important; border: 1px solid var(--rule) !important; background: var(--bg) !important; color: var(--ink2) !important; box-shadow: none !important; backdrop-filter: none !important; font: 500 13.5px/1 var(--sg) !important; letter-spacing: 0 !important; text-transform: none !important; }
+  #isx-root #isx-mapact .tp span, #isx-root #isx-mapact .tp small { font: inherit !important; letter-spacing: 0 !important; text-transform: none !important; color: inherit !important; }
+  #isx-root #isx-mapact .tp small { color: var(--ink3) !important; }
+  #isx-root #isx-mapact .tp i { background: var(--ink2) !important; box-shadow: none !important; width: 6px !important; height: 6px !important; }
+  #isx-root #isx-mapact .tp svg { color: var(--ink2) !important; }
+  #isx-root #isx-mapact .tp:hover, #isx-root #isx-mapact .tp[aria-expanded="true"] { color: var(--ink) !important; border-color: var(--ink) !important; }
+}
+/* 19 Dec 2026: when the bar would run past the header, the “coming soon” tag after Crisis goes first (enter.js fitStrip sets st-short) */
+#isx-root.st-short #isx-strip .seg button em { display: none !important; }

@@ -1,6 +1,6 @@
 /* The Imperial Stack v2 · chrome.js
    The Circuit's chrome, opened up. Everything that is not the map, the card or the step bar moves into two trays that
-   open from the header: “Firms” (the mapped footprints, one click from the globe) and “Layers” (what the colours show,
+   open from two buttons on the map, top right (19 Dec 2026: they were at the end of the header bar, where laptops cut them off): “Firms” (the mapped footprints, one click from the globe) and “Layers” (what the colours show,
    China's bloc, insights, the tour). The legend becomes a small box of its own that folds. Nothing is removed:
    the controls are the page's own elements, moved, so their behaviour and state stay where they were.
    Storage: isx-leg (the legend, 'shut' when folded). */
@@ -26,6 +26,22 @@
   TL.querySelector('#isx-tl-modes').appendChild(mm);
   var tog = TL.querySelector('#isx-tl-tog'); if (waico) tog.appendChild(waico); if (min) tog.appendChild(min);
   tgl.appendChild(pills);
+
+  /* 19 Dec 2026 (Elias: the Firms button was hidden on his laptop): the pills lived at the far right end of the header bar, which ran
+     past the screen edge at about 1500 to 1700 px (and showed only a bare icon below 1500). On screens wider than a phone they now sit
+     on the map itself, top right under the figures, labelled, where the zoom and Full screen controls are; the tray opens right under
+     them. On phones the pills stay in the icon column (v2/phone.js builds on them there). */
+  var act = document.createElement('div');
+  act.className = 'mapact'; act.id = 'isx-mapact';
+  scene.appendChild(act);
+  var phoneMQ = window.matchMedia ? window.matchMedia('(max-width: 760px)') : null;
+  function homePills() {
+    var home = phoneMQ && phoneMQ.matches ? tgl : act;
+    if (pills.parentNode !== home) home.appendChild(pills);
+    if (X.strip && X.strip.sync) X.strip.sync(false);
+  }
+  homePills();
+  if (phoneMQ) { if (phoneMQ.addEventListener) phoneMQ.addEventListener('change', homePills); else if (phoneMQ.addListener) phoneMQ.addListener(homePills); }
 
   /* firms: the mapped ones, grouped by where they sit */
   var GROUPS = [['nl', 'Dutch cluster'], ['as', 'Asia'], ['us', 'United States']];

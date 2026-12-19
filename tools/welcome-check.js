@@ -14,7 +14,7 @@ let pass = 0, fail = 0;
 const ok = (name, cond, info) => { if (cond) { pass++; console.log('  ok   ' + name); } else { fail++; console.log('  FAIL ' + name + (info !== undefined ? ' :: ' + JSON.stringify(info).slice(0, 500) : '')); } };
 /* keep everything else on the page quiet; the welcome's own key stays unset */
 const QUIET = { 'isx-simtour': 'off', 'isx-insights': 'off', 'isx-tips-globe': 'off' };
-const PARTS = [['#isx-cmd', '#isx-tabs'], ['#isx-legbox', '#isx-zoom'], ['#isx-resbar'], ['#isx-strip', '.hud-top .seg'], ['#isx-tgl'], ['#isx-dock', '#isx-help', '#isx-mis']];
+const PARTS = [['#isx-cmd', '#isx-tabs'], ['#isx-legbox', '#isx-zoom'], ['#isx-resbar'], ['#isx-strip', '.hud-top .seg'], ['#isx-trays'], ['#isx-dock', '#isx-help', '#isx-mis']];   /* 19 Dec: off the phone the Firms and Layers buttons sit on the map, not in the header's toggle bar */
 /* phone 1 (28 Nov 2026): on a phone the stops point at the shell's own parts: the wheel, the icon column (Figures is in Layers), the tab picker; share and Mistake? are in the open sheet, so the last stop shows “?” */
 const PHONE_PARTS = [['#isx-cmd', '#isx-tabs'], ['#isx-globe'],   /* SJ-10b: the ring is gone on phones; stop 2 points at the globe */
   ['#isx-trays'], ['#isx-ph-pickb'], ['#isx-trays'], ['#isx-help']];

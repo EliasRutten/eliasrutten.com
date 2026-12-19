@@ -295,6 +295,8 @@
 #isx-root #isx-strip .st-ind { top: auto !important; bottom: -1px !important; height: 2px !important; border-radius: 2px !important; background: var(--o-gold) !important; box-shadow: 0 0 12px 1px rgba(235,205,144,.8), 0 -10px 22px -8px rgba(235,205,144,.45) !important; }
 #isx-root #isx-strip .tp { height: 34px !important; padding: 0 11px !important; border-radius: 999px !important; }
 #isx-root #isx-st-ctx, #isx-root #isx-tgl { display: flex !important; align-items: center; height: var(--tb) !important; }
+/* 19 Dec 2026: Firms and Layers on the map, top right under the figures (v2/chrome.js; stage3.css has the base rules) */
+#isx-root { --ma-top: calc(var(--tb) + var(--rail) + 14px); --ma-right: var(--px); }
 
 /* ---- the top dock, tier 2: the rail of the six figures (the Circuit) ---- */
 #isx-root.v-map #isx-resbar { inset: var(--tb) 0 auto 0 !important; width: auto !important; height: var(--rail) !important; display: grid !important; grid-template-columns: repeat(6, minmax(0, 1fr)) !important; gap: 0 !important; z-index: 7 !important;
@@ -506,3 +508,14 @@
 #isx-root.v-profit.orr-stg #isx-tabs .rt-nx { background: none !important; box-shadow: inset 0 0 0 1px var(--o-line2) !important; }
 #isx-root.v-profit.orr-stg #isx-tabs .rt-nx b { color: var(--o-ink) !important; text-shadow: none !important; }
 #isx-root.v-profit.orr-stg #isx-tabs .rt-nx svg { color: var(--o-ink2) !important; }
+
+/* 19 Dec 2026: the header on laptops 1501 to 1699 px wide (1536 is the usual Windows laptop). The full left cluster (the “Elias Rutten” link, Story,
+   Look with both names, Mistake?) plus six tabs is about 1640 px, so the tabs ran past the right edge. These take their small forms from 1501 up,
+   as they already do at 1500 and below; the rest of the laptop tier stays as it was. */
+@media (min-width: 1501px) and (max-width: 1699px) {
+  #isx-root .hud-top { gap: 14px; } #isx-root .brand { gap: 12px; }
+  #isx-root .kicker a.er-home, #isx-root .kicker .kv, #isx-root .kicker .b4mis span, #isx-root .kicker .wl-tb span { display: none !important; }
+  #isx-root .kicker .rd3-lk:not(.ph) { display: none !important; } #isx-root .rd3-lkb { display: inline-flex !important; }
+  #isx-root .kicker .b4mis { width: 28px !important; padding: 0 !important; justify-content: center !important; margin-left: 0 !important; }
+  #isx-root .kicker .b4mis svg { flex: none; }
+}

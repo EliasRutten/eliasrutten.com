@@ -88,6 +88,18 @@
 #isx-root .leg6 .lr.lb3:first-of-type, #isx-root .leg6 .lr:not(.lb3) + .lr.lb3 { margin-top: 5px; padding-top: 7px; border-top: 1px solid #1f2c38; }
 #isx-root .leg6 .lr i.nf3 { background: rgba(150, 166, 182, .3); box-shadow: inset 0 0 0 1px rgba(176, 190, 204, .6); }
 @media (max-width: 760px) { #isx-root.edge-on .edge3 { position: static; display: contents; } #isx-root.edge-on .edge3 .zoom6 { position: absolute; } }
+
+/* 19 Dec 2026: Firms and Layers on the map (v2/chrome.js moves the pills here off the phone). They were the last segment of the header bar, which
+   ran past the screen edge on laptops about 1500 to 1700 px wide and showed a bare icon below 1500. Top right of the map, under the figures, labelled;
+   the looks set where (--ma-top, --ma-right); the tray opens right under them. */
+#isx-root .mapact { position: absolute; z-index: 7; top: var(--ma-top, 142px); right: var(--ma-right, 18px); display: flex; pointer-events: none; }
+#isx-root .mapact > * { pointer-events: auto; }
+#isx-root .mapact .trays2 { gap: 8px; }
+#isx-root:not(.v-map) .mapact, #isx-root.ring-on .mapact, #isx-root.web-on .mapact { visibility: hidden; }
+@media (min-width: 761px) {
+  #isx-root .tray2 { top: calc(var(--ma-top, 142px) + 50px); max-height: calc(100% - var(--ma-top, 142px) - 170px); }
+}
+@media (max-width: 760px) { #isx-root .mapact { display: none; } }
 /* the readings: a block of two columns on the left edge, under the title. The globe keeps the middle and the right */
 @media (min-width: 1101px) {
   #isx-root.strip-on.air.v-map .resbar { top: 96px; left: 30px; right: auto; width: 476px; transform: none; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 1px 4px; justify-content: stretch; max-width: none; }

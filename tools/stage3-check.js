@@ -21,7 +21,20 @@ const ok = (name, cond, extra) => { if (!cond) fails++; console.log((cond ? 'PAS
 
   /* ---------- 1. the strip and the Circuit ---------- */
   let p = await page('#circuit');
-  ok('strip: one bar holds the tabs and the Circuit’s pills', await p.evaluate(() => { const s = document.getElementById('isx-strip'); return !!s && s.querySelectorAll('.seg button').length === 6 && !!s.querySelector('#isx-tp-firms') && !!s.querySelector('#isx-tp-layers') && s.getBoundingClientRect().height <= 50; }));
+  ok('strip: one bar holds the six tabs; the Circuit’s pills have left it (19 Dec: they sit on the map)', await p.evaluate(() => { const s = document.getElementById('isx-strip'); return !!s && s.querySelectorAll('.seg button').length === 6 && !s.querySelector('#isx-tp-firms') && !s.querySelector('#isx-tp-layers') && s.classList.contains('no-ctx') && s.getBoundingClientRect().height <= 50; }));
+  /* 19 Dec 2026: the Firms button was past the right edge of a 1536 px laptop. At every laptop size both pills are fully on screen, labelled, on the map, and the bar and the tabs end inside the window. */
+  for (const [w, h] of [[1280, 600], [1366, 650], [1440, 780], [1536, 730], [1600, 800], [1680, 900], [1920, 950]]) {
+    const q = await page('#circuit', {}, { w, h, wait: 600 });
+    const r = await q.evaluate(() => { const g = id => { const e = document.getElementById(id), b = e && e.getBoundingClientRect(); return b && { l: b.left, r: b.right, t: b.top, b: b.bottom, w: b.width }; };
+      const f = g('isx-tp-firms'), l = g('isx-tp-layers'), s = g('isx-strip'), last = document.getElementById('isx-v-crisis').getBoundingClientRect();
+      return { f, l, s, crisisR: last.right, vw: innerWidth, vh: innerHeight, onMap: !!document.querySelector('#isx-mapact #isx-tp-firms'), label: (document.getElementById('isx-tp-firms').textContent || '').trim(), docW: document.documentElement.scrollWidth }; });
+    ok('firms button ' + w + '×' + h + ': on the map, labelled, fully inside the window', r.onMap && /^Firms/.test(r.label) && r.f.l >= 0 && r.f.r <= r.vw && r.f.t >= 0 && r.f.b <= r.vh && r.l.r <= r.vw && r.f.w > 60, r);
+    ok('header ' + w + '×' + h + ': the bar and the last tab end inside the window; the page does not scroll sideways', r.s.r <= r.vw - 4 && r.crisisR <= r.vw - 4 && r.docW <= r.vw, r);
+    await q.click('#isx-tp-firms'); await q.waitForTimeout(400);
+    const t = await q.evaluate(() => { const e = document.getElementById('isx-tray-firms'), b = e.getBoundingClientRect(), f = document.getElementById('isx-tp-firms').getBoundingClientRect(); return { open: !e.hidden, l: b.left, r: b.right, t: b.top, b: b.bottom, below: b.top >= f.bottom, vw: innerWidth, vh: innerHeight }; });
+    ok('firms button ' + w + '×' + h + ': its panel opens right under it and stays on screen', t.open && t.below && t.l >= 0 && t.r <= t.vw && t.b <= t.vh, t);
+    await q.context().close();
+  }
   ok('strip: the marker sits under the open tab', await p.evaluate(() => { const i = document.querySelector('.st-ind').getBoundingClientRect(), t = document.getElementById('isx-v-map').getBoundingClientRect(); return Math.abs(i.left - t.left) < 2 && Math.abs(i.width - t.width) < 2; }));
   await p.click('#isx-v-arm'); await p.waitForTimeout(500);
   ok('strip: it follows a tab change, and the Arm’s switch is in the bar', await p.evaluate(() => { const i = document.querySelector('.st-ind').getBoundingClientRect(), t = document.getElementById('isx-v-arm').getBoundingClientRect(), m = document.getElementById('isx-mswitch'); return Math.abs(i.left - t.left) < 2 && !!m.closest('#isx-strip') && !m.hidden && document.getElementById('isx-strip').dataset.v === 'arm'; }));

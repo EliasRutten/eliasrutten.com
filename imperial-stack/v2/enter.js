@@ -257,13 +257,21 @@
     if (!strip) return;
     root.classList.remove('st-short', 'st-tight');
     if (!strip.getClientRects().length || U.PHONE()) return;
-    var over = function () { return strip.scrollWidth > strip.clientWidth + 1; };
+    /* 19 Dec: also against the header's right edge. The bar is a flex item that sizes to its content, so its own scrollWidth never exceeds its clientWidth;
+       at 1536 px it ran 300 px past the screen and this check said it fitted. */
+    var over = function () {
+      if (strip.scrollWidth > strip.clientWidth + 1) return true;
+      if (!hud) return false;
+      var cs = getComputedStyle(hud), edge = hud.getBoundingClientRect().right - (parseFloat(cs.paddingRight) || 0);
+      return strip.getBoundingClientRect().right > edge + 1;
+    };
     if (over()) { root.classList.add('st-short'); if (over()) root.classList.add('st-tight'); }
   }
   var fitSoon = function () { clearTimeout(fitT); fitT = setTimeout(fitStrip, 60); };
   if (strip) {
-    if (window.ResizeObserver && hud) new ResizeObserver(fitSoon).observe(hud); else window.addEventListener('resize', fitSoon);
+    if (window.ResizeObserver && hud) { var fitRO = new ResizeObserver(fitSoon); fitRO.observe(hud); fitRO.observe(strip); } else window.addEventListener('resize', fitSoon);   /* 19 Dec: also when the bar itself changes size (the Look switch, the open tab) */
     X.on('view', function () { fitSoon(); setTimeout(fitStrip, 400); });
+    window.addEventListener('rd3-look', function () { fitSoon(); setTimeout(fitStrip, 500); });   /* 19 Dec: the other look has other widths */
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitSoon);
     window.addEventListener('load', fitSoon); fitStrip();
   }

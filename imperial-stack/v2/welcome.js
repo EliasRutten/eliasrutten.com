@@ -57,7 +57,7 @@
       { at: PS ? ['#isx-globe'] : ['#isx-legbox', '#isx-zoom', '#isx-globe'], side: PS ? 'bottom' : 'left', h: 'The globe is live.', p: (gl ? (co ? 'Swipe to turn it, tap a country for its figures.' : 'Drag to turn it, click a country for its figures.') : (co ? 'Tap a country for its figures.' : 'Click a country for its figures.')) + ' Each colour is a flow; the thicker the arc, the more money it carries.' },
       { at: PS ? ['#isx-trays'] : ['#isx-resbar', '#isx-vchip'], side: PS ? 'left' : 'right', h: 'The machine’s vital signs.', p: 'Six dated figures that move with the markets: Big Tech spending, the US deficit, who buys US shares and bonds. ' + (PS ? 'They sit under <em>Layers</em>, in <em>Figures</em>. Select one for the source.' : 'Select one for the source.' + (ph ? ' Swipe for more.' : '')) },
       { at: PS ? ['#isx-ph-pickb'] : ['.hud-top .seg'], side: 'bottom', h: 'Six views of the same machine.', p: 'The Circuit shows the money moving; Machinery shows how Washington manages it; The order shows what it pays and to whom; Arm and Network show how it is enforced and who stands behind it. Crisis is coming.' },
-      { at: PS ? ['#isx-trays'] : ['#isx-tgl'], side: PS ? 'left' : 'bottom', h: 'Look beneath the flows.', p: '<em>Firms</em> shows who owns what; <em>Layers</em> adds the blocs, the surpluses and the holdings of US shares to the map.' },
+      { at: ['#isx-trays'], side: PS ? 'left' : 'bottom', h: 'Look beneath the flows.', p: (PS ? '' : 'Top right of the map: ') + '<em>Firms</em> shows who owns what and where it builds; <em>Layers</em> adds the blocs, the surpluses and the holdings of US shares.' },   /* 19 Dec: off the phone the two buttons sit on the map, top right, not at the end of the header bar */
       { at: ['#isx-b4row', '#isx-dock'], side: 'top', h: 'Take it with you.', p: '<em>Share</em> copies a link to exactly this view. The thesis behind the map is coming soon on Substack; related pieces are there now.' + (mis ? ' Spot an error? <em>Mistake?</em> goes straight to me.' : '') + ' The <em>?</em>, top left, runs this again.', last: true }
     ];
   }
@@ -76,7 +76,7 @@
   }
   stage.on = function () { return root.classList.contains('wl-stage'); };
   function bring(i, how) {   /* the parts of stop i (0-based) */
-    els(PARTS[i]).forEach(function (e) { show(e, how); });
+    els(PARTS[i]).forEach(function (e) { if (i === 2 && e.id === 'isx-trays' && !(X.phone && X.phone.on)) return; show(e, how); });   /* off the phone the buttons come in with their own stop, the fifth */
     if (i === 2 && X.phone && X.phone.on) els(['#isx-strip', '#isx-tgl']).forEach(function (e) { show(e, how); });   /* phone 1: the icon column sits inside the strip and the toggle bar, so they come in with it (the tabs, which are held back on their own, stay so) */
   }
   function unstage(how) {   /* everything at once, then the class goes */
@@ -216,7 +216,7 @@
     else if (side === 'left') { x = r.left - g - w; y = r.top + Math.min(24, r.height / 2 - 24); }
     else if (side === 'top') { x = r.left + r.width / 2 - w / 2; y = r.top - g - h; }
     else { x = r.left + r.width / 2 - w / 2; y = r.bottom + g; }
-    if (S.at[0] === '#isx-tgl' && side === 'bottom') x = r.right - w;           /* the toolbar's right end: the tip hangs under it */
+    if ((S.at[0] === '#isx-tgl' || S.at[0] === '#isx-trays') && side === 'bottom') x = r.right - w;           /* the buttons' right end: the tip hangs under them */
     x = Math.max(fr.left + 12, Math.min(x, fr.right - w - 12)); y = Math.max(fr.top + 12, Math.min(y, fr.bottom - h - 12));
     tip.style.left = Math.round(x - fr.left) + 'px'; tip.style.top = Math.round(y - fr.top) + 'px'; tip.dataset.side = side;
     var pt = tip.querySelector('.wl-pt');

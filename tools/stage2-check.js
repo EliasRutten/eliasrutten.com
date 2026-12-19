@@ -21,7 +21,7 @@ const ok = (name, cond, extra) => { if (!cond) fails++; console.log((cond ? 'PAS
   /* ---------- 1. the Circuit: trays, legend, card ---------- */
   let p = await page('#circuit/04');
   await p.waitForFunction(() => ISX.own && ISX.own.data, null, { timeout: 30000 });
-  ok('circuit: two pills in the header, toggles and map modes off the stage', await p.evaluate(() => !!document.querySelector('#isx-tgl #isx-tp-firms') && !!document.querySelector('#isx-tgl #isx-tp-layers') && !!document.querySelector('#isx-tray-layers #isx-mapmodes') && !!document.querySelector('#isx-tray-layers #isx-waico')));
+  ok('circuit: two pills on the map (19 Dec: they left the header), toggles and map modes off the stage', await p.evaluate(() => !!document.querySelector('#isx-mapact #isx-tp-firms') && !!document.querySelector('#isx-mapact #isx-tp-layers') && !!document.querySelector('#isx-tray-layers #isx-mapmodes') && !!document.querySelector('#isx-tray-layers #isx-waico')));
   ok('circuit: trays are closed at first', !(await vis(p, '#isx-tray-firms')) && !(await vis(p, '#isx-tray-layers')));
   await p.click('#isx-tp-firms'); await p.waitForTimeout(250);
   ok('firms tray: opens from the pill and lists every mapped firm', await p.evaluate(() => document.querySelectorAll('#isx-tray-firms .t2f').length === Object.keys(ISX.own.data.firms).length && document.getElementById('isx-tp-firms').getAttribute('aria-expanded') === 'true'), await p.evaluate(() => document.querySelectorAll('#isx-tray-firms .t2f').length));
