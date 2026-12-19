@@ -123,4 +123,191 @@
       ]
     }
   };
+
+  /* ================= THE MACHINERY · T. Bill (round EN-2, 13 Dec 2026; handoff claude/handoffs/en-2-machinery-12-dec.md) =================
+     A block of its own: nothing above reads it. The tab's own device tells it (v2/tbill.js: a secure line at the foot of the map and
+     one decision ticket a call), never the shared box (Elias, 13 Dec: a tab's device comes from the tab's own logic).
+     The reader is the President; T. Bill says “Mr President” and “you” (his word, 13 Dec). One track. No China here.
+     A page is what one press shows: { s, tag, f, e, all, rest }. s: the line; tag: 'v' Elias's own words, unchanged; 'n' a draft for him
+     to rewrite; 'vn' his sentence followed by a draft one. f: T. Bill's face (0 rest, 1 speaks, 2 reports, 3 smirk, 4 grave). e: the
+     map's lines that light with the page (their indices; the boxes at their ends light with them). all: every line lit; rest: all grey.
+     A call: brief (pages on the line), ticket (one screen), ans (what the map answers, one link and one line a thing that moved; fl:
+     an arrow on a gauge), rec (the dated record of what Washington did, in the page's own plain voice, not his).
+     Every figure is one the page already stores, with its date; rec and each figure carry their source (src). 'Link not stored' where
+     the page keeps none. ALL COPY HERE IS A DRAFT unless tagged 'v'. Listed in full in claude/handoffs/en-2-report.md.
+     EN-2b (14 Dec 2026, copy round): decision 2 tells the Fed's two operations apart (bills bought with new reserves; mortgage repayments
+     put into bills, which leaves the Fed's books the same size); the rate rise of 9 Dec 2026; the printer's reason (printer.why, a second
+     page); the close's cliff; the Treasury's own phrase of 19 Aug 2026. A page or an answer may carry its own source (src: the line's
+     Source button). Every changed line: prototypes/en-2/EN-2B-REPORT.md, branch wip/en-2 of imperial-stack-work. */
+  X.LINES.sim = {
+    who: { id: 'tbill', name: 'T. Bill', faces: { src: '/imperial-stack/v2/narr/t-bill-engraved.webp', n: 5 } },
+    tab: 'The imperial machinery', meta: 'Secure line · debt management', eyes: 'Eyes only · the President',
+    chip: '<b>T. Bill</b> · the briefing',
+    enter: [
+      { f: 1, all: true, tag: 'vn', s: 'The name’s Bill. T. Bill. Good evening, Mr President.' },
+      { f: 0, rest: true, tag: 'n', s: 'You asked how the AI build-out is to be paid for. This is everybody who lends the money.' },
+      { f: 3, rest: true, tag: 'n', s: 'I see to it that they keep lending. I run this machine, Mr President; allow me to show you how.', note: 'Four decisions want your signature.' }
+    ],
+    /* the loop, in two lines; told step by step it is one press away: the page's own “Fluent” way in (first principles, then the guide's steps), untouched */
+    loop: [
+      { f: 2, e: [35, 22, 36, 59, 60, 54, 58, 21], tag: 'n', s: 'Americans buy from the world, and the world’s savings come back into your shares and your bonds. That pays for the build-out, whose orders go abroad again.', aside: 'The loop, step by step' },
+      { f: 1, e: [0, 1, 2], tag: 'n', s: 'It turns only for as long as somebody buys your debt. That is my department.' }
+    ],
+    how: 'Your move: pick one and sign it. It happens the moment you do.',
+    foot: 'No right answer, no score. What Washington did opens after you sign.',
+    calls: [
+      { k: '0-1', tab: 'Funding the deficit', when: 'January 2025', desk: 'The Treasury',
+        brief: [
+          { f: 1, e: [0, 36], tag: 'n', s: 'For decades foreign central banks lent you much of what you borrowed, Mr President. Since 2014 they have stopped adding.' },
+          { f: 0, e: [0, 1, 2], tag: 'n', s: 'The deficit has not stopped. Somebody else must buy, and what we sell decides who.' }
+        ],
+        ticket: { say: 'The foreigners have stopped buying, Mr President. Somebody else will have to. Sign one, and I shall see that they do.',
+          h: 'The old buyers have stopped buying',
+          lede: 'For decades foreign central banks lent Washington much of what it borrowed. Since 2014 they have stopped adding. The deficit keeps growing, and every {{treasuries|Treasury}} that falls due is repaid by selling a new one.',
+          figs: [
+            ['47% → 30%', 'of the federal debt held abroad, 2014 → 2025', 'As stored at the Circuit, step 00.'],
+            ['4.34% · 4.63%', 'what a three-month bill and a ten-year note cost you a year · January 2025 averages', 'FRED, DGS3MO and DGS10: January 2025 averages of daily values.'],
+            ['$2.55tn → <$100bn', 'money funds’ spare cash parked at the Fed, 30 Dec 2022 → 20 Dec 2024', 'Reuters (30 Dec 2022); Bloomberg (20 Dec 2024). Links not stored.']
+          ],
+          a: { t: 'Keep selling long bonds', p: 'You fix today’s rate for decades. Investors have to tie their money up for years, so long-term rates, and every loan priced off them, carry the cost.', wl: 'Buyers', w: 'funds on borrowed money, booked in the Caymans', m: ['higher long-term rates', 'dearer AI bonds', 'dearer mortgages'], fig: [0, 1],
+            sig: 'Long bonds, then. Somebody will want paying to hold them.' },
+          b: { t: 'Sell more bills', p: 'Cheaper today, and {{bills|bills}} work almost like cash, so the economy gets a quiet boost. You sell them again every few months, at whatever the rate is then.', wl: 'Buyers', w: 'money funds, banks, stablecoin issuers', m: ['near-money for money funds', 'easier credit, firmer markets', 'a cost that follows the Fed’s rate'], fig: [1, 2],
+            sig: 'Bills it is. The money funds will be delighted, Mr President. They generally are.' } },
+        real: 'b',
+        ans: {
+          a: [
+            { e: [0], s: 'Every long bond wants a buyer, and the old ones have gone.' },
+            { e: [10], fl: { Y10: '▲' }, s: 'Long-term rates rise to tempt new ones.' },
+            { e: [61, 62], s: 'The new ones buy on borrowed money. Funds in the Caymans, mostly.' },
+            { e: [56, 41], fl: { MTG: '▲' }, f: 4, s: 'And every loan priced off your bonds gets dearer: the AI bonds, the mortgages.' }
+          ],
+          b: [
+            { e: [1], s: 'Money funds take the bills. They hold them as if they were cash.' },
+            { e: [2, 3], s: 'So do the banks and the stablecoin issuers: a bill is something to borrow against.' },
+            { e: [53], s: 'More near-money, easier credit, firmer markets. Nobody complains.' },
+            { n: ['FED', 'TSY'], f: 2, s: 'The price: you sell them again every few months, at whatever the Fed’s rate is then.' }
+          ] },
+        rec: 'The Treasury sold more bills: 23.0% of its debt outstanding in the market by October 2026. Scott Bessent had called that stimulus in June 2024, before the job was his.',
+        src: 'Bills as a share of marketable debt outstanding, October 2026: as stored at the guide’s step 11 (there worded as “of the debt it sells”; it is a share of the debt outstanding). Scott Bessent, remarks at the Manhattan Institute (6 Jun 2024).' },
+      { k: '0-7', tab: 'The repo backstop', when: 'December 2025', desk: 'The Federal Reserve',
+        brief: [
+          { f: 2, e: [66, 1], tag: 'n', s: 'The bills were paid for with cash the money funds had parked at the Fed. That cash is spent.' },
+          { f: 1, e: [67, 7, 62], tag: 'n', s: 'Your Treasury’s own account took $1tn more, and the Fed shrank its books until 1 December 2025. The banks have less to lend each night, so a night’s money costs more.' }
+        ],
+        ticket: { say: 'Strictly, this one is the Fed’s to sign. I have brought it to you all the same, Mr President.',
+          h: 'Banks are running short of cash',
+          lede: 'Every night banks, funds and dealers borrow cash against Treasuries: {{repo|repo}}, about $12.6tn of loans at any time. The spare cash is gone, and the price of a night’s loan keeps breaking above the Fed’s ceiling.',
+          figs: [
+            ['under $3tn', 'bank reserves, the cash banks keep at the Fed · October 2025', 'Fed H.4.1 via Bloomberg (23 Oct 2025). Link not stored.'],
+            ['$50.35bn', 'the record night at the Fed’s {{srf|standing repo}}, 31 October 2025. Its $500bn limit was never reached', 'As stored at this decision (TBAC minutes, 4 Nov 2025; Reuters via StreetInsider, 29 Dec 2025). Links not stored.'],
+            ['$2.1tn', 'mortgage bonds held by the Fed · 24 September 2025. From 1 December, what is repaid on them goes into bills: same total, different door', 'Federal Reserve, “Federal Reserve Balance Sheet Developments” (November 2025): agency mortgage-backed securities, $2,099bn on 24 Sep 2025. Into bills from 1 Dec 2025: FOMC implementation note of 29 Oct 2025 (federalreserve.gov, release monetary20251029a1).']
+          ],
+          a: { t: 'Hold the line', p: 'Change nothing and create nothing. The market finds the price of a night’s cash itself, and funds that cannot pay it sell bonds.', wl: 'Who pays', w: 'funds on borrowed money, then your bond market', m: ['dearer overnight cash', 'funds forced to sell bonds', 'higher long-term rates'], fig: [0, 1],
+            sig: 'We do nothing, then. The market will let us know what it thinks.' },
+          b: { t: 'Open the tap', p: 'The Fed lends overnight to anyone with Treasuries to pledge, with no overall limit, and buys bills with reserves it creates. New money; officially, a technical step.', wl: 'Who gains', w: 'banks, dealers, funds on borrowed money', m: ['new reserves, called technical', 'cash for the banks to lend', 'cheap funding for the funds'], fig: [0, 2],
+            sig: 'The tap, then. They will call it reserve management. I should let them.' } },
+        real: 'b',
+        ans: {
+          a: [
+            { e: [67], s: 'The banks’ cash keeps draining into your Treasury’s account.' },
+            { n: ['FED', 'MTG', 'MMF', 'BNK'], s: 'The Fed’s mortgage money still goes into bills, Mr President. That moves cash from one door to another. It adds none.' },
+            { e: [62], s: 'A night’s money gets dearer, and the funds live on it.' },
+            { e: [29, 61], fl: { MOV: '▲' }, s: 'Those who cannot pay sell bonds. Into your market.' },
+            { e: [10, 56, 41], fl: { Y10: '▲', MTG: '▲' }, f: 4, s: 'Long-term rates jump, and everything priced off them.' }
+          ],
+          b: [
+            { e: [7], s: 'The Fed buys bills and pays with reserves it creates: about $40bn a month at first. New money, Mr President. Officially it is technical, and no change of policy.' },
+            { e: [6, 62], f: 3, s: 'The banks have cash to lend again, and the funds their overnight money. The market learns that we shall always be there. It borrows accordingly.' },
+            { n: ['FED', 'MTG'], s: 'A second purse buys bills too: what homeowners repay on the Fed’s mortgage bonds. This one creates nothing. The Fed’s books stay the same size.' },
+            { e: [1], n: ['MMF', 'BNK'], s: 'But the money comes back through bills: to money funds and dealers, not to the mortgage market, which must find other buyers. The homeowner repays either way; the Fed only chooses the door.' },
+            { e: [12], f: 2, s: 'And while it buys bills, the Fed raises its rate: to 4.00%–4.25% on 9 December 2026, the second rise under Mr Warsh. It pays 4.15% on reserves from the 10th.',
+              src: 'Federal Reserve, FOMC statement of 9 Dec 2026, approved 12 to 0 (federalreserve.gov, release monetary20261209a), and its implementation note: interest on reserve balances 4.15% from 10 Dec 2026. The first rise under Chair Warsh: 16 Sep 2026, as stored on the map.' },
+            { e: [53], f: 3, s: 'The debt the public holds stands at 97% of GDP, Mr President. Every rise pays more to whoever holds the bills and the reserves.',
+              src: 'Federal debt held by the public, 97.4% of GDP in the second quarter of 2026: FRED, series FYGFGDQ188S (Office of Management and Budget; St. Louis Fed), updated 28 Oct 2026.' }
+          ] },
+        rec: 'On 10 December 2025 the Fed lifted the limit on its standing repo and began buying bills with new reserves, about $40bn a month at first: “reserve management”. Its mortgage repayments go into bills too, since 1 December 2025. On 9 December 2026 it raised rates to 4.00%–4.25%.',
+        src: 'Federal Reserve Bank of New York, statements of 10 Dec 2025 on standing overnight repo operations (newyorkfed.org/markets/opolicy/operating_policy_251210; the $500bn limit ended on 11 Dec 2025) and on reserve management purchases (operating_policy_251210a): about $40bn in the first month; the pace since, New York Fed, The Teller Window (31 Mar 2026). “No change of policy”: John Williams, New York Fed, speech of 7 Nov 2025 (newyorkfed.org/newsevents/speeches/2025/wil251107). Mortgage repayments into bills: New York Fed statement of 29 Oct 2025 (operating_policy_251029); about $15.4bn in the month from 15 Jan 2026 (New York Fed, Treasury securities operational details). The rate: Federal Reserve, FOMC statement of 9 Dec 2026, approved 12 to 0 (federalreserve.gov, release monetary20261209a).' },
+      { k: '0-4', tab: 'The leverage rule', when: '2025', desk: 'The regulators',
+        brief: [
+          { f: 1, e: [2, 61, 63], tag: 'n', s: 'The long bonds went to funds in the Caymans, bought on borrowed money. About $1.85tn of them by the end of 2024.' },
+          { f: 0, e: [62, 2, 8], tag: 'n', s: 'The dealer banks lend them that money, and must bid at every one of your auctions besides. They say they have run out of room.' }
+        ],
+        ticket: { say: 'The regulators’ paper, Mr President. The banks would like a little more room.',
+          h: 'The banks that buy the debt are running out of room',
+          lede: 'A few large banks, the {{dealer|primary dealers}}, bid at every auction and lend to the funds that buy the long bonds. Both take room on their books, and the {{eslr|leverage rule}} counts every Treasury in full.',
+          figs: [
+            ['≈$1.85tn', 'Treasuries held by hedge funds in the Cayman Islands · end of 2024, Fed staff estimate', 'Barth and others, Fed FEDS Notes, “The Cross-Border Trail of the Treasury Basis Trade” (15 Oct 2025).'],
+            ['37%', 'of the new notes and bonds, net, taken by those funds · 2022 to 2024', 'Barth and others, Fed FEDS Notes (15 Oct 2025).'],
+            ['$3.0tn', 'lent to hedge funds in repo, much of it by the dealers · September 2025', 'Monin, Fed FEDS Notes (22 Jun 2026).']
+          ],
+          a: { t: 'Cut it', p: 'The largest banks need less capital against what they hold, so they can take more of the debt and lend more against it.', wl: 'Who gains', w: 'the largest banks, and the funds they lend to', m: ['auctions absorbed more easily', 'more lending to the funds', 'new deposits as banks buy bonds'], fig: [2],
+            sig: 'Room it is. The banks will find a use for it.' },
+          b: { t: 'Keep it', p: 'The rule stays as it is. The dealers keep their cushion, and their limits.', wl: 'Who carries it', w: 'the dealers, and your auctions', m: ['dealers stay full', 'tighter lending to the funds', 'bigger swings in a shock'], fig: [0, 1],
+            sig: 'The cushion stays. So do the limits.' } },
+        real: 'a',
+        ans: {
+          a: [
+            { e: [8], s: 'The rule is eased. The largest banks need less capital against what they hold.' },
+            { e: [2], s: 'Your auctions go down more easily.' },
+            { e: [62], s: 'The same room lends to the funds, so they borrow more.' },
+            { n: ['BNK', 'MMF'], f: 3, s: 'And a bank pays for a bond with a deposit it creates. New money, on somebody else’s books.' }
+          ],
+          b: [
+            { e: [2], s: 'The auctions keep growing, and the dealers stay full.' },
+            { e: [62], s: 'They have less room to lend to the funds.' },
+            { e: [29, 61], fl: { MOV: '▲' }, s: 'In the next shock, nobody takes the bonds.' },
+            { e: [10, 56, 41], fl: { Y10: '▲', MTG: '▲' }, f: 4, s: 'Long-term rates jump, and the build-out pays more.' }
+          ] },
+        rec: 'The regulators cut it: a final rule of 25 November 2025, in force from 1 April 2026. The rule that would send these trades through a clearing house was adopted in December 2023; its start was put back a year, to 31 December 2026 and 30 June 2027.',
+        src: 'The leverage rule: as stored at the guide’s step 21. Clearing: Securities and Exchange Commission, Treasury clearing implementation (sec.gov/securities-topics/treasury-clearing-implementation), read 13 Dec 2026.' },
+      { k: '0-6', tab: 'Long-term rates climb', when: 'August 2026', desk: 'The Treasury',
+        brief: [
+          { f: 4, e: [56, 41], tag: 'n', s: 'The thirty-year reached 5.34% on 18 August 2026, Mr President. A nineteen-year high.' },
+          { f: 1, e: [56, 58, 41, 29, 62], tag: 'n', s: 'Your AI bonds, the data-centre loans, the mortgages: all are priced off the long end. And much of it is held by funds who sell when prices swing.' }
+        ],
+        ticket: { say: 'The long end is getting away from us, Mr President. You may lean on it, or you may watch.',
+          h: 'Long-term interest rates are climbing',
+          lede: 'The 10-year rate is the benchmark for the build-out’s bonds, the loans behind its data centres, and mortgages. You still sell debt every week; what you sell, and whether you {{buyback|buy back}} old long bonds, is yours to decide.',
+          figs: [
+            ['5.34%', 'the 30-year Treasury rate on 18 August 2026, a 19-year high', 'Reuters (20 Aug 2026). Link not stored.'],
+            ['4.68%', 'the 10-year rate, averaged over August 2026: a month’s average of a shorter bond, so below the 30-year’s one-day peak', 'FRED, DGS10: August 2026 average of daily values.'],
+            ['≈$830bn', 'held in the {{basis|basis trade}} on overnight loans · September 2025', 'Monin, Fed FEDS Notes (22 Jun 2026).']
+          ],
+          a: { t: 'Buy back long bonds', p: 'You buy old long bonds back from investors, and pay with new short debt.', wl: 'Who gains', w: 'funds on borrowed money, and whoever holds long bonds', m: ['long bonds retired', 'more bills to pay for it', 'calmer bond prices'], fig: [0, 1],
+            sig: 'We buy our own bonds back. Discreetly, with bills.' },
+          b: { t: 'Leave the long end alone', p: 'You keep selling as planned, and the market prices the long bonds.', wl: 'Who pays', w: 'the build-out, and anyone with a mortgage', m: ['bond prices swing more', 'funds forced to sell', 'dearer AI bonds'], fig: [2],
+            sig: 'We watch, then.' } },
+        real: 'a',
+        ans: {
+          a: [
+            { e: [11], s: 'Old long bonds leave private hands. The limit doubles from $2bn an operation to at least $4bn on 9 September 2026; on the 10th and the 24th it is set at $6bn.' },
+            { n: ['TSY', 'MOV'], f: 3, s: 'Your Treasury’s stated reason, on 19 August 2026: “consistent strong sponsorship” from the market. The thirty-year had touched a nineteen-year high the day before. One admires the drafting.',
+              src: 'U.S. Department of the Treasury, press release of 19 Aug 2026, “Treasury Announces Increased Sizes of Nominal Long-End Liquidity Support Buybacks Beginning September 9”. Link not stored. The 30-year’s high of 18 Aug 2026: as stored at this decision.' },
+            { e: [10], fl: { MOV: '▼' }, s: 'Fewer long bonds to carry, calmer prices. The funds can borrow more against them.' },
+            { e: [1], s: 'Paid for with new bills. Long bonds out, near-money in.' },
+            { n: ['Y10'], fl: { Y10: '▲' }, f: 4, s: 'It does not always work, Mr President. Long-term rates kept climbing into October.' }
+          ],
+          b: [
+            { n: ['MOV'], fl: { MOV: '▲' }, s: 'Bond prices begin to swing.' },
+            { e: [29, 61], s: 'Funds on borrowed money sell.' },
+            { e: [62], s: 'Their lenders pull back.' },
+            { e: [56, 58, 54], fl: { Y10: '▲' }, f: 4, s: 'The build-out loses its market. And then we print anyway. We always do.' }
+          ] },
+        rec: 'The Treasury bought back more: from 9 September 2026 the limit rose from $2bn an operation to at least $4bn, and for the operations of 10 and 24 September it was set at $6bn. The 10-year rate still averaged 5.13% in October 2026.',
+        src: 'The limit: U.S. Department of the Treasury, press release of 19 Aug 2026 (link not stored). The $6bn operations: the Treasury’s buyback schedule as reported by The Hill (9 Sep 2026); 24 Sep, link not stored. The October average: as stored on the map (the line from the Treasury to bond volatility; the guide’s step 28).' }
+    ],
+    /* the secret money printer: earned when the fourth decision is signed, shown for one press, then it lives on the bar */
+    printer: { f: 3, all: true, tag: 'n', s: 'Four signatures, Mr President: bills, reserves, room for the banks, buybacks. Together they print money, though nobody calls it that.', k: 'Secret money printer · unlocked', go: 'See how it prints',
+      /* its reason, one sentence, on a second press under the same badge (EN-2b) */
+      why: { f: 1, all: true, tag: 'n', s: 'It prints because your Treasury takes long bonds out of the market and issues bills while the Fed buys bills: seen as one balance sheet, that is the mix quantitative easing produces.' } },
+    close: [
+      { f: 1, all: true, tag: 'n', s: 'When the old buyers step back, we do not wait for the market to find new ones. We build them.' },
+      /* the cliff (EN-2b): what lasts, what is contingent, and who cannot catch the long bond */
+      { f: 0, e: [1, 7, 61, 62, 8], tag: 'n', s: 'What we built is of two kinds, Mr President. Reserves and bills are durable. The leverage stacked on them is contingent: the basis trade, the repo behind it, the standing repo, the eased leverage rule.' },
+      { f: 4, e: [1, 29, 10], n: ['MMF', 'Y10'], tag: 'n', s: 'And if the long bond falls, the money funds cannot catch it: their rule bars anything that runs past 397 days. There is your cliff.',
+        src: 'Securities and Exchange Commission, Rule 2a-7 (17 CFR 270.2a-7(d)(1)): a money market fund may acquire no instrument with a remaining maturity of more than 397 calendar days, and its portfolio may average no more than 60. Read at ecfr.gov on 14 Dec 2026.' },
+      { f: 0, rest: true, tag: 'n', s: 'So it is fragile, and you have seen where it breaks. That is no oversight, Mr President: the fragility is useful.' },
+      { f: 3, all: true, thesis: true, tag: 'n', s: 'That is how your AI build-out is financed. The room is yours.' }
+    ]
+  };
 })();
