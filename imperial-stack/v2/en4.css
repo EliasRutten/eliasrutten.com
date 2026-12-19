@@ -609,11 +609,11 @@
 @media (prefers-reduced-motion: reduce) { #isx-root[data-film="c"] .en5-strip::before, #isx-root[data-film="c"] .en5-strip::after, #isx-root[data-film="c"] .en4-fx .d, #isx-root[data-film="c"] .en5-strip .gate { animation: none !important; } }
 
 /* ---------- EN-5c-pick · the telling's own Full screen, top left above the clock; on a phone the browser's own controls do this ---------- */
-.en4-layer .en5-fs { position: absolute; left: 16px; top: 14px; z-index: 14; pointer-events: auto; display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 12px 0 10px; border-radius: 15px;
+.en4-layer .en5-fs { position: absolute; left: 16px; top: calc(var(--isx-bar, 0px) + 14px); z-index: 14; pointer-events: auto; display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 12px 0 10px; border-radius: 15px;
   border: 1px solid rgba(25, 22, 18, .28); background: rgba(240, 234, 222, .82); color: #2b2620; font: 500 12px/1 "Oswald", "Arial Narrow", sans-serif; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; cursor: pointer; opacity: .78; transition: opacity .3s; }
 .en4-layer .en5-fs:hover, .en4-layer .en5-fs:focus-visible { opacity: 1; } .en4-layer .en5-fs:focus-visible { outline: 2px solid #8f2617; outline-offset: 2px; }
 #isx-root:is([data-era="term"], [data-era="now"]) .en4-layer .en5-fs { background: rgba(10, 16, 26, .72); color: #dfe8f2; border-color: rgba(223, 232, 242, .3); }
-.en4-layer .en5-fst { position: absolute; left: 16px; top: 52px; z-index: 14; pointer-events: auto; width: min(340px, calc(100% - 32px)); margin: 0; padding: 12px 14px; border-radius: 12px; background: #f3eee3; color: #2b2620; box-shadow: 0 10px 30px -10px rgba(0, 0, 0, .45); font: 13.5px/1.45 "Saira", system-ui, sans-serif; }
+.en4-layer .en5-fst { position: absolute; left: 16px; top: calc(var(--isx-bar, 0px) + 52px); z-index: 14; pointer-events: auto; width: min(340px, calc(100% - 32px)); margin: 0; padding: 12px 14px; border-radius: 12px; background: #f3eee3; color: #2b2620; box-shadow: 0 10px 30px -10px rgba(0, 0, 0, .45); font: 13.5px/1.45 "Saira", system-ui, sans-serif; }
 .en4-layer .en5-fst button { font: inherit; cursor: pointer; } .en4-layer .en5-fst .o { margin-top: 8px; padding: 5px 10px; border-radius: 12px; border: 1px solid rgba(25, 22, 18, .35); background: #fff; }
 .en4-layer .en5-fst .x { position: absolute; right: 6px; top: 4px; border: 0; background: none; font-size: 18px; line-height: 1; color: #685f53; }
 @media (max-width: 640px) { .en4-layer .en5-fs, .en4-layer .en5-fst { display: none; } }
@@ -700,3 +700,23 @@
 #isx-root .orr-svg .en-t13 .en-mn { stroke: #c9942f; stroke-linecap: round; opacity: 0; } #isx-root[data-era="type"] .orr.en .orr-svg .en-t13 .en-mn { stroke: #a9771f; }
 #isx-root .orr-svg .en-bead > * { stroke: #191612; } #isx-root .orr-svg .en-bead.en-bc > circle:first-child { fill: #d9a94a; } #isx-root .orr-svg .en-bead .en-in2 { stroke-opacity: .7; }
 #isx-root .orr-svg .en-bead.en-bg > rect { fill: #efe9da; }
+
+/* ---------- 19 Dec 2026 (Elias: “there are no buttons to go to other views”): the introduction now starts under the view bar (en4.js fitLand), 50 px lower, so a laptop's window has less room.
+   It is tightened for windows up to 800 px high, and it never clips its own top: the centring is done with auto margins, which turn into a scroll instead of a cut when the room is short. ---------- */
+#en4-land.intro { justify-content: flex-start; }
+#en4-land.intro::before, #en4-land.intro::after { content: ""; flex: 1 1 0; min-height: 0; }   /* the two spacers centre the content, and give way to a scroll when the room is short */
+/* the map's credit line at the top right stays clear of the heading: it is narrower than the room right of the text, and goes where there is none */
+#en4-land.intro .en5-introbg .en5-mk .cap:not([hidden]) { max-width: min(520px, calc(100vw - 880px)); }
+@media (max-width: 1180px) and (min-width: 641px) { #en4-land.intro .en5-introbg .en5-mk .cap { display: none; } }
+@media (max-height: 800px) and (min-width: 641px) {
+  #en4-land.intro .hero5 { padding-top: 10px; padding-bottom: 2px; }
+  #en4-land.intro .k { margin-bottom: 8px; } #en4-land.intro .h { font-size: clamp(22px, 2vw, 28px); margin-bottom: 8px; }
+  #en4-land.intro .lead { font-size: clamp(15px, 1.15vw, 16.5px); line-height: 1.4; margin-bottom: .4em; }
+  #en4-land.intro .three { margin-top: 10px; gap: 14px; }
+  #en4-land.intro .c3 { padding: 10px 14px 12px; border-radius: 20px; } #en4-land.intro .c3 .strip { height: 34px; margin-bottom: 8px; }
+  #en4-land.intro .c3 h3 { font-size: 23px; } #en4-land.intro .c3 .m { margin: 5px 0 6px; } #en4-land.intro .c3 .d { margin-bottom: 8px; line-height: 1.38; }
+  #en4-land.intro .c3 .b { height: 38px; }
+  #en4-land.intro .eras5 { margin-top: 9px; gap: 5px 8px; } #en4-land.intro .eras5 .er { height: 30px; } #en4-land.intro .eras5 .nt { line-height: 1.2; }
+  #en4-land.intro .auto5 { margin: 9px 0 5px; } #en4-land .ap { padding: 6px 16px; }
+}
+@media (max-height: 700px) and (min-width: 641px) { #en4-land.intro .c3 .strip { display: none; } #en4-land.intro .lead + .lead { display: none; } }

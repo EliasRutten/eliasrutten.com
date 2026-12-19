@@ -156,6 +156,9 @@ body:has(#isx-root.orr-en-on.v-profit) .er-about { display: none !important; }
 /* EN-1b (13 Dec): on a phone the page's top bar stays in view while the order is told, but the stage lay over it, so its tab picker, its way
    back and its help did not answer a tap (found by the flow check's tab path). While the telling runs the bar stands above the stage. */
 @media (max-width: 640px) { #isx-root.orr-en-on:not(.ph-pickopen) .hud-top { z-index: 71; } }
+/* 19 Dec (Elias: “there are no buttons to go to other views”): the same on a laptop. The stage is fixed over the whole window (z 70), so the view bar (Circuit, Machinery, The order,
+   Arm, Network) lay under it on the introduction, in the telling and in the working view. The bar stands above the stage there; the introduction and the end card start under it (en4.js fitLand). */
+@media (min-width: 641px) { #isx-root.v-profit.orr-stg .hud-top { z-index: 71 !important; } }   /* !important: the original look sets the bar to z 8 !important (look/original.css) */
 
 /* ================= EN-1d, 13 Dec (Elias: “see if you can be more ambitious and do it to the whole orrery view”) =================
    While the introduction is told, the whole stage takes the look of the era it tells (#isx-root[data-era], orderin.js eraOf):
@@ -274,3 +277,7 @@ html.isx-erax::view-transition { pointer-events: none; }   /* a press during the
 #isx-root[data-era="telex"] .nrb .nrb-sub { color: #9e2a22; border-radius: 3px; font: 600 11px/1.2 "Courier Prime", "Courier New", monospace; letter-spacing: .04em; text-transform: uppercase; }
 #isx-root[data-era="term"] .nrb .nrb-sub { color: #6fe895; border-radius: 0; font: 500 11px/1.2 "Departure Mono", ui-monospace, monospace; text-shadow: 0 0 6px rgba(90, 255, 150, .5); }
 @media (min-width: 641px) { #isx-root .nrb[data-shape="lens"] .nrb-sub { margin-right: 44px; max-width: min(40%, 300px); } }
+
+/* 19 Dec 2026 (Elias: “the original order page still loads before the order introduction screen”). Arriving at the order from another tab, the tab's scene and its bars stay dark
+   until the gate in orderin.js has drawn the introduction, the telling or the end card (index.html setView sets 'ord-pend'; orderin.js unveil() lifts it; 8 s at most). The view bar stays. */
+#isx-root.ord-pend :is(#isx-scene-profit, #isx-tabs, #isx-cmd, #isx-mstep, #isx-mapnote) { visibility: hidden !important; }

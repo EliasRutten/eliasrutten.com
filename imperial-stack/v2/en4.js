@@ -530,7 +530,14 @@
     /* the site's header stays in view: the card starts under the widest short bar at the window's top */
     var e = document.elementFromPoint(window.innerWidth / 2, 8), hb = 0; while (e && e !== document.body && e !== land) { var b = e.getBoundingClientRect(); if (b.width >= window.innerWidth * .9 && b.height < 120 && b.top <= 8) hb = Math.max(hb, b.bottom); e = e.parentElement; }
     var sc = document.getElementById('isx-scene-profit'), st = sc ? Math.max(0, Math.round(sc.getBoundingClientRect().top)) : 0;
-    land.style.top = (st || Math.max(top, Math.round(hb))) + 'px'; }
+    /* 19 Dec (Elias: “there are no buttons to go to other views”): on a laptop the scene starts at the window's top and the header floats over it, so the
+       card (z-index 75) covered the view bar. The card now starts under the bar (Circuit, Machinery, The order, Arm, Network); on a phone the scene already starts below it. */
+    var hud = document.querySelector('#isx-root .hud-top'), hr = hud && hud.getClientRects().length ? hud.getBoundingClientRect() : null;
+    if (hr && hr.height > 0 && hr.bottom < window.innerHeight * .35) hb = Math.max(hb, Math.round(hr.bottom));
+    land.style.top = Math.max(st || top, Math.round(hb)) + 'px'; }
+  /* 19 Dec: the view bar stands above the order's stage on a laptop (orderin.css), so the stage's own top-left buttons (Full screen, Compare the orders) start under it: --isx-bar is the bar's foot */
+  function barSync() { var h = document.querySelector('#isx-root .hud-top'), b = 0; if (h && X.root && X.root.classList.contains('v-profit') && window.innerWidth > 640 && h.getClientRects().length) b = Math.max(0, Math.round(h.getBoundingClientRect().bottom)); if (X.root) X.root.style.setProperty('--isx-bar', b + 'px'); }
+  window.addEventListener('resize', barSync); if (X.on) X.on('view', barSync); barSync();
   window.addEventListener('resize', function () { if (land && !land.hidden && landO) fitLand(landO.stage && landO.stage.isConnected ? landO.stage : document.querySelector('.orr-stage')); });
   function landOff(quiet) { if (!land || !land.parentNode) return; land.classList.remove('in', 'intro'); land.hidden = true; X.root.classList.remove('en4-landing'); land.parentNode.removeChild(land); if (window.ISXP && ISXP.sync) ISXP.sync(); if (!quiet) landO = null; }
   /* the choice: two buttons on the stage, nothing else */

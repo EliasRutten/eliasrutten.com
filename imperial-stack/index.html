@@ -7073,6 +7073,9 @@ const SRC = {
 function setView(v) {
   if (v === 'chain') v = 'story';
   if (ringOn && v !== 'map') ringOff();
+  /* 19 Dec (Elias: “the original order page still loads before the order introduction screen”): arriving at the order from another tab, its scene and bars stay dark
+     until v2/orderin.js has drawn the introduction (or the telling, or the end card), which lifts 'ord-pend'; 8 s at most, and any other view clears it. */
+  { const arrive = v === 'profit' && view !== 'profit' && !document.documentElement.classList.contains('isx-ordv'); ROOT.classList.toggle('ord-pend', arrive); clearTimeout(setView.pend); if (arrive) setView.pend = setTimeout(() => ROOT.classList.remove('ord-pend'), 8000); }
   view = v; hlFlow = null; ['map', 'arm', 'chain', 'story', 'fin', 'profit'].forEach(k => ROOT.classList.toggle('v-' + k, k === v)); $('resbar').hidden = v !== 'map'; $('mapmodes').hidden = v !== 'map';
   const globeOn = v === 'map' || (v === 'arm' && armMode === 'rev');
   ['map', 'profit', 'arm', 'fin', 'story'].forEach(k => $('v-' + k).setAttribute('aria-pressed', String(k === v)));
