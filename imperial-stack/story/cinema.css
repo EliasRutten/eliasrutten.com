@@ -1,0 +1,4 @@
+/* STORY-CINE (20 Dec 2026): the story's globe in the Circuit's cinematic light (story/cinema.js). The land and coasts take the Circuit's
+   Original look (v2/look/original.js: land 7%, the United States 20%, coasts 24%); the story's lit countries keep their own colours.
+   The class is set by cinema.js before app.js reads these tokens; ?cine=0 leaves the story as it was. */
+html.story-cine body[data-globe="mix"], html.story-cine body[data-globe="live"] { --land: rgba(70,120,200,.07); --land-us: rgba(110,170,240,.2); --coast: rgba(140,180,230,.24); }
