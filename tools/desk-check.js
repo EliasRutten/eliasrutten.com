@@ -1,12 +1,16 @@
 /* The Treasury Desk (19 Dec 2026): the machinery's four surfaces as one system (v2/desk.css, v2/desk.js, v2/wire.js, v2/tbill.js, the page's simFit,
-   ePaths, renderSide, simBar, ledgerHTML). What it checks, at 1440×900, 1280×720 at 125% and 390×844, with Original chosen and with Editorial chosen:
-   1 the board   no line crosses a box, a tag or a title that is not its own; the board takes the width it has; it stands clear of the console
+   ePaths, renderSide, simBar, ledgerHTML). What it checks, at 1440×900, 1280×720 at 125% and 390×844, each with Original chosen and with Editorial chosen:
+   1 the board   no line crosses a box, a tag or a title that is not its own; the board takes the width it has; it stands clear of the console; the six ways
+                 further in are arrows inside their own boxes; every tag shows its value; the sector's two labels stand clear of its tags
    2 the console one panel; T. Bill's portrait inside it; one way on; no essay button beside it; no “secure line”; no “step … of 43”
    3 the lines   every phrase that points stands in its sentence and names real relations; pointing lights them and lets go; every box has his word,
                  with every figure filled from the page; a press on a box while he briefs is answered and the next press goes on
    4 dispatches  every page of the six lies in the console, over no box of the board, with his word, the dated text and one Back and one Next; what is not lit stands at 12–18%
    5 decisions   the four tickets: both signatures on one line, nothing cut, the ticket in the window, a preview that does not sign, every footer button named
    6 the ledger  only measured series in the columns; no name cut, nothing clipped at the left edge; a row leads to its box and back
+   7 leaving     (20 Dec 2026) “Look round alone” (“Skip” on a phone) and Escape ask first; “Stay in briefing” keeps the very same beat; Escape on a remark only goes
+                 back to the beat; after “Leave briefing” the modes are Dispatches and Levers alone, nothing names the guide, and Next, → and the end of a
+                 dispatch never open the old guide; “T. Bill · Briefing” brings him back; a place stored in the old guide opens on the full map
    Usage: node tools/desk-check.js [baseUrl] [--only=d,l,m]   (no baseUrl: it serves the repo itself). Exits 1 on a failed check. */
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), http = require('http');
 const ROOT = path.join(__dirname, '..'), argv = process.argv.slice(2), only = ((argv.find(a => a.startsWith('--only=')) || '').split('=')[1] || 'd,l,m').split(',');
@@ -28,7 +32,6 @@ const inside = (a, b, p = 0) => !!a && !!b && a.l >= b.l + p && a.t >= b.t + p &
   if (!base) base = await serve(); if (!/\?/.test(base)) base += '?map';
   const b = await chromium.launch({ executablePath: process.env.CHROME || undefined, args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--no-sandbox', '--disable-background-networking'] }), errs = [];
   for (const look of ['original', 'editorial']) for (const k of only) {
-    if (look === 'editorial' && k === 'l') continue;
     const [W, H, D, nm] = SZ[k], ph = W < 761, tag = nm + (look === 'editorial' ? ', Editorial chosen' : ''); console.log(tag);
     const c = await b.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: D, isMobile: ph, hasTouch: ph });
     await c.route(/umami/, r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'window.umami={track:function(){}};' }));
@@ -38,19 +41,22 @@ const inside = (a, b, p = 0) => !!a && !!b && a.l >= b.l + p && a.t >= b.t + p &
     await p.evaluate(() => ISX.simFree()); await sleep(900);
     /* 1 */
     const x = await p.evaluate(crossings); ok(tag + ' · no line crosses a box, a tag or a title', !x.length, x.slice(0, 4));
+    const bd = await p.evaluate(() => { const r = e => e.getBoundingClientRect(), q = s => [...document.querySelectorAll('#isx-rmap ' + s)], doors = q('.vdoor, #isx-vdoors').length;
+      return { doors, bare: q('.gt [data-gv]').filter(e => !/\d/.test(e.textContent)).map(e => e.dataset.gv), gap: Math.min(...q('.fzs').map(e => r(e).top)) - Math.max(...q('.gt[data-n="HFD"] .gtb').map(e => r(e).bottom)) }; });
+    ok(tag + ' · no “More inside” arrow or pill on any box; every tag shows a value; “Short-term money” stands at least 4 px under the hedge funds’ tags', !bd.doors && !bd.bare.length && bd.gap >= 4, bd);
     let B = await p.evaluate(boxes);
     if (!ph) { ok(tag + ' · the board takes its width: the margins left and right are under 4% of the window each', B.board.l - B.frame.l < W * .04 && B.frame.r - B.board.r < W * .04, B.board); ok(tag + ' · the board ends at least 10 px above the console', B.con.t - B.board.b >= 10, [B.board.b, B.con.t]); ok(tag + ' · the portrait stands inside the console', inside(B.vig, B.con, 5), [B.vig, B.con]); }
     else ok(tag + ' · the page does not scroll sideways', await p.evaluate(() => document.scrollingElement.scrollWidth <= innerWidth + 1));
     /* 2 */
     const T = await p.evaluate(() => { const v = e => !!e && e.getClientRects().length > 0, low = document.querySelector('#isx-s2low'), say = document.querySelector('#isx-desk .tdv-say'); return { say: say && say.textContent, es: v(document.querySelector('#isx-s2bar #isx-dk-es')), txt: low.innerText, nx: document.querySelector('#isx-s2bar .rt-nx').innerText, tk: document.querySelector('#isx-b1ind').innerText.replace(/\s+/g, ' ') }; });
     ok(tag + ' · he is at his desk in “Look round alone”', /The room is yours, Mr President/.test(T.say), T.say); ok(tag + ' · no essay button in the control bar; no “of 43” on the way on', !T.es && !/of 43|step \d/i.test(T.nx), T);
-    if (!ph) ok(tag + ' · the ticker: three gauges and the way to the ledger', /10Y 5\.13% MOVE ≈100 BILLS 23\.0% DATA LEDGER/i.test(T.tk), T.tk);
+    if (!ph) ok(tag + ' · the ticker: three gauges and the way to the ledger', /10Y 4\.99% MOVE ≈90 BILLS 23\.4% DATA LEDGER/i.test(T.tk), T.tk);
     /* 3 */
     if (k === 'd') { const L = await p.evaluate(() => { const D = ISX.LINES.sim, bad = [], R = ISX.sim.relations.length, all = []; (function w(o) { if (!o || typeof o !== 'object') return; if (o.cue && o.s) all.push(o); Object.values(o).forEach(w); })(D); all.forEach(o => o.cue.forEach(q => { if (o.s.indexOf(q[0]) < 0 || !q[1].length || q[1].some(i => !(i >= 0 && i < R))) bad.push(q[0]); }));
         const ns = [...document.querySelectorAll('#isx-rmap .fn')].map(g => g.dataset.n), miss = ns.filter(n => !D.node[n]), open = ns.filter(n => D.node[n] && /[{}]/.test(ISX.tbill.fill(D.node[n][1]))), long = ns.filter(n => D.node[n] && D.node[n][1].split(/\s+/).length > 30), ep = ISX.runs.filter(q => !D.dispatch[q.ep] || D.dispatch[q.ep].length !== q.steps.length).map(q => q.ep); return { n: all.length, bad, miss, open, long, ep, sec: /secure line|eyes only/i.test(JSON.stringify(D)) }; });
       ok(tag + ' · every phrase that points stands in its sentence and names real relations', L.n >= 10 && !L.bad.length, L); ok(tag + ' · every box has one sentence of his, every figure in it from the page; every page of a dispatch has his word', !L.miss.length && !L.open.length && !L.long.length && !L.ep.length, L); ok(tag + ' · “Treasury desk”, never “secure line”', !L.sec); }
     await p.evaluate(() => document.querySelector('#isx-rmap .fn[data-n="Y10"]').dispatchEvent(new MouseEvent('click', { bubbles: true }))); await sleep(400);
-    ok(tag + ' · a press on a gauge: his word, with its figure, and its card', await p.evaluate(() => /^5\.13%, the October average/.test(document.querySelector('#isx-desk .tdv-say').textContent) && !document.getElementById('isx-rside').hidden), await p.evaluate(() => document.querySelector('#isx-desk .tdv-say').textContent));
+    ok(tag + ' · a press on a gauge: his word, with its figure, and its card', await p.evaluate(() => /^4\.99%, the close of 17 December/.test(document.querySelector('#isx-desk .tdv-say').textContent) && !document.getElementById('isx-rside').hidden), await p.evaluate(() => document.querySelector('#isx-desk .tdv-say').textContent));
     if (!ph) { const o = await p.evaluate(() => { const d = document.getElementById('isx-rside').getBoundingClientRect(), q = document.getElementById('isx-s2low').getBoundingClientRect(); return d.bottom <= q.top + 1; }); ok(tag + ' · the card ends above the console', o); }
     await p.evaluate(() => { const T = ISX.tbill; T.start(3, true); T.go(); }); await sleep(500);
     const q0 = await p.evaluate(() => ISX.tbill.lit().length); await p.evaluate(() => document.querySelector('.tb-cue[data-e="59"]').click()); await sleep(200);
@@ -64,6 +70,7 @@ const inside = (a, b, p = 0) => !!a && !!b && a.l >= b.l + p && a.t >= b.t + p &
     ok(tag + ' · a ledger row pressed while he briefs: his word, its card, then the briefing again', /thirty-year mortgage/.test(r3[0]) && !r3[1] && await p.evaluate(() => ISX.tbill.on && document.getElementById('isx-rside').hidden && /^Americans buy/.test(document.querySelector('#isx-tbl .tb-say').textContent)), r3);
     B = await p.evaluate(boxes); ok(tag + ' · his portrait stands inside his panel while he briefs', inside(B.vig, ph ? B.tbl : B.con, 3), [B.vig, ph ? B.tbl : B.con]);
     if (!ph) ok(tag + ' · one way on: no second button beside his words', await p.evaluate(() => ![...document.querySelectorAll('#isx-tbl .tb-go, #isx-tbl .tb-adv')].some(e => e.getClientRects().length)));
+    if (!ph) { const dm = await p.evaluate(() => { ISX.tbill.start(ISX.tbill.seq.findIndex(s => s.part === 'brief' && s.c === 1), true); return [...document.querySelectorAll('#isx-s2bar .tb-dec .rt-st')].map(e => { const c = getComputedStyle(e); return e.tagName + ' ' + (+c.opacity < .7 ? 'soft' : 'full') + ' ' + c.cursor; }); }); ok(tag + ' · in the second decision’s briefing, decisions 1 and 2 are buttons and 3 and 4 stand back, not for pressing', dm.join() === 'BUTTON full pointer,BUTTON full pointer,SPAN soft default,SPAN soft default', dm); }
     /* 5 */
     const tk = []; for (let i = 0; i < 4; i++) { await p.evaluate(n => { const T = ISX.tbill; T.start(T.seq.findIndex(s => s.t === 'ticket' && s.c === n), true); }, i); await sleep(650);
       tk.push(await p.evaluate(() => { const t = document.querySelector('#isx-tbk .tb-tk'), r = t.getBoundingClientRect(), s = [...t.querySelectorAll('.tb-sign')].map(e => Math.round(e.getBoundingClientRect().top)), w = document.querySelector('#isx-tbk'), cut = [...t.querySelectorAll('.tb-b, h2, h3, .tb-fig b')].filter(e => e.scrollWidth > e.clientWidth + 1 && e.getClientRects().length && getComputedStyle(e).display !== 'inline').map(e => e.textContent); const un = [...t.querySelectorAll('.tb-foot button, .tb-foot a')].filter(e => !/[a-z]{3}/i.test(e.textContent)).length;
@@ -71,6 +78,33 @@ const inside = (a, b, p = 0) => !!a && !!b && a.l >= b.l + p && a.t >= b.t + p &
     ok(tag + ' · the four tickets: ' + (ph ? 'inside the width, nothing cut' : 'both signatures on one line, in the window, nothing cut'), tk.every(t => !t.cut.length && t.l >= 0 && t.rr <= W + 1 && (ph || (t.s[0] === t.s[1] && t.b <= H && t.sc <= 1))), tk);
     ok(tag + ' · a press on an option weighs it and never signs' + (ph ? '; on a phone it opens the figures it bears on' : '') + '; every footer button says what it does', tk.every(t => t.see && !t.signed && !t.un && (!ph || t.bears)), tk);
     await p.evaluate(() => ISX.tbill.end('skip')); await sleep(300);
+    /* 7 */
+    const beat = () => p.evaluate(() => { const T = ISX.tbill, s = document.querySelector('#isx-tbl .tb-say'); return JSON.stringify([T.on, T.k, s && s.textContent, T.lit().join(), [...document.querySelectorAll('#isx-rmap .fn.tb-n')].map(g => g.dataset.n).join()]); });
+    const asked = () => p.evaluate(() => { const q = document.querySelector('#isx-tbl .tb-ask'), v = e => !!e && e.getClientRects().length > 0, b = q ? [...q.querySelectorAll('button')] : [], r = q && q.getBoundingClientRect(); return { on: ISX.tbill.on, q: v(q) && q.innerText.replace(/\s+/g, ' '), b: b.map(x => x.textContent), safe: b.length > 0 && document.activeElement === b[0], words: v(document.querySelector('#isx-tbl .tb-say')), inWin: !!r && r.left >= 0 && r.right <= innerWidth && r.bottom <= innerHeight, h: document.querySelector('#isx-tbl') ? document.querySelector('#isx-tbl').offsetHeight : 0 }; });
+    const vis = s => p.locator(s + ' >> visible=true').first(), nFr = await p.evaluate(() => ISX.tbill.seq.findIndex(s => s.t === 'ticket')) - 1;
+    await p.evaluate(n => { const T = ISX.tbill; T.start(n, true); T.go(); }, nFr); await sleep(700);
+    const bt0 = await beat(), h0 = (await asked()).h; await vis('[data-tb="alone"]').click(); await sleep(350); const a1 = await asked();
+    ok(tag + ' · “' + (ph ? 'Skip' : 'Look round alone') + '” asks first, in his panel, and does not end the briefing; “Stay in briefing” has the focus', a1.on && a1.q && a1.q.toLowerCase().startsWith('leave t. bill’s briefing? you’ll go to dispatches and levers, and you can reopen the briefing anytime.') && a1.b.join('|') === 'Stay in briefing|Leave briefing' && a1.safe && !a1.words && a1.inWin && (ph || a1.h === h0), [a1, h0]);
+    await p.evaluate(() => ISX.tbill.go()); await p.keyboard.press('ArrowRight'); await sleep(150); const a2 = await asked(), k2 = await p.evaluate(() => ISX.tbill.k);
+    await vis('[data-tb="stay"]').click(); await sleep(350); ok(tag + ' · while he asks, Next and → change nothing; “Stay in briefing” gives back the same beat, words and light', !!a2.q && k2 === nFr && await beat() === bt0 && !(await asked()).q, [a2, k2, nFr, bt0, await beat()]);
+    await p.keyboard.press('Escape'); await sleep(250); const e1 = await asked(); await p.keyboard.press('Escape'); await sleep(250); const e2 = await asked(); ok(tag + ' · Escape asks, and a second Escape stays', e1.on && !!e1.q && e2.on && !e2.q && await beat() === bt0, [e1, e2]);
+    await p.evaluate(() => { document.querySelector('#isx-tbl .tb-cue').click(); document.querySelector('#isx-rmap .fn[data-n="SVR"]').dispatchEvent(new MouseEvent('click', { bubbles: true })); }); await sleep(250);
+    const e3 = await p.evaluate(() => [ISX.tbill.aside, ISX.tbill.lit().join()]); await p.keyboard.press('Escape'); await sleep(300); const e4 = await asked();
+    ok(tag + ' · a box pressed while a phrase is lit keeps the beat’s own light, and Escape on his remark goes back to the beat without asking', e3[0] === 'SVR' && e3[1] === JSON.parse(bt0)[3] && e4.on && !e4.q && await beat() === bt0, [e3, bt0, await beat()]);
+    await p.evaluate(() => ISX.tbill.start(ISX.tbill.seq.findIndex(s => s.t === 'ticket'), true)); await sleep(800); await p.keyboard.press('Escape'); await sleep(400); ok(tag + ' · Escape on a decision goes back to the map without asking', await beat() === bt0 && !(await asked()).q, [bt0, await beat()]);
+    const seeBar = () => p.evaluate(() => { const v = e => e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden', bar = document.querySelector('#isx-s2bar'), all = [...document.querySelectorAll('#isx-cock button, #isx-cock a')].filter(v); return { mode: ISX.sim.mode, on: ISX.tbill.on, tabs: [...bar.querySelectorAll('.rt-swb')].filter(v).map(e => e.textContent.replace(/dated moments|pull one|step by step/, '')), guide: all.filter(e => /guide|step by step/i.test(e.textContent + ' ' + (e.getAttribute('aria-label') || ''))).map(e => e.textContent), doors: document.querySelectorAll('#isx-cock #isx-gsb, #isx-cock [data-gsteps], #isx-cock .rt-nx.ret, #isx-rside [data-gs], #isx-rside [data-pl], #isx-cock [data-tb="loop"]').length, next: v(bar.querySelector('.rt-nx')), bill: [...bar.querySelectorAll('[data-tbs]')].filter(v).map(e => e.textContent) }; });
+    const clean = s => s.mode === 'full' && !s.on && s.tabs.join() === 'Dispatches,Levers' && !s.guide.length && !s.doors && s.bill.join() === 'T. Bill · Briefing';
+    await vis('[data-tb="alone"]').click(); await sleep(250); await vis('[data-tb="leave"]').click(); await sleep(800);
+    const l1 = await seeBar(); ok(tag + ' · after “Leave briefing”: Dispatches and Levers alone, “T. Bill · Briefing” beside them, no Next, and nothing that names the guide', clean(l1) && !l1.next, l1);
+    const presses = async () => { for (let i = 0; i < 3; i++) { await p.keyboard.press('ArrowRight'); await sleep(120); } await p.evaluate(() => { document.querySelector('#isx-s2bar .rt-nx').click(); document.activeElement.blur(); }); await p.keyboard.press('ArrowRight'); await sleep(250); return seeBar(); };
+    const l2 = await presses(); await vis('[data-s4tab="levers"]').click(); await sleep(400); const l3 = await presses(); await vis('[data-s4tab="plays"]').click(); await sleep(400);
+    await p.evaluate(() => document.querySelector('#isx-rmap .fn[data-n="FED"]').dispatchEvent(new MouseEvent('click', { bubbles: true }))); await sleep(400); const l4 = await presses();
+    ok(tag + ' · Next and → never open the old guide: in Dispatches, in Levers and with a box’s card open', [l2, l3, l4].every(clean), [l2, l3, l4]);
+    const l5 = []; await p.evaluate(() => ISX.simPlay(0)); await sleep(1300); const nP = await p.evaluate(() => ISX.runs[0].steps.length); for (let i = 0; i < nP + 2; i++) { const s = await seeBar(); if (s.mode !== 'full' || s.guide.length || s.doors || (!ph && s.tabs.join() !== 'Dispatches,Levers')) l5.push([i, s]); await p.keyboard.press('ArrowRight'); await sleep(250); }
+    const l6 = await seeBar(); ok(tag + ' · → through a dispatch, past its last page: it closes, and the two modes stand', !l5.length && clean(l6) && !l6.next, [l5.slice(0, 1), l6]);
+    await vis('[data-tbs]').click(); await sleep(900); const l7 = await beat(); ok(tag + ' · “T. Bill · Briefing” brings him back, at the beat he was left on', JSON.parse(l7)[0] && JSON.parse(l7)[1] === nFr && !(await asked()).q, l7);
+    await p.evaluate(() => { ISX.tbill.end('skip'); localStorage.setItem('isx-sim-mode', 'story'); }); await p.reload(); await p.waitForFunction(() => window.ISX && ISX.booted && ISX.desk, null, { timeout: 90000 }); await sleep(1800);
+    const l8 = await seeBar(); ok(tag + ' · a reader whose browser still remembers the old guide opens on the two modes', clean(l8), l8);
     /* 4 */
     const eps = await p.evaluate(() => ISX.runs.map(r => r.steps.length)), bad = []; let pages = 0;
     for (let e = 0; e < eps.length; e++) { await p.evaluate(i => ISX.simPlay(i), e); await sleep(1300);

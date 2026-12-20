@@ -42,8 +42,6 @@
       when: function () { if (S.mode !== 'story') return S.mode === 'full' && S.tv == null && !X.desk ? q('#isx-rmap .fn:not(.dim)') : null;   /* 23 Nov 2026: not in the thesis view, where a click lights a complex */ return inStep() ? q('#isx-rmap .fn.lit:not(.s4dim)') : null; } },
     { id: 'gauge', side: 'bottom', line: function () { return 'A new indicator: its figure, date and source. All of them sit under Indicators.'; },
       when: function () { if (!inStep() || !q('#isx-b1play .ipc.new')) return null; var b = $('b1ind'); return vis(b) ? b : q('#isx-b1play .ipc.new'); } },
-    { id: 'door', side: 'node', line: function () { return 'A deeper view of this part. Close it to come back here.'; },
-      when: function () { return inStep() ? [].slice.call(root.querySelectorAll('#isx-rmap .vdoor:not(.off)')).filter(vis)[0] || null : null; } },
     { id: 'fold', side: 'card', line: function () { return 'More on this step is folded under “The mechanism”.'; },
       when: function () { if (!inStep() || S.ph) return null; var s = q('#isx-sn-body details.s2deep:not([open]) > summary'); return s && vis(s) && /The mechanism/.test(s.textContent) ? s : null; } },
     /* the Arm (round 6) */

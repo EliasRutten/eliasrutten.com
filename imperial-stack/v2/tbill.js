@@ -1,6 +1,6 @@
 /* The Imperial Stack v2 · tbill.js (round EN-2, 13 Dec 2026; handoff claude/handoffs/en-2-machinery-12-dec.md)
-   THE MACHINERY, TOLD BY T. BILL. It replaces the tab's entry screen (v2/enter.js, 'fin') and stands beside the guide, which is untouched
-   and one press away (“Guide steps”, the bar's own Guide switch, and “The loop, step by step” on his fourth page).
+   THE MACHINERY, TOLD BY T. BILL. It replaces the tab's entry screen (v2/enter.js, 'fin'). After him the tab has two modes, the
+   dispatches and the levers, with “T. Bill · Briefing” beside them in the bar; nothing here or there leads into the old step-by-step guide (20 Dec 2026).
    The tab's logic: the reader is the President; T. Bill, the Treasury's man, sits at his desk at the foot of the map; four times a
    decision ticket fills the screen; the reader signs, the stamp lands, the ticket slides away and the map answers, one link of the
    chain a press, each with one line from him. One track. His lines are data (v2/lines.js, 'sim'); nothing here holds copy.
@@ -8,22 +8,24 @@
    own lines by giving a line back the colour it was drawn with (its stroke attribute), so a lit line looks exactly as the page lights it.
    The bar is the page's one bar (v2/route.js), handed a model of its own (id 'tb'): Back · Next, which names where the press goes ·
    the four decisions as the route's own diamonds · “Look round alone” · the dock. On a phone the line is a sheet with its own two buttons.
-   A press never skips: the first press makes the line whole, the second moves on. Space, Enter and → go on; ← goes back; Escape leaves.
+   A press never skips: the first press makes the line whole, the second moves on. Space, Enter and → go on; ← goes back.
+   Leaving is asked first (S.ask, 20 Dec 2026): “Look round alone”, “Skip” and Escape put one question in his panel; staying is the default and changes
+   nothing, only “Leave briefing” ends him. Escape on a remark about a box (S.aside) goes back to the beat; on a ticket, back to the map.
    Under reduced motion every line stands whole at once and nothing slides.
    Treasury Desk round (19 Dec 2026): his line lies in the console (#isx-s2low), on top of the bar, as one panel (v2/desk.css). There is one way on, the
    bar's. A phrase that names something on the map is underlined: pointed at or pressed, its lines and boxes light (the lines' “cue”). A press on a box
    makes him say what it is (the desk's “node” lines, v2/lines.js), and the next press goes on where he was.
    Storage: isx-enter-fin ('1' once met: the key the entry screen used, so nobody who has met the tab is made to sit through it);
-   isx-tb (where the reader is and what they signed, so the chip brings them back to their place).
+   isx-tb (where the reader is and what they signed, so “T. Bill · Briefing” brings them back to their place).
    The check scripts' switches isx-tips-sim, isx-enter and isx-intro ('off') keep it away, as they kept the entry screen away.
-   Seam: ISX.tbill { on, k, seq, pick, start(k, force), end(how), go(), back(), pageOf(k), lit() }. Bus event: tbill { act, k, t, c }. */
+   Seam: ISX.tbill { on, k, seq, pick, asking, start(k, force), ask(), stay(), end(how), go(), back(), pageOf(k), lit() }. Bus event: tbill { act, k, t, c }. */
 (function () {
   'use strict';
   var X = window.ISX; if (!X || !X.LINES || !X.LINES.sim || !X.util) return;
   var D = X.LINES.sim, U = X.util, root = X.root, $ = X.$, esc = U.esc;
   var KEY = 'isx-enter-fin', PKEY = 'isx-tb';
-  var S = X.tbill = { on: false, k: 0, pick: {}, reach: 0, printer: false, thesis: false, typing: false, signing: false, seq: [] };
-  var line = null, parts = {}, tick = null, typeT = 0, lastFocus = null, chipEl = null, barObs = null;
+  var S = X.tbill = { on: false, k: 0, pick: {}, reach: 0, printer: false, thesis: false, typing: false, signing: false, asking: false, seq: [] };
+  var line = null, parts = {}, tick = null, typeT = 0, lastFocus = null, askFrom = null, barObs = null;
   var PH = function () { return window.innerWidth < 761; };
   var rm = function () { return !!X.reduce || root.classList.contains('rm') || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); };
   var off = function () { return U.stGet('isx-tips-sim') === 'off' || U.stGet('isx-enter') === 'off' || U.stGet('isx-intro') === 'off'; };
@@ -189,6 +191,7 @@
   /* ---------- a press on a box while he tells: he says what it is, and goes on where he was ---------- */
   S.react = function (n) {
     var L = D.node && D.node[n]; if (!S.on || tick || !L || !line) return false;
+    unask();
     var k = cueKeep || cur; uncue(true);                 /* a phrase's light is only borrowed: the beat's own picture is what he goes back to */
     S.aside = n; face(line, L[0]);
     type(S.fill(L[1]), { whole: true }); light({ e: k.all ? [] : k.e, n: (k.n || []).concat([n]), fl: k.fl }); cur = k;
@@ -207,7 +210,7 @@
     var pg = S.seq[k]; if (!pg) return end('done');
     if (X.simSel && $('dx')) $('dx').click();   /* a card opened from the ledger closes as he goes on */
     S.k = k; if (pg.c != null && pg.c > S.reach) S.reach = pg.c;
-    save(); mount();
+    save(); mount(); unask();
     var C = pg.c != null ? D.calls[pg.c] : null, p = pg.p, n;
     S.aside = null; line.classList.remove('is-aside'); parts.as.innerHTML = ''; parts.pick.innerHTML = ''; parts.note.hidden = true; parts.pr.hidden = true; parts.src.hidden = true; line.classList.remove('is-more');
     parts.mt.textContent = C ? 'Decision ' + (pg.c + 1) + ' of ' + D.calls.length + ' · ' + C.tab + ' · ' + C.when : D.meta;
@@ -219,7 +222,6 @@
       type(p.s, { whole: how === 'back', cue: p.cue });
       if (p.note) parts.mt.textContent = p.note;
       /* one way on, the bar's: no second “Brief me” or “Open the decision” beside his words */
-      if (p.aside) parts.as.innerHTML = '<button type="button" class="tb-aside" data-tb="loop">' + esc(p.aside) + '</button>';
       if (pg.part === 'printer') { S.printer = true; parts.pr.textContent = D.printer.k; parts.pr.hidden = false; parts.pick.innerHTML = '<button type="button" class="tb-b" data-mpo>' + esc(D.printer.go) + '</button>'; }
       else if (pg.end) { parts.pick.innerHTML = '<button type="button" class="tb-b tb-go" data-tb="thesis">Read the preliminary thesis</button>'; }
       if (p.thesis) { S.thesis = true; }
@@ -244,7 +246,7 @@
   }
   function nextK(k, d) { var q = S.seq; k += d; while (q[k] && !valid(q[k])) k += d; return k; }
   function go() {
-    if (!S.on || S.signing) return;
+    if (!S.on || S.signing || S.asking) return;         /* the question is answered on its own two buttons */
     var pg = S.seq[S.k];
     if (pg.t === 'ticket') return;                       /* a ticket moves on only by a signature */
     if (S.aside) { show(S.k, 'back'); return; }
@@ -253,7 +255,7 @@
     show(k, 'next');
   }
   function back() {
-    if (!S.on || S.signing) return;
+    if (!S.on || S.signing || S.asking) return;
     if (S.aside) { show(S.k, 'back'); return; }
     if (S.k <= 0) return;
     var k = nextK(S.k, -1); if (k < 0) return;
@@ -261,6 +263,27 @@
     show(k, 'back');
   }
   S.go = go; S.back = back;
+
+  /* ---------- before he goes: one question in his own panel, at the size his words had, so the map does not move ---------- */
+  S.ask = function () {
+    if (!S.on || S.signing || tick || !line || S.asking) return;
+    var h = line.querySelector('.tb-main').offsetHeight, L = D.leave;
+    if (S.typing) whole(); uncue();
+    askFrom = document.activeElement; S.asking = true; line.classList.add('is-ask');
+    var q = document.createElement('div'); q.className = 'tb-ask'; q.style.setProperty('--h', h + 'px');
+    q.setAttribute('role', 'alertdialog'); q.setAttribute('aria-labelledby', 'isx-tbq-h'); q.setAttribute('aria-describedby', 'isx-tbq-p');
+    q.innerHTML = '<div class="tb-q"><h3 id="isx-tbq-h">' + esc(L.q) + '</h3><p id="isx-tbq-p">' + esc(L.p) + '</p></div><div class="tb-qb"><button type="button" class="tb-b tb-go" data-tb="stay">' + esc(L.stay) + '</button><button type="button" class="tb-b" data-tb="leave">' + esc(L.go) + '</button></div>';
+    line.appendChild(q); bar(); q.querySelector('[data-tb="stay"]').focus({ preventScroll: true });
+    if (X.phCam) X.phCam();
+  };
+  function unask() {
+    if (!S.asking) return false; S.asking = false; var q = line && line.querySelector('.tb-ask'); if (q) q.remove(); if (line) line.classList.remove('is-ask'); return true;
+  }
+  /* he stays: the same beat, the same words, the same light, and the focus where it was */
+  S.stay = function () {
+    if (!unask()) return; bar(); if (X.phCam) X.phCam();
+    var f = askFrom; askFrom = null; if (!f || !f.isConnected || f === document.body || !f.getClientRects().length) f = line; if (f) f.focus({ preventScroll: true });
+  };
 
   /* ---------- the decision ticket ---------- */
   /* the toggle that lays an option open without signing: on a phone a pill with its impact; elsewhere a quiet link */
@@ -330,6 +353,7 @@
   /* ---------- the bar: the page's one bar, with this route's model ---------- */
   function nextLabel(pg) {
     var c = pg.c, n, q = S.seq[nextK(S.k, 1)] || {}, D1 = function (x) { return 'Decision ' + (x + 1); };
+    if (S.asking) return { kind: 'hold', kicker: 'Briefing', title: 'Stay or leave' };
     if (S.aside) return { kicker: 'Back to', title: 'The briefing' };
     if (pg.t === 'ticket') return { kind: 'hold', kicker: D1(c), title: 'Sign one' };
     if (pg.choose) return { kicker: 'T. Bill', title: 'Brief me' };
@@ -353,7 +377,7 @@
       return { kind: 'step', n: done ? 'Signed' : 'Decision ' + (i + 1), t: C.mk || C.tab, state: (here ? 'cur ' : '') + (done ? 'done' : ''), colour: '#ffd27a', title: 'Decision ' + (i + 1) + ' · ' + C.tab, sub: C.when + (S.pick[C.k] ? ' · signed: ' + C.ticket[S.pick[C.k]].t.toLowerCase() : ''), target: i <= S.reach && (S.reach || S.pick[C.k] || here) ? 'c' + i : null };
     });
     X.route.render(host, { id: 'tb', label: 'T. Bill’s briefing: four decisions', stage: $('cock') || undefined,
-      back: { enabled: S.k > 0, label: 'Back' }, next: nx,
+      back: { enabled: S.k > 0 && !S.asking, label: 'Back' }, next: nx,
       segs: [{ label: D.calls.length + ' decisions', colour: '#ffd27a', current: true, lab: true, cls: 'tb-dec', marks: marks, grow: 9 }],
       controls: (S.printer ? '<button type="button" class="tb-prn" data-mpo' + tip('Secret money printer', 'Why the four steps together print money, though no one calls it that.') + '>Printer</button>' : '')
         + '<button type="button" class="tb-alone" data-tb="alone">Look round alone</button>' });
@@ -371,20 +395,20 @@
     var at = load(); if (k == null) k = at; if (k === 0) { S.pick = {}; S.reach = 0; S.printer = false; S.thesis = false; }
     /* a place that is no longer valid (an answer without its signature) falls back to that decision's first page */
     if (!S.seq[k] || !valid(S.seq[k]) || S.seq[k].t === 'ans' || S.seq[k].t === 'rec') k = S.seq[k] && S.seq[k].c != null ? firstOf(S.seq[k].c) : 0;
-    U.stSet(KEY, '1'); S.on = true; root.classList.add('tb-on'); if (chipEl) chipEl.hidden = true;
+    U.stSet(KEY, '1'); S.on = true; root.classList.add('tb-on');
     mount(); show(k, 'start'); watchBar();
     if (line) line.focus({ preventScroll: true });
     emit('start', S.seq[k]); return true;
   };
   S.end = function (how) {
-    if (!S.on) return; S.on = false; S.signing = false; clearTimeout(typeT);
+    if (!S.on) return; unask(); S.on = false; S.signing = false; clearTimeout(typeT);
     if (how === 'done') { U.stSet(PKEY, null); } else save();
     uncue(true); S.aside = null; shut(true); unlight(); root.classList.remove('tb-on', 'tb-focus', 'tb-tk'); root.classList.toggle('tb-th', false);
     if (line) { line.remove(); line = null; parts = {}; }
     if (barObs) { barObs.disconnect(); barObs = null; }
     if (X.view === 'fin' && X.simFree && how !== 'away') X.simFree();   /* the page draws its own bar and trays again */
-    chip(); emit('end', { t: how });
-    if (how !== 'away' && chipEl && !chipEl.hidden) chipEl.focus({ preventScroll: true });
+    emit('end', { t: how });
+    var b = how !== 'away' && $('tb-chip'); if (b && b.getClientRects().length) b.focus({ preventScroll: true });   /* “T. Bill · Briefing”, in the bar the page has just drawn */
   };
   function end(how) { S.end(how); }
   /* the page may draw its bar again (a resize, a redraw): the route's model comes back */
@@ -395,28 +419,14 @@
     barObs.observe(host, { attributes: true, subtree: true, attributeFilter: ['data-id'] });
   }
 
-  /* the chip: T. Bill folded away, in the row of the tab's own chips */
-  function chip() {
-    if (X.view !== 'fin') { if (chipEl) chipEl.hidden = true; return; }
-    if (!chipEl || !chipEl.isConnected) {
-      var sib = $('tv-b0') || $('ways-b') || $('simtour-b'); if (!sib || !sib.parentNode) return;
-      chipEl = document.createElement('button'); chipEl.type = 'button'; chipEl.id = 'isx-tb-chip'; chipEl.className = (sib.className || '').replace(/\b(tv-b0|cb-waysb)\b/g, '').trim() + ' tb-chip';
-      chipEl.innerHTML = '<span aria-hidden="true" class="tb-ci"></span>T. Bill · the briefing';
-      chipEl.addEventListener('click', function () { S.start(null, true); });
-      sib.parentNode.insertBefore(chipEl, sib.parentNode.firstChild);
-    }
-    chipEl.hidden = S.on || off();
-    var at = 0; try { at = (JSON.parse(U.stGet(PKEY) || 'null') || {}).k | 0; } catch (e) { /* ignore */ }
-    chipEl.setAttribute('aria-label', at > 0 ? 'T. Bill · the briefing: back to where you left it' : 'T. Bill · the briefing: from the start');
-  }
-
   /* ---------- presses ---------- */
+  /* “T. Bill · Briefing” in the page's bar (simTabsHTML): back to the place they left, or from the start */
+  root.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-tbs]')) S.start(null, true); });
   root.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('[data-tb]'); if (!b || !S.on) return;
     var a = b.dataset.tb;
-    if (a === 'go') go(); else if (a === 'back') back(); else if (a === 'alone') end('skip');
+    if (a === 'go') go(); else if (a === 'back') back(); else if (a === 'alone') S.ask(); else if (a === 'stay') S.stay(); else if (a === 'leave') end('skip');
     else if (a === 'file') { var fn = S.aside; end('skip'); if (fn && X.simPick) X.simPick(fn); }
-    else if (a === 'loop') { end('skip'); if (X.simWay) X.simWay('guide'); }
     else if (a === 'thesis') { var d = $('dk-es'); end('done'); if (d) d.click(); }
   });
   if (X.route && X.route.on) X.route.on(function (ev) {
@@ -427,8 +437,8 @@
   document.addEventListener('keydown', function (e) {
     if (!S.on || tick || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
     var t = e.target;
-    if (e.key === 'Escape') { if (t && t.closest && t.closest('[role="dialog"], [role="menu"], .hlp')) return; e.preventDefault(); if (S.aside && !S.signing) { show(S.k, 'back'); return; }   /* the first Escape closes his remark on a box; the second leaves */
-      end('skip'); return; }
+    if (e.key === 'Escape') { if (t && t.closest && t.closest('[role="dialog"], [role="menu"], .hlp')) return; e.preventDefault(); if (S.aside && !S.signing) { show(S.k, 'back'); return; }   /* the first Escape closes his remark on a box; the next one asks */
+      if (S.asking) S.stay(); else S.ask(); return; }
     if (e.key !== ' ' && e.key !== 'Enter') return;
     if (t && t.closest && t.closest('button, a, input, textarea, select, dfn, .tb-cue, [role="dialog"], [role="menu"], [contenteditable="true"]')) return;
     e.preventDefault(); go();
@@ -449,8 +459,7 @@
   function consider() {
     clearTimeout(pend);
     pend = setTimeout(function () {
-      if (X.view !== 'fin') { if (S.on) end('away'); if (chipEl) chipEl.hidden = true; return; }
-      chip();
+      if (X.view !== 'fin') { if (S.on) end('away'); return; }
       if (S.on || off() || seen()) return;
       if (root.classList.contains('op-on') || X.intro) return;
       if (X.finMode !== 'plumb' || !X.simFresh || (X.chain && X.chain.on)) return;

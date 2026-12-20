@@ -85,12 +85,11 @@
 #isx-root .hn-on:not(svg *) { outline: 1px solid rgba(111, 224, 210, .85); outline-offset: 3px; animation: isx-hn 1.5s ease-in-out 3; }
 #isx-root dfn.df.hn-on { outline-offset: 2px; border-radius: 3px; }
 #isx-root #isx-rmap .fn.hn-on .fnr { stroke: #6fe0d2; stroke-width: 1.8; animation: isx-hn-s 1.5s ease-in-out 3; }
-#isx-root #isx-rmap .vdoor.hn-on rect { stroke: #6fe0d2; stroke-opacity: 1; stroke-width: 1.4; animation: isx-hn-s 1.5s ease-in-out 3; }
 @keyframes isx-hn { 0%, 100% { outline-color: rgba(111, 224, 210, .85); } 50% { outline-color: rgba(111, 224, 210, .25); } }
 @keyframes isx-hn-s { 0%, 100% { stroke-opacity: 1; } 50% { stroke-opacity: .35; } }
 #isx-root.rm .hn7 { transition: none; }
-#isx-root.rm .hn-on, #isx-root.rm #isx-rmap .fn.hn-on .fnr, #isx-root.rm #isx-rmap .vdoor.hn-on rect { animation: none; }
-@media (prefers-reduced-motion: reduce) { #isx-root .hn7 { transition: none; } #isx-root .hn-on, #isx-root #isx-rmap .fn.hn-on .fnr, #isx-root #isx-rmap .vdoor.hn-on rect { animation: none; } }
+#isx-root.rm .hn-on, #isx-root.rm #isx-rmap .fn.hn-on .fnr { animation: none; }
+@media (prefers-reduced-motion: reduce) { #isx-root .hn7 { transition: none; } #isx-root .hn-on, #isx-root #isx-rmap .fn.hn-on .fnr { animation: none; } }
 @media (max-width: 760px) {
   /* phones: a sheet at the top of the screen, clear of the card and the bar at its foot */
   #isx-root .hn7 { position: fixed; z-index: 61; left: 10px; right: 10px; top: calc(10px + env(safe-area-inset-top)); bottom: auto; width: auto; max-width: none; }

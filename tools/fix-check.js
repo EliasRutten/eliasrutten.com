@@ -50,14 +50,14 @@ const DOORS = { SAV: 'loop', Y10: 'bond', MOV: 'bond', BND: 'bond', TSY: 'desks'
   for (const n of Object.keys(DOORS)) {
     const d = await DOSS(p, n);
     ok(d.vals.every(([, v]) => /\d/.test(v || '')), n + ': its indicators show a figure on the map (full view)', d.vals);
-    ok(d.tab, n + ': the door tab “More inside” is on the element (full view)');
+    ok(!d.tab, n + ': no door tab on the element (20 Dec 2026); the dossier’s row is the way in (full view)');
     ok(d.open && d.door && d.after, n + ': the dossier opens with the door row under the figures', d);
     ok(d.tiles.length === d.ind && d.tiles.every(t => /\d|–/.test(t.v) && t.date && t.src), n + ': every indicator tile in the dossier has a figure, a date and a source', d.tiles);
   }
   /* the tab opens the view; the 10-year's dossier carries the slope */
-  ok(await p.evaluate(async () => { document.querySelector('#isx-rmap .vdoor[data-n="MOV"]').dispatchEvent(new MouseEvent('click', { bubbles: true })); await new Promise(r => setTimeout(r, 200)); const on = ISX.views.on; ISX.views.close(); return on === 'bond'; }), 'the door tab on MOVE opens the bond screen');
-  ok(await p.evaluate(async () => { const g = document.querySelector('#isx-rmap .fn[data-n="Y10"]'); g.dispatchEvent(new MouseEvent('click', { bubbles: true })); await new Promise(r => setTimeout(r, 120)); const t = document.querySelector('#isx-rside .dslope'); const r = !!t && /10-year minus 2-year/.test(t.textContent) && /\+0\.39 points/.test(t.textContent) && /Oct 2026/.test(t.textContent) && /T10Y2Y/.test(t.textContent); g.dispatchEvent(new MouseEvent('click', { bubbles: true })); return r; }), 'the 10-year dossier shows the slope (10-year minus 2-year) with its date and source');
-  ok(await p.evaluate(() => document.querySelector('#isx-rmap [data-gv="y10"]').textContent === '5.13%'), 'the 10-year gauge reads 5.13% (FRED, October 2026 average)');
+  ok(await p.evaluate(async () => { document.querySelector('#isx-rmap .fn[data-n="MOV"]').dispatchEvent(new MouseEvent('click', { bubbles: true })); await new Promise(r => setTimeout(r, 200)); document.querySelector('#isx-rside .cb-door.sm').click(); await new Promise(r => setTimeout(r, 200)); const on = ISX.views.on; ISX.views.close(); return on === 'bond'; }), 'the dossier door on MOVE opens the bond screen');
+  ok(await p.evaluate(async () => { const g = document.querySelector('#isx-rmap .fn[data-n="Y10"]'); g.dispatchEvent(new MouseEvent('click', { bubbles: true })); await new Promise(r => setTimeout(r, 120)); const t = document.querySelector('#isx-rside .dslope'); const r = !!t && /10-year minus 2-year/.test(t.textContent) && /\+0\.18 points/.test(t.textContent) && /17 Dec 2026/.test(t.textContent) && /T10Y2Y/.test(t.textContent); g.dispatchEvent(new MouseEvent('click', { bubbles: true })); return r; }), 'the 10-year dossier shows the slope (10-year minus 2-year) with its date and source');
+  ok(await p.evaluate(() => document.querySelector('#isx-rmap [data-gv="y10"]').textContent === '4.99%'), 'the 10-year gauge reads 4.99% (FRED, close of 17 December 2026)');
   ok(!p._errs.length, 'no page errors (full view)', p._errs.join(' | '));
   await p.context().close();
 
@@ -68,7 +68,7 @@ const DOORS = { SAV: 'loop', Y10: 'bond', MOV: 'bond', BND: 'bond', TSY: 'desks'
   for (const n of ['Y10', 'MOV', 'BND']) {
     const d = await DOSS(p, n);
     ok(d.vals.every(([, v]) => /\d/.test(v || '')), n + ': borrowed by the chain, its figure shows on the map', d.vals);
-    ok(d.tab, n + ': borrowed by the chain, its door tab shows');
+    ok(!d.tab, n + ': borrowed by the chain, no door tab on the element (20 Dec 2026)');
     ok(d.open && d.door && d.tiles.length === d.ind && d.tiles.every(t => /\d/.test(t.v) && t.date && t.src), n + ': borrowed by the chain, its dossier opens with figure, date, source and the door row', d);
   }
   const early = await p.evaluate(() => {
@@ -76,10 +76,9 @@ const DOORS = { SAV: 'loop', Y10: 'bond', MOV: 'bond', BND: 'bond', TSY: 'desks'
     const out = [];
     const nOf = {}; document.querySelectorAll('#isx-rmap .gn, #isx-rmap .gt').forEach(g => g.dataset.ind.split(' ').forEach(id => { nOf[id] = g.dataset.n; }));
     S.indicators.forEach(I => { if (I.rel.some(i => E.has(i)) || tmp.has(nOf[I.id])) return; const v = document.querySelector(`#isx-rmap [data-gv="${I.id}"]`); if (v && v.textContent.trim() && !document.querySelector(`#isx-rmap .flare [data-gv="${I.id}"], #isx-rmap .flare[data-ind="${I.id}"]`)) out.push(I.id + '=' + v.textContent); });
-    document.querySelectorAll('#isx-rmap .vdoor').forEach(t => { const n = t.dataset.n, g = document.querySelector(`#isx-rmap .fn[data-n="${n}"]`); if (g.classList.contains('s4dim') && !t.classList.contains('off')) out.push('tab ' + n); });
     return out;
   });
-  ok(!early.length, 'no early reveal: in the chain, indicators neither reached nor touched stay empty, and no door tab sits on a dimmed element', early);
+  ok(!early.length, 'no early reveal: in the chain, indicators neither reached nor touched stay empty', early);
   await p.context().close();
   p = await mk({}, { mode: 'guide', pos: JSON.stringify({ l: 0, b: -1 }) });
   /* machinery entry round (19 Nov 2026): no opening card; a place stored at step −1 opens on the guide's first step, which shows its
@@ -151,8 +150,8 @@ const DOORS = { SAV: 'loop', Y10: 'bond', MOV: 'bond', BND: 'bond', TSY: 'desks'
   for (const rm of ['no-preference', 'reduce']) {
     p = await mk({ reducedMotion: rm }, { mode: 'full' });
     const m = await p.evaluate(async () => {
-      const wait = ms => new Promise(r => setTimeout(r, ms)), t = document.querySelector('#isx-rmap .vdoor[data-n="Y10"]');
-      t.dispatchEvent(new MouseEvent('click', { bubbles: true })); await wait(20);
+      const wait = ms => new Promise(r => setTimeout(r, ms)), t = document.querySelector('#isx-rmap .fn[data-n="Y10"]');
+      t.dispatchEvent(new MouseEvent('click', { bubbles: true })); await wait(150); const door = document.querySelector('#isx-rside .cb-door.sm'); door.click(); await wait(20);
       const box = document.getElementById('isx-vw'), a = box.getAnimations()[0], kf = a ? a.effect.getKeyframes() : [], dur = a ? a.effect.getTiming().duration : 0;
       await wait(800);
       const zb = box.querySelector('.vw-zoom'); zb.click(); await wait(20);
@@ -160,7 +159,7 @@ const DOORS = { SAV: 'loop', Y10: 'bond', MOV: 'bond', BND: 'bond', TSY: 'desks'
       await wait(800); ISX.views.close(); await wait(20);
       const c = box.getAnimations()[0], dc = c ? c.effect.getTiming().duration : 0, ck = c ? c.effect.getKeyframes() : [];
       await wait(700);
-      return { dur, clip: !!(kf[0] && kf[0].clipPath && /inset/.test(kf[0].clipPath)), dz, zclip: !!(zk[0] && zk[0].clipPath), dc, cclip: !!(ck[1] && ck[1].clipPath), hidden: box.hidden, focus: document.activeElement === t };
+      return { dur, clip: !!(kf[0] && kf[0].clipPath && /inset/.test(kf[0].clipPath)), dz, zclip: !!(zk[0] && zk[0].clipPath), dc, cclip: !!(ck[1] && ck[1].clipPath), hidden: box.hidden, focus: document.activeElement === door, act: String(document.activeElement && document.activeElement.className) };
     });
     if (rm === 'reduce') ok(m.dur <= 150 && !m.clip && m.dz <= 150 && !m.zclip && m.dc <= 150 && !m.cclip && m.hidden && m.focus, 'reduced motion: a quick fade to open, zoom and close; focus returns to the tab', m);
     else ok(m.dur >= 500 && m.clip && m.dz >= 400 && m.zclip && m.dc >= 300 && m.cclip && m.hidden && m.focus, 'the view grows out of the gauge, level 2 grows out of the main figures, and it shrinks back on close; focus returns', m);

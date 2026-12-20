@@ -5,7 +5,7 @@
    3 the beats: the map dims, complexes light in order (cumulative), only the named lines are lit; the state beats light the six state actors; the end lights it all
    4 the copy: one sentence per complex, per link and per state intervention; SMAIN.thesis word for word at the end; no figures in the new sentences
    5 play: Back and Next (panel, bar, ← →), the marks, a complex alone (chip and actor), replay, Esc, “Back to the full map”, “Take T. Bill’s briefing”
-   6 it is not a lesson: no trays, no Indicators button, no “More inside” tabs, no dossier, no guide card while it is open; all back after it
+   6 it is not a lesson: no trays, no Indicators button, no dossier, no guide card while it is open; all back after it
    7 phone width, keyboard focus, the live region, reduced motion (same content) */
 const { chromium } = require('playwright');
 const base = process.argv.slice(2).find(a => /^https?:|^file:/.test(a)) || 'http://127.0.0.1:8731/imperial-stack/';
@@ -102,7 +102,7 @@ const ok = (c, t, x) => { if (c) pass++; else { fail++; console.log('FAIL  ' + t
     let s = await st(p); ok(s.thx && !s.on, 'before: Expert’s thesis panel on the full map');
     await p.focus('#isx-tv-b0'); await p.keyboard.press('Enter'); await p.waitForTimeout(600);
     s = await st(p);
-    ok(s.on && !s.thx && s.trays === 0 && !s.ind && s.doors === 0 && !s.dossier && !s.card, 'open: no trays, no Indicators button, no “More inside” tabs, no dossier, no guide card, Expert’s panel aside', s);
+    ok(s.on && !s.thx && s.trays === 0 && !s.ind && s.doors === 0 && !s.dossier && !s.card, 'open: no trays, no Indicators button, no door tabs (there are none now), no dossier, no guide card, Expert’s panel aside', s);
     ok(await p.evaluate(() => document.activeElement && document.activeElement.matches('#isx-tv [data-tvn="1"]')), 'opened by keyboard: focus is on Next');
     ok(s.live === 'polite', 'the beat’s text is a polite live region');
     await p.keyboard.press('Enter'); await p.waitForTimeout(300); await p.keyboard.press('Enter'); await p.waitForTimeout(300);
@@ -130,7 +130,7 @@ const ok = (c, t, x) => { if (c) pass++; else { fail++; console.log('FAIL  ' + t
     await p.evaluate(() => document.querySelector('#isx-s2bar [data-rt-t="tv:11"]').click()); await p.waitForTimeout(300); await p.evaluate(() => document.querySelector('#isx-s2bar .rt-nx').click()); await p.waitForTimeout(300); s = await st(p); ok(s.beat === 0, 'the bar’s “Play it again” does the same', s.beat);
     /* leaving */
     await p.focus('#isx-tv [data-tvn="1"]'); await p.keyboard.press('Escape'); await p.waitForTimeout(600); s = await st(p);
-    ok(!s.on && s.mode === 'full' && s.thx && s.ind && s.doors > 0 && s.trays >= 1, 'Esc leaves for the full map: Expert’s panel, the trays, the Indicators button and the “More inside” tabs are back', s);
+    ok(!s.on && s.mode === 'full' && s.thx && s.ind && s.doors === 0 && s.trays >= 1, 'Esc leaves for the full map: Expert’s panel, the trays and the Indicators button are back', s);
     ok(await p.evaluate(() => document.activeElement && document.activeElement.id === 'isx-tv-b0'), 'and focus returns to the header’s button');
     ok(await p.evaluate(() => document.querySelectorAll('#isx-rmap .fn.dim').length === 0), 'the full map is fully lit again');
     await p.evaluate(() => document.querySelector('#isx-tv-b0').click()); await p.waitForTimeout(400);

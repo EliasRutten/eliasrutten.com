@@ -146,7 +146,7 @@ const ok = (c, t, x) => { if (c) pass++; else { fail++; console.log('FAIL  ' + t
   {
     const p = await page('#simulator', { ls: { 'isx-enter': 'off' } });
     const t = await p.evaluate(() => document.documentElement.innerHTML);
-    ok(/bills 23\.0%/.test(t) && /30-yr 7\.11%/.test(t) && /\$580\.7bn/.test(t) && !/\$571bn/.test(t) && !/30-yr 7\.24%/.test(t) && /\$39\.3bn at par/.test(t), 'the data update: bills 23.0% (31 Oct), mortgage 7.11% (12 Nov), Fed bills $580.7bn (11 Nov), buyback results', null);
+    ok(/bills 23\.4%/.test(t) && /30-yr 7\.15%/.test(t) && /\$594\.7bn/.test(t) && !/\$571bn/.test(t) && !/30-yr 7\.24%/.test(t) && /\$39\.3bn at par/.test(t), 'the data update: bills 23.4% (30 Nov), mortgage 7.15% (17 Dec), Fed bills $594.7bn (9 Dec), buyback results', null);
     await done(p);
   }
   console.log(`entry-check: ${pass} passed, ${fail} failed`);

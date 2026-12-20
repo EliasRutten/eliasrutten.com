@@ -224,8 +224,9 @@ const QUIET = { 'isx-simtour': 'off', 'isx-insights': 'off', 'isx-tips-globe': '
       await p.evaluate(() => ISX.tbill.start(0, true)); await sleep(300); s = await st(p);
       if (s.typing) { await press(p); const a = await st(p); ok(tag + ' a press never skips: the first press makes the line whole', a.k === 0 && !a.typing, a); }
       await press(p); s = await st(p); ok(tag + ' the second press moves on', s.k === 1, s.k);
-      await p.keyboard.press('Escape'); await sleep(900); s = await st(p);
-      ok(tag + ' Escape hands the tab over: the working view, the page’s own bar, the chip', !s.on && s.top == null && s.chip && (ph || s.bar === 'sim'), s);
+      await p.keyboard.press('Escape'); await sleep(400); s = await st(p); ok(tag + ' Escape asks before he goes (20 Dec 2026)', s.on && s.k === 1 && await p.evaluate(() => !!document.querySelector('#isx-tbl .tb-ask')), s);
+      await p.evaluate(() => document.querySelector('[data-tb="leave"]').click()); await sleep(900); s = await st(p);
+      ok(tag + ' “Leave briefing” hands the tab over: the working view, the page’s own bar, “T. Bill · Briefing” in it', !s.on && s.top == null && s.chip && (ph || s.bar === 'sim'), s);
       await p.evaluate(() => document.querySelector('#isx-tb-chip').click()); await sleep(900); s = await st(p);
       ok(tag + ' the chip brings him back to the reader’s place', s.on && s.k === 1, s);
       await c.close(); }

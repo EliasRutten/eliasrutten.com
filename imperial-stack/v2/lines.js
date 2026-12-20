@@ -148,13 +148,15 @@
       { f: 0, rest: true, tag: 'n', cue: [['the AI build-out', [55, 58]]], s: 'You asked how the AI build-out is to be paid for. This is everybody who lends the money.' },
       { f: 3, rest: true, tag: 'n', s: 'I see to it that they keep lending. I run this machine, Mr President; allow me to show you how.', note: 'Four decisions want your signature.' }
     ],
-    /* the loop, in two lines; told step by step it is one press away: the page's own “Fluent” way in (first principles, then the guide's steps), untouched */
+    /* the loop, in two lines (20 Dec 2026: the door from here into the old guide, “The loop, step by step”, is gone) */
     loop: [
-      { f: 2, e: [35, 22, 36, 59, 60, 54, 58, 21], tag: 'n', cue: [['buy from the world', [35]], ['the world’s savings', [36, 22]], ['your shares', [59]], ['your bonds', [60]], ['pays for the build-out', [54, 58]], ['orders go abroad', [21]]], s: 'Americans buy from the world, and the world’s savings come back into your shares and your bonds. That pays for the build-out, whose orders go abroad again.', aside: 'The loop, step by step' },
+      { f: 2, e: [35, 22, 36, 59, 60, 54, 58, 21], tag: 'n', cue: [['buy from the world', [35]], ['the world’s savings', [36, 22]], ['your shares', [59]], ['your bonds', [60]], ['pays for the build-out', [54, 58]], ['orders go abroad', [21]]], s: 'Americans buy from the world, and the world’s savings come back into your shares and your bonds. That pays for the build-out, whose orders go abroad again.' },
       { f: 1, e: [0, 1, 2], tag: 'n', cue: [['somebody buys your debt', [1, 2, 60]]], s: 'It turns only for as long as somebody buys your debt. That is my department.' }
     ],
     how: 'Your move: pick one and sign it. It happens the moment you do.',
     foot: 'No right answer, no score. What Washington did opens after you sign.',
+    /* asked before he is dismissed (20 Dec 2026; Elias’s own words) */
+    leave: { q: 'Leave T. Bill’s briefing?', p: 'You’ll go to Dispatches and Levers, and you can reopen the briefing anytime.', stay: 'Stay in briefing', go: 'Leave briefing' },
     calls: [
       { k: '0-1', tab: 'Funding the deficit', mk: 'Deficit', when: 'January 2025', desk: 'The Treasury',
         brief: [
@@ -187,7 +189,7 @@
             { e: [53], s: 'More near-money, easier credit, firmer markets. Nobody complains.' },
             { n: ['FED', 'TSY'], f: 2, s: 'The price: you sell them again every few months, at whatever the Fed’s rate is then.' }
           ] },
-        rec: 'The Treasury sold more bills: 23.0% of its debt outstanding in the market by October 2026. Scott Bessent had called that stimulus in June 2024, before the job was his.',
+        rec: 'The Treasury sold more bills: 23.4% of its debt outstanding in the market by November 2026. Scott Bessent had called that stimulus in June 2024, before the job was his.',
         src: 'Bills as a share of marketable debt outstanding, October 2026: as stored at the guide’s step 11 (there worded as “of the debt it sells”; it is a share of the debt outstanding). Scott Bessent, remarks at the Manhattan Institute (6 Jun 2024).' },
       { k: '0-7', tab: 'The repo backstop', mk: 'Repo', when: 'December 2025', desk: 'The Federal Reserve',
         brief: [
@@ -323,7 +325,7 @@
     node: {
       CHP: [2, 'They fill the orders, Mr President: computers and parts at $601bn a year, and the dollars come home as savings.'],
       EXP: [0, 'They make what your shoppers buy, and they are paid in dollars, which is rather the point.'],
-      OFF: [4, 'They hold {off}, Mr President, $164bn less than a year before. I have stopped expecting flowers.'],
+      OFF: [4, 'They hold {off}, Mr President, $166bn less than a year before. I have stopped expecting flowers.'],
       GOV: [3, 'Friends with something to lose: $550bn pledged from Tokyo, $350bn from Seoul. We call it partnership.'],
       SAV: [2, 'Other people’s pensions, Mr President. They buy your shares and your bonds, and they ask for very little.'],
       YEN: [1, 'The yen stands at {yen}. If it falls too far Tokyo sells Treasuries to save it, so on 31 July we bought yen together.'],
@@ -340,7 +342,7 @@
       HFD: [4, '{basis} of your bonds in the basis trade, carried on overnight money. Splendid buyers, until the night it is not renewed.'],
       INS: [0, 'Long money in search of yield. US life insurers held $85.2bn of AI-linked investments at the end of June 2026.'],
       PCR: [3, 'They pay for data centres off the platforms’ balance sheets. Out of sight is a financing technique, Mr President.'],
-      Y10: [4, '{y10}, the October average. Every bond and loan behind the build-out is priced off it, and the mortgages besides.'],
+      Y10: [4, '{y10}, the close of 17 December. Every bond and loan behind the build-out is priced off it, and the mortgages besides.'],
       MOV: [1, 'The MOVE stands at {move}. When this needle jumps, the funds on borrowed money must sell, and what they sell is your bonds.'],
       MKM: [3, 'They trade your statements in milliseconds, Mr President, which is faster than anyone here can check them.'],
       HYP: [2, '{capex} of spending planned for 2026. Their own cash no longer covers it, which is where my department comes in.'],

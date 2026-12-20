@@ -194,8 +194,8 @@
 
 /* ---------- thesis view (23 Nov 2026): “Just the thesis”, the chain on the map ----------
    The panel is Expert's thesis panel (.thx) with its own body; on phones it sits under the map, like the guide's card.
-   While it is open the full map's own tools step aside (nothing is removed): the trays, the Indicators button, the “More inside” tabs. */
-#isx-root .s2.tv-on .s2tray, #isx-root .s2.tv-on .b1ind, #isx-root .s2.tv-on .b1play, #isx-root .s2.tv-on .scount, #isx-root .s2.tv-on .s2key, #isx-root .s2.tv-on #isx-vdoors, #isx-root .s2.tv-on .pcnt { display: none !important; }
+   While it is open the full map's own tools step aside (nothing is removed): the trays, the Indicators button. */
+#isx-root .s2.tv-on .s2tray, #isx-root .s2.tv-on .b1ind, #isx-root .s2.tv-on .b1play, #isx-root .s2.tv-on .scount, #isx-root .s2.tv-on .s2key, #isx-root .s2.tv-on .pcnt { display: none !important; }
 #isx-root .s2 .tv-b0[aria-pressed="true"] { border-color: #ffb547; color: #ffd27a; }
 #isx-root .s2 .tvx { width: 348px; }
 #isx-root .s2 .tvx .thx-f { letter-spacing: .08em; }

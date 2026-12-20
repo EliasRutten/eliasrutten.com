@@ -141,7 +141,7 @@ const NEWTIPS = ['deficit', 'debt', 'rate', 'surplus', 'treasuries', 'bond', 'yi
   /* ---------- 4. expert mode ---------- */
   p = await mk({}, { mode: 'full' });
   let ex = await js(p, () => { const v = e => !!e && e.getClientRects().length > 0, k = document.querySelector('#isx-cl-key .cl-kp'), kb = document.querySelector('[data-cl-key]'); return { key: v(kb) && document.getElementById('isx-cl-key').hidden && k.textContent, gsb: v(document.getElementById('isx-gsb')) && document.getElementById('isx-gsb').getAttribute('aria-controls') === 'isx-gsteps' }; });
-  ok(/^Boxes are actors, lines are the relations between them, and the gauges on the wires carry the prices\./.test(ex.key) && /a gold tab means more inside\./.test(ex.key) && /The layout is part of the thesis/.test(ex.key), 'full view: the key waits behind “Key” (clarity build), with the layout as part of the thesis', ex);
+  ok(/^Boxes are actors, lines are the relations between them, and the gauges on the wires carry the prices\./.test(ex.key) && !/more inside/.test(ex.key) && /The layout is part of the thesis/.test(ex.key), 'full view: the key waits behind “Key” (clarity build), with the layout as part of the thesis', ex);
   ok(ex.gsb, 'full view: “Guide steps” in the bar, a disclosure button for the index');
   await p.focus('#isx-gsb'); await p.keyboard.press('Enter'); await p.waitForTimeout(300);
   ex = await js(p, () => { const g = document.getElementById('isx-gsteps'), sec = [...g.querySelectorAll(':scope > .tw-gsg > section')], pre = g.querySelector('.tw-gspre');
@@ -261,7 +261,7 @@ const NEWTIPS = ['deficit', 'debt', 'rate', 'surplus', 'treasuries', 'bond', 'yi
   ok(G.s.every((x, i) => x.k === `The basics${i + 1} of 12`), 'each screen’s kicker: “The basics · k of 12”', G.s.map(x => x.k));
   ok(G.s.every(x => x.x.split(/(?<=[.!?])\s+(?=[A-Z“$])/).length <= 2), 'each screen shows at most two sentences; the rest is behind “Say more”', G.s.filter(x => x.x.split(/(?<=[.!?])\s+(?=[A-Z“$])/).length > 2).map(x => x.h3));
   ok(G.s.every(x => /(^On the map: |[.:] On the map[ ,:])/.test(x.vh) && x.vh.length > 30) && /^A pyramid of eight tiers/.test(gs(2).vh) && /^A timeline in five bands, each ending in a crisis/.test(gs(3).vh) && /^The timeline’s fifth band is lit/.test(gs(10).vh), 'each screen has its hidden text alternative; the three with a diagram describe the diagram first', G.s.map(x => x.vh));
-  ok(/5\.13%/.test(gs(5).vh) && /7\.11%/.test(gs(6).vh), 'the figures in the text alternatives come from the indicators (5.13%, 7.11%)', [gs(5).vh, gs(6).vh]);
+  ok(/4\.99%/.test(gs(5).vh) && /7\.15%/.test(gs(6).vh), 'the figures in the text alternatives come from the indicators (4.99%, 7.15%)', [gs(5).vh, gs(6).vh]);
   ok(G.s.every(x => /^On the map/.test(x.map) && x.know && x.fold === 'Say more'), 'each screen: what is lit, the quiet “I know this: go to the guide”, and “Say more”', G.s.map(x => [x.map.slice(0, 30), x.know, x.fold]));
   ok(G.s.every(x => /^Source: /.test(x.src)) && G.s.every((x, i) => ['P2', 'P8'].includes(G.ids[i]) || /\d{4}/.test(x.src)), 'every screen with a figure names its source and date', G.s.map(x => x.src));
   ok(G.s.slice(0, 11).every(x => x.lit > 0), 'screens 1 to 11 light real parts of the map', G.s.map(x => x.lit));

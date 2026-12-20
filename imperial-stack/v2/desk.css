@@ -35,7 +35,7 @@
 #isx-root.tb-on.tb-focus #isx-cock.s2 .fn:not(.tb-n), #isx-root.ep-on #isx-cock.s2.full .fn.dim, #isx-root.ep-on #isx-cock.s2.full .fn.gn.dim { opacity: var(--td-back); }
 #isx-root.tb-on.tb-focus #isx-cock.s2 .fn:not(.tb-n):is(:hover, :focus-visible), #isx-root.ep-on #isx-cock.s2.full .fn.dim:is(:hover, :focus-visible) { opacity: .85; }
 #isx-root.tb-on.tb-focus #isx-cock.s2 .fe:not([data-tb]), #isx-root.ep-on #isx-cock.s2.full .fe.dim:not(.on) { opacity: .12 !important; }
-#isx-root.tb-on.tb-focus #isx-cock.s2 :is(#isx-gtags, #isx-vdoors), #isx-root.ep-on #isx-cock.s2.full :is(#isx-gtags, #isx-vdoors) { opacity: var(--td-back); transition: opacity .45s ease; }
+#isx-root.tb-on.tb-focus #isx-cock.s2 #isx-gtags, #isx-root.ep-on #isx-cock.s2.full #isx-gtags { opacity: var(--td-back); transition: opacity .45s ease; }
 #isx-root.tb-on.tb-focus #isx-cock.s2 .fzg, #isx-root.ep-on #isx-cock.s2.full .fzg { opacity: .5; }
 #isx-root.tb-on.tb-focus #isx-cock.s2 #isx-fpart, #isx-root.tb-on #isx-cock.s2 #isx-fpart { opacity: 0; }   /* loose particles belong to the resting board, not to a sentence */
 #isx-root.v-fin #isx-cock.s2 .fe { stroke-linejoin: round; transition: opacity .45s ease; }
@@ -57,6 +57,15 @@
 #isx-root.v-fin #isx-cock.s2 .b1ind .tk-l { align-self: stretch; display: inline-flex; align-items: center; padding: 0 12px; border-left: 1px solid var(--td-line); font: 500 10.5px/1 var(--td-lab); letter-spacing: .12em; text-transform: uppercase; color: var(--td-ink2); }
 #isx-root.v-fin #isx-cock.s2 .b1ind.bare .tk-l { border-left: 0; }
 #isx-root.v-fin #isx-cock.s2 .b1ind:is(:hover, [aria-expanded="true"]) .tk-l { color: var(--td-gold); background: rgba(255, 210, 122, .06); }
+
+/* the page's small tools beside the title (home, work in progress, help, story, look, mistake) stand behind the tabs: no fill, a faint edge, grey marks; each comes forward when pointed at */
+@media (min-width: 761px) {
+  #isx-root.v-fin :is(.kicker a.er-home, .wipk, .kicker .wl-tb, .kicker .b4mis, .hlpb, .rd3-lkb) { border-color: rgba(228, 235, 241, .09) !important; background: none !important; color: var(--td-ink3) !important; transition: color .2s ease, border-color .2s ease; }
+  #isx-root.v-fin :is(.kicker .wl-tb, .kicker .b4mis, .hlpb, .rd3-lkb) svg { color: var(--td-ink3) !important; }
+  #isx-root.v-fin .wipk i { opacity: .7; box-shadow: none !important; }
+  #isx-root.v-fin :is(.kicker a.er-home, .wipk, .kicker .wl-tb, .kicker .b4mis, .hlpb, .rd3-lkb):is(:hover, :focus-visible, [aria-expanded="true"]) { border-color: rgba(228, 235, 241, .38) !important; color: var(--td-ink) !important; }
+  #isx-root.v-fin :is(.kicker .wl-tb, .kicker .b4mis, .hlpb, .rd3-lkb):is(:hover, :focus-visible, [aria-expanded="true"]) svg { color: var(--td-gold) !important; }
+}
 
 /* ---------- 3 · the console: his voice, the tabs and the bar in one panel ---------- */
 /* the essay's button lives in “Just the thesis” and on his last line; it does not stand beside the way on (its list still opens from the dock) */
@@ -100,7 +109,10 @@
   #isx-root.v-fin #isx-cock.s2 #isx-s2bar .rt .rt-s.tb-dec .rt-st.d::before { background: var(--td-gold); border-color: var(--td-gold); } #isx-root.v-fin #isx-cock.s2 #isx-s2bar .rt .rt-s.tb-dec .rt-st.c::before { border-color: var(--td-gold); }
   #isx-root.v-fin #isx-cock.s2 #isx-s2bar .rt .rt-s.tb-dec .rt-st small { font: 500 10px/1 var(--td-lab) !important; letter-spacing: .08em !important; color: var(--td-ink3) !important; }
   #isx-root.v-fin #isx-cock.s2 #isx-s2bar .rt .rt-s.tb-dec .rt-st b { font: 500 11.5px/1.05 var(--td-lab) !important; letter-spacing: .05em !important; color: #93a4b1 !important; }
-  #isx-root.v-fin #isx-cock.s2 #isx-s2bar .rt .rt-s.tb-dec .rt-st.d b { color: var(--td-ink2) !important; } #isx-root.v-fin #isx-cock.s2 #isx-s2bar .rt .rt-s.tb-dec .rt-st.c b { color: #fff !important; }
+  /* a decision he has not reached is a name on the road, not a button; one he has reached is a button and looks it */
+  #isx-root.v-fin #isx-cock.s2 #isx-s2bar .rt .rt-s.tb-dec span.rt-st { opacity: .5; cursor: default; } #isx-root.v-fin #isx-cock.s2 #isx-s2bar .rt .rt-s.tb-dec span.rt-st:hover b { color: #93a4b1 !important; }
+  #isx-root.v-fin #isx-cock.s2 #isx-s2bar .rt .rt-s.tb-dec button.rt-st { cursor: pointer; } #isx-root.v-fin #isx-cock.s2 #isx-s2bar .rt .rt-s.tb-dec button.rt-st b { color: var(--td-ink) !important; } #isx-root.v-fin #isx-cock.s2 #isx-s2bar .rt .rt-s.tb-dec button.rt-st:hover { background: rgba(255, 210, 122, .09); }
+  #isx-root.v-fin #isx-cock.s2 #isx-s2bar .rt .rt-s.tb-dec .rt-st.d b { color: var(--td-ink) !important; } #isx-root.v-fin #isx-cock.s2 #isx-s2bar .rt .rt-s.tb-dec .rt-st.c b { color: #fff !important; }
   #isx-root.v-fin #isx-cock.s2 #isx-s2bar .rt[data-id="tb"] .rt-here { display: none; }
   #isx-root.tb-on .rt[data-id="tb"] .tb-alone { border-color: transparent; padding: 10px 12px; margin: 0; color: var(--td-ink3); } #isx-root.tb-on .rt[data-id="tb"] .tb-prn { padding: 9px 13px; }
   #isx-root.tb-on .s2low > .tdv, #isx-root.tb-on .s2low > .s2tray { display: none !important; }
@@ -250,7 +262,6 @@
 @media (min-width: 761px) and (max-width: 940px) { #isx-root.v-fin #isx-cock.s2 .b1ind .tk { display: none; } #isx-root.v-fin #isx-cock.s2 .s2top .s2sw { margin-right: 124px; } }
 @media (min-width: 761px) and (max-width: 1120px) {
   #isx-root.v-fin #isx-cock.s2 .tr-play .pchip svg { display: none; } #isx-root.v-fin #isx-cock.s2 .tr-play .pchip { padding: 0 6px; } #isx-root .tdv .tdv-k { display: none; }
-  #isx-root.v-fin #isx-cock.s2.full:not(.tv-on) #isx-s2bar .rt .tw-gsb { display: none; }
 }
 
 /* ---------- 9 · phones: one sheet, the same parts in the same order ---------- */
@@ -343,8 +354,7 @@
   /* the chain's spoken words (“to”) are for screen readers only */
   #isx-root .ph-chain .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   #isx-root.v-fin .tbk .tb-fig b { white-space: normal; }
-  /* a dispatch: three chips in the head (the briefing's own chip comes back when the dispatch closes) */
-  #isx-root.v-fin.ph-split.ep-on #isx-cock.s2 .s2tr .tb-chip { display: none; }
+  /* a dispatch: three chips in the head (the way back to the briefing stands in the bar's row, which comes back when the dispatch closes) */
 }
 
 /* ---------- 10 · reduced motion ---------- */

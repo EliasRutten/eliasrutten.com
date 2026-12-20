@@ -108,7 +108,8 @@
     var bk = M.back || {}, bOn = bk.enabled !== false;
     R.bk.setAttribute('aria-label', bk.label || 'Back'); R.bk.setAttribute('aria-disabled', String(!bOn)); R.bk.classList.toggle('off', !bOn);
     /* Next */
-    var nx = M.next || {}, kind = nx.kind || 'go', nOn = nx.enabled !== false && kind !== 'hold';
+    var nx = M.next || {}; R.nx.style.setProperty('display', nx.hidden ? 'none' : '', nx.hidden ? 'important' : ''); bar.classList.toggle('solo', !!nx.hidden);   /* next: { hidden: true }: nothing to go on to (the machinery's full map, 20 Dec 2026) */
+    var kind = nx.kind || 'go', nOn = nx.enabled !== false && kind !== 'hold';
     R.nx.className = 'rt-nx' + (kind === 'hold' ? ' hold' : kind === 'branch' ? ' br' : kind === 'return' ? ' ret' : '') + (nx.enabled === false ? ' off' : '');
     R.nx.querySelector('small').textContent = ph && nx.pkicker != null ? nx.pkicker : nx.kicker || 'Next';
     R.nx.querySelector('b').textContent = ph && nx.ptitle != null ? nx.ptitle : nx.title || '';
@@ -235,7 +236,7 @@
   window.ISXR = {
     render: render, place: function (cut) { place(null, cut === true); }, on: function (fn) { subs.push(fn); },
     drop: drop, release: release, swipe: swipe, phone: phone,
-    next: function (id) { var R = current(); return R && (!id || R.model.id === id) ? R.nx : null; },
+    next: function (id) { var R = current(); return R && (!id || R.model.id === id) && !(R.model.next && R.model.next.hidden) ? R.nx : null; },
     get current() { var R = current(); return R ? R.model.id : null; }
   };
 })();
