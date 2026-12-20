@@ -292,7 +292,7 @@
         hl = Math.max(160, Math.round(2 * (cy - oy)));
       }
       /* EN-6 (19 Dec 2026): while the order is told (or compared) the box of words and its bar stand under the picture; the picture ends above them (the foot of Britain's ring, its names and 2025's rim lay behind the box) */
-      if (!compact && !full && X.orrTell && X.orrTell()) hl = Math.max(200, Math.min(hl, H - (innerHeight >= 740 ? 256 : 232) - oy));
+      if (!compact && !full && X.orrTell && X.orrTell()) hl = Math.max(200, Math.min(hl, H - (innerHeight >= 740 ? 260 : 236) - oy));
       stage.style.setProperty('--boxw', wp + 'px'); stage.style.setProperty('--boxc', (ox + wp / 2) + 'px');
       const m = 'linear-gradient(to right, transparent ' + Math.max(0, ox - 26) + 'px, #000 ' + (ox + 6) + 'px, #000 ' + (W - oxr - 6) + 'px, transparent ' + Math.min(W, W - oxr + 26) + 'px), linear-gradient(to bottom, transparent ' + Math.max(0, oy - 12) + 'px, #000 ' + (oy + 4) + 'px, #000 ' + (oy + hl) + 'px, transparent ' + (oy + hl + 22) + 'px)';
       boxMask = m; maskOn = null; maskSync();

@@ -121,9 +121,9 @@
      it (an artifact's panel may not), the button says so and how to open the page on its own, where the browser's full screen works. */
   var fsEl = function () { return document.fullscreenElement || document.webkitFullscreenElement || null; };
   /* ---------- EN-6 (19 Dec 2026) · the bar at the top. The telling covered the site's own header, so on a laptop nothing led back to the rest of the Imperial Stack.
-     One dark bar, the same in every era: the way back, the site's tabs (their own buttons, pressed for the reader), Explore freely while the order is told,
+     One bar of glass in the look of the era that is told (FB-1, 20 Dec 2026; the tabs in the site's own order): the way back, the site's tabs (their own buttons, pressed for the reader), Explore freely while the order is told,
      Compare the orders once it is the reader's, and Full screen. It stands over the entry screen and the end card too. A phone keeps the site's own header. ---------- */
-  var TOP = null, TABS = [['isx-v-map', 'Circuit'], ['isx-v-profit', 'The order'], ['isx-v-fin', 'Machinery'], ['isx-v-story', 'Arm'], ['isx-v-arm', 'Network']];
+  var TOP = null, TABS = [['isx-v-map', 'Circuit'], ['isx-v-fin', 'Machinery'], ['isx-v-profit', 'The order'], ['isx-v-story', 'Arm'], ['isx-v-arm', 'Network']];
   var press = function (id) { var t = document.getElementById(id); if (!t) return; if (fsEl() && id !== 'isx-v-profit') { /* full screen stays: it is the page's */ } t.click(); };
   function topBar() {
     if (!TOP) {
@@ -133,7 +133,7 @@
         + '<span class="sp"></span><button type="button" class="fr">Explore freely <span aria-hidden="true">›</span></button><span class="r"></span>';
       TOP.addEventListener('click', function (e) { var b = e.target.closest('button[data-v]'); if (b && b.dataset.v !== 'isx-v-profit') { if (X.cmp) X.cmp.close(true); press(b.dataset.v); } });
       TOP.querySelector('.fr').addEventListener('click', function () { if (land && !land.hidden) landOff(); if (X.orrEnLive && X.orrEnLive.today) X.orrEnLive.today(); });
-      X.root.appendChild(TOP); var dk = document.createElement('div'); dk.id = 'en6-dock'; dk.setAttribute('aria-hidden', 'true'); X.root.appendChild(dk);   /* the ground under the controls, the same in every era */
+      X.root.appendChild(TOP); var dk = document.createElement('div'); dk.id = 'en6-dock'; dk.setAttribute('aria-hidden', 'true'); X.root.appendChild(dk);   /* the glass under the controls, in the era's own paper or night (en4.css --g6-*) */
     }
     if (L && !PH()) { var r = TOP.querySelector('.r'); r.textContent = ''; L.querySelectorAll('.en5-cb, .en5-fs:not(.en5-cb)').forEach(function (b) { r.appendChild(b); }); var cb = r.querySelector('.en5-cb'); if (cb) { r.insertBefore(cb, r.firstChild); } }
   }
@@ -159,7 +159,7 @@
     var t = q('.en4-tri'); if (!t) return; var sr = ctx.stage.getBoundingClientRect();
     if (PH()) { t.style.left = t.style.top = ''; return; }
     var host = ctx.wrap || ctx.stage, yr = host.querySelector('.orr-yr'), fn = host.querySelector('.orr-fn'), yb = yr && yr.getClientRects().length ? yr.getBoundingClientRect() : null, fb = fn && fn.getClientRects().length && fn.offsetHeight ? fn.getBoundingClientRect() : null;
-    var x = yb ? yb.left - sr.left : (ctx.hp ? ctx.hp[0] : 24), y = fb ? fb.bottom - sr.top + 16 : yb ? yb.bottom - sr.top + 26 : 140;
+    var x = yb ? yb.left - sr.left : (ctx.hp ? ctx.hp[0] : 24), lo = window.innerHeight <= 780, y = fb ? fb.bottom - sr.top + (lo ? 8 : 16) : yb ? yb.bottom - sr.top + (lo ? 8 : 26) : 140;   /* FB-1: on a low window closer to the clock, so it ends above the portrait */
     t.style.left = Math.max(28, Math.round(x)) + 'px'; t.style.top = Math.round(y) + 'px';
   }
   var plateAt = 0, ldT = 0;
@@ -553,7 +553,7 @@
     /* the site's header stays in view: the card starts under the widest short bar at the window's top */
     var e = document.elementFromPoint(window.innerWidth / 2, 8), hb = 0; while (e && e !== document.body && e !== land) { var b = e.getBoundingClientRect(); if (b.width >= window.innerWidth * .9 && b.height < 120 && b.top <= 8) hb = Math.max(hb, b.bottom); e = e.parentElement; }
     var sc = document.getElementById('isx-scene-profit'), st = sc ? Math.max(0, Math.round(sc.getBoundingClientRect().top)) : 0;
-    land.style.top = Math.max(PH() ? 0 : 44, st || Math.max(top, Math.round(hb))) + 'px'; }   /* EN-6: under the bar at the top, which keeps its way back */
+    var y0 = Math.max(PH() ? 0 : 44, st || Math.max(top, Math.round(hb))), gl = !PH() && y0 === 44; land.style.top = (gl ? 0 : y0) + 'px'; land.style.paddingTop = gl ? y0 + 'px' : ''; }   /* EN-6: under the bar at the top, which keeps its way back. FB-1: the ground and the map run up under the glass, the words start below it */
   window.addEventListener('resize', function () { if (land && !land.hidden && landO) fitLand(landO.stage && landO.stage.isConnected ? landO.stage : document.querySelector('.orr-stage')); });
   function landOff(quiet) { if (!land || !land.parentNode) return; land.classList.remove('in', 'intro'); land.hidden = true; X.root.classList.remove('en4-landing'); land.parentNode.removeChild(land); if (window.ISXP && ISXP.sync) ISXP.sync(); if (!quiet) landO = null; }
   /* the choice: two buttons on the stage, nothing else */

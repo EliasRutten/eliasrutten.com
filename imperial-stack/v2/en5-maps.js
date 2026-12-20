@@ -416,7 +416,7 @@
     INTRO = X.mapkit.make(host, { cls: 'intro', id: 'mki', safe: function (R) { var hr = hero && hero.getBoundingClientRect(), lr = host.getBoundingClientRect(), tx = hero && hero.querySelector('.tx'), tr = tx ? tx.getBoundingClientRect() : null;
       if (PH()) { var vh = window.innerHeight; return { l: 14, t: 14, r: R.w - 14, b: Math.round(vh * .27) }; }
       var c3 = land.querySelector('.three'), cr = c3 ? c3.getBoundingClientRect() : null, bot = cr ? cr.top - lr.top - 14 : (hr ? hr.bottom - lr.top : R.h * .45), l = tr ? tr.right - lr.left + 34 : R.w * .48;
-      return { l: Math.round(l), t: 52, r: R.w - 30, b: Math.round(Math.max(200, bot)) }; } });
+      return { l: Math.round(l), t: PH() ? 52 : 96, r: R.w - 30, b: Math.round(Math.max(200, bot)) }; } });
     INTRO.el.dataset.era = 'now'; INTRO.el.classList.add('on');
     var inst = !!(INTRO && (X.reduce === true || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)));
     INTRO.view(inst ? (PH() ? IVp : IV[2]) : IV[0], 0); INTRO.set(introItems(), { instant: inst });

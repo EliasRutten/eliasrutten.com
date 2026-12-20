@@ -143,7 +143,7 @@
 
 /* EN-1, 13 Dec (Elias, on his phone: “the old text is still there”; “my old order build and the new in one thing”): while the introduction tells, the
    tab's working parts and the page under the board step aside, and the page does not scroll. All of it comes back, unchanged, at the hand-over. */
-html:has(#isx-root.orr-en-on.v-profit) { overflow: hidden !important; overscroll-behavior: none; scrollbar-gutter: stable; }   /* stable: where the scrollbar takes room, locking must not change the page's width (a resize redraws the stage) */
+html:has(#isx-root.orr-en-on.v-profit) { overflow: hidden !important; overscroll-behavior: none; }   /* FB-1: no gutter kept for a scrollbar that is not there: it stood as a black strip beside the picture. The entry screen already has the whole width, so the telling starts without a redraw */
 body:has(#isx-root.orr-en-on.v-profit) { overflow: hidden !important; overscroll-behavior: none; }
 #isx-root.orr-en-on.v-profit :is(.pf-top, #isx-wlban, #isx-tabs) { visibility: hidden !important; }
 #isx-root.orr-en-on.v-profit :is(#isx-b4row, #isx-dock, #isx-pf-text, .wrap > .sep, .ctarow6, #isx-method, #isx-support, .wrap > footer) { display: none !important; }

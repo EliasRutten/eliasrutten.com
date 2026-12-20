@@ -16,10 +16,10 @@
 #isx-root[data-era="type"] { background: #070707; --e5-ink: #191612; --e5-ink2: #3d372f; --e5-ink3: #685f53; --e5-red: #8f2617; --e5-paper: #e4dfd3;
   --e5-fell: "E5 Figures", "IM Fell English", "Old Standard TT", Georgia, serif; --e5-sc: "E5 Figures", "IM Fell English SC", "IM Fell English", "Old Standard TT", Georgia, serif;
   --e5-pp: url("look/en5-paper.webp") 0 0 / 768px 768px; --flp-a: #ebe6da; --flp-b: #d9d2c2; --flp-ink: #191612; --flp-edge: rgba(25, 22, 18, .62); --flp-hinge: rgba(25, 22, 18, .42); --flp-glow: transparent; }
-/* the plate: the paper, the film's vignette over it, and a plate mark pressed into it */
-#isx-root[data-era="type"] .orr.en .orr-stage { background: radial-gradient(120% 105% at 50% 46%, transparent 52%, rgba(22, 18, 14, .2) 80%, rgba(0, 0, 0, .74) 100%), var(--e5-pp), var(--e5-paper);
-  border-color: #000; border-radius: 18px / 22px; box-shadow: 0 0 0 6px #070707, 0 0 36px 8px rgba(0, 0, 0, .8) inset; }
-#isx-root[data-era="type"] .orr.en .orr-stage::before { inset: 15px; border: 0; border-radius: 5px; box-shadow: inset 1px 1px 0 rgba(48, 36, 24, .34), inset -1px -1px 0 rgba(255, 255, 255, .42), -1px -1px 0 rgba(48, 36, 24, .18), 1px 1px 0 rgba(255, 255, 255, .3); }
+/* the plate: the paper, the film's vignette over it, and nothing between it and the window's edge */
+#isx-root[data-era="type"] .orr.en .orr-stage { background: radial-gradient(130% 125% at 50% 46%, transparent 54%, rgba(84, 62, 34, .1) 80%, rgba(84, 62, 34, .24) 100%), var(--e5-pp), var(--e5-paper);   /* FB-1: the sheet runs to the window's edges; its corners are aged, no longer burnt to black */
+  border-color: transparent; border-radius: 0; box-shadow: none; }
+#isx-root[data-era="type"] .orr.en .orr-stage::before { content: none; }   /* FB-1: the plate mark drew a box inside the picture; on a sheet that runs to the window's edges only its two sides were left, as stray lines */
 /* the drawing in ink (no filter): every line, body and name is ink on the paper; a name is cut out of the lines under it by a paper halo, as an engraver does */
 #isx-root[data-era="type"] .orr.en .orr-stage > :is(svg.orr-svg, svg.orr-enhs) { filter: none; mix-blend-mode: normal; }
 #isx-root[data-era="type"] .orr.en .orr-stage > canvas.orr-light, #isx-root[data-era="type"] .orr.en .orr-svg .orr-stars, #isx-root[data-era="type"] .orr.en .orr-svg rect[fill^="url(#orl-fg"] { visibility: hidden; }
@@ -706,54 +706,81 @@
    the hologram kept but sober, his drawn eyes, the lit ones a wink; a sharper, grounded dark-glass card in place of the oval. Between two dark bars, as a film
    in its letterbox, the era's own material is untouched. A phone keeps the site's header and the sheet's own row of buttons. */
 #en6-top, #en6-dock { display: none; }
+/* FB-1 (20 Dec 2026) · the bars are glass over the picture, in the paper or the night of the era that is told: the stage runs from edge to edge under them.
+   One set of names for both bars (and for a phone's header), so an era changes all of them at once. The blur stands on these two slim strips only, never on
+   a layer of the stage (PERF-2); where the device or the reader asks for less, the glass is a plain tint (the end of this block). */
+#isx-root { --g6-bg: rgba(10, 14, 20, .66); --g6-f1: rgba(10, 14, 20, .5); --g6-f2: rgba(10, 14, 20, .18); --g6-line: rgba(236, 208, 143, .2); --g6-ink: #f1ebde; --g6-ink2: #d8d3c7; --g6-lock: #b9b8b1; --g6-hi: #fff; --g6-wash: rgba(241, 235, 222, .12); --g6-key: rgba(241, 235, 222, .3);
+  --g6-au: #ecd08f; --g6-auh: #f8e2a8; --g6-auk: rgba(236, 208, 143, .6); --g6-onau: #14100a; --g6-tr: rgba(241, 235, 222, .3); --g6-dot: #efe9dc; --g6-dot0: #8f9aa4; --g6-halo: rgba(10, 14, 20, .9); --g6-glow: rgba(236, 208, 143, .45); }
+#isx-root[data-era="type"]:not(.en4-landing) { --g6-bg: rgba(238, 231, 218, .78); --g6-f1: rgba(238, 231, 218, .62); --g6-f2: rgba(238, 231, 218, .22); --g6-line: rgba(92, 70, 40, .26); --g6-ink: #29241e; --g6-ink2: #4d4337; --g6-lock: #5f5342; --g6-hi: #14110d; --g6-wash: rgba(92, 70, 40, .13); --g6-key: rgba(70, 54, 32, .42);
+  --g6-au: #74500f; --g6-auh: #5c3f0a; --g6-auk: rgba(116, 80, 15, .75); --g6-onau: #fbf5e6; --g6-tr: rgba(70, 54, 32, .38); --g6-dot: #3a3229; --g6-dot0: #857761; --g6-halo: rgba(238, 231, 218, .95); --g6-glow: rgba(116, 80, 15, .34); }
 @media (min-width: 641px) {
-  #isx-root.v-profit:is(.orr-en-on, .en4-landing) #en6-top { display: flex; align-items: center; gap: 4px; position: fixed; left: 0; right: 0; top: 0; height: 44px; box-sizing: border-box; z-index: 76; padding: 0 14px 0 8px;
-    background: #0a0e15; border-bottom: 1px solid rgba(236, 208, 143, .26); font: 600 11.5px/1 var(--o-lab, "Chakra Petch", sans-serif); letter-spacing: .1em; text-transform: uppercase; color: #dfe7ef; }
-  #isx-root.orr-en-on:not(.en4-landing):not(.orr-cmp) #en6-dock { display: block; position: fixed; left: 0; right: 0; bottom: 0; height: 60px; z-index: 70; background: #0a0e15; border-top: 1px solid rgba(236, 208, 143, .2); pointer-events: none; }
+  #en6-top, #en6-dock { background: var(--g6-bg); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transition: background-color .45s cubic-bezier(.2, .8, .2, 1), border-color .45s; }
+  #en6-top::after, #en6-dock::after { content: ""; position: absolute; left: 0; right: 0; height: 24px; pointer-events: none; }   /* the soft edge: the glass thins out into the picture */
+  #en6-top::after { top: 100%; background: linear-gradient(to bottom, var(--g6-f1), var(--g6-f2) 45%, transparent); } #en6-dock::after { bottom: 100%; background: linear-gradient(to top, var(--g6-f1), var(--g6-f2) 45%, transparent); }
+  #isx-root.v-profit:is(.orr-en-on, .en4-landing) #en6-top { display: flex; align-items: center; gap: 4px; position: fixed; left: 0; right: 0; top: 0; height: 44px; box-sizing: border-box; z-index: 76; padding: 0 18px 0 12px;
+    border-bottom: 1px solid var(--g6-line); font: 600 11.5px/1 var(--o-lab, "Chakra Petch", sans-serif); letter-spacing: .1em; text-transform: uppercase; color: var(--g6-ink); }
+  #isx-root.orr-en-on:not(.en4-landing):not(.orr-cmp) #en6-dock { display: block; position: fixed; left: 0; right: 0; bottom: 0; height: 56px; z-index: 70; border-top: 1px solid var(--g6-line); pointer-events: none; }
   #en6-top button { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 11px; border-radius: 4px; cursor: pointer; white-space: nowrap; color: inherit; transition: background-color .2s, color .2s; -webkit-tap-highlight-color: transparent; }
-  #en6-top button:hover { background: rgba(223, 231, 239, .1); color: #fff; } #en6-top button:focus-visible { outline: 2px solid #ecd08f; outline-offset: 1px; }
-  #en6-top .hm { color: #ecd08f; } #en6-top .hm:hover { color: #f8e6b8; }
-  #en6-top .tbs { display: inline-flex; gap: 2px; margin-left: 6px; padding-left: 10px; border-left: 1px solid rgba(223, 231, 239, .18); } #en6-top .tb { color: #aebccb; }
-  #en6-top .tb.now { color: #fff; cursor: default; background: none; box-shadow: inset 0 -2px 0 #ecd08f; border-radius: 0; }
+  #en6-top button:hover { background: var(--g6-wash); color: var(--g6-hi); } #en6-top button:focus-visible { outline: 2px solid var(--g6-au); outline-offset: 1px; }
+  #en6-top .hm { color: var(--g6-au); } #en6-top .hm:hover { color: var(--g6-auh); }
+  #en6-top .tbs { display: inline-flex; gap: 2px; margin-left: 6px; padding-left: 10px; border-left: 1px solid var(--g6-key); } #en6-top .tb { color: var(--g6-ink2); }
+  #en6-top .tb.now { color: var(--g6-hi); cursor: default; background: none; box-shadow: inset 0 -2px 0 var(--g6-au); border-radius: 0; }
   #en6-top .sp { flex: 1; } #en6-top .r { display: inline-flex; gap: 6px; }
-  #en6-top .fr { color: #14100a; background: #ecd08f; margin-right: 6px; } #en6-top .fr:hover { color: #14100a; background: #f8e2a8; }
+  #en6-top .fr { color: var(--g6-onau); background: var(--g6-au); margin-right: 6px; } #en6-top .fr:hover { color: var(--g6-onau); background: var(--g6-auh); }
   #isx-root:is(.orr-en-rest, .en4-landing) #en6-top .fr { display: none; }
-  #en6-top .en5-fs { box-shadow: inset 0 0 0 1px rgba(223, 231, 239, .26); }
-  #en6-top .en5-cb { display: none; } #isx-root:is(.orr-en-rest, .orr-en-on):not(.en4-landing) #en6-top .en5-cb { display: inline-flex; box-shadow: inset 0 0 0 1px rgba(236, 208, 143, .6); color: #f4e3b8; }
-  #isx-root:is(.orr-en-rest, .orr-en-on):not(.en4-landing) #en6-top .en5-cb[aria-pressed="true"] { background: #ecd08f; color: #14100a; box-shadow: none; } #en6-top .en5-cb[aria-pressed="true"]:hover { background: #f8e2a8; color: #14100a; }
+  #en6-top .en5-fs { box-shadow: inset 0 0 0 1px var(--g6-key); }
+  #en6-top .en5-cb { display: none; } #isx-root:is(.orr-en-rest, .orr-en-on):not(.en4-landing) #en6-top .en5-cb { display: inline-flex; box-shadow: inset 0 0 0 1px var(--g6-auk); color: var(--g6-ink); }
+  #isx-root:is(.orr-en-rest, .orr-en-on):not(.en4-landing) #en6-top .en5-cb[aria-pressed="true"] { background: var(--g6-au); color: var(--g6-onau); box-shadow: none; } #en6-top .en5-cb[aria-pressed="true"]:hover { background: var(--g6-auh); color: var(--g6-onau); }
   #isx-root.en4-landing #en6-top .r { display: none; }
+  /* a narrower window: the way back keeps its arrow, then Full screen and Compare their signs (each keeps its name for a screen reader) */
+  @media (max-width: 1199px) { #en6-top :is(.hm, .en5-fs:not(.en5-cb)) span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } #en6-top .tbs { margin-left: 0; padding-left: 6px; } }
+  @media (max-width: 860px) { #en6-top .en5-cb span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } #en6-top .tbs { gap: 0; } #en6-top button { padding: 0 8px; letter-spacing: .05em; } }
   .en4-layer .en5-fst { top: 56px; left: auto; right: 16px; }
 
-  /* the row of controls: Back, Play for me, the years, Skip to an era; light ink on the dark ground in every era */
-  #isx-root.orr-en-on .nrb[data-shape="lens"][data-mode="intro"] { z-index: 71; bottom: 7px; gap: 16px 2px; grid-template-rows: auto 46px; }
+  /* the row of controls: Back, Play for me, the years, Skip to an era; FB-1: the ink of the era’s glass; the card and its portrait stand clear of the bar by 11 px or more */
+  #isx-root.orr-en-on .nrb[data-shape="lens"][data-mode="intro"] { z-index: 71; bottom: 5px; gap: 22px 2px; grid-template-rows: auto 46px; }
   #isx-root.orr-en-on .nrb[data-shape="lens"][data-mode="intro"] :is(.nrb-back, .nrb-auto, .nrb-era, .nrb-time) { grid-area: 2 / 1 / 3 / 3; align-self: center; }
   #isx-root.orr-en-on .nrb[data-shape="lens"][data-mode="intro"] .nrb-b { height: 32px; margin: 0; padding: 0 11px; border-radius: 4px; display: inline-flex; align-items: center; gap: 7px; font: 600 11.5px/1 var(--o-lab, "Chakra Petch", sans-serif) !important; letter-spacing: .1em !important; text-transform: uppercase;
-    color: #dfe7ef !important; text-shadow: none !important; background: none; box-shadow: inset 0 0 0 1px rgba(223, 231, 239, .24); }
-  #isx-root.orr-en-on .nrb[data-shape="lens"][data-mode="intro"] .nrb-b:hover:not(:disabled) { background: rgba(223, 231, 239, .1); color: #fff !important; }
-  #isx-root.orr-en-on .nrb[data-shape="lens"][data-mode="intro"] .nrb-b:disabled { opacity: .45; }
+    color: var(--g6-ink) !important; text-shadow: none !important; background: none; box-shadow: inset 0 0 0 1px var(--g6-key); }
+  #isx-root.orr-en-on .nrb[data-shape="lens"][data-mode="intro"] .nrb-b:hover:not(:disabled) { background: var(--g6-wash); color: var(--g6-hi) !important; }
+  #isx-root.orr-en-on .nrb[data-shape="lens"][data-mode="intro"] .nrb-b:disabled { opacity: .5; }
   #isx-root.orr-en-on .nrb[data-shape="lens"][data-mode="intro"] .nrb-b[hidden] { display: none; }
-  #isx-root.orr-en-on .nrb[data-shape="lens"][data-mode="intro"] .nrb-bar > .nrb-b:focus-visible, #isx-root.orr-en-on .nrb[data-mode="intro"] .nrb-ev:focus-visible { outline: 2px solid #ecd08f !important; outline-offset: 2px; }
+  #isx-root.orr-en-on .nrb[data-shape="lens"][data-mode="intro"] .nrb-bar > .nrb-b:focus-visible, #isx-root.orr-en-on .nrb[data-mode="intro"] .nrb-ev:focus-visible { outline: 2px solid var(--g6-au) !important; outline-offset: 2px; }
   #isx-root.orr-en-on .nrb[data-shape="lens"][data-mode="intro"] .nrb-back { justify-self: start; }
-  #isx-root.orr-en-on .nrb[data-shape="lens"][data-mode="intro"] .nrb-auto { justify-self: start; margin-left: 96px; } #isx-root.orr-en-on .nrb[data-shape="lens"][data-mode="intro"] .nrb-auto[aria-pressed="true"] { color: #14100a !important; background: #ecd08f; }
+  #isx-root.orr-en-on .nrb[data-shape="lens"][data-mode="intro"] .nrb-auto { justify-self: start; margin-left: 96px; } #isx-root.orr-en-on .nrb[data-shape="lens"][data-mode="intro"] .nrb-auto[aria-pressed="true"] { color: var(--g6-onau) !important; background: var(--g6-au); box-shadow: none; }
   #isx-root.orr-en-on .nrb[data-shape="lens"][data-mode="intro"] .nrb-era { justify-self: end; }
   #isx-root.orr-en-on .nrb[data-shape="lens"][data-mode="intro"] .nrb-cf .nrb-b { color: inherit !important; } #isx-root.orr-en-on .nrb[data-shape="lens"][data-mode="intro"] .nrb-cf .nrb-cf-keep { color: var(--e6-cf-bg, #0a0e16) !important; background: var(--e6-cf-edge, #f2b84b); }
   #isx-root.orr-en-on .nrb .nrb-cf { bottom: 46px; left: auto; right: 0; transform: none; }
   /* the years: the big ones at fixed places, dim until reached; the year that is told on the playhead above the line */
   #isx-root.orr-en-on .nrb[data-shape="lens"][data-mode="intro"] .nrb-time { height: 46px; margin: 0 184px 0 278px; }
-  #isx-root.orr-en-on .nrb[data-mode="intro"] .nrb-time.fixed .nrb-tt { top: 25px; height: 2px; background: rgba(223, 231, 239, .26) !important; } #isx-root.orr-en-on .nrb[data-mode="intro"] .nrb-time.fixed .nrb-tf { height: 2px; background: #ecd08f !important; box-shadow: none !important; }
+  #isx-root.orr-en-on .nrb[data-mode="intro"] .nrb-time.fixed .nrb-tt { top: 25px; height: 2px; background: var(--g6-tr) !important; } #isx-root.orr-en-on .nrb[data-mode="intro"] .nrb-time.fixed .nrb-tf { height: 2px; background: var(--g6-au) !important; box-shadow: none !important; }
   #isx-root.orr-en-on .nrb[data-mode="intro"] .nrb-time.fixed .nrb-ev { top: 16px; height: 30px; width: 24px; margin-left: -12px; grid-template-rows: 20px 12px; }
-  #isx-root.orr-en-on .nrb[data-mode="intro"] .nrb-time.fixed .nrb-ev i { width: 7px; height: 7px; background: #dfe7ef !important; box-shadow: 0 0 0 2px #0a0e15 !important; }
-  #isx-root.orr-en-on .nrb[data-mode="intro"] .nrb-time.fixed .nrb-ev.lock i { width: 5px; height: 5px; background: #6f7f90 !important; opacity: 1; }
-  #isx-root.orr-en-on .nrb[data-mode="intro"] .nrb-time.fixed .nrb-ev.anc i { width: 8px; height: 8px; } #isx-root.orr-en-on .nrb[data-mode="intro"] .nrb-time.fixed .nrb-ev.now i { width: 9px; height: 9px; background: #ecd08f !important; box-shadow: 0 0 0 2px #0a0e15, 0 0 0 4px rgba(236, 208, 143, .45) !important; }
-  #isx-root.orr-en-on .nrb[data-mode="intro"] .nrb-time.fixed .nrb-ev span { position: absolute; left: 50%; top: 19px; font: 600 11px/12px var(--o-lab, "Chakra Petch", sans-serif) !important; letter-spacing: .03em !important; color: #dfe7ef !important; transform: translateX(-50%) !important; opacity: 1; animation: none !important; }
-  #isx-root.orr-en-on .nrb[data-mode="intro"] .nrb-time.fixed .nrb-ev:not(.anc) span { opacity: 0; } #isx-root.orr-en-on .nrb[data-mode="intro"] .nrb-time.fixed .nrb-ev.anc.lock span { color: #98a7b6 !important; }
+  #isx-root.orr-en-on .nrb[data-mode="intro"] .nrb-time.fixed .nrb-ev i { width: 7px; height: 7px; background: var(--g6-dot) !important; box-shadow: 0 0 0 2px var(--g6-halo) !important; }
+  #isx-root.orr-en-on .nrb[data-mode="intro"] .nrb-time.fixed .nrb-ev.lock i { width: 5px; height: 5px; background: var(--g6-dot0) !important; opacity: 1; }
+  #isx-root.orr-en-on .nrb[data-mode="intro"] .nrb-time.fixed .nrb-ev.anc i { width: 8px; height: 8px; } #isx-root.orr-en-on .nrb[data-mode="intro"] .nrb-time.fixed .nrb-ev.now i { width: 9px; height: 9px; background: var(--g6-au) !important; box-shadow: 0 0 0 2px var(--g6-halo), 0 0 0 4px var(--g6-glow) !important; }
+  #isx-root.orr-en-on .nrb[data-mode="intro"] .nrb-time.fixed .nrb-ev span { position: absolute; left: 50%; top: 19px; font: 600 11px/12px var(--o-lab, "Chakra Petch", sans-serif) !important; letter-spacing: .03em !important; color: var(--g6-ink) !important; transform: translateX(-50%) !important; opacity: 1; animation: none !important; }
+  #isx-root.orr-en-on .nrb[data-mode="intro"] .nrb-time.fixed .nrb-ev:not(.anc) span { opacity: 0; } #isx-root.orr-en-on .nrb[data-mode="intro"] .nrb-time.fixed .nrb-ev.anc.lock span { color: var(--g6-lock) !important; }
   #isx-root.orr-en-on .nrb-ph { position: absolute; left: var(--nrb-tp, 0%); top: 0; transform: translateX(-50%); pointer-events: none; transition: left .45s cubic-bezier(.2, .8, .2, 1); }
-  #isx-root.orr-en-on .nrb-ph span { position: relative; display: block; padding: 2px 6px; border-radius: 3px; background: #ecd08f; color: #14100a; font: 700 12px/13px var(--o-lab, "Chakra Petch", sans-serif); letter-spacing: .04em; white-space: nowrap; font-variant-numeric: tabular-nums; }
-  #isx-root.orr-en-on .nrb-ph span::after { content: ""; position: absolute; left: 50%; top: 100%; margin-left: -3.5px; border: 3.5px solid transparent; border-top-color: #ecd08f; border-bottom: 0; }
+  #isx-root.orr-en-on .nrb-ph span { position: relative; display: block; padding: 2px 6px; border-radius: 3px; background: var(--g6-au); color: var(--g6-onau); font: 700 12px/13px var(--o-lab, "Chakra Petch", sans-serif); letter-spacing: .04em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  #isx-root.orr-en-on .nrb-ph span::after { content: ""; position: absolute; left: 50%; top: 100%; margin-left: -3.5px; border: 3.5px solid transparent; border-top-color: var(--g6-au); border-bottom: 0; }
   /* a title card keeps its key and its controls */
-  #isx-root[data-era="type"] .orr.en .orr-stage::before { inset: 56px 15px 72px; }
+  #en4-land { box-sizing: border-box; }   /* FB-1: its ground runs up under the glass (top and padding: en4.js fitLand) */
   #isx-root[data-era="telex"] .orr.en .orr-stage::before { content: none; }   /* the newspaper's double rule ran across the film and the maps */
 }
+/* a phone keeps the site's own header and the sheet's own row of buttons: while the order is told its header is the same glass. With its tab picker open it is the site's again */
+@media (max-width: 640px) {
+  #isx-root.v-profit.orr-en-on:not(.ph-pickopen):not(.en4-landing) .hud-top { background: var(--g6-bg) !important; border-bottom: 1px solid var(--g6-line) !important; box-shadow: none !important; -webkit-backdrop-filter: blur(10px) !important; backdrop-filter: blur(10px) !important; transition: background-color .45s cubic-bezier(.2, .8, .2, 1); }
+  #isx-root.v-profit.orr-en-on[data-era="type"]:not(.ph-pickopen):not(.en4-landing) .hud-top :is(h1, h1 span, #isx-ph-pickb span, #isx-helpb, .hlpb) { color: var(--g6-ink) !important; }
+  #isx-root.v-profit.orr-en-on[data-era="type"]:not(.ph-pickopen):not(.en4-landing) .hud-top .er-home::before { color: var(--g6-au); }
+  #isx-root.v-profit.orr-en-on[data-era="type"]:not(.ph-pickopen):not(.en4-landing) .hud-top #isx-ph-pickb { background: none !important; box-shadow: inset 0 0 0 1px var(--g6-auk) !important; }
+  #isx-root.v-profit.orr-en-on[data-era="type"]:not(.ph-pickopen):not(.en4-landing) .hud-top #isx-ph-pickb i { border-color: var(--g6-au); }
+  #isx-root.v-profit.orr-en-on[data-era="type"]:not(.ph-pickopen):not(.en4-landing) .hud-top :is(a, button):focus-visible { outline-color: var(--g6-au) !important; }
+}
+/* less of it where asked: no blur on a weak device or for a reader who wants less transparency (a denser tint keeps the words), no fade between eras with reduced motion */
+#isx-root[data-tier="low"] { --g6-bg: rgba(10, 14, 20, .86); } #isx-root[data-tier="low"][data-era="type"]:not(.en4-landing) { --g6-bg: rgba(238, 231, 218, .92); }
+#isx-root[data-tier="low"] :is(#en6-top, #en6-dock, .hud-top) { -webkit-backdrop-filter: none; backdrop-filter: none; }
+@media (prefers-reduced-transparency: reduce) { #isx-root { --g6-bg: #0a0e14; } #isx-root[data-era="type"]:not(.en4-landing) { --g6-bg: #eee7da; } #isx-root.v-profit.orr-en-on :is(#en6-top, #en6-dock, .hud-top) { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; } }
+@media (prefers-reduced-motion: reduce) { #isx-root :is(#en6-top, #en6-dock, #en6-top button, .hud-top) { transition: none !important; } } #isx-root.rm :is(#en6-top, #en6-dock, #en6-top button, .hud-top) { transition: none !important; }
 .nrb-ph { display: none; } @media (min-width: 641px) { #isx-root.orr-en-on .nrb-ph { display: block; } }
 @media (prefers-reduced-motion: reduce) { #isx-root .nrb-ph { transition: none !important; } } #isx-root.rm .nrb-ph { transition: none !important; }
 
@@ -858,6 +885,9 @@
 @media (min-width: 641px) and (max-height: 780px) {
   #isx-root .orr.stg.en:has(.en5-mini.on) .enh-pil { opacity: 0 !important; visibility: hidden; }
   #isx-root .en4-plate.on .it figcaption .why { display: none; }
+  /* FB-1: the card of the left column closes up, so it ends above the narrator's portrait */
+  .en4-tri.small { gap: 4px; padding-top: 8px; padding-bottom: 8px; } .en4-tri.small .nt { padding-top: 4px; } .en4-tri.small .hd { padding-bottom: 4px; }
+  .en4-tri.type.small { width: 296px; padding: 0 1px; } .en4-tri.type.small .hd { padding-bottom: 6px; } .en4-tri.type.small .v { font-size: 14px; line-height: 1.2; } .en4-tri.type.small .nt { line-height: 1.15; }
 }
 @media (max-width: 640px) {   /* EN-6 · a phone's title cards: the order's card stands under the row of beats, nothing is written through it, and no clock behind a newspaper */
   #isx-root.en4-cardbeat .en4-tri.big { translate: 0 26px; }

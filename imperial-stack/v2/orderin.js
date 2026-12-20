@@ -631,7 +631,7 @@
           T5(tx0, ty0, '1944 · BRETTON WOODS', { fs: fs * 1.08 }); T5(tx0, ty0 + (ph ? 14 : 17), ph ? 'Articles of Agreement, 22 July 1944' : 'the IMF and the World Bank: Articles of Agreement, 22 July 1944', { c: 's i2', fs: ph ? 10.5 : 12.5, op: ins }); }
         if (peg) { var pp = anOf('peg'), SU0 = [L.cx + (ph ? 0 : L.rx[4] * .86), L.cy + (ph ? L.ry[4] * 1.5 : 0)], SU = [Sx(SU0[0]), Sy(SU0[1])];
           var cur = ph ? [['£ STERLING', 236, 1], ['FRANC', 205, 1], ['RUPEE', 160, 0], ['PESO', 128, 0]] : [['£ STERLING', 232, 1], ['FRANC', 212, 1], ['GUILDER', 192, 0], ['CANADIAN $', 172, 0], ['RUPEE', 152, 0], ['PESO', 132, 0]];
-          var rx2 = ph ? 132 : Math.min(270, (U[0] - G2.l) * .74), ry2 = ph ? Math.max(70, Math.min(128, (U[1] - G2.t - 52) / .83)) : 186;
+          var rx2 = ph ? 132 : Math.min(270, (U[0] - G2.l) * .74), ry2 = ph ? Math.max(70, Math.min(128, (U[1] - G2.t - 52) / .83)) : Math.max(120, Math.min(186, U[1] - 102));   /* FB-1: on a low window the heading stood behind the bar */
           cur.forEach(function (c, j) { var t = c[1] * Math.PI / 180, q = [U[0] + rx2 * Math.cos(t), U[1] + ry2 * Math.sin(t)], d = Math.hypot(U[0] - q[0], U[1] - q[1]), e = [U[0] - (U[0] - q[0]) / d * (ur + 4), U[1] - (U[1] - q[1]) / d * (ur + 4)], tie = ez(win(pp, .3 + j * .05, .55 + j * .05)), e2 = [q[0] + (e[0] - q[0]) * tie, q[1] + (e[1] - q[1]) * tie];
             if (tie > 0) E('path', { d: 'M' + q[0].toFixed(1) + ' ' + q[1].toFixed(1) + 'L' + e2[0].toFixed(1) + ' ' + e2[1].toFixed(1) }, c[2] ? 'tie taut' : 'tie');
             if (c[2] && pp > .75) { var m = [q[0] + (e[0] - q[0]) * .42, q[1] + (e[1] - q[1]) * .42], ux = (e[0] - q[0]) / d, uy = (e[1] - q[1]) / d, nx = -uy, ny = ux, s = ph ? 4 : 6;

@@ -76,6 +76,7 @@
 @media (min-width: 641px) { #en4-land.intro.mapped .hero5 { grid-template-columns: minmax(84px, 128px) minmax(0, 470px); gap: 26px; justify-content: start; padding-left: max(48px, calc((100% - 1120px) / 2 + 48px)); }
 #en4-land.intro.mapped .por { max-height: 24vh; } }
 #en4-land.intro.mapped .hero5 .tx { text-shadow: 0 1px 12px #060a13, 0 0 2px #060a13; }
+@media (min-width: 641px) { .en5-introbg .en5-mk .cap { top: 60px; } }   /* FB-1: the map runs up under the bar of glass, its words stay clear of it */
 @media (max-width: 640px) { .en5-introbg .en5-mk .cap { display: none; } }
 @media (prefers-reduced-motion: reduce) { .en5-mk.full, .en5-mini, #isx-root.en5-mapon .orr.en .orr-stage > * { transition: none !important; } }
 
