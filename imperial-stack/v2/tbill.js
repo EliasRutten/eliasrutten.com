@@ -1,7 +1,7 @@
 /* The Imperial Stack v2 · tbill.js (round EN-2, 13 Dec 2026; handoff claude/handoffs/en-2-machinery-12-dec.md)
    THE MACHINERY, TOLD BY T. BILL. It replaces the tab's entry screen (v2/enter.js, 'fin') and stands beside the guide, which is untouched
    and one press away (“Guide steps”, the bar's own Guide switch, and “The loop, step by step” on his fourth page).
-   The tab's logic: the reader is the President; T. Bill, the Treasury's man, is on a secure line at the foot of the map; four times a
+   The tab's logic: the reader is the President; T. Bill, the Treasury's man, sits at his desk at the foot of the map; four times a
    decision ticket fills the screen; the reader signs, the stamp lands, the ticket slides away and the map answers, one link of the
    chain a press, each with one line from him. One track. His lines are data (v2/lines.js, 'sim'); nothing here holds copy.
    The map is the page's own: this file never draws it. It asks the page for the full map at rest (ISX.simFree) and lights the page's
@@ -10,6 +10,9 @@
    the four decisions as the route's own diamonds · “Look round alone” · the dock. On a phone the line is a sheet with its own two buttons.
    A press never skips: the first press makes the line whole, the second moves on. Space, Enter and → go on; ← goes back; Escape leaves.
    Under reduced motion every line stands whole at once and nothing slides.
+   Treasury Desk round (19 Dec 2026): his line lies in the console (#isx-s2low), on top of the bar, as one panel (v2/desk.css). There is one way on, the
+   bar's. A phrase that names something on the map is underlined: pointed at or pressed, its lines and boxes light (the lines' “cue”). A press on a box
+   makes him say what it is (the desk's “node” lines, v2/lines.js), and the next press goes on where he was.
    Storage: isx-enter-fin ('1' once met: the key the entry screen used, so nobody who has met the tab is made to sit through it);
    isx-tb (where the reader is and what they signed, so the chip brings them back to their place).
    The check scripts' switches isx-tips-sim, isx-enter and isx-intro ('off') keep it away, as they kept the entry screen away.
@@ -21,7 +24,7 @@
   var KEY = 'isx-enter-fin', PKEY = 'isx-tb';
   var S = X.tbill = { on: false, k: 0, pick: {}, reach: 0, printer: false, thesis: false, typing: false, signing: false, seq: [] };
   var line = null, parts = {}, tick = null, typeT = 0, lastFocus = null, chipEl = null, barObs = null;
-  var PH = function () { return window.innerWidth < 641; };
+  var PH = function () { return window.innerWidth < 761; };
   var rm = function () { return !!X.reduce || root.classList.contains('rm') || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); };
   var off = function () { return U.stGet('isx-tips-sim') === 'off' || U.stGet('isx-enter') === 'off' || U.stGet('isx-intro') === 'off'; };
   var seen = function () { return U.stGet(KEY) === '1'; };
@@ -64,7 +67,7 @@
   var REL = function () { return (X.sim && X.sim.relations) || []; };
   var cur = { e: {}, n: {}, fl: {} };
   function paint(p, on) {
-    if (on) { p.style.stroke = p.getAttribute('stroke') || ''; var m = p.getAttribute('marker-end'); if (m) p.style.markerEnd = m; p.style.opacity = '1'; p.style.strokeWidth = p.classList.contains('thick') ? '3.6' : p.classList.contains('thin') ? '1.6' : '2.4'; p.dataset.tb = '1'; }
+    if (on) { p.style.stroke = p.getAttribute('stroke') || ''; var m = p.getAttribute('marker-end'); if (m) p.style.setProperty('marker-end', m, 'important'); p.style.opacity = '1'; p.style.strokeWidth = p.classList.contains('thick') ? '3' : p.classList.contains('thin') ? '1.8' : '2.3'; p.dataset.tb = '1'; }
     else if (p.dataset.tb) { p.style.stroke = ''; p.style.markerEnd = ''; p.style.opacity = ''; p.style.strokeWidth = ''; p.style.transitionDelay = ''; delete p.dataset.tb; }
   }
   function draw(p) {   /* a new link arrives along its length, in the direction the money goes; a dotted line (a rule, a signal) fades in instead */
@@ -98,6 +101,7 @@
         fl.setAttribute('transform', 'translate(' + (+r.getAttribute('x') + +r.getAttribute('width') - 3) + ',' + (+r.getAttribute('y') + 2) + ')'); fl.innerHTML = '<circle r="7.5"/><text y="3.2">' + a + '</text>'; g.appendChild(fl); } }
     });
     cur = spec; follow();
+    if (X.phCam) X.phCam();   /* phones: the camera frames what he lights, and the strip on his sheet names it */
   }
   /* where the map is wider than the window (a phone), it slides to what he points at */
   function follow() {
@@ -118,37 +122,82 @@
     return { e: e, n: n, fl: fl, fresh: fresh };
   }
 
-  /* ---------- the secure line ---------- */
+  /* ---------- his line, in the console ---------- */
   function mount() {
     if (line && line.isConnected) { place(); return; }
-    line = document.createElement('section'); line.className = 'tbl'; line.id = 'isx-tbl'; line.setAttribute('aria-label', 'T. Bill, on a secure line'); line.tabIndex = -1;
+    line = document.createElement('section'); line.className = 'tbl'; line.id = 'isx-tbl'; line.setAttribute('aria-label', 'T. Bill, at the Treasury desk'); line.tabIndex = -1;
     line.innerHTML = vig(0)
-      + '<div class="tb-main"><div class="tb-hd tb-m"><span><span class="tb-lamp"></span><b>' + esc(D.who.name) + '</b></span><span class="tb-x tb-mt"></span><span class="tb-pr" hidden></span><button type="button" class="tb-src" hidden>Source</button></div>'
-      + '<p class="tb-say" aria-hidden="true"></p><p class="tb-sr" aria-live="polite"></p><p class="tb-note" hidden></p></div>'
+      + '<div class="tb-main"><div class="tb-hd tb-m"><span><span class="tb-lamp"></span><b>' + esc(D.who.name) + '</b></span><span class="tb-x tb-mt"></span><span class="tb-pr" hidden></span><button type="button" class="tb-src" hidden>Source</button><span class="tb-as"></span></div>'
+      + '<p class="tb-say"></p><p class="tb-sr" aria-live="polite"></p><p class="tb-note" hidden></p></div>'
       + '<div class="tb-pick"></div>'
       + '<div class="tb-nav"><button type="button" class="tb-b" data-tb="back" aria-label="Back">←</button><span class="tb-dots" aria-hidden="true"></span><button type="button" class="tb-b tb-go tb-nx" data-tb="go"></button><button type="button" class="tb-b" data-tb="alone">Skip</button></div>';
-    parts = { say: line.querySelector('.tb-say'), sr: line.querySelector('.tb-sr'), mt: line.querySelector('.tb-mt'), pr: line.querySelector('.tb-pr'), src: line.querySelector('.tb-src'), note: line.querySelector('.tb-note'), pick: line.querySelector('.tb-pick'), nx: line.querySelector('.tb-nav .tb-nx'), bk: line.querySelector('.tb-nav [data-tb="back"]'), dots: line.querySelector('.tb-nav .tb-dots') };
-    parts.say.addEventListener('click', function () { if (S.on && !tick) go(); });
+    parts = { say: line.querySelector('.tb-say'), sr: line.querySelector('.tb-sr'), mt: line.querySelector('.tb-mt'), pr: line.querySelector('.tb-pr'), src: line.querySelector('.tb-src'), note: line.querySelector('.tb-note'), pick: line.querySelector('.tb-pick'), as: line.querySelector('.tb-as'), nx: line.querySelector('.tb-nav .tb-nx'), bk: line.querySelector('.tb-nav [data-tb="back"]'), dots: line.querySelector('.tb-nav .tb-dots') };
+    parts.say.addEventListener('click', function (e) { if (S.on && !tick && !e.target.closest('.tb-cue')) go(); });
+    wireCues(parts.say);
     place(); requestAnimationFrame(function () { requestAnimationFrame(function () { if (line) line.classList.add('is-in'); }); });
   }
-  function place() { var host = PH() ? root : ($('frame') || root); if (line.parentNode !== host) host.appendChild(line); }
+  function place() { var host = PH() ? root : ($('s2low') || $('frame') || root), bar = $('s2bar'); if (line.parentNode !== host) { if (!PH() && bar && bar.parentNode === host) host.insertBefore(line, bar); else host.appendChild(line); } }
   /* the line is laid out whole and each letter is given its moment; the browser's own animation shows them, so a busy page cannot
      hold a letter back. 40 letters a second, a breath at a comma, a longer one at a full stop. */
   function type(text, o) {
-    o = o || {}; clearTimeout(typeT);
+    o = o || {}; clearTimeout(typeT); clearTimeout(srT); uncue();
     var h = '', t = 0, still = rm() || o.whole, words = String(text).split(' ');
-    words.forEach(function (w, wi) {
-      h += '<span class="tb-w">';
-      for (var i = 0; i < w.length; i++) { var ch = w.charAt(i); h += '<i style="--d:' + Math.round(t) + 'ms">' + esc(ch) + '</i>'; t += 25; if (ch === ',') t += 150; else if (/[.:;?!]/.test(ch) && i === w.length - 1) t += 320; }
-      h += '</span>' + (wi < words.length - 1 ? ' ' : '');
-    });
+    if (!still) {
+      words.forEach(function (w, wi) {
+        h += '<span class="tb-w">';
+        for (var i = 0; i < w.length; i++) { var ch = w.charAt(i); h += '<i style="--d:' + Math.round(t) + 'ms">' + esc(ch) + '</i>'; t += 25; if (ch === ',') t += 150; else if (/[.:;?!]/.test(ch) && i === w.length - 1) t += 320; }
+        h += '</span>' + (wi < words.length - 1 ? ' ' : '');
+      });
+      parts.say.setAttribute('aria-hidden', 'true');   /* letter by letter for the eye; the whole sentence stands in the live region beside it */
+    }
     line.classList.toggle('is-rec', !!o.rec);
-    parts.say.innerHTML = (o.pre || '') + h + (o.post || '') + '<span class="tb-adv" aria-hidden="true"></span>';
+    said = { text: text, o: o };
     parts.sr.textContent = (o.srPre || '') + text;
     line.classList.toggle('is-whole', !!still); S.typing = !still;
-    if (!still) typeT = setTimeout(whole, t + 120);
+    if (still) whole(); else { parts.say.innerHTML = (o.pre || '') + h + (o.post || ''); typeT = setTimeout(whole, t + 120); }
   }
-  function whole() { clearTimeout(typeT); S.typing = false; if (line) line.classList.add('is-whole'); }
+  var said = null, srT = 0;
+  function whole() {
+    clearTimeout(typeT); S.typing = false; if (!line) return; line.classList.add('is-whole');
+    if (said) { parts.say.innerHTML = (said.o.pre || '') + S.cued(said.text, said.o.cue) + (said.o.post || ''); parts.say.removeAttribute('aria-hidden'); srT = setTimeout(function () { if (parts.sr) parts.sr.textContent = ''; }, 1500); }
+  }
+
+  /* ---------- the phrases that point: hover, focus or a tap lights their lines and boxes; the page's own picture comes back after ---------- */
+  var cueKeep = null, cueT = 0;
+  S.cued = function (text, cue) {
+    var h = esc(text); (cue || []).forEach(function (c) { var w = esc(c[0]); h = h.replace(w, '<span class="tb-cue" role="button" tabindex="0" data-e="' + (c[1] || []).join(',') + '" data-n="' + (c[2] || []).join(',') + '" aria-label="' + w + ': show it on the map">' + w + '</span>'); }); return h;
+  };
+  function cueOn(el) {
+    var e = (el.dataset.e || '').split(',').filter(Boolean).map(Number), n = (el.dataset.n || '').split(',').filter(Boolean);
+    if (!cueKeep) cueKeep = cur; clearTimeout(cueT);
+    [].forEach.call(root.querySelectorAll('.tb-cue.on'), function (x) { x.classList.remove('on'); }); el.classList.add('on');
+    root.classList.add('tb-cueing'); light({ e: e, n: n, fresh: e });
+  }
+  function uncue(stay) { clearTimeout(cueT); if (!cueKeep) return; var k = cueKeep; cueKeep = null; root.classList.remove('tb-cueing'); [].forEach.call(root.querySelectorAll('.tb-cue.on'), function (x) { x.classList.remove('on'); }); if (!stay) light({ all: k.all, e: k.e, n: k.n, fl: k.fl }); }
+  function wireCues(host) {
+    var hit = function (e) { return e.target.closest && e.target.closest('.tb-cue'); };
+    host.addEventListener('pointerover', function (e) { var c = hit(e); if (c && e.pointerType !== 'touch') cueOn(c); });
+    host.addEventListener('pointerout', function (e) { var c = hit(e); if (c && e.pointerType !== 'touch' && !c.contains(e.relatedTarget)) uncue(); });
+    host.addEventListener('focusin', function (e) { var c = hit(e); if (c && c.matches(':focus-visible')) cueOn(c); });
+    host.addEventListener('focusout', function (e) { if (hit(e)) uncue(); });
+    /* a tap holds the light for a moment; a second tap lets it go */
+    function press(c) { if (c.classList.contains('on') && c.dataset.held) { delete c.dataset.held; uncue(); return; } cueOn(c); c.dataset.held = '1'; cueT = setTimeout(function () { delete c.dataset.held; if (!c.matches(':hover, :focus-visible')) uncue(); }, 3600); }
+    host.addEventListener('click', function (e) { var c = hit(e); if (!c) return; e.stopPropagation(); press(c); });
+    host.addEventListener('keydown', function (e) { var c = hit(e); if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); e.stopPropagation(); press(c); } });
+  }
+
+  /* ---------- a press on a box while he tells: he says what it is, and goes on where he was ---------- */
+  S.react = function (n) {
+    var L = D.node && D.node[n]; if (!S.on || tick || !L || !line) return false;
+    var k = cueKeep || cur; uncue(true);                 /* a phrase's light is only borrowed: the beat's own picture is what he goes back to */
+    S.aside = n; face(line, L[0]);
+    type(S.fill(L[1]), { whole: true }); light({ e: k.all ? [] : k.e, n: (k.n || []).concat([n]), fl: k.fl }); cur = k;
+    parts.mt.textContent = 'On ' + X.simName(n); parts.src.hidden = true; parts.pr.hidden = true; parts.as.innerHTML = '';
+    parts.pick.innerHTML = '<button type="button" class="tb-aside" data-tb="file">Open its card</button>';
+    line.classList.add('is-aside'); bar(); emit('react', S.seq[S.k]); return true;
+  };
+  S.fill = function (t) { return String(t).replace(/\{(\w+)\}/g, function (m, id, at) { var v = (X.simVal && X.simVal(id)) || m; return v.charAt(0) === '≈' ? (at ? 'about ' : 'About ') + v.slice(1) : v; }); };
+  S.vig = vig; S.face = face; S.wireCues = wireCues;
 
   /* the line's Source button: a record's source, or a page's or an answer's own (src in the lines; EN-2b) */
   function source(t) { parts.src.hidden = false; parts.src.setAttribute('data-tip', '<b>Source</b><p>' + esc(esc(t)) + '</p>'); parts.src.setAttribute('aria-label', 'Source: ' + t); }
@@ -156,23 +205,23 @@
   /* ---------- a page ---------- */
   function show(k, how) {
     var pg = S.seq[k]; if (!pg) return end('done');
+    if (X.simSel && $('dx')) $('dx').click();   /* a card opened from the ledger closes as he goes on */
     S.k = k; if (pg.c != null && pg.c > S.reach) S.reach = pg.c;
     save(); mount();
     var C = pg.c != null ? D.calls[pg.c] : null, p = pg.p, n;
-    parts.pick.innerHTML = ''; parts.note.hidden = true; parts.pr.hidden = true; parts.src.hidden = true; line.classList.remove('is-more');
+    S.aside = null; line.classList.remove('is-aside'); parts.as.innerHTML = ''; parts.pick.innerHTML = ''; parts.note.hidden = true; parts.pr.hidden = true; parts.src.hidden = true; line.classList.remove('is-more');
     parts.mt.textContent = C ? 'Decision ' + (pg.c + 1) + ' of ' + D.calls.length + ' · ' + C.tab + ' · ' + C.when : D.meta;
     if (pg.t === 'ticket') { ticket(pg.c); bar(); emit('page', pg); return; }
     if (tick) shut(true);
     if (pg.t === 'say') {
       face(line, p.f);
       light(p.all ? { all: true, sweep: pg.part === 'enter' && how !== 'back' } : { e: p.e || [], n: p.n || [], fresh: how === 'back' ? [] : p.e || [] });
-      type(p.s, { whole: how === 'back' });
+      type(p.s, { whole: how === 'back', cue: p.cue });
       if (p.note) parts.mt.textContent = p.note;
-      if (pg.choose) parts.pick.innerHTML = '<button type="button" class="tb-b tb-go" data-tb="go">Brief me<kbd>↵</kbd></button><button type="button" class="tb-b" data-tb="alone">Look round alone</button>';
-      else if (p.aside) parts.pick.innerHTML = '<button type="button" class="tb-aside" data-tb="loop">' + esc(p.aside) + '</button>';
-      else if (pg.open) parts.pick.innerHTML = '<button type="button" class="tb-b tb-go" data-tb="go">Open the decision<kbd>↵</kbd></button>';
-      else if (pg.part === 'printer') { S.printer = true; parts.pr.textContent = D.printer.k; parts.pr.hidden = false; parts.pick.innerHTML = '<button type="button" class="tb-b" data-mpo>' + esc(D.printer.go) + '</button>'; }
-      else if (pg.end) { parts.pick.innerHTML = '<button type="button" class="tb-b tb-go" data-tb="thesis">Read the preliminary thesis</button><button type="button" class="tb-b" data-tb="go">Look round</button>'; }
+      /* one way on, the bar's: no second “Brief me” or “Open the decision” beside his words */
+      if (p.aside) parts.as.innerHTML = '<button type="button" class="tb-aside" data-tb="loop">' + esc(p.aside) + '</button>';
+      if (pg.part === 'printer') { S.printer = true; parts.pr.textContent = D.printer.k; parts.pr.hidden = false; parts.pick.innerHTML = '<button type="button" class="tb-b" data-mpo>' + esc(D.printer.go) + '</button>'; }
+      else if (pg.end) { parts.pick.innerHTML = '<button type="button" class="tb-b tb-go" data-tb="thesis">Read the preliminary thesis</button>'; }
       if (p.thesis) { S.thesis = true; }
       if (p.src) source(p.src);
       if (!pg.choose && !pg.open && !pg.end) line.classList.add('is-more');
@@ -181,7 +230,7 @@
       face(line, L.f != null ? L.f : 2);
       var sp = ansSpec(pg.c, pg.i); if (how === 'back') sp.fresh = []; light(sp);
       parts.mt.textContent = 'Decision ' + (pg.c + 1) + ' · the map answers · ' + (pg.i + 1) + ' of ' + n;
-      type(L.s, { whole: how === 'back' }); line.classList.add('is-more'); if (L.src) source(L.src);
+      type(L.s, { whole: how === 'back', cue: L.cue }); line.classList.add('is-more'); if (L.src) source(L.src);
     } else if (pg.t === 'rec') {
       face(line, 0); n = chainOf(pg.c).length; var s0 = ansSpec(pg.c, n - 1); s0.fresh = []; light(s0);
       parts.mt.textContent = 'Decision ' + (pg.c + 1) + ' · on the record';
@@ -198,12 +247,15 @@
     if (!S.on || S.signing) return;
     var pg = S.seq[S.k];
     if (pg.t === 'ticket') return;                       /* a ticket moves on only by a signature */
+    if (S.aside) { show(S.k, 'back'); return; }
     if (S.typing) { whole(); return; }
     var k = nextK(S.k, 1); if (!S.seq[k]) return end('done');
     show(k, 'next');
   }
   function back() {
-    if (!S.on || S.signing || S.k <= 0) return;
+    if (!S.on || S.signing) return;
+    if (S.aside) { show(S.k, 'back'); return; }
+    if (S.k <= 0) return;
     var k = nextK(S.k, -1); if (k < 0) return;
     if (S.seq[k].t === 'ticket') delete S.pick[D.calls[S.seq[k].c].k];   /* back to the ticket: unsigned again */
     show(k, 'back');
@@ -211,30 +263,36 @@
   S.go = go; S.back = back;
 
   /* ---------- the decision ticket ---------- */
+  /* the toggle that lays an option open without signing: on a phone a pill with its impact; elsewhere a quiet link */
+  function seeT(on) { var ph = window.matchMedia && matchMedia('(max-width: 760px)').matches; return ph ? (on ? 'Hide impact ▴' : 'Preview impact ▾') : (on ? 'Close' : 'Weigh it first'); }
   function ticket(c) {
     var C = D.calls[c], T = C.ticket, PRE = 'isx-tbk';
     if (tick) tick.remove();
     lastFocus = document.activeElement;
     var opt = function (O, key, L) {
-      return '<div class="tb-opt" data-o="' + key + '" data-figs="' + O.fig.join(',') + '"><span class="tb-l" aria-hidden="true">' + L + '</span><h3 id="' + PRE + '-o' + key + '">' + esc(O.t) + '</h3><p>' + tips(O.p) + '</p>'
-        + '<div class="tb-who tb-m">' + esc(O.wl) + ' · <b>' + esc(O.w) + '</b></div><ul aria-label="What it sets in motion">' + O.m.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'
-        + '<div class="tb-sign"><span class="tb-m">Sign here</span><i></i><button type="button" class="tb-b" data-sign="' + key + '">Sign: ' + esc(O.t.toLowerCase()) + '</button></div></div>';
+      return '<div class="tb-opt" data-o="' + key + '" data-figs="' + O.fig.join(',') + '" role="group" aria-labelledby="' + PRE + '-o' + key + '"><span class="tb-l" aria-hidden="true">' + L + '</span><h3 id="' + PRE + '-o' + key + '">' + esc(O.t) + '</h3><p>' + tips(O.p) + '</p>'
+        + '<div class="tb-who tb-m">' + esc(O.wl) + ' · <b>' + esc(O.w) + '</b></div><ul id="' + PRE + '-m' + key + '" aria-label="What it sets in motion">' + O.m.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'
+        + '<div class="tb-bears"><span class="tb-m">What it bears on</span>' + O.fig.map(function (i) { var f = T.figs[i]; return '<p><b>' + esc(f[0]) + '</b> ' + tips(f[1]) + '</p>'; }).join('') + '</div>'
+        + '<button type="button" class="tb-see" data-see="' + key + '" aria-expanded="false" aria-controls="' + PRE + '-m' + key + '"><span>' + seeT(false) + '</span></button>'
+        + '<div class="tb-sign"><span class="tb-m">Sign here</span><i></i><button type="button" class="tb-b" data-sign="' + key + '"><span>Sign: ' + esc(O.t.toLowerCase()) + '</span></button></div></div>';
     };
     tick = document.createElement('div'); tick.className = 'tbk'; tick.id = PRE; tick.setAttribute('role', 'dialog'); tick.setAttribute('aria-modal', 'true'); tick.setAttribute('aria-labelledby', PRE + '-h'); tick.dataset.c = c; tick.tabIndex = -1; tick.dataset.t0 = Date.now();
     tick.innerHTML = '<div class="tb-tk"><div class="tb-bar"><span class="tb-m"><span class="tb-lamp"></span><b>Decision ' + (c + 1) + '/' + D.calls.length + '</b></span><span class="tb-m">' + esc(C.tab) + '</span><span class="tb-m tb-x">' + esc(C.desk) + ' · ' + esc(C.when) + '</span><span class="tb-m tb-r tb-x">' + esc(D.eyes) + '</span></div><div class="tb-body">'
-      + '<div class="tb-head">' + vig(1) + '<div><span class="tb-m"><b>' + esc(D.who.name) + '</b> · on the line</span><q aria-live="polite">“' + esc(T.say) + '”</q><h2 id="' + PRE + '-h">' + esc(T.h) + '</h2></div></div>'
+      + '<div class="tb-head">' + vig(1) + '<div><span class="tb-m"><b>' + esc(D.who.name) + '</b> · Treasury desk</span><q aria-live="polite">“' + esc(T.say) + '”</q><h2 id="' + PRE + '-h">' + esc(T.h) + '</h2></div></div>'
       + '<p class="tb-lede">' + tips(T.lede) + '</p>'
-      + '<div class="tb-figs">' + T.figs.map(function (f, i) { return '<div class="tb-fig" data-f="' + i + '" tabindex="0"' + tip('Source', f[2]) + '><b>' + esc(f[0]) + '</b><span>' + tips(f[1]) + '</span></div>'; }).join('') + '</div>'
+      + '<div class="tb-figs">' + T.figs.map(function (f, i) { return '<div class="tb-fig" data-f="' + i + '" tabindex="0"' + tip(f[0] + ' · ' + String(f[1]).replace(/\{\{[^|}]*\|([^}]*)\}\}/g, '$1'), 'Source: ' + f[2]) + '><b>' + esc(f[0]) + '</b><span>' + tips(f[1]) + '</span></div>'; }).join('') + '</div>'
       + '<div class="tb-how">' + esc(D.how) + '</div><div class="tb-opts">' + opt(T.a, 'a', 'A') + opt(T.b, 'b', 'B') + '</div>'
-      + '<div class="tb-foot"><span>' + esc(D.foot) + '</span><div class="tb-sp"><button type="button" class="tb-b" data-remind="tab">Set a reminder</button><a class="tb-b" href="https://www.buymeacoffee.com/ruttenelias" target="_blank" rel="noopener" aria-label="Support this free map on Buy Me a Coffee">☕</a><button type="button" class="tb-b" data-tb="back">Back to the map</button></div></div></div></div>';
+      + '<div class="tb-foot"><span>' + esc(D.foot) + '</span><div class="tb-sp"><button type="button" class="tb-b" data-remind="tab">Set a reminder</button><a class="tb-b" href="https://www.buymeacoffee.com/ruttenelias" target="_blank" rel="noopener" aria-label="Support this map on Buy Me a Coffee"><span aria-hidden="true">☕</span> Support this map</a><button type="button" class="tb-b" data-tb="back">Back to the map</button></div></div></div></div>';
     root.appendChild(tick);
     var figs = tick.querySelector('.tb-figs');
-    var hot = function (o) { var on = o ? o.dataset.figs.split(',') : null; figs.classList.toggle('is-hot', !!on); [].forEach.call(figs.children, function (f) { f.classList.toggle('is-hl', !!on && on.indexOf(f.dataset.f) >= 0); }); };
+    var held = null, hot = function (o) { o = o || held; var on = o ? o.dataset.figs.split(',') : null; figs.classList.toggle('is-hot', !!on); [].forEach.call(figs.children, function (f) { f.classList.toggle('is-hl', !!on && on.indexOf(f.dataset.f) >= 0); }); };
     [].forEach.call(tick.querySelectorAll('.tb-opt'), function (o) {
       o.addEventListener('pointerenter', function () { if (!S.signing) hot(o); }); o.addEventListener('pointerleave', function () { if (!S.signing) hot(null); });
       o.addEventListener('focusin', function () { if (!S.signing) hot(o); }); o.addEventListener('focusout', function () { if (!S.signing) hot(null); });
     });
-    tick.addEventListener('click', function (e) { var b = e.target.closest('[data-sign]'); if (b) sign(b.dataset.sign); });
+    /* a tap on an option, or its “Weigh it first”, lays it open without signing: what it sets in motion and the figures it bears on. One at a time; only the Sign button signs. */
+    var see = function (o) { held = held === o ? null : o; [].forEach.call(tick.querySelectorAll('.tb-opt'), function (x) { var on = x === held; x.classList.toggle('is-see', on); x.querySelector('.tb-see').setAttribute('aria-expanded', String(on)); x.querySelector('.tb-see span').textContent = seeT(on); }); hot(null); };
+    tick.addEventListener('click', function (e) { var b = e.target.closest('[data-sign]'); if (b) { sign(b.dataset.sign); return; } if (S.signing || e.target.closest('a, dfn, .tb-foot')) return; var o = e.target.closest('.tb-opt'); if (o) see(o); });
     tick.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') { if (X.remind && X.remind.on) return; e.preventDefault(); e.stopPropagation(); back(); return; }
       if (e.key === ' ' && !(e.target.closest && e.target.closest('button, a'))) { e.preventDefault(); return; }
@@ -271,27 +329,32 @@
 
   /* ---------- the bar: the page's one bar, with this route's model ---------- */
   function nextLabel(pg) {
-    var c = pg.c, n;
-    if (pg.t === 'ticket') return { kind: 'hold', kicker: 'Decision ' + (c + 1), title: 'Sign one' };
+    var c = pg.c, n, q = S.seq[nextK(S.k, 1)] || {}, D1 = function (x) { return 'Decision ' + (x + 1); };
+    if (S.aside) return { kicker: 'Back to', title: 'The briefing' };
+    if (pg.t === 'ticket') return { kind: 'hold', kicker: D1(c), title: 'Sign one' };
     if (pg.choose) return { kicker: 'T. Bill', title: 'Brief me' };
-    if (pg.open) return { kicker: 'Next', title: 'Open decision ' + (c + 1) };
-    if (pg.t === 'ans') { n = chainOf(c).length; return pg.i < n - 1 ? { kicker: 'The map answers', title: (pg.i + 2) + ' of ' + n } : { kicker: 'Next', title: 'What Washington did' }; }
-    if (pg.t === 'rec') return c < D.calls.length - 1 ? { kicker: 'Next', title: 'Decision ' + (c + 2) } : { kicker: 'Next', title: 'What it adds up to' };
+    if (pg.open) return { kicker: D1(c), title: 'Open the file' };
+    if (pg.t === 'ans') { n = chainOf(c).length; return pg.i < n - 1 ? { kicker: 'The map answers', title: (pg.i + 2) + ' of ' + n } : { kicker: 'On the record', title: 'What Washington did' }; }
+    if (pg.t === 'rec') return c < D.calls.length - 1 ? { kicker: 'Next', title: D1(c + 1) } : { kicker: 'Next', title: 'What it adds up to' };
     if (pg.end) return { kicker: 'The room is yours', title: 'Look round' };
-    return { kicker: 'Next', title: 'Go on' };
+    /* the press says where it goes, never only “go on” */
+    if (pg.part === 'enter') return { kicker: 'The briefing', title: 'Go on' };
+    if (pg.part === 'loop') return q.part === 'brief' ? { kicker: 'Next', title: D1(q.c) } : { kicker: 'How it turns', title: 'Go on' };
+    if (pg.part === 'brief') return { kicker: D1(c), title: 'Go on' };
+    return { kicker: pg.part === 'printer' && q.part === 'close' ? 'Next' : pg.part === 'printer' ? 'The printer' : 'To close', title: pg.part === 'printer' && q.part === 'close' ? 'To close' : 'Go on' };
   }
   function bar() {
     var pg = S.seq[S.k], nx = nextLabel(pg);
-    if (parts.nx) { parts.nx.textContent = nx.title; parts.nx.disabled = nx.kind === 'hold'; parts.bk.disabled = S.k <= 0;
+    if (parts.nx) { parts.nx.textContent = nx.title; parts.nx.disabled = nx.kind === 'hold'; parts.bk.disabled = S.k <= 0 && !S.aside; line.querySelector('.tb-nav [data-tb="alone"]').textContent = pg.choose ? 'Look round alone' : 'Skip';
       parts.dots.innerHTML = D.calls.map(function (C, i) { return '<i class="' + (S.pick[C.k] && (pg.c == null || i < pg.c || pg.t === 'rec') ? 'is-done' : pg.c === i ? 'is-now' : '') + '"></i>'; }).join(''); }
     var host = $('s2bar'); if (!host || !X.route || PH()) return;
     var marks = D.calls.map(function (C, i) {
       var done = !!S.pick[C.k] && (pg.c == null || pg.c > i || pg.t === 'rec'), here = pg.c === i;
-      return { kind: 'fork', state: (here ? 'cur ' : '') + (done ? 'done' : ''), colour: '#ffd27a', title: 'Decision ' + (i + 1) + ' · ' + C.tab, sub: C.when + (S.pick[C.k] ? ' · signed: ' + C.ticket[S.pick[C.k]].t.toLowerCase() : ''), target: 'c' + i };
+      return { kind: 'step', n: done ? 'Signed' : 'Decision ' + (i + 1), t: C.mk || C.tab, state: (here ? 'cur ' : '') + (done ? 'done' : ''), colour: '#ffd27a', title: 'Decision ' + (i + 1) + ' · ' + C.tab, sub: C.when + (S.pick[C.k] ? ' · signed: ' + C.ticket[S.pick[C.k]].t.toLowerCase() : ''), target: i <= S.reach && (S.reach || S.pick[C.k] || here) ? 'c' + i : null };
     });
     X.route.render(host, { id: 'tb', label: 'T. Bill’s briefing: four decisions', stage: $('cock') || undefined,
       back: { enabled: S.k > 0, label: 'Back' }, next: nx,
-      segs: [{ label: pg.c != null ? 'Decision ' + (pg.c + 1) + ' of ' + D.calls.length : D.calls.length + ' decisions', colour: '#ffd27a', current: true, marks: marks, grow: 9 }],
+      segs: [{ label: D.calls.length + ' decisions', colour: '#ffd27a', current: true, lab: true, cls: 'tb-dec', marks: marks, grow: 9 }],
       controls: (S.printer ? '<button type="button" class="tb-prn" data-mpo' + tip('Secret money printer', 'Why the four steps together print money, though no one calls it that.') + '>Printer</button>' : '')
         + '<button type="button" class="tb-alone" data-tb="alone">Look round alone</button>' });
   }
@@ -316,7 +379,7 @@
   S.end = function (how) {
     if (!S.on) return; S.on = false; S.signing = false; clearTimeout(typeT);
     if (how === 'done') { U.stSet(PKEY, null); } else save();
-    shut(true); unlight(); root.classList.remove('tb-on', 'tb-focus', 'tb-tk'); root.classList.toggle('tb-th', false);
+    uncue(true); S.aside = null; shut(true); unlight(); root.classList.remove('tb-on', 'tb-focus', 'tb-tk'); root.classList.toggle('tb-th', false);
     if (line) { line.remove(); line = null; parts = {}; }
     if (barObs) { barObs.disconnect(); barObs = null; }
     if (X.view === 'fin' && X.simFree && how !== 'away') X.simFree();   /* the page draws its own bar and trays again */
@@ -352,6 +415,7 @@
     var b = e.target.closest && e.target.closest('[data-tb]'); if (!b || !S.on) return;
     var a = b.dataset.tb;
     if (a === 'go') go(); else if (a === 'back') back(); else if (a === 'alone') end('skip');
+    else if (a === 'file') { var fn = S.aside; end('skip'); if (fn && X.simPick) X.simPick(fn); }
     else if (a === 'loop') { end('skip'); if (X.simWay) X.simWay('guide'); }
     else if (a === 'thesis') { var d = $('dk-es'); end('done'); if (d) d.click(); }
   });
@@ -363,12 +427,22 @@
   document.addEventListener('keydown', function (e) {
     if (!S.on || tick || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
     var t = e.target;
-    if (e.key === 'Escape') { if (t && t.closest && t.closest('[role="dialog"], [role="menu"], .hlp')) return; e.preventDefault(); end('skip'); return; }
+    if (e.key === 'Escape') { if (t && t.closest && t.closest('[role="dialog"], [role="menu"], .hlp')) return; e.preventDefault(); if (S.aside && !S.signing) { show(S.k, 'back'); return; }   /* the first Escape closes his remark on a box; the second leaves */
+      end('skip'); return; }
     if (e.key !== ' ' && e.key !== 'Enter') return;
-    if (t && t.closest && t.closest('button, a, input, textarea, select, dfn, [role="dialog"], [role="menu"], [contenteditable="true"]')) return;
+    if (t && t.closest && t.closest('button, a, input, textarea, select, dfn, .tb-cue, [role="dialog"], [role="menu"], [contenteditable="true"]')) return;
     e.preventDefault(); go();
   });
   window.addEventListener('resize', function () { if (!S.on) return; place(); bar(); light(cur); });
+  X.on('simpick', function (e) { if (S.on && !tick && e && e.n && !S.aside) S.react(e.n); });   /* a row of the data ledger, opened while he briefs, leads to a box: he speaks to it too */
+  X.on('maplay', function () { if (S.on) light(cur); });   /* the board was laid out anew: his light comes back on */
+  /* a press on a box or its tag goes to him first while he tells */
+  root.addEventListener('click', function (e) {
+    if (!S.on || tick) return; var g = e.target.closest && e.target.closest('#isx-rmap .fn, #isx-rmap .gt'); if (g && S.react(g.dataset.n)) { e.stopPropagation(); e.preventDefault(); }
+  }, true);
+  root.addEventListener('keydown', function (e) {
+    if (!S.on || tick || (e.key !== 'Enter' && e.key !== ' ')) return; var g = e.target.closest && e.target.closest('#isx-rmap .fn, #isx-rmap .gt'); if (g && S.react(g.dataset.n)) { e.stopPropagation(); e.preventDefault(); }
+  }, true);
 
   /* ---------- when: the first time the tab is entered at its door; never over an opening or the map's own introduction ---------- */
   var pend = 0;

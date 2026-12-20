@@ -125,7 +125,7 @@
   };
 
   /* ================= THE MACHINERY · T. Bill (round EN-2, 13 Dec 2026; handoff claude/handoffs/en-2-machinery-12-dec.md) =================
-     A block of its own: nothing above reads it. The tab's own device tells it (v2/tbill.js: a secure line at the foot of the map and
+     A block of its own: nothing above reads it. The tab's own device tells it (v2/tbill.js: his desk at the foot of the map and
      one decision ticket a call), never the shared box (Elias, 13 Dec: a tab's device comes from the tab's own logic).
      The reader is the President; T. Bill says “Mr President” and “you” (his word, 13 Dec). One track. No China here.
      A page is what one press shows: { s, tag, f, e, all, rest }. s: the line; tag: 'v' Elias's own words, unchanged; 'n' a draft for him
@@ -141,25 +141,25 @@
      Source button). Every changed line: prototypes/en-2/EN-2B-REPORT.md, branch wip/en-2 of imperial-stack-work. */
   X.LINES.sim = {
     who: { id: 'tbill', name: 'T. Bill', faces: { src: '/imperial-stack/v2/narr/t-bill-engraved.webp', n: 5 } },
-    tab: 'The imperial machinery', meta: 'Secure line · debt management', eyes: 'Eyes only · the President',
+    tab: 'The imperial machinery', meta: 'Treasury desk · debt management', eyes: 'For signature · the President',
     chip: '<b>T. Bill</b> · the briefing',
     enter: [
       { f: 1, all: true, tag: 'vn', s: 'The name’s Bill. T. Bill. Good evening, Mr President.' },
-      { f: 0, rest: true, tag: 'n', s: 'You asked how the AI build-out is to be paid for. This is everybody who lends the money.' },
+      { f: 0, rest: true, tag: 'n', cue: [['the AI build-out', [55, 58]]], s: 'You asked how the AI build-out is to be paid for. This is everybody who lends the money.' },
       { f: 3, rest: true, tag: 'n', s: 'I see to it that they keep lending. I run this machine, Mr President; allow me to show you how.', note: 'Four decisions want your signature.' }
     ],
     /* the loop, in two lines; told step by step it is one press away: the page's own “Fluent” way in (first principles, then the guide's steps), untouched */
     loop: [
-      { f: 2, e: [35, 22, 36, 59, 60, 54, 58, 21], tag: 'n', s: 'Americans buy from the world, and the world’s savings come back into your shares and your bonds. That pays for the build-out, whose orders go abroad again.', aside: 'The loop, step by step' },
-      { f: 1, e: [0, 1, 2], tag: 'n', s: 'It turns only for as long as somebody buys your debt. That is my department.' }
+      { f: 2, e: [35, 22, 36, 59, 60, 54, 58, 21], tag: 'n', cue: [['buy from the world', [35]], ['the world’s savings', [36, 22]], ['your shares', [59]], ['your bonds', [60]], ['pays for the build-out', [54, 58]], ['orders go abroad', [21]]], s: 'Americans buy from the world, and the world’s savings come back into your shares and your bonds. That pays for the build-out, whose orders go abroad again.', aside: 'The loop, step by step' },
+      { f: 1, e: [0, 1, 2], tag: 'n', cue: [['somebody buys your debt', [1, 2, 60]]], s: 'It turns only for as long as somebody buys your debt. That is my department.' }
     ],
     how: 'Your move: pick one and sign it. It happens the moment you do.',
     foot: 'No right answer, no score. What Washington did opens after you sign.',
     calls: [
-      { k: '0-1', tab: 'Funding the deficit', when: 'January 2025', desk: 'The Treasury',
+      { k: '0-1', tab: 'Funding the deficit', mk: 'Deficit', when: 'January 2025', desk: 'The Treasury',
         brief: [
-          { f: 1, e: [0, 36], tag: 'n', s: 'For decades foreign central banks lent you much of what you borrowed, Mr President. Since 2014 they have stopped adding.' },
-          { f: 0, e: [0, 1, 2], tag: 'n', s: 'The deficit has not stopped. Somebody else must buy, and what we sell decides who.' }
+          { f: 1, e: [0, 36], tag: 'n', cue: [['foreign central banks', [36]], ['stopped adding', [0]]], s: 'For decades foreign central banks lent you much of what you borrowed, Mr President. Since 2014 they have stopped adding.' },
+          { f: 0, e: [0, 1, 2], tag: 'n', cue: [['Somebody else must buy', [1, 2]]], s: 'The deficit has not stopped. Somebody else must buy, and what we sell decides who.' }
         ],
         ticket: { say: 'The foreigners have stopped buying, Mr President. Somebody else will have to. Sign one, and I shall see that they do.',
           h: 'The old buyers have stopped buying',
@@ -179,7 +179,7 @@
             { e: [0], s: 'Every long bond wants a buyer, and the old ones have gone.' },
             { e: [10], fl: { Y10: '▲' }, s: 'Long-term rates rise to tempt new ones.' },
             { e: [61, 62], s: 'The new ones buy on borrowed money. Funds in the Caymans, mostly.' },
-            { e: [56, 41], fl: { MTG: '▲' }, f: 4, s: 'And every loan priced off your bonds gets dearer: the AI bonds, the mortgages.' }
+            { e: [56, 41], fl: { MTG: '▲' }, f: 4, cue: [['the AI bonds', [56]], ['the mortgages', [41]]], s: 'And every loan priced off your bonds gets dearer: the AI bonds, the mortgages.' }
           ],
           b: [
             { e: [1], s: 'Money funds take the bills. They hold them as if they were cash.' },
@@ -189,10 +189,10 @@
           ] },
         rec: 'The Treasury sold more bills: 23.0% of its debt outstanding in the market by October 2026. Scott Bessent had called that stimulus in June 2024, before the job was his.',
         src: 'Bills as a share of marketable debt outstanding, October 2026: as stored at the guide’s step 11 (there worded as “of the debt it sells”; it is a share of the debt outstanding). Scott Bessent, remarks at the Manhattan Institute (6 Jun 2024).' },
-      { k: '0-7', tab: 'The repo backstop', when: 'December 2025', desk: 'The Federal Reserve',
+      { k: '0-7', tab: 'The repo backstop', mk: 'Repo', when: 'December 2025', desk: 'The Federal Reserve',
         brief: [
-          { f: 2, e: [66, 1], tag: 'n', s: 'The bills were paid for with cash the money funds had parked at the Fed. That cash is spent.' },
-          { f: 1, e: [67, 7, 62], tag: 'n', s: 'Your Treasury’s own account took $1tn more, and the Fed shrank its books until 1 December 2025. The banks have less to lend each night, so a night’s money costs more.' }
+          { f: 2, e: [66, 1], tag: 'n', cue: [['The bills', [1]], ['parked at the Fed', [66]]], s: 'The bills were paid for with cash the money funds had parked at the Fed. That cash is spent.' },
+          { f: 1, e: [67, 7, 62], tag: 'n', cue: [['Your Treasury’s own account', [67]], ['the Fed shrank its books', [7]], ['less to lend each night', [62]]], s: 'Your Treasury’s own account took $1tn more, and the Fed shrank its books until 1 December 2025. The banks have less to lend each night, so a night’s money costs more.' }
         ],
         ticket: { say: 'Strictly, this one is the Fed’s to sign. I have brought it to you all the same, Mr President.',
           h: 'Banks are running short of cash',
@@ -227,10 +227,10 @@
           ] },
         rec: 'On 10 December 2025 the Fed lifted the limit on its standing repo and began buying bills with new reserves, about $40bn a month at first: “reserve management”. Its mortgage repayments go into bills too, since 1 December 2025. On 9 December 2026 it raised rates to 4.00%–4.25%.',
         src: 'Federal Reserve Bank of New York, statements of 10 Dec 2025 on standing overnight repo operations (newyorkfed.org/markets/opolicy/operating_policy_251210; the $500bn limit ended on 11 Dec 2025) and on reserve management purchases (operating_policy_251210a): about $40bn in the first month; the pace since, New York Fed, The Teller Window (31 Mar 2026). “No change of policy”: John Williams, New York Fed, speech of 7 Nov 2025 (newyorkfed.org/newsevents/speeches/2025/wil251107). Mortgage repayments into bills: New York Fed statement of 29 Oct 2025 (operating_policy_251029); about $15.4bn in the month from 15 Jan 2026 (New York Fed, Treasury securities operational details). The rate: Federal Reserve, FOMC statement of 9 Dec 2026, approved 12 to 0 (federalreserve.gov, release monetary20261209a).' },
-      { k: '0-4', tab: 'The leverage rule', when: '2025', desk: 'The regulators',
+      { k: '0-4', tab: 'The leverage rule', mk: 'Leverage', when: '2025', desk: 'The regulators',
         brief: [
-          { f: 1, e: [2, 61, 63], tag: 'n', s: 'The long bonds went to funds in the Caymans, bought on borrowed money. About $1.85tn of them by the end of 2024.' },
-          { f: 0, e: [62, 2, 8], tag: 'n', s: 'The dealer banks lend them that money, and must bid at every one of your auctions besides. They say they have run out of room.' }
+          { f: 1, e: [2, 61, 63], tag: 'n', cue: [['funds in the Caymans', [61, 63]], ['borrowed money', [62]]], s: 'The long bonds went to funds in the Caymans, bought on borrowed money. About $1.85tn of them by the end of 2024.' },
+          { f: 0, e: [62, 2, 8], tag: 'n', cue: [['lend them that money', [62]], ['every one of your auctions', [2]]], s: 'The dealer banks lend them that money, and must bid at every one of your auctions besides. They say they have run out of room.' }
         ],
         ticket: { say: 'The regulators’ paper, Mr President. The banks would like a little more room.',
           h: 'The banks that buy the debt are running out of room',
@@ -260,10 +260,10 @@
           ] },
         rec: 'The regulators cut it: a final rule of 25 November 2025, in force from 1 April 2026. The rule that would send these trades through a clearing house was adopted in December 2023; its start was put back a year, to 31 December 2026 and 30 June 2027.',
         src: 'The leverage rule: as stored at the guide’s step 21. Clearing: Securities and Exchange Commission, Treasury clearing implementation (sec.gov/securities-topics/treasury-clearing-implementation), read 13 Dec 2026.' },
-      { k: '0-6', tab: 'Long-term rates climb', when: 'August 2026', desk: 'The Treasury',
+      { k: '0-6', tab: 'Long-term rates climb', mk: 'Long end', when: 'August 2026', desk: 'The Treasury',
         brief: [
           { f: 4, e: [56, 41], tag: 'n', s: 'The thirty-year reached 5.34% on 18 August 2026, Mr President. A nineteen-year high.' },
-          { f: 1, e: [56, 58, 41, 29, 62], tag: 'n', s: 'Your AI bonds, the data-centre loans, the mortgages: all are priced off the long end. And much of it is held by funds who sell when prices swing.' }
+          { f: 1, e: [56, 58, 41, 29, 62], tag: 'n', cue: [['Your AI bonds', [56]], ['the data-centre loans', [13, 18]], ['the mortgages', [41]], ['sell when prices swing', [29, 62]]], s: 'Your AI bonds, the data-centre loans, the mortgages: all are priced off the long end. And much of it is held by funds who sell when prices swing.' }
         ],
         ticket: { say: 'The long end is getting away from us, Mr President. You may lean on it, or you may watch.',
           h: 'Long-term interest rates are climbing',
@@ -303,11 +303,69 @@
     close: [
       { f: 1, all: true, tag: 'n', s: 'When the old buyers step back, we do not wait for the market to find new ones. We build them.' },
       /* the cliff (EN-2b): what lasts, what is contingent, and who cannot catch the long bond */
-      { f: 0, e: [1, 7, 61, 62, 8], tag: 'n', s: 'What we built is of two kinds, Mr President. Reserves and bills are durable. The leverage stacked on them is contingent: the basis trade, the repo behind it, the standing repo, the eased leverage rule.' },
-      { f: 4, e: [1, 29, 10], n: ['MMF', 'Y10'], tag: 'n', s: 'And if the long bond falls, the money funds cannot catch it: their rule bars anything that runs past 397 days. There is your cliff.',
+      { f: 0, e: [1, 7, 61, 62, 8], tag: 'n', cue: [['Reserves and bills', [1, 7]], ['the basis trade', [61]], ['the repo behind it', [62]], ['the eased leverage rule', [8]]], s: 'What we built is of two kinds, Mr President. Reserves and bills are durable. The leverage stacked on them is contingent: the basis trade, the repo behind it, the standing repo, the eased leverage rule.' },
+      { f: 4, e: [1, 29, 10], n: ['MMF', 'Y10'], tag: 'n', cue: [['the long bond falls', [10]], ['the money funds', [1]]], s: 'And if the long bond falls, the money funds cannot catch it: their rule bars anything that runs past 397 days. There is your cliff.',
         src: 'Securities and Exchange Commission, Rule 2a-7 (17 CFR 270.2a-7(d)(1)): a money market fund may acquire no instrument with a remaining maturity of more than 397 calendar days, and its portfolio may average no more than 60. Read at ecfr.gov on 14 Dec 2026.' },
       { f: 0, rest: true, tag: 'n', s: 'So it is fragile, and you have seen where it breaks. That is no oversight, Mr President: the fragility is useful.' },
       { f: 3, all: true, thesis: true, tag: 'n', s: 'That is how your AI build-out is financed. The room is yours.' }
-    ]
+    ],
+
+    /* ---------- the Treasury desk (19 Dec 2026): what T. Bill says outside the briefing. All drafts ('n') for Elias to rewrite. ----------
+       idle: the desk with nothing open, by tab. node: one sentence the moment an actor or a gauge is pressed; {id} is that indicator's own value,
+       read from the page when he speaks, so a figure here can never differ from the map's. Every other figure stands in the actor's own card
+       (its description, its tiles or the line it gives), with its date and source there. dispatch: his word beside each page of an episode;
+       the dated text beside it is the page's own and is not his. */
+    idle: {
+      plays: { f: 1, s: 'The room is yours, Mr President. Press any box on the board and I shall tell you what it is, or open a dispatch.' },
+      levers: { f: 0, s: 'Every lever has a hand that pulls it. Pull one, Mr President, and watch who moves.' },
+      done: { f: 2, s: 'That file is closed, Mr President. Another?' }
+    },
+    node: {
+      CHP: [2, 'They fill the orders, Mr President: computers and parts at $601bn a year, and the dollars come home as savings.'],
+      EXP: [0, 'They make what your shoppers buy, and they are paid in dollars, which is rather the point.'],
+      OFF: [4, 'They hold {off}, Mr President, $164bn less than a year before. I have stopped expecting flowers.'],
+      GOV: [3, 'Friends with something to lose: $550bn pledged from Tokyo, $350bn from Seoul. We call it partnership.'],
+      SAV: [2, 'Other people’s pensions, Mr President. They buy your shares and your bonds, and they ask for very little.'],
+      YEN: [1, 'The yen stands at {yen}. If it falls too far Tokyo sells Treasuries to save it, so on 31 July we bought yen together.'],
+      DUA: [3, 'They keep your dollars on a telephone, without a US bank, and by law the tokens pay them nothing.'],
+      CGR: [0, 'They wrote the law that makes every stablecoin issuer hold cash and short Treasuries. I sent a note of thanks.'],
+      WH: [1, 'Your own house, Mr President. The tariffs, the export controls and the investment pledges all leave from here.'],
+      TSY: [1, 'My department. Bills are {bills} of the debt in the market, and with the other hand we buy back long bonds.'],
+      REG: [3, 'They cut the leverage rule for the largest banks from April 2026. There is always room for one more Treasury.'],
+      FED: [0, 'Independent, as everyone will tell you. The banks keep {res} with it, and when cash runs short it opens the tap.'],
+      MMF: [2, 'They hold bills as if they were cash, Mr President. It is the kindest thing anyone does for this department.'],
+      BNK: [3, 'They bid at your auctions, lend to the funds that buy the rest, and chair the committee that advises me on both.'],
+      STB: [3, '{stb} of dollar tokens, backed mostly by bills and repo. The issuer keeps the yield; the holder keeps the token.'],
+      CEN: [0, 'An address rather than an owner: the Treasuries booked here rose $245bn in a year, for clients who live elsewhere.'],
+      HFD: [4, '{basis} of your bonds in the basis trade, carried on overnight money. Splendid buyers, until the night it is not renewed.'],
+      INS: [0, 'Long money in search of yield. US life insurers held $85.2bn of AI-linked investments at the end of June 2026.'],
+      PCR: [3, 'They pay for data centres off the platforms’ balance sheets. Out of sight is a financing technique, Mr President.'],
+      Y10: [4, '{y10}, the October average. Every bond and loan behind the build-out is priced off it, and the mortgages besides.'],
+      MOV: [1, 'The MOVE stands at {move}. When this needle jumps, the funds on borrowed money must sell, and what they sell is your bonds.'],
+      MKM: [3, 'They trade your statements in milliseconds, Mr President, which is faster than anyone here can check them.'],
+      HYP: [2, '{capex} of spending planned for 2026. Their own cash no longer covers it, which is where my department comes in.'],
+      LAB: [0, 'They sign for the computers now, on contracts of several years. The revenue is expected to follow.'],
+      SPX: [1, '{ai} of the S&P 500, Mr President. While it rises, the top tenth spend and the window for new shares stays open.'],
+      ISS: [2, '{shr} of new shares in twelve months. The window is open while prices rise, and nobody asks me when it closes.'],
+      BND: [2, '{bnd} of new bonds in twelve months, every one of them priced off your Treasury.'],
+      CON: [0, 'Your shoppers, Mr President: {con} of the economy, and the customer of last resort for everyone else’s factories.'],
+      TOP: [3, 'They own 88% of household stocks and do more than 45% of the spending. One keeps the market up, and they keep shopping.'],
+      MTG: [4, '{mtg} on a thirty-year mortgage. This is where the long bond meets the voter.'],
+      SVR: [4, 'They save {save} of their income. There is not much cushion in that chair, Mr President.'],
+      FUEL: [4, 'Diesel at {diesel}, up 77% in a year: a tax, Mr President, and not even one of ours.'],
+      OIL: [1, '{brent} a barrel, after a peak near $118 in late March. It reaches my ten-year sooner than it reaches the pump.'],
+      HOR: [4, 'About a fifth of the world’s oil went through there, until 28 February 2026.'],
+      PET: [3, 'For decades they sold us the oil and put the proceeds in our markets. An elegant arrangement, the petrodollar.'],
+      ENG: [2, 'Emergency stocks, a waiver, a naval escort: what one reaches for when the price will not take instruction.'],
+      INF: [0, '{pce} a year in the third quarter. It is the one number on this board the Fed listens to before it listens to me.']
+    },
+    dispatch: {
+      oil: [[4, 'The strait is shut, Mr President. The long end will hear of it by lunch.'], [1, 'We opened the reserves and looked away from some Russian cargoes. The price was not impressed.'], [3, 'One need not produce a barrel to move the price. A statement will do, if the machines are listening.'], [4, 'And here it reaches the pump, where everybody reads it.'], [4, 'Dearer oil, dearer money. The Fed raised, and the ten-year did the rest.'], [1, 'If the shopper stops, the dollars stop coming back. I should rather he did not stop.']],
+      calm: [[4, 'Splendid buyers, until bond prices moved. Then the Fed bought what they threw out.'], [3, 'A tariff met the bond market, Mr President. The bond market was heard within the week.']],
+      door: [[0, 'Two desks, one corridor. This one sells the bills, that one buys them.'], [3, 'One does keep meeting the same people, Mr President.'], [3, 'Mr Miran kept both chairs for four and a half months. Unpaid in one of them, naturally.'], [0, 'I should not call it coordination. I should call it a shared education.']],
+      issue: [[2, 'When the cash runs short, one sells a little of the company. They sold rather a lot.'], [1, 'Shares or bonds, Mr President, both answer to my long end.']],
+      yen: [[0, 'Tokyo may have two of the three. The currency is paying for the third.'], [2, 'We bought yen together. It is cheaper than watching them sell Treasuries.']],
+      pledge: [[3, 'We raised the tariff, and they offered to invest. One hardly had to ask.'], [0, 'In the accounts, no. The accounts are very particular about this.'], [3, 'The accounts were never the point, Mr President.']]
+    }
   };
 })();

@@ -91,13 +91,15 @@ const AUDITOR = () => {
     if (g.getAttribute('aria-label') !== I.k + ': later in the guide') leaks.push(where + ' is read out: ' + g.getAttribute('aria-label'));
   });
   /* the Indicators button and, on phones, the in-play strip */
-  const nR = inds.filter(reached).length, btn = cock.querySelector('#isx-b1ind b'), all = cock.querySelector('#isx-b1play .ipc.all'), chips = [...cock.querySelectorAll('#isx-b1play .ipc:not(.all)')].filter(shown);
-  if (btn && btn.textContent !== nR + ' / ' + inds.length) leaks.push('the Indicators button counts ' + btn.textContent + '; the guide has reached ' + nR);
-  if (all && shown(all) && !new RegExp(!nR ? '0 of ' + inds.length : nR < inds.length ? 'All ' + nR + ' of ' + inds.length : 'All ' + inds.length + ' indicators').test(all.textContent)) leaks.push('the strip counts “' + all.textContent.trim() + '”; the guide has reached ' + nR);
+  const MS = inds.filter(I => !I.slot), nR = MS.filter(reached).length, btn = cock.querySelector('#isx-b1ind b'), all = cock.querySelector('#isx-b1play .ipc.all'), chips = [...cock.querySelectorAll('#isx-b1play .ipc:not(.all)')].filter(shown);
+  /* Treasury Desk round (19 Dec 2026): the button is the desk's ticker; its count (spoken) is of measured series, and no gauge shows a figure before its step */
+  if (btn && btn.textContent !== nR + ' / ' + MS.length) leaks.push('the ledger button counts ' + btn.textContent + '; the guide has reached ' + nR);
+  cock.querySelectorAll('#isx-b1ind .tk').forEach(k => { const I = IX[k.dataset.tk], v = k.querySelector('i').textContent; if (reached(I) ? k.hidden || !/\d/.test(v) : !k.hidden || v) leaks.push('the ticker’s “' + I.k + '” ' + (reached(I) ? 'is missing' : 'is shown before its step: ' + v)); });
+  if (all && shown(all) && !new RegExp(!nR ? '0 of ' + MS.length : nR < MS.length ? nR + ' of ' + MS.length : '· 31 series').test(all.textContent)) leaks.push('the strip counts “' + all.textContent.trim() + '”; the guide has reached ' + nR);
   chips.forEach(c => { const I = IX[c.dataset.ipc], v = c.querySelector('b').textContent; if (!reached(I) && (/\d/.test(v) || !c.classList.contains('fl'))) leaks.push('strip chip “' + I.k + '” is shown before its step: ' + v); if (reached(I) && !/\d/.test(v) && !I.slot) leaks.push('strip chip “' + I.k + '” has no value'); });
   return { line: S.line, beat: S.beat, title: S.beat >= 0 && !done ? L.steps[S.beat].t : S.beat < 0 ? '(opening card)' : '(closing card)', reached: cum ? [cum.n.length, cum.e.length, cum.l.length] : 'all',
     onMap: [fns.filter(g => !g.classList.contains('s4dim')).length, fes.filter(p => +getComputedStyle(p).opacity > .02).length], valueLines: onMap,
-    indicators: [vals, inds.length - nR], chips: chips.length, leaks };
+    indicators: [vals, inds.length - inds.filter(reached).length], chips: chips.length, leaks };
 };
 
 (async () => {
@@ -277,7 +279,7 @@ const AUDITOR = () => {
       });
       ok('no early reveal: an actor’s dossier at step 12 carries only the indicators the guide has reached', dos.length === 0, dos);
       await click(q, '#isx-b1ind'); await q.waitForTimeout(300);
-      const lad = await js(q, () => { const S = ISX.sim, E = new Set(S.lines[0].steps[11].e), l = document.getElementById('isx-b1led'), later = [...l.querySelectorAll('.lr.ind.later')]; return { open: !l.hidden, later: later.length, should: S.indicators.filter(I => !I.rel.some(i => E.has(i))).length, digits: later.filter(x => x.querySelector('b').textContent !== '·' || !/Later in the guide/.test(x.textContent) || /\d/.test(x.textContent.replace(x.querySelector('.ln').textContent, ''))).length, details: later.filter(x => x.querySelector('.ld, button')).length, how: !!l.querySelector('.lsrc3'), tips: [...l.querySelectorAll('.lr.ind:not(.later) .b1tip li.later')].length, figsLater: l.querySelectorAll('.lr.later:not(.ind)').length }; });
+      const lad = await js(q, () => { const S = ISX.sim, E = new Set(S.lines[0].steps[11].e), l = document.getElementById('isx-b1led'), later = [...l.querySelectorAll('.lr.ind.later')]; return { open: !l.hidden, later: later.length, should: S.indicators.filter(I => !I.slot && !I.rel.some(i => E.has(i))).length, digits: later.filter(x => x.querySelector('b').textContent !== '·' || !/Later in the guide/.test(x.textContent) || /\d/.test(x.textContent.replace(x.querySelector('.ln').textContent, ''))).length, details: later.filter(x => x.querySelector('.ld, button')).length, how: !!l.querySelector('.lsrc3'), tips: [...l.querySelectorAll('.lr.ind:not(.later) .b1tip li.later')].length, figsLater: l.querySelectorAll('.lr.later:not(.ind)').length }; });
       ok('no early reveal: the role ledger, opened at step 12, keeps unreached rows to a name and “Later in the guide”; the source layer waits', lad.open && lad.later === lad.should && lad.later > 0 && lad.digits === 0 && lad.details === 0 && !lad.how, lad);
       /* an other path borrows actors and gauges from later in the guide. Fix round (14 Nov 2026): they carry their figures (the decisions now come
          early, and Elias wants the statistics on the map); indicators the chain does not touch stay hidden (tools/b1-check.js walks every chain) */
@@ -310,12 +312,12 @@ const AUDITOR = () => {
     ok('back to the guide: one click, and the guide is at the step it was left on (its first), with no entry card', await js(p, () => ISX.sim.mode === 'story' && ISX.sim.beat === 0 && !document.querySelector('#isx-gentry')));
     await js(p, () => document.querySelector('#isx-s2bar [data-rt-t="0:0"]').click()); await p.waitForTimeout(300);   /* the guide's first step, from the bar (the skip link is gone) */
     for (let i = 0; i < 30 && (await where(p)).beat < 11; i++) { await fwd(p); await p.waitForTimeout(160); }
-    await click(p, '[data-s4tab="plays"]'); await p.waitForTimeout(500); await click(p, '#isx-cock .pchip', 2); await p.waitForTimeout(300); await click(p, '#isx-pn'); await p.waitForTimeout(300);
+    await click(p, '[data-s4tab="plays"]'); await p.waitForTimeout(500); await click(p, '#isx-cock .pchip', 2); await p.waitForTimeout(300); await click(p, '#isx-pn'); await p.waitForTimeout(300); await js(p, () => document.getElementById('isx-pclr').click()); await p.waitForTimeout(200);   /* Treasury Desk round: while a dispatch is open the bar turns its pages; closed, it leads back to the guide */
     const lab = await js(p, () => document.querySelector('#isx-s2bar .rt-nx.ret').textContent.replace(/\s+/g, ' ').trim());
     await click(p, '[data-s4tab="levers"]'); await p.waitForTimeout(400); await click(p, '#isx-s2tray-lev .lv', 3); await p.waitForTimeout(300);
     await click(p, '#isx-s2bar .rt-nx.ret'); await p.waitForTimeout(600);
     const res = await js(p, () => ({ mode: ISX.sim.mode, beat: ISX.sim.beat, cnt: (document.querySelector('.sn-cnt') || {}).textContent, lit: document.querySelectorAll('#isx-rmap .fe.on').length, sel: document.querySelectorAll('.lv.on, .pchip.on').length }));
-    ok('back to the guide: after an episode in the tray and a lever, the guide picks up at the step it was left on (12 of 43), and the bar said so', res.mode === 'story' && res.beat === 11 && /^12\s*\/\s*43$/.test((res.cnt || '').trim()) && /step 12 of 43/.test(lab) && res.sel === 0, { res, lab });
+    ok('back to the guide: after an episode in the tray and a lever, the guide picks up at the step it was left on (12 of 43), and the bar named its act, not a count', res.mode === 'story' && res.beat === 11 && /^12\s*\/\s*43$/.test((res.cnt || '').trim()) && /Back to the guide\s*Act I+ · /.test(lab) && !/of 43/.test(lab) && res.sel === 0, { res, lab });
     ok('no page errors (the way back)', p._errs.length === 0, p._errs); await p.context().close();
   }
 
@@ -328,17 +330,17 @@ const AUDITOR = () => {
   for (const [w, h] of [[1440, 900], [1280, 760], [1024, 768], [768, 1024]]) {
     let p = await page({}, { w, h });
     const o = await js(p, onMap);
-    ok(`${w} px, the guide’s first step (no opening card since 19 Nov): 8 sockets, one tag, no gauge value; the Indicators button counts “1 / 24”, clear of the card and the bar; no rail, no strip`, o.live === 0 && o.sockets === 8 && o.tags === 1 && o.btn === '1 / 24' && o.btnShown && o.btnClear && !o.strip && o.old === 0, o);
+    ok(`${w} px, the guide’s first step (no opening card since 19 Nov): 8 sockets, one tag, no gauge value; the Indicators button counts “1 / 23” (measured series), clear of the card and the bar; no rail, no strip`, o.live === 0 && o.sockets === 8 && o.tags === 1 && o.btn === '1 / 23' && o.btnShown && o.btnClear && !o.strip && o.old === 0, o);
     await p.context().close(); p = await page({}, { w, h, pos: '{"l":0,"b":9}' });
     const g = await js(p, onMap);
-    ok(`${w} px, step 10: 1 gauge node carries its value, 6 tags hang under their actors, the button reads “7 / 24” (clarity build: the loop comes first) and is clear of the card and the bar`, g.live === 1 && g.sockets === 7 && g.tags === 6 && g.btn === '7 / 24' && g.btnShown && g.btnClear && !g.strip, g);
+    ok(`${w} px, step 10: 1 gauge node carries its value, 6 tags hang under their actors, the button reads “7 / 23” (clarity build: the loop comes first) and is clear of the card and the bar`, g.live === 1 && g.sockets === 7 && g.tags === 6 && g.btn === '7 / 23' && g.btnShown && g.btnClear && !g.strip, g);
     ok(`${w} px: the view does not scroll vertically`, !g.scrollY, g);
     await click(p, '[data-s4tab="plays"]'); await p.waitForTimeout(700);
     const f = await js(p, onMap);
-    ok(`${w} px, full view: all 8 gauge nodes and 15 tags with their values; “24 / 24”`, f.live === 8 && f.tags === 15 && f.btn === '24 / 24' && f.btnClear, f);
+    ok(`${w} px, full view: all 8 gauge nodes and 15 tags with their values; “23 / 23”`, f.live === 8 && f.tags === 15 && f.btn === '23 / 23' && f.btnClear, f);
     await click(p, '#isx-b1ind'); await p.waitForTimeout(300);
     const l = await js(p, onMap);
-    ok(`${w} px: the Indicators button opens the role ledger with 24 rows`, l.led && l.rows === 24 && await js(p, () => { const r = document.getElementById('isx-b1led').getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth + 1 && r.top >= 0 && r.bottom <= innerHeight + 1; }), l);
+    ok(`${w} px: the ticker opens the data ledger with 23 indicator rows`, l.led && l.rows === 23 && await js(p, () => { const r = document.getElementById('isx-b1led').getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth + 1 && r.top >= 0 && r.bottom <= innerHeight + 1; }), l);
     ok(`no page errors (${w} px)`, p._errs.length === 0, p._errs); await p.context().close();
   }
   { /* phones: the strip under the map carries only what the step moves, then the way to all of them */
@@ -346,20 +348,20 @@ const AUDITOR = () => {
       return { shown: v(s), chips: chips.map(c => [c.dataset.ipc, c.querySelector('b').textContent, c.querySelector('em').textContent]), all: all.textContent.trim(), h: Math.round(sr.height), below: sr.top >= map.bottom - 1, wide: s.scrollWidth > s.clientWidth, pageWide: document.scrollingElement.scrollWidth > innerWidth + 1, btn: v(document.getElementById('isx-b1ind')), mapVals: [...document.querySelectorAll('#isx-rmap [data-gv]')].filter(x => x.textContent.trim()).length, barFixed: getComputedStyle(document.getElementById('isx-s2bar')).position, barBottom: Math.round(innerHeight - bar.bottom) }; };
     let p = await page({}, { w: 390, h: 844, touch: true });
     const o = await js(p, strip);
-    ok('390 px, the guide’s first step: the strip holds the one indicator it moves and the way to the rest (“1 of 24”)', o.shown && o.chips.length === 1 && o.chips[0][0] === 'con' && /1 of 24/.test(o.all) && o.mapVals <= 1 && !o.btn, o);
+    ok('390 px, the guide’s first step: the strip holds the one indicator it moves and the way to the rest (“1 of 23”)', o.shown && o.chips.length === 1 && o.chips[0][0] === 'con' && /1 of 23/.test(o.all) && o.mapVals <= 1 && !o.btn, o);
     await p.context().close(); p = await page({}, { w: 390, h: 844, touch: true, pos: '{"l":0,"b":9}' });
     const g = await js(p, strip), play10 = await js(p, () => { const S = ISX.sim, L = S.lines[0], now = new Set(L.steps[9].e), prev = new Set(L.steps[8].e), fresh = [...now].filter(i => !prev.has(i)); return S.indicators.filter(I => I.rel.some(i => fresh.includes(i))).map(I => I.id); });
-    ok('390 px, step 10: one chip per indicator the step moves (name, value, role), then “All 7 of 24”; one row under the map; the page does not scroll sideways', g.chips.length > 0 && g.chips.every(c => (/\d/.test(c[1]) || c[0] === 'haircut') && /setting|conduit|stress gauge|outcome|first moved here/.test(c[2])) && /All 7 of 24/.test(g.all) && g.h <= 66 && g.below && !g.pageWide, g);
+    ok('390 px, step 10: one chip per indicator the step moves (name, value, role), then “7 of 23”; one row under the map; the page does not scroll sideways', g.chips.length > 0 && g.chips.every(c => (/\d/.test(c[1]) || c[0] === 'haircut') && /setting|conduit|stress gauge|outcome|first moved here/.test(c[2])) && /7 of 23/.test(g.all) && g.h <= 66 && g.below && !g.pageWide, g);
     ok('390 px, step 10: the chips are the indicators in play, no fixed set', g.chips.map(c => c[0]).sort().join() === (await js(p, () => [...document.querySelectorAll('#isx-rmap .gn.play, #isx-rmap .gt.play')].flatMap(x => x.dataset.ind.split(' ')).sort().join())), { chips: g.chips, play10 });
     await p.context().close(); p = await page({}, { w: 390, h: 844, touch: true, pos: '{"l":0,"b":21}' });
     const t = await js(p, strip);
-    ok('390 px, step 22: bond volatility arrives as “first moved here”, the basis trade is in play', t.chips.some(c => c[0] === 'move' && c[2] === 'first moved here') && t.chips.some(c => c[0] === 'basis') && /All 16 of 24/.test(t.all), t);
+    ok('390 px, step 22: bond volatility arrives as “first moved here”, the basis trade is in play', t.chips.some(c => c[0] === 'move' && c[2] === 'first moved here') && t.chips.some(c => c[0] === 'basis') && /1[56] of 23/.test(t.all), t);
     /* clarity build: diesel and inflation first move in the episode “The oil shock”, at its fourth and third step */
     { const q = await page({}, { w: 390, h: 844, touch: true, pos: '{"l":14,"b":3}' }), e = await js(q, strip);
-      ok('390 px, the oil shock, step 4: diesel arrives as “first moved here”, inflation is in play', await js(q, () => ISX.sim.lines[ISX.sim.line].ep === 'oil') && e.chips.some(c => c[0] === 'diesel' && c[2] === 'first moved here') && e.chips.some(c => c[0] === 'pce') && /All \d+ of 24/.test(e.all) && q._errs.length === 0, e); await q.context().close(); }
+      ok('390 px, the oil shock, step 4: diesel arrives as “first moved here”, inflation is in play', await js(q, () => ISX.sim.lines[ISX.sim.line].ep === 'oil') && e.chips.some(c => c[0] === 'diesel' && c[2] === 'first moved here') && e.chips.some(c => c[0] === 'pce') && /\d+ of 23/.test(e.all) && q._errs.length === 0, e); await q.context().close(); }
     await js(p, () => document.querySelector('#isx-b1play .ipc.all').click()); await p.waitForTimeout(350);
     const sh = await js(p, () => { const l = document.getElementById('isx-b1led'), v = e => e.getClientRects().length > 0, r = l.getBoundingClientRect(); return { open: !l.hidden, tabs: [...l.querySelectorAll('.ltabs [data-ltab]')].filter(v).length, cols: [...l.querySelectorAll('.lcol')].filter(v).length, rows: l.querySelectorAll('.lr.ind').length, full: r.left <= 1 && r.right >= innerWidth - 1 && r.height > innerHeight * .7 }; });
-    ok('390 px: “All … ›” opens the ledger as a sheet: the four roles as tabs, one role at a time, 24 rows in all', sh.open && sh.tabs === 4 && sh.cols === 1 && sh.rows === 24 && sh.full, sh);
+    ok('390 px: “All … ›” opens the ledger as a sheet: the four roles as tabs, one role at a time, 23 rows in all', sh.open && sh.tabs === 4 && sh.cols === 1 && sh.rows === 23 && sh.full, sh);
     await js(p, () => document.querySelector('#isx-b1led [data-ltab="conduit"]').click()); await p.waitForTimeout(150);
     ok('390 px: a role tab switches the column', await js(p, () => { const v = e => e.getClientRects().length > 0, c = [...document.querySelectorAll('#isx-b1led .lcol')].filter(v); return c.length === 1 && c[0].dataset.role === 'conduit' && c[0].querySelectorAll('.lr.ind').length === 8; }));
     ok('no page errors (390 px)', p._errs.length === 0, p._errs); await p.context().close();
@@ -372,18 +374,18 @@ const AUDITOR = () => {
     const p = await page({ 'isx-sim-mode': 'full' });
     await click(p, '#isx-b1ind'); await p.waitForTimeout(350);
     const L = await js(p, () => { const l = document.getElementById('isx-b1led'), v = e => !!e && e.getClientRects().length > 0 && (!e.checkVisibility || e.checkVisibility()), rows = [...l.querySelectorAll('.lr.ind')], bar = document.getElementById('isx-s2bar').getBoundingClientRect(), r = l.getBoundingClientRect();
-      return { open: !l.hidden, rows: rows.length, per: [...l.querySelectorAll('.lcol')].map(g => g.querySelectorAll('.lr.ind').length), roles: [...l.querySelectorAll('.lcol h4 b')].map(e => e.textContent), three: rows.filter(x => x.querySelector('.ln').textContent.length > 2 && /\d/.test(x.querySelector('.lrb > b').textContent) && /^(step|first principles) \d+|^[A-Z][a-z -]+, step \d+/.test(x.querySelector('.lrb > em').textContent)).length, detailsShown: [...l.querySelectorAll('.ld')].filter(v).length, srcShown: v(l.querySelector('.lsrc3')), slots: l.querySelectorAll('.lr.slot').length, slotDigits: [...l.querySelectorAll('.lr.slot')].filter(x => !/not yet measured/.test(x.textContent) || /\d/.test(x.textContent)).length, figs: l.querySelectorAll('.lr.fig').length, sectors: l.querySelectorAll('.secb3').length, link: /Settings move the conduits; conduits carry them to the outcomes; stress gauges say when a conduit can snap; outcomes feed back into the settings: inflation moved the policy rate on 16 September 2026\./.test(l.querySelector('.lfoot').textContent), source: !!l.querySelector('.lsrcd .lsrc3'), fit: l.scrollHeight <= l.clientHeight + 1, aboveBar: r.bottom <= bar.top + 1, inside: r.top >= 0 && r.left >= 0 && r.right <= innerWidth };
+      return { open: !l.hidden, rows: rows.length, per: [...l.querySelectorAll('.lcol')].map(g => g.querySelectorAll('.lr.ind').length), roles: [...l.querySelectorAll('.lcol h4 b')].map(e => e.textContent), three: rows.filter(x => x.querySelector('.ln').textContent.length > 2 && /\d/.test(x.querySelector('.lrb > b').textContent) && /\d/.test(x.querySelector('.lrb > em').textContent)).length, detailsShown: [...l.querySelectorAll('.ld')].filter(v).length, srcShown: v(l.querySelector('.lsrc3')), slots: l.querySelectorAll('.lslots .lr.slot').length, inCols: l.querySelectorAll('.lcols .lr.slot').length, slotDigits: [...l.querySelectorAll('.lr.slot')].filter(x => !/Not measured on this page yet/.test(x.textContent)).length, shut: !l.querySelector('.lslots').open, figs: l.querySelectorAll('.lr.fig').length, sectors: l.querySelectorAll('.secb3').length, link: /Settings move the conduits; conduits carry them to the outcomes; stress gauges say when a conduit can snap; outcomes feed back into the settings: inflation moved the policy rate on 16 September 2026\./.test(l.querySelector('.lfoot').textContent), source: !!l.querySelector('.lsrcd .lsrc3'), fit: l.scrollHeight <= l.clientHeight + 1, aboveBar: r.bottom <= bar.top + 1, inside: r.top >= 0 && r.left >= 0 && r.right <= innerWidth };
     });
-    ok('ledger: all 24 indicators in four roles: Settings, Conduits, Stress gauges, Outcomes · balances (3, 8, 3, 10)', L.open && L.rows === 24 && L.per.join() === '3,8,3,10' && L.roles.join() === 'Settings,Conduits,Stress gauges,Outcomes · balances', L);
-    ok('ledger: each row shows a name, a value and its first step (a step of the guide, or an episode and its step); breakdowns and the source layer are closed', L.three === 23 && L.detailsShown === 0 && !L.srcShown, L);
-    ok('ledger: nothing was dropped: 6 slots not yet measured (never a number), 8 figures from elsewhere, the source layer, 5 sectors, the link between the roles', L.slots === 6 && L.slotDigits === 0 && L.figs === 8 && L.sectors === 5 && L.link && L.source, L);
+    ok('ledger: the 23 measured indicators in four roles: Settings, Conduits, Stress gauges, Outcomes · balances (3, 8, 2, 10)', L.open && L.rows === 23 && L.per.join() === '3,8,2,10' && L.roles.join() === 'Settings,Conduits,Stress gauges,Outcomes · balances', L);
+    ok('ledger: each row shows a name, a value and its date; breakdowns and the source layer are closed', L.three === 23 && L.detailsShown === 0 && !L.srcShown, L);
+    ok('ledger: nothing was dropped: 7 series not measured yet wait in a shut fold at the foot, none in the columns, 8 figures from elsewhere, the source layer, 5 sectors, the link between the roles', L.slots === 7 && L.inCols === 0 && L.shut && L.slotDigits === 0 && L.figs === 8 && L.sectors === 5 && L.link && L.source, L);
     ok('ledger: fits 1440×900 without scrolling, clear of the bar', L.fit && L.aboveBar && L.inside, L);
-    await click(p, '#isx-b1led .lrb[data-led]', 4); await p.waitForTimeout(150);
-    const d1 = await js(p, () => { const l = document.getElementById('isx-b1led'), b = l.querySelectorAll('.lrb[data-led]')[4], d = document.getElementById(b.getAttribute('aria-controls')); return { exp: b.getAttribute('aria-expanded'), shown: !d.hidden, src: /Source: /.test(d.textContent), moved: /Moved by|Moves/.test(d.textContent), find: !!d.querySelector('.lfind'), text: d.textContent.length }; });
-    await click(p, '#isx-b1led .lrb[data-led]', 9); await p.waitForTimeout(150);
-    const d2 = await js(p, () => [...document.querySelectorAll('#isx-b1led .lrb[aria-expanded="true"]')].length);
-    ok('ledger: a click on a row opens its breakdown (what moves it, what it moves, the source) and the way to it on the map; one row open at a time', d1.exp === 'true' && d1.shown && d1.src && d1.moved && d1.find && d1.text > 60 && d2 === 1, { d1, d2 });
-    await js(p, () => document.querySelector('#isx-b1led .lrb[aria-expanded="true"]').parentNode.querySelector('.lfind').click()); await p.waitForTimeout(350);
+    await click(p, '#isx-b1led .lsx[data-led]', 4); await p.waitForTimeout(150);
+    const d1 = await js(p, () => { const l = document.getElementById('isx-b1led'), b = l.querySelectorAll('.lsx[data-led]')[4], d = document.getElementById(b.getAttribute('aria-controls')); return { exp: b.getAttribute('aria-expanded'), shown: !d.hidden, src: /Source: /.test(d.textContent), moved: /Moved by|Moves/.test(d.textContent), find: !!d.querySelector('.lfind'), text: d.textContent.length }; });
+    await click(p, '#isx-b1led .lsx[data-led]', 9); await p.waitForTimeout(150);
+    const d2 = await js(p, () => [...document.querySelectorAll('#isx-b1led .lsx[aria-expanded="true"]')].length);
+    ok('ledger: a row’s arrow opens its breakdown (what moves it, what it moves, the source) and the way to it on the map; one row open at a time', d1.exp === 'true' && d1.shown && d1.src && d1.moved && d1.find && d1.text > 60 && d2 === 1, { d1, d2 });
+    await js(p, () => document.querySelector('#isx-b1led .lsx[aria-expanded="true"]').parentNode.querySelector('.lfind').click()); await p.waitForTimeout(350);
     ok('ledger: “Find it on the map” closes the ledger and selects the node', await js(p, () => document.getElementById('isx-b1led').hidden && !!document.querySelector('#isx-rmap .fn.sel') && !document.getElementById('isx-rside').hidden));
     await p.keyboard.press('Escape'); await click(p, '#isx-b1ind'); await p.waitForTimeout(250); await p.keyboard.press('Escape'); await p.waitForTimeout(200);
     ok('ledger: Esc closes it', await js(p, () => document.getElementById('isx-b1led').hidden && !document.getElementById('isx-cock').classList.contains('led-open')));

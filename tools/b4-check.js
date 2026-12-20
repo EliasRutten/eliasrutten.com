@@ -261,7 +261,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
         return { bad: [...new Set(bad)], bars };
       });
       ok(`8 · ${hash}${way ? ' (' + way + ')' : ''}: every button, link-button and summary is 24, 36, 44 or 56 px tall`, !r.bad.length, r.bad);
-      ok(`8 · ${hash}${way ? ' (' + way + ')' : ''}: the bar is 56 px`, r.bars.every(h => Math.abs(h - 56) <= 1), r.bars);
+      ok(`8 · ${hash}${way ? ' (' + way + ')' : ''}: the bar is 56 px (in the simulator’s full view it is the 42 px foot of the Treasury Desk’s console, 19 Dec 2026)`, r.bars.every(h => Math.abs(h - (hash === '#simulator' && way === 'map' ? 42 : 56)) <= 1), r.bars);
       await done(p);
     }
   }
@@ -307,6 +307,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
         const m = await p.evaluate(() => { const b = innerWidth <= 760 ? document.querySelector('#isx-b4row [data-mis]') : document.getElementById('isx-mis'); b.scrollIntoView({ block: 'center' }); b.click(); });
         await sleep(250);
         const q = await p.evaluate(() => { const pn = document.getElementById('isx-mpanel'), ref = document.getElementById('isx-mp-ref').textContent, link = (ref.match(/Link: (\S+)/) || [])[1] || '', slug = (ref.match(/Ref: (\S+)/) || [])[1] || ''; return { open: !pn.hidden, ref, link, slug, sub: pn.querySelector('.b4go').href }; });
+        /* Treasury Desk round (19 Dec 2026): in the simulator the essay's button left the control bar for “Just the thesis”, one press away */
+        if (w > 760 && slug.startsWith('simulator')) { const out = !r.es; await p.evaluate(() => { const x = document.querySelector('#isx-mpanel .dx, #isx-mpanel [data-misx], #isx-mpanel button[aria-label^="Close"]'); if (x) x.click(); document.getElementById('isx-tv-b0').click(); }); await sleep(700); r.es = out && await p.evaluate(() => { const e = document.getElementById('isx-dk-es'); return !!e && e.getClientRects().length > 0; }); await p.evaluate(() => document.getElementById('isx-tv-b0').click()); await sleep(400); }
         const why = [];
         if (!r.es) why.push('no essay link'); if (!r.inEssays) why.push('essay not in ESSAYS'); if (!r.named) why.push('label does not name it');
         if (!r.cup) why.push('no Buy Me a Coffee link'); if (!r.mis) why.push('no “See a mistake?”');

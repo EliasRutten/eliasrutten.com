@@ -2406,6 +2406,7 @@ button.res:hover { transform: none; box-shadow: none; }
 <link rel="stylesheet" href="/imperial-stack/v2/en5-maps.css">
 <link rel="stylesheet" href="/imperial-stack/v2/en5-compare.css">
 <link rel="stylesheet" href="/imperial-stack/v2/cinema.css">
+<link rel="stylesheet" href="/imperial-stack/v2/desk.css">
 
 <noscript><style>.isx.booting > .wrap { visibility: visible; } .isx.booting::before, .isx.booting::after { display: none; }</style><p style="margin:16px;color:#cfd9e2;font:15px/1.5 system-ui,sans-serif">The interactive map needs JavaScript. The text below the map explains what it shows.</p></noscript>
 <div class="isx booting" id="isx-root"><div class="wrap">
@@ -2562,6 +2563,7 @@ button.res:hover { transform: none; box-shadow: none; }
 <script src="/imperial-stack/v2/perf.js"></script>
 <script src="/imperial-stack/v2/cinema.js"></script>
 <script src="/imperial-stack/v2/route.js"></script>
+<script src="/imperial-stack/v2/wire.js"></script>
 <script async src="/imperial-stack/vendor/globe.gl-2.41.4.min.js" onload="window.__isxGlib='ok';window.dispatchEvent(new Event('isx-glib'))" onerror="window.__isxGlib='err';window.dispatchEvent(new Event('isx-glib'))"></script>
 <script>
 (() => {
@@ -2658,7 +2660,7 @@ const sumv = l => l.reduce((s, f) => s + f[2], 0);
 const chinaShare = Math.round(WEB.chips.filter(f => f[1] === 'CHN').reduce((s, f) => s + f[2], 0) / sumv(WEB.chips) * 100);
 
 /* ================= v7: the dollar loop (STEPS_D) and the other stack (STEPS_M) ================= */
-const LIVE = {"asof":"5 November 2026","resbar":[{"id":"capex","k":"Big Tech capex, 2026","v":"~$730bn","c":"#ff5d8f","what":"What Amazon, Alphabet, Microsoft and Meta plan to spend in 2026 on data centres, chips, land and power.","t":"Capital-spending guidance for 2026 after the Q3 2026 results","d":"2026 guidance"},{"id":"ca","k":"US current-account deficit","v":"−$1.18tn","c":"#ff5a4e","what":"How much more the US spends on goods, services and income payments abroad than it earns there.","t":"BEA, annual update of 24 June 2026","d":"2025"},{"id":"eq","k":"Foreign buying of US stocks","v":"$1.01tn","c":"#ffb547","what":"Net purchases of US equities and fund shares by investors booked abroad, 12 months to August 2026.","t":"US Treasury TIC, 16 Oct 2026","d":"12 months to Aug 2026"},{"id":"off","k":"Central banks’ Treasuries, 1 yr","v":"−$164bn","c":"#ff8a5c","what":"Change in US Treasuries held by foreign central banks and other official holders, August 2025 to August 2026, to $3.76tn.","t":"US Treasury TIC, major foreign holders","d":"Aug 2025 → Aug 2026","dir":"down"},{"id":"y10","k":"10-year Treasury yield","v":"5.13%","c":"#ffd27a","what":"The interest rate on 10-year US government debt: the average of daily closes in October 2026 (range 4.93% to 5.31%). Shown as a monthly average because the daily figure moves too much to read.","t":"Fed H.15 via FRED DGS10, monthly average of daily values (read 14 Nov 2026); range from Cboe TNX daily closes","d":"October 2026 average"},{"id":"ai","k":"AI stocks in the S&P 500","v":"49%","c":"#44d7ec","what":"Share of S&P 500 market value in JPMorgan’s basket of 41 AI-related stocks, October 2026.","t":"JPMorgan, via Coin Bureau, Oct 2026","d":"October 2026"}],"gauges":[{"k":"Bond volatility (MOVE)","v":"~100","type":"pct","p":93,"note":"99–102 in the week to 16 Oct 2026, the 92nd–94th percentile","src":"Cboe, 19 Oct 2026"},{"k":"Bills, share of marketable debt","v":"23.0%","type":"band","x":23.0,"lo":15,"hi":20,"min":10,"max":30,"note":"31 Oct 2026 (22.2% on 31 Jul); the Treasury’s advisers recommend 15–20%","src":"US Treasury, Monthly Statement of the Public Debt, Table 1 (read 14 Nov 2026)"},{"k":"10-year Treasury yield","v":"5.13%","type":"tile","note":"October 2026 average of daily closes (Fed H.15); daily closes ranged from 4.93% to 5.31% (5 Oct, the highest close of 2026); touched 5.33% intraday mid-month; the 30-year hit 5.34% on 18 Aug, a 19-year high","src":"Fed H.15 via FRED DGS10, monthly average of daily values (read 14 Nov 2026); Cboe TNX for the intraday high (Cboe, 19 Oct 2026); Reuters, 20 Aug 2026"},{"k":"Foreign official Treasuries","v":"$3.76tn","type":"tile","delta":"−$164bn in a year","note":"Aug 2026: 40% of foreign holdings","src":"TIC major foreign holders"},{"k":"Bank reserves at the Fed","v":"$2.90tn","type":"tile","delta":"from $3.04tn on 9 Sep","note":"Wednesday 28 Oct 2026","src":"Federal Reserve H.4.1"},{"k":"Fed funds target","v":"3.75–4%","type":"tile","delta":"+0.25 on 16 Sep","note":"first hike since 2023; held on 28 Oct, two votes for another hike","src":"Federal Reserve"},{"k":"Brent crude","v":"≈$97","type":"tile","delta":"5 Nov, after a near-9% fall on 4 Nov","note":"Peak near $118 in late March; about $104.5 on 25 Sep. Hormuz closed since 28 Feb 2026","src":"Trading Economics (5 Nov 2026); Wikipedia, 2026 Iran war fuel crisis"},{"k":"Consumer spending","v":"67.6%","type":"tile","delta":"of GDP, Q3 2026","note":"Real GDP +3.4% annualised; private domestic demand +4.9%; PCE prices +2.1%","src":"FRED DPCERE1Q156NBEA; BEA advance estimate (29 Oct 2026)"}]};
+const LIVE = {"asof":"5 November 2026","resbar":[{"id":"capex","k":"Big Tech capex, 2026","v":"~$730bn","c":"#ff5d8f","what":"What Amazon, Alphabet, Microsoft and Meta plan to spend in 2026 on data centres, chips, land and power.","t":"Capital-spending guidance for 2026 after the Q3 2026 results","d":"2026 guidance"},{"id":"ca","k":"US current-account deficit","v":"−$1.18tn","c":"#ff5a4e","what":"How much more the US spends on goods, services and income payments abroad than it earns there.","t":"BEA, annual update of 24 June 2026","d":"2025"},{"id":"eq","k":"Foreign buying of US stocks","v":"$1.01tn","c":"#ffb547","what":"Net purchases of US equities and fund shares by investors booked abroad, 12 months to August 2026.","t":"US Treasury TIC, 16 Oct 2026","d":"12 months to Aug 2026"},{"id":"off","k":"Central banks’ Treasuries, 1 yr","v":"−$164bn","c":"#ff8a5c","what":"Change in US Treasuries held by foreign central banks and other official holders, August 2025 to August 2026, to $3.76tn.","t":"US Treasury TIC, major foreign holders","d":"Aug 2025 → Aug 2026","dir":"down"},{"id":"y10","k":"10-year Treasury yield","v":"5.13%","c":"#ffd27a","what":"The interest rate on 10-year US government debt: the average of daily closes in October 2026 (range 4.93% to 5.31%). Shown as a monthly average because the daily figure moves too much to read.","t":"Fed H.15 via FRED DGS10, monthly average of daily values (read 14 Nov 2026); range from Cboe TNX daily closes","d":"October 2026 average"},{"id":"ai","k":"AI stocks in the S&P 500","v":"49%","c":"#44d7ec","what":"Share of S&P 500 market value in JPMorgan’s basket of 41 AI-related stocks, October 2026.","t":"JPMorgan, via Coin Bureau, Oct 2026","d":"October 2026"}],"gauges":[{"k":"Bond volatility (MOVE)","v":"~100","type":"pct","p":93,"note":"99–102 in the week to 16 Oct 2026, the 92nd–94th percentile","src":"Cboe, 19 Oct 2026"},{"k":"Bills, share of marketable debt","v":"23.0%","type":"band","x":23.0,"lo":15,"hi":20,"min":10,"max":30,"note":"31 Oct 2026 (22.2% on 31 Jul); the Treasury’s advisers recommend 15–20%","src":"US Treasury, Monthly Statement of the Public Debt, Table 1 (read 14 Nov 2026)"},{"k":"10-year Treasury yield","v":"5.13%","type":"tile","note":"October 2026 average of daily closes (Fed H.15); daily closes ranged from 4.93% to 5.31% (5 Oct, the highest close of 2026); touched 5.33% intraday mid-month; the 30-year hit 5.34% on 18 Aug, a 19-year high","src":"Fed H.15 via FRED DGS10, monthly average of daily values (read 14 Nov 2026); Cboe TNX for the intraday high (Cboe, 19 Oct 2026); Reuters, 20 Aug 2026"},{"k":"Foreign official Treasuries","v":"$3.76tn","type":"tile","delta":"−$164bn in a year","note":"Aug 2026: 40% of foreign holdings","src":"TIC major foreign holders"},{"k":"Bank reserves at the Fed","v":"$2.90tn","type":"tile","delta":"from $3.04tn on 9 Sep","note":"Wednesday 28 Oct 2026","src":"Federal Reserve H.4.1"},{"k":"Fed funds target","v":"4–4.25%","type":"tile","delta":"+0.25 on 9 Dec","note":"second hike of 2026, 12 to 0; interest on reserves 4.15% and standing repo rate 4.25% from 10 Dec. Before: 3.75–4% from 16 Sep, the first hike since 2023, held on 28 Oct","src":"Federal Reserve, FOMC statement and implementation note (9 Dec 2026)"},{"k":"Brent crude","v":"≈$97","type":"tile","delta":"5 Nov, after a near-9% fall on 4 Nov","note":"Peak near $118 in late March; about $104.5 on 25 Sep. Hormuz closed since 28 Feb 2026","src":"Trading Economics (5 Nov 2026); Wikipedia, 2026 Iran war fuel crisis"},{"k":"Consumer spending","v":"67.6%","type":"tile","delta":"of GDP, Q3 2026","note":"Real GDP +3.4% annualised; private domestic demand +4.9%; PCE prices +2.1%","src":"FRED DPCERE1Q156NBEA; BEA advance estimate (29 Oct 2026)"}]};
 const XN5 = { CYM: 'Cayman Islands', BMU: 'Bermuda', VGB: 'British Virgin Islands', COD: 'DR Congo', MPM: 'Mountain Pass (MP Materials)',
   D_NC: 'New Carlisle, Indiana', D_MEM: 'Memphis, Tennessee', D_ABI: 'Abilene, Texas', D_ATL: 'Atlanta, Georgia', D_WI: 'Mount Pleasant, Wisconsin',
   D_NM: 'Doña Ana County, New Mexico', D_HYP: 'Richland Parish, Louisiana', D_TWF: 'Lake Mariner, New York' };
@@ -4343,7 +4345,7 @@ function table5(s, host) {
       ['Fed bill purchases', 'Dec 2025–Jul 2026', 'About $40bn a month at first, then $25bn, $10bn, then paused: new reserves for government debt'],
       ['Leverage rule', 'from Apr 2026', 'Cuts tier 1 capital requirements at the biggest banks’ deposit-taking arms by 28%, $219bn by Governor Barr’s count: room to hold Treasuries'],
       ['Stablecoins', 'from Jul 2025', 'The GENIUS Act ties dollar tokens to bills; Tether held about $132bn of Treasury exposure at the end of September 2026'],
-      ['Rate hike', '16 Sep 2026', 'To 3.75–4%: raises the interest bill on a debt funded more and more with bills'],
+      ['Rate hike', '16 Sep, 9 Dec 2026', 'To 3.75–4%, then to 4–4.25%: raises the interest bill on a debt funded more and more with bills'],
     ], 'minmax(90px,auto) auto minmax(0,1fr)');
     return true;
   }
@@ -4400,9 +4402,9 @@ const LEVERS = [
   { ic: '₮', t: 'Make stablecoins buy bills', d: 'GENIUS Act, July 2025', c: '#d78bff',
     fx: [['+', 'Dollar stablecoins must hold cash and short-term Treasuries'], ['+', 'Tether alone had about $132bn of Treasury exposure at the end of September 2026, down from more than $141bn at the end of 2025'], ['=', 'A $3.5bn inflow lowers 3-month bill yields by up to 4 basis points within ten days (BIS estimate)']],
     src: 'GENIUS Act; Tether attestations (Q4 2025; Q3 2026, via Bitcoin.com News, 30 Oct 2026); BIS Working Paper 1270.' },
-  { ic: '▲', t: 'Raise rates anyway', d: '16 Sep 2026', c: '#ff8a5c',
-    fx: [['+', 'The Fed raised its target to 3.75–4%, its first hike since 2023, and held it on 28 October with two votes for another rise'], ['−', 'With more debt in bills, a hike reaches the Treasury’s interest bill quickly']],
-    src: 'Federal Reserve statements (16 Sep and 28 Oct 2026).' },
+  { ic: '▲', t: 'Raise rates anyway', d: '16 Sep and 9 Dec 2026', c: '#ff8a5c',
+    fx: [['+', 'The Fed raised its target to 3.75–4% on 16 September, its first hike since 2023, held it on 28 October with two votes for another rise, and raised it again to 4–4.25% on 9 December, by 12 votes to 0'], ['−', 'With more debt in bills, a hike reaches the Treasury’s interest bill quickly']],
+    src: 'Federal Reserve statements (16 Sep, 28 Oct and 9 Dec 2026) and implementation note (9 Dec 2026).' },
 ];
 const DEALS = [
   { t: 'Meta’s Hyperion', d: 'October 2025', c: '#8fa3b6', flow: [['Meta', '20% of the venture'], ['Blue Owl funds', '80%'], ['Beignet Investor LLC', '$27.3bn bond, 6.581%, due 2049, rated A+'], ['PIMCO and a few investors', 'buy the bond']],
@@ -5423,19 +5425,31 @@ LEVERS[13].fx.push(['=', 'By the accounts a capital inflow is matched by a wider
 const LCOL = { debt: '#ffd27a', home: '#3ee6b8', abroad: '#44d7ec', comm: '#b7f36b' };
 
 /* ================= v.1.4: the cockpit: geometry, icons, nodes, relations ================= */
-const NW = 140, NH = 48, PITCH = 56, cyOf = r => 50 + PITCH * r;
-const CX = { abroad: 80, state: 254, finL: 426, finR: 582, ai: 754, hh: 928, energy: 1102 };
+const NW = 140, NH = 48; let PITCH = 56; const cyOf = r => 50 + PITCH * r;
+const CX = { abroad: 80, state: 254, finL: 428, finR: 594, ai: 768, hh: 942, energy: 1116 };   /* Treasury Desk round (19 Dec 2026): the board in its closest setting; mapLay() spreads it */
 /* zones: id, title, colour, x, width, first row, last row, footer labels? */
 const FZ = [
   ['abroad', 'Abroad', '#44d7ec', 0, 160, 0, 6, 0],
   ['state', 'The state', '#ffd27a', 174, 160, 2, 6, 0],
-  ['fin', 'Financial sector', '#ffb547', 348, 312, 2, 6, 1],
-  ['ai', 'AI build-out', '#ff5d8f', 674, 160, 0, 4, 0],
-  ['hh', 'Households', '#3ee6b8', 848, 160, 1, 4, 0],
-  ['energy', 'Energy and prices', '#b7f36b', 1022, 160, 1, 6, 0],
+  ['fin', 'Financial sector', '#ffb547', 348, 326, 2, 6, 1],
+  ['ai', 'AI build-out', '#ff5d8f', 688, 160, 0, 4, 0],
+  ['hh', 'Households', '#3ee6b8', 862, 160, 1, 4, 0],
+  ['energy', 'Energy and prices', '#b7f36b', 1036, 160, 1, 6, 0],
 ];
-const MAPW = 1182, MAPH = cyOf(6) + NH / 2 + 29;   /* B1-3: room for the tags under the last row; content build: the financial sector now reaches row 6, with its footer */
+let MAPW = 1196, MAPH = cyOf(6) + NH / 2 + 29;   /* B1-3: room for the tags under the last row; content build: the financial sector now reaches row 6, with its footer */
 const zoneRect = ([, , , x, w, r0, r1, foot]) => { const y = cyOf(r0) - 50, b = cyOf(r1) + NH / 2 + (foot ? 27 : 16); return [x, y, w, b - y]; };
+/* Treasury Desk round (19 Dec 2026): the board breathes. The six columns stood at one fixed distance, so a wide window showed the board in
+   the middle of empty margins and its lines had no room between the boxes. mapLay sets the gutter between two columns (g), the gap inside
+   the financial sector (f) and the distance between two rows (p); every box keeps its size, its row and its column. */
+const LAY = { g: 14, f: 26, p: 56 }, NCELL = {};
+function mapLay(g, f, p) {
+  if (Math.abs(g - LAY.g) < 1 && Math.abs(f - LAY.f) < 1 && Math.abs(p - LAY.p) < 1) return false;
+  LAY.g = g; LAY.f = f; LAY.p = p; PITCH = p;
+  let x = 0; FZ.forEach(Z => { Z[3] = x; Z[4] = Z[0] === 'fin' ? 2 * NW + 20 + f : NW + 20; if (Z[0] === 'fin') { CX.finL = x + 10 + NW / 2; CX.finR = CX.finL + NW + f; } else CX[Z[0]] = x + 10 + NW / 2; x += Z[4] + g; });
+  MAPW = x - g; MAPH = cyOf(6) + NH / 2 + 29;
+  Object.keys(FN).forEach(k => { const q = NCELL[k]; FN[k][1] = CX[q[0]]; FN[k][2] = cyOf(q[1]); });
+  return true;
+}
 
 /* icons: 24 x 24, stroke only */
 const FIC = {
@@ -5497,7 +5511,7 @@ const FN = {
   WH: N('state', 'state', 3, 'wh', 'White House', 'tariffs · deals', '#e4ebf1', 'Sets tariffs and export controls, bargains over trade (the investment pledges from Japan and South Korea) and takes state stakes in strategic firms.'),
   TSY: N('state', 'state', 4, 'tsy', 'US Treasury', 'bills 23.0%', '#ffd27a', 'Issues the debt that funds the deficit. Leans on bills and buys back long bonds. Its Exchange Stabilization Fund, nearly $220bn, is the usual source of foreign-policy swaps such as the $20bn framework for Argentina (October 2025).'),
   REG: N('state', 'state', 5, 'reg', 'Regulators', 'leverage eased', '#ffd27a', 'Fed, FDIC and OCC: cut the enhanced supplementary leverage ratio for the largest banks from April 2026.'),
-  FED: N('state', 'state', 6, 'fed', 'Federal Reserve', 'rate 3.75–4%', '#ffd27a', 'Sets the policy rate (raised on 16 September 2026) and bought bills from December 2025 to July 2026 to keep reserves ample. Its FIMA repo facility lets foreign central banks borrow up to $60bn against Treasuries.'),
+  FED: N('state', 'state', 6, 'fed', 'Federal Reserve', 'rate 4–4.25%', '#ffd27a', 'Sets the policy rate (raised on 16 September and 9 December 2026) and bought bills from December 2025 to July 2026 to keep reserves ample. Its FIMA repo facility lets foreign central banks borrow up to $60bn against Treasuries.'),
   /* the financial sector: short-term money (left), long-term money and prices (right) */
   MMF: N('fin', 'finL', 2, 'drop', 'Money funds', 'bills as cash', '#ffd27a', 'Money-market funds hold bills and lend cash in repo: the bridge between household savings and Treasury bills.'),
   BNK: N('fin', 'finL', 3, 'bank', 'Dealer banks', 'repo, auctions', '#ffd27a', 'Primary dealers buy at auction, make markets, lend in repo and underwrite the hyperscalers’ bonds. They lend to hedge funds in repo and through prime brokerage, finance electronic market makers, and chair the Treasury’s borrowing committee (Monin, Fed FEDS Notes, 22 June 2026; US Treasury, TBAC members, November 2026).'),
@@ -5528,6 +5542,7 @@ const FN = {
   ENG: N('energy', 'energy', 5, 'bolt', 'Energy policy', 'stocks · waivers', '#b7f36b', 'Emergency stock releases (400 million barrels agreed through the IEA in March 2026, 172 million of them American), the waiver on Russian oil at sea (12 March, extended 18 May) and Navy escorts for tankers.'),
   INF: N('energy', 'energy', 6, 'tag', 'Inflation (PCE)', 'PCE +2.1% (Q3)', '#ff8a5c', 'The PCE price index rose at a 2.1% annual rate in the third quarter of 2026, down from 5% in the second; 2.5% excluding food and energy (BEA, 29 October 2026).'),
 };
+Object.keys(FN).forEach(k => { const F = FN[k]; NCELL[k] = [Object.keys(CX).find(c => CX[c] === F[1]), Math.round((F[2] - 50) / PITCH)]; });   /* each actor's column and row, for mapLay */
 const FT = { debt: ['#ffd27a', 'Treasuries and bills'], cash: ['#ffb547', 'Money and credit'], eq: ['#d78bff', 'Shares and stakes'], rule: ['#e4ebf1', 'Rules and policy'], goods: ['#44d7ec', 'Goods and orders'], sell: ['#ff5a4e', 'Selling'], sig: ['#7d8fa0', 'Moves a signal'] };
 /* relations: from, to, type, label, source (content build: where the pack gives one), whose reading. An edge is named FROM>TO. */
 const FE = [
@@ -5543,7 +5558,7 @@ const FE = [
   ['CGR', 'STB', 'rule', 'GENIUS Act: tokens must hold cash and bills'],
   ['TSY', 'Y10', 'sig', 'Fewer long bonds in private hands', 'Cboe (19 Oct 2026) for the 5.33%', 'Michael Howell: without these operations, long yields would be higher; he calls it yield-curve control by stealth. Measured beside it: the 10-year still touched 5.33% intraday in October 2026'],
   ['TSY', 'MOV', 'sig', 'Buybacks: the limit rose from $2bn to at least $4bn per operation from 9 Sep 2026; $6bn was set for 10 and 24 Sep', 'US Treasury, press release (19 Aug 2026; link not stored); The Hill (9 Sep 2026) for the $6bn operations; Reuters (20 Aug and 4 Nov 2026)', 'measured'],
-  ['FED', 'Y10', 'sig', 'Rate hike on 16 September 2026'],
+  ['FED', 'Y10', 'sig', 'Rate hikes on 16 September and 9 December 2026'],
   ['Y10', 'PCR', 'sig', 'Sets the cost of credit'],
   ['SAV', 'BND', 'cash', 'Buy new bonds at issue, some in their own currencies: share not measured', '', 'the slot is measured as empty'],
   ['SAV', 'PCR', 'cash', 'Fund private credit'],
@@ -5853,6 +5868,7 @@ const ACTIONS = [
     ['19 Aug, 9 Sep', 'debt', 'Treasury', 'Buyback operations in 10- to 30-year bonds double to at least $4bn, then rise to up to $6bn each.', 'Reuters (20 Aug 2026)'],
     ['16 Sep', 'debt', 'Federal Reserve', 'Raises the target rate to 3.75–4%, the first hike since 2023.', 'Federal Reserve (16 Sep 2026)'],
     ['4 Nov', 'debt', 'Treasury', 'Says it expects to buy back up to $70bn across the curve for liquidity support.', 'Reuters (4 Nov 2026)'],
+    ['9 Dec', 'debt', 'Federal Reserve', 'Raises the target rate to 4–4.25% by 12 votes to 0, the second hike of 2026; interest on reserves rises to 4.15% from 10 December.', 'Federal Reserve (9 Dec 2026)'],
   ]],
 ];
 const ALAYER = { all: ['All', '#e4ebf1'], debt: ['At home · state', LCOL.debt], home: ['At home · households', LCOL.home], abroad: ['Abroad', LCOL.abroad], comm: ['Oil', LCOL.comm] };
@@ -5929,6 +5945,8 @@ const ROLE = { set: ['Setting', 'Settings', 'what Washington sets', '#ffd27a'], 
 const RORD = ['set', 'conduit', 'stress', 'outcome'];
 /* the eight gauge nodes and the indicator(s) each carries (the yen shares its capsule with the dollar index) */
 const GNODE = { Y10: ['y10'], MOV: ['move'], YEN: ['yen', 'dxy'], OIL: ['brent'], MTG: ['mtg'], INF: ['pce'], FUEL: ['diesel'], SVR: ['save'] };
+/* Treasury Desk round: the three gauges of the desk's ticker, and what counts as measured (the repo haircut is an empty slot: it never counts) */
+const DTICK = [['y10', '10Y'], ['move', 'MOVE'], ['bills', 'Bills']];
 const isG = n => !!GNODE[n], hhOf = n => (isG(n) ? GH : PH) / 2, hwOf = n => GWD(n) / 2;
 /* one line of meaning per indicator: what the figure measures, in the words the page already uses; no figures of its own */
 const TMEAN = {
@@ -6012,7 +6030,7 @@ const LSLOT = {
     { k: 'Bill yields', x: 'Not measured on this page yet. The stablecoin lever cites a BIS estimate of the effect of inflows on 3-month bill yields.' }],
   stress: [{ k: 'Dealer absorption', x: 'Not measured on this page yet: how much of each auction primary dealers are left holding.' }],
   outcome: [{ k: 'Financial hubs’ Treasuries', v: '+$245bn', d: 'year to Aug 2026', n: 'CEN', x: 'Private and custodial holders booked in seven financial centres. From the actor “Financial hubs”.' },
-    { k: 'Gross federal debt', v: '$40.25tn', d: 'Oct 2026', x: 'The fiscal debt stock. From Circuit step 08.' },
+    { k: 'Gross federal debt', v: '$40.25tn', d: 'Oct 2026', n: 'TSY', x: 'The fiscal debt stock. From Circuit step 08.' },
     { k: 'Debt held by the public', v: '$32.82tn', d: '12 Nov 2026', n: 'TSY', x: 'Federal debt outside the government’s own accounts. Treasury Fiscal Data, Debt to the Penny (data round, 14 Nov 2026). Also in the bond screen.' },
     { k: 'Deposit creation', x: 'Not measured on this page yet: the deposits banks create when they buy Treasuries or lend against them.' },
     { k: 'Household debt', x: 'Not measured on this page yet: the stock of mortgages and consumer credit.' },
@@ -6068,7 +6086,7 @@ function plateNode(k) {
    Values, dates, the needle and the fill are written by indApply() once the guide has reached the indicator. */
 function gaugeNode(k) {
   const [, x, y, t] = FN[k], ids = GNODE[k], I = INDX[ids[0]], T = ids[1] ? INDX[ids[1]] : null, rc = ROLE[I.role][3], gw = GWD(k), l = x - gw / 2, tp = y - GH / 2;
-  let h = `<g class="fn gn r-${I.role}${T ? ' tw' : ''}" data-n="${k}" data-ind="${ids.join(' ')}" tabindex="0" role="img" aria-roledescription="gauge" aria-label="${fe(t)}" style="--nc:${rc};--rc:${rc}"><g class="gin" aria-hidden="true"><rect class="fnr gb" x="${l}" y="${tp}" width="${gw}" height="${GH}" rx="${I.role === 'outcome' ? 7 : 22}"/>`;
+  let h = `<g class="fn gn r-${I.role}${T ? ' tw' : ''}" data-n="${k}" data-ind="${ids.join(' ')}" tabindex="0" role="img" aria-roledescription="gauge" aria-label="${fe(t)}" style="--nc:${rc};--rc:${rc}"><g class="gin" aria-hidden="true"><rect class="fnr gb" x="${l}" y="${tp}" width="${gw}" height="${GH}" rx="4"/><path class="gbs" d="M${l + 1.2},${tp + GH - 4} V${tp + 4} a2.8,2.8 0 0 1 2.8,-2.8 H${l + gw - 4}"/><rect class="gbr" x="${l}" y="${tp + 6}" width="2.6" height="${GH - 12}" rx="1"/>`;   /* Treasury Desk round: a gauge is a recessed readout, an actor a raised plate */
   if (I.role === 'conduit') h += `<circle class="gport" cx="${l}" cy="${y}" r="2.6"/><circle class="gport" cx="${l + gw}" cy="${y}" r="2.6"/>`;
   if (T) {
     h += `<line class="gdiv" x1="${x + 6}" y1="${tp + 8}" x2="${x + 6}" y2="${tp + GH - 8}"/>`
@@ -6127,14 +6145,15 @@ function indApply(st) {
   svg.querySelectorAll('.vdoor').forEach(d => { const n = d.dataset.n, ok = isG(n) ? GNODE[n].some(id => (st[id].reached || st[id].bor) && !st[id].sus) : vis(n);
     d.classList.toggle('off', !ok); attr(d, 'tabindex', ok ? '0' : '-1'); attr(d, 'aria-hidden', ok ? 'false' : 'true'); });
   const got = IND.filter(I => st[I.id].reached).length, bb = $('b1ind');
-  if (bb) { const t = got + ' / ' + IND.length, b = bb.querySelector('b'); if (b.textContent !== t) b.textContent = t; }
+  if (bb) { const M = IND.filter(I => !I.slot), n = M.filter(I => st[I.id].reached).length, t = n + ' / ' + M.length, b = bb.querySelector('b'); if (b.textContent !== t) b.textContent = t;
+    let any = false; bb.querySelectorAll('.tk').forEach(k => { const I = INDX[k.dataset.tk], ok = st[I.id].reached && !st[I.id].sus, v = ok ? indVal(I) : ''; any = any || ok; k.hidden = !ok; put(k.querySelector('i'), v); }); bb.classList.toggle('bare', !any); }   /* a gauge the guide has not reached is not in the ticker: its figure would answer a question before it is asked */
   const strip = $('b1play'); if (strip) { const h = inplayHTML(st, got); if (strip._h !== h) { strip._h = h; strip.innerHTML = h; } }
 }
 /* phones: the indicators the step in hand moves, then the way to all of them. Nothing else on a phone repeats values. */
 function inplayHTML(st, got) {
   const chips = IND.filter(I => st[I.id].play || st[I.id].fl || st[I.id].sus).map(I => { const S = st[I.id], fl = S.fl || (S.sus ? S.sus : '');
     return `<button type="button" class="ipc${fl ? ' fl' : ''}${S.isNew ? ' new' : ''}" data-sn="${I.n}" data-ipc="${I.id}" style="--rc:${ROLE[I.role][3]}"><small>${fe(I.k)}</small><b>${S.sus ? '?' : S.reached ? fe(indVal(I)) : '·'}${fl ? `<i aria-hidden="true">${fl}</i>` : ''}</b><em>${S.sus ? fe(S.susNote) : fl ? 'pressure' : S.isNew ? 'first moved here' : fe(ROLE[I.role][0].toLowerCase())}</em></button>`; }).join('');
-  return chips + `<button type="button" class="ipc all" data-tray="read" aria-controls="isx-b1led">${!got ? 'Indicators · 0 of ' + IND.length : got < IND.length ? 'All ' + got + ' of ' + IND.length : 'All ' + IND.length + ' indicators'} <span aria-hidden="true">›</span></button>`;
+  return chips + `<button type="button" class="ipc all" data-tray="read" aria-controls="isx-b1led">${(M => { const n = M.filter(I => st[I.id].reached).length; return !n ? 'Data ledger · 0 of ' + M.length : n < M.length ? 'Data ledger · ' + n + ' of ' + M.length : 'Data ledger · ' + (M.length + RORD.flatMap(r => LSLOT[r].filter(S => S.v)).length) + ' series'; })(IND.filter(I => !I.slot))} <span aria-hidden="true">›</span></button>`;
 }
 /* the role ledger (replaces “The full ladder”): four columns by role, one line per indicator, then the figures the page
    carries elsewhere and the slots it does not measure yet. A row opens its breakdown and the way to it on the map.
@@ -6144,23 +6163,27 @@ function ledgerHTML() {
   const whole = !on || (!!L.main && SIM.beat >= L.beats.length), okL = i => !on || R.l.has(i), okN = n => !on || R.n.has(n);
   const row = I => { const S = st[I.id];
     if (!S.reached) return `<li class="lr ind later"><div class="lrb"><span class="ln">${fe(I.k)}</span><em>Later in the guide</em><b aria-hidden="true">·</b></div></li>`;
-    return `<li class="lr ind"><button type="button" class="lrb" data-led="${I.id}" aria-expanded="false" aria-controls="isx-led-${I.id}"><span class="ln">${fe(I.k)}</span><em>${fe(indWhen(I))}${S.isNew ? ' · new' : ''}</em><b>${fe(indVal(I))}</b></button><div class="ld" id="isx-led-${I.id}" hidden>${indTip(I)}<button type="button" class="lfind" data-s5find="${I.n}">Find it on the map ${sArrR}</button></div></li>`; };
+    /* Treasury Desk round: a press on a row goes to its place on the map (with its card and T. Bill's word on it); its small arrow opens the breakdown here */
+    return `<li class="lr ind"><button type="button" class="lrb" data-s5find="${I.n}" data-lid="${I.id}"><span class="ln">${fe(I.k)}</span><em>${fe(I.g.delta || I.sub || String(I.g.note || '').split(/[;(]/)[0].trim())}${S.isNew ? ' · new' : ''}</em><b>${fe(indVal(I))}</b></button><button type="button" class="lsx" data-led="${I.id}" aria-expanded="false" aria-controls="isx-led-${I.id}" aria-label="${fe(I.k)}: breakdown and source"><svg viewBox="0 0 10 10" width="10" height="10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button><div class="ld" id="isx-led-${I.id}" hidden>${indTip(I)}<button type="button" class="lfind" data-s5find="${I.n}">Find it on the map ${sArrR}</button></div></li>`; };
   const slot = S => { const tip = `data-tip="<b>${fe(S.k)}${S.v ? ': ' + fe(S.v) : ''}</b><p>${fe(S.x)}</p>"`;
-    if (!S.v) return `<li class="lr slot"><span class="lrb" tabindex="0" ${tip}><span class="ln">${fe(S.k)}</span><em>not yet measured</em></span></li>`;
+    if (!S.v) return `<li class="lr slot"><b class="ln">${fe(S.k)}</b> <span>${fe(S.x)}</span></li>`;
     if (on && ((S.lv != null && !okL(S.lv)) || (S.n && !okN(S.n)))) return `<li class="lr later"><div class="lrb"><span class="ln">${fe(S.k)}</span><em>Later in the guide</em><b aria-hidden="true">·</b></div></li>`;
     const body = `<span class="ln">${fe(S.k)}</span><em>${fe(S.d)}</em><b>${fe(S.v)}</b>`;
     return `<li class="lr fig">${S.lv != null ? `<button type="button" class="lrb" data-slv="${S.lv}" ${tip}>${body}</button>` : S.n ? `<button type="button" class="lrb" data-sn="${S.n}" ${tip}>${body}</button>` : `<span class="lrb" tabindex="0" ${tip}>${body}</span>`}</li>`; };
   const Rs = id => (LIVE.resbar || []).find(r => r.id === id);
   const src = [Rs('ca'), Rs('eq')].filter(Boolean).map(r => `<span class="fig3" tabindex="0" data-tip="<b>${fe(r.k)}: ${fe(r.v)}</b><p>${fe(r.what || '')}</p><p class='ts'>${fe(r.t || '')}</p>"><span class="tv">${fe(r.v)}</span><span class="sk3">${fe(r.k)}</span><small>${fe(r.d || '')}</small></span>`).join('');
   const tab = SIM.ltab || 'set';
-  return `<div class="lh"><div><h3>Indicators</h3><p>${on && got < IND.length ? `${got} of ${IND.length} reached so far` : `${IND.length} indicators`}, by role; one, the repo haircut, is an empty slot. Select one for its breakdown and source.</p></div><button type="button" class="lcl" data-tray="read" aria-label="Close the indicators">×</button></div>`
-    + `<div class="ltabs" role="group" aria-label="Role">${RORD.map(r => `<button type="button" data-ltab="${r}" style="--rc:${ROLE[r][3]}" aria-pressed="${r === tab}">${fe(ROLE[r][1])}</button>`).join('')}</div>`
-    + `<div class="lcols" data-tab="${tab}">${RORD.map(r => `<section class="lcol" data-role="${r}" style="--rc:${ROLE[r][3]}" aria-label="${fe(ROLE[r][1])}: ${fe(ROLE[r][2])}"><h4><b>${fe(ROLE[r][1])}</b><span>${fe(ROLE[r][2])}</span></h4><ul>${IND.filter(I => I.role === r).map(row).join('')}${LSLOT[r].map(slot).join('')}</ul></section>`).join('')}</div>`
+  /* only measured series stand in the columns and in the count; what the page does not measure yet waits in a fold at the foot */
+  const gone = IND.filter(I => I.slot).map(I => ({ k: I.k, x: 'Not measured on this page yet. ' + (TMEAN[I.k] || '') })).concat(RORD.flatMap(r => LSLOT[r].filter(S => !S.v))), M = IND.filter(I => !I.slot), figs = RORD.flatMap(r => LSLOT[r].filter(S => S.v)).length, gotM = M.filter(I => st[I.id].reached).length;
+  return `<div class="lh"><div><h3>Data ledger</h3><p>${on && gotM < M.length ? `${gotM} of ${M.length} indicators reached so far` : `${M.length + figs} measured series, each with its date and source`}. Press one to see it on the map.</p></div><button type="button" class="lcl" data-tray="read" aria-label="Close the data ledger">×</button></div>`
+    + `<div class="ltabs" role="group" aria-label="Role">${RORD.map(r => `<button type="button" data-ltab="${r}" style="--rc:${ROLE[r][3]}" aria-pressed="${r === tab}">${fe(ROLE[r][1]).replace(/ · (.+)$/, '<span class="lt2"> · $1</span>')}</button>`).join('')}</div>`
+    + `<div class="lcols" data-tab="${tab}">${RORD.map(r => `<section class="lcol" data-role="${r}" style="--rc:${ROLE[r][3]}" aria-label="${fe(ROLE[r][1])}: ${fe(ROLE[r][2])}"><h4><b>${fe(ROLE[r][1])}</b><span>${fe(ROLE[r][2])}</span></h4><ul>${IND.filter(I => I.role === r && !I.slot).map(row).join('')}${LSLOT[r].filter(S => S.v).map(slot).join('')}</ul></section>`).join('')}</div>`
     + `<p class="lfoot">Settings move the conduits; conduits carry them to the outcomes; stress gauges say when a conduit can snap; outcomes feed back into the settings${okL(5) ? ': inflation moved the policy rate on 16 September 2026' : ''}.</p>`
     + (whole ? `<details class="lsrcd"><summary><span>Where it starts</span>the source layer and the five sectors</summary>`
       + `<div class="lsrc3"><div class="lh3"><b>Source</b><span>surplus recycling and political choice</span></div><p>Who saves, who spends and who holds dollars is settled by wage, trade and currency policy, at home and abroad. Every indicator works inside that.</p><div class="lrow3">${src}</div>`
       + `<div class="lsec3" role="group" aria-label="The five sectors"><span class="lsk3">Five sectors, and their balances add up to zero</span>${Object.entries(SECT).map(([k, [t]]) => `<button type="button" class="secb3" data-sec="${k}" aria-label="${fe(t)}: sector balance sheet, coming soon">${LOCK3}${fe(t)}</button>`).join('')}</div></div></details>`
-      : `<p class="lwait">Where it starts (the source layer and the five sectors) opens when the guide is done, or in the full view.</p>`);
+      : `<p class="lwait">Where it starts (the source layer and the five sectors) opens when the guide is done, or in the full view.</p>`)
+    + `<details class="lslots"><summary>Not measured on this page yet <span>${gone.length}</span></summary><ul>${gone.map(slot).join('')}</ul></details>`;
 }
 
 /* ---------- plumbing text ---------- */
@@ -6190,7 +6213,7 @@ function levHover(n) {
   if (n && vis(n)) { const g = svg.querySelector(`.fn[data-n="${n}"]`); if (g) g.classList.add('lvhv'); }
 }
 function playBarHTML() {
-  return `<div class="pbar"><span class="pbl s4pl"><b>Episodes</b><span>dated moments, step by step</span></span>${RUNS.map((P, i) => `<button type="button" class="pchip${fplay === i ? ' on' : ''}" data-p="${i}" style="--pc:${P.c}" aria-pressed="${fplay === i}" data-tip="<b>${fe(P.t)}</b><p>${fe(P.w)} · ${P.steps.length} steps, each lighting the relations behind it</p>">${svgIc(P.ic, 15)}<b>${fe(P.sh)}</b></button>`).join('')}<span class="pbsp"></span><span class="pcnt" id="isx-pcnt"></span><button type="button" class="pclr" id="isx-pclr">Clear</button></div>`;
+  return `<div class="pbar"><span class="pbl s4pl"><b>Dispatches</b><span>dated moments, step by step</span></span>${RUNS.map((P, i) => `<button type="button" class="pchip${fplay === i ? ' on' : ''}" data-p="${i}" style="--pc:${P.c}" aria-pressed="${fplay === i}" data-tip="<b>${fe(P.t)}</b><p>${fe(P.w)} · ${P.steps.length} steps, each lighting the relations behind it</p>">${svgIc(P.ic, 15)}<b>${fe(P.sh)}</b></button>`).join('')}<span class="pbsp"></span><span class="pcnt" id="isx-pcnt"></span><button type="button" class="pclr" id="isx-pclr" aria-label="Close this dispatch">Close</button></div>`;
 }
 function renderFin() { dcSync();
   const host = $('fin'); if (!host) return;
@@ -6203,14 +6226,15 @@ function renderFin() { dcSync();
        The three long lists (what it explains, what Washington did, shares and bonds sold) sit under the stage, in “The full picture”. */
     host.innerHTML = `<section class="cock s2" id="isx-cock" aria-label="The imperial machinery: the Scott Bessent Simulator">`
       + `<div class="s2stage" id="isx-stage"><div class="mapscroll"><svg id="isx-rmap" viewBox="-3 -3 ${MAPW + 6} ${MAPH + 6}" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Relations between abroad, the state, the financial sector, the AI build-out, households and energy"></svg></div></div>`
-      + `<header class="s2top"><div class="s2ttl"><div class="fk">Scott Bessent Simulator · data as of ${fe(LIVE.asof || '')}</div><div class="s2tr"><h2 class="b4sr">Scott Bessent Simulator</h2>${simBarHTML()}<button type="button" class="cb-tourb tv-b0" id="isx-tv-b0" data-tv0 aria-pressed="false" aria-label="Just the thesis: the chain on the map, nothing to learn"><span aria-hidden="true">◆</span>Just the thesis</button><button type="button" class="cb-tourb cl-keyb" id="isx-cl-keyb" data-cl-key aria-expanded="false" aria-controls="isx-cl-key" aria-label="Key to the map: boxes, lines, colours and gauges"><span aria-hidden="true">◐</span>Key</button></div></div><div class="s2sw">${finSwitch()}</div></header>`
-      + `<button type="button" class="b1ind" id="isx-b1ind" data-tray="read" aria-expanded="false" aria-controls="isx-b1led"><span class="pips" aria-hidden="true">${RORD.map(r => `<i style="--rc:${ROLE[r][3]}"></i>`).join('')}</span>Indicators <b></b><span class="vh"> reached · open the role ledger</span></button>`
+      + `<header class="s2top"><div class="s2ttl"><div class="fk"><span class="fkn">Scott Bessent Simulator · </span>data as of ${fe(LIVE.asof || '')}</div><div class="s2tr"><h2 class="b4sr">Scott Bessent Simulator</h2>${simBarHTML()}<button type="button" class="cb-tourb tv-b0" id="isx-tv-b0" data-tv0 aria-pressed="false" aria-label="Just the thesis: the chain on the map, nothing to learn"><span aria-hidden="true">◆</span>Just the thesis</button><button type="button" class="cb-tourb cl-keyb" id="isx-cl-keyb" data-cl-key aria-expanded="false" aria-controls="isx-cl-key" aria-label="Key to the map: boxes, lines, colours and gauges"><span aria-hidden="true">◐</span>Key</button><button type="button" class="cb-tourb ph-ledb" data-tray="read" aria-controls="isx-b1led" aria-label="Data ledger: every measured series, with its date and source"><span aria-hidden="true">▤</span>Ledger</button></div></div><div class="s2sw">${finSwitch()}</div></header>`
+      + `<button type="button" class="b1ind" id="isx-b1ind" data-tray="read" aria-expanded="false" aria-controls="isx-b1led">${DTICK.map(([id, t]) => `<span class="tk" data-tk="${id}" style="--rc:${ROLE[INDX[id].role][3]}"><small>${fe(t)}</small><i></i></span>`).join('')}<span class="tk-l">Data ledger</span><b class="vh"></b><span class="vh"> indicators reached</span></button>`   /* Treasury Desk round: three gauges and the way to the ledger, in place of a counter that counted an empty slot */
       + `<div class="b1play" id="isx-b1play" role="group" aria-label="Indicators in play at this step"></div><span class="scount" id="isx-scount" aria-live="off"></span>`
       + `<aside class="b1led" id="isx-b1led" role="dialog" aria-label="Indicators by role" hidden></aside><aside class="tw-gs" id="isx-gsteps" role="dialog" aria-labelledby="isx-gs-h" hidden></aside><aside class="cl-key" id="isx-cl-key" role="dialog" aria-labelledby="isx-cl-key-h" hidden>${keyHTML()}</aside><div class="b1more" id="isx-b1more" role="group" aria-label="More" hidden><button type="button" data-tv0>Just the thesis</button><button type="button" data-tray="read">Indicators</button><button type="button" class="tw-gsm" data-gsteps>Guide steps</button><button type="button" data-b1more="share">Share this view</button><button type="button" data-b1more="hints" hidden>Show hints again</button><a href="https://www.buymeacoffee.com/ruttenelias" target="_blank" rel="noopener">Support this free map</a></div>`
       + simNarrHTML() + thxHTML() + tvHTML()
       + `<aside class="dossier" id="isx-rside" aria-live="polite" hidden></aside>`
       + `<div class="s2low" id="isx-s2low"><div class="s2tray tr-pick" id="isx-s2tray-pick" hidden><div class="sn-pick" id="isx-sn-pick"></div></div>`
-      + `<div class="s2tray tr-play" id="isx-s2tray-play" hidden>${playBarHTML()}</div>`
+      /* Treasury Desk round (19 Dec 2026): the console. T. Bill's voice (v2/desk.js), the dispatches as tabs on its head, the levers, then the bar: one panel */
+      + `<section class="tdv" id="isx-desk" aria-label="T. Bill, at the Treasury desk"><div class="tdv-hd"><b class="tdv-n">T. Bill</b><span class="tdv-k"></span><div class="s2tray tr-play" id="isx-s2tray-play" hidden>${playBarHTML()}</div></div><div class="tdv-bd"><p class="tdv-say" aria-live="polite"></p><div class="tdv-file" id="isx-dfile"></div></div></section>`
       + `<div class="s2tray tr-lev" id="isx-s2tray-lev" hidden>${levBarHTML()}</div>`
       + `<nav class="s2bar" id="isx-s2bar" aria-label="Guide: chapters and trays"></nav></div>`
       + `</section>`;
@@ -6235,7 +6259,7 @@ function renderFin() { dcSync();
 }
 
 /* ---------- selection state ---------- */
-function clearSel() { fsel = null; fedge = null; fplay = null; fpstep = 0; flev.clear(); fch = null; fchH = null; }
+function clearSel() { if (fsel) SIM.fromLed = false; fsel = null; fedge = null; fplay = null; fpstep = 0; flev.clear(); fch = null; fchH = null; }
 function pickNode(n) { if (tvOn()) { tvPick(tvOf(n)); return; }   /* thesis view: an actor lights its complex alone; its dossier belongs to the full map */ if (!simVis()(n)) return; /* stage 5: not before the guide gets there (fix round: a node a chain borrows opens too) */ const same = fsel === n && fplay == null && !flev.size; clearSel(); fsel = same ? null : n; styleRmap(); renderSide(); emit('simpick', { n: fsel }); }
 /* interface fixes: a line opens too. The tips and the opening card say “click any actor or line for what it does and its
    sources”; until now a line only showed a hover note. Its card names the two actors, what passes between them and, where a
@@ -6252,30 +6276,27 @@ function wireCockpit(host) {
     const sc = $('lvsc'), fade = () => { sc.classList.toggle('more-r', sc.scrollWidth - sc.clientWidth - sc.scrollLeft > 4); sc.classList.toggle('more-l', sc.scrollLeft > 4); };   /* Release stays at the rail's end; the levers scroll beside it */
     sc.addEventListener('scroll', fade, { passive: true }); lb._fade = fade;
   }
-  host.querySelectorAll('.pchip').forEach(b => b.addEventListener('click', () => { const i = +b.dataset.p; if (fplay === i) { clearSel(); } else { clearSel(); fplay = i; fpstep = 0; } styleRmap(); renderSide(); }));
-  const clr = $('pclr'); if (clr) clr.addEventListener('click', () => { clearSel(); styleRmap(); renderSide(); });
+  host.querySelectorAll('.pchip').forEach(b => b.addEventListener('click', () => { const i = +b.dataset.p; if (fplay === i) { clearSel(); } else { clearSel(); fplay = i; fpstep = 0; } styleRmap(); renderSide(); simCam(true); }));
+  const clr = $('pclr'); if (clr) clr.addEventListener('click', () => { clearSel(); styleRmap(); renderSide(); emit('simpick', { n: null }); });
 }
 
 /* ---------- the map ---------- */
-function ePath(a, b, i) {
-  /* B1-3: nodes differ in size (plates, gauges, the wider MOVE dial), so a wire attaches at each node's own edge; where it
-     meets a node from below, it stops under that node's tags */
-  const A = FN[a], B = FN[b], ax = A[1], ay = A[2], bx = B[1], by = B[2], lo = n => tagsOf(n).length ? PH / 2 + 19 : hhOf(n);
-  if (Math.abs(ax - bx) < 4) {
-    const dy = by - ay, s = Math.sign(dy);
-    if (Math.abs(dy) <= PITCH + 1) { const o = FE.some(e => e[0] === b && e[1] === a) ? (a < b ? -10 : 10) : 0; return `M${ax + o},${ay + s * (s > 0 ? lo(a) : hhOf(a))} L${bx + o},${by - s * ((s < 0 ? lo(b) : hhOf(b)) + 3)}`; }
-    const k = 24 + (i % 3) * 5 + Math.max(0, Math.abs(dy) / PITCH - 2) * 9, m = Math.max(hwOf(a), hwOf(b)); return `M${ax + hwOf(a)},${ay} C${ax + m + k},${ay} ${bx + m + k},${by} ${bx + hwOf(b) + 3},${by}`;
-  }
-  const r = bx > ax, sx = ax + (r ? hwOf(a) : -hwOf(a)), ex = bx + (r ? -hwOf(b) - 3 : hwOf(b) + 3), dx = ex - sx;
-  const o = FE.some(e => e[0] === b && e[1] === a) ? (a < b ? -6 : 6) : 0;   /* content build: a relation and its reverse (Treasury and hedge funds, Treasury and dealers) run side by side */
-  return `M${sx},${ay + o} C${sx + dx * .5},${ay + o} ${ex - dx * .5},${by + o} ${ex},${by + o}`;
+/* Treasury Desk round: the lines keep to the corridors (v2/wire.js). A wire still attaches at each node's own edge, and where it meets a
+   node from below it stops under that node's tags. What a line may not cross: boxes, tags, “More inside” tabs, the sectors' titles. */
+function ePaths() {
+  const K = ['abroad', 'state', 'finL', 'finR', 'ai', 'hh', 'energy'], zOf = c => FZ.find(Z => Z[0] === (c.startsWith('fin') ? 'fin' : c)), box = {}, lo = n => tagsOf(n).length ? PH / 2 + 19 : hhOf(n);
+  const cols = K.map(c => { const [, zy, , zh] = zoneRect(zOf(c)), block = [[zy + 3, zy + 27]]; if (zOf(c)[7]) block.push([zy + zh - 18, zy + zh - 2]); return { x0: CX[c] - NW / 2, x1: CX[c] + NW / 2, block }; });
+  Object.keys(FN).forEach(k => { const c = K.indexOf(NCELL[k][0]), y = FN[k][2]; box[k] = { c, x: FN[k][1], y, hw: hwOf(k), up: hhOf(k), lo: lo(k) }; cols[c].block.push([y - hhOf(k) - (DOOR[k] ? (isG(k) ? 10 : 7) : 2), y + lo(k) + 2]); });
+  const W = { 'SAV>SPX': 9, 'SAV>Y10': 8, 'SAV>BND': 7, 'CON>EXP': 7, 'HYP>CHP': 7, 'CHP>SAV': 6, 'Y10>BND': 6, 'BND>HYP': 6 };   /* the loop's own lines choose their way first */
+  return ISXW.route({ cols, box, edges: FE.map(([a, b, ty]) => [a, b, W[a + '>' + b] || (ty === 'sig' || ty === 'rule' ? 1 : 3)]), y0: -2, y1: MAPH + 2, rowGap: PITCH });
 }
 function drawRmap() {
   const svg = $('rmap'); if (!svg) return;
-  let h = '<defs>' + Object.entries(FT).map(([k, [c]]) => `<marker id="isx-fa-${k}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L8,4L0,8z" fill="${c}"/></marker>`).join('') + '<marker id="isx-fa-ch" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L8,4L0,8z" fill="#ff8a5c"/></marker><marker id="isx-fa-rest" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L8,4L0,8z" fill="#8597a6"/></marker></defs>';   /* clarity build: -rest, the arrowhead of a line that is not in focus */
+  let h = '<defs>' + Object.entries(FT).map(([k, [c]]) => `<marker id="isx-fa-${k}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4.6" markerHeight="4.6" orient="auto"><path d="M0,0L8,4L0,8z" fill="${c}"/></marker>`).join('') + '<marker id="isx-fa-ch" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4.6" markerHeight="4.6" orient="auto"><path d="M0,0L8,4L0,8z" fill="#ff8a5c"/></marker><marker id="isx-fa-rest" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4.6" markerHeight="4.6" orient="auto"><path d="M0,0L8,4L0,8z" fill="#8597a6"/></marker></defs>';   /* clarity build: -rest, the arrowhead of a line that is not in focus */
   h += FZ.map(Z => { const [x, y, w, hh] = zoneRect(Z); return `<g class="fzg" data-z="${Z[0]}" style="--zc:${Z[2]}"><rect class="fz" x="${x}" y="${y}" width="${w}" height="${hh}" rx="12"/><rect class="fzb" x="${x + 12}" y="${y + .5}" width="${w - 24}" height="2" rx="1"/>${(k => k ? `<g class="fzk" data-sec="${k}" role="button" tabindex="0" aria-label="${fe(Z[1])}: the balance sheet of this sector (${fe(SECT[k][0].toLowerCase())}), coming soon"><rect class="fzkh" x="${x + 4}" y="${y + 5}" width="${w - 8}" height="22" rx="7"/><text class="fzt" x="${x + 12}" y="${y + 19}">${fe(Z[1]).toUpperCase()}</text><g class="fzl" transform="translate(${x + w - 24},${y + 9})"><rect x="1.5" y="5.5" width="9" height="6.5" rx="1.5"/><path d="M3.5 5.5V3.8a2.5 2.5 0 0 1 5 0v1.7"/></g></g>` : `<text class="fzt" x="${x + 12}" y="${y + 19}">${fe(Z[1]).toUpperCase()}</text>`)(Object.keys(SECT).find(k => SECT[k][1] === Z[0]))}${Z[7] ? `<text class="fzs" x="${CX.finL}" y="${y + hh - 7}" text-anchor="middle">SHORT-TERM MONEY</text><text class="fzs" x="${CX.finR}" y="${y + hh - 7}" text-anchor="middle">LONG-TERM MONEY, PRICES</text>` : ''}</g>`; }).join('');
+  const D = ePaths();
   FE.forEach(([a, b, ty, lab], i) => {
-    const d = ePath(a, b, i);
+    const d = D[i];
     h += `<path class="fe ${ty}${ECLS[a + '>' + b] || ''}" data-e="${i}" d="${d}" stroke="${FT[ty][0]}" marker-end="url(#isx-fa-${ty})"><title>${fe(lab)}</title></path>`;
     h += `<path class="feh" data-e="${i}" d="${d}" data-tip="<b>${fe(FN[a][3])} → ${fe(FN[b][3])}</b><p>${fe(lab)}</p>"/>`;
   });
@@ -6342,6 +6363,7 @@ function styleRmap() {
   if (cnt) cnt.innerHTML = flev.size ? `<b>${flev.size}</b> of ${LEVERS.length} levers pulled · ` + (act ? `<b>${act.size}</b> relation${act.size === 1 ? '' : 's'} lit` : '') : act ? `<b>${act.size}</b> relation${act.size === 1 ? '' : 's'} lit` : `${FE.length} relations · ${Object.keys(FN).length} actors`;
   if (cl) cl.hidden = !any;
   simStyle(act); finParticles(act);
+  phCamSoon();   /* phones: the camera follows what is lit */
 }
 
 /* content build: the doors. Six elements of the map open a deeper view (v2/views.js) by one button in their dossier, “Inside the
@@ -6378,21 +6400,26 @@ function renderSide(lev) {
   const s = $('rside'); if (!s) return;
   s.classList.remove('lvc');
   const X = '<button type="button" class="dx" id="isx-dx" aria-label="Close">×</button>';
-  const done = () => { const dx = $('dx'); if (dx) dx.addEventListener('click', () => { clearSel(); styleRmap(); renderSide(); }); };
+  const done = () => { const dx = $('dx'); if (dx) dx.addEventListener('click', () => { clearSel(); styleRmap(); renderSide(); emit('simpick', { n: null }); }); };
+  /* Treasury Desk round (19 Dec 2026): an episode is a dispatch on T. Bill's desk. It lies in the console (#isx-dfile), never over the map; the
+     bar's own Back and Next turn its pages, so there is one pair of buttons, and the dated text, its source and its doors stay as they were. */
+  ROOT.classList.toggle('ep-on', fplay != null && !tvOn());
   if (fplay != null) {
-    const P = RUNS[fplay], st = pStep(P, fpstep);
+    const P = RUNS[fplay], st = pStep(P, fpstep), o = st[3] || {}, file = $('dfile');
+    if (file && s.parentNode !== file) { s.classList.remove('l', 'b'); file.appendChild(s); }
     s.hidden = false; s.style.setProperty('--dc', P.c);
-    s.innerHTML = `${X}<div class="pk" style="color:${P.c}">${svgIc(P.ic, 14)} Episode · ${fe(P.t)}</div><div class="pdots">${P.steps.map((x, i) => `<i class="${i === fpstep ? 'cur' : i < fpstep ? 'done' : ''}" style="--pc:${P.c}"></i>`).join('')}</div><h4>${fpstep + 1}. ${fe(st[0])}</h4>${P.warn ? `<p class="cb-warn">${fe(P.warn)}</p>` : ''}<p>${fe(st[1])}</p>${(st[3] || {}).nt ? `<p class="sn-note cb-nt">${fe(st[3].nt)}</p>` : ''}${(st[3] || {}).src ? `<div class="lsrc">Sources: ${fe(st[3].src)}</div>` : ''}${(st[3] || {}).vw ? doorBtn(st[3].vw, st[3].vr) : ''}<div class="pnav"><button type="button" class="bigbtn sm prev" id="isx-pp" ${fpstep ? '' : 'disabled'}>◀ Back</button><button type="button" class="bigbtn sm next" id="isx-pn" style="--sc:${P.c}">${fpstep === P.steps.length - 1 ? 'Finish ✓' : 'Next ▶'}</button></div><button type="button" class="sn-asstory" data-pl="${fplay}">Follow this episode in the guide</button>`;
-    $('pp').addEventListener('click', () => { fpstep--; styleRmap(); renderSide(); });
-    $('pn').addEventListener('click', () => { if (fpstep < P.steps.length - 1) { fpstep++; styleRmap(); renderSide(); } else { burst(); clearSel(); styleRmap(); renderSide(); toast6(`<div class="tk6">Episode complete ✓</div><b>${fe(P.t)}</b><p>Try another episode, or pull a lever.</p>`, 4500); } });
-    placeDossier(); done(); return;
+    s.innerHTML = `<div class="pk"><b>${fe(P.t)}</b> <span>Episode · ${fe(P.w)}</span></div><h4>${fpstep + 1}. ${fe(st[0])}</h4>${P.warn ? `<p class="cb-warn">${fe(P.warn)}</p>` : ''}<p class="dsx">${fe(st[1])}</p>`
+      + `<div class="dsl">${o.nt ? `<span class="sn-note cb-nt">${fe(o.nt)}</span>` : ''}${o.src ? `<button type="button" class="dsrc" data-tip="<b>Sources</b><p>${fe(fe(o.src))}</p>">Sources<span class="vh">: ${fe(o.src)}</span></button>` : ''}${o.vw ? doorBtn(o.vw, o.vr) : ''}<button type="button" class="sn-asstory" data-pl="${fplay}">Follow it in the guide</button></div>`;
+    simBar(); emit('simplay', { i: fplay, ep: P.ep, s: fpstep, n: P.steps.length }); done(); return;
   }
+  { const home = simOn() ? $('sn-det') : $('cock'); if (home && s.parentNode !== home) home.appendChild(s); }
+  if (!simOn() && !tvOn() && SIM.epBar) simBar();   /* the bar is the full view's own again */
   if (lev != null && flev.has(lev)) {
     const L = LEVERS[lev], H = lholdOf(lev);
     s.hidden = false; s.style.setProperty('--dc', '#ffb547'); s.classList.add('lvc');
     s.innerHTML = `${X}<div class="pk lvk">Lever · ${fe(H[1])}</div><h4>${fe(L.t)}</h4><div class="ld">${fe(L.d)} · pulled by ${fe(L.who)}</div><ul class="lfx">${L.fx.map(([g, t]) => `<li class="${g === '+' ? 'up' : g === '−' ? 'dn' : 'eq'}"><b>${g === '=' ? '→' : g}</b>${fe(t)}</li>`).join('')}</ul><div class="lsrc">${fe(L.src)}</div>${lev < 4 ? doorBtn('desks', 'house', 'The house always prints') : ''}${lev < 6 ? (k => `<a class="pess" href="${ESSAYS[k][1]}" target="_blank" rel="noopener">${SSL}<span>Related essay: ${fe(ESSAYS[k][0])}</span></a>`)(lev === 4 ? 'crypto' : 'house') : ''}`
       + `<div class="lvfoot"><button type="button" class="lv-relb" data-lvrel="${lev}">Release</button><span><b>${flev.size}</b> of ${LEVERS.length} pulled</span></div>`;
-    placeDossier(); done(); return;
+    placeDossier(); done(); emit('simdesk'); return;
   }
   if (flev.size) { const last = [...flev].pop(); renderSide(last); return; }
   if (fsel) {
@@ -6402,7 +6429,8 @@ function renderSide(lev) {
     /* B1-3: the indicators this actor or gauge carries, once the guide has reached them */
     const ist = indStates(null), gz = isG(fsel), tl = IND.filter(I => I.n === fsel && (ist[I.id].reached || ist[I.id].bor)).map(I => `<div class="dtile" style="--rc:${ROLE[I.role][3]}"><span class="dr">${fe(ROLE[I.role][0])}${indWhen(I) ? ' · first moved · ' + fe(indWhen(I)) : ''}</span><b>${fe(I.g.k || I.k)}: ${fe(indVal(I))}</b>${I.g.delta ? ` <em>${fe(I.g.delta)}</em>` : ''}<p>${fe(TMEAN[I.k] || '')} ${fe(I.g.note || '')}</p><div class="lsrc">${fe(I.g.src || 'link not stored')}</div>${I.slope ? `<div class="dslope"><span>${fe(I.slope[0])}</span> <b>${fe(I.slope[1])}</b> <em>${fe(I.slope[2])}</em><div class="lsrc">${fe(I.slope[3])}</div></div>` : ''}</div>`).join('');
     s.hidden = false; s.style.setProperty('--dc', N[5]);
-    s.innerHTML = `${X}<div class="pk" style="color:${N[5]}">${fic(N[7], 15)} ${fe(FZ.find(z => z[0] === N[0])[1])}</div><h4>${fe(N[3])}</h4><p>${fe(N[6])}</p>${tl}${DOOR[fsel] ? doorSm(DOOR[fsel][0], fsel) : ''}${guideRowHTML(fsel)}${outs.length ? `<h5>${gz ? 'Moves' : 'Gives'}</h5><ul class="nrel">${li(outs, 1)}</ul>` : ''}${ins.length ? `<h5>${gz ? 'Moved by' : 'Gets'}</h5><ul class="nrel">${li(ins, 0)}</ul>` : ''}${later ? `<p class="s5more">${later} more relation${later > 1 ? 's' : ''} later in the guide.</p>` : ''}`;
+    const back = SIM.fromLed ? '<button type="button" class="ledbk" data-tray="read">‹ Data ledger</button>' : '';
+    s.innerHTML = `${X}${back}<div class="pk" style="color:${N[5]}">${fic(N[7], 15)} ${fe(FZ.find(z => z[0] === N[0])[1])}</div><h4>${fe(N[3])}</h4><p>${fe(N[6])}</p>${tl}${DOOR[fsel] ? doorSm(DOOR[fsel][0], fsel) : ''}${guideRowHTML(fsel)}${outs.length ? `<h5>${gz ? 'Moves' : 'Gives'}</h5><ul class="nrel">${li(outs, 1)}</ul>` : ''}${ins.length ? `<h5>${gz ? 'Moved by' : 'Gets'}</h5><ul class="nrel">${li(ins, 0)}</ul>` : ''}${later ? `<p class="s5more">${later} more relation${later > 1 ? 's' : ''} later in the guide.</p>` : ''}`;
     s.querySelectorAll('.go').forEach(b => b.addEventListener('click', () => pickNode(b.dataset.go)));
     placeDossier(); done(); return;
   }
@@ -6418,7 +6446,7 @@ function renderSide(lev) {
     s.querySelectorAll('.go').forEach(b => b.addEventListener('click', () => pickNode(b.dataset.go)));
     placeDossier(); done(); return;
   }
-  s.hidden = true; s.innerHTML = '';
+  s.hidden = true; s.innerHTML = ''; emit('simdesk');   /* nothing is open: T. Bill's desk goes back to its own line */
 }
 
 /* ---------- moving particles along the active relations ---------- */
@@ -7061,7 +7089,7 @@ function renderLegend() {
   }
 }
 const SRC = {
-  fin: 'Sources, episodes: Bloomberg (Treasury selloff, 11 Apr 2025); Trump’s remarks (9 Apr 2025); Al Jazeera (US–Japan yen intervention, 3 Aug 2026, citing Bank of Japan data); Wikipedia, 2026 Iran war fuel crisis (IEA, AAA, EIA data); Federal Reserve implementation note (16 Sep 2026). Reuters (quarterly refunding and buybacks, 4 Nov 2026); CME Group (net bill issuance, 6 Aug 2026); TipRanks citing The Information (Hyperion, Oct 2025); Office of Financial Research (repo, Dec 2025); US Treasury (financing estimates, Aug 2026; TIC); US Treasury, Monthly Statement of the Public Debt (bills share, 31 Oct 2026); TrendForce (financing estimates, Aug 2026); Reuters (buybacks, 20 Aug 2026; hyperscaler bonds, 29 Jul 2026); Cboe (MOVE and yields, 19 Oct 2026); Federal Reserve (FOMC statements, 16 Sep and 28 Oct 2026; H.4.1, 29 Oct 2026 and 11 Nov 2026 level; eSLR final rule and Governor Barr’s statement, 25 Nov 2025); New York Fed (10 Dec 2025); Bloomberg via The Star (16 Sep 2026); Tether attestations (Q4 2025; Q3 2026, via Bitcoin.com News, 30 Oct 2026); BIS Working Paper 1270; Goldman Sachs and Apollo via Reuters (Jul 2026); Morgan Stanley (Aug 2025); IFR (Hyperion, Oct 2025; Amazon, Mar 2026); Financial Times (Google and Anthropic TPU financing, Aug 2026; OpenAI revenue, Oct 2026); Bloomberg via Swissinfo and MarketScreener (Alphabet, Feb 2026); The Next Web (May 2026); CNBC (Meta, 27 Oct 2026); Moody’s via Reinsurance News (23 Oct 2026); FT via Startup Fortune (NAIC, Jun 2026); DNB (Mar 2026); US Treasury portfolio-holdings survey (Apr 2026).',
+  fin: 'Sources, episodes: Bloomberg (Treasury selloff, 11 Apr 2025); Trump’s remarks (9 Apr 2025); Al Jazeera (US–Japan yen intervention, 3 Aug 2026, citing Bank of Japan data); Wikipedia, 2026 Iran war fuel crisis (IEA, AAA, EIA data); Federal Reserve implementation note (16 Sep 2026). Reuters (quarterly refunding and buybacks, 4 Nov 2026); CME Group (net bill issuance, 6 Aug 2026); TipRanks citing The Information (Hyperion, Oct 2025); Office of Financial Research (repo, Dec 2025); US Treasury (financing estimates, Aug 2026; TIC); US Treasury, Monthly Statement of the Public Debt (bills share, 31 Oct 2026); TrendForce (financing estimates, Aug 2026); Reuters (buybacks, 20 Aug 2026; hyperscaler bonds, 29 Jul 2026); Cboe (MOVE and yields, 19 Oct 2026); Federal Reserve (FOMC statements, 16 Sep, 28 Oct and 9 Dec 2026, and the implementation note of 9 Dec 2026; H.4.1, 29 Oct 2026 and 11 Nov 2026 level; eSLR final rule and Governor Barr’s statement, 25 Nov 2025); New York Fed (10 Dec 2025); Bloomberg via The Star (16 Sep 2026); Tether attestations (Q4 2025; Q3 2026, via Bitcoin.com News, 30 Oct 2026); BIS Working Paper 1270; Goldman Sachs and Apollo via Reuters (Jul 2026); Morgan Stanley (Aug 2025); IFR (Hyperion, Oct 2025; Amazon, Mar 2026); Financial Times (Google and Anthropic TPU financing, Aug 2026; OpenAI revenue, Oct 2026); Bloomberg via Swissinfo and MarketScreener (Alphabet, Feb 2026); The Next Web (May 2026); CNBC (Meta, 27 Oct 2026); Moody’s via Reinsurance News (23 Oct 2026); FT via Startup Fortune (NAIC, Jun 2026); DNB (Mar 2026); US Treasury portfolio-holdings survey (Apr 2026).',
   map: 'Sources, the dollar loop: BEA (current account, annual update, 24 Jun 2026); US Treasury FX report (Jul 2026); IMF External Sector Report (Jul 2026); DGBAS via Focus Taiwan (30 Jan 2026); US Treasury, quarterly refunding (4 Nov 2026, via Reuters) and TBAC presentation (Aug 2026); Joint Economic Committee monthly debt update (Oct 2026); CME Group (Norland, 6 Aug 2026); Office of Financial Research (repo market, 4 Dec 2025); S&P Global Ratings via ANI (29 Oct 2026); Howell, Capital Wars (25 Apr 2026); Miran and Roubini, Hudson Bay Capital (2024); Colin, The Arden Letter (18 Oct 2026); Tooze, Chartbook 475 and 481 (Sep and Oct 2026); Varoufakis, Technofeudalism (2023); ING Research (Dutch economy, 10 Sep 2026; ASML, 26 Oct 2026, via Techzine and IO+); Cboe 10-year yield index (TNX), October 2026 closes via Portfolio Terminal; Klein and Pettis, Trade Wars Are Class Wars (2020); US Treasury TIC (16 Oct 2026; major foreign holders, Aug 2026; portfolio-holdings survey at 30 Jun 2025, Apr 2026); Federal Reserve FEDS Notes (Barth and others, 15 Oct 2025; Judson and Kim, 13 Feb 2026); Federal Reserve Z.1; Epoch AI Frontier Data Centers hub (Nov 2026); Reuters (hyperscaler bonds, 29 Jul 2026); Growth models after Baccaro, Blyth and Pontusson (2022) and Klein and Pettis (2020). The other stack: USGS Mineral Commodity Summaries 2026; IEA Global Critical Minerals Outlook 2026 via BOFIT (Aug 2026); EIA via the American Nuclear Society (Aug 2026); Supply Chain Dive (23 Sep 2026); Axios (Project Vault, Feb 2026). US State Department (Pax Silica signatories, to 23 Oct 2026); WAICO members to 31 Jul 2026 from public tracking of the founding agreement; World Bank and US Treasury FX report, July 2026 (current accounts, 2025); UN Comtrade, 2025 (US imports, HS 8471, 8473, 8542, 8486; exports of chip-making machines, wafers and chips by the Netherlands, Japan, Korea and the US; Taiwan’s flows from partners’ imports of “Other Asia, nes”; Korea’s and Japan’s flows to China include Hong Kong); US Treasury TIC survey of foreign holdings of US securities, 30 June 2025, and TIC monthly data to Aug 2026; BEA (receipts for the use of intellectual property, 2025); company results and filings, Oct 2026. Rents: company filings for the latest fiscal year, with regional splits partly estimated. Asset prices: Federal Reserve Financial Accounts (Q2 2026) and Distributional Financial Accounts; Minneapolis Fed on Moody’s spending data (2026); JPMorgan via Coin Bureau (AI share of the S&P 500, Oct 2026); ICE (dollar index). Financialised industrial policy: Federal Reserve and New York Fed (reserve management purchases; reserves, 9 Sep 2026); Federal Reserve, FDIC and OCC (eSLR rule, Nov 2025); Tether attestations (Q4 2025; Q3 2026, via Bitcoin.com News, 30 Oct 2026). AI-hardware trade: UN Comtrade 2025; Taiwan Ministry of Finance. Minerals, liquidity and asset-price arcs are schematic. Country shapes: Natural Earth; night lights: NASA.',
   arm: 'Sources: company filings, annual reports and announcements; revenue map: latest fiscal-year filings, regional splits partly estimated; Nvidia 10-K FY2026; Palantir Q4 2025 release; Tether Q4 2025 attestation; CNBC and The Next Web (Nvidia investments, 2026); Anthropic (Fable 5 and Mythos 5, Jun 2026); French Senate inquiry (Microsoft France, Jun 2025); AP (ICC email, May 2025); Le Monde (ICC judge, Nov 2025); DefenseScoop (Detachment 201, Jun 2025); SpaceX listing documents (May 2026); Senator Wyden (NSA data purchases, Jan 2024); US Army (Palantir enterprise agreement, Aug 2025); Reuters (Maven programme of record, Mar 2026); Chief Digital and AI Office (frontier-AI awards, 2025); US Space Force (data-network backbone, May 2026); Department of Defense (MP Materials, Jul 2025); White House and Commerce (Intel stake, Aug 2025; H200 licences, Dec 2025); ICE (ImmigrationOS, Apr 2025); Nextgov (NSA cloud, 2021); Defense News (Meta–Anduril, May 2025; OpenAI–Anduril, Dec 2024); Tether Q1 2026 attestation and Cointelegraph (Garantex, Mar 2025); GENIUS Act (Jul 2025); Axios (Catch and Revoke, Mar 2025); NATO (Maven Smart System, Apr 2025); Bloomberg (Palantir–Israel, Jan 2024); Times of Israel (Project Nimbus, Apr 2021); Microsoft and Globes (Azure, Sep 2025); Australian Department of Defence (Ghost Shark, Sep 2025); Reuters (Starshield, 2024); Isaacson and Musk (Starlink and Crimea, Sep 2023); Oracle (TikTok US joint venture, Jan 2026). The network shows documented links only; it is not a complete map of contracts.',
   story: 'Sources: Time (Feb 2024); Reuters (Feb 2023, Mar 2025); Pentagon (Starlink contract, Jun 2023); Isaacson, Elon Musk (2023); Maxar and NGA (Mar 2025); Ukrainian Defence Ministry (5 Feb 2026); Dutch Safety Board (2015); Joint Investigation Team (2016, 2018, 2019); Bellingcat; District Court of The Hague (9 Jun 2020, 17 Nov 2022); ICAO Council (May 2025); Volkskrant (Palantir at the Dutch police, 2025); The Tufts Daily (26 Mar 2024); Axios (6 Mar 2025); Washington Post (Apr 2025); Ozturk v. Hyde (D. Vt.); ICE (ImmigrationOS, Apr 2025); CBP (ESTA notice, Dec 2025); Follow the Money (Marechaussee and Palantir); IamExpat and European Commission (EBSP, May 2026); DHS (biometric entry-exit rule, 27 Oct 2025; HART privacy impact assessment); AFP (Mar 2025); Executive Order 14203 and OFAC (2025); AP (May 2025); Le Monde (Nov 2025); French Senate (10 Jun 2025); Handelsblatt and Euractiv (Oct 2025). Maps: Natural Earth; Crimea shown as part of Ukraine.',
@@ -8408,7 +8436,7 @@ function drawOn(p, delay) {
 }
 
 /* ---------- camera: frames what the story has introduced (phones: the step in hand) ---------- */
-const SFULL = [-3, -3, MAPW + 6, MAPH + 6];
+const sFull = () => [-3, -3, MAPW + 6, MAPH + 6];
 /* v2 stage 2: the map fills the stage, so the camera frames what matters inside the part of the stage that is free:
    right of the card, under the readings, above the bar and any pinned tray. In the guide it frames the step in hand
    and the one before it (the rest of what is revealed stays on the map, partly out of view); otherwise the whole map.
@@ -8419,14 +8447,75 @@ function simBox(set) {
   set.forEach(n => { const F = FN[n]; x0 = Math.min(x0, F[1] - hwOf(n)); x1 = Math.max(x1, F[1] + hwOf(n)); y0 = Math.min(y0, F[2] - NH / 2); y1 = Math.max(y1, F[2] + NH / 2 + (tagsOf(n).length ? 12 : 0)); });
   return [x0, y0, x1, y1];
 }
+/* Phones, Treasury Desk round (20 Dec 2026). In the full view the board used to be a 900 px strip the reader slid sideways, so whatever T. Bill
+   or a dispatch spoke of could sit out of sight. Now, while something is lit (his line, a tapped phrase, a dispatch's page, a box, a lever),
+   the board fits the screen and the camera frames what is lit. While he briefs or a dispatch is open the screen is one split: the map on
+   top, one sheet at the foot, nothing that scrolls (ph-split). Looking round alone with nothing lit keeps the strip to slide (no ph-cam). */
+function phLit() {
+  const svg = $('rmap'); if (!svg || !PHONE() || SIM.mode !== 'full' || tvOn()) return null;
+  if (ROOT.classList.contains('tb-on')) return ROOT.classList.contains('tb-focus') ? [...svg.querySelectorAll('.fn.tb-n')].map(g => g.dataset.n) : [];
+  if (fplay == null && !fsel && fedge == null && !flev.size) return null;
+  return [...svg.querySelectorAll('.fn.lit')].map(g => g.dataset.n);
+}
+function phLitE() {
+  const svg = $('rmap'); if (!svg) return [];
+  return [...svg.querySelectorAll(ROOT.classList.contains('tb-on') ? '.fe[data-tb]' : '.fe.on')].map(p => +p.dataset.e);
+}
+let phWas = false;
+function phSet() {
+  const cock = $('cock'), H = document.documentElement; if (!cock) return;
+  const phone = PHONE() && view === 'fin' && finMode === 'plumb' && SIM.mode === 'full' && !tvOn();
+  const split = phone && (ROOT.classList.contains('tb-on') || ROOT.classList.contains('ep-on'));
+  ROOT.classList.toggle('ph-split', split); H.classList.toggle('isx-phsplit', split);
+  cock.classList.toggle('ph-cam', phone && (split || phLit() != null));
+  if (!split) { phWas = false; ['--ph-t', '--ph-b', '--ph-bar', '--ph-map'].forEach(k => ROOT.style.removeProperty(k)); return; }
+  if (!phWas) { phWas = true; try { scrollTo(0, 0); } catch (e) { /* ignore */ } }
+  const vh = innerHeight, st = $('stage'), t = st ? st.getBoundingClientRect().top + (scrollY || 0) : 120;
+  const bar = $('s2bar'), bh = ROOT.classList.contains('ep-on') && bar && bar.getClientRects().length ? bar.getBoundingClientRect().height : 0;
+  ROOT.style.setProperty('--ph-t', Math.round(t) + 'px'); ROOT.style.setProperty('--ph-bar', Math.round(bh) + 'px');
+  const sheet = ROOT.classList.contains('tb-on') ? $('tbl') : $('desk');
+  const b = sheet && sheet.getClientRects().length ? sheet.offsetHeight + (parseFloat(getComputedStyle(sheet).bottom) || 0) : bh;   /* layout size and resting place: the sheet may still be sliding in */
+  ROOT.style.setProperty('--ph-b', Math.round(b) + 'px');
+  ROOT.style.setProperty('--ph-map', Math.round(Math.max(vh * .42, vh - t - b - 8)) + 'px');
+}
+/* the box the phone camera frames: what is lit, with room for the names; never closer than about two boxes across, never wider than the board */
+function phBox(set, svg) {
+  let [x0, y0, x1, y1] = simBox(set); x0 -= 16; x1 += 16; y0 -= 30; y1 += 16;
+  const ar = svg.clientWidth / Math.max(1, svg.clientHeight) || 1, BW = MAPW + 6, BH = MAPH + 6;
+  let w = Math.max(x1 - x0, 360), h = Math.max(y1 - y0, 150); const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+  if (w / h > ar) h = w / ar; else w = h * ar;
+  if (w > BW && h > BH) return sFull();
+  const fit = (c, d, B) => d >= B ? -3 + (B - d) / 2 : Math.min(Math.max(c - d / 2, -3), -3 + B - d);
+  return [fit(cx, w, BW), fit(cy, h, BH), w, h];
+}
+let phT = 0;
+function phCamSoon() { if (!PHONE()) { if (ROOT.classList.contains('ph-split') || ROOT.querySelector('.ph-cam')) phSet(); return; } clearTimeout(phT); phT = setTimeout(() => { if (view !== 'fin' || finMode !== 'plumb' || !$('cock')) return; phSet(); simCam(true); emit('phlit', { split: ROOT.classList.contains('ph-split'), path: phPath() }); }, 50); }
+/* the chain the lit relations make, for the strip at the top of the phone's sheet: names from the map, values only where a box is itself a gauge (its own dated figure) */
+function phPath() {
+  const lit = phLit(); if (!lit || !lit.length) return [];
+  const es = phLitE().filter(i => FE[i] && lit.includes(FE[i][0]) && lit.includes(FE[i][1])), used = new Set(), segs = [];
+  const item = n => { const I = isG(n) ? IND.find(I => I.n === n && !I.tag && !I.slot) : null; return { n, t: FN[n] ? FN[n][3] : n, v: I ? indVal(I, true) : '' }; };
+  const indeg = {}; es.forEach(i => { indeg[FE[i][1]] = (indeg[FE[i][1]] || 0) + 1; });
+  const next = n => es.find(i => !used.has(i) && FE[i][0] === n);
+  while (used.size < es.length && segs.length < 4) {
+    const free = es.filter(i => !used.has(i)), st = (free.find(i => !indeg[FE[i][0]]) ?? free[0]);
+    let n = FE[st][0]; const seg = [item(n)]; const seen = new Set([n]);
+    for (let e = next(n); e != null; e = next(n)) { used.add(e); n = FE[e][1]; seg.push(item(n)); if (seen.has(n) || seg.length > 6) break; seen.add(n); }
+    segs.push(seg);
+  }
+  const inS = new Set(segs.flat().map(x => x.n)); lit.filter(n => !inS.has(n)).slice(0, 4).forEach(n => segs.push([item(n)]));
+  return segs;
+}
 function simCamTarget() {
-  const svg = $('rmap'), cock = $('cock'); if (!svg || !cock) return SFULL;
+  const svg = $('rmap'), cock = $('cock'); if (!svg || !cock) return sFull();
+  phSet();
   const on = simOn(), L = sLine(), b = SIM.beat, phone = PHONE();
   if (phone) {
     cock.dataset.z = 'far';   /* B1-3: on a phone the gauges show their value only; the strip under the map names them */
+    if (cock.classList.contains('ph-cam')) { const lit = phLit(); return lit && lit.length ? phBox(new Set(lit), svg) : sFull(); }
     const tv = tvOn() ? tvLit().cam : null;   /* thesis view: a phone frames what the beat in hand lights */
-    if (!tv && (!on || b < 0 || (b >= L.beats.length && L.main))) return SFULL;
-    const act = tv ? null : simActive(), R = SIM.R, set = tv || (act ? enodes([...act]) : new Set([...R.n, ...R.tmp])); if (!set.size || set.size > 30) return SFULL;
+    if (!tv && (!on || b < 0 || (b >= L.beats.length && L.main))) return sFull();
+    const act = tv ? null : simActive(), R = SIM.R, set = tv || (act ? enodes([...act]) : new Set([...R.n, ...R.tmp])); if (!set.size || set.size > 30) return sFull();
     let [x0, y0, x1, y1] = simBox(set); x0 -= 14; x1 += 14; y0 -= 36; y1 += 14;
     const ar = svg.clientWidth / Math.max(1, svg.clientHeight) || (MAPW + 6) / (MAPH + 6);
     let w = Math.max(x1 - x0, 300), h = y1 - y0; const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
@@ -8443,7 +8532,8 @@ function simCamTarget() {
   /* stage 5: in the full view the map also clears the legend, which wraps to two rows on narrower screens (the rail keeps its own bottom, --ib) */
   const kt = on ? null : rel('s2low', 't'), iB = kt != null ? Math.max(iB0, H - kt + 10) : iB0;
   const thx = !on && !phone && cock.classList.contains('thx-on') ? rel('thx', 'r') : !on && !phone && cock.classList.contains('tv-on') ? rel('tv', 'r') : null;   /* 23 Nov: the thesis view's panel stands in the same place */   /* 19 Nov: Expert's thesis panel stands on the left of the full map */
-  const iL = on && !folded && rel('snarr', 'r') != null ? rel('snarr', 'r') + 34 : thx != null ? thx + 24 : 26, iR = 26;
+  const iL = on && !folded && rel('snarr', 'r') != null ? rel('snarr', 'r') + 34 : thx != null ? thx + 24 : 22, iR = thx != null || on ? 26 : 22;
+  if (!on && thx == null) SIM.room = [Math.max(200, W - iL - iR), Math.max(160, H - iT - iB)];   /* Treasury Desk round: the room simFit spreads the board in */
   let box, cap;
   if (on && b >= 0 && b < L.beats.length) {
     const B = L.beats[b], P = b > 0 ? L.beats[b - 1] : null;
@@ -8460,8 +8550,25 @@ function simCamTarget() {
   cock.dataset.z = k < .8 ? 'far' : k < 1.08 ? 'mid' : 'near';
   return [box[0] - (iL + (aw - bw * k) / 2) / k, box[1] - (iT + (ah - bh * k) / 2) / k, W / k, H / k];
 }
+/* Treasury Desk round: in the full view the board takes the room it has. The scale is the largest at which the board fits with clean
+   gutters; what is left over goes to the gutters (sideways) and between the rows (down). The guide, the thesis view and phones keep the
+   closest setting, where the camera does the framing. */
+function simFit() {
+  if (!$('rmap')) return false;
+  if (fplay != null && !PHONE() && !simOn()) return false;   /* a dispatch may need a line more: the camera gives way, the board keeps its setting */
+  let t = [14, 26, 56];
+  if (!PHONE() && !simOn() && !tvOn()) {
+    simCamTarget(); const [aw, ah] = SIM.room || [1200, 440], W0 = 1100 + 30 + 5 * 22, H0 = 50 + 56 * 6 + NH / 2 + 29, k = Math.min(aw / W0, ah / H0, 1.5);
+    const x = Math.max(0, aw / k - W0), g = 22 + Math.min(34, x / 5.6), f = 30 + Math.min(16, x / 5.6 * .6), p = 56 + Math.max(0, Math.min(18, (ah / k - H0) / 6));
+    t = [Math.round(g), Math.round(f), Math.round(p)];
+  }
+  if (!mapLay(...t)) return false;
+  drawRmap(); const fx = $('rmap').querySelector('#isx-fpart'); if (fx && !$('sfx')) fx.insertAdjacentHTML('afterend', '<g id="isx-sfx"></g>');
+  emit('maplay', LAY); return true;
+}
 function simCam(anim) {
   const svg = $('rmap'); if (!svg) return;
+  if (simFit()) anim = false;   /* a new setting is a new board: no flight from the old one */
   const to = simCamTarget(), from = SIM.cam;
   const set = v => { SIM.cam = v; svg.setAttribute('viewBox', v.map(n => n.toFixed(1)).join(' ')); };
   cancelAnimationFrame(SIM.camRAF);
@@ -8496,11 +8603,11 @@ function simPickHTML() {
   const ep = L => `<button type="button" class="pk-l${SLINES[SIM.line] === L ? ' on' : ''}" data-ep="${L.ep.id}" style="--pc:${L.c}"><i aria-hidden="true"></i><b>${fe(L.t)}</b><small>${fe(L.ep.w)} · ${L.beats.length} steps${SIM.epSeen.has(L.ep.id) ? ' · seen' : ''}</small></button>`;
   return `<div class="pk-h">Start here</div><button type="button" class="pk-l pk-pre${SIM.line === SGI ? ' on' : ''}" data-sl="${SGI}" data-sb="0" style="--pc:${Q.c}"><i aria-hidden="true"></i><b>${fe(Q.t)}</b><small>${Q.beats.length} screens · assumes nothing</small></button><button type="button" class="pk-l pk-pre${SIM.line === SPI ? ' on' : ''}" data-sl="${SPI}" data-sb="-1" style="--pc:${Pp.c}"><i aria-hidden="true"></i><b>${fe(Pp.t)}</b><small>${Pp.beats.length} reveals · the source of it all</small></button>`
     + `<div class="pk-h">The guide · ${M.beats.length} steps in three acts</div><div class="pk-t pk-acts"><div class="pk-ms">${SACTS.map(act).join('')}</div></div>`
-    + `<div class="pk-h">Episodes · dated moments, opened from the step where they fit</div><div class="pk-t pk-eps"><div class="pk-ms">${SLINES.filter(L => L.ep).map(ep).join('')}</div></div>`
+    + `<div class="pk-h">Dispatches · dated moments, opened from the step where they fit</div><div class="pk-t pk-eps"><div class="pk-ms">${SLINES.filter(L => L.ep).map(ep).join('')}</div></div>`
     + `<div class="pk-h">The larger machine · behind four of your calls</div><button type="button" class="pk-l pk-mp" data-mpo style="--pc:#ffd27a"><i aria-hidden="true"></i><b>The secret money printer</b><small>${mpGot().size} of ${SMP.length} steps unlocked${mpGot().size < SMP.length ? ' · make the calls to open it' : ' · open'}</small></button>`;
 }
 /* the bar along the bottom: which line, its chapters (or the steps of a mechanism), and the trays */
-const S4T = [['guide', 'Guide', 'step by step', '#ffd27a'], ['plays', 'Episodes', 'dated moments', '#ffb547'], ['levers', 'Levers', 'pull one', '#44d7ec']];
+const S4T = [['guide', 'Guide', 'step by step', '#ffd27a'], ['plays', 'Dispatches', 'dated moments', '#ffb547'], ['levers', 'Levers', 'pull one', '#44d7ec']];
 /* B1: the chapters in their own colours, for the route (eight since the content build) */
 const SCHC = ['#ffb547', '#ffd27a', '#ff8a5c', '#9aa4ff', '#44d7ec', '#8fa3b6', '#ff5a4e'];
 /* clarity build: what the full view runs on the map from its tray: the episodes, each a list of steps like a play. The guide's own
@@ -8534,11 +8641,24 @@ function simBar() {
   const L = sLine(), b = SIM.beat, n = L.beats.length, on = SIM.mode === 'story', stage = $('cock');
   host.hidden = false;
   if (tvOn()) { tvBar(host, stage); return; }
+  SIM.epBar = !on && fplay != null;
+  { const nb = host.querySelector('.rt-nx'), bb = host.querySelector('.rt-bk'); if (nb) nb.removeAttribute('id'); if (bb) bb.removeAttribute('id'); }
   if (!on) {
+    const steps = `<button type="button" class="tw-gsb" id="isx-gsb" data-gsteps aria-expanded="false" aria-controls="isx-gsteps"><span aria-hidden="true">≡</span>Guide steps</button>`;
+    if (fplay != null) {   /* a dispatch is open: the bar turns its pages */
+      const R = RUNS[fplay], m = R.steps.length, last = fpstep >= m - 1;
+      RT.render(host, { id: 'sim', label: 'Dispatch: ' + R.t, stage, back: { enabled: true, label: fpstep ? 'Back: ' + pStep(R, fpstep - 1)[0] : 'Close this dispatch' },
+        next: last ? { kicker: 'Last page', title: 'Finish', pkicker: 'Last', ptitle: 'Finish' } : { kicker: 'In this file', title: 'Turn the page', pkicker: 'Next', ptitle: 'Page' },
+        line: null, segs: [{ label: R.sh, colour: R.c, current: true, wide: true, grow: 1, marks: R.steps.map((x, q) => ({ kind: 'step', state: q === fpstep ? 'cur' : q < fpstep ? 'done' : '', target: 'r:' + q, title: (q + 1) + ' · ' + pStep(R, q)[0] })) }],
+        controls: simTabsHTML() + steps, ph: { label: R.sh, count: (fpstep + 1) + ' / ' + m, colour: R.c, marks: R.steps.map((x, q) => ({ kind: 'step', state: q === fpstep ? 'cur' : q < fpstep ? 'done' : '' })) } });
+      host.querySelector('.rt-nx').id = 'isx-pn'; host.querySelector('.rt-bk').id = 'isx-pp';
+      return;
+    }
+    /* the way back names the act, never “step 1 of 43”: a count is no invitation */
+    const W = sWhere(), at = L.main ? W[0] : W[1];
     RT.render(host, { id: 'sim', label: 'Scott Bessent Simulator: plays and levers', stage, back: { enabled: false, label: 'Back' },
-      next: { kind: 'return', kicker: 'Back to the guide', title: b < 0 ? 'the opening card' : b >= n ? (L.main ? 'the whole machine' : 'the last card') : SIM.ph === 'ask' ? 'your call after step ' + (b + 1) : SIM.ph ? 'the other path after step ' + (b + 1) : 'step ' + (b + 1) + ' of ' + n, pkicker: 'Back to', ptitle: 'the guide' },
-      line: null, segs: [], controls: simTabsHTML() + `<button type="button" class="tw-gsb" id="isx-gsb" data-gsteps aria-expanded="false" aria-controls="isx-gsteps"><span aria-hidden="true">≡</span>Guide steps</button>`,
-      note: SIM.ftab === 'levers' ? 'Pull a lever above: what it moves lights up and a card explains it. Pull several to see them together.' : 'Pick an episode above: it runs step by step on the map, with a card for each step.' });
+      next: { kind: 'return', kicker: 'Back to the guide', title: SIM.ph === 'ask' ? 'Your call' : SIM.ph ? 'The other path' : at, pkicker: 'Back to', ptitle: 'Guide' },
+      line: null, segs: [], controls: simTabsHTML() + steps, ph: { label: 'The room is yours', count: '', marks: [] } });
     return;
   }
   const guide = !!(L.main || L.pre || L.gnd), P = SLINES[SPI], G = SLINES[0], Q = SLINES[SGI];
@@ -8581,8 +8701,16 @@ function simBar() {
     ph: { label: cs && cs.label ? cs.label : b < 0 ? (guide ? 'The machinery' : L.t) : guide ? 'The whole machine' : L.t, count: SIM.ph === 'ask' ? 'your call' + (CP.length > 1 ? ' · ' + (SIM.dp + 1) + ' / ' + CP.length : '') : SIM.ph === 'chain' ? 'other path ' + (SIM.c + 1) + ' / ' + DD.chain.length : SIM.ph === 'crisis' ? 'end of chain' : b >= 0 && b < n ? String(b + 1).padStart(2, '0') + ' / ' + String(n).padStart(2, '0') : b < 0 ? 'Start' : 'Done', colour: cs ? cs.colour : L.c, marks: cs && cs.label ? cs.marks : [] } });
 }
 /* Back, Next, the marks, ← → and the swipe all come through here */
+/* Treasury Desk round: the pages of a dispatch, turned from the bar (Back, Next, its marks, ← → and the swipe) */
+function epGo(k) {
+  const P = RUNS[fplay]; if (!P) return;
+  if (k < 0) { clearSel(); styleRmap(); renderSide(); emit('simpick', { n: null }); return; }
+  if (k >= P.steps.length) { const t = P.t; burst(); clearSel(); styleRmap(); renderSide(); emit('simplay', { done: t }); return; }
+  fpstep = k; styleRmap(); renderSide(); simCam(true);
+}
 function simNav(ev) {
   if (view !== 'fin' || finMode !== 'plumb' || !$('cock')) return;
+  if (fplay != null && SIM.mode !== 'story' && !tvOn()) { if (ev.target != null) { const m = /^r:(\d+)$/.exec(String(ev.target)); if (m) epGo(+m[1]); } else epGo(fpstep + (ev.nav === 'back' ? -1 : 1)); return; }
   if (ev.target != null) {
     const t = String(ev.target).split(':');
     if (t[0] === 'tv') { if (tvOn()) tvGo(+t[1]); return; }
@@ -8826,7 +8954,8 @@ const SKEYLINE = 'Boxes are actors, lines are the relations between them, and th
 /* clarity build (17 Nov 2026): the key, on demand (opened by “Key”, beside “Tour”; v2/clarity.js). It was a paragraph and two rows under the map */
 const keyHTML = () => `<button type="button" class="dx" data-cl-keyx aria-label="Close the key">×</button><h3 id="isx-cl-key-h">Key</h3><p class="cl-kp">${fe(SKEYLINE)}</p>`
   + `<div class="cl-kg"><span class="cl-kh">A line in focus, by kind</span>${Object.entries(FT).map(([k, [c, t]]) => `<span class="cl-kl"><svg viewBox="0 0 36 8" width="36" height="8" aria-hidden="true"><path class="${k}" d="M1 4H28" stroke="${c}"/><path d="M28 1l7 3-7 3z" fill="${c}"/></svg>${fe(t)}</span>`).join('')}</div>`
-  + `<div class="cl-kg"><span class="cl-kh">An indicator, by role</span>${RORD.map(r => `<span class="cl-kl"><i style="background:${ROLE[r][3]}"></i>${fe(ROLE[r][0])}<em>${fe(ROLE[r][2])}</em></span>`).join('')}</div>`;
+  + `<div class="cl-kg"><span class="cl-kh">An indicator, by role</span>${RORD.map(r => `<span class="cl-kl"><i style="background:${ROLE[r][3]}"></i>${fe(ROLE[r][0])}<em>${fe(ROLE[r][2])}</em></span>`).join('')}</div>`
+  + `<div class="cl-kg"><span class="cl-kh">Two kinds of box</span><span class="cl-kl"><svg viewBox="0 0 36 14" width="36" height="14" aria-hidden="true"><rect x=".6" y=".6" width="34.8" height="12.8" rx="4" fill="#111b25" stroke="#8fa3b6"/></svg>Institution<em>acts: it lends, buys, sells, decides</em></span><span class="cl-kl"><svg viewBox="0 0 36 14" width="36" height="14" aria-hidden="true"><rect x=".6" y=".6" width="34.8" height="12.8" rx="1.5" fill="#030609" stroke="#2a3946"/><path d="M1.6 2v10" stroke="#8fd8ff" stroke-width="2"/></svg>Market gauge<em>a price or a rate: it is moved, and it moves others</em></span></div>`;
 function guideRefs(n, ei) {
   const G = SLINES[0]; return G.beats.map((B, i) => i).filter(i => ei != null ? G.beats[i].e.includes(ei) : bN(G.beats[i]).has(n));
 }
@@ -8844,7 +8973,7 @@ function gstepsHTML() {
   return `<div class="tw-gsh"><h3 id="isx-gs-h">Guide steps</h3><p>Open any step in the guide; its card carries a way back to the full map.</p><button type="button" class="dx" data-gsx aria-label="Close">×</button></div>`
     + `<details class="tw-gspre"><summary>Before the guide: ${pre.map(([t, , L]) => fe(t) + ' (' + L.beats.length + ')').join(' · ')}</summary><div class="tw-gsg">${pre.map(([t, l, L]) => `<section><h4>${fe(t)}</h4><ol>${L.beats.map((B, i) => li(l, i, B)).join('')}</ol></section>`).join('')}</div></details>`
     + `<div class="tw-gsg">${G.chs.map((C, ci) => `<section style="--rc:${SCHC[ci]}"><h4><span>${SACTS[C.act][0]}</span>${fe(C.t)}</h4><ol>${G.beats.map((B, i) => B.ch === ci ? li(0, i, B) : '').join('')}</ol></section>`).join('')}</div>`
-    + `<details class="tw-gspre cl-gse"><summary>Episodes: ${SLINES.filter(X => X.ep).map(X => fe(X.ep.s)).join(' · ')}</summary><div class="tw-gsg">${SLINES.map((X, l) => X.ep ? `<section style="--rc:${X.c}"><h4>${fe(X.t)}</h4><ol>${X.beats.map((B, i) => li(l, i, B)).join('')}</ol></section>` : '').join('')}</div></details>`;
+    + `<details class="tw-gspre cl-gse"><summary>Dispatches: ${SLINES.filter(X => X.ep).map(X => fe(X.ep.s)).join(' · ')}</summary><div class="tw-gsg">${SLINES.map((X, l) => X.ep ? `<section style="--rc:${X.c}"><h4>${fe(X.t)}</h4><ol>${X.beats.map((B, i) => li(l, i, B)).join('')}</ol></section>` : '').join('')}</div></details>`;
 }
 function gsOpen(on, from) {
   const g = $('gsteps'); if (!g) return;
@@ -9484,7 +9613,7 @@ function simMount() {
     if (d.vw) { viewOpen(d.vw, { from: t, rel: d.vr, origin: d.vn || (d.vr && FN[d.vr.split(/[>~]/)[0]] ? d.vr.split(/[>~]/)[0] : null) }); return; }   /* content build: a door (fix round: it grows out of its element) */
     if (d.sec != null) { const c0 = $('sec3'); simSector(d.sec, d.sec ? t : c0 && c0._from); return; }
     if (t.id === 'isx-s2fold') { const f = $('snarr').classList.toggle('folded'); t.textContent = f ? '+' : '–'; t.setAttribute('aria-expanded', String(!f)); t.setAttribute('aria-label', f ? 'Open the card' : 'Fold the card'); simCam(true); return; }
-    if (d.tray) { simTray(d.tray); if (SIM.tray === 'pick' && e.detail === 0) focusIn($('sn-pick'), '.pk-l.on, button'); else if (SIM.tray === 'read' && e.detail === 0) focusIn($('b1led'), '.lcl'); return; }
+    if (d.tray) { SIM.fromLed = false; simTray(d.tray); if (SIM.tray === 'pick' && e.detail === 0) focusIn($('sn-pick'), '.pk-l.on, button'); else if (SIM.tray === 'read' && e.detail === 0) focusIn($('b1led'), '.lcl'); return; }
     if (d.s4more != null) { const m = $('b1more'); if (m) { const hb = m.querySelector('[data-b1more="hints"]'); if (hb) hb.hidden = stGet('isx-hints-off') !== '1'; m.hidden = !m.hidden; t.setAttribute('aria-expanded', String(!m.hidden)); if (!m.hidden && e.detail === 0) m.querySelector('button').focus({ preventScroll: true }); } return; }
     if (d.tv0 != null) { $('b1more').hidden = true; const mb = ROOT.querySelector('[data-s4more]'); if (mb) mb.setAttribute('aria-expanded', 'false'); if (tvOn()) tvOff(e.detail === 0); else sChain(e.detail === 0); return; }
     if (d.tvn != null) { tvGo(d.tvn === 'r' ? 0 : SIM.tv + +d.tvn); if (e.detail === 0) sFocus(SIM.tv >= TVB.length - 1 ? '#isx-tv [data-tvn="r"]' : SIM.tv <= 0 ? '#isx-tv [data-tvn="1"]' : `#isx-tv [data-tvn="${d.tvn === 'r' ? 1 : d.tvn}"]`); return; }
@@ -9496,9 +9625,9 @@ function simMount() {
       $('b1more').hidden = true; const mb = ROOT.querySelector('[data-s4more]'); if (mb) { mb.setAttribute('aria-expanded', 'false'); mb.focus({ preventScroll: true }); } return; }   /* clarity patch (round 5b's note 5): “Hide hints” is no longer final */
     if (d.b1more === 'share') { $('b1more').hidden = true; const sh = $('share'); if (sh) { sh.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' }); sh.click(); } return; }
     if (d.ltab) { SIM.ltab = d.ltab; const lc = $('b1led').querySelector('.lcols'); if (lc) lc.dataset.tab = d.ltab; $('b1led').querySelectorAll('[data-ltab]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.ltab === d.ltab))); return; }
-    if (d.led != null) { const lad = $('b1led'), was = t.getAttribute('aria-expanded') === 'true', tog = (x, o) => { x.setAttribute('aria-expanded', String(o)); const dd = document.getElementById(x.getAttribute('aria-controls')); if (dd) dd.hidden = !o; }; lad.querySelectorAll('.lrb[aria-expanded="true"]').forEach(x => tog(x, false)); if (!was) tog(t, true); return; }
-    if (d.s5find) { SIM.tray = null; simTrays(); pickNode(d.s5find); return; }
-    if (t.closest('#isx-b1led') && (d.sn || d.slv != null)) { SIM.tray = null; if (d.slv != null && SIM.mode === 'full' && SIM.ftab !== 'levers') { SIM.ftab = 'levers'; simBar(); } simTrays(); }   /* a figure in the ladder leads to its actor or its lever: the ladder steps aside */
+    if (d.led != null) { const lad = $('b1led'), was = t.getAttribute('aria-expanded') === 'true', tog = (x, o) => { x.setAttribute('aria-expanded', String(o)); const dd = document.getElementById(x.getAttribute('aria-controls')); if (dd) dd.hidden = !o; }; lad.querySelectorAll('.lsx[aria-expanded="true"]').forEach(x => tog(x, false)); if (!was) tog(t, true); return; }
+    if (d.s5find) { SIM.tray = null; simTrays(); clearSel(); SIM.fromLed = true; pickNode(d.s5find); const bk = $('rside') && $('rside').querySelector('.ledbk'); if (bk && e.detail === 0) bk.focus({ preventScroll: true }); return; }
+    if (t.closest('#isx-b1led') && (d.sn || d.slv != null)) { SIM.tray = null; clearSel(); SIM.fromLed = !!d.sn; if (d.slv != null && SIM.mode === 'full' && SIM.ftab !== 'levers') { SIM.ftab = 'levers'; simBar(); } simTrays(); }   /* a figure in the ladder leads to its actor or its lever: the ladder steps aside */
     if (d.lvrel != null) { const i = +d.lvrel; flev.delete(i); styleRmap(); renderSide(); const b = cock.querySelector(`.lv[data-l="${i}"]`); if (b && b.getClientRects().length && e.detail === 0) b.focus({ preventScroll: true }); return; }
     if (d.lvall != null) { flev.clear(); styleRmap(); renderSide(); const ok = levRove(); if (ok && ok[0] && e.detail === 0) ok[0].focus({ preventScroll: true }); return; }
     if (d.s4tab) { simTab(d.s4tab); return; }
@@ -9625,7 +9754,10 @@ window.ISX = {
   stepNums: () => sNums(), get acts() { return SACTS.map(A => A.slice()); }, get episodes() { return SEPI.map(X => ({ id: X.id, t: X.t, w: X.w, from: X.from, n: X.b.length })); }, get numKeys() { return Object.keys(SNUM); },   /* clarity build, for v2/clarity.js and the checks */
   get figs() { return JSON.parse(JSON.stringify(SFIGN)); },
   get calls() { return JSON.parse(JSON.stringify(SCALL)); },   /* clarity patch: the call screens' pages, tiles and pieces, for checks */   /* guide build: the figures this round stored, for checks */
+  phCam: () => phCamSoon(), get phPath() { return phPath(); }, simVal: id => INDX[id] ? indVal(INDX[id]) : '', simName: n => FN[n] ? FN[n][3] : '', simPick: n => { if (FN[n] && fsel !== n) pickNode(n); }, get simTabNow() { return SIM.mode === 'story' ? 'guide' : SIM.ftab; }, get simSel() { return fsel; },
   simWays: () => sWays(), simWay: (k, kb) => sWayGo(k, kb), simFree: kb => sFree(kb),
+  /* Treasury Desk (19 Dec 2026): what v2/desk.js reads of the map and the episodes; it draws the console's voice, the page keeps the state */
+  get runs() { return RUNS.map(P => ({ ep: P.ep, t: P.t, s: P.sh, c: P.c, w: P.w, warn: P.warn || '', steps: P.steps.map(x => ({ t: x[0], x: x[1], e: x[2].slice() })) })); },
   /* 23 Nov: the thesis view. simChain opens it (the entry screen's “Just the thesis”); chain is read-only, for checks */
   simChain: kb => sChain(kb), simChainOff: () => tvOff(false), get chain() { const L = tvOn() ? tvLit() : null; return { on: tvOn(), beat: tvOn() ? SIM.tv : null, solo: tvOn() ? SIM.tvSolo : null, n: TVB.length, beats: TVB.map((B, i) => ({ t: tvName(i), kind: B.end ? 'end' : B.st != null ? 'state' : 'chain', e: (B.e || []).slice(), k: (B.k || []).slice(), dec: (B.dec || []).slice() })), complexes: TVC.map(C => ({ k: C.k, t: C.t, n: C.n.slice() })), state: TVS.slice(), lit: L ? { e: [...L.e], n: [...L.n] } : null }; }, get simThesis() { const t = $('thx'); return !!t && !t.hidden; },
   /* 19 Nov: nothing started in the machinery: no level chosen, the guide at its first step, nothing chosen on the map */
@@ -9640,7 +9772,7 @@ window.ISX = {
     .map(e => ({ d: e.d.slice(0, 7), dl: e.dl, who: e.who, a: e.a, q: !!e.q, s: e.s })),
   dealsCut: '8 Nov 2026',
   /* content build: a view can start a play or pull a lever on the map behind it */
-  simPlay(i) { if (typeof i === 'string') i = RUNS.findIndex(P => P.ep === i); if (!RUNS[i] || !$('cock')) return; SIM.ftab = 'plays'; if (SIM.mode !== 'full') simSetMode('full'); clearSel(); fplay = i; fpstep = 0; simBar(); simTrays(); styleRmap(); renderSide(); },
+  simPlay(i) { if (typeof i === 'string') i = RUNS.findIndex(P => P.ep === i); if (!RUNS[i] || !$('cock')) return; SIM.ftab = 'plays'; if (SIM.mode !== 'full') simSetMode('full'); clearSel(); fplay = i; fpstep = 0; simBar(); simTrays(); styleRmap(); renderSide(); simCam(true); },
   simLever(i) { if (!LEVERS[i] || !$('cock')) return; SIM.ftab = 'levers'; if (SIM.mode !== 'full') simSetMode('full'); simBar(); simTrays(); const lv = $('cock').querySelector(`.lv[data-l="${i}"]`); if (lv && !flev.has(i)) lv.click(); },
   get stackOpen() { return STACK_OPEN; },
   setFin(k) { if (k === finMode || !FINM.some(m => m[0] === k) || !fmOK(k)) return; finMode = k; if (view !== 'fin') { setView('fin'); return; } routeSync(); buildTabs(); renderFin(); narrate(); renderFinCard(); },
@@ -9714,6 +9846,7 @@ isxBooted = true; routeMute = false; ISXP.sync();
 <script defer src="/imperial-stack/v2/en5-maps.js"></script>
 <script defer src="/imperial-stack/v2/en5-compare.js"></script>
 <script defer src="/imperial-stack/v2/tbill.js"></script>
+<script defer src="/imperial-stack/v2/desk.js"></script>
 <script defer src="/imperial-stack/v2/stage8.js"></script>
 <script defer src="/imperial-stack/v2/orrlight.js"></script>
 <script defer src="/imperial-stack/v2/orrery.js"></script>

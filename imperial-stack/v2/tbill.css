@@ -1,10 +1,10 @@
 /* The Imperial Stack v2 · tbill.css (round EN-2, 13 Dec 2026; handoff claude/handoffs/en-2-machinery-12-dec.md)
    THE MACHINERY, TOLD BY T. BILL. The tab's own device (Elias, 13 Dec: “this is supposed to feel like you are at the US treasury
-   department”, in the present day: a dark room, a secure line, a decision ticket of the kind a desk executes, a stamp). Nothing here is
+   department”, in the present day: a dark room, his desk, a decision ticket of the kind a desk executes, a stamp). Nothing here is
    borrowed from another tab: not the order's lens, not the story's box, no pixel letters. Type: Saira, Saira Condensed, Chakra Petch.
    The one old thing in the room is T. Bill himself: his own line art as an engraved vignette, ink on banknote paper, in an oval with a
    rope border (.tb-vig; five faces in one sheet).
-   Parts: 1 the vignette and the small labels · 2 the secure line at the foot of the map · 3 the decision ticket · 4 the map while he
+   Parts: 1 the vignette and the small labels · 2 his line at the foot of the map · 3 the decision ticket · 4 the map while he
    tells (the page's own lines; this file only says how a lit one arrives) · 5 the bar while he tells · 6 the chip in the working view
    · 7 polish of the working view (lines, labels) · 8 phones · 9 reduced motion.
    One radius scale: 22 px a panel, 16 px a card inside it, 999 px a button. One hairline: rgba(228,235,241,.13). Two label spacings:
@@ -35,7 +35,7 @@
 #isx-root .tb-b[disabled] { opacity: .45; cursor: default; }
 #isx-root .tb-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-/* ---------- 2 · the secure line: T. Bill at the foot of the map, in the page's own dark glass; it never covers the map ---------- */
+/* ---------- 2 · his line: T. Bill at the foot of the map, in the page's own dark glass; it never covers the map ---------- */
 #isx-root .tbl { position: absolute; z-index: 60; left: 16px; right: 16px; bottom: 76px; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0 18px;
   padding: 8px 16px 8px 14px; min-height: 62px; border-radius: 22px; color: #e8ecef; font-family: Saira, sans-serif;
   background: linear-gradient(180deg, rgba(13, 19, 27, .96), rgba(6, 10, 15, .97)); border: 1px solid rgba(228, 235, 241, .13); box-shadow: 0 18px 50px rgba(0, 0, 0, .6);
@@ -60,11 +60,6 @@
 #isx-root .tbl .tb-aside { all: unset; cursor: pointer; font: 500 11px/1 "Chakra Petch", Saira, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #aebac4; border-bottom: 1px dotted #8295a3; padding-bottom: 2px; }
 #isx-root .tbl .tb-aside:hover { color: #fff; }
 #isx-root .tbl .tb-nav { display: none; }
-/* the advance mark: only when the line is whole */
-#isx-root .tbl .tb-adv { display: inline-block; width: 7px; height: 7px; margin-left: 9px; border-right: 2px solid #ffd27a; border-bottom: 2px solid #ffd27a; transform: rotate(-45deg); opacity: 0; vertical-align: 2px; }
-#isx-root .tbl.is-whole.is-more .tb-adv { opacity: .9; animation: tb-adv 1.4s ease-in-out infinite; }
-@keyframes tb-adv { 50% { transform: translateX(3px) rotate(-45deg); } }
-
 /* ---------- 3 · the call: one decision ticket in a dark room, the whole screen, nothing paged ---------- */
 #isx-root .tbk { position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; font-family: Saira, sans-serif; color: #e8ecef;
   background: radial-gradient(ellipse 58% 70% at 50% 46%, #101821 0%, #080c11 55%, #030507 100%); opacity: 0; transition: opacity .35s ease; }
@@ -121,7 +116,7 @@
 #isx-root .tbk .tb-foot .tb-b:hover { color: #fff; border-color: rgba(228, 235, 241, .5); }
 /* the page's own reminder, asked for from a ticket, stands above it */
 #isx-root.tb-tk .rm { position: fixed; z-index: 80; }
-@media (max-height: 740px) and (min-width: 641px) {
+@media (max-height: 740px) and (min-width: 761px) {
   #isx-root .tbk .tb-body { padding: 12px 24px 12px; } #isx-root .tbk .tb-head .tb-vig { --w: 84px; } #isx-root .tbk h2 { font-size: 30px; margin-top: 8px; } #isx-root .tbk .tb-lede { margin-top: 9px; font-size: 15px; }
   #isx-root .tbk .tb-figs { margin: 11px 0; } #isx-root .tbk .tb-fig b { font-size: 23px; } #isx-root .tbk .tb-opt { padding: 11px 14px; } #isx-root .tbk .tb-opt p { margin-bottom: 7px; } #isx-root .tbk .tb-opt .tb-sign { margin-top: 9px; } #isx-root .tbk .tb-foot { margin-top: 9px; }
 }
@@ -172,7 +167,7 @@
 #isx-root.v-fin .mpt { top: auto; bottom: 138px; }
 
 /* ---------- 8 · phones: the line is a sheet at the foot with its own two buttons; the ticket scrolls in one column ---------- */
-@media (max-width: 640px) {
+@media (max-width: 760px) {
   #isx-root .tbl { position: fixed; z-index: 65; left: 8px; right: 8px; bottom: 8px; grid-template-columns: auto minmax(0, 1fr); gap: 0 12px; padding: 10px 12px 10px; border-radius: 20px; }
   #isx-root .tbl .tb-vig { --w: 54px; margin: -24px 0 0 2px; align-self: start; }
   #isx-root .tbl .tb-hd .tb-x { display: none; } #isx-root .tbl .tb-say { font-size: 15.5px; min-height: 68px; } #isx-root .tbl.is-rec .tb-say { font-size: 14px; }
@@ -195,7 +190,7 @@
 /* ---------- 9 · reduced motion: every line whole at once, nothing slides, the stamp simply stands ---------- */
 @media (prefers-reduced-motion: reduce) {
   #isx-root .tbl, #isx-root .tbk, #isx-root .tbk .tb-tk, #isx-root.tb-on #isx-cock.s2 .fe, #isx-root.tb-on #isx-cock.s2 .fn { transition: none; }
-  #isx-root .tbl .tb-say i { animation: none; opacity: 1; } #isx-root .tbk .tb-stamp, #isx-root .tb-fl, #isx-root.tb-on #isx-cock.s2 .fn.tb-new .fnr, #isx-root .tbl.is-whole.is-more .tb-adv { animation: none; }
+  #isx-root .tbl .tb-say i { animation: none; opacity: 1; } #isx-root .tbk .tb-stamp, #isx-root .tb-fl, #isx-root.tb-on #isx-cock.s2 .fn.tb-new .fnr { animation: none; }
 }
 #isx-root.rm .tbl, #isx-root.rm .tbk, #isx-root.rm .tbk .tb-tk { transition: none; }
 #isx-root.rm .tbl .tb-say i { animation: none; opacity: 1; } #isx-root.rm .tbk .tb-stamp, #isx-root.rm .tb-fl, #isx-root.rm .tbl.is-whole.is-more .tb-adv { animation: none; }

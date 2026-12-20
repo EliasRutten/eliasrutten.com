@@ -1,0 +1,92 @@
+/* The Treasury Desk (19 Dec 2026): the machinery's four surfaces as one system (v2/desk.css, v2/desk.js, v2/wire.js, v2/tbill.js, the page's simFit,
+   ePaths, renderSide, simBar, ledgerHTML). What it checks, at 1440×900, 1280×720 at 125% and 390×844, with Original chosen and with Editorial chosen:
+   1 the board   no line crosses a box, a tag or a title that is not its own; the board takes the width it has; it stands clear of the console
+   2 the console one panel; T. Bill's portrait inside it; one way on; no essay button beside it; no “secure line”; no “step … of 43”
+   3 the lines   every phrase that points stands in its sentence and names real relations; pointing lights them and lets go; every box has his word,
+                 with every figure filled from the page; a press on a box while he briefs is answered and the next press goes on
+   4 dispatches  every page of the six lies in the console, over no box of the board, with his word, the dated text and one Back and one Next; what is not lit stands at 12–18%
+   5 decisions   the four tickets: both signatures on one line, nothing cut, the ticket in the window, a preview that does not sign, every footer button named
+   6 the ledger  only measured series in the columns; no name cut, nothing clipped at the left edge; a row leads to its box and back
+   Usage: node tools/desk-check.js [baseUrl] [--only=d,l,m]   (no baseUrl: it serves the repo itself). Exits 1 on a failed check. */
+const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), http = require('http');
+const ROOT = path.join(__dirname, '..'), argv = process.argv.slice(2), only = ((argv.find(a => a.startsWith('--only=')) || '').split('=')[1] || 'd,l,m').split(',');
+let base = argv.find(a => !a.startsWith('--')), pass = 0, fail = 0;
+const ok = (n, c, i) => { if (c) { pass++; console.log('  ok   ' + n); } else { fail++; console.log('  FAIL ' + n + (i !== undefined ? ' :: ' + JSON.stringify(i).slice(0, 500) : '')); } };
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const MIME = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8', json: 'application/json', jpg: 'image/jpeg', png: 'image/png', svg: 'image/svg+xml', woff2: 'font/woff2', webp: 'image/webp' };
+const serve = () => new Promise(res => { const s = http.createServer((q, r) => { let p = decodeURIComponent(q.url.split('?')[0]); if (p.endsWith('/')) p += 'index.html'; const f = path.join(ROOT, p); if (!f.startsWith(ROOT)) { r.writeHead(403); r.end(); return; } fs.readFile(f, (e, d) => { if (e) { r.writeHead(404); r.end(); return; } r.writeHead(200, { 'content-type': MIME[f.split('.').pop()] || 'application/octet-stream' }); r.end(d); }); }); s.listen(0, '127.0.0.1', () => res('http://127.0.0.1:' + s.address().port + '/imperial-stack/')); });
+const SZ = { d: [1440, 900, 1, '1440×900'], l: [1280, 720, 1.25, '1280×720 @1.25'], m: [390, 844, 2, '390×844'] };
+/* lines that run over a box, a tag or a title that is not their own */
+const crossings = () => { const s = document.querySelector('#isx-rmap'), R = ISX.sim.relations, bx = [], n = (r, k) => +r.getAttribute(k);
+  s.querySelectorAll('.fn').forEach(g => { const r = g.querySelector('rect'); bx.push([g.dataset.n, n(r, 'x'), n(r, 'y'), n(r, 'width'), n(r, 'height')]); }); s.querySelectorAll('.gt rect.gtb').forEach(r => bx.push(['tag:' + r.closest('.gt').dataset.n, n(r, 'x'), n(r, 'y'), n(r, 'width'), n(r, 'height')])); s.querySelectorAll('.fzt').forEach(t => { const b = t.getBBox(); bx.push(['title:' + t.textContent, b.x, b.y, b.width, b.height]); });
+  const out = []; s.querySelectorAll('.fe').forEach(p => { const i = +p.dataset.e, [a, b] = R[i], L = p.getTotalLength(), hit = new Set(); for (let d = 0; d <= L; d += 2) { const q = p.getPointAtLength(d); bx.forEach(([k, x, y, w, h]) => { if (k === a || k === b || k === 'tag:' + a || k === 'tag:' + b) return; if (q.x > x && q.x < x + w && q.y > y && q.y < y + h) hit.add(k); }); } if (hit.size) out.push(a + '>' + b + ': ' + [...hit].join(', ')); }); return out; };
+const boxes = () => { const r = s => { const e = [...document.querySelectorAll(s)].find(x => x.getClientRects().length); if (!e) return null; const q = e.getBoundingClientRect(); return { l: q.left, t: q.top, r: q.right, b: q.bottom }; }, z = [...document.querySelectorAll('#isx-rmap .fz')].map(x => x.getBoundingClientRect());
+  return { board: { l: Math.min(...z.map(q => q.left)), t: Math.min(...z.map(q => q.top)), r: Math.max(...z.map(q => q.right)), b: Math.max(...z.map(q => q.bottom)) }, con: r('#isx-s2low'), vig: r('#isx-desk > .tb-vig, #isx-tbl > .tb-vig'), tbl: r('#isx-tbl'), desk: r('#isx-desk'), file: r('#isx-dfile .dossier'), frame: r('#isx-frame'), abroad: r('#isx-rmap .fzg[data-z="abroad"] .fz'), bar: r('#isx-s2bar') }; };
+const inside = (a, b, p = 0) => !!a && !!b && a.l >= b.l + p && a.t >= b.t + p && a.r <= b.r - p && a.b <= b.b - p;
+
+(async () => {
+  if (!base) base = await serve(); if (!/\?/.test(base)) base += '?map';
+  const b = await chromium.launch({ executablePath: process.env.CHROME || undefined, args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--no-sandbox', '--disable-background-networking'] }), errs = [];
+  for (const look of ['original', 'editorial']) for (const k of only) {
+    if (look === 'editorial' && k === 'l') continue;
+    const [W, H, D, nm] = SZ[k], ph = W < 761, tag = nm + (look === 'editorial' ? ', Editorial chosen' : ''); console.log(tag);
+    const c = await b.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: D, isMobile: ph, hasTouch: ph });
+    await c.route(/umami/, r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'window.umami={track:function(){}};' }));
+    await c.addInitScript(s => { try { for (const q in s) localStorage.setItem(q, s[q]); } catch (e) { /* ignore */ } }, { 'isx-simtour': 'off', 'isx-insights': 'off', 'isx-tips-globe': 'off', 'isx-enter-fin': '1', 'rd3-look': look });
+    const p = await c.newPage(); p.on('pageerror', e => errs.push(tag + ' ' + e.message)); p.on('console', m => { if (m.type() === 'error' && !/umami|favicon/.test(m.text() + (m.location() || {}).url)) errs.push(tag + ' ' + m.text()); });
+    await p.goto(base + '#simulator'); await p.waitForFunction(() => window.ISX && ISX.booted && ISX.desk, null, { timeout: 90000 }); await sleep(1600);
+    await p.evaluate(() => ISX.simFree()); await sleep(900);
+    /* 1 */
+    const x = await p.evaluate(crossings); ok(tag + ' · no line crosses a box, a tag or a title', !x.length, x.slice(0, 4));
+    let B = await p.evaluate(boxes);
+    if (!ph) { ok(tag + ' · the board takes its width: the margins left and right are under 4% of the window each', B.board.l - B.frame.l < W * .04 && B.frame.r - B.board.r < W * .04, B.board); ok(tag + ' · the board ends at least 10 px above the console', B.con.t - B.board.b >= 10, [B.board.b, B.con.t]); ok(tag + ' · the portrait stands inside the console', inside(B.vig, B.con, 5), [B.vig, B.con]); }
+    else ok(tag + ' · the page does not scroll sideways', await p.evaluate(() => document.scrollingElement.scrollWidth <= innerWidth + 1));
+    /* 2 */
+    const T = await p.evaluate(() => { const v = e => !!e && e.getClientRects().length > 0, low = document.querySelector('#isx-s2low'), say = document.querySelector('#isx-desk .tdv-say'); return { say: say && say.textContent, es: v(document.querySelector('#isx-s2bar #isx-dk-es')), txt: low.innerText, nx: document.querySelector('#isx-s2bar .rt-nx').innerText, tk: document.querySelector('#isx-b1ind').innerText.replace(/\s+/g, ' ') }; });
+    ok(tag + ' · he is at his desk in “Look round alone”', /The room is yours, Mr President/.test(T.say), T.say); ok(tag + ' · no essay button in the control bar; no “of 43” on the way on', !T.es && !/of 43|step \d/i.test(T.nx), T);
+    if (!ph) ok(tag + ' · the ticker: three gauges and the way to the ledger', /10Y 5\.13% MOVE ≈100 BILLS 23\.0% DATA LEDGER/i.test(T.tk), T.tk);
+    /* 3 */
+    if (k === 'd') { const L = await p.evaluate(() => { const D = ISX.LINES.sim, bad = [], R = ISX.sim.relations.length, all = []; (function w(o) { if (!o || typeof o !== 'object') return; if (o.cue && o.s) all.push(o); Object.values(o).forEach(w); })(D); all.forEach(o => o.cue.forEach(q => { if (o.s.indexOf(q[0]) < 0 || !q[1].length || q[1].some(i => !(i >= 0 && i < R))) bad.push(q[0]); }));
+        const ns = [...document.querySelectorAll('#isx-rmap .fn')].map(g => g.dataset.n), miss = ns.filter(n => !D.node[n]), open = ns.filter(n => D.node[n] && /[{}]/.test(ISX.tbill.fill(D.node[n][1]))), long = ns.filter(n => D.node[n] && D.node[n][1].split(/\s+/).length > 30), ep = ISX.runs.filter(q => !D.dispatch[q.ep] || D.dispatch[q.ep].length !== q.steps.length).map(q => q.ep); return { n: all.length, bad, miss, open, long, ep, sec: /secure line|eyes only/i.test(JSON.stringify(D)) }; });
+      ok(tag + ' · every phrase that points stands in its sentence and names real relations', L.n >= 10 && !L.bad.length, L); ok(tag + ' · every box has one sentence of his, every figure in it from the page; every page of a dispatch has his word', !L.miss.length && !L.open.length && !L.long.length && !L.ep.length, L); ok(tag + ' · “Treasury desk”, never “secure line”', !L.sec); }
+    await p.evaluate(() => document.querySelector('#isx-rmap .fn[data-n="Y10"]').dispatchEvent(new MouseEvent('click', { bubbles: true }))); await sleep(400);
+    ok(tag + ' · a press on a gauge: his word, with its figure, and its card', await p.evaluate(() => /^5\.13%, the October average/.test(document.querySelector('#isx-desk .tdv-say').textContent) && !document.getElementById('isx-rside').hidden), await p.evaluate(() => document.querySelector('#isx-desk .tdv-say').textContent));
+    if (!ph) { const o = await p.evaluate(() => { const d = document.getElementById('isx-rside').getBoundingClientRect(), q = document.getElementById('isx-s2low').getBoundingClientRect(); return d.bottom <= q.top + 1; }); ok(tag + ' · the card ends above the console', o); }
+    await p.evaluate(() => { const T = ISX.tbill; T.start(3, true); T.go(); }); await sleep(500);
+    const q0 = await p.evaluate(() => ISX.tbill.lit().length); await p.evaluate(() => document.querySelector('.tb-cue[data-e="59"]').click()); await sleep(200);
+    const q1 = await p.evaluate(() => ISX.tbill.lit().join()); await p.evaluate(() => document.querySelector('.tb-cue[data-e="59"]').click()); await sleep(200); const q2 = await p.evaluate(() => ISX.tbill.lit().length);
+    ok(tag + ' · “your shares” lights the savers’ line to the shares alone, a second press gives the picture back', q1 === '59' && q2 === q0 && q0 === 8, [q0, q1, q2]);
+    const k0 = await p.evaluate(() => ISX.tbill.k); await p.evaluate(() => document.querySelector('#isx-rmap .fn[data-n="FED"]').dispatchEvent(new MouseEvent('click', { bubbles: true }))); await sleep(250);
+    const r1 = await p.evaluate(() => [document.querySelector('#isx-tbl .tb-say').textContent, ISX.tbill.k, document.getElementById('isx-rside').hidden]); await p.evaluate(() => ISX.tbill.go()); await sleep(250);
+    const r2 = await p.evaluate(() => [document.querySelector('#isx-tbl .tb-say').textContent, ISX.tbill.k]); ok(tag + ' · while he briefs, a press on a box is answered, and the next press goes on where he was', /^Independent/.test(r1[0]) && r1[1] === k0 && /^Americans buy/.test(r2[0]) && r2[1] === k0, [r1, r2, k0]);
+    await p.evaluate(() => { document.querySelector(innerWidth < 761 ? '#isx-b1play .ipc.all' : '#isx-b1ind').click(); document.querySelector('.lrb[data-lid="mtg"]').click(); }); await sleep(300);
+    const r3 = await p.evaluate(() => [document.querySelector('#isx-tbl .tb-say').textContent, document.getElementById('isx-rside').hidden]); await p.evaluate(() => ISX.tbill.go()); await sleep(250);
+    ok(tag + ' · a ledger row pressed while he briefs: his word, its card, then the briefing again', /thirty-year mortgage/.test(r3[0]) && !r3[1] && await p.evaluate(() => ISX.tbill.on && document.getElementById('isx-rside').hidden && /^Americans buy/.test(document.querySelector('#isx-tbl .tb-say').textContent)), r3);
+    B = await p.evaluate(boxes); ok(tag + ' · his portrait stands inside his panel while he briefs', inside(B.vig, ph ? B.tbl : B.con, 3), [B.vig, ph ? B.tbl : B.con]);
+    if (!ph) ok(tag + ' · one way on: no second button beside his words', await p.evaluate(() => ![...document.querySelectorAll('#isx-tbl .tb-go, #isx-tbl .tb-adv')].some(e => e.getClientRects().length)));
+    /* 5 */
+    const tk = []; for (let i = 0; i < 4; i++) { await p.evaluate(n => { const T = ISX.tbill; T.start(T.seq.findIndex(s => s.t === 'ticket' && s.c === n), true); }, i); await sleep(650);
+      tk.push(await p.evaluate(() => { const t = document.querySelector('#isx-tbk .tb-tk'), r = t.getBoundingClientRect(), s = [...t.querySelectorAll('.tb-sign')].map(e => Math.round(e.getBoundingClientRect().top)), w = document.querySelector('#isx-tbk'), cut = [...t.querySelectorAll('.tb-b, h2, h3, .tb-fig b')].filter(e => e.scrollWidth > e.clientWidth + 1 && e.getClientRects().length && getComputedStyle(e).display !== 'inline').map(e => e.textContent); const un = [...t.querySelectorAll('.tb-foot button, .tb-foot a')].filter(e => !/[a-z]{3}/i.test(e.textContent)).length;
+        const o = t.querySelector('.tb-opt'); o.querySelector('h3').click(); const see = o.classList.contains('is-see') && t.querySelectorAll('.tb-fig.is-hl').length > 0, signed = !!t.querySelector('.tb-stamp'), bears = o.querySelector('.tb-bears').getClientRects().length > 0; o.querySelector('h3').click(); return { s, b: r.bottom, l: r.left, rr: r.right, sc: w.scrollHeight - w.clientHeight, cut, un, see, signed, bears }; })); }
+    ok(tag + ' · the four tickets: ' + (ph ? 'inside the width, nothing cut' : 'both signatures on one line, in the window, nothing cut'), tk.every(t => !t.cut.length && t.l >= 0 && t.rr <= W + 1 && (ph || (t.s[0] === t.s[1] && t.b <= H && t.sc <= 1))), tk);
+    ok(tag + ' · a press on an option weighs it and never signs' + (ph ? '; on a phone it opens the figures it bears on' : '') + '; every footer button says what it does', tk.every(t => t.see && !t.signed && !t.un && (!ph || t.bears)), tk);
+    await p.evaluate(() => ISX.tbill.end('skip')); await sleep(300);
+    /* 4 */
+    const eps = await p.evaluate(() => ISX.runs.map(r => r.steps.length)), bad = []; let pages = 0;
+    for (let e = 0; e < eps.length; e++) { await p.evaluate(i => ISX.simPlay(i), e); await sleep(1300);
+      for (let s = 0; s < eps[e]; s++) { pages++; const Z = await p.evaluate(boxes), S = await p.evaluate(([e, s]) => { const R = ISX.runs[e], r = document.getElementById('isx-rside'), op = [...document.querySelectorAll('#isx-rmap .fn:not(.lit)')].map(g => +getComputedStyle(g).opacity), eo = [...document.querySelectorAll('#isx-rmap .fe:not(.on)')].map(g => +getComputedStyle(g).opacity); return { home: r.parentNode.id, txt: r.textContent.includes(R.steps[s].x.replace(/\{\{\w+\|([^}]+)\}\}/g, '$1').slice(0, 60)), say: document.querySelector('#isx-desk .tdv-say').textContent === ISX.LINES.sim.dispatch[R.ep][s][1], nav: document.querySelectorAll('#isx-pn').length + document.querySelectorAll('#isx-pp').length, own: r.querySelectorAll('.pnav').length, mx: Math.max(...op, ...eo), mn: Math.min(...op, ...eo) }; }, [e, s]);
+          const cover = !ph && (Z.con.t < Z.board.b - .5 || !inside(Z.file, Z.con)); if (S.home !== 'isx-dfile' || !S.txt || !S.say || S.nav !== 2 || S.own || S.mx > .181 || S.mn < .119 || cover) bad.push([e, s, S, cover && [Z.con.t, Z.board.b, Z.file]]);
+          if (s < eps[e] - 1) { await p.evaluate(() => document.getElementById('isx-pn').click()); await sleep(1250); } }
+      await p.evaluate(() => document.getElementById('isx-pn').click()); await sleep(200); }
+    ok(tag + ' · all ' + pages + ' pages of the six dispatches lie in the console, over no box of the board, one Back and one Next, the rest at 12–18%', !bad.length, bad.slice(0, 2));
+    /* 6 */
+    await p.evaluate(() => document.querySelector(innerWidth < 761 ? '#isx-b1play .ipc.all' : '#isx-b1ind').click()); await sleep(400);
+    const Lg = await p.evaluate(() => { const l = document.getElementById('isx-b1led'), r = l.getBoundingClientRect(), v = e => e.getClientRects().length > 0, out = [...l.querySelectorAll('h3, h4 b, .ln, .lrb em, .lrb > b')].filter(v).filter(e => { const q = e.getBoundingClientRect(); return q.left < r.left + 2 || q.right > r.right + 1 || e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline'; }).map(e => e.textContent); return { l: r.left, rr: r.right, side: l.scrollWidth - l.clientWidth, out, rows: l.querySelectorAll('.lcols .lr').length, empty: [...l.querySelectorAll('.lcols .lr')].filter(e => !/\d/.test(e.querySelector('.lrb > b').textContent)).length, undated: [...l.querySelectorAll('.lcols .lr em')].filter(e => !/\d/.test(e.textContent)).map(e => e.textContent), wait: l.querySelectorAll('.lslots li').length, shut: !l.querySelector('.lslots').open, head: l.querySelector('.lh p').textContent }; });
+    ok(tag + ' · the ledger: nothing clipped at an edge, no name cut', Lg.l >= 0 && Lg.rr <= W + 1 && Lg.side <= 0 && !Lg.out.length, Lg); ok(tag + ' · the ledger counts and lists only measured, dated series (' + Lg.rows + '); ' + Lg.wait + ' unmeasured ones wait in a shut fold', Lg.rows === 31 && !Lg.empty && !Lg.undated.length && Lg.wait === 7 && Lg.shut && /^31 measured series/.test(Lg.head), Lg);
+    await p.evaluate(() => { const l = document.querySelector('.b1led [data-ltab="conduit"]'); if (l) l.click(); document.querySelector('.lrb[data-lid="mtg"]').click(); }); await sleep(400);
+    ok(tag + ' · a row leads to its box, with his word and a way back to the ledger', await p.evaluate(() => { const s = document.querySelector('#isx-rmap .fn.sel'), bk = document.querySelector('#isx-rside .ledbk'); if (!s || s.dataset.n !== 'MTG' || !bk || !document.getElementById('isx-b1led').hidden || !/thirty-year mortgage/.test(document.querySelector('#isx-desk .tdv-say').textContent)) return false; bk.click(); return !document.getElementById('isx-b1led').hidden; }));
+    await c.close();
+  }
+  ok('no page or console errors', !errs.length, errs.slice(0, 4));
+  console.log(`\n${pass} passed, ${fail} failed`); await b.close(); process.exit(fail ? 1 : 0);
+})().catch(e => { console.log('ERR', e.message); process.exit(1); });
