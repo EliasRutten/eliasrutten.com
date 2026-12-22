@@ -157,7 +157,7 @@
         .concat([ev('bw', P.bw, '1944 · BRETTON WOODS', 'Britain’s tethers, re-tied to Washington', 'cw44', 'r')]),
       [{ k: 'view', box: [-25, -8, 175, 74], pbox: [20, 0, 150, 72] }, { k: 'bloc', id: 'out', iso: WP55.concat(SOC), cls: 'b', step: 30 }, { k: 'bloc', id: 'yu', iso: YU, cls: 's', step: 30, delay: 700 }, { k: 'lab', id: 'o', at: [84, 46], n: 'OUTSIDE IT', d: 'the socialist states, for almost half a century', cls: '' }],
       [ev('peg', [-77, 30], '$35 = ONE OUNCE OF GOLD', 'par values in gold or dollars: IMF Articles of Agreement, 22 July 1944', 'ev5peg', 'r')]],
-      cap: [[2, '', 'The socialist states', 'On today’s borders: the Warsaw Pact of 1955 (East Germany not drawn); China, North Korea, North Vietnam (Daunton, p. 342); Cuba from 1959 (p. 400); Mongolia (link not stored). Hatched: Yugoslavia, outside the Pact; in GATT from 1966 (p. 392).', 2]] },
+      cap: [[2, '', 'The socialist states', 'On today’s borders: the Warsaw Pact of 1955 (East Germany not drawn); China, North Korea, North Vietnam (Daunton, p. 342); Cuba from 1959 (p. 400); Mongolia. Hatched: Yugoslavia, outside the Pact; in GATT from 1966 (p. 392).', 2]] },
     l8: { form: 'map', pages: [
       [{ k: 'view', box: [-128, 4, 150, 74], pbox: W1p }, { k: 'bloc', id: 'su', iso: WP55, cls: 'x' }, { k: 'lab', id: 'su', at: [80, 63], n: 'THE SOVIET UNION', d: 'at Bretton Woods in 1944; never ratified', cls: '' }, { k: 'seat', id: 'wa', at: P.washington, n: 'WASHINGTON', d: 'one bloc’s constitution', side: 'l', cls: 'hub' }]] },
     y1949: { form: 'map', pages: [
@@ -180,7 +180,7 @@
       [{ k: 'leg', id: 'mp', a: P.washington, b: P.frankfurt, bow: -.34, g: 'coin', n: 'Marshall aid, 1948–52', ly: -10, cls: 'ln', ms: 1500, cue: 'bwM' }],
       [{ k: 'lab', id: 'dm', at: [P.frankfurt[0], P.frankfurt[1] - 7], n: 'DM 4.20 = $1', d: 'from September 1949', cls: 'ev', cue: 'bwP' }, { k: 'lab', id: 'yen', at: [P.tokyo[0], P.tokyo[1] - 7], n: '¥360 = $1', d: 'from 25 April 1949', cls: 'ev', delay: 400, cue: 'bwP' }],
       [{ k: 'lab', id: 'ab', at: [-77, 30.5], n: 'THE ABSORBER', d: 'the American state, sending dollars abroad', cls: 'sm', la: 'middle' }]],
-      cap: [[0, '', 'The semi-planned order', 'Eric Helleiner, <i>States and the Reemergence of Global Finance</i> (1994), pp. 45–46, 58–61; Martin Daunton, <i>The Economic Government of the World</i> (2023), pp. 200, 475. The pegs: ¥360 from 25 April 1949 (Daunton, p. 475, gives the year), DM 4.20 from September 1949 (link not stored).']] },
+      cap: [[0, '', 'The semi-planned order', 'Eric Helleiner, <i>States and the Reemergence of Global Finance</i> (1994), pp. 45–46, 58–61; Martin Daunton, <i>The Economic Government of the World</i> (2023), pp. 200, 475. The pegs: ¥360 from 25 April 1949 (Daunton, p. 475, gives the year), DM 4.20 from September 1949.']] },
     l9: { form: 'map', by: 's', pages: [
       [{ k: 'view', box: [-90, 25, 30, 62], pbox: [-78, 30, 10, 58] }, { k: 'seat', id: 'lo', at: P.london, n: 'LONDON', d: 'the eurodollar market', side: 'r', cls: 'hub' }, { k: 'seat', id: 'ny', at: P.newyork, n: 'NEW YORK', side: 'b', cls: 'sm' },
        { k: 'leg', id: 'd', a: P.newyork, b: P.london, bow: -.14, g: 'coin', n: 'dollars, offshore', ly: -10, cls: 'ln', ms: 1500 }, { k: 'lab', id: 'r', at: [-22, 36], n: 'OUTSIDE EVERY STATE’S RULEBOOK', d: 'tolerated, then encouraged, by Washington', cls: 'sm' }],
@@ -196,7 +196,7 @@
        { k: 'lab', id: 'us74', at: [-74, 33], n: 'US CONTROLS END · JANUARY 1974', d: 'announced February 1973', cls: 'ev', la: 'start', delay: 1100 }],
       [{ k: 'lab', id: 'con', at: [-36, 56], n: '“OUR CURRENCY BUT IT’S YOUR PROBLEM”', d: 'John Connally to the Group of Ten, 1971', cls: 'sm', ph: { at: [-42, 53.5], la: 'middle' } }],
       [{ k: 'lab', id: 'a4', at: [-74, 27.5], n: 'SECOND AMENDMENT · 1976', d: 'in force 1978; Article IV: goods, services and capital', cls: 'ev', la: 'start' }]],
-      cap: [[0, '', 'Opening the borders to money', 'Helleiner (1994), pp. 106–13; Daunton (2023), p. 494. The Second Amendment in force from 1 April 1978: IMF (link not stored).']] },
+      cap: [[0, '', 'Opening the borders to money', 'Helleiner (1994), pp. 106–13; Daunton (2023), p. 494. The Second Amendment in force from 1 April 1978: IMF.']] },
     l10b: { form: 'map', by: 's', pages: [
       [{ k: 'view', box: [-100, 4, 72, 58], pbox: [-84, 8, 56, 50] }, { k: 'seat', id: 'gf', at: P.gulf, n: 'THE GULF', d: '$3.02 → $11.60 a barrel, late 1973', side: 'l' }],
       [{ k: 'seat', id: 'wa', at: P.washington, n: 'WASHINGTON', side: 'l', cls: 'hub' }, { k: 'lab', id: 'imf', at: [-77, 31], n: 'RECYCLING THROUGH THE IMF', d: 'Witteveen’s plans, 1974 and 1975: vetoed', cls: 'ev', delay: 400, ph: { at: [-40, 35], la: 'middle' } }],
@@ -215,7 +215,7 @@
       [{ k: 'leg', id: 'br', a: P.washington, b: P.mexico, bow: .1, g: 'coin', n: '$1bn for oil · $1.85bn via the BIS', lt: .5, la: 'start', lx: 12, ly: 4, cls: 'ln', ms: 1400, ph: { lt: .74 } },
        { k: 'leg', id: 'fl', a: P.mexico, b: P.newyork, bow: -.22, g: 'coin', n: 'about $30bn fled, 1978–82', lt: .62, la: 'start', lx: 12, ly: 4, cls: 'gd', ms: 1600, delay: 700 }],
       [{ k: 'lab', id: 'nat', at: [-91, 18], n: '1 SEPTEMBER · BANKS NATIONALISED', d: 'and exchange controls', cls: 'ev', la: 'start', ph: { at: [-105, 33.5] } }, { k: 'lab', id: 'rev', at: [-91, 15.4], n: '1 DECEMBER · CONTROLS DROPPED', d: 'the IMF lent once the banks did', cls: 'ev', la: 'start', delay: 900, ph: { at: [-105, 31] } }]],
-      cap: [[1, '', 'Mexico, 1982', 'Helleiner (1994), pp. 175–79; inflation: BLS, CPI-U annual averages (link not stored).']] },
+      cap: [[1, '', 'Mexico, 1982', 'Helleiner (1994), pp. 175–79; inflation: BLS, CPI-U annual averages.']] },
     y1991: { form: 'map', pages: [
       [{ k: 'view', box: W1, pbox: W1p }, { k: 'seat', id: 'wa', at: P.washington, n: 'WASHINGTON', side: 'l', cls: 'hub' }, { k: 'bloc', id: 'nato', iso: NATO49, cls: 'a' }]
         .concat([{ k: 'bloc', id: 'wp', iso: WP55, cls: 'b brk', step: 8, drift: 'cwGone', hub: '643' },   /* EN-5d: whole until “its victory of 1991”, then its pieces drift apart */ { k: 'lab', id: 'g', at: [80, 63], n: 'THE SOVIET UNION · DISSOLVED', d: '26 December 1991: one camp left', cls: '', cue: 'cwGone' }])] },
@@ -245,7 +245,7 @@
        { k: 'leg', id: 'es', a: [8.68, 50.11], b: [-3.7, 40.42], bow: .18, g: 'coin', cls: 'gd', ms: 1100 }, { k: 'leg', id: 'gr', a: [8.68, 50.11], b: [23.73, 37.98], bow: -.16, g: 'coin', cls: 'gd', ms: 1100, delay: 250 }, { k: 'leg', id: 'ie', a: [8.68, 50.11], b: [-6.26, 53.35], bow: -.2, g: 'coin', cls: 'gd', ms: 900, delay: 500 },
        { k: 'seat', id: 'per', at: [-3.7, 40.42], n: 'SPAIN, GREECE, IRELAND', d: 'cheap credit', side: 'b', cls: 'sm', delay: 900 },
        { k: 'leg', id: 'mbs', a: [8.68, 50.11], b: P.newyork, bow: .14, g: 'coin', n: 'mortgage-backed securities', lt: .5, ly: -12, cls: 'ln', ms: 1700, delay: 700 }, { k: 'seat', id: 'ny', at: P.newyork, n: 'NEW YORK', side: 'l', cls: 'sm', delay: 1800 }]],
-      cap: [[3, '', 'Hartz', 'The Hartz laws, 2003–05; Hartz IV in force from 1 January 2005 (link not stored).', 3], [4, '', 'Where the surplus went', 'From his essay A Civilisation Worth Defending (27 June 2026); the flows are drawn as an illustration, not measured.']] },
+      cap: [[3, '', 'Hartz', 'The Hartz laws, 2003–05; Hartz IV in force from 1 January 2005.', 3], [4, '', 'Where the surplus went', 'From his essay A Civilisation Worth Defending (27 June 2026); the flows are drawn as an illustration, not measured.']] },
     billion: { form: 'map', pages: [
       [{ k: 'view', box: [-20, -12, 150, 66], pbox: [20, -10, 140, 60] }, { k: 'bloc', id: 'cn', iso: ['156'], cls: 'a', cue: 'count' }, { k: 'seat', id: 'cn', at: P.shanghai, n: 'CHINA', d: 'the WTO, 2001', side: 'r', cls: 'hub', cue: 'count' },
        { k: 'bloc', id: 'in', iso: ['356'], cls: 'a', cue: 'count', delay: 500 }, { k: 'seat', id: 'in', at: P.delhi, n: 'INDIA', d: 'opens, 1991', side: 'l', cue: 'count', delay: 500 },

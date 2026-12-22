@@ -1078,7 +1078,7 @@ function placeDevice() { const bar = $('bar'), tabs = $('dtabs'), foot = $('foot
   else { if (foot.parentNode !== bar) bar.insertBefore(foot, $('howto')); if (ch.parentNode !== bar) bar.insertBefore(ch, $('howto')); if (ctl.parentNode !== tabs) tabs.appendChild(ctl); } }
 function layoutBox() {
   /* SJ-6c: a short window (a laptop at 125% or 150%) keeps fewer rows and smaller letters, so the stage above keeps its room (the keynote) */
-  if (!UL.length) return; placeDevice(); const B = document.body.style, big = ST.text === 'big', rows = PH ? 7 : H < 700 ? 4 : H < 860 ? 5 : 6, want = PH ? 14.7 : H < 700 ? 16 : H < 860 ? 17.5 : 20;
+  if (!UL.length) return; placeDevice(); const B = document.body.style, big = ST.text === 'big', rows = PH ? 7 : H < 700 ? 4 : H < 860 ? 5 : 6, want = PH ? 14.7 : H < 700 ? 16 : H < 940 ? 17.5 : 20;
   if (COL.pixel) { const bg = PERF.gridSize(PH ? 18 : 21, 11, 15.5, 26.5) || { px: 22 }, sm = PERF.gridSize(12, 11, 10.8, 14.7);
     B.setProperty('--num-s', bg.px + 'px'); B.setProperty('--num-xs', (sm ? sm.px : 11.5) + 'px'); B.setProperty('--numx', sm ? 'var(--num)' : 'var(--lab)'); B.setProperty('--numx-ls', sm ? '0' : '.05em'); }
   else ['--num-s', '--num-xs', '--numx', '--numx-ls'].forEach(k => B.removeProperty(k));

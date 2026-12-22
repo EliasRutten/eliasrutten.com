@@ -41,7 +41,7 @@
     wb: ['World Bank, market capitalisation of listed domestic companies (from the World Federation of Exchanges; updated 11 Nov 2026)', 'https://api.worldbank.org/v2/country/USA/indicator/CM.MKT.LCAP.CD?format=json'],
     wfe: ['World Federation of Exchanges, 2025 market data', 'https://www.world-exchanges.org/news/articles/new-wfe-data-public-markets-post-strong-growth-2025-despite-geopolitical-instability'],
     sp: ['S&P Dow Jones Indices, S&P 500 buybacks workbook', 'https://www.spglobal.com/spdji/en/documents/additional-material/sp-500-buyback.xlsx'],
-    bbp: ['L. Baccaro, M. Blyth and J. Pontusson (eds), Diminishing Returns (Oxford University Press, 2022), link not stored', null],
+    bbp: ['L. Baccaro, M. Blyth and J. Pontusson (eds), Diminishing Returns (Oxford University Press, 2022)', null],
     fritz: ['B. Fritz, L. F. de Paula and D. M. Prates, “Global currency hierarchy and national policy space”, 2018', 'https://doi.org/10.4337/ejeep.2018.02.11'],
     tooze: ['A. Tooze, Chartbook 457 (8 Jul 2026)', 'https://adamtooze.substack.com/p/chartbook-457-the-metamorphoses-of'],
     amundi: ['Amundi Investment Institute, Working Paper 190 (Apr 2026), table 3', 'https://research-center.amundi.com/files/nuxeo/dl/efcffe56-9ee0-4d27-b6c1-92ebe826994d?inline='],
@@ -52,13 +52,13 @@
     k4: ['Meta, 2025', 'https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm'],
     k5: ['Oracle, fiscal 2026', 'https://s23.q4cdn.com/440135859/files/doc_downloads/2026/09/10K_Bookmarked.pdf'],
     tic: ['US Treasury, TIC monthly reports on cross-border portfolio flows, history table (file of 13 Oct 2026, read 17 Nov 2026)', 'https://ticdata.treasury.gov/resource-center/data-chart-center/tic/Documents/npr_history.html'],
-    gowan: ['P. Gowan, The Global Gamble: Washington’s Faustian Bid for World Dominance (Verso, 1999), link not stored', null],
-    beaip: ['BEA, US receipts for the use of intellectual property, 2025 (as on the Circuit, step 01), link not stored', null],
+    gowan: ['P. Gowan, The Global Gamble: Washington’s Faustian Bid for World Dominance (Verso, 1999)', null],
+    beaip: ['BEA, US receipts for the use of intellectual property, 2025 (as on the Circuit, step 01)', null],
     o1p: ['Pax Silica signatories and the Joint Statement on AI Opportunity: US State Department lists, as compiled in the Pax Silica explainer (as of 23 Oct 2026)', 'https://mariuscomper.uk/pax-silica/en/'],
     o1w: ['WAICO founders and later members: SESEC annex (7 Aug 2026), Xinhua (17 Jul 2026), PRC Ministry of Foreign Affairs (4 Aug 2026), links not stored', null],
     usgs: ['USGS, Mineral Commodity Summaries 2026 (shares of world mine output)', 'https://pubs.usgs.gov/periodicals/mcs2026/'],
-    wright: ['Division of labour inside Pax Silica: interview with Jake Wright, 20 Oct 2026 (30:50, 32:24), link not stored', null],
-    asml: ['ASML, sales by region, 2024 and 2025 (as on the Circuit, step 03), link not stored', null]
+    wright: ['Division of labour inside Pax Silica: interview with Jake Wright, 20 Oct 2026 (30:50, 32:24)', null],
+    asml: ['ASML, sales by region, 2024 and 2025 (as on the Circuit, step 03)', null]
   };
   /* ---------- the arc (patch of 18 Nov 2026; spec profit-tab-v4 and its addendum §1): six stations whose titles carry the argument ----------
      1 Profits · 2 Technology · 3 The system (the order's story; it was “The order” until 26 Nov, the tab itself now has that name) · 4 The regime · 5 The AI trade · 6 the finale. The first view of a station is its main screen:
@@ -239,7 +239,7 @@
     refs: [['On the hierarchy of currencies', [['Susan Strange', 'Sterling and British Policy', 'Oxford University Press, 1971', 'https://susanstrange.org/archive/sterling_and_british_policy_a_political_study_of_an_international_currency_in_decline'], ['Benjamin J. Cohen', 'The Geography of Money', 'Cornell University Press, 1998', 'https://www.cornellpress.cornell.edu/book/9780801435133/the-geography-of-money/']]],
       ['On deep markets and the privilege', [['Charles P. Kindleberger', 'International Money', 'George Allen & Unwin, 1981', 'https://www.routledge.com/International-Money-A-Collection-of-Essays/Kindlerberger/p/book/9780415852265'], ['Barry Eichengreen', 'Exorbitant Privilege', 'Oxford University Press, 2011', 'https://econpapers.repec.org/RePEc:oxp:obooks:9780199596713']]],
       ['On the state behind it', [['Eric Helleiner', 'The Status Quo Crisis', 'Oxford University Press, 2014', null]]]] };
-  const footnote = () => '<p><b>*</b> ' + esc(FN.lead) + '</p><p>' + FN.refs.map(g => esc(g[0]) + ': ' + g[1].map(r => esc(r[0]) + ', ' + (r[3] ? '<a href="' + esc(r[3]) + '" target="_blank" rel="noopener"><i>' + esc(r[1]) + '</i></a>' : '<i>' + esc(r[1]) + '</i>') + ' (' + esc(r[2]) + (r[3] ? '' : '; link not stored') + ')').join('; ')).join('. ') + '. References checked 18 Nov 2026.</p>';
+  const footnote = () => '<p><b>*</b> ' + esc(FN.lead) + '</p><p>' + FN.refs.map(g => esc(g[0]) + ': ' + g[1].map(r => esc(r[0]) + ', ' + (r[3] ? '<a href="' + esc(r[3]) + '" target="_blank" rel="noopener"><i>' + esc(r[1]) + '</i></a>' : '<i>' + esc(r[1]) + '</i>') + ' (' + esc(r[2]) + (r[3] ? '' : '') + ')').join('; ')).join('. ') + '. References checked 18 Nov 2026.</p>';
   function foot(b) { if (!R.fn.innerHTML) R.fn.innerHTML = footnote(); R.fn.hidden = !R.fn.hidden; b.setAttribute('aria-expanded', String(!R.fn.hidden)); if (D && !cur().fin) board(true); }
 
   /* ---------- the text under the board ---------- */

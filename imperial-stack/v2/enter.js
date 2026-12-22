@@ -182,6 +182,7 @@
       var v = X.view;
       if (live && live !== v) drop();
       if (!T[v] || live || off() || U.stGet(KEY + v) === '1') return;
+      if (v === 'story' || v === 'arm') return;   /* QW-1 (22 Dec 2026; Elias, 12 Dec: no wall of text before a tab): the arm and the network open on themselves; “How this tab works” still opens the screen */
       if (v === 'fin' && X.tbill) return;   /* EN-2 (13 Dec 2026): the machinery has no entry screen any more; T. Bill meets the reader on the map (v2/tbill.js, same key) */
       if (root.classList.contains('op-on') || X.intro) return;        /* a first opening or the map's own introduction is playing: after it */
       if (!atDoor(v)) return;

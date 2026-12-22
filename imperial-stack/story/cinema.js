@@ -3,7 +3,8 @@
    changes nothing in the story's own logic (scenes, camera, flows shown and hidden, labels). What it brings over, for every reader:
 
      picture    the same NASA Black Marble night picture as the Circuit (8,192 px; a 4,096 px copy where the graphics chip cannot hold that),
-                sampled at full anisotropy, lit as the Circuit's Original look lights it (×1.22 / 1.22 / 1.30, the sea #0a1a33 at 0.7)
+                sampled at full anisotropy, lit cooler and calmer than the Circuit (×0.81 / 0.89 / 1.11, the sea #0a1a33 at 0.7; QW-1, 22 Dec: halfway
+                between the Circuit's light and a cool one, so the lights no longer outshine the flows in the close views)
      rim        the Fresnel rim in place of globe.gl's flat blue air: a thin slate-blue halo and limb, a trace of warm gold on the upper left
      twilight   the grazing light on one side: a sheen on the dark sea and a soft band where the light gives way
      grid       the Circuit's graticule colour (#7fb4e6 at 0.1)
@@ -24,7 +25,7 @@
   D.documentElement.classList.add('story-cine');   /* now, before app.js reads the land's colours from the sheets */
   var RM = /[?&]rm=1\b/.test(location.search) || (W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var PHONE = W.innerWidth <= 640;
-  var LIGHT = { tex: [1.22, 1.22, 1.3], sea: '#0a1a33', seaK: .7, grat: '#7fb4e6', gratA: .1 };
+  var LIGHT = { tex: [.81, .89, 1.11], sea: '#0a1a33', seaK: .7, grat: '#7fb4e6', gratA: .1 };
   var STORY_TEX = /earth-night-4k\.jpg$/;   /* the story's own picture (pass3/vendor/…), replaced by the Circuit's */
   var DEG = Math.PI / 180;
 
@@ -92,6 +93,7 @@
   var G = null, K = null, low = false, arcsIn = null, twins = [], sig = null, pend = 0, anch = {}, last = 0, n = 0;
 
   /* ---------- hold the globe as app.js makes it ---------- */
+  W.STORY_CINE = { globe: function () { return G; }, borrow: function () { return G ? borrow() : null; }, low: function () { return low; } };   /* for story/beats.js */
   var G0 = W.Globe;
   var wrapped = function () {
     var f = G0.apply(this, arguments);

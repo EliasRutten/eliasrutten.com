@@ -136,8 +136,9 @@ const url = hash => base.replace(/#.*$/, '') + hash;
     await close(p);
     p = await open('#elite-network', false, false);
     await p.waitForFunction(() => window.ISX && ISX.booted, null, { timeout: 60000 });
-    const en2 = await p.waitForFunction(() => !!document.getElementById('isx-enter'), null, { timeout: 15000 }).then(() => true).catch(() => false);
-    ok(`6 · ${tag}: a first visit to a tab that keeps one (#elite-network) gets that tab's entry screen`, en2);
+    await p.waitForTimeout(2500);   /* QW-1 (22 Dec 2026): the arm and the network open on themselves; their screen opens only when asked */
+    const en2 = await p.evaluate(async () => { if (document.getElementById('isx-enter')) return false; ISX.enter.open('arm', true); await new Promise(r => setTimeout(r, 800)); return !!document.getElementById('isx-enter'); });
+    ok(`6 · ${tag}: a first visit to #elite-network opens on the tab itself; its entry screen still opens when asked`, en2);
     await close(p);
 
     /* 7: the visit counter (round ANA1): the page sent `tab` events, and only what the lists allow. Not under --live-tracker (the posts are not seen). */

@@ -140,3 +140,13 @@ body.diving #box, body.diving #bar, body.diving #sheet, body.diving #top #chips 
 }
 @media (min-width: 641px) { #start .sscroll { max-height: none !important; overflow: visible !important; } #start .swin { max-height: none !important; flex: none !important; } }
 @media (max-width: 640px) { #start .sown { background: linear-gradient(rgba(3, 7, 14, 0), rgba(3, 7, 14, .97) 18px); padding-top: 22px; } }
+
+/* QW-1 (22 Dec 2026), phones: Max's story is the way in he recommends, but “Explore on my own” was the largest button on the first screen. It becomes a
+   quiet line at the foot; the story's own Enter shows its word. */
+@media (max-width: 640px) {
+  #start .sown .scirc { display: none; }
+  #start .sown { position: static; padding-top: 6px; }
+  #start .sport.sownb { min-height: 44px; height: 44px; padding: 0 12px; border-color: transparent; background: none; box-shadow: none; font-size: 12px; opacity: .82; }
+  #start .sport[data-w="story"] .senter { width: auto; height: 40px; padding: 0 16px; border-radius: 999px; background: #ffd27a; color: #14100a; }
+  #start .sport[data-w="story"] .senter span { display: inline; }
+}

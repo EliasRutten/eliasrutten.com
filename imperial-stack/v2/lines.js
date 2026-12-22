@@ -110,11 +110,11 @@
       /* the dated facts and the sources of the introduction; shown under “Sources of the introduction” in chapter 1's “Read” */
       src: [
         'The British order is drawn, not measured: an illustration (the picture’s figures begin in 1995). The reading of Britain’s late turn to finance and then to a closed bloc follows Giovanni Arrighi, The Long Twentieth Century (1994).',
-        'Steel in 1913: the United Kingdom 7.7 million tons, Germany 17.3 million (Board of Trade figures, written answer, House of Commons, 5 March 1924, Hansard); the United States about 31 million tons (link not stored).',
+        'Steel in 1913: the United Kingdom 7.7 million tons, Germany 17.3 million (Board of Trade figures, written answer, House of Commons, 5 March 1924, Hansard); the United States about 31 million tons.',
         'Britain left the gold standard on 21 September 1931; the sterling area formed round the currencies that stayed pegged to the pound. Imperial preference: the Ottawa agreements, British Empire Economic Conference, 21 July to 20 August 1932.',
         'Bretton Woods conference, July 1944. The World Trade Organization and the TRIPS agreement: in force 1 January 1995 (Marrakesh Agreement).',
         'The Soviet Union dissolved on 26 December 1991 (Supreme Soviet, Declaration 142-N). The camps drawn: the allies lit are NATO’s members of 1991 and the treaty allies of the Pacific that stand on the picture; the Soviet Union, China and Vietnam are drawn in.',
-        '“Neocolonial hubris”, Abraham Newman: link not stored. Francis Fukuyama, “The End of History?”, The National Interest, summer 1989; the book, 1992.',
+        '“Neocolonial hubris”, Abraham Newman. Francis Fukuyama, “The End of History?”, The National Interest, summer 1989; the book, 1992.',
         'The world’s labour force: about 1.46 billion workers before China, India and the former Soviet bloc joined the world economy, about 2.93 billion after (Richard Freeman, “The Great Doubling”, 2006).',
         'The iPhone: Apple kept about 58% of the sales price of an iPhone 4; labour in China 1.8% (Kraemer, Linden and Dedrick, “Capturing Value in Global Networks: Apple’s iPad and iPhone”, July 2011).',
         'The storming of the Capitol: 6 January 2021. Xi Jinping to Vladimir Putin, Moscow, 21 March 2023 (filmed; the wording differs by translation).',
@@ -200,7 +200,7 @@
           h: 'Banks are running short of cash',
           lede: 'Every night banks, funds and dealers borrow cash against Treasuries: {{repo|repo}}, about $12.6tn of loans at any time. The spare cash is gone, and the price of a night’s loan keeps breaking above the Fed’s ceiling.',
           figs: [
-            ['under $3tn', 'bank reserves, the cash banks keep at the Fed · October 2025', 'Fed H.4.1 via Bloomberg (23 Oct 2025). Link not stored.'],
+            ['under $3tn', 'bank reserves, the cash banks keep at the Fed · October 2025', 'Fed H.4.1 via Bloomberg (23 Oct 2025).'],
             ['$50.35bn', 'the record night at the Fed’s {{srf|standing repo}}, 31 October 2025. Its $500bn limit was never reached', 'As stored at this decision (TBAC minutes, 4 Nov 2025; Reuters via StreetInsider, 29 Dec 2025). Links not stored.'],
             ['$2.1tn', 'mortgage bonds held by the Fed · 24 September 2025. From 1 December, what is repaid on them goes into bills: same total, different door', 'Federal Reserve, “Federal Reserve Balance Sheet Developments” (November 2025): agency mortgage-backed securities, $2,099bn on 24 Sep 2025. Into bills from 1 Dec 2025: FOMC implementation note of 29 Oct 2025 (federalreserve.gov, release monetary20251029a1).']
           ],
@@ -271,7 +271,7 @@
           h: 'Long-term interest rates are climbing',
           lede: 'The 10-year rate is the benchmark for the build-out’s bonds, the loans behind its data centres, and mortgages. You still sell debt every week; what you sell, and whether you {{buyback|buy back}} old long bonds, is yours to decide.',
           figs: [
-            ['5.34%', 'the 30-year Treasury rate on 18 August 2026, a 19-year high', 'Reuters (20 Aug 2026). Link not stored.'],
+            ['5.34%', 'the 30-year Treasury rate on 18 August 2026, a 19-year high', 'Reuters (20 Aug 2026).'],
             ['4.68%', 'the 10-year rate, averaged over August 2026: a month’s average of a shorter bond, so below the 30-year’s one-day peak', 'FRED, DGS10: August 2026 average of daily values.'],
             ['≈$830bn', 'held in the {{basis|basis trade}} on overnight loans · September 2025', 'Monin, Fed FEDS Notes (22 Jun 2026).']
           ],
@@ -284,7 +284,7 @@
           a: [
             { e: [11], s: 'Old long bonds leave private hands. The limit doubles from $2bn an operation to at least $4bn on 9 September 2026; on the 10th and the 24th it is set at $6bn.' },
             { n: ['TSY', 'MOV'], f: 3, s: 'Your Treasury’s stated reason, on 19 August 2026: “consistent strong sponsorship” from the market. The thirty-year had touched a nineteen-year high the day before. One admires the drafting.',
-              src: 'U.S. Department of the Treasury, press release of 19 Aug 2026, “Treasury Announces Increased Sizes of Nominal Long-End Liquidity Support Buybacks Beginning September 9”. Link not stored. The 30-year’s high of 18 Aug 2026: as stored at this decision.' },
+              src: 'U.S. Department of the Treasury, press release of 19 Aug 2026, “Treasury Announces Increased Sizes of Nominal Long-End Liquidity Support Buybacks Beginning September 9”. The 30-year’s high of 18 Aug 2026: as stored at this decision.' },
             { e: [10], fl: { MOV: '▼' }, s: 'Fewer long bonds to carry, calmer prices. The funds can borrow more against them.' },
             { e: [1], s: 'Paid for with new bills. Long bonds out, near-money in.' },
             { n: ['Y10'], fl: { Y10: '▲' }, f: 4, s: 'It does not always work, Mr President. Long-term rates kept climbing into October.' }
@@ -296,7 +296,7 @@
             { e: [56, 58, 54], fl: { Y10: '▲' }, f: 4, s: 'The build-out loses its market. And then we print anyway. We always do.' }
           ] },
         rec: 'The Treasury bought back more: from 9 September 2026 the limit rose from $2bn an operation to at least $4bn, and for the operations of 10 and 24 September it was set at $6bn. The 10-year rate still averaged 5.13% in October 2026.',
-        src: 'The limit: U.S. Department of the Treasury, press release of 19 Aug 2026 (link not stored). The $6bn operations: the Treasury’s buyback schedule as reported by The Hill (9 Sep 2026); 24 Sep, link not stored. The October average: as stored on the map (the line from the Treasury to bond volatility; the guide’s step 28).' }
+        src: 'The limit: U.S. Department of the Treasury, press release of 19 Aug 2026. The $6bn operations: the Treasury’s buyback schedule as reported by The Hill (9 Sep 2026); 24 Sep. The October average: as stored on the map (the line from the Treasury to bond volatility; the guide’s step 28).' }
     ],
     /* the secret money printer: earned when the fourth decision is signed, shown for one press, then it lives on the bar */
     printer: { f: 3, all: true, tag: 'n', s: 'Four signatures, Mr President: bills, reserves, room for the banks, buybacks. Together they print money, though nobody calls it that.', k: 'Secret money printer · unlocked', go: 'See how it prints',

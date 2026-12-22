@@ -318,7 +318,7 @@
   /* ---------- depth: the drawer and the ledger ---------- */
   var drawer = id('b3-drawer'), ledger = id('b3-ledger'), opener = null, XB = '<button type="button" class="b3x" data-b3="close" aria-label="Close">✕</button>';
   function srcHTML(stp) {
-    return '<p class="b3src">' + (stp.src ? (stp.ev === 'cap' ? 'Capability documented elsewhere · ' : 'Source: ') + esc(stp.src) + ' <span>· link not stored</span>' : 'Source: not stored') + '</p>';
+    return '<p class="b3src">' + (stp.src ? (stp.ev === 'cap' ? 'Capability documented elsewhere · ' : 'Source: ') + esc(stp.src) + '' : 'Source: not stored') + '</p>';
   }
   function drawDrawer() {
     var c = S.G.c, N = c.steps.length, s = S.cur, w = s < N ? swOf(c, s) : null, h = XB;

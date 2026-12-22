@@ -519,3 +519,12 @@
   #isx-root .kicker .b4mis { width: 28px !important; padding: 0 !important; justify-content: center !important; margin-left: 0 !important; }
   #isx-root .kicker .b4mis svg { flex: none; }
 }
+
+/* QW-1 (22 Dec 2026): the bottom bar at 1501 to 1699 px (1536, the usual Windows laptop) had the wide bar's words in a laptop's width: six stop names
+   were cut and the thesis button's text was clipped. It takes the laptop's forms, as at 1500 and below. */
+@media (min-width: 1501px) and (max-width: 1699px) {
+  #isx-root #isx-dk-es .rel { display: none !important; }
+  #isx-root .rt-host .rt .rt-nx { min-width: 146px; }
+  #isx-root .rt-host .rt .rt-st b { letter-spacing: 0 !important; font-size: 10.5px !important; max-width: none !important; margin: 0 -5px; }
+  #isx-root .rt-host .rt .rt-st { padding-left: 0 !important; padding-right: 0 !important; }
+}

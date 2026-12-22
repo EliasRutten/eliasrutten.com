@@ -29,12 +29,13 @@
       o.push({ color: [f.rgba(.75), 'rgba(255,255,255,.95)'], stroke: .12 + .34 * f.k, dl: .045, dg: f.near ? .4 : .7, ig: (f.i * .41) % 1, time: t * 1.15 });
     }
     return o; };
+  const onRents = () => { const s = ISX.steps[ISX.step]; return ISX.view === 'map' && !!s && s.key === 'rent'; };
   /* land, per allegiance way */
   const capOf = (iso, b, s, y) => { const w = alg();
     if (s === 1) return null;                                     /* the step's subject: globe.js tints it in the step's colour */
     if (!b) return iso === 'USA' ? 'rgba(110,170,240,.2)' : 'rgba(70,120,200,.07)';
     const col = BLOC[b] || BLOC.pax;
-    if (w === 'a') return A(col, b === 'waico' ? .26 : .24);
+    if (w === 'a') return A(col, b === 'waico' ? (onRents() ? .07 : .26) : .24);   /* QW-1 (22 Dec): on step 01 the rents own the pink; WAICO keeps its dashed coast there and a whisper of fill */
     if (w === 'b') return A(col, .08);
     return A(col, .14); };
   const strokeOf = (iso, b, s, y) => { const w = alg();
