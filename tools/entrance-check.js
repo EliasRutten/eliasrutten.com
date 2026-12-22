@@ -246,7 +246,7 @@ const QUIET = { 'isx-simtour': 'off', 'isx-insights': 'off', 'isx-tips-globe': '
         if (s.typing) { await press(p); s = await st(p); }
         const words = s.text.split(/\s+/).filter(Boolean).length; if (!words) bad.empty.push(s.k); if (words > (s.t === 'rec' ? 60 : 36)) bad.long.push([s.k, words]);
         const sig = s.text + '|' + s.lit + '|' + s.nodes; if (prev === sig) bad.same.push(s.k); prev = sig;
-        if (!ph && s.top < s.low) bad.cover.push([s.k, s.top, s.low]);
+        if (!ph) { const hit = await p.evaluate(() => { const l = document.querySelector('#isx-tbl'); if (!l || !l.getClientRects().length) return []; const q = l.getBoundingClientRect(); return [...document.querySelectorAll('#isx-rmap .fn .fnr, #isx-rmap .gtb, #isx-rmap .fzt')].filter(x => { const r = x.getBoundingClientRect(); return r.right > q.left + 1 && r.left < q.right - 1 && r.bottom > q.top + 1 && r.top < q.bottom - 1; }).map(x => (x.closest('[data-n]') || x).dataset.n || x.textContent); }); if (hit.length) bad.cover.push([s.k, hit.slice(0, 5)]); }   /* MD-1: his panel lies in the board's empty field: over no box, no figure and no sector's name */
         await press(p); await sleep(40); }
       const end = await p.evaluate(() => ({ on: ISX.tbill.on, printer: JSON.parse(localStorage.getItem('isx-printer') || '[]').length, chip: !!document.querySelector('#isx-tb-chip:not([hidden])'), bar: (document.querySelector('#isx-s2bar .rt') || { dataset: {} }).dataset.id, lit: ISX.tbill.lit().length, th: ISX.root.classList.contains('tb-on') }));
       const nm = tag + ' signing ' + picks.join('');
@@ -254,7 +254,7 @@ const QUIET = { 'isx-simtour': 'off', 'isx-insights': 'off', 'isx-tips-globe': '
       ok(nm + ': every page says something', !bad.empty.length, bad.empty);
       ok(nm + ': one or two sentences a press (36 words at most; a record 60)', !bad.long.length, bad.long);
       ok(nm + ': every press changes the line or the picture', !bad.same.length, bad.same);
-      if (!ph) ok(nm + ': the line never covers the map', !bad.cover.length, bad.cover.slice(0, 4));
+      if (!ph) ok(nm + ': his panel covers no box, figure or sector name', !bad.cover.length, bad.cover.slice(0, 4));
       ok(nm + ': a ticket is one screen: three figures, two options, modern type' + (ph ? '' : ', inside the window'), !bad.ticket.length, bad.ticket.slice(0, 2));
       ok(nm + ': a ticket moves on only by a signature', !bad.held.length, bad.held);
       ok(nm + ': the stamp “Executed” lands on the signed option', !bad.stamp.length, bad.stamp);
