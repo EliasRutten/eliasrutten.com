@@ -1,0 +1,63 @@
+/* The Imperial Stack v2 · orderflow.css (round OI-1, 22 Dec 2026): the telling's events, the tab beside the clock, the quiet way out, the American era's names. See v2/orderflow.js */
+
+/* ---------- “Explore freely” is a way out, not the way on: while the order is told, Next is the one lit key ---------- */
+@media (min-width: 641px) {
+  #isx-root.orr-en-on:not(.en4-landing) #en6-top .fr { color: var(--g6-ink); background: none; box-shadow: inset 0 0 0 1px var(--g6-key); }
+  #isx-root.orr-en-on:not(.en4-landing) #en6-top .fr:hover { color: var(--g6-hi); background: var(--g6-wash); }
+}
+
+/* ---------- the tab beside the clock ---------- */
+.oi-as { position: absolute; z-index: 6; display: flex; flex-direction: column; justify-content: center; gap: 3px; box-sizing: border-box; padding: 0 11px 0 12px; border-radius: 6px; white-space: nowrap; pointer-events: none; opacity: 0; transform: translateX(-6px); transition: opacity .35s, transform .45s cubic-bezier(.2, .8, .2, 1);
+  background: rgba(10, 18, 32, .9); color: #c4d0e2; box-shadow: inset 0 0 0 1px rgba(240, 194, 92, .42); }
+.oi-as.on { opacity: 1; transform: none; }
+.oi-as span { font: 500 11px/1 "Saira", system-ui, sans-serif; letter-spacing: .02em; } .oi-as b { font: 600 17px/1 "Saira", system-ui, sans-serif; color: #f6d68c; letter-spacing: .02em; }
+#isx-root[data-era="type"] .oi-as { background: #efe9dc; color: #4a4035; box-shadow: inset 0 0 0 1px rgba(60, 48, 34, .45); } #isx-root[data-era="type"] .oi-as span { font: italic 400 13px/1 "IM Fell English", Georgia, serif; } #isx-root[data-era="type"] .oi-as b { font: 400 18px/1 "IM Fell English", Georgia, serif; color: #8f2417; }
+#isx-root[data-era="telex"] .oi-as { background: #f1e9d3; color: #40372b; box-shadow: inset 0 0 0 1px rgba(40, 30, 18, .4); } #isx-root[data-era="telex"] .oi-as b { font: 500 17px/1 "Oswald", sans-serif; color: #9c2a1d; }
+#isx-root[data-era="term"] .oi-as { background: rgba(1, 14, 7, .92); color: #8dfcae; box-shadow: inset 0 0 0 1px rgba(90, 255, 160, .5); border-radius: 2px; } #isx-root[data-era="term"] .oi-as span { font: 400 15px/.8 "VT323", monospace; } #isx-root[data-era="term"] .oi-as b { font: 400 22px/.8 "VT323", monospace; color: #d6ffe4; }
+#isx-root:is(.en4-landing, .orr-cmp) .oi-as { display: none; }
+@media (max-width: 640px) { .oi-as { padding: 0 7px 0 8px; gap: 2px; } .oi-as span { font-size: 10.5px; } .oi-as b { font-size: 13px !important; } #isx-root[data-era="type"] .oi-as span { font-size: 11.5px; } #isx-root[data-era="term"] .oi-as span { font-size: 13px; } #isx-root[data-era="term"] .oi-as b { font-size: 17px !important; } }
+
+/* ---------- the American era's names (1944 to the early 1980s): near-black ink on a full cream edge, legible on land and on sea; the second lines upright and darker ---------- */
+#isx-root[data-era="telex"] .orr.en .en5-mk.full[data-era="telex"] { --mk-ink: #17110a; --mk-ink2: #17110a; --mk-halo: #fbf3dc; --mk-d: 600 13.5px/1 "Source Serif 4", "Old Standard TT", Georgia, serif; }
+#isx-root .en5-mk.full[data-era="telex"] text { stroke-width: 9px !important; }   /* wide enough for the letters' edges to run together: a strip of paper under the words, not a glow round each letter */
+#isx-root .en5-mk.full[data-era="telex"] .la.sm .n { font-size: 13px !important; } #isx-root .en5-mk.full[data-era="telex"] :is(.la.sm, .la.ev) .d { font-size: 13px !important; } #isx-root .en5-mk.full[data-era="telex"] .st.sm .n { font-size: 14px !important; }
+@media (max-width: 640px) { #isx-root .en5-mk.full[data-era="telex"] text { stroke-width: 7px !important; } #isx-root .en5-mk.full[data-era="telex"] :is(.la.sm, .la.ev, .st.sm) .n { font-size: 12px !important; } #isx-root .en5-mk.full[data-era="telex"] :is(.d, .la.sm .d, .la.ev .d) { font-size: 12px !important; } }
+
+/* ---------- the map's new things: a shock, a barrier, a refusal, coins on the move ---------- */
+.en5-mk svg.fx { pointer-events: none; will-change: transform; }
+.en5-mk .fxc .o { r: calc(var(--u, 1) * 5px); fill: var(--mk-fxo, #f0c25c); stroke: var(--mk-ink); stroke-width: 1; vector-effect: non-scaling-stroke; } .en5-mk .fxc .i { r: calc(var(--u, 1) * 2.4px); fill: none; stroke: var(--mk-ink); stroke-width: .9; vector-effect: non-scaling-stroke; }
+.en5-mk .pu circle { fill: none; stroke: var(--mk-r1); stroke-width: 2.2; vector-effect: non-scaling-stroke; } .en5-mk .pu.red circle { stroke: #b8322a; } .en5-mk .pu.gd circle { stroke: #a8741a; }
+.en5-mk .gt circle { fill: rgba(184, 50, 42, .08); stroke: #b8322a; stroke-width: 3; vector-effect: non-scaling-stroke; }
+.en5-mk .sp path { fill: none; stroke: #b8322a; stroke-width: 4.5; stroke-linecap: round; paint-order: stroke; vector-effect: non-scaling-stroke; }
+.en5-mk .no .ah { display: none; }
+
+/* ---------- the orrery's events ---------- */
+#isx-root .orr.stg .orr-stage > svg.oi-ev { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 2; }
+.oi-ev {--i: #eaf0fa; --i2: #b3c0d6; --au: #f0c25c; --rd: #ff8a6a; --bg: rgba(8, 14, 26, .92); --hl: #070c16; }
+.oi-ev[data-era="type"] { --i: #1b1712; --i2: #453c31; --au: #7a5410; --rd: #9c2417; --bg: rgba(240, 235, 223, .95); --hl: #e6dfd0; }
+.oi-ev[data-era="telex"] { --i: #f8f0db; --i2: #ecdfc2; --au: #ffd98a; --rd: #ffb39c; --bg: rgba(20, 40, 52, .92); --hl: #26495a; }
+#isx-root .orr.en .oi-ev text { font-family: "Saira", system-ui, sans-serif; fill: var(--i); paint-order: stroke; stroke: var(--hl); stroke-width: 4px; stroke-linejoin: round; } #isx-root .orr.en .oi-ev .plate ~ text, #isx-root .orr.en .oi-ev .plate ~ g text { stroke: none; }
+#isx-root .orr.en .oi-ev .l { font-size: 13px; font-weight: 600; letter-spacing: .05em; } #isx-root .orr.en .oi-ev .s { font-size: 13px; fill: var(--i2); } #isx-root .orr.en .oi-ev .l.au { fill: var(--au); } #isx-root .orr.en .oi-ev :is(.l, .s).red { fill: var(--rd); }
+#isx-root .orr.en .oi-ev[data-era="type"] .l { font: 400 15px "IM Fell English SC", Georgia, serif; } #isx-root .orr.en .oi-ev[data-era="type"] .s { font: italic 400 14px "IM Fell English", Georgia, serif; } #isx-root .orr.en .oi-ev[data-era="telex"] .l { font: 500 14px "Oswald", sans-serif; } #isx-root .orr.en .oi-ev[data-era="telex"] .s { font: 400 13.5px "Source Serif 4", Georgia, serif; }
+#isx-root .orr.en .oi-ev :is(.shock, .ringp) { fill: none; stroke: var(--rd); stroke-width: 2; } #isx-root .orr.en .oi-ev .ringp { stroke: var(--au); stroke-width: 1.6; }
+#isx-root .orr.en .oi-ev circle.red { fill: var(--rd); } #isx-root .orr.en .oi-ev .redr { fill: none; stroke: var(--rd); stroke-width: 2.4; } #isx-root .orr.en .oi-ev .front { fill: none; stroke: var(--rd); stroke-width: 3; stroke-linecap: round; } #isx-root .orr.en .oi-ev .x { fill: none; stroke: var(--rd); stroke-width: 3.4; stroke-linecap: round; }
+#isx-root .orr.en .oi-ev .cut { fill: none; stroke: var(--i2); stroke-width: 1.6; stroke-dasharray: 5 4; } #isx-root .orr.en .oi-ev .gold { fill: none; stroke: var(--au); stroke-width: 3; stroke-linecap: round; } #isx-root .orr.en .oi-ev .goldr { fill: none; stroke: var(--au); stroke-width: 2; }
+#isx-root .orr.en .oi-ev .co { fill: #f0c25c; stroke: #3b2a0c; stroke-width: 1; } #isx-root .orr.en .oi-ev .ci { fill: none; stroke: #3b2a0c; stroke-width: .9; }
+#isx-root .orr.en .oi-ev .coin { fill: #ead9ac; stroke: #2a2016; stroke-width: 1.6; } #isx-root .orr.en .oi-ev .coin2 { fill: none; stroke: #2a2016; stroke-width: 1; } #isx-root .orr.en .oi-ev text.big { font: 700 24px "Old Standard TT", Georgia, serif; fill: #2a2016; stroke: none; } #isx-root .orr.en .oi-ev .veto { fill: none; stroke: #c93a26; stroke-width: 6; stroke-linecap: round; }
+#isx-root .orr.en .oi-ev .chain { fill: none; stroke: #ffd98a; stroke-width: 4; stroke-dasharray: 7 4; } #isx-root .orr.en .oi-ev .bar { fill: #e2ab3a; stroke: #6b4a0f; stroke-width: 1; } #isx-root .orr.en .oi-ev .strike { stroke: #ff9c80; stroke-width: 2.4; fill: none; }
+/* the plates in the left column */
+#isx-root .orr.en .oi-ev .plate { fill: var(--bg); stroke: rgba(150, 180, 232, .22); stroke-width: 1; } #isx-root .orr.en .oi-ev .plate ~ text { stroke: none; }
+#isx-root .orr.en .oi-ev .hd { font: 600 11px "Chakra Petch", "Saira", sans-serif; letter-spacing: .08em; fill: var(--au); } #isx-root .orr.en .oi-ev .yr { font-size: 14px; font-weight: 600; fill: var(--i); } #isx-root .orr.en .oi-ev .tx { font-size: 13px; fill: var(--i2); } #isx-root .orr.en .oi-ev .big2 { font-size: 17px; font-weight: 600; fill: #ffb39c; } #isx-root .orr.en .oi-ev :is(.src, .ax) { font-size: 11px; fill: #97a6bf; }
+#isx-root .orr.en .oi-ev :is(.yr, .tx).dim { fill: #8d9bb3; } #isx-root .orr.en .oi-ev .dot0 { fill: #33415a; } #isx-root .orr.en .oi-ev .dot1 { fill: var(--au); } #isx-root .orr.en .oi-ev .dot2 { fill: #7d8ca6; } #isx-root .orr.en .oi-ev .link { stroke: #7d8ca6; stroke-width: 1.4; fill: none; }
+#isx-root .orr.en .oi-ev .axis { stroke: #8292ad; stroke-width: 1; fill: none; } #isx-root .orr.en .oi-ev .neg { fill: #ff8a6a; } #isx-root .orr.en .oi-ev .pos { fill: #8fd3cf; } #isx-root .orr.en .oi-ev .shr { fill: var(--au); } #isx-root .orr.en .oi-ev .neu { fill: #7b8ca8; }
+/* multiplex */
+#isx-root .orr.en .oi-ev .tag { fill: rgba(9, 17, 32, .94); stroke: rgba(170, 196, 240, .5); stroke-width: 1.2; } #isx-root .orr.en .oi-ev .tag.k { fill: #f0c25c; stroke: #ffe3a1; } #isx-root .orr.en .oi-ev .l.k { fill: #1c1405; stroke: none; font-size: 15px; letter-spacing: .03em; } #isx-root .orr.en .oi-ev .join { stroke: var(--au); stroke-width: 2.4; fill: none; }
+#isx-root .orr.en .oi-ev .scr { fill: rgba(17, 30, 54, .95); stroke: rgba(170, 196, 240, .6); stroke-width: 1.4; } #isx-root .orr.en .oi-ev .ic { fill: none; stroke: #dfe8f8; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; } #isx-root .orr.en .oi-ev .beam { fill: rgba(255, 214, 128, .1); } #isx-root .orr.en .oi-ev .glow { fill: rgba(255, 214, 128, .07); } #isx-root .orr.en .oi-ev .proj { fill: #22324f; stroke: #aac4f0; } #isx-root .orr.en .oi-ev .projl { fill: #ffe3a1; }
+#isx-root .orr.en .oi-ev .sa { fill: #f6cf74; } #isx-root .orr.en .oi-ev .sb { fill: #8fe6e0; } #isx-root .orr.en .oi-ev .bond { stroke: #eaf0fa; stroke-width: 2.4; }
+/* every order */
+#isx-root .orr.en .oi-ev .ord { fill: none; stroke: #f0d391; stroke-width: 2.4; } #isx-root .orr.en .oi-ev .ord.in { stroke-width: 1.2; } #isx-root .orr.en .oi-ev .ord.open { stroke: #aac4f0; } #isx-root .orr.en .oi-ev .ordc { fill: #ffe9b8; } #isx-root .orr.en .oi-ev .ordc.b { fill: #8fe6e0; } #isx-root .orr.en .oi-ev .crk { fill: none; stroke: #ff8a6a; stroke-width: 2.6; stroke-linejoin: round; } #isx-root .orr.en .oi-ev .seed { fill: #ff8a6a; } #isx-root .orr.en .oi-ev .seedl { stroke: #ff8a6a; stroke-width: 1.6; stroke-dasharray: 2 5; stroke-linecap: round; }
+/* what steps back while they are told */
+.orr.en :is(svg.orr-svg, canvas.orr-light) { transition: opacity .7s cubic-bezier(.2, .8, .2, 1); } .orr.en.oi-dim :is(svg.orr-svg, canvas.orr-light) { opacity: .24; } .orr.en.oi-dim.oi-dim2 :is(svg.orr-svg, canvas.orr-light) { opacity: .1; }
+.orr.en.oi-dry .orr-svg :is(.fl, .fpu, .fll) { opacity: .16 !important; transition: opacity 2.6s; }
+@media (max-width: 640px) { #isx-root .orr.en .oi-ev .l { font-size: 11.5px; letter-spacing: .02em; } #isx-root .orr.en .oi-ev .s { font-size: 11.5px; } #isx-root .orr.en .oi-ev[data-era="type"] .l { font-size: 13px; } #isx-root .orr.en .oi-ev[data-era="type"] .s { font-size: 12.5px; } #isx-root .orr.en .oi-ev .hd { font-size: 10.5px; letter-spacing: .03em; } #isx-root .orr.en .oi-ev .yr { font-size: 12.5px; } #isx-root .orr.en .oi-ev .l.k { font-size: 12.5px; } }
+@media (prefers-reduced-motion: reduce) { .oi-as, .orr.en :is(svg.orr-svg, canvas.orr-light) { transition: none; } }

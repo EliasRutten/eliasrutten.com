@@ -102,13 +102,17 @@
 
     /* ---------- the picture ---------- */
     const WARM = '#E9C77F', COOL = '#8FD3CF', GREY = '#7d8d9b', GOLD = '#D9A441';
+    /* the telling's stage is the window (not on a phone, whose layout is its own); once the reader has gone to the working view, or in the checks, it is the page's figure */
+    const tellSize = () => X.orrTell && X.orrTell() && window.innerWidth > 640 && Math.min(window.innerWidth, window.innerHeight) >= 560 && !/^(reader|card|test|address)$/.test((X.orrEn && X.orrEn.chose) || '') ? [window.innerWidth, window.innerHeight] : null;
     function Orrery(host, o) {   /* o: { mode: 'story' | 'rings' | 'hyp', year } */
       const full = !!o.full, mode = o.mode, hyp = mode === 'hyp', story = mode === 'story', stg = story;   /* OR8: the story is a stage, on the page and in full screen */
-      const W = full ? o.W : Math.max(300, host.clientWidth || 800), H = full ? o.H : stg ? Math.max(260, host.clientHeight || 600) : (phone() ? 600 : clamp(Math.round(W * .38), 330, 480));
+      const tw = stg && !full && tellSize();   /* OI-1: while the order is told its stage fills the window, but the picture was still laid out for the page's own figure: 58 px too narrow and 87 px too low at 1366 × 768 */
+      const W = full ? o.W : tw ? tw[0] : Math.max(300, host.clientWidth || 800), H = full ? o.H : tw ? tw[1] : stg ? Math.max(260, host.clientHeight || 600) : (phone() ? 600 : clamp(Math.round(W * .38), 330, 480));
       let ph = full || stg ? W < H : phone(); const FH = 0; let MG = stg ? (Math.min(W, H) < 560 ? 22 : 38) : 16;
       let HL = H, OX = 0, OY = 0, WP = W;   /* the box the picture is laid out in: the stage keeps its columns and its dock outside it */
       const compact = full || stg ? Math.min(W, H) < 560 : ph;   /* a phone: names only for the big bodies, the rings and bands in a key */
-      const tilt0 = () => OZ.tilt != null ? OZ.tilt : stg && !ph ? clamp((HL / 2 - MG) / (.31 * WP), .32, .66) : full ? .5 : .4;   /* the stage's rings are as round as its box allows */
+      const L_told = () => { try { return !!L.told; } catch (e) { return false; } };   /* OI-1: told on the whole stage, the picture is shown about 1.2 times larger than it is laid out (stage8.js home), so its rings are laid out that much flatter */
+      const tilt0 = () => OZ.tilt != null ? OZ.tilt : stg && !ph ? clamp((HL / 2 - MG) / (.31 * WP * (L_told() ? 1.2 : 1)), .32, .66) : full ? .5 : .4;   /* the stage's rings are as round as its box allows */
       const L = layout(W, HL, ph, tilt0(), 0, 0, MG), list = prepBodies(), gid = o.mode + (full ? 'f' : '');
       const relay = t => { Object.assign(L, layout(WP, HL, ph, t == null ? tilt0() : t, OX, OY, MG), { e: L.e, rot: L.rot }); };
       const maxY = hyp ? 2025 : 2026, LP = ORD().lists.pax, LW = ORD().lists.waico, canStep = story; let ppIn = compact || W < 900;   /* ppIn: step 1's charts stand in the card, not on the picture */
@@ -207,7 +211,7 @@
       const SG = stg ? X.orrStage({ h, el, OD, st, L, Vw, Sx, Sy, W, H, full, ph, compact, wrap, stage, rc, svg, defs, gV, gT, gSun, gid, list, isoB, at, f1, bn, clamp, lerp, reduce, R, STEPS, maxY,
         counters, info, slider, play, track, deepb, keyP, keyB, marksKey, ringKey, hl, render: v => render(v), go: (y, ms) => go(y, ms), stepTo, setStep: s => setStep(s), applyView: () => applyView(), narrate: y => narrate(y), settle: () => done(),   /* OR9: the stage's own glides end as the slider's do: the address and the page follow the year */
         stepCopy: s => stepCopy(s), unpick: () => unpick(), pick: id => pick(id), evAt, ownAt, live: () => live(), stopYear: () => { cancelAnimationFrame(st.raf); st.raf = 0; },
-        pbox: () => ({ ox: OX, oy: OY, wp: WP, hl: HL }), posAt: (iso, yf) => { const q = isoB(iso); return q ? place(q, L, yf, tension(yf)) : [L.cx, L.cy]; } }) : null;
+        tens: yf => tension(yf), pbox: () => ({ ox: OX, oy: OY, wp: WP, hl: HL }), posAt: (iso, yf) => { const q = isoB(iso); return q ? place(q, L, yf, tension(yf)) : [L.cx, L.cy]; } }) : null;
       if (SG) { const b = SG.box(); OX = b.ox; OY = b.oy; WP = b.wp; HL = b.hl; ph = WP < HL; if (!compact && HL < 250) MG = 28;   /* a low box: the rings take more of it, so that each ring's name has its own line */ if (!compact && HL < 250 && keyP) SG.fillKey(keyP); if (!compact && HL < 250) ppIn = true;   /* a low box has no room under the two bodies: step 1's charts stand in the narrator */   /* the picture is laid out upright only when its own box is */ relay(null); steps = SG.chs; }
       geom();
       /* mass */
@@ -350,7 +354,7 @@
         list.forEach(q => { if (q.ld6 && !on.has(q)) q.ld6.setAttribute('d', ''); q.tx.classList.toggle('off', !on.has(q)); q.tx.classList.toggle('sel', q === sel); });
       }
       function applyView() { if (X.orrLightPoke) X.orrLightPoke();
-        Vw.k = clamp(Vw.k, 1, 5); Vw.x = clamp(Vw.x, W - W * Vw.k, 0); Vw.y = clamp(Vw.y, H - H * Vw.k, 0);
+        if (!Vw.tell) { Vw.k = clamp(Vw.k, 1, 5); Vw.x = clamp(Vw.x, W - W * Vw.k, 0); Vw.y = clamp(Vw.y, H - H * Vw.k, 0); }   /* OI-1: while the order is told the telling frames the picture in the room that is free (stage8.js home), which may be a little under or beside the box */
         gV.setAttribute('transform', 'translate(' + Vw.x.toFixed(2) + ' ' + Vw.y.toFixed(2) + ') scale(' + Vw.k.toFixed(4) + ')'); render(st.yf);
       }
       function zoomBy(f, c) { if (SG) SG.userView(); c = c || [W / 2, H / 2]; const k0 = Vw.k, k = clamp(k0 * f, 1, 5), wx = (c[0] - Vw.x) / k0, wy = (c[1] - Vw.y) / k0; Vw.k = k; Vw.x = c[0] - k * wx; Vw.y = c[1] - k * wy; applyView(); }
@@ -711,7 +715,7 @@
       /* OR8, a low and wide window (a phone held sideways): the stage is one screen, under the header. The first time it opens, the page comes to rest on it */
       if (mode === 'story' && !X.orrAligned && innerHeight < 560 && innerWidth > innerHeight) { X.orrAligned = true; requestAnimationFrame(() => { const r = fig.getBoundingClientRect(); if (r.top > 8 && scrollY < 4 && X.root.classList.contains('v-profit')) scrollTo({ top: scrollY + r.top - 2, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }); }
       return o; };
-    let rsT = 0; window.addEventListener('resize', () => { clearTimeout(rsT); rsT = setTimeout(() => { if (X.view !== 'profit' || K.vw() !== 'orr' || !cur || !cur.SG || !cur.wrap.isConnected || FS) return; if (Math.abs(stageH(R.fig) - cur.H) > 6) K.board(true); }, 140); });
+    let rsT = 0; window.addEventListener('resize', () => { clearTimeout(rsT); rsT = setTimeout(() => { if (X.view !== 'profit' || K.vw() !== 'orr' || !cur || !cur.SG || !cur.wrap.isConnected || FS) return; const z = tellSize(); if (z ? Math.abs(z[0] - cur.W) + Math.abs(z[1] - cur.H) > 6 : Math.abs(stageH(R.fig) - cur.H) > 6) K.board(true); }, 140); });
     const WIPN = 'WIP';
     V.orr = {
       title: () => cur && cur.SG && cur.wrap.isConnected && K.vw() === 'orr' ? cur.SG.chTitle() : OZ.step && STEPS[OZ.step] && K.vw() === 'orr' ? STEPS[OZ.step].title : 'One system around the United States', unit: 'Size: share of world GDP · Position: tier and role · Schematic', tall: true,

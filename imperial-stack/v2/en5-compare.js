@@ -69,13 +69,13 @@
   C.addr = function () { return C.on ? addr() : ''; };
   function keyOf(a) { a = String(a || '').toLowerCase(); for (var i = 0; i < K.length; i++) if (K[i] === a || O[K[i]].a === a) return K[i]; return 'o26'; }
   function sync() { if (X.routeSync && X.view === 'profit') X.routeSync(); }
-  function show(k) { k = keyOf(k); if (!C.on || k === C.key) return; C.unpeek(); var f = el.contains(document.activeElement) && document.activeElement.classList.contains('tab'); C.prev = C.key; C.key = k; live().compare(k); text(); place(); setTimeout(place, 950); if (f) P.tabs[K.indexOf(k)].focus({ preventScroll: true }); sync(); }
+  function show(k) { k = keyOf(k); if (!C.on || k === C.key) return; C.unpeek(); var f = el.contains(document.activeElement) && document.activeElement.classList.contains('tab'); C.prev = C.key; C.key = k; live().compare(k); text(); place(); setTimeout(place, 950); setTimeout(place, 2300); if (f) P.tabs[K.indexOf(k)].focus({ preventScroll: true }); sync(); }
   function open(a) {
     var k = keyOf(a); if (!live() || !live().compare || !lines()) return false; if (C.on) { show(k); return true; } if (!el) build();
     back = document.activeElement; C.on = true; C.key = k; C.prev = k === 'o26' ? 'gb' : 'o26'; peek = false;
     if (X.narrator && X.narrator.auto && X.narrator.auto()) X.narrator.auto(false);
     X.root.classList.add('orr-cmp'); scr.hidden = false; press(true); var nb = document.getElementById('isx-nrb'); if (nb) nb.inert = true;
-    live().compare(k, true); el.hidden = false; text(); place(); setTimeout(place, 400); setTimeout(place, 1300);
+    live().compare(k, true); el.hidden = false; text(); place(); setTimeout(place, 400); setTimeout(place, 1300); setTimeout(place, 2300);
     try { P.tabs[K.indexOf(k)].focus({ preventScroll: true }); } catch (e) { /* no focus */ } sync();
     return true;
   }

@@ -246,9 +246,10 @@
     /* the picture fades at its box's edges only while the camera has moved in (then bodies reach past the box); at rest the mask is off,
        since a mask over a moving picture makes the browser repaint all of it every frame */
     let boxMask = '', maskOn = null;
+    const m2 = v => { svg.style.webkitMaskComposite = v ? 'source-in' : ''; svg.style.maskComposite = v ? 'intersect' : ''; };   /* two gradients are crossed; one stands alone */
     function maskSync() { const on = !!boxMask && !(ph && compact && EN && EN.on()) && (Vw.k > 1.01 || Math.abs(Vw.x) > .5 || Math.abs(Vw.y) > .5); if (on === maskOn) return; maskOn = on; const m = on ? boxMask : '';
       /* EN-4 zoom: not on a phone held upright during the telling: its event's caption stands in the band under the picture's box, which the mask would hide once the camera is in close (the whole view leaves that band open too) */
-      svg.style.webkitMaskImage = m; svg.style.maskImage = m; svg.style.webkitMaskComposite = on ? 'source-in' : ''; svg.style.maskComposite = on ? 'intersect' : ''; }
+      svg.style.webkitMaskImage = m; svg.style.maskImage = m; m2(on && m.indexOf('to right') >= 0); }
     function box() {
       fitTrack();
       const sr = stage.getBoundingClientRect(); let top = 0;
@@ -292,10 +293,20 @@
         hl = Math.max(160, Math.round(2 * (cy - oy)));
       }
       /* EN-6 (19 Dec 2026): while the order is told (or compared) the box of words and its bar stand under the picture; the picture ends above them (the foot of Britain's ring, its names and 2025's rim lay behind the box) */
-      if (!compact && !full && X.orrTell && X.orrTell()) hl = Math.max(200, Math.min(hl, H - (innerHeight >= 740 ? 260 : 236) - oy));
+      if (!compact && !full && X.orrTell && X.orrTell()) return boxTell(hb, rcb, top, dh, { ox, wp });
       stage.style.setProperty('--boxw', wp + 'px'); stage.style.setProperty('--boxc', (ox + wp / 2) + 'px');
       const m = 'linear-gradient(to right, transparent ' + Math.max(0, ox - 26) + 'px, #000 ' + (ox + 6) + 'px, #000 ' + (W - oxr - 6) + 'px, transparent ' + Math.min(W, W - oxr + 26) + 'px), linear-gradient(to bottom, transparent ' + Math.max(0, oy - 12) + 'px, #000 ' + (oy + 4) + 'px, #000 ' + (oy + hl) + 'px, transparent ' + (oy + hl + 22) + 'px)';
       boxMask = m; maskOn = null; maskSync();
+      return { ox, oy, wp, hl, dock: dh, top };
+    }
+
+    /* OI-1 (22 Dec 2026, review package 2: “the orrery can be 1.5 times larger”): while the order is told, the picture is laid out on the whole stage, from edge to
+       edge and from the bar of glass down to the box of words. The left column's panels are guests: the camera makes room for them only while they stand (home(), below),
+       so an empty column no longer costs the picture a fifth of its width on every page. The box of words keeps the place it had (L.told: the old box). */
+    function boxTell(hb, rcb, top, dh, was) {
+      const ox = 14, wp = W - 28, oy = 52, hl = Math.max(200, H - (innerHeight >= 740 ? 262 : 238) - oy); const fw = (wrap.parentNode && wrap.parentNode.clientWidth) || W; L.told = { ox: was.ox, wp: was.wp - Math.max(0, W - fw) };
+      stage.style.setProperty('--boxw', wp + 'px'); stage.style.setProperty('--boxc', (ox + wp / 2) + 'px');
+      boxMask = 'linear-gradient(to bottom, transparent ' + (oy - 14) + 'px, #000 ' + (oy + 2) + 'px, #000 ' + (oy + hl) + 'px, transparent ' + (oy + hl + 22) + 'px)'; maskOn = null; maskSync();
       return { ox, oy, wp, hl, dock: dh, top };
     }
 
@@ -322,7 +333,7 @@
       const u = g.u, f = g.f, vx = Math.abs(L.v[0]), vy = Math.abs(L.v[1]);
       const a0 = Math.min(L.W / 2 - 6, L.rx[4] * (L.ph ? 1 : 1.2) + f * vx + (compact ? 11 : 16)), b0 = Math.min(L.H / 2 - 15, L.ry[4] * (L.ph ? 1.06 : 1) + f * vy + (compact ? 9 : 16)), a1 = L.W / 2 - 5, b1 = L.H / 2 - 15;
       /* the rim is the edge of the picture: when the camera moves in, it stays as the frame of the box and keeps its words */
-      const a = Math.min(lerp(a0, a1, u) * Vw.k, a1), b = Math.min(lerp(b0, b1, u) * Vw.k, b1), n = 2 + 3.2 * u, cx = clamp(Sx(L.cx), OXb() + a + 5, OXb() + L.W - a - 5), cy = clamp(Sy(L.cy), OYb() + b + 15, OYb() + L.H - b - 15);
+      const wd = !!Vw.tell, a = wd ? lerp(a0, a1, u) * Vw.k : Math.min(lerp(a0, a1, u) * Vw.k, a1), b = wd ? lerp(b0, b1, u) * Vw.k : Math.min(lerp(b0, b1, u) * Vw.k, b1), n = 2 + 3.2 * u, cx = wd ? Sx(L.cx) : clamp(Sx(L.cx), OXb() + a + 5, OXb() + L.W - a - 5), cy = wd ? Sy(L.cy) : clamp(Sy(L.cy), OYb() + b + 15, OYb() + L.H - b - 15);   /* OI-1: with one moving camera the rim has to stay round the rings it holds; as a fixed frame it cut through them */
       rimG = { a: lerp(a0, a1, u), b: lerp(b0, b1, u), n };
       const N = 96, P = []; for (let i = 0; i <= N; i++) { const p = sup(a, b, n, i / N * Math.PI * 2); P.push([cx + p[0], cy + p[1]]); }
       rimP.setAttribute('d', 'M' + P.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L') + 'Z');
@@ -479,12 +490,29 @@
     fsel.addEventListener('keydown', ev => { const d = ev.key === 'ArrowRight' || ev.key === 'ArrowDown' ? 1 : ev.key === 'ArrowLeft' || ev.key === 'ArrowUp' ? -1 : 0; if (!d) return; ev.preventDefault(); ev.stopPropagation(); const i = clamp(LAYERS.findIndex(l => l[0] === st.layer) + d, 0, 2); setLayer(LAYERS[i][0], true); fbtn[i].focus({ preventScroll: true }); });
 
     /* ---------- the camera: it glides to what the chapter is about, then stays put ---------- */
-    let camRaf = 0;
+    let camRaf = 0, camGo = null;
+    /* OI-1: the whole picture in the room that is free. EN.free() gives that room (v2/orderin.js: under the bar, above the box of words, right of a panel that stands in the
+       left column, left of an archive piece); the picture's own size is the rim's in the year the page ends on, or the drawn scene's outer ring. */
+    function home(yEnd) {
+      const F = !compact && EN && EN.on() && EN.free ? EN.free() : null; if (!F) return null;
+      const e = C.tens(yEnd), t = clamp((e - .85) / .15, 0, 1), u = t * t * (3 - 2 * t), f = L.f * clamp(e / .85, 0, 1), dr = F.scene;
+      const a = dr ? Math.min(L.rx[4] * 1.42, L.W / 2 - 46) : lerp(Math.min(L.W / 2 - 6, L.rx[4] * 1.2 + f + 16), L.W / 2 - 5, u), b = dr ? L.ry[4] * (dr === 'gb' ? 1.42 : 1.2) : lerp(Math.min(L.H / 2 - 15, L.ry[4] + 16), L.H / 2 - 15, u);
+      const px = dr ? 74 : 8, py = dr ? 26 : 20, k = clamp(Math.min((F.r - F.l - 2 * px) / (2 * a), (F.b - F.t - 2 * py) / (2 * b)), .5, 1.7), cx = (F.l + F.r) / 2, cy = (F.t + F.b) / 2;
+      return { k, x: cx - k * L.cx, y: cy - k * L.cy, cx, cy, F };
+    }
     function camTarget(mode, yEnd) {
-      if (mode === 'all' || !mode) return { k: 1, x: 0, y: 0 };
+      const Hm = home(yEnd); if (typeof mode === 'string') mode = mode.replace(/#\d+$/, '');
+      if (mode === 'all' || !mode) return Hm || { k: 1, x: 0, y: 0 };
+      /* OI-1: 'to:USA+CHN~1.3': the whole picture, closer by that much and leaning towards the bodies named; what a page is about comes nearer and the order round it stays in view */
+      if (Hm && /^to:/.test(mode)) { const m = /^to:([^~]*)~?([\d.]*)$/.exec(mode), z = +m[2] || 1.25, P = m[1].split('+').filter(s => isoB(s)).map(s => C.posAt(s, yEnd)), k = Hm.k * z;
+        const p = P.length ? P.reduce((s, q) => [s[0] + q[0] / P.length, s[1] + q[1] / P.length], [0, 0]) : [L.cx, L.cy], w = clamp(1.6 * (1 - 1 / z), 0, .85), c = [lerp(L.cx, p[0], w), lerp(L.cy, p[1], w * .7)];
+        return { k, x: Hm.cx - k * c[0], y: Hm.cy - k * c[1] }; }
       /* OR10: the prologue's camera. Close on the United States; then the box round it and its allies; then Russia and China with the centre in view */
+      if (/^to:/.test(mode || '')) { const m = /^to:([^~]*)~?([\d.]*)$/.exec(mode), k = 1 + ((+m[2] || 1.25) - 1) * .55, P = m[1].split('+').filter(s => isoB(s)).map(s => C.posAt(s, yEnd)), p = P.length ? P.reduce((s, q) => [s[0] + q[0] / P.length, s[1] + q[1] / P.length], [0, 0]) : [L.cx, L.cy], c = [lerp(L.cx, p[0], .5), lerp(L.cy, p[1], .5)];
+        return { k, x: clamp(L.cx - k * c[0], W - W * k, 0), y: clamp(L.cy - k * c[1], H - H * k, 0) }; }   /* a phone: the same moves, smaller */
       const fitP = (P, kmax) => { const xs = P.map(p => p[0]), ys = P.map(p => p[1]), pad = compact ? 26 : 40;
         const x0 = Math.min(...xs) - pad, x1 = Math.max(...xs) + pad, y0 = Math.min(...ys) - pad, y1 = Math.max(...ys) + pad, PB = C.pbox();
+        if (Hm) { const F = Hm.F, k = clamp(Math.min((F.r - F.l) / (x1 - x0), (F.b - F.t) / (y1 - y0)), Hm.k, kmax * .84); return { k, x: Hm.cx - k * (x0 + x1) / 2, y: Hm.cy - k * (y0 + y1) / 2 }; }   /* .84: the picture itself is that much larger now */
         const k = clamp(Math.min(PB.wp / (x1 - x0), PB.hl / (y1 - y0)), 1, compact ? 1 + (kmax - 1) * .8 : kmax), p = [(x0 + x1) / 2, (y0 + y1) / 2];
         return { k, x: clamp(L.cx - k * p[0], W - W * k, 0), y: clamp(L.cy - k * p[1], H - H * k, 0) }; };
       const fit = (isos, kmax) => fitP(isos.map(s => C.posAt(s, yEnd)), kmax);
@@ -494,13 +522,15 @@
         const kind = mode.slice(0, mode.indexOf(':')), arg = mode.slice(mode.indexOf(':') + 1); let P = null, kmax = 3.4;   /* EN-4 phase 5b (Elias, 15 Dec: “close to certain countries, like in some video games”): 1.9 before */
         if (kind === 'iso') P = arg.split('+').filter(s => isoB(s)).map(s => C.posAt(s, yEnd));
         else if (EN && EN.camPts) { const r = EN.camPts(kind, arg); if (r) { P = r.P; if (r.k) kmax = r.k; } }
-        return P && P.length ? fitP(P, kmax) : { k: 1, x: 0, y: 0 };
+        return P && P.length ? fitP(P, kmax) : Hm || { k: 1, x: 0, y: 0 };
       }
+      if (mode === 'us' && Hm) { const k = 3.2, p = C.posAt('USA', yEnd); return { k, x: Hm.cx - k * p[0], y: Hm.cy - k * p[1] }; }
       if (mode === 'us') { const k = compact ? 3 : 3.8, p = C.posAt('USA', yEnd); return { k, x: clamp(L.cx - k * p[0], W - W * k, 0), y: clamp(L.cy - k * p[1], H - H * k, 0) }; }
       if (mode === 'al') return fit(['USA'].concat([...ALLY].filter(s => isoB(s))), 2);
       if (mode === 'cnru') return fit(['USA', 'RUS', 'CHN'], 1.8);
       const k = mode === 'sys' ? (compact ? 1.2 : 1.1) : (compact ? 1.32 : 1.16), cn = C.posAt('CHN', yEnd), us = C.posAt('USA', yEnd);
       const p = mode === 'sys' ? [L.cx, L.cy] : [cn[0] * .65 + us[0] * .35, cn[1] * .65 + us[1] * .35];   /* China, with the centre it stands in still in view */
+      if (Hm) { const kh = Hm.k * (mode === 'sys' ? 1.08 : 1.14); return { k: kh, x: Hm.cx - kh * p[0], y: Hm.cy - kh * p[1] }; }
       const fx = L.cx, fy = L.cy;   /* what is looked at comes to the middle of the picture's box */
       return { k, x: clamp(fx - k * p[0], W - W * k, 0), y: clamp(fy - k * p[1], H - H * k, 0) };
     }
@@ -516,7 +546,9 @@
     }
     const leanAt = q => { if (!leanE) return; const d = (15 * Math.pow(Math.sin(Math.PI * Math.pow(Math.min(1, q), .75)), 1.3)).toFixed(3); leanE.forEach(e => { e.style.rotate = 'x ' + d + 'deg'; }); };
     function camTo(mode, ms, yEnd, tilt) {
-      if (st.cam === 'user') return; const tg = camTarget(mode, yEnd == null ? st.yf : yEnd); cancelAnimationFrame(camRaf); camRaf = 0; leanOff();
+      if (st.cam === 'user') return; const tg = camTarget(mode, yEnd == null ? st.yf : yEnd); Vw.tell = !!home(st.yf);
+      if (camRaf && ms && camGo && Math.abs(tg.k - camGo.k) < .002 && Math.abs(tg.x - camGo.x) < .5 && Math.abs(tg.y - camGo.y) < .5) return;   /* OI-1: a cue that asks for the place the camera is already travelling to leaves it travelling (it used to stop and start again on every cue) */
+      cancelAnimationFrame(camRaf); camRaf = 0; leanOff(); camGo = tg;
       if (Math.abs(tg.k - Vw.k) < .002 && Math.abs(tg.x - Vw.x) < .5 && Math.abs(tg.y - Vw.y) < .5) return;
       const lean = !!(tilt && ms) && leanOn(tg);   /* the lean rides the camera's own clock, so the two arrive together */
       if (reduce() || !ms) { Vw.k = tg.k; Vw.x = tg.x; Vw.y = tg.y; C.applyView(); return; }

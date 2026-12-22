@@ -184,7 +184,7 @@
   function timeBuild() {
     var T = cur.time, h = '<i class="nrb-tt"><i class="nrb-tf"></i></i>';
     var an = cur.anchors || null;   /* EN-6 (19 Dec 2026): the big years stand at fixed places along the bar, dim until they are reached; the year that is told rides on the playhead (they used to move and vanish under the pointer) */
-    T.forEach(function (e, k) { h += '<button type="button" class="nrb-ev lock' + (an && (an.indexOf(String(e.y)) >= 0 && !(e.y === '2026' && k < T.length - 1)) ? ' anc' : '') + '" data-k="' + k + '" style="left:' + (k / (T.length - 1) * 100).toFixed(2) + '%" disabled><i></i><span>' + esc(e.y) + '</span></button>'; });
+    T.forEach(function (e, k) { h += '<button type="button" class="nrb-ev lock' + (an && (an.indexOf(String(e.y)) >= 0 && !T.slice(k + 1).some(function (e2) { return e2.y === e.y; })) ? ' anc' : '') + '" data-k="' + k + '" style="left:' + (k / (T.length - 1) * 100).toFixed(2) + '%" disabled><i></i><span>' + esc(e.y) + '</span></button>'; });
     if (an) h += '<b class="nrb-ph" aria-hidden="true"><span></span></b>';
     parts.time.classList.toggle('fixed', !!an); parts.time.innerHTML = h; parts.time.hidden = false;
   }
@@ -382,7 +382,7 @@
     close: function (why) { close(why || 'close'); }, next: next, back: back, skip: skip, go: go, auto: function (on) { if (on == null) return AU.on; auto(on); return AU.on; }, chip: chip, chipOff: chipOff, ready: ready, relay: relay,
     skins: SK, get on() { return cur ? cur.id : null; }, get mode() { return cur ? cur.mode : null; },
     /* EN-6: the year on the header and on the playhead, when the picture's own clock turns within a scene */
-    year: function (t) { if (!cur || cur.mode === 'line' || !cur.time) return; var b = parts.meta && parts.meta.querySelector('b'), p = parts.time.querySelector('.nrb-ph span'); if (b && b.textContent !== t) b.textContent = t; if (p && p.textContent !== t) p.textContent = t; },
+    year: function (t, told) { if (!cur || cur.mode === 'line' || !cur.time) return; var b = parts.meta && parts.meta.querySelector('b'), p = parts.time.querySelector('.nrb-ph span'); var h9 = told || t; if (b && b.textContent !== h9) b.textContent = h9; if (p && p.textContent !== t) p.textContent = t; },
     where: function () { return cur ? { id: cur.id, mode: cur.mode, beat: bi, beats: cur.beats.length, page: pi, pages: pg.length, sent: pg[pi] ? cur.beats[bi].pages.indexOf(pg[pi].src) : 0, sub: pg[pi] ? pg[pi].sub : 0, subs: pg.filter(function (q) { return pg[pi] && q.src === pg[pi].src; }).length, typing: !!(window.LINE && window.LINE.typing && window.LINE.typing()), text: pg[pi] ? pg[pi].s : '', fired: (fired || []).slice(), room: F.room, px: F.px, get rect() { var r = el.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)]; } } : null; },
     pagesOf: function (beat, rows) { if (!el) build(); var h = el.hidden; el.hidden = false; fit(rows || (PH() ? 5 : 4)); var r = paginate(beat, F.room).map(function (p) { return { s: p.s, cue: p.cue, h: tall(p.s) }; }); el.hidden = h; return { room: F.room, pages: r }; }
   };

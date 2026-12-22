@@ -334,7 +334,7 @@
       arrT = setTimeout(function () { if (g.style.opacity === '0') { g.style.transition = 'none'; g.style.transform = ''; void g.getBoundingClientRect(); g.style.transition = ''; } }, 600); }, 80); }
   function off(which) {
     if (!which || which === 'map') arrBack();
-    if ((!which || which === 'map') && MAP) { MAP.el.classList.remove('on'); MAP.stop(); X.root.classList.remove('en5-mapon'); }
+    if ((!which || which === 'map') && MAP) { if (MAP.el.classList.contains('on') && X.orderFlow) X.orderFlow.leave(MAP, stageEl); MAP.el.classList.remove('on'); MAP.stop(); X.root.classList.remove('en5-mapon'); }
     if ((!which || which === 'mini') && MINI) { MINI.host.classList.remove('on'); MINI.stop(); }
   }
   function capOf(sp, pg, F) { var h = ''; (sp.cap || []).forEach(function (c) { if (c[4] != null && pg > c[4]) return; if (pg > c[0] || (pg === c[0] && (!c[1] || (F || []).indexOf(c[1]) >= 0))) h = '<b>' + c[2] + '</b><span>' + c[3] + '</span>'; }); return h; }
@@ -376,10 +376,11 @@
     var fresh = on.split('#')[0] !== b.id; on = b.id + '#' + pg;
     off(sp.form === 'map' ? 'mini' : 'map');
     M.el.dataset.era = era; if (sp.form === 'map') { M.el.classList.add('on'); M.el.classList.toggle('ingate', !!gate); X.root.classList.add('en5-mapon'); } else { M.host.classList.add('on'); M.host.dataset.era = era; M.host.querySelector('figcaption span').textContent = sp.title || ''; placeMini(); }
-    if (fresh) M.set([], { instant: true });
+    if (fresh) M.set([], { instant: true }); var OF = X.orderFlow, ln = OF && sp.form === 'map' ? OF.leanOf(sp, pg, SUB, r.items) : null, from = !was && fresh && sp.form === 'map' && OF && OF.stood(b) ? 1 : 0;
     if (sp.form === 'map' && !PH()) setTimeout(arrAside, 60);
     M.caption(capOf(sp, pg, F2));   /* pick3b: the caption first, so the camera fits the map below it (Elias, 16 Dec: captions kept legible) */
-    if (r.view && (fresh || String(r.view) !== String(M.box))) M.view(r.view, fresh && !was ? 0 : 1300);
+    var lk = ln ? ln.p.join() + ln.z : ''; if (r.view && (fresh || String(r.view) !== String(M.box) || (M.leanK || '') !== lk)) { M.leanK = lk; M.view(r.view, fresh && !was ? 0 : sp.form === 'map' ? 2100 : 1300, ln); }
+    if (from && r.view) { var hub = OF.hubOf(sp, pg), ce = X.orrEnLive && X.orrEnLive.centre && X.orrEnLive.centre(); if (hub && ce && !PH() && host === ctx.stage) M.dive(hub, [ce.x, ce.y], 2.6); }   /* OI-1: from the orrery to the map the camera goes on: it comes up out of the place the centre stood for */
     M.set(r.items, { instant: false });
     X.en5Clk = r.clk != null ? { id: b.id, t: r.clk } : null;
     if (r.clk != null && X.orrEnLive && X.orrEnLive.clockTo && maps.clk !== b.id + r.clk) { maps.clk = b.id + r.clk; X.orrEnLive.clockTo(r.clk); }   /* EN-5c-pick6 (Elias, 17 Dec: the 1300s' time did not move with the map): a page may set the clock ({ k: 'clk', t }) */
@@ -426,7 +427,7 @@
   /* ---------- the seams: v2/en4.js draws first; the map follows ---------- */
   var E = X.en4, b0 = E.beat, h0 = E.hold, e0 = E.end, u0 = E.busy, i0 = E.intro, o0 = E.landOff;
   E.beat = function (b, F, era, ctx) { b0.apply(E, arguments); try { maps(b, F, era, ctx); } catch (e) { if (window.console) console.error(e); } };
-  E.hold = function () { var r = h0.apply(E, arguments); [MAP, MINI].forEach(function (M) { if (M && M.busy()) M.finish(); }); return r; };   /* a press lands the map at once, and still goes on to the words: a map never takes a press for itself */
+  E.hold = function () { var r = h0.apply(E, arguments); [MAP, MINI].forEach(function (M) { if (M && M.busy()) M.finish(true); }); return r; };   /* a press lands the map at once, and still goes on to the words: a map never takes a press for itself */
   E.busy = function () { return u0.apply(E, arguments) || !!(MAP && MAP.el.classList.contains('on') && MAP.busy()) || !!(MINI && MINI.host.classList.contains('on') && MINI.busy()); };
   E.end = function () { e0.apply(E, arguments); off(); on = ''; ledger(null); if (MAP) { MAP.destroy(); MAP = null; } if (MINI) { MINI.destroy(); if (MINI.host.parentNode) MINI.host.parentNode.removeChild(MINI.host); MINI = null; } };
   E.intro = function () { var r = i0.apply(E, arguments); if (r) try { introOn(); } catch (e) { if (window.console) console.error(e); } return r; };

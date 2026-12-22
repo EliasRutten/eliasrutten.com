@@ -80,7 +80,7 @@
   X.orrTell = function () { return !testOff(); };   /* the order is always entered through the telling; only the check scripts' switch gives the bare working view (v2/stage8.js asks, for the picture's height) */
   X.orrFlat = function () { var c = X.root && X.root.classList; return !!S0.on && !!(S0.cmp || /^(type|telex)$/.test(X.root.dataset.era || '') || c.contains('en5-mapon') || c.contains('en4-cardbeat') || c.contains('en4-landing')); };
   /* EN-6 · the year in words for a date that is a span: the clock's blank tiles (“13  ”, “19  ”) read as a fault, so a span is named whole */
-  var SPAN = { '13': '1300s', '14': '1400s', '15': '1500s', '155': '1550s', '18': '1800s', '19': '1947–91', '20': '2000s' };
+  var SPAN = { '12': '1200s', '13': '1300s', '14': '1400s', '15': '1500s', '155': '1550s', '18': '1800s', '19': '1947–91', '20': '2000s' };
   var spanOf = function (t) { var s = String(t).replace(/\s+$/, ''); return s.length < 4 && SPAN[s] ? SPAN[s] : s; };
 
   X.orrEntrance = function (T) {
@@ -145,17 +145,21 @@
       ENF.forEach(function (f) { wrap.classList.toggle('b-' + f, s.F.indexOf(f) >= 0); });
       var was5 = apply.F || []; apply.F = s.F.slice(); anStart(s.F, was5, !!jump || reduce(), bn);   /* EN-5c: the chains, the fort, the vessels, 1944's drawings run once when their flag comes up */
       var fm = /^(e-y1944|y1944)$/.test(bn.id) ? filmLook() : ''; if (fm) X.root.dataset.film = fm; else delete X.root.dataset.film;   /* EN-5c: Bretton Woods in 1940s colour film */
-      T.set(new Set(s.F), hk, s.lay); clock(S0.k); S0.yl = hold != null ? hold : String(Math.round(s.y)); if (!S0.cmp && X.narrator && X.narrator.year) X.narrator.year(S0.yl);
+      T.set(new Set(s.F), hk, s.lay); clock(S0.k); S0.yl = hold != null ? hold : String(Math.round(s.y)); yearSay();
       if (X.en4) X.en4.beat(bn, s.F, (S0.cmp ? bn.era : eraOf(S0.k)), { stage: stage, wrap: wrap, hp: HP, note: note() });   /* EN-4: the establishing card, the newsreel, the archive's inserts, the film's motion */
       fnAt();
-      year(s.y, jump); var cw0 = apply.cam; apply.cam = s.cam; T.camTo(s.cam, jump || reduce() ? 0 : 1100, s.y, !jump && cw0 != null && cw0 !== s.cam && (/:/.test(s.cam) || /:/.test(cw0)));   /* EN-4 phase 5: to or from an event, the picture leans as the camera travels (v2/stage8.js lean) */
+      year(s.y, jump); var cw0 = apply.cam; apply.cam = s.cam; T.camTo(s.cam, jump || reduce() ? 0 : 1100, s.y, !jump && cw0 != null && cw0 !== s.cam && (/^(iso|gb|cw):/.test(s.cam) || /^(iso|gb|cw):/.test(cw0)));   /* EN-4 phase 5: to or from an event, the picture leans as the camera travels (v2/stage8.js lean) */
       C.render(st.yf);
       if (s.F.indexOf('hand') >= 0) lit(true);
       if (X.orrLoops) X.orrLoops(); if (X.orrLightPoke) X.orrLightPoke();   /* EN-6: the loops follow the picture: off over a flat one, on again where the orrery moves */
     }
     /* the clock at the upper left: a data beat shows the picture's year; a drawn scene the date its lines give (clk in v2/lines.js) */
     var hold = null;
-    function clock(k) { var yr = C.counters && C.counters.querySelector('.orr-yr'); hold = k == null ? null : S0.cmp ? (beatNow().clk != null ? beatNow().clk : null) : (X.en5Clk && B[k] && X.en5Clk.id === B[k].id ? X.en5Clk.t : B[k].clk != null ? B[k].clk : null);   /* pick6: a map page's own year (en5-maps.js) */ if (hold != null) hold = spanOf(hold); if (!yr || !X.flip) return; yr._hold = hold; X.flip(yr, String(Math.round(st.yf))); }
+    function clock(k) { var yr = C.counters && C.counters.querySelector('.orr-yr'), q9 = k == null ? null : oiC(); hold = k == null ? null : q9 && q9.c ? q9.c : S0.cmp ? (beatNow().clk != null ? beatNow().clk : null) : (X.en5Clk && B[k] && X.en5Clk.id === B[k].id ? X.en5Clk.t : B[k].clk != null ? B[k].clk : null);   /* pick6: a map page's own year (en5-maps.js) */ if (hold != null) hold = spanOf(hold); if (!yr || !X.flip) return; yr._hold = hold; X.flip(yr, String(Math.round(st.yf))); }
+    /* OI-1 (22 Dec 2026, review package 2): “the clock runs backwards”. The clock says how far the telling has come and only turns forward; a page that looks back or ahead
+       names its own year on a tab beside the clock and on the box's header (the table: v2/orderflow.js). oiC: this page's row there, or null (the picture's own year). */
+    function oiC() { return !S0.cmp && X.orderFlow && B[S0.k] ? X.orderFlow.clockOf(B[S0.k]) : null; }
+    function yearSay() { var q = oiC(); S0.yt = q && q.t ? q.t : ''; if (X.orderFlow) X.orderFlow.aside(stage, S0.on && q && q.t ? q : null, H.ck || (C.counters && C.counters.querySelector('.orr-yr'))); if (!S0.cmp && X.narrator && X.narrator.year) X.narrator.year(S0.yl, S0.yt || S0.yl); }
     function lit(on) { clearTimeout(litT); if (C.play) C.play.classList.toggle('nrb-lit', !!on); if (on) { if (!(S0.lit > performance.now())) S0.lit = performance.now() + 6000; litT = setTimeout(function () { lit(false); }, Math.max(300, S0.lit - performance.now())); } else S0.lit = 0; }
 
     /* ---------- the telling ---------- */
@@ -165,11 +169,11 @@
         var nar = wrap.querySelector('.orr-nar'), nr = nar && nar.getClientRects().length ? nar.getBoundingClientRect() : null, pr = C.play && C.play.getClientRects().length ? C.play.getBoundingClientRect() : null;
         var x0 = Math.round(nr ? Math.max(r.left + 16, nr.right + 14) : r.left + 16), w0 = Math.round(Math.max(520, Math.min(780, r.right - 20 - x0)));
         return { b: pr ? Math.max(b, Math.round(window.innerHeight - pr.top + 10)) : b, x: Math.min(x0, Math.round(r.right - 20 - w0)), w: w0 }; }
-      var PB = C.pbox(), HW = 120, w = Math.round(Math.max(600, Math.min(880, PB.wp - 60, r.width - 60 - HW))) + HW, cx = r.left + PB.ox + PB.wp / 2;   /* the lens is centred on the picture's axis; the hologram stands at its left end (HW: its column in narrator.css) */
+      var PB0 = C.pbox(), PB = L.told ? { ox: L.told.ox, wp: L.told.wp } : PB0, HW = 120, w = Math.round(Math.max(600, Math.min(880, PB.wp - 60, r.width - 60 - HW))) + HW, cx = r.left + PB.ox + PB.wp / 2;   /* the lens is centred on the picture's axis; the hologram stands at its left end (HW: its column in narrator.css) */
       return { b: b, x: Math.round(Math.max(r.left + 16, Math.min(r.right - 20 - w, cx - (w - HW) / 2 - HW))), w: w }; }
     /* EN-6: the header names the scene that is told and its own year (it named the last event of the bar: “1689 · Amsterdam” over London's page) */
     function titleOf(b, ev) { if (ev && ev.at === B.indexOf(b)) return ev.t; return /^\d{4}/.test(b.t) ? '' : b.t; }
-    function meta(b, i, ev) { var tt = ev ? titleOf(b, ev) : ''; return ev ? '<b>' + X.util.esc(S0.yl || ev.y) + '</b>' + (tt ? ' · ' + X.util.esc(tt) : '') : '<b>' + D.n + ' of 05</b> · ' + X.util.esc(D.tab) + ' · ' + X.util.esc(b.t); }
+    function meta(b, i, ev) { var tt = ev ? titleOf(b, ev) : ''; return ev ? '<b>' + X.util.esc(S0.yt || S0.yl || ev.y) + '</b>' + (tt ? ' · ' + X.util.esc(tt) : '') : '<b>' + D.n + ' of 05</b> · ' + X.util.esc(D.tab) + ' · ' + X.util.esc(b.t); }
     function timeOf() { return (D.time || []).map(function (e) { var at = -1; B.forEach(function (b, k) { if (b.id === e[0]) at = k; }); return { at: at, y: e[1], t: e[2] }; }).filter(function (e) { return e.at >= 0; }); }
     var TIME = timeOf();
     function start(k, depth) {
@@ -184,7 +188,7 @@
       /* EN-1b (13 Dec): the box speaks to whichever stage is drawn NOW (X.orrEnLive), not to the one that opened it. The page draws the stage
          again when its room changes (a resize; the rows under the board stepping aside); the box then still held the old, detached stage:
          its place was measured on nothing (the lens left through the top of a laptop's window) and its cues changed a picture nobody saw. */
-      X.narrator.open({ id: 'profit', who: D.who, beats: B, at: S0.k, meta: meta, autoplay: true, mark: function (n) { return !!(X.en4 && X.en4.mark && X.en4.mark(n)); }, extra: function () { return X.en4 && X.en4.extra ? X.en4.extra() : 0; }, busy: function () { return !!(X.en4 && X.en4.busy && X.en4.busy()) || anRun(); }, pace: function (k) { return PACE[eraOf(k)]; }, place: function (ph, mode) { return X.orrEnLive.place(ph, mode); }, time: TIME, yearOf: function () { return S0.yl; }, anchors: ['1300s', '1800s', '1914', '1944', '1971', '1991', '2001', '2014', '2026'], free: !!S0.free || !!(X.util && X.util.stGet && X.util.stGet(KEY + '-done')), noSkip: true, eraOf: eraOf, link: function (k) { return B[k] && D.subs && D.subs[B[k].id] || null; }, freely: S0.rest ? null : function () { X.orrEnLive.today(); }, endLabel: D.end, hold: function () { return !!(X.en4 && X.en4.hold()); },
+      X.narrator.open({ id: 'profit', who: D.who, beats: B, at: S0.k, meta: meta, autoplay: true, mark: function (n) { return !!(X.en4 && X.en4.mark && X.en4.mark(n)); }, extra: function () { return X.en4 && X.en4.extra ? X.en4.extra() : 0; }, busy: function () { return !!(X.en4 && X.en4.busy && X.en4.busy()) || anRun(); }, pace: function (k) { return PACE[eraOf(k)]; }, place: function (ph, mode) { return X.orrEnLive.place(ph, mode); }, time: TIME, yearOf: function () { return S0.yl; }, anchors: ['1200s', '1800s', '1914', '1944', '1971', '1991', '2001', '2014', '2026'], free: !!S0.free || !!(X.util && X.util.stGet && X.util.stGet(KEY + '-done')), noSkip: true, eraOf: eraOf, link: function (k) { return B[k] && D.subs && D.subs[B[k].id] || null; }, freely: S0.rest ? null : function () { X.orrEnLive.today(); }, endLabel: D.end, hold: function () { return !!(X.en4 && X.en4.hold()); },
         onPage: function (i, pi) { var nb = document.getElementById('isx-nrb'), w = B[i] && B[i].id === 'l16' && pi === 0; if (nb && (nb.dataset.wink === '1') !== w) { if (w) nb.dataset.wink = '1'; else delete nb.dataset.wink; } },   /* EN-6 (Elias, 19 Dec): the lit eyes are a wink, once, where the new age names itself Pax Silica (2023–26, the AI build-out); elsewhere his drawn eyes */
         onBeat: function (i, dir) { X.orrEnLive.beat(i, dir); },
         onCue: function (i, names, pi, all) { X.orrEnLive.cue(all); },
@@ -205,9 +209,10 @@
       var swap = function () { delete X.root.dataset.era; delete X.root.dataset.film;
       if (!fromBox && X.narrator && X.narrator.on === 'profit') X.narrator.close('skip');
       X.root.classList.remove('orr-en-on'); wrap.classList.remove('en', 'en-yr'); delete wrap.dataset.scene; delete wrap.dataset.en; ENF.forEach(function (f) { wrap.classList.remove('b-' + f); });
-      clock(null);
+      clock(null); if (X.orderFlow) X.orderFlow.aside(stage, null);
       if (how === 'done' && Math.abs(st.yf - 2026) > .01) C.stepTo(2026);   /* a reader who pressed through faster than the years glide still lands in 2026 */
       T.endIntro(how);
+      setTimeout(function () { window.dispatchEvent(new Event('resize')); }, 60);   /* OI-1: the working view stands in the page's figure again, not in the window */
       if (how === 'done') { lit(true); if (X.util) X.util.stSet(KEY + '-done', '1'); }   /* phase 4: told to its end once, the telling is a thing to read in: on “Tell it again” every date of its bar is open, and the stage takes each era's look as the reader goes */
       showChip();
       if (how === 'done' && X.en4 && X.view === 'profit') setTimeout(function () { if (!S0.on && X.view === 'profit') X.en4.land(landOpts()); }, reduce() ? 0 : 520);   /* EN-4 phase 4 (Elias, 14 Dec): what this is and where to go next, at the END of the telling */
@@ -286,7 +291,7 @@
         if (X.en4) X.en4.landOff(); if (X.cmp) X.cmp.close(true); if (S0.on && X.orrEnLive) X.orrEnLive.end('skip'); if (X.narrator && X.narrator.on === 'profit') X.narrator.close('close');
         /* EN-5a: a reader who leaves mid-telling comes back into it where they were; one who leaves with the end card up gets it again */
         if (was) { S0.back = was; S0.chose = null; S0.due = true; } else if (up && S0.chose === 'card') { S0.chose = null; S0.due = true; } else if (S0.chose === 'intro') S0.chose = null; }); }
-    X.orrEnLive = { compare: cmpShow, compareEnd: cmpEnd, centre: function () { var PB = C.pbox(); return { x: Sx(L.cx), y: Sy(L.cy), top: PB.oy, bottom: PB.oy + PB.hl, ry: L.ry[4], ph: !!(L.ph || T.compact) }; }, end: end, start: start, today: today, first: first, place: place, intro: function () { return !!(X.en4 && X.en4.intro && X.en4.intro(landOpts())); }, land: function () { return X.en4 && X.en4.land(landOpts()); }, pick: function () { return X.en4 && X.en4.pick(landOpts()); }, stage: function () { return stage; }, clear: function () { return S0.on && wrap.dataset.scene === 'gb' && has('gbFence') && !L.ph ? F5.clear || 0 : 0; }, depth: function () { return S0.depth; }, clockTo: function (t) { var yr = C.counters && C.counters.querySelector('.orr-yr'); t = spanOf(t); hold = t; S0.yl = t; if (X.narrator && X.narrator.year) X.narrator.year(t); if (H.ck && X.flip) { H.ck._hold = t; X.flip(H.ck, t); }   /* EN-6: a phone's clock stood still while the map's pages moved on (1378 through the whole of Genoa) */ if (!yr || !X.flip) return; yr._hold = t; X.flip(yr, String(Math.round(st.yf))); }, beat: function (i, dir) { S0.k = i; S0.fired = []; apply(dir <= 0); }, cue: function (all) { S0.fired = all; apply(false); } };
+    X.orrEnLive = { compare: cmpShow, compareEnd: cmpEnd, centre: function () { var PB = C.pbox(), rY = L.told && !wrap.dataset.scene && st.rimY; return { x: Sx(L.cx), y: Sy(L.cy), top: rY ? rY[0] + 14 : PB.oy, bottom: rY ? rY[1] : PB.oy + PB.hl, ry: L.ry[4], ph: !!(L.ph || T.compact) }; }, end: end, start: start, today: today, first: first, place: place, intro: function () { return !!(X.en4 && X.en4.intro && X.en4.intro(landOpts())); }, land: function () { return X.en4 && X.en4.land(landOpts()); }, pick: function () { return X.en4 && X.en4.pick(landOpts()); }, stage: function () { return stage; }, clear: function () { return S0.on && wrap.dataset.scene === 'gb' && has('gbFence') && !L.ph ? F5.clear || 0 : 0; }, depth: function () { return S0.depth; }, page: function () { if (!S0.on || S0.cmp) return; if (oiC()) { clock(S0.k); if (hold != null) { S0.yl = hold; if (H.ck && X.flip) { H.ck._hold = hold; X.flip(H.ck, hold); } } } yearSay(); }, clockTo: function (t) { var q9 = oiC(); if (q9) { X.orrEnLive.page(); return; } var yr = C.counters && C.counters.querySelector('.orr-yr'); t = spanOf(t); hold = t; S0.yl = t; if (X.narrator && X.narrator.year) X.narrator.year(t); if (H.ck && X.flip) { H.ck._hold = t; X.flip(H.ck, t); }   /* EN-6: a phone's clock stood still while the map's pages moved on (1378 through the whole of Genoa) */ if (!yr || !X.flip) return; yr._hold = t; X.flip(yr, String(Math.round(st.yf))); }, beat: function (i, dir) { S0.k = i; S0.fired = []; apply(dir <= 0); }, cue: function (all) { S0.fired = all; apply(false); } };
 
     /* ---------- the drawings ---------- */
     var NS = 'en-', gE = el('g', { class: 'orr-en', 'aria-hidden': 'true' }), gH = el('g', { class: 'orr-enh', 'aria-hidden': 'true' }), made = false, P = {}, TX = {}, H = {}, HP = [16, 200];
@@ -373,7 +378,7 @@
     function camPts(kind, arg) { var cx = L.cx, cy = L.cy, ph = !!L.ph, rxA = L.rx[4] * .9, ryA = L.ry[4] * .9, rxB = Math.min(L.rx[4] * 1.42, C.pbox().wp / 2 - 46), ryB = L.ry[4] * 1.42, P = [];
       var near = function (q, r) { P.push([q[0] - r, q[1] - r * .7], [q[0] + r, q[1] + r * .7]); };
       arg.split('+').forEach(function (key) {
-        if (kind === 'gb') { if (key === 'lon') { near([cx, cy], 70); return; } var y5 = y13(key); if (y5) { var t5 = y5[2] * Math.PI / 180; near([cx + rxA * y5[3] * Math.cos(t5), cy + ryA * y5[3] * Math.sin(t5)], 46); return; } GB.forEach(function (b) { if (b[0] === key) { var t = b[2] * Math.PI / 180; near([cx + (b[3] ? rxB : rxA) * Math.cos(t), cy + (b[3] ? ryB : ryA) * Math.sin(t)], 46); } }); }
+        if (kind === 'gb') { if (key === 'lon') { near([cx, cy], 70); return; } var m9 = /^@(\d+)x([\d.]+)$/.exec(key); if (m9) { var t9 = m9[1] * Math.PI / 180; near([cx + rxA * m9[2] * Math.cos(t9), cy + ryA * m9[2] * Math.sin(t9)], 50); return; } var y5 = y13(key); if (y5) { var t5 = y5[2] * Math.PI / 180; near([cx + rxA * y5[3] * Math.cos(t5), cy + ryA * y5[3] * Math.sin(t5)], 46); return; } GB.forEach(function (b) { if (b[0] === key) { var t = b[2] * Math.PI / 180; near([cx + (b[3] ? rxB : rxA) * Math.cos(t), cy + (b[3] ? ryB : ryA) * Math.sin(t)], 46); } }); }
         if (kind === 'cw' && key === 'su') near([cx + (ph ? 0 : L.rx[4] * .86), cy + (ph ? L.ry[4] * 1.5 : 0)], 90); });
       return P.length ? { P: P, k: kind === 'gb' ? 2.8 : 3 } : null; }
     var GB = [['arg', 'Argentina', 158, 0], ['ind', 'India', 22, 0], ['aus', 'Australia', 62, 0], ['can', 'Canada', 232, 0], ['ger', 'Germany', 318, 1], ['usa', 'United States', 196, 1], ['jpn', 'Japan', 272, 1]];
@@ -768,14 +773,14 @@
     var cut = function (A, Bp, ra, rb) { var dx = Bp[0] - A[0], dy = Bp[1] - A[1], d = Math.hypot(dx, dy) || 1; return [[A[0] + dx / d * ra, A[1] + dy / d * ra], [Bp[0] - dx / d * rb, Bp[1] - dy / d * rb]]; };
     var V5 = function () { return P.bd.style.opacity === '1'; };
     function draw(g) {
-      if (!S0.on) { if (made && H.ck) H.ck.style.display = 'none'; if (W44 && W44.s) { W44.s = ''; W44.sv.innerHTML = ''; } if (made && gE.style.display !== 'none') { gE.style.display = 'none'; gH.style.display = 'none'; Object.keys(TX).forEach(function (k) { TX[k].style.opacity = '0'; }); } return; }
+      if (!S0.on) { if (X.orderFlow) X.orderFlow.draw(null); if (made && H.ck) H.ck.style.display = 'none'; if (W44 && W44.s) { W44.s = ''; W44.sv.innerHTML = ''; } if (made && gE.style.display !== 'none') { gE.style.display = 'none'; gH.style.display = 'none'; Object.keys(TX).forEach(function (k) { TX[k].style.opacity = '0'; }); } return; }
       draw.g = g; if (!made) make(); gE.style.display = ''; gH.style.display = ''; if (H.ck) { H.ck.style.display = ''; H.ck.style.left = (HP[0] + 2) + 'px'; H.ck.style.top = (HP[1] - 36) + 'px'; }
       vis(wrap.dataset.scene || '');
       var sc = wrap.dataset.scene || '', cx = L.cx, cy = L.cy, PB = C.pbox(), set = function (id, a) { var n = P[id]; Object.keys(a).forEach(function (k) { var v = typeof a[k] === 'number' ? a[k].toFixed(1) : String(a[k]); if (n.getAttribute(k) !== v) n.setAttribute(k, v); }); };
       var ph = !!L.ph, rxA = L.rx[4] * .9, ryA = L.ry[4] * .9, rxB = Math.min(L.rx[4] * 1.42, C.pbox().wp / 2 - 46), ryB = L.ry[4] * 1.42;   /* the drawn order has the stage to itself: as wide as the rim will be */
       if (sc === 'gb') {
         if (ph) { var ht = parseFloat(stage.style.getPropertyValue('--hudtop') || wrap.style.getPropertyValue('--hudtop')) || 62, ka = Sy(1) - Sy(0), yLim = ka ? (ht + 26 - Sy(0)) / ka : 0; ryB = Math.max(ryA * 1.12, Math.min(ryB, cy - yLim - 25 / Vw.k)); }   /* a small phone: the outer ring's top name stays under the page's caption */
-        var pos = {}, pt = function (deg, ring) { var t = deg * Math.PI / 180; return [cx + (ring ? rxB : rxA) * Math.cos(t), cy + (ring ? ryB : ryA) * Math.sin(t)]; };
+        var pos = draw.pos = {}, pt = function (deg, ring) { var t = deg * Math.PI / 180; return [cx + (ring ? rxB : rxA) * Math.cos(t), cy + (ring ? ryB : ryA) * Math.sin(t)]; };
         set('gbRingA', { cx: cx, cy: cy, rx: rxA, ry: ryA }); set('gbRingB', { cx: cx, cy: cy, rx: rxB, ry: ryB });
         set('gbFence', { cx: cx, cy: cy, rx: (rxA + rxB) / 2, ry: (ryA + ryB) / 2 });
         set('gbGl', { cx: cx, cy: cy, r: has('gbFin') ? 104 : 76 }); var hR = has('gbFin') ? 84 : 62, hC = P.gbHalo.children; for (var hj = 0; hj < hC.length; hj++) { var hq = hj / hC.length; hC[hj].setAttribute('cx', cx.toFixed(1)); hC[hj].setAttribute('cy', cy.toFixed(1)); hC[hj].setAttribute('r', (19 + (hR - 19) * (hj + 1) / hC.length).toFixed(1)); hC[hj].setAttribute('stroke-width', (.2 + .7 * Math.pow(1 - hq, 1.5)).toFixed(2)); hC[hj].setAttribute('stroke-opacity', (.08 + .5 * (1 - hq)).toFixed(2)); } set('gbCo', { cx: cx, cy: cy, r: 16 }); set('gbCity', { cx: cx, cy: cy, r: 30 });
@@ -830,6 +835,7 @@
         var w = t._w || 0, x = +t.getAttribute('x') || 0, an = t.getAttribute('text-anchor') || 'middle', x0 = an === 'start' ? x : an === 'end' ? x - w : x - w / 2, y = +t.getAttribute('y') || 0;
         if (x0 < PB.ox + 6 || x0 + w > PB.ox + PB.wp - 6 || y - 11 < PB.oy || y + 4 > PB.oy + PB.hl) vz = 'hidden'; } if (t.style.visibility !== vz) t.style.visibility = vz; });
       draw44(g);
+      if (X.orderFlow) X.orderFlow.draw({ on: S0.on && !S0.cmp, id: wrap.dataset.en, has: has, sc: sc, stage: stage, before: hs, wrap: wrap, ph: ph || !!T.compact, k: Vw.k, U: [Sx(Uc[0]), Sy(Uc[1])], C: [Sx(Cp[0]), Sy(Cp[1])], hp: HP, pw: PW, era: X.root.dataset.era, c0: [Sx(cx), Sy(cy)], ra: [rxA * Vw.k, ryA * Vw.k], pos: sc === 'gb' ? function (key) { var q = draw.pos[key]; return q ? [Sx(q[0]), Sy(q[1])] : null; } : null });
       /* the panels: under the year, in the left column */
       var tH = 'translate(' + HP[0] + ' ' + HP[1] + ')'; if (gH.getAttribute('transform') !== tH) gH.setAttribute('transform', tH); var nt = T.compact ? 20 : note() && !has('pil') && !has('count') ? 46 : 0; H.pil.setAttribute('transform', 'translate(0 ' + (T.compact ? 6 : 0) + ')'); H.cnt.setAttribute('transform', 'translate(0 ' + (T.compact ? 6 : 0) + ')'); H.stl.setAttribute('transform', 'translate(0 ' + nt + ')'); H.gh.setAttribute('transform', 'translate(0 ' + nt + ')'); H.iph.setAttribute('transform', 'translate(0 ' + nt + ')');
       if (has('arr')) { var aS = T.compact ? 1 : 1.45, PBa = C.pbox(), aw = (PW + 64) * aS, ah = 160 * aS, free = !has('gbSun');   /* on the empty plate of the first pages it is the picture: large, in the middle */
@@ -853,7 +859,7 @@
     function srcNode(h) { var d = h('div', 'orr-ensrc'); d.append(h('p', 'k', 'Sources of the introduction')); D.src.forEach(function (t) { d.append(h('p', 'd', t)); }); return d; }
     /* EN-1b's re-arm of a stage drawn again (resume; the chip and Play's light) is opening()'s now: v2/orrery.js asks it on every drawing (EN-5a) */
     X.orrEnLive.sig = function () { var s = stateOf(S0.k, S0.fired); return S0.on ? s.scene + '|' + s.y + '|' + s.lay + '|' + s.cam + '|' + s.F.slice().sort().join(',') + '|' + (B[S0.k].est || B[S0.k].reel || '') : ''; }; X.orrEnLive.on = function () { return S0.on; };
-    return { opening: opening, pre: function () { if (S0.on && W44) gate5(); }, draw: draw, note: note, srcNode: srcNode, start: start, end: end, camPts: camPts, on: function () { return S0.on; }, get k() { return S0.k; }, beats: B,
+    return { opening: opening, pre: function () { if (S0.on && W44) gate5(); }, draw: draw, note: note, srcNode: srcNode, start: start, end: end, camPts: camPts, free: function () { return X.orderFlow && S0.on ? X.orderFlow.free({ b: beatNow(), F: apply.F || [], stage: stage, cmp: S0.cmp, scene: (beatNow().scene || ''), hp: HP }) : null; }, on: function () { return S0.on; }, get k() { return S0.k; }, beats: B,
       flagsOf: function (k, fired) { return stateOf(k, fired || []); }, sig: function () { var s = stateOf(S0.k, S0.fired); return s.scene + '|' + s.y + '|' + s.lay + '|' + s.cam + '|' + s.F.slice().sort().join(',') + '|' + (B[S0.k].est || B[S0.k].reel || ''); }   /* EN-4: a title card or the newsreel is the beat's picture */, chip: function () { return chip; } };
   };
 })();
