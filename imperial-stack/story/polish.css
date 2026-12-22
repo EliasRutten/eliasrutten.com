@@ -128,7 +128,7 @@ body.rm #sig.on i{animation:none;transform:scaleY(.7)}
 #mkey .sw.east{background:rgba(255,143,94,.3);border-color:#ff8f5e}
 #mkey .sw.us{background:rgba(255,210,122,.3);border-color:var(--gold)}
 #mkey .sw.chn{background:rgba(243,194,127,.2);border-color:#f3c27f}
-body.popped #mkey{visibility:hidden}
+body.popped:not(.hh) #mkey{visibility:hidden}
 
 /* ---------- coins: round, finished, one easing (57-coins.js) ---------- */
 .coin{width:16px;height:16px;left:-8px;top:-8px;font-size:9.5px;color:#4a3406;background:radial-gradient(circle at 50% 50%,transparent 0 4.6px,rgba(120,80,10,.32) 4.8px 5.4px,transparent 5.6px),radial-gradient(circle at 36% 30%,#fff7d8,#ffd27a 48%,#c99232);

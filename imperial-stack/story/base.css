@@ -351,7 +351,7 @@ body.rm #next.ready svg{animation:none!important}
 #next .glow{box-shadow:0 0 22px -8px var(--act),inset 0 0 20px -8px var(--act)}
 #next.off small{display:none}
 #pop{right:26px;bottom:calc(100% + 28px)}
-body.popped #tags{opacity:.22;transition:opacity .3s var(--ease)}
+body.popped:not(.hh) #tags{opacity:.22;transition:opacity .3s var(--ease)}
 #tags{transition:opacity .3s var(--ease)}
 .note.chip.hot{border-color:color-mix(in srgb,var(--act) 58%,transparent);box-shadow:0 0 16px -6px var(--act)}
 .ftag .fl.mo{display:inline-flex;align-items:center;justify-content:center;gap:2px;background:rgba(255,255,255,.05)}

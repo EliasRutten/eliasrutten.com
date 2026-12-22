@@ -72,9 +72,9 @@ body.paused #says::after{display:none}
 body.paused #pause{color:var(--act);border-color:color-mix(in srgb,var(--act) 55%,transparent);background:color-mix(in srgb,var(--act) 12%,transparent)}
 #box.h-q:not(#_) #more span{display:none}
 #box .pop{background:rgba(8,13,20,.985)}
-body.popped #lab-btn{visibility:hidden}
+body.popped:not(.hh) #lab-btn{visibility:hidden}
 /* an open list stands alone: what lies on the globe steps back while it is open */
-body.popped #stage>:not(#box):not(#globe):not(#frame):not(#top):not(#ov):not(#fade):not(#sheet){visibility:hidden}
+body.popped:not(.hh) #stage>:not(#box):not(#globe):not(#frame):not(#top):not(#ov):not(#fade):not(#sheet){visibility:hidden}
 #choices #ch-go{display:none}
 #mom .mq{margin-top:14px}
 /* the list scrolls to where the reader is; its heading and close button stay in view */

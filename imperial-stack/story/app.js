@@ -1622,7 +1622,7 @@ const RWD = (() => {
 function fillTitles() { const L = LV(), n = L.filter(l => got(l[1])).length, top = L.reduce((a, l, i) => got(l[1]) ? i : a, -1);
   const where = k => { const u = UL.find(q => q.u === keyUnit(k)); return u ? `scene ${u.u}${u.title ? ' · ' + u.title : ''}` : ''; };
   $('titlelist').innerHTML = `<button class="x" type="button" aria-label="Close">×</button><h4>Titles collected · <span>${n} of ${L.length}</span></h4><ol class="coll">${L.map((l, i) => got(l[1])
-      ? `<li class="got"><b>${esc(l[0])}</b><small>${esc(TFACT[LEVELS[i][0]] || '')}</small>${i === top ? `<span class="tsup"><button type="button" class="supnow" data-sup="titles">Support this map</button></span>` : ''}</li>`
+      ? `<li class="got"><b>${esc(l[0])}</b><small>${esc(TFACT[LEVELS[i][0]] || '')}</small>${i === top ? `<span class="tsup"><button type="button" class="supnow" data-sup="titles">Donate to Elias</button></span>` : ''}</li>`
       : `<li class="sil"><b class="red15" style="--w:${Math.min(30, Array.from(l[0]).length)}" role="img" aria-label="A title not yet earned"></b><small>${esc(stepOf15(l[1]))}Earned at ${esc(where(l[1]))}</small></li>`).join('')}</ol>`
     + (RWD.LOG.length ? `<h5>Unlocked lately</h5><ul class="tlog">${RWD.LOG.slice(0, 6).map(x => `<li>${esc(x.t)}</li>`).join('')}</ul>` : '')
     + `<details class="joke"><summary>… and 47 other titles, a joke in draft</summary><p>${TITLES.map(esc).join(' · ')}</p></details>`; }
@@ -1672,7 +1672,7 @@ const SHEET = (() => {
   /* SJ-11 (F6 a; Elias, 3 Dec: “coffee for the desk” is funny “but it doesn't make it clear that it is a donation … the button could simply
      say ‘support this map’ and have a more apparent colour”): the end-cap is now “Support this map”, in the instruments' amber from the start,
      and it has the guide say the plea (49g-plea.js) rather than leaving the page */
-  const cap = pop => `<button type="button" class="cap supnow"${pop ? '' : ' id="sh-cof"'} data-sup="sheet"><b>Support this map</b></button>`;
+  const cap = pop => `<button type="button" class="cap supnow"${pop ? '' : ' id="sh-cof"'} data-sup="sheet"><b>Donate to Elias</b></button>`;
   const html = pop => `<h6><span>Gathered</span><em><b class="px" data-t>0</b> pts</em></h6><ul>${defs().map(row).join('')}</ul>${cap(pop)}`;
   let built = '', sig = '', fold = false, WG = 0, lastShH = -1;
   const was = {};
@@ -1891,9 +1891,9 @@ const SHARE_TO = [   /* plain share addresses, no script and no tracking paramet
 const SHAREIC = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v6.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V12"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg>';
 const PLEA = (() => {
   let seen = (() => { try { return localStorage.getItem('sj-plea') === '1'; } catch (e) { return false; } })(), on = false, from = '', pages = [], pg = 0, typed = false, t0 = 0, shown = 0;
-  const win = document.createElement('div'); win.id = 'pwin'; win.setAttribute('role', 'group'); win.setAttribute('aria-label', 'Support this map'); win.hidden = true;
-  win.innerHTML = `<p class="pw-h">Support Elias Rutten’s map</p><a class="cta6b cta6-th pw-sub" data-pl="sub" href="${SUBX}" target="_blank" rel="noopener">${SSL}<span class="lg">Subscribe on Substack</span><span class="sm">Subscribe</span></a>`
-    + `<a class="cta6b cta-cup pw-bmc" data-pl="bmc" href="${BMC}" target="_blank" rel="noopener"><span class="cup" aria-hidden="true">☕</span><span class="lg">Buy me a coffee</span><span class="sm">Coffee</span></a>`
+  const win = document.createElement('div'); win.id = 'pwin'; win.setAttribute('role', 'group'); win.setAttribute('aria-label', 'Donate to Elias Rutten'); win.hidden = true;
+  win.innerHTML = `<p class="pw-h">Donate to Elias Rutten</p><a class="cta6b cta6-th pw-sub" data-pl="sub" href="${SUBX}" target="_blank" rel="noopener">${SSL}<span class="lg">Subscribe on Substack</span><span class="sm">Subscribe</span></a>`
+    + `<a class="cta6b cta-cup pw-bmc" data-pl="bmc" href="${BMC}" target="_blank" rel="noopener"><span class="cup" aria-hidden="true">☕</span><span class="lg">Buy Elias a coffee</span><span class="sm">Coffee</span></a>`
     + `<button type="button" class="cta6b pw-share" data-pl="share" aria-expanded="false" aria-controls="pshare">${SHAREIC}<span>Share</span></button>`
     + `<div id="pshare" role="menu" aria-label="Share the map" hidden>${SHARE_TO.map(([n, f]) => `<a role="menuitem" href="${esc(f(SHARE_URL))}" target="_blank" rel="noopener noreferrer" data-sh="${n}">${esc(n)}</a>`).join('')}<button type="button" role="menuitem" data-sh="copy">Copy link</button>${navigator.share ? '<button type="button" role="menuitem" data-sh="more">More…</button>' : ''}</div>`;
   $('says').appendChild(win);
