@@ -130,11 +130,13 @@
       TOP = document.createElement('nav'); TOP.id = 'en6-top'; TOP.setAttribute('aria-label', 'The Imperial Stack: way out of the order');
       TOP.innerHTML = '<button type="button" class="hm" data-v="isx-v-map"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg><span>Back to The Imperial Stack</span></button>'
         + '<span class="tbs">' + TABS.map(function (t) { var now = t[0] === 'isx-v-profit'; return '<button type="button" class="tb' + (now ? ' now' : '') + '" data-v="' + t[0] + '"' + (now ? ' aria-current="page"' : '') + '>' + t[1] + '</button>'; }).join('') + '</span>'
-        + '<span class="sp"></span><button type="button" class="fr">Explore freely <span aria-hidden="true">›</span></button><span class="r"></span>';
+        + '<span class="sp"></span><button type="button" class="fr">Explore freely <span aria-hidden="true">›</span></button><button type="button" class="fr bt" hidden><span aria-hidden="true">‹</span> Return where you left off</button><span class="r"></span>';
       TOP.addEventListener('click', function (e) { var b = e.target.closest('button[data-v]'); if (b && b.dataset.v !== 'isx-v-profit') { if (X.cmp) X.cmp.close(true); press(b.dataset.v); } });
+      TOP.querySelector('.bt').addEventListener('click', function () { if (X.orrEnLive && X.orrEnLive.back) X.orrEnLive.back(); });
       TOP.querySelector('.fr').addEventListener('click', function () { if (land && !land.hidden) landOff(); if (X.orrEnLive && X.orrEnLive.today) X.orrEnLive.today(); });
       X.root.appendChild(TOP); var dk = document.createElement('div'); dk.id = 'en6-dock'; dk.setAttribute('aria-hidden', 'true'); X.root.appendChild(dk);   /* the glass under the controls, in the era's own paper or night (en4.css --g6-*) */
     }
+    TOP.querySelector('.bt').hidden = !(X.orrEnLive && X.orrEnLive.place && X.orrEnLive.place());   /* shown only while the reader explores (en4.css) */
     if (L && !PH()) { var r = TOP.querySelector('.r'); r.textContent = ''; L.querySelectorAll('.en5-cb, .en5-fs:not(.en5-cb)').forEach(function (b) { r.appendChild(b); }); var cb = r.querySelector('.en5-cb'); if (cb) { r.insertBefore(cb, r.firstChild); } }
   }
   var fsB = function () { return document.querySelector('#en6-top .en5-fs:not(.en5-cb)') || (L && L.querySelector('.en5-fs:not(.en5-cb)')); }, cbB = function () { return document.querySelector('#en6-top .en5-cb') || (L && L.querySelector('.en5-cb')); };
@@ -504,11 +506,15 @@
       + '<p class="lead">This is the story of the orders that run the world economy: how Britain’s was built and broken, how America’s took its place, and why we are now in an interregnum.</p>'
       + '<p class="lead">It is told on one picture that moves through time, in my own words, with the documents of each era. Choose how you want to go through it.</p></div></div>'
       + '<div class="three" role="group" aria-label="How to go through it">'
-      + card('longue', D.depths.longue.name, 'The whole telling · about ' + M.longue.min + ' minutes', D.depths.longue.line, 'Start the telling', 'data-depth="longue"', ERAS)
+      + (o.place && o.back ? resumeH(o, strip(ERAS)) : card('longue', D.depths.longue.name, 'The whole telling · about ' + M.longue.min + ' minutes', D.depths.longue.line, 'Start the telling', 'data-depth="longue"', ERAS))
       + card('compare', 'Compare the orders', 'Explore · 1913, 1944–71, 1995, 2026', 'Turn one picture from order to order: what each could build, what made it seem right, the rules that held it.', 'Compare the orders', 'data-to="compare"', ERAS)
       + card('today', 'Today’s order, on my own', 'Explore · the order in 2026', 'The telling’s last picture, the order as it stands in 2026, with every date on its bar open: go back to any era yourself.', 'Explore on my own', 'data-to="today"', [ERAS[3]])
       + '</div>' + erasH(o) + '<p class="auto5"><button type="button" class="ap" role="switch" aria-checked="' + AU + '"><i aria-hidden="true"></i><b>Play for me</b><span>The pages turn by themselves at a reading pace. Space pauses.</span></button></p>';
   }
+  /* MD-1: a telling left unfinished: the first card says where it stands and holds the two ways on (his words on the buttons; the rest drafts) */
+  function resumeH(o, st) { var q = o.place, pc = Math.max(2, Math.min(98, (q.k + q.p) / q.n * 100)).toFixed(1);
+    return '<article class="c c3 longue goon">' + st + '<h3>' + esc(o.D.depths.longue.name) + '</h3><p class="m">You stopped at ' + esc(q.y || 'the beginning') + ' · scene ' + (q.k + 1) + ' of ' + q.n + '</p><p class="d">' + (q.t ? '“' + esc(q.t) + '”' : 'Your place in the telling is kept in this browser.') + '</p><span class="pg" aria-hidden="true"><i style="width:' + pc + '%"></i></span>'
+      + '<span class="two"><button type="button" class="b pri" data-back>Return where you left off <span aria-hidden="true">›</span></button><button type="button" class="so" data-depth="longue">Start over</button></span></article>'; }
   /* EN-5d (Elias, 18 Dec: “a reader can skip to a certain era like with the story”): the long version, begun at an era. orderin.js gives the eras (o.eras: e, k, y). */
   function erasH(o) { var E = o.eras || []; if (!E.length || !o.goAt) return '';
     return '<p class="eras5" role="group" aria-label="Start the telling at an era"><span class="lb">Or start the telling at an era</span>' + E.map(function (x) { return '<button type="button" class="er" data-k="' + x.k + '">' + esc(x.y || 'Today') + '</button>'; }).join('') + '<span class="nt">The argument rests on the whole cycle; starting later skips what it builds on.</span></p>'; }
@@ -521,6 +527,7 @@
       land.innerHTML = introH(o); keep(); X.root.appendChild(land); X.root.classList.add('en4-landing'); fitLand(o.stage);
       land.querySelectorAll('[data-depth]').forEach(function (b) { b.addEventListener('click', function () { var g = landO && landO.go; landOff(); if (g) g(b.dataset.depth); }); });
       land.querySelectorAll('.eras5 .er').forEach(function (b) { b.addEventListener('click', function () { var g = landO && landO.goAt; landOff(); if (g) g('longue', +b.dataset.k); }); });
+      var rb = land.querySelector('[data-back]'); if (rb) rb.addEventListener('click', function () { var f = landO && landO.back; landOff(); if (f) f(); });
       land.querySelector('[data-to="compare"]').addEventListener('click', function () { var f = landO && landO.compare; landOff(); if (f) f(); });
       land.querySelector('[data-to="today"]').addEventListener('click', function () { var f = landO && landO.today; landOff(); if (f) f(); });
       var ap = land.querySelector('.ap'); ap.addEventListener('click', function () { var on = ap.getAttribute('aria-checked') !== 'true'; ap.setAttribute('aria-checked', String(on)); if (X.narrator && X.narrator.auto) X.narrator.auto(on); });

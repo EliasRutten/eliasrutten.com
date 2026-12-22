@@ -42,7 +42,7 @@
     }
     var key = on + '|' + low.offsetHeight;
     if (was !== key) { was = key; if (X.simLay) X.simLay(); }
-    fitAll();
+    hands(); fitAll();
   };
   S.lay = function (b) {
     box = b; var h = $('spot'), svg = $('rmap'), c = $('cock'); if (!h || !svg || !c || !S.on()) return;
@@ -63,6 +63,23 @@
   function inside(p, t) { var r = p.getBoundingClientRect(), b = p.querySelector(':scope > .tb-pick:not(:empty), :scope > .tdv-re'), foot = b && b.getClientRects().length ? b.offsetHeight + 12 : 0; return t.getBoundingClientRect().bottom <= r.bottom - 9 - foot; }
   S.room = function (p) { var t = p.querySelector('.tb-say'); if (!t || !p.getClientRects().length || p.offsetHeight < 60) return true; t.style.fontSize = '14px'; return inside(p, t); };
   function fitAll() { S.fit($('tbl')); S.fit($('desk')); }
+  /* the levers, by hand: five hands, and the levers of the one that is picked (all seventeen stay one press away). A lever pulled from elsewhere, or its
+     holder pressed on the map, opens that hand; a hand with levers pulled carries their number */
+  var hand = 'TSY';
+  function hands(n) {
+    var bar = $('levbar'); if (!bar || !X.lhold) return; var H = X.lhold, on = X.levers || [];
+    if (n && H.some(function (h) { return h.n === n; })) hand = n;
+    [].forEach.call(bar.querySelectorAll('.lvg'), function (g) { g.classList.toggle('is-hand', g.dataset.h === hand); });
+    [].forEach.call(bar.querySelectorAll('.lvw'), function (b) {
+      var h = H.filter(function (q) { return q.n === b.dataset.lvw; })[0], k = h ? h.l.filter(function (i) { return on.indexOf(i) >= 0; }).length : 0, c = b.querySelector('.lvn');
+      b.setAttribute('aria-pressed', String(b.dataset.lvw === hand)); c.hidden = !k; c.textContent = k || '';
+    });
+  }
+  var had = [];
+  X.on('levers', function (l) { var add = l.filter(function (i) { return had.indexOf(i) < 0; })[0]; had = l; var h = add != null && (X.lhold || []).filter(function (q) { return q.l.indexOf(add) >= 0; })[0]; hands(h && h.n); });
+  X.on('simpick', function (e) { if (e && e.n) hands(e.n); });
+  root.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-lvw]'); if (b) hands(b.dataset.lvw); });
+
   var t = 0, soon = function () { clearTimeout(t); t = setTimeout(S.sync, 0); };
   ['fin', 'sim', 'simtray', 'simplay', 'view', 'tbill', 'chain'].forEach(function (e) { X.on(e, e === 'tbill' ? function (q) { if (q && (q.act === 'start' || q.act === 'end')) { was = null; S.sync(); } } : soon); });
   window.addEventListener('resize', function () { was = null; soon(); });

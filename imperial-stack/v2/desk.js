@@ -59,7 +59,7 @@
   X.on('phlit', function (e) { if (!ro || !e || !e.split) return; ['tbl', 'desk', 's2bar'].forEach(function (id) { var el = $(id); if (el && seen.indexOf(el) < 0) { seen.push(el); ro.observe(el); } }); seen = seen.filter(function (el) { if (el.isConnected) return true; ro.unobserve(el); return false; }); });
   X.on('simplay', function (e) {
     if (!e) return; if (e.done) { setTimeout(function () { idle('done'); }, 0); return; }
-    var L = (D.dispatch[e.ep] || [])[e.s]; if (L) P.say(L[1], L[0], 'Dispatch · page ' + (e.s + 1) + ' of ' + e.n);
+    var L = (D.dispatch[e.ep] || [])[e.s]; var R = (X.runs || []).filter(function (q) { return q.ep === e.ep; })[0]; if (L) P.say(L[1], L[0], (R ? R.s : 'Dispatch') + ' · page ' + (e.s + 1) + ' of ' + e.n);
   });
   X.on('fin', function () { P.now = null; setTimeout(draw, 0); });
   X.on('sim', draw); X.on('simtray', function () { setTimeout(draw, 0); }); X.on('view', function () { setTimeout(draw, 0); });

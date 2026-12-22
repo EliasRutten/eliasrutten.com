@@ -156,7 +156,7 @@
     how: 'Your move: pick one and sign it. It happens the moment you do.',
     foot: 'No right answer, no score. What Washington did opens after you sign.',
     /* asked before he is dismissed (20 Dec 2026; Elias’s own words) */
-    leave: { q: 'Leave T. Bill’s briefing?', p: 'You’ll go to Dispatches and Levers. Your place is kept: “Return where you left off” brings you back.', stay: 'Stay in briefing', go: 'Leave briefing' },
+    leave: { q: 'Leave T. Bill’s briefing?', p: 'You’ll go to Dispatches and Levers, and you can reopen the briefing anytime.', stay: 'Stay in briefing', go: 'Leave briefing' },
     /* the way back into an unfinished briefing (MD-1, 22 Dec 2026; the buttons' words are Elias's, the sentences drafts) */
     again: { k: 'Briefing paused', on: 'Return where you left off', over: 'Start over',
       left: { at: 'We stopped at decision {n}, {t}, Mr President. Until you return, the board is yours.', open: 'As you wish, Mr President. Until you return, the board is yours.' },
