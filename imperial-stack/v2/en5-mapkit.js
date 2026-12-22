@@ -88,7 +88,7 @@
     sv.setAttribute('aria-hidden', 'true'); sv.setAttribute('focusable', 'false');
     root.appendChild(bs); root.appendChild(sv); var cap = document.createElement('p'); cap.className = 'cap'; cap.setAttribute('aria-hidden', 'true'); root.appendChild(cap);
     var hot = document.createElement('div'); hot.className = 'en5-hot'; root.appendChild(hot);   /* EN-5c-pick4: the buttons of items that open a card */
-    var fx = el('svg', { class: 'fx', preserveAspectRatio: 'xMidYMid meet', 'aria-hidden': 'true', focusable: 'false' }), fxK = ''; root.insertBefore(fx, cap);   /* OI-1: money on the move, on its own sheet, so a coin that moves never makes the browser draw the map again */
+    var fx = el('svg', { class: 'fx', preserveAspectRatio: 'xMidYMid meet', 'aria-hidden': 'true', focusable: 'false' }), fxK = ''; root.insertBefore(fx, sv.parentNode === root ? sv : cap);   /* OI-1: money on the move, on its own sheet, so a coin that moves never makes the browser draw the map again */
     host.appendChild(root);
     var gC = sv.querySelector('.cs'), gL = sv.querySelector('.lg'), gS = sv.querySelector('.se'), gB = sv.querySelector('.lb');
     var M = { el: root, sv: sv, W: W, items: [], cam: null, cam0: null, camT0: 0, camMs: 0, raf: 0, box: null, safe: o.safe, u: 1, k: '', vsz: M0vsz };

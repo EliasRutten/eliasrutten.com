@@ -75,7 +75,7 @@
     ['west', 0, 'all'], ['lmx', 0, 'all'], ['lmx', 1, 'to:USA~1.06'], ['lmx', 2, 'to:CHN~1.06'], ['lmx', 3, 'to:USA~1.12'], ['lmx', 4, 'to:USA~1.02'], ['lmx', 5, 'to:USA~1.1'], ['lmx', 6, 'to:USA~1.02'],
     ['crisis', 0, 'all'], ['crisis', 1, 'to:USA+CHN~1.12'], ['l17', 0, 'to:USA+CHN~1.18'], ['l17', 1, 'all'], ['l18', 0, 'all'],
     ['interregnum', 0, 'to:USA+CHN~1.1'], ['interregnum', 1, 'to:USA~1.3'], ['interregnum', 2, 'all']
-  ].forEach(function (c) { var k = c[0] + c[2]; seen[k] = (seen[k] || 0) + 1; on(c[0], c[1], ['C:' + c[2] + (seen[k] > 1 ? '#' + seen[k] : '')]); });   /* #2: the same place a second time in one scene (a flag counts only once) */
+  ].forEach(function (c) { if (PH() && c[0] === 'war' && c[1]) return;   /* on a phone the front pages fill the picture: the camera stays home, so no name slips under the clock */ var k = c[0] + c[2]; seen[k] = (seen[k] || 0) + 1; on(c[0], c[1], ['C:' + c[2] + (seen[k] > 1 ? '#' + seen[k] : '')]); });   /* #2: the same place a second time in one scene (a flag counts only once) */
   cue('manager', 0, 'the manager', ['C:to:USA~1.35']); cue('manager', 0, 'the producer', ['C:to:CHN~1.35']);
   cue('pyramid', 1, 'At the bottom', ['C:to:CHN~1.2']); cue('pyramid', 1, 'At the top', ['C:to:USA~1.45']);
 
@@ -142,7 +142,7 @@
     if (o.has('oiW3')) { var r = P('oiW3'), dim3 = o.has('oiW4') ? .45 : 1, R0 = pt(246, 1.3), R1 = pt(246, 1.72), p = M2(R0, R1, eio(W(r, .35, 1))), br = W(r, .3, .5), e1 = M2(L, R0, .52), e0 = M2(L, R0, .16);
       E('path', { d: 'M' + n1(e0[0]) + ' ' + n1(e0[1]) + 'L' + n1(mix(R0[0], e1[0], eo(br))) + ' ' + n1(mix(R0[1], e1[1], eo(br))) }, 'cut', (1 - .75 * eo(W(r, .5, 1))) * dim3);
       E('circle', { cx: p[0], cy: p[1], r: 10 * s }, 'red', eo(r * 5) * dim3); E('circle', { cx: p[0], cy: p[1], r: 10 * s + 26 * eo(W(r, .3, .9)) }, 'shock', r < .9 && r > .3 ? .8 * (1 - W(r, .3, .9)) : 0); T(p[0] + 18, p[1] - 1, 'RUSSIA', 'l red', 'start', eo(r * 4) * dim3); T(p[0] + 18, p[1] + 14, 'outside the world market', 's', 'start', eo(W(r, .5, .9)) * dim3); }
-    if (o.has('oiW4')) { var m = P('oiW4'), A = M2(L, us, 26 / Math.hypot(us[0] - L[0], us[1] - L[1])), B = M2(L, us, 1 - 24 / Math.hypot(us[0] - L[0], us[1] - L[1])); E('path', { d: Q(A, B, .42, eo(m)) }, 'gold'); flow('w4', A, B, .42, 4, 3.6, m >= 1); var mm = QA(A, B, .42, .5); T(mm[0], mm[1] + (B[0] < A[0] ? -13 : 24), 'WHAT BRITAIN NOW OWES', 'l au', 'middle', eo(W(m, .4, 1))); E('circle', { cx: us[0], cy: us[1], r: 22 * s + 4 * eo(m) }, 'goldr', eo(m)); }
+    if (o.has('oiW4')) { var m = P('oiW4'), A = M2(L, us, 26 / Math.hypot(us[0] - L[0], us[1] - L[1])), B = M2(L, us, 1 - 24 / Math.hypot(us[0] - L[0], us[1] - L[1])); E('path', { d: Q(A, B, .42, eo(m)) }, 'gold'); flow('w4', A, B, .42, 4, 3.6, m >= 1); var mm = QA(A, B, .42, .5); T(mm[0] - (window.innerWidth > 1100 ? 50 : 0), mm[1] + (B[0] < A[0] ? -13 : 24), PH() ? '' : 'WHAT BRITAIN NOW OWES', 'l au', 'middle', eo(W(m, .4, 1))); E('circle', { cx: us[0], cy: us[1], r: 22 * s + 4 * eo(m) }, 'goldr', eo(m)); }
   }
   /* coins that keep running along a road (SMIL, so a redraw never makes them jump): kept apart from the sheet's redrawn part */
   var fl = {};
@@ -236,7 +236,7 @@
     /* 1960: the dollars keep coming; 1957, sterling's crisis runs out from London; 1956, the road to New York is refused and the bloc's dollars turn to London */
     leg('d', { s: 'l9', a: { stream: 4, sec: 6 } }); leg('sv', { s: 'l9', a: { stream: 3, sec: 5, delay: 2300 } }); leg('us', { s: 'l9', a: { stream: 5, sec: 4.4 } });
     S.l9.pages[1].unshift({ k: 'pulse', id: 'p57', at: lo, r: 120, ms: 3200, cls: 'red', until: 1 });
-    S.l9.pages[2].unshift({ k: 'leg', id: 'no', a: mo, b: [-30, 56.5], bow: .1, cls: 'mf no', ms: 1500, delay: 200, until: 2 }, { k: 'stamp', id: 'fz', at: [-30, 56.5], delay: 1650, until: 2, cls: 'red' });
+    if (!PH()) S.l9.pages[2].unshift({ k: 'leg', id: 'no', a: mo, b: [-30, 56.5], bow: .1, cls: 'mf no', ms: 1500, delay: 200, until: 2 }, { k: 'stamp', id: 'fz', at: [-30, 56.5], delay: 1650, until: 2, cls: 'red' });
     S.l9.pages[3].unshift({ k: 'pulse', id: 'p63', at: ny, r: 90, ms: 2600, cls: 'gd' });
     /* January 1974: the barrier round the United States opens, and the money crosses both ways */
     S.l10a.pages[0].unshift({ k: 'gate', id: 'gt', at: wa, r: 62, delay: 700 }, { k: 'leg', id: 'o1', a: ny, b: br, bow: -.16, cls: 'ln', ms: 1300, delay: 2600, stream: 3, sec: 5 }, { k: 'leg', id: 'o2', a: br, b: ny, bow: -.16, cls: 'ln', ms: 1300, delay: 3100, stream: 3, sec: 5 });
