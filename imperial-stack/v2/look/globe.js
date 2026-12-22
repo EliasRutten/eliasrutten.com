@@ -80,7 +80,8 @@
       if (cfg.eurOnly !== false) { /* French Guiana: only the European part of a shape takes Europe's tint */
         const pd = g.polygonsData(); const split = []; let changed = false;
         pd.forEach(f => { if (f.geometry && f.geometry.type === 'MultiPolygon' && EUR.has(f.properties.iso)) { const eu = [], far = []; f.geometry.coordinates.forEach(p => { const c = p[0][0]; (c[0] > -32 && c[0] < 45 && c[1] > 27 ? eu : far).push(p); });
-            if (far.length && eu.length) { changed = true; split.push(Object.assign({}, f, { geometry: { type: 'MultiPolygon', coordinates: eu } })); split.push(Object.assign({}, f, { properties: Object.assign({}, f.properties, { __far: 1 }), geometry: { type: 'MultiPolygon', coordinates: far } })); return; } }
+            if (far.length && eu.length) { changed = true; const part = (properties, coordinates) => { const o = Object.assign({}, f, { properties, geometry: { type: 'MultiPolygon', coordinates } }); delete o.__id; return o; };   /* the globe's own id must not be copied: two shapes under one id and mainland France was never drawn */
+              split.push(part(f.properties, eu)); split.push(part(Object.assign({}, f.properties, { __far: 1 }), far)); return; } }
           split.push(f); });
         if (changed) g.polygonsData(split); }
     }

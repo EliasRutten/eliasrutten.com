@@ -2982,6 +2982,7 @@ function initGlobe() {
       .polygonLabel(f => { const iso = f.properties.iso; return `<b>${esc(CTY[iso].name)}</b><div class="st">${esc(statusOf(iso))}${CTY[iso].ai ? ' · AI statement, Jun 2026' : ''}</div>${mmText(iso) ? `<div class="v" style="font-size:14px">${esc(mmText(iso))}</div>` : ''}`; })
       .onPolygonHover(f => { const iso = f && f.properties.iso; if ((iso || null) === hoverIso) return; hoverIso = iso || null; repaint(); host.style.cursor = iso ? 'pointer' : ''; })
       .onPolygonClick(f => { const iso = f.properties.iso; if (iso && view === 'map') select(iso === selIso ? null : iso); })
+      .pointerEventsFilter((o, d) => !(o.__globeObjType === 'point' && !(d && d.label)))   /* a marker dot with nothing to say lets the pointer through to the country under it */
       .polygonsTransitionDuration(300)
       .arcsData([]).arcStartLat(d => d.s[0]).arcStartLng(d => d.s[1]).arcEndLat(d => d.e[0]).arcEndLng(d => d.e[1])
       .arcColor(d => d.color).arcStroke(d => d.stroke).arcDashLength(d => d.dl).arcDashGap(d => d.dg).arcDashInitialGap(d => d.ig)
