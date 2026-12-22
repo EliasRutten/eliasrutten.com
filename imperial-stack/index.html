@@ -566,7 +566,7 @@ body { margin: 0; padding-left: max(16px, env(safe-area-inset-left, 0px)); paddi
 @keyframes isx-glow6 { 0%, 100% { filter: drop-shadow(0 0 5px var(--rc)); } 50% { filter: drop-shadow(0 0 12px var(--rc)); } }
 @keyframes isx-burst { from { opacity: 1; transform: translate(0, 0) rotate(0); } to { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--r)); } }
 @keyframes isx-flash { 0% { box-shadow: 0 0 0 2px #ffd27a, 0 0 40px rgba(255, 210, 122, .35); } 100% { box-shadow: 0 0 0 0 transparent; } }
-@keyframes isx-bmcglow { 0%, 100% { box-shadow: 0 0 8px rgba(255, 214, 90, .14); } 50% { box-shadow: 0 0 18px rgba(255, 214, 90, .36); } }
+@keyframes isx-bmcglow { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
 @keyframes isx-hot { 0%, 100% { box-shadow: 0 0 6px color-mix(in srgb, var(--tc) 18%, transparent); } 50% { box-shadow: 0 0 16px color-mix(in srgb, var(--tc) 42%, transparent); } }
 @keyframes isx-dos { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @keyframes isx-hue { 0% { transform: translate(-2%, -1%) scale(1); } 50% { transform: translate(1.5%, 1.2%) scale(1.05); } 100% { transform: translate(2.5%, -1.5%) scale(1.02); } }
@@ -774,6 +774,7 @@ footer .brandline { font-family: var(--display); font-size: 15px; letter-spacing
 /* SJ-13 (c): a small, quiet Buy Me a Coffee link in the dashboard's footer, on phones only (the Circuit's own narrow layout, 760 px); a wider window is unchanged */
 footer .foot-bmc { display: none; }
 @media (max-width: 760px) { footer .foot-bmc { display: inline-flex; align-self: flex-start; margin: 2px 0 4px; padding: 5px 12px 5px 10px; border-color: rgba(160, 190, 230, .26); background: rgba(8, 16, 30, .5); color: var(--ink2); animation: none; text-decoration: none; }
+  footer .foot-bmc { box-shadow: none; } footer .foot-bmc::after { content: none; }
   footer .foot-bmc:hover { color: var(--ink); background: rgba(8, 16, 30, .7); border-color: rgba(160, 190, 230, .5); } }
 
 /* tour mode for screen recordings */
@@ -1707,7 +1708,9 @@ button.res:hover { transform: none; box-shadow: none; }
 .thesis6 .ssl { color: #ff6719; }
 .thesis6 em { font-style: normal; font-family: var(--mono); font-weight: 400; font-size: 9px; letter-spacing: .1em; color: #ff9a62; border: 1px solid rgba(255, 103, 25, .4); border-radius: 999px; padding: 1px 6px; }
 .thesis6:hover { border-color: #ff6719; background: rgba(255, 103, 25, .12); }
-.bmc6 { display: inline-flex; align-items: center; gap: 5px; padding: 4px 11px; border-radius: 999px; border: 1px solid rgba(255, 221, 0, .5); background: rgba(255, 221, 0, .07); color: #ffe680; font-family: var(--sans); font-size: 12px; letter-spacing: 0; text-transform: none; cursor: pointer; animation: isx-bmcglow 3.4s ease-in-out infinite; transition: background .15s, color .15s, border-color .15s; }
+.bmc6 { display: inline-flex; align-items: center; gap: 5px; padding: 4px 11px; border-radius: 999px; border: 1px solid rgba(255, 221, 0, .5); background: rgba(255, 221, 0, .07); color: #ffe680; font-family: var(--sans); font-size: 12px; letter-spacing: 0; text-transform: none; cursor: pointer; position: relative; box-shadow: 0 0 8px rgba(255, 214, 90, .14); transition: background .15s, color .15s, border-color .15s; }
+/* PERF-3: the glow's pulse fades a ready-drawn light in and out; a changing box-shadow made the browser paint the whole page again on every picture, on every tab */
+.bmc6::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none; box-shadow: 0 0 18px rgba(255, 214, 90, .32); opacity: 0; will-change: opacity; animation: isx-bmcglow 3.4s ease-in-out infinite; }
 .bmc6:hover { background: rgba(255, 221, 0, .15); color: #fff6c2; border-color: #ffdd00; }
 .bmc6.big { font-size: 16px; font-weight: 600; padding: 11px 22px; border-radius: 12px; background: #ffdd00; color: #0a121b; border-color: #ffdd00; }
 .bmc6.big:hover { background: #ffe54d; color: #0a121b; }
