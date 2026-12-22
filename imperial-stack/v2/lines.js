@@ -156,7 +156,11 @@
     how: 'Your move: pick one and sign it. It happens the moment you do.',
     foot: 'No right answer, no score. What Washington did opens after you sign.',
     /* asked before he is dismissed (20 Dec 2026; Elias’s own words) */
-    leave: { q: 'Leave T. Bill’s briefing?', p: 'You’ll go to Dispatches and Levers, and you can reopen the briefing anytime.', stay: 'Stay in briefing', go: 'Leave briefing' },
+    leave: { q: 'Leave T. Bill’s briefing?', p: 'You’ll go to Dispatches and Levers. Your place is kept: “Return where you left off” brings you back.', stay: 'Stay in briefing', go: 'Leave briefing' },
+    /* the way back into an unfinished briefing (MD-1, 22 Dec 2026; the buttons' words are Elias's, the sentences drafts) */
+    again: { k: 'Briefing paused', on: 'Return where you left off', over: 'Start over',
+      left: { at: 'We stopped at decision {n}, {t}, Mr President. Until you return, the board is yours.', open: 'As you wish, Mr President. Until you return, the board is yours.' },
+      back: { at: 'Welcome back, Mr President. We stopped at decision {n}, {t}.', open: 'Welcome back, Mr President. We had only just begun.' } },
     calls: [
       { k: '0-1', tab: 'Funding the deficit', mk: 'Deficit', when: 'January 2025', desk: 'The Treasury',
         brief: [
@@ -359,7 +363,7 @@
       HOR: [4, 'About a fifth of the world’s oil went through there, until 28 February 2026.'],
       PET: [3, 'For decades they sold us the oil and put the proceeds in our markets. An elegant arrangement, the petrodollar.'],
       ENG: [2, 'Emergency stocks, a waiver, a naval escort: what one reaches for when the price will not take instruction.'],
-      INF: [0, '{pce} a year in the third quarter. It is the one number on this board the Fed listens to before it listens to me.']
+      INF: [0, '{pce} in the year to October. It is the one number on this board the Fed listens to before it listens to me.']
     },
     dispatch: {
       oil: [[4, 'The strait is shut, Mr President. The long end will hear of it by lunch.'], [1, 'We opened the reserves and looked away from some Russian cargoes. The price was not impressed.'], [3, 'One need not produce a barrel to move the price. A statement will do, if the machines are listening.'], [4, 'And here it reaches the pump, where everybody reads it.'], [4, 'Dearer oil, dearer money. The Fed raised, and the ten-year did the rest.'], [1, 'If the shopper stops, the dollars stop coming back. I should rather he did not stop.']],

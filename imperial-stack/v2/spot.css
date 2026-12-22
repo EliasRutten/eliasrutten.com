@@ -1,0 +1,97 @@
+/* The Imperial Stack v2 · spot.css (round MD-1, 22 Dec 2026)
+   THE MACHINERY, WITH ROOM. 1 the boxes (one family: rounded, quiet edges, no figure on an edge) · 2 T. Bill's panel on the board (v2/spot.js) ·
+   3 the foot: the bar alone while he briefs, a tray for the dispatches after · 4 the four decisions on the bar · 5 the way back into the briefing ·
+   6 phones · 7 reduced motion. Loaded after desk.css and says only what differs from it. */
+
+/* ---------- 1 · the boxes ---------- */
+/* the sectors are grounds, not boxes: a tint and a hairline, so the actors on them stand forward */
+#isx-root.v-fin #isx-cock.s2 .fz { fill: color-mix(in srgb, var(--zc) 3.6%, rgba(10, 16, 24, .55)); stroke: color-mix(in srgb, var(--zc) 16%, transparent); }
+#isx-root.v-fin #isx-cock.s2 .fzb { opacity: .5; }
+#isx-root.v-fin #isx-cock.s2 .fzl { opacity: .55; } #isx-root.v-fin #isx-cock.s2 .fzk:is(:hover, :focus-visible) .fzl { opacity: 1; }
+/* an actor: a plate. At rest its icon carries the colour and the edge only hints at it */
+#isx-root.v-fin #isx-cock.s2 .fn.pl .fnr { fill: #14202c; stroke: color-mix(in srgb, var(--nc) 46%, #22303d); stroke-width: 1; }
+#isx-root.v-fin #isx-cock.s2 .fn.pl:is(:hover, :focus-visible) .fnr { fill: #1a2937; stroke: var(--nc); }
+#isx-root.v-fin #isx-cock.s2 .fn.pl.sel .fnr, #isx-root.v-fin #isx-cock.s2 .fn.pl.lit .fnr { stroke: var(--nc); stroke-width: 1.5; }
+#isx-root.v-fin.tb-on #isx-cock.s2 .fn.pl.tb-n .fnr { stroke: var(--nc); stroke-width: 1.7; fill: #17242f; }
+/* a gauge: rounded, in its role's colour, the figure first */
+#isx-root.v-fin #isx-cock.s2 .fn.gn .gb { fill: #0b141e; stroke: var(--rc); stroke-opacity: .5; stroke-width: 1; }
+#isx-root.v-fin #isx-cock.s2 .fn.gn:is(:hover, :focus-visible) .gb { fill: #101c28; stroke: var(--rc); stroke-opacity: 1; }
+#isx-root.v-fin #isx-cock.s2 .fn.gn:is(.sel, .lit) .gb, #isx-root.v-fin.tb-on #isx-cock.s2 .fn.gn.tb-n .gb { stroke: var(--rc); stroke-opacity: 1; stroke-width: 1.5; }
+#isx-root.v-fin #isx-cock.s2 .fn.gn .gname { fill: color-mix(in srgb, var(--rc) 72%, #c4d0da); letter-spacing: .08em; }
+#isx-root.v-fin #isx-cock.s2 .fn.gn .gline { fill: #a7b6c2; }
+/* its figure: a drawer under the plate, in the plate's own material; the small bar keeps the role */
+#isx-root.v-fin #isx-cock.s2 .gt .gtb { fill: #0a121b; stroke: rgba(190, 208, 222, .13); stroke-opacity: 1; }
+#isx-root.v-fin #isx-cock.s2 .gt:is(:hover, :focus-visible) .gtb { fill: #101b26; stroke: rgba(190, 208, 222, .34); }
+#isx-root.v-fin #isx-cock.s2 .gt .gtm { opacity: .8; }
+/* an actor's figure stands forward and back with its actor, not with the board */
+#isx-root.tb-on.tb-focus #isx-cock.s2 #isx-gtags, #isx-root.ep-on #isx-cock.s2.full #isx-gtags { opacity: 1; }
+/* a box, a line or a lever in hand: the lines it does not touch step back with the boxes */
+#isx-root.v-fin #isx-cock.s2.full .acting .fe.dim:not(.on) { opacity: .16 !important; }
+#isx-root.v-fin #isx-cock.s2 .gt { transition: opacity .45s ease; }
+#isx-root.tb-on.tb-focus #isx-cock.s2 .gt:not(.tb-n), #isx-root.ep-on #isx-cock.s2.full .gt.dim { opacity: var(--td-back); }
+#isx-root.tb-on.tb-focus #isx-cock.s2 .gt.tb-n .gtb, #isx-root.ep-on #isx-cock.s2.full .gt:not(.dim) .gtb { stroke: rgba(210, 224, 236, .34); }
+
+/* ---------- 2 · his panel on the board ---------- */
+#isx-root .spot { position: absolute; z-index: 58; pointer-events: none; }
+#isx-root.v-fin #isx-cock.s2.full.spot-on .spot > :is(.tbl, .tdv) { pointer-events: auto; position: absolute; inset: 0; box-sizing: border-box; display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; align-items: start; gap: 0 18px; min-height: 0; margin: 0; padding: 13px 20px 12px 14px; overflow: hidden;
+  border: 1px solid rgba(228, 235, 241, .15); border-radius: 18px; background: linear-gradient(180deg, rgba(20, 29, 40, .97), rgba(11, 17, 25, .97)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05), 0 14px 34px -16px rgba(0, 0, 0, .8); transform: none; }
+#isx-root .spot > .tbl { transition: opacity .35s ease; }
+#isx-root.v-fin.tb-on #isx-cock.s2.full.spot-on .spot > .tdv { display: none; }
+#isx-root .spot :is(.tbl, .tdv) > .tb-vig { grid-column: 1; grid-row: 1 / -1; align-self: center; width: auto; height: 100%; max-height: 116px; margin: 0 2px; }
+#isx-root .spot > :is(.tbl, .tdv) :is(.tb-say, .tdv-say) { overflow: visible; }
+#isx-root .spot > .tbl > .tb-main { grid-column: 2; grid-row: 1 / 3; min-width: 0; min-height: 0; }
+#isx-root .spot > .tdv > .tdv-hd { grid-column: 2; grid-row: 1; } #isx-root .spot > .tdv > .tdv-bd { grid-column: 2; grid-row: 2; display: block; min-width: 0; min-height: 0; }
+#isx-root .spot :is(.tb-hd, .tdv-hd) { display: flex; align-items: center; gap: 10px; height: 18px; min-height: 18px; margin: 0 0 5px; overflow: hidden; }
+#isx-root .spot :is(.tb-hd .tb-m, .tb-hd, .tdv-n, .tdv-k), #isx-root .spot .tb-hd b { font-size: 10.5px; letter-spacing: .1em; }
+#isx-root .spot .tb-hd .tb-mt { overflow: hidden; text-overflow: ellipsis; color: var(--td-ink3); } #isx-root .spot .tb-hd .tb-lamp { display: none; }
+#isx-root .spot .tb-hd .tb-as:empty { display: none; } #isx-root .spot .tb-hd .tb-src { margin-left: auto; flex: none; }
+#isx-root .spot :is(.tb-say, .tdv-say) { min-height: 0; max-width: 62ch; margin: 0; font: 400 17px/1.36 var(--td-txt); color: var(--td-ink); text-wrap: pretty; }
+#isx-root .spot > .tbl.is-rec .tb-say { max-width: 70ch; line-height: 1.36; }
+#isx-root .spot > .tbl > .tb-pick, #isx-root .spot > .tdv > .tdv-re { grid-column: 2; grid-row: 3; display: flex; gap: 8px; align-items: center; margin-top: 6px; }
+#isx-root .spot > .tbl > .tb-pick:empty { display: none; }
+#isx-root .spot .tb-b { height: 32px; min-height: 32px; display: inline-flex; align-items: center; padding: 0 16px; font-size: 11.5px; }
+#isx-root .spot .is-ask { grid-template-rows: minmax(0, 1fr); } #isx-root .spot > .tbl .tb-ask { grid-column: 2; grid-row: 1; align-self: center; min-height: 0; flex-direction: column; align-items: flex-start; justify-content: center; gap: 9px; }
+#isx-root .spot .tb-ask .tb-q h3 { font-size: 17px; } #isx-root .spot .tb-ask .tb-q p { font-size: 14px; line-height: 1.36; }
+#isx-root.v-fin #isx-cock.s2.full.spot-on .spot.is-narrow > :is(.tbl, .tdv) { gap: 0 13px; padding: 9px 14px 8px 10px; border-radius: 15px; } #isx-root .spot.is-narrow .tb-vig { max-height: 76px; }
+#isx-root .spot.is-narrow > .tdv.is-re > .tdv-hd { display: none; } #isx-root .spot.is-narrow > .tdv-re, #isx-root .spot.is-narrow > .tdv > .tdv-re { margin-top: 4px; } #isx-root .spot.is-narrow .tdv-re .tb-b { height: 28px; min-height: 28px; }
+#isx-root .spot.is-narrow :is(.tb-hd, .tdv-hd) { margin-bottom: 3px; }
+#isx-root .spot.is-narrow .tb-b { padding: 0 12px; letter-spacing: .05em; }
+
+/* ---------- 3 · the foot ---------- */
+@media (min-width: 761px) {
+  #isx-root.v-fin #isx-cock.s2.full.spot-on:not(.tv-on) .s2low { padding: 7px 12px 7px 14px; border-radius: 18px; }
+  #isx-root.v-fin #isx-cock.s2.full.spot-on:not(.tv-on) .s2bar { margin: 0; padding-top: 0; border-top: 0; }
+  #isx-root.v-fin #isx-cock.s2.full.spot-on:not(.tv-on) .dtray:not(:has(> .tr-play:not([hidden]))) { display: none; }
+  #isx-root.tb-on #isx-cock.spot-on .s2low > :is(.dtray, .s2tray) { display: none !important; }
+  #isx-root.v-fin #isx-cock.s2.spot-on .dtray { padding: 1px 2px 7px; margin-bottom: 6px; border-bottom: 1px solid var(--td-line2); }
+  #isx-root.v-fin #isx-cock.s2.full.spot-on .s2low .tr-play { margin: 0; }
+  #isx-root.v-fin #isx-cock.s2.spot-on .tr-play .pbar { gap: 4px; }
+  #isx-root.v-fin #isx-cock.s2.spot-on .tr-play :is(.pchip, .pclr) { height: 30px; min-height: 30px; padding: 0 12px; }
+  #isx-root.v-fin #isx-cock.s2.spot-on .tr-play .pclr { margin-left: auto; }
+  #isx-root #isx-cock.spot-on .dtray .tdv-file { max-width: 104ch; padding: 7px 4px 1px 2px; } #isx-root:not(.ep-on) #isx-cock.spot-on .dtray .tdv-file { display: none; }
+  #isx-root.v-fin #isx-cock.s2.spot-on .dtray .tdv-file :is(h4, p.dsx, .cb-warn) { font-size: 14px; line-height: 1.42; }
+  #isx-root.v-fin #isx-cock.s2.full.spot-on:not(.tv-on) .s2low > .s2tray.tr-lev { margin: 0 0 6px; padding: 0 2px 7px !important; border-bottom: 1px solid var(--td-line2) !important; }
+  #isx-root.v-fin #isx-cock.s2.full.spot-on:not(.tv-on) #isx-s2bar .rt:not([data-id="tb"]) .rt-ctl { margin-left: 0; }
+  #isx-root.tb-on .rt[data-id="tb"] .tb-alone { display: inline-flex; align-items: center; gap: 8px; } #isx-root.tb-on .rt[data-id="tb"] .tb-alone svg { opacity: .8; }
+  #isx-root.tb-on .rt[data-id="tb"] .tb-alone:is(:hover, :focus-visible) { color: #fff; border-color: rgba(228, 235, 241, .3); }
+
+  /* ---------- 4 · the four decisions: the mark, then its two lines; nothing on top of a name, nothing cut ---------- */
+  #isx-root.v-fin #isx-cock.s2 #isx-s2bar .rt .rt-s.tb-dec .rt-ms .rt-st { flex: 0 1 auto; min-width: 0; width: auto; padding: 0 16px 0 26px !important; margin: 0; }
+  #isx-root.v-fin #isx-cock.s2 #isx-s2bar .rt .rt-s.tb-dec .rt-ms .rt-st > :is(small, b) { margin: 0 !important; padding: 0; justify-self: start; max-width: none; overflow: visible; }
+  #isx-root.v-fin #isx-cock.s2 #isx-s2bar .rt .rt-s.tb-dec .rt-ms .rt-st::before { left: 9px; }
+  #isx-root.v-fin #isx-cock.s2 #isx-s2bar .rt .rt-s.tb-dec span.rt-st { opacity: .62; }
+  #isx-root.v-fin #isx-cock.s2 #isx-s2bar .rt .rt-s.tb-dec .rt-st.c { background: rgba(255, 210, 122, .08); }
+}
+
+/* ---------- 5 · the way back ---------- */
+#isx-root .tdv-re { display: flex; gap: 8px; flex-wrap: wrap; }
+@media (min-width: 761px) {
+  #isx-root .s2low > .tdv.is-re { display: grid !important; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 18px; } #isx-root .s2low > .tdv.is-re > .tdv-hd { grid-column: 1 / -1; } #isx-root .s2low > .tdv.is-re .tdv-re .tb-b { height: 36px; min-height: 36px; padding: 0 16px; }
+}
+
+/* ---------- 6 · phones ---------- */
+@media (max-width: 760px) {
+  #isx-root .tdv > .tdv-re { grid-column: 1 / -1; margin: 8px 0 2px; } #isx-root .tdv > .tdv-re .tb-b { flex: 1 1 auto; min-height: 44px; padding: 0 12px; justify-content: center; }
+}
+/* ---------- 7 · reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) { #isx-root .spot > .tbl { transition: none; } }

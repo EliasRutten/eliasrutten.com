@@ -102,6 +102,7 @@
       if (a && !old) { var r = g.querySelector('rect'); if (r) { var fl = document.createElementNS('http://www.w3.org/2000/svg', 'g'); fl.setAttribute('class', 'tb-fl' + (a === '▼' ? ' dn' : '')); fl.dataset.a = a;
         fl.setAttribute('transform', 'translate(' + (+r.getAttribute('x') + +r.getAttribute('width') - 3) + ',' + (+r.getAttribute('y') + 2) + ')'); fl.innerHTML = '<circle r="7.5"/><text y="3.2">' + a + '</text>'; g.appendChild(fl); } }
     });
+    [].forEach.call(root.querySelectorAll('#isx-rmap .gt'), function (g) { g.classList.toggle('tb-n', !!nodes[g.dataset.n]); });   /* MD-1: his figure comes forward with the actor it belongs to */
     cur = spec; follow();
     if (X.phCam) X.phCam();   /* phones: the camera frames what he lights, and the strip on his sheet names it */
   }
@@ -138,11 +139,24 @@
     wireCues(parts.say);
     place(); requestAnimationFrame(function () { requestAnimationFrame(function () { if (line) line.classList.add('is-in'); }); });
   }
-  function place() { var host = PH() ? root : ($('s2low') || $('frame') || root), bar = $('s2bar'); if (line.parentNode !== host) { if (!PH() && bar && bar.parentNode === host) host.insertBefore(line, bar); else host.appendChild(line); } }
+  function place() { var host = PH() ? root : X.spot && X.spot.on() ? X.spot.host() : ($('s2low') || $('frame') || root), bar = $('s2bar');   /* MD-1: on a laptop his line lies on the board (v2/spot.js) */ if (line.parentNode !== host) { if (!PH() && bar && bar.parentNode === host) host.insertBefore(line, bar); else host.appendChild(line); } }
   /* the line is laid out whole and each letter is given its moment; the browser's own animation shows them, so a busy page cannot
      hold a letter back. 40 letters a second, a breath at a comma, a longer one at a full stop. */
-  function type(text, o) {
-    o = o || {}; clearTimeout(typeT); clearTimeout(srT); uncue();
+  /* MD-1: on the board his panel has one size. A text that does not stand whole in it at 14 px turns at a full stop, as in the story: the next press gives
+     the rest. S.sub: { list, i, o } while a page has more than one part. */
+  function parts2(text, o) {
+    if (!X.spot || !line || !X.spot.on() || !line.closest('.spot')) return [text];
+    line.classList.toggle('is-rec', !!o.rec);
+    var keep = parts.say.innerHTML, fits = function (t, first) { parts.say.innerHTML = (first && o.pre || '') + esc(t); return X.spot.room(line); }, out = [], acc = '';
+    /* a sentence too long for the panel by itself turns at its colon or semicolon, then at a comma */
+    var cut = function (t, re) { var L = t.split(re), n = re === C1 ? C2 : re === C2 ? null : C1, r = []; L.forEach(function (x) { if (n && !fits(x)) r = r.concat(cut(x, n)); else r.push(x); }); return r; }, C1 = /(?<=[:;]) /, C2 = /(?<=,) /;
+    if (!fits(text, true)) { cut(String(text), /(?<=[.?!:”]) (?=[A-Z“])/).forEach(function (s) { var t = acc ? acc + ' ' + s : s; if (!acc || fits(t, !out.length)) acc = t; else { out.push(acc); acc = s; } }); if (acc) out.push(acc); }
+    parts.say.innerHTML = keep; return out.length ? out : [text];
+  }
+  function type(text, o) { o = o || {}; var L = parts2(text, o), i = o.whole && !o.rec && !o.fresh ? L.length - 1 : 0; S.sub = L.length > 1 ? { list: L, i: i, o: o } : null; say1(L[i], i ? Object.assign({}, o, { pre: '', srPre: '' }) : o); }
+  function sub(d, whole) { var q = S.sub; if (!q || !q.list[q.i + d]) return false; q.i += d; var o = Object.assign({}, q.o, { whole: whole || q.o.rec }); if (q.i) { o.pre = ''; o.srPre = ''; } say1(q.list[q.i], o); bar(); return true; }
+  function say1(text, o) {
+    clearTimeout(typeT); clearTimeout(srT); uncue();
     var h = '', t = 0, still = rm() || o.whole, words = String(text).split(' ');
     if (!still) {
       words.forEach(function (w, wi) {
@@ -157,6 +171,7 @@
     parts.sr.textContent = (o.srPre || '') + text;
     line.classList.toggle('is-whole', !!still); S.typing = !still;
     if (still) whole(); else { parts.say.innerHTML = (o.pre || '') + h + (o.post || ''); typeT = setTimeout(whole, t + 120); }
+    if (X.spot) { X.spot.fit(line); requestAnimationFrame(function () { if (line) X.spot.fit(line); }); }   /* once more when the page has filled in the rest of the panel */
   }
   var said = null, srT = 0;
   function whole() {
@@ -194,9 +209,9 @@
     unask();
     var k = cueKeep || cur; uncue(true);                 /* a phrase's light is only borrowed: the beat's own picture is what he goes back to */
     S.aside = n; face(line, L[0]);
-    type(S.fill(L[1]), { whole: true }); light({ e: k.all ? [] : k.e, n: (k.n || []).concat([n]), fl: k.fl }); cur = k;
-    parts.mt.textContent = 'On ' + X.simName(n); parts.src.hidden = true; parts.pr.hidden = true; parts.as.innerHTML = '';
     parts.pick.innerHTML = '<button type="button" class="tb-aside" data-tb="file">Open its card</button>';
+    type(S.fill(L[1]), { whole: true, fresh: true }); light({ e: k.all ? [] : k.e, n: (k.n || []).concat([n]), fl: k.fl }); cur = k;
+    parts.mt.textContent = 'On ' + X.simName(n); parts.src.hidden = true; parts.pr.hidden = true; parts.as.innerHTML = '';
     line.classList.add('is-aside'); bar(); emit('react', S.seq[S.k]); return true;
   };
   S.fill = function (t) { return String(t).replace(/\{(\w+)\}/g, function (m, id, at) { var v = (X.simVal && X.simVal(id)) || m; return v.charAt(0) === '≈' ? (at ? 'about ' : 'About ') + v.slice(1) : v; }); };
@@ -219,11 +234,11 @@
     if (pg.t === 'say') {
       face(line, p.f);
       light(p.all ? { all: true, sweep: pg.part === 'enter' && how !== 'back' } : { e: p.e || [], n: p.n || [], fresh: how === 'back' ? [] : p.e || [] });
-      type(p.s, { whole: how === 'back', cue: p.cue });
       if (p.note) parts.mt.textContent = p.note;
       /* one way on, the bar's: no second “Brief me” or “Open the decision” beside his words */
       if (pg.part === 'printer') { S.printer = true; parts.pr.textContent = D.printer.k; parts.pr.hidden = false; parts.pick.innerHTML = '<button type="button" class="tb-b" data-mpo>' + esc(D.printer.go) + '</button>'; }
       else if (pg.end) { parts.pick.innerHTML = '<button type="button" class="tb-b tb-go" data-tb="thesis">Read the preliminary thesis</button>'; }
+      type(p.s, { whole: how === 'back', cue: p.cue });   /* after the buttons: his words take the room they leave */
       if (p.thesis) { S.thesis = true; }
       if (p.src) source(p.src);
       if (!pg.choose && !pg.open && !pg.end) line.classList.add('is-more');
@@ -251,12 +266,14 @@
     if (pg.t === 'ticket') return;                       /* a ticket moves on only by a signature */
     if (S.aside) { show(S.k, 'back'); return; }
     if (S.typing) { whole(); return; }
+    if (sub(1)) return;
     var k = nextK(S.k, 1); if (!S.seq[k]) return end('done');
     show(k, 'next');
   }
   function back() {
     if (!S.on || S.signing || S.asking) return;
     if (S.aside) { show(S.k, 'back'); return; }
+    if (sub(-1, true)) return;
     if (S.k <= 0) return;
     var k = nextK(S.k, -1); if (k < 0) return;
     if (S.seq[k].t === 'ticket') delete S.pick[D.calls[S.seq[k].c].k];   /* back to the ticket: unsigned again */
@@ -355,6 +372,7 @@
     var c = pg.c, n, q = S.seq[nextK(S.k, 1)] || {}, D1 = function (x) { return 'Decision ' + (x + 1); };
     if (S.asking) return { kind: 'hold', kicker: 'Briefing', title: 'Stay or leave' };
     if (S.aside) return { kicker: 'Back to', title: 'The briefing' };
+    if (S.sub && S.sub.i < S.sub.list.length - 1) return { kicker: pg.t === 'rec' ? 'On the record' : 'T. Bill', title: 'Read on' };
     if (pg.t === 'ticket') return { kind: 'hold', kicker: D1(c), title: 'Sign one' };
     if (pg.choose) return { kicker: 'T. Bill', title: 'Brief me' };
     if (pg.open) return { kicker: D1(c), title: 'Open the file' };
@@ -369,7 +387,7 @@
   }
   function bar() {
     var pg = S.seq[S.k], nx = nextLabel(pg);
-    if (parts.nx) { parts.nx.textContent = nx.title; parts.nx.disabled = nx.kind === 'hold'; parts.bk.disabled = S.k <= 0 && !S.aside; line.querySelector('.tb-nav [data-tb="alone"]').textContent = pg.choose ? 'Look round alone' : 'Skip';
+    if (parts.nx) { parts.nx.textContent = nx.title; parts.nx.disabled = nx.kind === 'hold'; parts.bk.disabled = S.k <= 0 && !S.aside; line.querySelector('.tb-nav [data-tb="alone"]').textContent = pg.choose ? 'Look round alone' : 'Leave';
       parts.dots.innerHTML = D.calls.map(function (C, i) { return '<i class="' + (S.pick[C.k] && (pg.c == null || i < pg.c || pg.t === 'rec') ? 'is-done' : pg.c === i ? 'is-now' : '') + '"></i>'; }).join(''); }
     var host = $('s2bar'); if (!host || !X.route || PH()) return;
     var marks = D.calls.map(function (C, i) {
@@ -380,10 +398,18 @@
       back: { enabled: S.k > 0 && !S.asking, label: 'Back' }, next: nx,
       segs: [{ label: D.calls.length + ' decisions', colour: '#ffd27a', current: true, lab: true, cls: 'tb-dec', marks: marks, grow: 9 }],
       controls: (S.printer ? '<button type="button" class="tb-prn" data-mpo' + tip('Secret money printer', 'Why the four steps together print money, though no one calls it that.') + '>Printer</button>' : '')
-        + '<button type="button" class="tb-alone" data-tb="alone">Look round alone</button>' });
+        + '<button type="button" class="tb-alone" data-tb="alone">' + (pg.choose || pg.part === 'enter' ? 'Look round alone' : LEAVE + 'Leave briefing') + '</button>' });
   }
 
+  var LEAVE = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h5v16h-5M4 12h10M10.5 8l4 4-4 4"/></svg>';
+
   /* ---------- in and out ---------- */
+  /* where a reader stopped, in words (the desk offers the way back: v2/desk.js); null when there is nothing to go back to */
+  S.place = function () {
+    var o = null; try { o = JSON.parse(U.stGet(PKEY) || 'null'); } catch (e) { return null; } var pg = o && S.seq[o.k]; if (!pg || !(o.k > 0)) return null;
+    var c = pg.c, n = D.calls.length; if (c != null) return { k: o.k, c: c, n: n, t: D.calls[c].tab, short: 'decision ' + (c + 1) + ' of ' + n };
+    return { k: o.k, c: null, n: n, t: '', short: pg.part === 'enter' || pg.part === 'loop' ? 'the opening' : 'the close' };
+  };
   function save() { U.stSet(PKEY, JSON.stringify({ k: S.k, pick: S.pick, reach: S.reach, printer: S.printer, thesis: S.thesis })); }
   function load() { try { var o = JSON.parse(U.stGet(PKEY) || 'null'); if (o) { S.pick = o.pick || {}; S.reach = o.reach || 0; S.printer = !!o.printer; S.thesis = !!o.thesis; return o.k | 0; } } catch (e) { /* ignore */ } return 0; }
   S.start = function (k, force) {
@@ -421,7 +447,7 @@
 
   /* ---------- presses ---------- */
   /* “T. Bill · Briefing” in the page's bar (simTabsHTML): back to the place they left, or from the start */
-  root.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-tbs]')) S.start(null, true); });
+  root.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-tbs]'); if (b) S.start(b.dataset.tbs === 'over' ? 0 : null, true); });
   root.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('[data-tb]'); if (!b || !S.on) return;
     var a = b.dataset.tb;

@@ -13,12 +13,25 @@
   var root = X.root, $ = X.$, esc = X.util.esc, P = X.desk = { now: null };
   var el = function () { var d = $('desk'); if (d && !d.querySelector('.tb-vig')) d.insertAdjacentHTML('afterbegin', T.vig(0)); return d; };
   P.say = function (s, f, k) {
-    var d = el(); if (!d) return; var p = d.querySelector('.tdv-say'), q = d.querySelector('.tdv-k'), key = k + '|' + s;
+    var d = el(); if (!d) return; if (k.indexOf(D.again.k) !== 0) offer(null); var p = d.querySelector('.tdv-say'), q = d.querySelector('.tdv-k'), key = k + '|' + s;
     if (P.now === key && p.textContent) return; P.now = key;
-    T.face(d, f); q.textContent = k; p.innerHTML = esc(s);
+    T.face(d, f); q.textContent = k; p.innerHTML = esc(s); if (X.spot) X.spot.fit(d);
     if (!X.reduce && !root.classList.contains('rm') && p.animate) p.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: 'ease-out' });
   };
-  var idle = function (k) { var L = D.idle[k] || D.idle[X.simTabNow === 'levers' ? 'levers' : 'plays']; P.say(L.s, L.f, D.meta); };
+  /* the way back (MD-1, Elias, 22 Dec 2026: “if you visit again there should be a button which says ‘return where you left off’ or ‘start over’ and when you
+     leave the briefing it should be clearer”). While a briefing stands unfinished, the desk at rest says so and holds the two buttons; a box or a dispatch
+     takes their place while it is open. how: 'left' (just now) or 'back' (a new visit, or back from another tab). */
+  var how = 'back', offer = function (p) {
+    var d = el(), b = d && d.querySelector('.tdv-re'); if (!d) return;
+    if (!p) { if (b) b.remove(); d.classList.remove('is-re'); return; }
+    if (!b) { b = document.createElement('div'); b.className = 'tdv-re'; b.innerHTML = '<button type="button" class="tb-b tb-go" data-tbs="on">' + esc(D.again.on) + '</button><button type="button" class="tb-b" data-tbs="over">' + esc(D.again.over) + '</button>'; d.querySelector('.tdv-bd').insertAdjacentElement('afterend', b); }
+    d.classList.add('is-re');
+  };
+  var idle = function (k) {
+    var p = k !== 'done' && X.simTabNow !== 'levers' && T.place && T.place();
+    if (p) { offer(p); P.say(D.again[how][p.c == null ? 'open' : 'at'].replace('{n}', p.c == null ? '' : p.c + 1).replace('{t}', (p.t || '').replace(/^The /, 'the ').replace(/^(Funding|Long)/, function (w) { return w.toLowerCase(); })), how === 'left' ? 1 : 2, D.again.k + ' · ' + p.short); return; }
+    var L = D.idle[k] || D.idle[X.simTabNow === 'levers' ? 'levers' : 'plays']; offer(null); P.say(L.s, L.f, D.meta);
+  };
   var node = function (n) { var L = D.node[n]; if (L) P.say(T.fill(L[1]), L[0], 'On ' + X.simName(n)); else idle(); };
   function draw() {
     if (X.view !== 'fin' || X.finMode !== 'plumb' || !el()) return;
@@ -50,6 +63,6 @@
   });
   X.on('fin', function () { P.now = null; setTimeout(draw, 0); });
   X.on('sim', draw); X.on('simtray', function () { setTimeout(draw, 0); }); X.on('view', function () { setTimeout(draw, 0); });
-  X.on('tbill', function (e) { if (e && e.act === 'end') { P.now = null; draw(); } });
+  X.on('tbill', function (e) { if (e && e.act === 'end') { P.now = null; how = e.t === 'away' ? 'back' : 'left'; draw(); } });
   draw();
 })();
