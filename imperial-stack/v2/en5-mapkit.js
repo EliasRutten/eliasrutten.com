@@ -81,9 +81,12 @@
     var sv = el('svg', { preserveAspectRatio: 'xMidYMid meet' }), defs = '';
     var land = '<path class="ld" id="' + (o.id || 'mk' + Math.random().toString(36).slice(2, 7)) + '-l" d="' + W.land + '"/>';
     var wrap = W.K ? '<use class="ld2" href="#' + land.match(/id="([^"]+)"/)[1] + '" x="' + W.W + '"/><use class="ld2" href="#' + land.match(/id="([^"]+)"/)[1] + '" x="' + (-W.W) + '"/>' : '';
-    sv.innerHTML = defs + '<path class="gr" d="' + (W.grat || '') + '"/><g class="wl"><path class="w1" d="' + W.land + '"/><path class="w2" d="' + W.land + '"/><path class="w3" d="' + W.land + '"/><path class="w4" d="' + W.land + '"/></g>' + land + wrap + '<g class="cs"></g><g class="lb"></g><g class="lg"></g><g class="se"></g>';
+    /* OI-1: the land and the sea stand on a sheet of their own (bs), so a camera on its way moves that sheet as one picture (a transform, the compositor's work) and only the names, roads and places
+       are drawn again on each frame. The land was painted afresh sixty times a second before, which was all the time a frame had. */
+    var bs = el('svg', { class: 'bs', preserveAspectRatio: 'xMidYMid meet', 'aria-hidden': 'true', focusable: 'false' });
+    bs.innerHTML = defs + '<path class="gr" d="' + (W.grat || '') + '"/><g class="wl"><path class="w1" d="' + W.land + '"/><path class="w2" d="' + W.land + '"/><path class="w3" d="' + W.land + '"/><path class="w4" d="' + W.land + '"/></g>' + land + wrap; sv.innerHTML = '<g class="cs"></g><g class="lb"></g><g class="lg"></g><g class="se"></g>';
     sv.setAttribute('aria-hidden', 'true'); sv.setAttribute('focusable', 'false');
-    root.appendChild(sv); var cap = document.createElement('p'); cap.className = 'cap'; cap.setAttribute('aria-hidden', 'true'); root.appendChild(cap);
+    root.appendChild(bs); root.appendChild(sv); var cap = document.createElement('p'); cap.className = 'cap'; cap.setAttribute('aria-hidden', 'true'); root.appendChild(cap);
     var hot = document.createElement('div'); hot.className = 'en5-hot'; root.appendChild(hot);   /* EN-5c-pick4: the buttons of items that open a card */
     var fx = el('svg', { class: 'fx', preserveAspectRatio: 'xMidYMid meet', 'aria-hidden': 'true', focusable: 'false' }), fxK = ''; root.insertBefore(fx, cap);   /* OI-1: money on the move, on its own sheet, so a coin that moves never makes the browser draw the map again */
     host.appendChild(root);
@@ -246,9 +249,18 @@
     function kick() { if (!M.raf) M.raf = requestAnimationFrame(tick); }
     function tick(now) { M.raf = 0; M.frameNo = (M.frameNo || 0) + 1; draw(now); if (!still() && M.busy()) { M.raf = requestAnimationFrame(tick); if (!M.cam0 && M.td0 !== M.tk) { M.td0 = M.tk; tidySoon(); } } else tidySoon(); if (still()) { M.items.forEach(function (it) { if (now - it.on < dur(it)) it.on = -1e9; if (it.dr) it.dr = -1e9; }); M.cam0 = null; draw(now); } }
 
+    var BB = null, bsK = '';
+    function base(v, u, R) {
+      if (!M.cam0) { if (BB || bsK !== v.join()) { BB = null; bsK = v.join(); bs.style.cssText = ''; bs.setAttribute('viewBox', v.map(function (x) { return x.toFixed(2); }).join(' ')); } return; }
+      var a = v, b = M.cam, inB = function (c) { return BB && c[0] >= BB.x - .5 && c[1] >= BB.y - .5 && c[0] + c[2] <= BB.x + BB.w + .5 && c[1] + c[3] <= BB.y + BB.h + .5; };
+      if (!inB(a) || !inB(b)) { var x0 = Math.min(a[0], b[0]), y0 = Math.min(a[1], b[1]), x1 = Math.max(a[0] + a[2], b[0] + b[2]), y1 = Math.max(a[1] + a[3], b[1] + b[3]), w = Math.max(x1 - x0, (y1 - y0) * R.w / R.h) * 1.02, h = w * R.h / R.w; if (w / a[2] > 2.3) { BB = null; bsK = ''; bs.style.cssText = ''; bs.setAttribute('viewBox', v.map(function (q) { return q.toFixed(2); }).join(' ')); return; }   /* a long rise from very close: the sheet would have to be painted several times larger than the screen, so it is drawn frame by frame as before */
+        var z = Math.max(1, Math.min(1.7, w / b[2]));
+        BB = { x: (x0 + x1 - w) / 2, y: (y0 + y1 - h) / 2, w: w, h: h, z: z, u: w / (R.w * z) }; bsK = ''; bs.setAttribute('viewBox', [BB.x, BB.y, w, h].map(function (q) { return q.toFixed(2); }).join(' ')); bs.style.cssText = 'inset:auto;left:0;top:0;width:' + (R.w * z).toFixed(1) + 'px;height:' + (R.h * z).toFixed(1) + 'px;transform-origin:0 0;will-change:transform;'; }
+      bs.style.transform = 'translate(' + ((BB.x - v[0]) / u).toFixed(2) + 'px, ' + ((BB.y - v[1]) / u).toFixed(2) + 'px) scale(' + (BB.u / u).toFixed(5) + ')';
+    }
     function draw(now) {
       if (!M.cam) return; var v = camAt(now); M.camNow = v; var R = hostRect(), u = v[2] / R.w; M.u = u;
-      sv.setAttribute('viewBox', v.map(function (x) { return x.toFixed(2); }).join(' ')); root.style.setProperty('--u', u.toFixed(4));
+      sv.setAttribute('viewBox', v.map(function (x) { return x.toFixed(2); }).join(' ')); base(v, u, R); root.style.setProperty('--u', u.toFixed(4));
       M.items.forEach(function (it) {
         var t = now - it.on, f = Math.max(0, Math.min(1, t / dur(it))), g = it.el; if (!g) return;
         if (it.k === 'seat') { var s = out(t / 480); g.setAttribute('transform', 'translate(' + it.p[0].toFixed(1) + ' ' + it.p[1].toFixed(1) + ') scale(' + (u * (.6 + .4 * s)).toFixed(4) + ')'); g.style.opacity = t < 0 ? 0 : Math.min(1, t / 380).toFixed(2);

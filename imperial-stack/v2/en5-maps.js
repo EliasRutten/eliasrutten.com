@@ -380,7 +380,7 @@
     if (sp.form === 'map' && !PH()) setTimeout(arrAside, 60);
     M.caption(capOf(sp, pg, F2));   /* pick3b: the caption first, so the camera fits the map below it (Elias, 16 Dec: captions kept legible) */
     var lk = ln ? ln.p.join() + ln.z : ''; if (r.view && (fresh || String(r.view) !== String(M.box) || (M.leanK || '') !== lk)) { M.leanK = lk; M.view(r.view, fresh && !was ? 0 : sp.form === 'map' ? 2100 : 1300, ln); }
-    if (from && r.view) { var hub = OF.hubOf(sp, pg), ce = X.orrEnLive && X.orrEnLive.centre && X.orrEnLive.centre(); if (hub && ce && !PH() && host === ctx.stage) M.dive(hub, [ce.x, ce.y], 2.6); }   /* OI-1: from the orrery to the map the camera goes on: it comes up out of the place the centre stood for */
+    if (from && r.view) { var hub = OF.hubOf(sp, pg), ce = X.orrEnLive && X.orrEnLive.centre && X.orrEnLive.centre(); if (hub && ce && !PH() && host === ctx.stage) M.dive(hub, [ce.x, ce.y], 1.9); }   /* OI-1: from the orrery to the map the camera goes on: it comes up out of the place the centre stood for */
     M.set(r.items, { instant: false });
     X.en5Clk = r.clk != null ? { id: b.id, t: r.clk } : null;
     if (r.clk != null && X.orrEnLive && X.orrEnLive.clockTo && maps.clk !== b.id + r.clk) { maps.clk = b.id + r.clk; X.orrEnLive.clockTo(r.clk); }   /* EN-5c-pick6 (Elias, 17 Dec: the 1300s' time did not move with the map): a page may set the clock ({ k: 'clk', t }) */

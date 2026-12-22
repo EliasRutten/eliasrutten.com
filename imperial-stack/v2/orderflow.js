@@ -66,7 +66,7 @@
   [['e-rivals', 0, 'all'],
     ['rivals', 0, 'gb:lon+ger+usa'], ['war', 0, 'all'], ['war', 1, 'gb:@303x1.3+lon'], ['war', 2, 'gb:ger+lon'], ['war', 3, 'gb:@246x1.5+lon'], ['war', 4, 'gb:usa+lon'],
     ['l5', 0, 'gb:@180x0.75+@0x0.75'], ['l5', 1, 'all'],
-    ['l7', 1, 'cw:us'], ['l7', 2, 'all'],
+    ['l7', 1, 'to:USA~1.16'],
     ['history', 0, 'all'], ['history', 1, 'al'], ['pyramid', 0, 'all'], ['again', 0, 'to:USA~1.12'], ['again', 1, 'all'], ['l12', 0, 'to:KOR+THA+PHL~1.35'],
     ['trips', 0, 'to:USA~1.3'], ['recycle', 0, 'to:CHN+USA~1.12'], ['recycle', 1, 'to:USA~1.2'],
     ['l14', 0, 'to:USA~1.15'], ['l14', 1, 'to:CHN+KOR~1.3'], ['l14', 2, 'to:USA~1.55'], ['l14', 3, 'to:USA~1.25'], ['l14', 4, 'all'],
@@ -95,7 +95,7 @@
   function leanOf(sp, pg, sub, items) {
     var own = function (i) { return (sp.pages[i] || []).some(function (it) { return it.k === 'view'; }); }, n = 0, i = pg; while (i > 0 && !own(i)) { n++; i--; }
     if (!n) return null; var N = (sp.pages[pg] || []).map(ptOf).filter(Boolean), p = N.length ? [N.reduce(function (s, q) { return s + q[0]; }, 0) / N.length, N.reduce(function (s, q) { return s + q[1]; }, 0) / N.length] : hubOf(sp, pg);
-    if (!p) return null; var z = [1.14, 1.24, 1.1, 1.2][(n - 1) % 4]; return { p: p, z: PH() ? 1 + (z - 1) * .5 : z, keep: (items || []).filter(function (it) { return it.k === 'seat' && it.n && typeof it.at !== 'string' && it.at[2] !== 'xy'; }).map(function (it) { return it.at; }) };
+    if (!p || (PH() && N.length)) return null; var z = [1.14, 1.24, 1.1, 1.2][(n - 1) % 4]; return { p: p, z: PH() ? 1.045 : z, keep: (items || []).filter(function (it) { return it.k === 'seat' && it.n && typeof it.at !== 'string' && it.at[2] !== 'xy'; }).map(function (it) { return it.at; }) };
   }
   function hubOf(sp, pg) { var h = null, l = null; (sp.pages || []).slice(0, pg + 1).forEach(function (L) { (L || []).forEach(function (it) { if (it.k !== 'seat' || typeof it.at === 'string') return; l = it.at; if (/hub/.test(it.cls || '')) h = h || it.at; }); }); return h || l; }
   /* did the orrery stand on the stage just before this map, in the same era? Then the camera goes on; else (a new era, a title card) the change is the rupture's */
@@ -172,11 +172,11 @@
   var OF = [-18, -229, -371, -130, -181, -378, -75, -161, -182, 64, 30, 53];
   function dry(o) { var k = o.has('oiD4') ? 4 : o.has('oiD3') ? 3 : o.has('oiD2') ? 2 : 1, w = o.pw, h = o.ph ? 150 : 204; plate(o, h);
     if (k < 4) { var x0 = 16, bw = (w - (k === 3 ? 86 : 30)) / 12, zy = k === 3 ? (o.ph ? 92 : 118) : o.ph ? 58 : 66, sc = k === 3 ? (o.ph ? .076 : .098) : (o.ph ? .15 : .235), p = P('oiD2'), n = k === 1 ? 1 : k === 2 ? 1 + 11 * p : 12;
-      T(14, 20, k === 3 ? 'WHO BUYS FROM AMERICA, $BN A YEAR' : 'CENTRAL BANKS’ NET BUYING OF', 'hd', 'start'); if (k < 3) T(14, 34, 'US TREASURIES, $BN A YEAR', 'hd', 'start');
+      T(14, 20, k === 3 ? 'WHO BUYS FROM AMERICA, $BN A YEAR' : 'FOREIGN OFFICIAL NET BUYING OF', 'hd', 'start'); if (k < 3) T(14, 34, 'US TREASURIES, $BN A YEAR', 'hd', 'start');
       E('path', { d: 'M12 ' + n1(zy) + 'H' + n1(k === 3 ? w - 66 : w - 12) }, 'axis'); OF.forEach(function (v, i) { var a = k === 1 && !i ? eo(P('oiD1')) : eo(cl(n - i)); if (!a) return; var hh = Math.abs(v) * sc * a; E('rect', { x: x0 + i * bw + 1, y: v < 0 ? zy : zy - hh, width: bw - 3, height: Math.max(1, hh) }, v < 0 ? 'neg' : 'pos'); });
       T(x0 + bw / 2, zy - 6, '2014', 'ax', 'middle'); if (n >= 12) T(x0 + 11.5 * bw, zy + 14, k === 3 ? '’25' : '2025', 'ax', 'middle'); if (k === 1) T(x0 + bw + 6, zy + 18, '−18', 'tx', 'start', eo(P('oiD1')));
       if (k === 2) { T(14, h - (o.ph ? 10 : 24), '2014–22: −$1.72tn', 'big2', 'start', eo(W(p, .7, .95))); if (!o.ph) T(14, h - 9, 'US Treasury, TIC', 'src', 'start'); }
-      if (k === 3) { var q = eo(P('oiD3')), hh3 = 685.6 * sc * q; E('rect', { x: w - 46, y: zy - hh3, width: 26, height: hh3 }, 'shr'); T(w - 33, zy - hh3 - 7, '$686bn', 'yr', 'middle', q); T(w - 14, zy + 14, 'shares', 'ax', 'end', q); T(14, h - (o.ph ? 10 : 24), 'Central banks sell; private buyers', 'tx', 'start', q); if (!o.ph) T(14, h - 9, 'take US shares. Treasury, TIC', 'tx', 'start', q); } }
+      if (k === 3) { var q = eo(P('oiD3')), hh3 = 685.6 * sc * q; E('rect', { x: w - 46, y: zy - hh3, width: 26, height: hh3 }, 'shr'); T(w - 33, zy - hh3 - 7, '$686bn', 'yr', 'middle', q); T(w - 14, zy + 14, 'shares', 'ax', 'end', q); T(14, h - (o.ph ? 10 : 24), o.ph ? 'Private money buys US shares' : 'Official demand dried up; private', 'tx', 'start', q); if (!o.ph) T(14, h - 9, 'money buys US shares. Treasury, TIC', 'tx', 'start', q); } }
     else { var z = P('oiD4'), H2 = o.ph ? 62 : 96, by = o.ph ? 122 : 158; T(14, 20, 'WHERE US PROFITS COME FROM', 'hd', 'start'); T(14, 34, '% OF GDP A YEAR, 2014–25', 'hd', 'start'); [['the deficit', 6.3, 'shr'], ['net investment', 4.5, 'neu']].forEach(function (b, i) { var a = eo(W(z, i * .3, .7 + i * .3)), hh = H2 * b[1] / 6.3 * a, x = 34 + i * 112; E('rect', { x: x, y: by - hh, width: 60, height: hh }, b[2]); T(x + 30, by - hh - 7, b[1].toFixed(1), 'yr', 'middle', a); T(x + 30, by + 15, b[0], 'tx', 'middle'); }); E('path', { d: 'M14 ' + by + 'H' + n1(w - 14) }, 'axis'); if (!o.ph) T(14, h - 9, 'BEA, national accounts', 'src', 'start'); }
     out.push('</g>'); }
 
@@ -230,21 +230,21 @@
   }
 
   /* ================= 1960 and 1974 on the map ================= added to the scenes of v2/en5-maps.js; the words that stood there stay */
-  function maps() {
+  function maps() {   /* what has no name goes in front of the page's list: the newest names choose their room first (v2/en5-mapkit.js tidy) */
     var S = X.en5Maps && X.en5Maps.S; if (!S) return; var lo = [-0.13, 51.51], ny = [-74.0, 40.71], wa = [-77.04, 38.91], mo = [37.62, 55.75], gf = [50.1, 26.29], br = [4.35, 50.85], tk = [139.69, 35.69], mx = [-99.13, 19.43], bs = [-47.88, -15.79], ba = [-58.38, -34.6];
     var leg = function (id, o) { Object.keys(S).forEach(function (k) { if (k !== o.s) return; S[k].pages.forEach(function (L) { (L || []).forEach(function (it) { if (it.k === 'leg' && it.id === id) Object.assign(it, o.a); }); }); }); };
     /* 1960: the dollars keep coming; 1957, sterling's crisis runs out from London; 1956, the road to New York is refused and the bloc's dollars turn to London */
     leg('d', { s: 'l9', a: { stream: 4, sec: 6 } }); leg('sv', { s: 'l9', a: { stream: 3, sec: 5, delay: 2300 } }); leg('us', { s: 'l9', a: { stream: 5, sec: 4.4 } });
-    S.l9.pages[1].push({ k: 'pulse', id: 'p57', at: lo, r: 120, ms: 3200, cls: 'red', until: 1 });
-    S.l9.pages[2].push({ k: 'leg', id: 'no', a: mo, b: [-30, 56.5], bow: .1, cls: 'mf no', ms: 1500, delay: 200, until: 2 }, { k: 'stamp', id: 'fz', at: [-30, 56.5], delay: 1650, until: 2, cls: 'red' });
-    S.l9.pages[3].push({ k: 'pulse', id: 'p63', at: ny, r: 90, ms: 2600, cls: 'gd' });
+    S.l9.pages[1].unshift({ k: 'pulse', id: 'p57', at: lo, r: 120, ms: 3200, cls: 'red', until: 1 });
+    S.l9.pages[2].unshift({ k: 'leg', id: 'no', a: mo, b: [-30, 56.5], bow: .1, cls: 'mf no', ms: 1500, delay: 200, until: 2 }, { k: 'stamp', id: 'fz', at: [-30, 56.5], delay: 1650, until: 2, cls: 'red' });
+    S.l9.pages[3].unshift({ k: 'pulse', id: 'p63', at: ny, r: 90, ms: 2600, cls: 'gd' });
     /* January 1974: the barrier round the United States opens, and the money crosses both ways */
-    S.l10a.pages[0].push({ k: 'gate', id: 'gt', at: wa, r: 62, delay: 700 }, { k: 'leg', id: 'o1', a: ny, b: br, bow: -.16, cls: 'ln', ms: 1300, delay: 2600, stream: 3, sec: 5 }, { k: 'leg', id: 'o2', a: br, b: ny, bow: -.16, cls: 'ln', ms: 1300, delay: 3100, stream: 3, sec: 5 });
-    S.l10a.pages[1].push({ k: 'pulse', id: 'cn', at: wa, r: 150, ms: 3400, cls: 'red', until: 1 });
-    S.l10a.pages[2].push({ k: 'view', box: [-128, 4, 60, 62], pbox: [-104, 8, 24, 58] }, { k: 'leg', id: 'o3', a: ny, b: bs, bow: -.14, cls: 'ln', ms: 1400, stream: 3, sec: 5 }, { k: 'leg', id: 'o4', a: ny, b: [31.2, 30], bow: -.18, cls: 'ln', ms: 1500, delay: 400, stream: 3, sec: 6 });
+    S.l10a.pages[0].unshift({ k: 'gate', id: 'gt', at: wa, r: 62, delay: 700 }, { k: 'leg', id: 'o1', a: ny, b: br, bow: -.16, cls: 'ln', ms: 1300, delay: 2600, stream: 3, sec: 5 }, { k: 'leg', id: 'o2', a: br, b: ny, bow: -.16, cls: 'ln', ms: 1300, delay: 3100, stream: 3, sec: 5 });
+    S.l10a.pages[1].unshift({ k: 'pulse', id: 'cn', at: wa, r: 150, ms: 3400, cls: 'red', until: 1 });
+    S.l10a.pages[2].unshift({ k: 'view', box: [-128, 4, 60, 62], pbox: [-104, 8, 24, 58] }, { k: 'leg', id: 'o3', a: ny, b: bs, bow: -.14, cls: 'ln', ms: 1400, stream: 3, sec: 5 }, { k: 'leg', id: 'o4', a: ny, b: [31.2, 30], bow: -.18, cls: 'ln', ms: 1500, delay: 400, stream: 3, sec: 6 });
     /* the oil shock: the price as two bars; the road through the IMF, refused; the road to New York, taken */
     S.l10b.pages[0].push({ k: 'rise', id: 'oil', at: gf, ox: -196, oy: 118, ph: { ox: -120, oy: 104, sp: 52 }, n: 'OIL, A BARREL', v0: 3.02, v1: 11.6, a0: '$3.02', a1: '$11.60', y0: 'before', y1: 'late 1973', H: 62, sp: 62, until: 0 });
-    S.l10b.pages[1].push({ k: 'leg', id: 'im', a: gf, b: [-70, 38], bow: .2, cls: 'mf no', ms: 1700, delay: 200, until: 1 }, { k: 'stamp', id: 'vt', at: [-69.5, 37.8], delay: 1900, until: 1, cls: 'red' });
+    S.l10b.pages[1].unshift({ k: 'leg', id: 'im', a: gf, b: [-70, 38], bow: .2, cls: 'mf no', ms: 1700, delay: 200, until: 1 }, { k: 'stamp', id: 'vt', at: [-69.5, 37.8], delay: 1900, until: 1, cls: 'red' });
     leg('om', { s: 'l10b', a: { stream: 5, sec: 5.5 } });
     /* the bailiff: a crisis in the periphery runs out, and the money runs back to Wall Street */
     leg('o', { s: 'l11', a: { stream: 4, sec: 5 } }); ['m', 'b', 'a'].forEach(function (q) { leg(q, { s: 'l11', a: { until: 0 } }); });

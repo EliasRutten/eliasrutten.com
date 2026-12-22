@@ -15,7 +15,8 @@
 #isx-root[data-era="telex"] .oi-as { background: #f1e9d3; color: #40372b; box-shadow: inset 0 0 0 1px rgba(40, 30, 18, .4); } #isx-root[data-era="telex"] .oi-as b { font: 500 17px/1 "Oswald", sans-serif; color: #9c2a1d; }
 #isx-root[data-era="term"] .oi-as { background: rgba(1, 14, 7, .92); color: #8dfcae; box-shadow: inset 0 0 0 1px rgba(90, 255, 160, .5); border-radius: 2px; } #isx-root[data-era="term"] .oi-as span { font: 400 15px/.8 "VT323", monospace; } #isx-root[data-era="term"] .oi-as b { font: 400 22px/.8 "VT323", monospace; color: #d6ffe4; }
 #isx-root:is(.en4-landing, .orr-cmp) .oi-as { display: none; }
-@media (max-width: 640px) { .oi-as { padding: 0 7px 0 8px; gap: 2px; } .oi-as span { font-size: 10.5px; } .oi-as b { font-size: 13px !important; } #isx-root[data-era="type"] .oi-as span { font-size: 11.5px; } #isx-root[data-era="term"] .oi-as span { font-size: 13px; } #isx-root[data-era="term"] .oi-as b { font-size: 17px !important; } }
+@media (max-width: 640px) { #isx-root .oi-as { display: none; }   /* a phone: the tab would lie over the map's names; the header of the box carries the year, with an arrow (v2/orderin.js yearSay) */
+  .oi-as { padding: 0 7px 0 8px; gap: 2px; } .oi-as span { font-size: 10.5px; } .oi-as b { font-size: 13px !important; } #isx-root[data-era="type"] .oi-as span { font-size: 11.5px; } #isx-root[data-era="term"] .oi-as span { font-size: 13px; } #isx-root[data-era="term"] .oi-as b { font-size: 17px !important; } }
 
 /* ---------- the American era's names (1944 to the early 1980s): near-black ink on a full cream edge, legible on land and on sea; the second lines upright and darker ---------- */
 #isx-root[data-era="telex"] .orr.en .en5-mk.full[data-era="telex"] { --mk-ink: #17110a; --mk-ink2: #17110a; --mk-halo: #fbf3dc; --mk-d: 600 13.5px/1 "Source Serif 4", "Old Standard TT", Georgia, serif; }

@@ -159,7 +159,7 @@
     /* OI-1 (22 Dec 2026, review package 2): “the clock runs backwards”. The clock says how far the telling has come and only turns forward; a page that looks back or ahead
        names its own year on a tab beside the clock and on the box's header (the table: v2/orderflow.js). oiC: this page's row there, or null (the picture's own year). */
     function oiC() { return !S0.cmp && X.orderFlow && B[S0.k] ? X.orderFlow.clockOf(B[S0.k]) : null; }
-    function yearSay() { var q = oiC(); S0.yt = q && q.t ? q.t : ''; if (X.orderFlow) X.orderFlow.aside(stage, S0.on && q && q.t ? q : null, H.ck || (C.counters && C.counters.querySelector('.orr-yr'))); if (!S0.cmp && X.narrator && X.narrator.year) X.narrator.year(S0.yl, S0.yt || S0.yl); }
+    function yearSay() { var q = oiC(); S0.yt = q && q.t ? (L.ph || T.compact ? (q.w === 'a' ? '→ ' : '← ') : '') + q.t : ''; if (X.orderFlow) X.orderFlow.aside(stage, S0.on && q && q.t ? q : null, H.ck || (C.counters && C.counters.querySelector('.orr-yr'))); if (!S0.cmp && X.narrator && X.narrator.year) X.narrator.year(S0.yl, S0.yt || S0.yl); }
     function lit(on) { clearTimeout(litT); if (C.play) C.play.classList.toggle('nrb-lit', !!on); if (on) { if (!(S0.lit > performance.now())) S0.lit = performance.now() + 6000; litT = setTimeout(function () { lit(false); }, Math.max(300, S0.lit - performance.now())); } else S0.lit = 0; }
 
     /* ---------- the telling ---------- */
