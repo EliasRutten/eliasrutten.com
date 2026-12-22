@@ -9,6 +9,4 @@ html.story-cine body[data-globe="mix"], html.story-cine body[data-globe="live"] 
 #beat-exit.on { opacity: 1; }
 #beat-exit i { width: 9px; height: 9px; background: currentColor; clip-path: polygon(0 38%, 55% 38%, 55% 8%, 100% 50%, 55% 92%, 55% 62%, 0 62%); }
 
-/* QW-1: at laptop heights the portrait takes the size it has just below 860 px, so the box leaves more of the map free */
-@media (min-width: 641px) and (min-height: 860px) and (max-height: 939px) { #pane { height: calc(86px * var(--k)); } }
 @media (max-width: 640px) { #beat-exit { display: none; } }   /* a phone has its cards along the top edge */

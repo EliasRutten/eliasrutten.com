@@ -1702,7 +1702,7 @@ const SHEET = (() => {
     /* the sheet's top meets the Arrived stamp's top (both readers): measured with the device, never while drawing */
     align() { if (fold) return; const st = $('stamp').getBoundingClientRect(), bb = box.getBoundingClientRect(); const sh = st.height ? Math.round(bb.bottom - st.top + 1) : 0; if (sh && sh !== lastShH) { lastShH = sh; document.body.style.setProperty('--sheet-h', sh + 'px'); } },
     place() { const B = document.body.style; B.setProperty('--wing', '0px'); if (PH) { fold = true; WG = 0; document.body.classList.add('sheetfold'); return 0; }
-      const nat = box.offsetWidth, wg = nat >= 1100 ? 156 : 142, avail = W - 44 - wg; fold = avail < nat * .86; WG = fold ? 0 : wg; document.body.classList.toggle('sheetfold', fold);
+      const nat = box.offsetWidth, wg = nat >= 1100 ? 156 : 142, avail = W - 44 - wg; fold = true;   /* QW-2: always folded, opened from its key in the status line (console.css) */ WG = fold ? 0 : wg; document.body.classList.toggle('sheetfold', fold);
       B.setProperty('--wing', WG + 'px'); return WG; },
     wing: () => WG,
     tick() { const v = 'm'; if (v !== built) { built = v; el.innerHTML = html(false); sig = ''; } earn(); curio();
