@@ -6211,8 +6211,13 @@ function levHover(n) {
   svg.querySelectorAll('.fn.lvhv').forEach(g => g.classList.remove('lvhv'));
   if (n && vis(n)) { const g = svg.querySelector(`.fn[data-n="${n}"]`); if (g) g.classList.add('lvhv'); }
 }
+/* MD-2: a dispatch and a lever show what they light, as a small picture of the board itself: its sectors, its boxes, and the lines of that file */
+function miniMap(es, col) {
+  const D = ePaths(), on = [...new Set(es)], ns = new Set(on.flatMap(i => [FE[i][0], FE[i][1]]));
+  return `<svg class="mm" viewBox="-6 -6 ${MAPW + 12} ${MAPH + 12}" preserveAspectRatio="xMidYMid meet" aria-hidden="true" style="--mc:${col}">${FZ.map(Z => { const [x, y, w, h] = zoneRect(Z); return `<rect class="mz" x="${x}" y="${y}" width="${w}" height="${h}" rx="18"/>`; }).join('')}${on.map(i => `<path d="${D[i]}"/>`).join('')}${Object.keys(FN).map(k => `<rect class="mn${ns.has(k) ? ' on' : ''}" x="${FN[k][1] - NW / 2}" y="${FN[k][2] - 17}" width="${NW}" height="34" rx="10"/>`).join('')}</svg>`;
+}
 function playBarHTML() {
-  return `<div class="pbar"><span class="pbl s4pl"><b>Dispatches</b><span>dated moments, step by step</span></span>${RUNS.map((P, i) => `<button type="button" class="pchip${fplay === i ? ' on' : ''}" data-p="${i}" style="--pc:${P.c}" aria-pressed="${fplay === i}" data-tip="<b>${fe(P.t)}</b><p>${fe(P.w)} · ${P.steps.length} steps, each lighting the relations behind it</p>">${svgIc(P.ic, 15)}<b>${fe(P.sh)}</b><small aria-hidden="true">${fe(P.w)}</small></button>`).join('')}<span class="pbsp"></span><span class="pcnt" id="isx-pcnt"></span><button type="button" class="pclr" id="isx-pclr" aria-label="Close this dispatch">Close</button></div>`;
+  return `<div class="pbar"><span class="pbl s4pl"><b>Dispatches</b><span>dated moments, step by step</span></span>${RUNS.map((P, i) => `<button type="button" class="pchip${fplay === i ? ' on' : ''}" data-p="${i}" style="--pc:${P.c}" aria-pressed="${fplay === i}" data-tip="<b>${fe(P.t)}</b><p>${fe(P.w)} · ${P.steps.length} steps, each lighting the relations behind it</p>">${svgIc(P.ic, 15)}<b>${fe(P.sh)}</b><small aria-hidden="true">${fe(P.w)}</small>${miniMap(P.steps.flatMap(s => s[2]), P.c)}</button>`).join('')}<span class="pbsp"></span><span class="pcnt" id="isx-pcnt"></span><button type="button" class="pclr" id="isx-pclr" aria-label="Close this dispatch">Close</button></div>`;
 }
 function renderFin() { dcSync();
   const host = $('fin'); if (!host) return;
@@ -6266,6 +6271,9 @@ function pickNode(n) { if (tvOn()) { tvPick(tvOf(n)); return; }   /* thesis view
 function pickEdge(i) { if (tvOn()) return; if (simOn() && SIM.R && !SIM.R.e.has(i)) return; const same = fedge === i && !fsel && fplay == null && !flev.size; clearSel(); fedge = same ? null : i; styleRmap(); renderSide(); emit('simpick', { e: fedge }); const dx = $('dx'); if (dx && fedge != null) dx.focus({ preventScroll: true }); /* a line cannot hold the focus itself: Esc then closes its card */ }
 function wireCockpit(host) {
   host.querySelectorAll('.lv').forEach(b => b.addEventListener('click', () => { const i = +b.dataset.l; const was = flev.has(i); fplay = null; fsel = null; fedge = null; if (was) flev.delete(i); else flev.add(i); styleRmap(); renderSide(was ? null : i); levRove(b); }));
+  /* MD-2: point at a dispatch or a lever and the board shows what it would light */
+  host.querySelectorAll('.pchip, .lv').forEach(b => { const es = b.dataset.p != null ? RUNS[+b.dataset.p].steps.flatMap(s => s[2]) : LEDGE[+b.dataset.l];
+    b.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch' && fplay == null && !flev.size && !fsel) fPrev(es); }); b.addEventListener('pointerleave', () => fPrev(null)); b.addEventListener('pointerdown', () => fPrev(null)); });
   const lb = $('levbar');
   if (lb) {
     lb.addEventListener('keydown', e => { if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(e.key)) return; const ok = levRove(document.activeElement), i = ok.indexOf(document.activeElement); if (i < 0) return; e.preventDefault(); e.stopPropagation(); const t = ok[e.key === 'Home' ? 0 : e.key === 'End' ? ok.length - 1 : Math.max(0, Math.min(ok.length - 1, i + (e.key === 'ArrowRight' ? 1 : -1)))]; levRove(t); t.focus({ preventScroll: true }); t.scrollIntoView({ block: 'nearest', inline: 'nearest' }); });
@@ -6282,13 +6290,14 @@ function wireCockpit(host) {
 /* ---------- the map ---------- */
 /* Treasury Desk round: the lines keep to the corridors (v2/wire.js). A wire still attaches at each node's own edge, and where it meets a
    node from below it stops under that node's tags. What a line may not cross: boxes, tags, the sectors' titles. */
-/* MD-1 (22 Dec 2026): T. Bill's place is on the board itself: the empty field over the state and the financial sector, whose columns start two
-   rows down. His panel (v2/spot.js) lies there, level with the top of the neighbouring sectors; the lines keep a strip free under it. */
+/* MD-2 (23 Dec 2026): T. Bill's place on the board is its one empty corner, under the AI build-out and the households, whose columns end two rows early:
+   beside the sectors he talks about and right above the key that goes on (v2/spot.js). MD-1 had it over the state and the financial sector, where it
+   cut the straight lines from the hyperscalers to the fabs and from the consumers to the exporters. */
 const spotOn = () => !!(window.ISX && ISX.spot && ISX.spot.on());
-const SPOTGAP = 22, spotBox = () => { const a = FZ.find(Z => Z[0] === 'state'), b = FZ.find(Z => Z[0] === 'fin'); return [a[3], 0, b[3] + b[4], cyOf(2) - TOPY - SPOTGAP]; };
+const spotBox = () => { const a = FZ.find(Z => Z[0] === 'ai'), b = FZ.find(Z => Z[0] === 'hh'); return [a[3], cyOf(4) + NH / 2 + 25, b[3] + b[4], cyOf(6) + NH / 2 + 26]; };
 function ePaths() {
   const K = ['abroad', 'state', 'finL', 'finR', 'ai', 'hh', 'energy'], zOf = c => FZ.find(Z => Z[0] === (c.startsWith('fin') ? 'fin' : c)), box = {}, lo = n => tagsOf(n).length ? PH / 2 + 19 : hhOf(n);
-  const cols = K.map(c => { const [, zy, , zh] = zoneRect(zOf(c)), block = [[zy + 3, zy + 27]]; if (zOf(c)[7]) block.push([zy + zh - 18, zy + zh - 2]); if (spotOn() && (c === 'state' || c.startsWith('fin'))) block.push([-3, spotBox()[3] + 2]); return { x0: CX[c] - NW / 2, x1: CX[c] + NW / 2, block }; });
+  const cols = K.map(c => { const [, zy, , zh] = zoneRect(zOf(c)), block = [[zy + 3, zy + 27]]; if (zOf(c)[7]) block.push([zy + zh - 18, zy + zh - 2]); if (spotOn() && (c === 'ai' || c === 'hh')) { const q = spotBox(); block.push([q[1] - 3, q[3] + 2]); } return { x0: CX[c] - NW / 2, x1: CX[c] + NW / 2, block }; });
   Object.keys(FN).forEach(k => { const c = K.indexOf(NCELL[k][0]), y = FN[k][2]; box[k] = { c, x: FN[k][1], y, hw: hwOf(k), up: hhOf(k), lo: lo(k) }; cols[c].block.push([y - hhOf(k) - 2, y + lo(k) + 2]); });
   const W = { 'SAV>SPX': 9, 'SAV>Y10': 8, 'SAV>BND': 7, 'CON>EXP': 7, 'HYP>CHP': 7, 'CHP>SAV': 6, 'Y10>BND': 6, 'BND>HYP': 6 };   /* the loop's own lines choose their way first */
   return ISXW.route({ cols, box, edges: FE.map(([a, b, ty]) => [a, b, W[a + '>' + b] || (ty === 'sig' || ty === 'rule' ? 1 : 3)]), y0: -2, y1: MAPH + 2, rowGap: PITCH });
@@ -6327,11 +6336,14 @@ function drawRmap() {
   }
   styleRmap();
 }
+let prevE = null;   /* MD-2: what a dispatch or a lever would light, while it is pointed at and nothing is open */
+function fPrev(e) { if (simOn() || tvOn()) e = null; if (prevE === e) return; prevE = e; styleRmap(); }
 function fHover(n) { if (simOn() || tvOn()) n = null; if (fhover === n) return; fhover = n; styleRmap(); }
 /* tiers build B: a play's steps in its own order (new steps are appended to PLAYS, so decision keys keep their names) */
 const pStep = (P, i) => P.steps[P.ord ? P.ord[i] : i];
 function activeEdges(all) {
   if (tvOn()) return tvLit().e;   /* thesis view (23 Nov 2026): the chain so far, or one complex alone */
+  if (prevE && !all) return new Set(prevE);
   if (fplay != null) return new Set(all ? RUNS[fplay].steps.flatMap(s => s[2]) : pStep(RUNS[fplay], fpstep)[2]);
   if (flev.size) return new Set([...flev].flatMap(i => LEDGE[i]));
   const n = (all ? null : fhover) || fsel; if (n) return new Set(FE.map((e, i) => (e[0] === n || e[1] === n) ? i : -1).filter(i => i >= 0));
@@ -6346,6 +6358,7 @@ function styleRmap() {
   const act = activeEdges(), nodes = nodesOf(act); fnodes = nodes;
   const vis = simVis();   /* stage 5: an actor the guide has not reached is never lit */
   svg.querySelectorAll('.fe').forEach(p => { const on = !act || act.has(+p.dataset.e); p.classList.toggle('on', !!act && on); p.classList.toggle('dim', !on); });
+  emit('rstyle', { firm: !prevE && !!act && (fplay != null || flev.size > 0 || !!fsel) });
   const tvn = tvOn() ? tvLit().cur : null;
   svg.querySelectorAll('.fn').forEach(g => { const n = g.dataset.n; g.classList.toggle('dim', !!act && !nodes.has(n)); g.classList.toggle('lit', !!act && nodes.has(n) && vis(n)); g.classList.toggle('sel', n === fsel); g.classList.toggle('tvc', !!tvn && tvn.has(n)); });
   svg.classList.toggle('acting', !!fsel || fedge != null || flev.size > 0);
@@ -6452,7 +6465,7 @@ function renderSide(lev) {
 let fparts = [], fOn = false;
 function finParticles(act) {
   const svg = $('rmap'), g = svg && svg.querySelector('#isx-fpart'); if (!g) return;
-  g.innerHTML = ''; fparts = [];
+  g.innerHTML = ''; fparts = []; if (window.ISX && ISX.flow && ISX.flow.on()) return;   /* MD-2: light on one canvas (v2/flow.js) in place of the dots */
   const idx = act ? [...act] : FE.map((e, i) => i).filter(i => FE[i][2] !== 'sig');
   idx.forEach(i => {
     const p = svg.querySelector(`.fe[data-e="${i}"]`); if (!p || p.classList.contains('gh') || p.classList.contains('off')) return;   /* nothing flows along a relation that was not used */
@@ -8616,7 +8629,8 @@ function simTabsHTML() {
   const full = SIM.mode !== 'story', cur = full ? SIM.ftab : 'guide'; let at = 0;
   if (full) try { at = (JSON.parse(stGet('isx-tb') || 'null') || {}).k | 0; } catch (e) { /* ignore */ }
   const bill = full ? `<button type="button" class="rt-tb tb-chip" id="isx-tb-chip" data-tbs aria-label="${at > 0 ? 'Return to briefing: T. Bill goes on where you left off' : 'T. Bill · Briefing: from the start'}"><span aria-hidden="true" class="tb-ci"></span><b>${at > 0 ? 'Return to briefing' : 'T. Bill · Briefing'}</b></button>` : '';
-  return `<div class="rt-sw" role="group" aria-label="How to explore the Scott Bessent Simulator">${S4T.filter(x => !full || x[0] !== 'guide').map(([k, t, x]) => `<button type="button" class="rt-swb" data-s4tab="${k}" aria-pressed="${k === cur}"><b>${t}</b><small>${x}</small></button>`).join('')}</div>${bill}<button type="button" class="rt-more" data-s4more aria-expanded="false" aria-controls="isx-b1more" aria-label="More: indicators, share and support"><span aria-hidden="true">⋯</span></button>`;
+  const pl = full && at > 0 && window.ISX && ISX.tbill && ISX.tbill.place ? ISX.tbill.place() : null, back = pl ? `<span class="rs"><span class="rs-t"><b>Briefing paused</b> ${fe(pl.short)}</span><button type="button" class="rs-on" data-tbs="on">Return where you left off</button><button type="button" class="rs-ov" data-tbs="over">Start over</button></span>` : '';
+  return `<div class="rt-sw" role="group" aria-label="How to explore the Scott Bessent Simulator">${S4T.filter(x => !full || x[0] !== 'guide').map(([k, t, x]) => `<button type="button" class="rt-swb" data-s4tab="${k}" aria-pressed="${k === cur}"><b>${t}</b><small>${x}</small></button>`).join('')}</div>${bill}${back}<button type="button" class="rt-more" data-s4more aria-expanded="false" aria-controls="isx-b1more" aria-label="More: indicators, share and support"><span aria-hidden="true">⋯</span></button>`;
 }
 /* switch tabs: the guide is the story mode; Plays and Levers are the full map with one tray open */
 function simTab(t) {
@@ -9744,7 +9758,7 @@ window.ISX = {
   get figs() { return JSON.parse(JSON.stringify(SFIGN)); },
   get calls() { return JSON.parse(JSON.stringify(SCALL)); },   /* clarity patch: the call screens' pages, tiles and pieces, for checks */   /* guide build: the figures this round stored, for checks */
   phCam: () => phCamSoon(), get phPath() { return phPath(); }, simVal: id => INDX[id] ? indVal(INDX[id]) : '', simName: n => FN[n] ? FN[n][3] : '', simPick: n => { if (FN[n] && fsel !== n) pickNode(n); }, get simTabNow() { return SIM.mode === 'story' ? 'guide' : SIM.ftab; }, get simSel() { return fsel; },
-  simWays: () => sWays(), simWay: (k, kb) => sWayGo(k, kb), simFree: kb => sFree(kb), simLay: () => { if (view === 'fin' && finMode === 'plumb' && $('cock')) simCam(false); },
+  simWays: () => sWays(), simWay: (k, kb) => sWayGo(k, kb), simFree: kb => sFree(kb), simBar: () => { if ($('s2bar')) simBar(); }, simFlow: () => { if ($('rmap')) finParticles(null); }, simLay: again => { if (view === 'fin' && finMode === 'plumb' && $('cock')) { if (again) LAY.g = -9; simCam(false); } },
   /* Treasury Desk (19 Dec 2026): what v2/desk.js reads of the map and the episodes; it draws the console's voice, the page keeps the state */
   get runs() { return RUNS.map(P => ({ ep: P.ep, t: P.t, s: P.sh, c: P.c, w: P.w, warn: P.warn || '', steps: P.steps.map(x => ({ t: x[0], x: x[1], e: x[2].slice() })) })); },
   /* 23 Nov: the thesis view. simChain opens it (the entry screen's “Just the thesis”); chain is read-only, for checks */
@@ -9836,6 +9850,7 @@ isxBooted = true; routeMute = false; ISXP.sync();
 <script defer src="/imperial-stack/v2/orderflow.js"></script>
 <script defer src="/imperial-stack/v2/en5-compare.js"></script>
 <script defer src="/imperial-stack/v2/spot.js"></script>
+<script defer src="/imperial-stack/v2/flow.js"></script>
 <script defer src="/imperial-stack/v2/tbill.js"></script>
 <script defer src="/imperial-stack/v2/desk.js"></script>
 <script defer src="/imperial-stack/v2/stage8.js"></script>

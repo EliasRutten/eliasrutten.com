@@ -86,10 +86,11 @@
     (spec.fresh || []).forEach(function (i) { fresh[i] = 1; });
     var order = null;
     if (spec.all && spec.sweep && !rm()) { order = E.map(function (p, i) { var m = /M\s*(-?[\d.]+)/.exec(p.getAttribute('d') || ''); return [m ? +m[1] : 0, i]; }).sort(function (a, b) { return a[0] - b[0]; }); var rank = {}; order.forEach(function (o, j) { rank[o[1]] = j; }); order = rank; }
+    var glow = X.flow && X.flow.on(), conn = [];   /* MD-2: a new line connects in light (v2/flow.js); without it, it is drawn along its length as before */
     E.forEach(function (p, j) {
       var i = +p.dataset.e, on = spec.all || !!want[i];
-      p.style.transitionDelay = on && order ? (order[j] * 16) + 'ms' : '';
-      if (on && !p.dataset.tb && fresh[i]) draw(p);
+      p.style.transitionDelay = on && order && !glow ? (order[j] * 16) + 'ms' : '';
+      if (on && !p.dataset.tb && (fresh[i] || order)) { if (glow) conn.push(i); else if (fresh[i]) draw(p); }
       paint(p, on);
     });
     var focus = !spec.all && (Object.keys(want).length || Object.keys(nodes).length);
@@ -104,6 +105,7 @@
     });
     [].forEach.call(root.querySelectorAll('#isx-rmap .gt'), function (g) { g.classList.toggle('tb-n', !!nodes[g.dataset.n]); });   /* MD-1: his figure comes forward with the actor it belongs to */
     cur = spec; follow();
+    if (X.flow) { X.flow.sync(); if (conn.length) X.flow.connect(conn, { sweep: !!order, quick: !!cueKeep }); }
     if (X.phCam) X.phCam();   /* phones: the camera frames what he lights, and the strip on his sheet names it */
   }
   /* where the map is wider than the window (a phone), it slides to what he points at */
@@ -154,6 +156,8 @@
     parts.say.innerHTML = keep; return out.length ? out : [text];
   }
   function type(text, o) { o = o || {}; var L = parts2(text, o), i = o.whole && !o.rec && !o.fresh ? L.length - 1 : 0; S.sub = L.length > 1 ? { list: L, i: i, o: o } : null; say1(L[i], i ? Object.assign({}, o, { pre: '', srPre: '' }) : o); }
+  /* back from a word about a box: the part of the page he had reached, not its last (MD-2) */
+  var held = 0; function again() { var i = held; show(S.k, 'back'); if (S.sub && i !== S.sub.i && S.sub.list[i]) sub(i - S.sub.i, true); }
   function sub(d, whole) { var q = S.sub; if (!q || !q.list[q.i + d]) return false; q.i += d; var o = Object.assign({}, q.o, { whole: whole || q.o.rec }); if (q.i) { o.pre = ''; o.srPre = ''; } say1(q.list[q.i], o); bar(); return true; }
   function say1(text, o) {
     clearTimeout(typeT); clearTimeout(srT); uncue();
@@ -208,6 +212,7 @@
     var L = D.node && D.node[n]; if (!S.on || tick || !L || !line) return false;
     unask();
     var k = cueKeep || cur; uncue(true);                 /* a phrase's light is only borrowed: the beat's own picture is what he goes back to */
+    if (!S.aside) held = S.sub ? S.sub.i : 0;
     S.aside = n; face(line, L[0]);
     parts.pick.innerHTML = '<button type="button" class="tb-aside" data-tb="file">Open its card</button>';
     type(S.fill(L[1]), { whole: true, fresh: true }); light({ e: k.all ? [] : k.e, n: (k.n || []).concat([n]), fl: k.fl }); cur = k;
@@ -228,7 +233,7 @@
     save(); mount(); unask();
     var C = pg.c != null ? D.calls[pg.c] : null, p = pg.p, n;
     S.aside = null; line.classList.remove('is-aside'); parts.as.innerHTML = ''; parts.pick.innerHTML = ''; parts.note.hidden = true; parts.pr.hidden = true; parts.src.hidden = true; line.classList.remove('is-more');
-    parts.mt.textContent = C ? 'Decision ' + (pg.c + 1) + ' of ' + D.calls.length + ' · ' + C.tab + ' · ' + C.when : D.meta;
+    parts.mt.textContent = C ? (X.spot && X.spot.on() ? '' : 'Decision ' + (pg.c + 1) + ' of ' + D.calls.length + ' · ') + C.tab + ' · ' + C.when : D.meta;   /* on the board the bar under him names the decision */
     if (pg.t === 'ticket') { ticket(pg.c); bar(); emit('page', pg); return; }
     if (tick) shut(true);
     if (pg.t === 'say') {
@@ -264,7 +269,7 @@
     if (!S.on || S.signing || S.asking) return;         /* the question is answered on its own two buttons */
     var pg = S.seq[S.k];
     if (pg.t === 'ticket') return;                       /* a ticket moves on only by a signature */
-    if (S.aside) { show(S.k, 'back'); return; }
+    if (S.aside) { again(); return; }
     if (S.typing) { whole(); return; }
     if (sub(1)) return;
     var k = nextK(S.k, 1); if (!S.seq[k]) return end('done');
@@ -272,7 +277,7 @@
   }
   function back() {
     if (!S.on || S.signing || S.asking) return;
-    if (S.aside) { show(S.k, 'back'); return; }
+    if (S.aside) { again(); return; }
     if (sub(-1, true)) return;
     if (S.k <= 0) return;
     var k = nextK(S.k, -1); if (k < 0) return;
@@ -422,7 +427,8 @@
     /* a place that is no longer valid (an answer without its signature) falls back to that decision's first page */
     if (!S.seq[k] || !valid(S.seq[k]) || S.seq[k].t === 'ans' || S.seq[k].t === 'rec') k = S.seq[k] && S.seq[k].c != null ? firstOf(S.seq[k].c) : 0;
     U.stSet(KEY, '1'); S.on = true; root.classList.add('tb-on');
-    mount(); show(k, 'start'); watchBar();
+    S.k = k; mount(); bar(); if (X.spot) X.spot.sync();   /* MD-2: the board takes its final measure before his first light, or the redraw would put it out */
+    show(k, 'start'); watchBar();
     if (line) line.focus({ preventScroll: true });
     emit('start', S.seq[k]); return true;
   };
@@ -463,7 +469,7 @@
   document.addEventListener('keydown', function (e) {
     if (!S.on || tick || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
     var t = e.target;
-    if (e.key === 'Escape') { if (t && t.closest && t.closest('[role="dialog"], [role="menu"], .hlp')) return; e.preventDefault(); if (S.aside && !S.signing) { show(S.k, 'back'); return; }   /* the first Escape closes his remark on a box; the next one asks */
+    if (e.key === 'Escape') { if (t && t.closest && t.closest('[role="dialog"], [role="menu"], .hlp')) return; e.preventDefault(); if (S.aside && !S.signing) { again(); return; }   /* the first Escape closes his remark on a box; the next one asks */
       if (S.asking) S.stay(); else S.ask(); return; }
     if (e.key !== ' ' && e.key !== 'Enter') return;
     if (t && t.closest && t.closest('button, a, input, textarea, select, dfn, .tb-cue, [role="dialog"], [role="menu"], [contenteditable="true"]')) return;

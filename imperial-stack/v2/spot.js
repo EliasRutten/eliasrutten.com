@@ -1,9 +1,9 @@
 /* The Imperial Stack v2 · spot.js (round MD-1, 22 Dec 2026)
-   T. BILL'S PLACE ON THE BOARD. The state and the financial sector start two rows lower than their neighbours, so the board has an empty field over
-   its middle, right above what he talks about most. His panel lies in that field (it used to be a band across the foot of the window, 148 px high and
-   mostly empty): the words stand beside the boxes they name, a line of his is about sixty letters long, and the rows below get the height back.
+   T. BILL'S PLACE ON THE BOARD. The AI build-out and the households end two rows above their neighbours, so the board has one empty corner, at the lower
+   right (MD-2, 23 Dec 2026; MD-1 had him over the middle, where he cut the board's longest lines). His panel lies in it: beside the boxes he names,
+   right above the key that goes on, over no box and no line that carries money. The rows get the height back that his band across the foot took.
    · Briefing: his line (.tbl, v2/tbill.js) is mounted here. The foot holds the bar alone.
-   · Afterwards: the desk's voice (.tdv, v2/desk.js) lies here; the dispatches and a dispatch's dated text get a tray of their own on the bar (.dtray).
+   · Afterwards the corner is free. His greeting (.tdv, v2/desk.js) shows here only to a reader who comes back to an unfinished briefing; the dispatches and a dispatch's dated text get a tray of their own on the bar (.dtray).
    · A window under 1100 px wide or 640 px high, a phone, the thesis view and the old guide keep the layout they had: everything goes back to the foot.
    The page asks on() before it lays out the board (the lines keep a strip free under the field) and calls lay() whenever the camera is set.
    fit() keeps his words inside the panel: the size steps down by half a pixel until they stand whole; nothing is cut and nothing scrolls.
@@ -41,7 +41,7 @@
       if (tray) tray.remove(); var g = $('spot'); if (g && !g.querySelector('.tbl')) g.remove();
     }
     var key = on + '|' + low.offsetHeight;
-    if (was !== key) { was = key; if (X.simLay) X.simLay(); }
+    if (was !== key) { var first = was == null; was = key; if (X.simLay) X.simLay(first && on);   /* the page drew its lines before it knew of the panel: once more, round it */ var m = $('rmap'); if (!first && on && m && m.animate && !X.reduce) m.animate([{ opacity: .25 }, { opacity: 1 }], { duration: 360, easing: 'ease-out' }); }
     hands(); fitAll();
   };
   S.lay = function (b) {
@@ -50,7 +50,7 @@
     var k = Math.min(r.width / v[2], r.height / v[3]), ox = r.left - q.left + (r.width - v[2] * k) / 2, oy = r.top - q.top + (r.height - v[3] * k) / 2;
     h.style.left = (ox + (b[0] - v[0]) * k).toFixed(1) + 'px'; h.style.top = (oy + (b[1] - v[1]) * k).toFixed(1) + 'px';
     h.style.width = ((b[2] - b[0]) * k).toFixed(1) + 'px'; h.style.height = ((b[3] - b[1]) * k).toFixed(1) + 'px';
-    h.classList.toggle('is-narrow', (b[2] - b[0]) * k < 560);
+    h.classList.toggle('is-narrow', (b[2] - b[0]) * k < 360);
     fitAll();
   };
   S.fit = function (p) {
@@ -81,7 +81,7 @@
   root.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-lvw]'); if (b) hands(b.dataset.lvw); });
 
   var t = 0, soon = function () { clearTimeout(t); t = setTimeout(S.sync, 0); };
-  ['fin', 'sim', 'simtray', 'simplay', 'view', 'tbill', 'chain'].forEach(function (e) { X.on(e, e === 'tbill' ? function (q) { if (q && (q.act === 'start' || q.act === 'end')) { was = null; S.sync(); } } : soon); });
+  ['fin', 'sim', 'simtray', 'simplay', 'view', 'tbill', 'chain'].forEach(function (e) { X.on(e, e === 'tbill' ? function (q) { if (q && q.act === 'end') { was = ''; S.sync(); } } : soon); });
   window.addEventListener('resize', function () { was = null; soon(); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
   soon();

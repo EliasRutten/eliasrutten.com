@@ -158,7 +158,7 @@
     /* asked before he is dismissed (20 Dec 2026; Elias’s own words) */
     leave: { q: 'Leave T. Bill’s briefing?', p: 'You’ll go to Dispatches and Levers, and you can reopen the briefing anytime.', stay: 'Stay in briefing', go: 'Leave briefing' },
     /* the way back into an unfinished briefing (MD-1, 22 Dec 2026; the buttons' words are Elias's, the sentences drafts) */
-    again: { k: 'Briefing paused', on: 'Return where you left off', over: 'Start over',
+    again: { k: 'Briefing paused', on: 'Return where you left off', over: 'Start over', own: 'Explore on my own', short: 'Welcome back, Mr President. We stopped at decision {n}.',
       left: { at: 'We stopped at decision {n}, {t}. The board is yours until you return, Mr President.', open: 'As you wish, Mr President. Until you return, the board is yours.' },
       back: { at: 'Welcome back, Mr President. We stopped at decision {n}, {t}.', open: 'Welcome back, Mr President. We had only just begun.' } },
     calls: [

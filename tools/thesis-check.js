@@ -166,7 +166,7 @@ const ok = (c, t, x) => { if (c) pass++; else { fail++; console.log('FAIL  ' + t
   {
     /* motion allowed and motion reduced show the same content */
     const txt = async motion => { const p = await page({ motion, ls: { 'isx-enter-fin': '1' } }); await p.evaluate(() => ISX.simChain()); await p.waitForTimeout(1300); const out = [];
-      const pos = () => p.evaluate(() => [...document.querySelectorAll('#isx-fpart circle')].map(c => c.getAttribute('cx') + ',' + c.getAttribute('cy')).join(';'));
+      const pos = () => p.evaluate(() => [...document.querySelectorAll('#isx-fpart circle')].map(c => c.getAttribute('cx') + ',' + c.getAttribute('cy')).join(';') + '|' + (() => { const v = document.querySelector('#isx-flow'); if (!v || !v.width) return ''; const d = v.getContext('2d').getImageData(0, 0, v.width, v.height).data; let n = 0, h = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 60) { n++; h = (h * 31 + i) % 1000003; } return n ? n + ':' + h : ''; })());   /* MD-2: the light is drawn on one canvas (v2/flow.js) */
       for (let i = 0; i < 12; i++) { if (i) { await p.evaluate(() => document.querySelector('#isx-tv [data-tvn="1"]').click()); await p.waitForTimeout(motion ? 1200 : 250); }
         const row = await p.evaluate(() => [document.querySelector('#isx-tv-cur').textContent, [...document.querySelectorAll('#isx-rmap .fn.lit')].map(g => g.dataset.n).sort().join(), [...document.querySelectorAll('#isx-rmap .fe.on')].length]);
         const a = await pos(); await p.waitForTimeout(160); row.push(a === await pos() ? 0 : 1); out.push(row); }
@@ -174,7 +174,7 @@ const ok = (c, t, x) => { if (c) pass++; else { fail++; console.log('FAIL  ' + t
     const A = await txt(true), B = await txt(false);
     ok(A.every((a, i) => a[0] === B[i][0] && a[1] === B[i][1] && a[2] === B[i][2]), 'reduced motion: the same text, actors and lines at every beat');
     ok(B.every(x => x[3] === 0), 'reduced motion: nothing moves along the lines (the marks stand still)', B.map(x => x[3]));
-    ok(A.some(x => x[3] === 1), 'with motion allowed, the marks flow along the lit lines (the page’s own particles)', A.map(x => x[3]));
+    ok(A.some(x => x[3] === 1), 'with motion allowed, the marks flow along the lit lines (the page’s dots, or since MD-2 the light on its canvas)', A.map(x => x[3]));
   }
   await b.close();
   console.log(`thesis-check: ${pass} passed, ${fail} failed`);
