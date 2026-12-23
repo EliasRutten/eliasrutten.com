@@ -6,15 +6,16 @@
       per corner, and a wall stops at the surface. The library's own countries stay where they are, not drawn: hover, click, labels, colours
       and heights are still theirs, and before every picture what has changed on them is copied across. If anything is not as expected they
       are shown again and nothing is lost.
-   2. EARTH. The large night picture (8192 × 4096) takes about 180 MB on the graphics chip, the 4096 one 45 MB. The small one is used until the
-      view is close or sharp enough for one of its dots to cover more than one dot of the screen; only then is the large one fetched.
+   2. EARTH. The large night picture (8192 × 4096) takes about 180 MB on the graphics chip, the 4096 one 45 MB. The small one shows first and the
+      large one takes its place as soon as the globe is on screen (Elias, 23 Dec: the high-quality NASA map, “where you can see lots of lights”).
+      A machine in the low tier keeps the light picture. ?earth=auto: the large one only when the view is close enough to need it, as on 22 Dec.
    3. REST. While another tab of the interactive is open, the globe hands back its drawing surface and the large picture; both return with it.
 
-   To compare: ?land=split (countries as before), ?earth=8k (the large picture always). ISX_LIGHT.state() says what is in use. */
+   To compare: ?land=split (countries as before), ?earth=auto (the large picture only when needed). ISX_LIGHT.state() says what is in use. */
 (function () {
   'use strict';
   var W = window, D = document, Q = location.search;
-  var SPLIT = /[?&]land=split\b/.test(Q), BIGONLY = /[?&]earth=8k\b/.test(Q);
+  var SPLIT = /[?&]land=split\b/.test(Q), BIGONLY = !/[?&]earth=auto\b/.test(Q);
   var R0 = 100;                                    /* globe.gl's globe radius */
   var SMALL = '/imperial-stack/vendor/earth-night-bm-4k.jpg', BIG = '/imperial-stack/vendor/earth-night-4k.jpg';   /* the second is 8192 wide, whatever its name says */
   var G = null, L = null, why = '', tries = 0;
@@ -134,7 +135,7 @@
   var asleep = false, restT = 0;
   function rest() {
     restT = 0; var g = G; if (!g || asleep || cine() || shown(g)) return;
-    try { asleep = true; g.renderer().setPixelRatio(.02); if (!BIGONLY) soften(g); } catch (e) { /* ignore */ }
+    try { asleep = true; g.renderer().setPixelRatio(.02); soften(g); } catch (e) { /* ignore */ }
   }
   function wake() {
     clearTimeout(restT); restT = 0; var g = G; if (!g || !asleep) return; asleep = false;
@@ -146,7 +147,7 @@
     if (D.hidden || low() || big || busy || bigTries > 2) return;
     var m = g.globeMaterial(), img = m && m.map && m.map.image;
     if (!(img && img.width === 4096 && (BIGONLY || density(g) > 4096 / (2 * Math.PI)))) { near = 0; return; }
-    if (++near >= 3) sharpen(g);   /* held for about a second: a camera flying past does not fetch it */
+    if (++near >= (BIGONLY ? 1 : 3)) sharpen(g);   /* held for about a second: a camera flying past does not fetch it */
   }
 
   /* ---------- start: the globe is made (and after a lost context, made again) by the page ---------- */
