@@ -542,13 +542,15 @@
       + '<p class="q">“Each settlement resolved the crisis before it and seeded the one after. Every peace carried the seeds of the next conflict; every order the logic of its own undoing.”</p>'
       + '<p class="q">“Like in Gramsci’s time, we are currently not in a ‘new world order’ as many like to wishfully think, we are in an interregnum.”</p>'
       + '<p class="src">From “A Civilisation Worth Defending”, 27 June 2026</p>'
-      + '<p class="go6"><button type="button" class="b pri" data-to="work">Explore today’s order <span aria-hidden="true">›</span></button><button type="button" class="b" data-to="arm">Next tab: The imperial arm <span aria-hidden="true">›</span></button></p></div>'   /* EN-6: the way forward stands first, under his words */
+      + '<p class="go6"><a class="b pri" href="https://eliasrutten.substack.com/p/a-civilisation-worth-defending" target="_blank" rel="noopener">Read the whole essay, free</a><button type="button" class="b" data-to="fin">Next tab: The imperial machinery <span aria-hidden="true">›</span></button><button type="button" class="b" data-to="work">Explore today’s order <span aria-hidden="true">›</span></button></p>'
+      + '<p class="rd-cup"><a href="https://www.buymeacoffee.com/ruttenelias" target="_blank" rel="noopener"><span aria-hidden="true">☕</span> Buy me a coffee</a></p><div class="rd-slot"></div></div>'   /* EN-6: the way forward stands first, under his words */
       + '<button type="button" class="cue">Where to go next<i aria-hidden="true"></i></button></div>'
       + '<div class="depths"><h3 class="dh">From here</h3><div class="cards">' + cmpH + cardH + '</div>'
       + '<p class="skip"><button type="button" class="sk" data-to="work"><b>Stay on today’s order</b> <span aria-hidden="true">→</span></button><button type="button" class="sk" data-to="own"><b>Explore on my own</b> <span aria-hidden="true">→</span></button></p></div>';
     keep(); X.root.appendChild(land); X.root.classList.add('en4-landing'); fitLand(o.stage);
     land.querySelectorAll('[data-depth]').forEach(function (b) { b.addEventListener('click', function () { var g = landO && landO.go; landOff(); if (g) g(b.dataset.depth); }); });
-    land.querySelectorAll('[data-to]').forEach(function (b) { b.addEventListener('click', function () { if (b.dataset.to === 'compare') { var fc = landO && landO.compare; landOff(); if (fc) fc(); return; } if (b.dataset.to === 'arm') { landOff(); press('isx-v-story'); return; } var own = b.dataset.to === 'own', f = landO && landO.own; landOff(); if (own) { if (f) f(); } else give(); }); });
+    land.querySelectorAll('[data-to]').forEach(function (b) { b.addEventListener('click', function () { if (b.dataset.to === 'compare') { var fc = landO && landO.compare; landOff(); if (fc) fc(); return; } if (b.dataset.to === 'fin') { landOff(); press('isx-v-fin'); return; } var own = b.dataset.to === 'own', f = landO && landO.own; landOff(); if (own) { if (f) f(); } else give(); }); });
+    var slot = land.querySelector('.rd-slot'); if (slot && window.RD) slot.appendChild(window.RD.form());
     land.querySelector('.cue').addEventListener('click', function () { var d = land.querySelector('.depths'); land.scrollTo({ top: d.offsetTop - 12, behavior: rm() ? 'auto' : 'smooth' }); });
     land.scrollTop = 0; land.hidden = false; requestAnimationFrame(function () { if (land) land.classList.add('in'); });
     var h = land.querySelector('.h'); try { h.focus({ preventScroll: true }); } catch (e) { /* no focus */ }

@@ -262,6 +262,7 @@
       line.classList.add('is-more');
     }
     root.classList.toggle('tb-th', S.thesis);
+    if (window.RD) { if (pg.end) window.RD.after4(true); else window.RD.hideCard(); }   /* the asks come after decision 4 */
     bar(); emit('page', pg);
   }
   function nextK(k, d) { var q = S.seq; k += d; while (q[k] && !valid(q[k])) k += d; return k; }
@@ -327,7 +328,7 @@
       + '<p class="tb-lede">' + tips(T.lede) + '</p>'
       + '<div class="tb-figs">' + T.figs.map(function (f, i) { return '<div class="tb-fig" data-f="' + i + '" tabindex="0"' + tip(f[0] + ' · ' + String(f[1]).replace(/\{\{[^|}]*\|([^}]*)\}\}/g, '$1'), 'Source: ' + f[2]) + '><b>' + esc(f[0]) + '</b><span>' + tips(f[1]) + '</span></div>'; }).join('') + '</div>'
       + '<div class="tb-how">' + esc(D.how) + '</div><div class="tb-opts">' + opt(T.a, 'a', 'A') + opt(T.b, 'b', 'B') + '</div>'
-      + '<div class="tb-foot"><span>' + esc(D.foot) + '</span><div class="tb-sp"><button type="button" class="tb-b" data-remind="tab">Set a reminder</button><a class="tb-b" href="https://www.buymeacoffee.com/ruttenelias" target="_blank" rel="noopener" aria-label="Support this map on Buy Me a Coffee"><span aria-hidden="true">☕</span> Support this map</a><button type="button" class="tb-b" data-tb="back">Back to the map</button></div></div></div></div>';
+      + '<div class="tb-foot"><span>' + esc(D.foot) + '</span><div class="tb-sp"><button type="button" class="tb-b" data-tb="back">Back to the map</button></div></div></div></div>';
     root.appendChild(tick);
     var figs = tick.querySelector('.tb-figs');
     var held = null, hot = function (o) { o = o || held; var on = o ? o.dataset.figs.split(',') : null; figs.classList.toggle('is-hot', !!on); [].forEach.call(figs.children, function (f) { f.classList.toggle('is-hl', !!on && on.indexOf(f.dataset.f) >= 0); }); };

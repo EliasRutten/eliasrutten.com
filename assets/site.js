@@ -208,6 +208,8 @@
     if (topicClear) topicClear.addEventListener("click", function () { setTopic(""); });
     if (more) more.addEventListener("click", function () { expanded = true; render(true); });
     render(false);
+    /* read.js adds the newest pieces from the shared list */
+    document.addEventListener("rd:list", function () { rowsIx = $$("li", list); render(false); });
   }
 
   /* impact: the outcome nearest the middle of the screen lights up as you scroll */

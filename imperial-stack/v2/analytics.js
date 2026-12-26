@@ -13,7 +13,8 @@
   /* the lists: event name → property → the values it may have (an array), or a pattern for open values such as a step number */
   var TABS = ['circuit', 'simulator', 'profit', 'imperial-arm', 'elite-network'];
   var EVENTS = {
-    tab: { name: TABS }
+    tab: { name: TABS },
+    click: { what: ['article', 'subscribe', 'coffee', 'share'], id: /^[a-z0-9-]{1,60}$/, at: /^[a-z]{3,12}$/ }   /* 26 Dec 2026, assets/read.js */
   };
   /* ISX.view → the tab's address name, the same words the page writes in its links (#circuit, #profit …) */
   var SLUG = { map: 'circuit', fin: 'simulator', profit: 'profit', story: 'imperial-arm', arm: 'elite-network' };

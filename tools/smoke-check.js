@@ -27,8 +27,8 @@ const COUNTER = ['cloud.umami.is', 'api-gateway.umami.dev'];
 const allow = opt('allow').split(',').filter(Boolean).concat(COUNTER);
 const live = args.includes('--live-tracker');
 const stub = require('path').join(__dirname, 'umami-stub.js');
-const EVENT_NAMES = ['tab', 'story_start', 'story_step', 'story_end', 'explore_start', 'ask_bmc_click', 'ask_substack_click', 'ask_view', 'skin_change', 'sound_on'];
-const PROP_KEYS = ['name', 'step', 'skin', 'slot', 'v'];
+const EVENT_NAMES = ['tab', 'story_start', 'story_step', 'story_end', 'explore_start', 'ask_bmc_click', 'ask_substack_click', 'ask_view', 'skin_change', 'sound_on', 'click'];
+const PROP_KEYS = ['name', 'step', 'skin', 'slot', 'v', 'what', 'id', 'at'];
 const sent = [];   /* every event the page handed to the counter, from its posts to /api/send */
 const only = opt('only');
 const serve = args.filter(x => x.startsWith('--serve=')).map(x => x.slice(8).split(/=(.+)/).slice(0, 2));
@@ -146,7 +146,7 @@ const url = hash => base.replace(/#.*$/, '') + hash;
       const tabs7 = sent.filter(e => e.name === 'tab');
       ok(`7 · ${tag}: the page sent \`tab\` events to the counter (stand-in)`, tabs7.length >= 6, { sent: sent.length });
       const bad = sent.filter(e => e.bad || !EVENT_NAMES.includes(e.name) || Object.keys(e).some(k => !['website', 'name', 'data'].includes(k)) ||
-        Object.keys(e.data || {}).some(k => !PROP_KEYS.includes(k) || !/^[a-z0-9_-]{1,24}$/.test(String(e.data[k]))));
+        Object.keys(e.data || {}).some(k => !PROP_KEYS.includes(k) || !/^[a-z0-9_-]{1,60}$/.test(String(e.data[k]))));
       ok(`7 · ${tag}: every event carries a listed name and only listed properties (tab, step, skin, slot, v), short lowercase tokens: no personal data`, !bad.length, bad.slice(0, 4));
       sent.length = 0;
     }
