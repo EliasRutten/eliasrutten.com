@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Refresh assets/reading.json from Substack (run daily by .github/workflows/reading.yml).
 Keeps the posts already listed, adds new ones and updates each title, date and Free/Paid mark."""
-import json, pathlib, urllib.request
+import json, pathlib, subprocess
 
 API = 'https://eliasrutten.substack.com/api/v1/archive?sort=new&limit=12'
 OUT = pathlib.Path(__file__).resolve().parent.parent / 'assets' / 'reading.json'
@@ -10,9 +10,8 @@ SKIP = {'its-either-fascism-or-redistribution'}
 
 
 def main():
-    req = urllib.request.Request(API, headers={'User-Agent': 'eliasrutten.com reading list'})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        data = json.load(r)
+    # plain curl: Substack answers it from GitHub's runners and refuses Python's own client (tried 26 Dec 2026)
+    data = json.loads(subprocess.run(['curl', '-fsS', '-m', '60', API], check=True, capture_output=True).stdout)
     posts = data['posts'] if isinstance(data, dict) else data
     if not posts:
         raise SystemExit('Substack returned no posts; the list is left as it is.')
