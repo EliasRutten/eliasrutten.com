@@ -62,7 +62,7 @@
     var thesis = s === THESIS || /preliminary (thesis|analysis)/i.test(txt) || n.matches('[data-an="start-thesis"], [data-tb="thesis"]');
     if (thesis) {
       if (page === 'home' && n.closest('article')) return;   /* the card says it once, above its title */
-      if (!n.querySelector('.rd-pp') && !/partly paid/i.test(txt) && txt.trim() && !n.closest('.rd-list, #ix-list, h3, h4')) { n.appendChild(el('small', 'rd-pp', 'Partly paid')); n.classList.add('rd-host'); }
+      if (!n.querySelector('.rd-pp') && !/partly paid/i.test(txt) && txt.trim() && !n.closest('.rd-list, #ix-list, h3, h4')) { n.appendChild(el('small', 'rd-pp', 'Partly paid')); n.classList.add('rd-host'); if (getComputedStyle(n).position === 'static') n.style.position = 'relative'; }
       return;
     }
     if (!s || !label(s) || !txt.trim() || n.querySelector('.rd-tag') || /\b(free|paid)\b/i.test(txt) || n.closest('.rd-list, #ix-list, article, svg')) return;

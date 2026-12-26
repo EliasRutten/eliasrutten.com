@@ -53,7 +53,6 @@
 #isx-root .rd-cup a { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid rgba(255, 255, 255, .25); border-radius: 99px; color: inherit; font-size: 12px; text-decoration: none; }
 #isx-root .rd-slot { max-width: 460px; }
 :root .rd-host { overflow: visible !important; }
-:where(.rd-host) { position: relative; }
 /* “Partly paid” is a small label on the edge of the thesis button, so no button changes size */
 html .rd-host > .rd-pp.rd-pp { display: block !important; position: absolute; top: -8px; right: 10px; left: auto; bottom: auto; margin: 0; padding: 1px 6px; width: auto; border-radius: 99px; border: 1px solid #ffd27a; background: #10151f; color: #ffd27a; font: 600 8.5px/1.4 "Saira", system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; opacity: 1; z-index: 2; pointer-events: none; }
 /* the story's sign-up card sits in the free corner above the console */
