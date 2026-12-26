@@ -165,3 +165,22 @@
 }
 body.rm #box > .pop, body.rm #navl button, body.rm #next { animation: none !important; transition: none; }
 @media (prefers-reduced-motion: reduce) { #box > .pop:not([hidden]) { animation: none !important; } }
+
+/* 26 Dec 2026 · in-app browsers (Elias: “the text also cuts off a bit in in-app browsers”): their bars leave a short window and they may enlarge the
+   text. The text now sizes Max's door instead of hanging inside it, nothing in the column shrinks below its text, and the foot no longer lies over the
+   doors: when it does not all fit, the page scrolls. */
+@media (max-width: 640px) {
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  #start:not(.ps-about) > * { flex-shrink: 0; }
+  #start:not(.ps-about) > .sroute { flex: 1 0 auto; min-height: min-content; }
+  #start:not(.ps-about) > .sown { position: static; }
+  #start .sr1 { flex: 1 0 auto; }
+  #start .sport[data-w="story"] { display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; }
+  #start .ps-txt { position: relative; left: auto; bottom: auto; flex: none; box-sizing: border-box; margin: 0 0 0 16px; padding: 58px 0 16px; }
+  #start .ps-txt em { left: 9.9em; }
+  #start .sown .sport.sownb, #start .ps-more { height: auto; padding-top: 6px; padding-bottom: 6px; white-space: normal; text-align: center; }
+}
+@media (max-width: 640px) and (max-height: 690px) {
+  #start .smrow .ssnd { left: auto; right: 8px; }   /* a low door: the switch leaves the title's corner */
+  #start .ps-txt { padding: 14px 0 13px; }
+}
