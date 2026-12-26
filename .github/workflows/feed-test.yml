@@ -1,0 +1,8 @@
+name: feed test
+on: { push: { branches: [wip/feed-test] } }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/reading-update.py && echo RAN-OK && git diff --stat && git diff assets/reading.json | head -60
