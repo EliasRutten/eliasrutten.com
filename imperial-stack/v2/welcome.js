@@ -57,7 +57,7 @@
     { h: 'Washington keeps the loop turning.', p: 'Foreign central banks are selling US debt. So Washington manufactures demand for it and keeps the bond market calm, and the build-out can borrow cheaply.',
       f: function () { return live('off').v || val(X.steps[8].fig); }, u: function () { return 'in Treasuries held by foreign central banks, ' + (live('off').d || 'Aug 2025 → Aug 2026').replace(' → ', ' to '); }, c: STATE, on: ['USA'], pov: [48, -78, 2.05], ph: [46, -80, 2.1] }
   ];
-  var IMG = '/imperial-stack/story/img/', STORY = '/imperial-stack/story/?begin';
+  var IMG = '/imperial-stack/story/img/', STORY = '/imperial-stack/story/#begin';
   var DOORS = [
     { k: 'max', img: 'max-2.jpg', t: 'Let Max take you through it', l: 'The whole loop in ten steps, told by Max Moat, a tech tycoon with a jet.', m: 'The story · about 20 minutes', href: STORY },
     { k: 'own', t: 'Explore on my own', l: 'The live globe is yours: every flow, figure and source.', m: 'The Circuit' },
@@ -107,9 +107,9 @@
     var hub = function (k, t, c, ll) { lab(ll || LL[k], t, null, 'hub', .03, 1e9); G.points.push({ ll: LL[k], alt: .02, rad: .5, color: '#ffffff' }); if (!X.reduce) G.rings.push({ ll: LL[k], color: c || '#ffffff', r: 4, speed: 1.2, period: 1900 }); };
     var i = state === 'doors' ? N - 1 : at;
     if (i === 0) {   /* two columns on one scale: what the world holds of Wall Street, and of Washington's debt */
-      var top = .42, low = top * 9.3 / 22.2, A = [38.5, -83], B = [38.5, -107];
+      var brief = small || window.innerWidth < 1280, top = .42, low = top * 9.3 / 22.2, A = [38.5, -83], B = [38.5, -107];
       G.points.push({ ll: A, alt: top, rad: 1.1, color: GOLD, label: '' }, { ll: B, alt: low, rad: 1.1, color: '#9fb4c8', label: '' });
-      lab([38.5, small ? -64 : -58], small ? 'US shares' : 'US shares held abroad', val(X.steps[0].fig), 'hub', top + .05, 2e9); lab([38.5, small ? -131 : -138], small ? 'Treasuries' : 'Treasuries held abroad', '$9.3tn', 'hub', low + .05, 1e9);
+      lab([38.5, brief ? -64 : -58], brief ? 'US shares' : 'US shares held abroad', val(X.steps[0].fig), 'hub', top + .05, 2e9); lab([38.5, brief ? -131 : -138], brief ? 'Treasuries' : 'Treasuries held abroad', '$9.3tn', 'hub', low + .05, 1e9);
     } else if (i === 1) {
       flowsOf('rent', 9, .28, 1).forEach(function (f) { arc(G, f.from, f.to, f.k, PINK); lab(LL[f.from], U.NAME(f.from), U.fmtBn(f.v), '', .03, 1e6 + f.v); });
       hub('PLAT', 'Silicon Valley', PINK);

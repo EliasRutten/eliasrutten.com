@@ -57,7 +57,7 @@ const HELD = ['#isx-cmd', '#isx-tabs', '#isx-legbox', '#isx-zoom', '#isx-resbar'
     p = await at(); await p.click('.fv-order'); await p.waitForTimeout(3500); s = await W(p); ok('“The order” opens the order, on its introduction', s.view === 'profit' && !!(await p.$('#en4-land, .orr-en-on, .en4-landing')), s); await done(p);
     p = await at(); await p.click('.fv-mach'); await p.waitForTimeout(3500); s = await W(p); ok('“The Machinery” opens it, with T. Bill', s.view === 'fin' && await p.evaluate(() => ISX.tbill.on || !!document.querySelector('.tdv, .tbl')), s); await done(p);
     p = await at(); await p.click('.fv-max'); await p.waitForURL(/\/story\//, { timeout: 15000 }); await p.waitForFunction(() => window.__ready && !document.body.classList.contains('prestart'), null, { timeout: 90000 }).catch(() => 0); await p.waitForTimeout(1200);
-    ok('“Let Max take you through it” begins the story at once, without the start screen', await p.evaluate(() => !document.body.classList.contains('prestart') && !document.documentElement.classList.contains('st-go') && !/begin/.test(location.search))); await done(p); }
+    ok('“Let Max take you through it” begins the story at once, without the start screen', await p.evaluate(() => !document.body.classList.contains('prestart') && !document.documentElement.classList.contains('st-go') && !/begin/.test(location.href))); await done(p); }
 
   if (want(4)) { console.log('4 · leaving, and coming back');
     let p = await page(); await film(p); await p.click('.fv-skip:not(.fv-again)'); await out(p); let s = await W(p); ok('“Skip to the map” brings in the whole map', s.state === 'done' && !s.staged && s.key === 'toured' && (await seen(p, HELD)).length >= 9, s);
