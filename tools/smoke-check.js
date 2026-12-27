@@ -16,7 +16,7 @@
      3 every tab in the strip draws: one scene shows, it has size, and it holds drawn content (counted, never typed)
      4 the profit dollar's orbit has bodies (ISX.profit.state.orbit > 0)
      5 the firm web opens (#circuit/firms: ISX.firms.isOpen, firms drawn)
-     6 a first visit gets an entry screen: the Circuit's welcome on the bare map, and a tab's entry screen on #profit
+     6 a first visit gets an entry screen: the Circuit's one-minute opening on the bare map, and a tab's entry screen on #profit
    Reduced motion is off on purpose: a build that only boots under reduced motion is not a working build.
    Prints PASS and FAIL lines like the other checks; exits 1 on a failure. Aim: under 5 minutes. */
 const { chromium } = require('playwright');
@@ -122,9 +122,9 @@ const url = hash => base.replace(/#.*$/, '') + hash;
     p = await open('#circuit', false, false);   /* SJ-17: the plain address sends a first visitor to the story (SJ-10); #circuit is the Circuit's front door */
     await p.waitForFunction(() => window.ISX && ISX.booted, null, { timeout: 60000 });
     const wl = await p.evaluate(() => document.getElementById('isx-root').classList.contains('wl-stage'));
-    await p.mouse.click(Math.round(w / 2), Math.round(h / 2));   /* a press during the fly-in goes straight to the tour (SJ-17: no welcome card) */
+    await p.mouse.click(Math.round(w / 2), Math.round(h / 2));   /* a press during the fly-in goes straight to the opening (v2/welcome.js) */
     const w1 = await p.waitForFunction(() => ISX.tour && ISX.tour.on && !document.querySelector('#isx-wl'), null, { timeout: 30000 }).then(() => true).catch(() => false);
-    ok(`6 · ${tag}: a first visit to the bare page goes straight into the tour`, wl && w1, { stage: wl, tour: w1 });
+    ok(`6 · ${tag}: a first visit to the bare page starts the one-minute opening`, wl && w1, { stage: wl, tour: w1 });
     await close(p);
     p = await open('#profit', false, false);
     await p.waitForFunction(() => window.ISX && ISX.booted, null, { timeout: 60000 });
