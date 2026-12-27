@@ -29,15 +29,17 @@
     CFG = cfg;
     const CTY = ISX.data.CTY;
     const bloc = iso => { const c = CTY[iso]; if (!c) return null; if (c.waico && c.pax) return 'both'; if (c.waico) return 'waico'; if (c.endorse) return 'endorse'; if (c.pax || c.eu) return 'pax'; return null; };
-    const subject = (iso, f) => { if (f && f.properties.__far) return 0; const k = ISX.steps[ISX.step] && ISX.steps[ISX.step].key; if (ISX.view !== 'map') return 0; if (k === 'rent') return EUR.has(iso) ? 1 : iso === 'USA' ? 2 : 0; return 0; };
+    /* 27 Dec 2026: while the opening runs (v2/welcome.js) only its own countries carry colour; the blocs wait for the map itself */
+    const film = () => (ISX.view === 'map' && ISX.welcome && ISX.welcome.film) || null;
+    const subject = (iso, f) => { if (f && f.properties.__far) return 0; const F = film(); if (F) return F.on.indexOf(iso) >= 0 ? 1 : iso === 'USA' ? 2 : 0; const k = ISX.steps[ISX.step] && ISX.steps[ISX.step].key; if (ISX.view !== 'map') return 0; if (k === 'rent') return EUR.has(iso) ? 1 : iso === 'USA' ? 2 : 0; return 0; };
     const hue = c => (CFG.hue ? CFG.hue(c) : c);
-    const stepCol = () => hue((ISX.steps[ISX.step] || {}).c || '#e4ebf1');
+    const stepCol = () => hue((film() || ISX.steps[ISX.step] || {}).c || '#e4ebf1');
     const special = iso => iso && (iso === ISX.sel.iso);
     const W = {
-      polygonCapColor: (f, base) => { const c = CFG, iso = f.properties.iso; if (c.capOf && !special(iso)) { const v = c.capOf(iso, bloc(iso), subject(iso, f), CTY[iso]); if (v) return v; } if (special(iso) || /255,\s*255,\s*255/.test(base || '') && /\.5\d?\)$/.test(base)) return base; const s = subject(iso, f), b = bloc(iso);
+      polygonCapColor: (f, base) => { const c = CFG, iso = f.properties.iso; if (film()) { const s = subject(iso, f); return s === 1 ? A(stepCol(), c.subjectFill || .3) : s === 2 ? c.landUS || c.land : c.land; } if (c.capOf && !special(iso)) { const v = c.capOf(iso, bloc(iso), subject(iso, f), CTY[iso]); if (v) return v; } if (special(iso) || /255,\s*255,\s*255/.test(base || '') && /\.5\d?\)$/.test(base)) return base; const s = subject(iso, f), b = bloc(iso);
         if (s === 1) return A(stepCol(), c.subjectFill); if (s === 2) return c.landUS || c.land;
         if (b && c.blocFill) return A(c[b] || c.pax, c.blocFill); return iso === 'USA' ? (c.landUS || c.land) : c.land; },
-      polygonStrokeColor: (f, base) => { const c = CFG, iso = f.properties.iso; if (special(iso)) return base; if (c.strokeOf) { const v = c.strokeOf(iso, bloc(iso), subject(iso, f), CTY[iso]); if (v) return v; } const s = subject(iso, f), b = bloc(iso), y = CTY[iso];
+      polygonStrokeColor: (f, base) => { const c = CFG, iso = f.properties.iso; if (film()) { const s = subject(iso, f); return s === 1 ? A(stepCol(), c.subjectStroke || .95) : s === 2 ? c.usStroke || c.coast : c.coast; } if (special(iso)) return base; if (c.strokeOf) { const v = c.strokeOf(iso, bloc(iso), subject(iso, f), CTY[iso]); if (v) return v; } const s = subject(iso, f), b = bloc(iso), y = CTY[iso];
         if (s === 1 && c.subjectStroke) return A(stepCol(), c.subjectStroke);
         if (s === 2 && c.usStroke) return c.usStroke; if (y && y.ai && c.ai) return c.ai; if (b) return c[b] || c.pax; return c.coast; },
       polygonSideColor: (f) => (CFG.side ? CFG.side(f.properties.iso, bloc(f.properties.iso), CTY[f.properties.iso]) : null),   /* no walls unless a look asks (RD-1: this is where the speed came from) */
