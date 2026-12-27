@@ -1,4 +1,4 @@
-/* eliasrutten.com · read.js: the Read list, Free/Paid marks, the sign-up form at the four ends, Substack Notes and click counts.
+/* eliasrutten.com · read.js: the Read list, Free/Paid marks, the sign-up form (on request), Substack Notes and click counts.
    One file for the homepage, the map and the story. No cookies and no storage. The list comes from assets/reading.json,
    which .github/workflows/reading.yml refreshes from Substack every day. */
 (function () {
@@ -62,7 +62,11 @@
     var thesis = s === THESIS || /preliminary (thesis|analysis)/i.test(txt) || n.matches('[data-an="start-thesis"], [data-tb="thesis"]');
     if (thesis) {
       if (page === 'home' && n.closest('article')) return;   /* the card says it once, above its title */
-      if (!n.querySelector('.rd-pp') && !/partly paid/i.test(txt) && txt.trim() && !n.closest('.rd-list, #ix-list, h3, h4')) { n.appendChild(el('small', 'rd-pp', 'Partly paid')); n.classList.add('rd-host'); if (getComputedStyle(n).position === 'static') n.style.position = 'relative'; }
+      if (!n.querySelector('.rd-pp') && !/partly paid/i.test(txt) && txt.trim() && !n.closest('.rd-list, #ix-list, h3, h4')) {
+        /* 27 Dec 2026: a line of its own under the button's words, never over them (it was a pill on the button's edge) */
+        var words = n.querySelector('.et') || [].filter.call(n.querySelectorAll('span'), function (x) { return /thesis|analysis/i.test(x.textContent) && !x.querySelector('span'); })[0] || n, pp = el('small', 'rd-pp', 'Partly paid');
+        words.insertBefore(pp, words.querySelector('.rel')); n.classList.add('rd-host');
+      }
       return;
     }
     if (!s || !label(s) || !txt.trim() || n.querySelector('.rd-tag') || /\b(free|paid)\b/i.test(txt) || n.closest('.rd-list, #ix-list, article, svg')) return;
@@ -119,38 +123,47 @@
   function form() {
     var f = el('iframe', 'rd-embed'); f.src = SUB + '/embed'; f.title = 'Subscribe to Power, Profit & Politics'; f.loading = 'lazy'; f.setAttribute('scrolling', 'no'); return f;
   }
-  var card = null, cardKey = '', closed = {};
-  var phone = function () { return window.matchMedia('(max-width: 700px), (max-height: 560px)').matches; };
-  function hideCard() { if (card) { card.remove(); card = null; cardKey = ''; } }
-  /* a card beside the end screen (on a phone: one line that unfolds in place) */
-  function showCard(key, host, extra, title) {
-    if (cardKey === key || closed[key]) return; hideCard(); cardKey = key;
-    card = el('aside', 'rd-card rd-at-' + key, '<div class="rd-h"><button type="button" class="rd-open">' + (title || 'Subscribe with your email') + '</button><button type="button" class="rd-x" aria-label="Close">×</button></div><div class="rd-body"></div>');
-    card.setAttribute('aria-label', 'Subscribe');
-    var body = card.querySelector('.rd-body'), open = card.querySelector('.rd-open');
-    function set(on) { card.classList.toggle('is-open', on); open.setAttribute('aria-expanded', String(on)); if (on && !body.querySelector('iframe')) body.insertBefore(form(), body.firstChild); }
-    if (extra) { body.appendChild(extra); extra.addEventListener('click', function (e) { if (phone() && e.target.closest('[data-remind]')) set(false); }); }
-    set(key !== 'ring' && !phone() || key === 'asked');   /* on the ring, and in the Machinery on a phone, it folds to one line: the doors and buttons stay clear */
-    open.addEventListener('click', function () { set(!card.classList.contains('is-open')); });
-    card.querySelector('.rd-x').addEventListener('click', function () { closed[key] = 1; hideCard(); });
-    ['keydown', 'pointerdown', 'pointerup', 'wheel', 'touchstart'].forEach(function (t) { card.addEventListener(t, function (e) { e.stopPropagation(); }, { passive: true }); });
-    (host || doc.body).appendChild(card);
+  /* 27 Dec 2026 (Elias: “It mustnt get in the way”): nothing opens by itself. At the end of the loop, on T. Bill's last page and at the story's end
+     there is one small “Subscribe” in the row that is already there; it covers nothing. A press opens the form beside it; ×, Escape, a press
+     outside, or the same button closes it. One form at a time. */
+  var card = null, from = null;
+  function hideCard(back) {
+    if (!card) return; card.remove(); card = null;
+    var f = from; from = null; if (f) { f.setAttribute('aria-expanded', 'false'); if (back && f.isConnected) { try { f.focus({ preventScroll: true }); } catch (e) { /* no focus */ } } }
   }
-
-  /* any “Subscribe” link on the map or in the story opens the form in place: nobody leaves to subscribe */
-  if (page !== 'home') doc.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href*="eliasrutten.substack.com/subscribe"]');
-    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
-    e.preventDefault(); delete closed.asked; showCard('asked');
-  }, true);
-
-  /* the Machinery, after decision 4 (v2/tbill.js calls this on the briefing's last page): the form, the coffee, the reminder, the newest piece */
-  function after4(on) {
-    if (!on) return;
-    var x = el('div', 'rd-more', '<div class="rd-row"><button type="button" class="rd-b" data-remind="tab">Set a reminder</button><a class="rd-b" href="' + BMC + '" target="_blank" rel="noopener"><span aria-hidden="true">☕</span> Support this map</a></div>'
+  function extras(key) {   /* the Machinery keeps its asks in the same pop-up: coffee, the reminder, the newest piece */
+    if (key !== 'machinery') return null;
+    return el('div', 'rd-more', '<div class="rd-row"><button type="button" class="rd-b" data-remind="tab">Set a reminder</button><a class="rd-b" href="' + BMC + '" target="_blank" rel="noopener"><span aria-hidden="true">☕</span> Support this map</a></div>'
       + '<a class="rd-piece" href="' + SUB + '/p/ai-is-ending-the-nation-state" target="_blank" rel="noopener">Read: AI Is Ending the Nation-State</a>');
-    showCard('machinery', root, x, 'Subscribe, support or set a reminder');
   }
+  function openCard(key, by) {
+    var again = card && from === by; hideCard(again); if (again) return;
+    from = by || null; if (from) { from.setAttribute('aria-haspopup', 'dialog'); from.setAttribute('aria-expanded', 'true'); }
+    card = el('aside', 'rd-card', '<div class="rd-h"><strong>Subscribe</strong><button type="button" class="rd-x" aria-label="Close">×</button></div><div class="rd-body"></div>');
+    card.setAttribute('role', 'dialog'); card.setAttribute('aria-label', 'Subscribe');
+    var body = card.querySelector('.rd-body'), x = extras(key); body.appendChild(form());
+    if (x) { body.appendChild(x); x.addEventListener('click', function (e) { if (e.target.closest('[data-remind]')) setTimeout(hideCard, 0); }); }
+    card.querySelector('.rd-x').addEventListener('click', function () { hideCard(true); });
+    ['click', 'keydown', 'pointerup', 'wheel', 'touchstart'].forEach(function (t) { card.addEventListener(t, function (e) { if (t === 'click' && e.target.closest('[data-remind]')) return; e.stopPropagation(); }, { passive: true }); });
+    (root || doc.body).appendChild(card); seat(); card.querySelector('.rd-x').focus({ preventScroll: true });
+  }
+  /* beside the button that opened it, whole in the window at every size */
+  function seat() {
+    if (!card) return; var W = window.innerWidth, H = window.innerHeight, w = card.offsetWidth, h = card.offsetHeight, r = from && from.isConnected ? from.getBoundingClientRect() : null, m = 8;
+    if (!r || !r.width) r = { left: W / 2, right: W / 2, top: H / 2, bottom: H / 2 };
+    var y = r.top - h - m >= m ? r.top - h - m : r.bottom + m + h <= H - m ? r.bottom + m : (H - h) / 2;
+    card.style.left = Math.round(Math.max(m, Math.min(W - w - m, r.left + (r.right - r.left) / 2 - w / 2))) + 'px'; card.style.top = Math.round(Math.max(m, y)) + 'px';
+  }
+  window.addEventListener('resize', seat);
+  doc.addEventListener('pointerdown', function (e) { if (card && !card.contains(e.target) && !(from && from.contains(e.target))) hideCard(); }, true);
+  window.addEventListener('keydown', function (e) { if (card && e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); hideCard(true); } }, true);
+
+  /* any “Subscribe” on the map or in the story opens the form in place: nobody leaves to subscribe */
+  if (page !== 'home') doc.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('[data-rd-sub], a[href*="eliasrutten.substack.com/subscribe"]');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault(); e.stopPropagation(); openCard(a.getAttribute('data-rd-sub') || 'asked', a);
+  }, true);
 
   /* ---------- Substack Notes ---------- */
   function copy(t) {
@@ -160,7 +173,7 @@
   /* Substack takes no prefilled note from a link, so the text goes to the clipboard and Notes opens */
   function notes(text, done) { var p = copy(text); window.open(NOTES, '_blank', 'noopener'); count('share', 'notes'); p.then(done || function () {}); }
 
-  window.RD = { after4: after4, notes: notes, count: count, form: form, hideCard: hideCard };
+  window.RD = { notes: notes, count: count, form: form, hideCard: hideCard };
 
   /* ---------- the homepage's “More writing” list: the same list ---------- */
   function home() {
@@ -201,14 +214,20 @@
     var n = el('div', 'rd-nogl', '<div><h1>This story needs 3D graphics</h1><p>Your browser has them switched off (WebGL). The Circuit shows the same loop without them.</p><a href="/imperial-stack/?map#circuit">Open the Circuit</a></div>');
     n.setAttribute('role', 'alertdialog'); doc.body.appendChild(n);
   }
+  /* the end of the loop: “Subscribe” stands at the right end of the ring card's own title line */
+  function ringSub() {
+    var on = view() === 'map' && root.classList.contains('ring-on'), t = doc.getElementById('isx-t-h'), b = doc.getElementById('rd-ring');
+    if (!on || !t) { if (b) { if (from === b) hideCard(); b.remove(); } return; }
+    if (!b) { b = el('button', 'rd-sub', 'Subscribe'); b.type = 'button'; b.id = 'rd-ring'; b.setAttribute('data-rd-sub', 'ring'); b.setAttribute('aria-haspopup', 'dialog'); b.setAttribute('aria-expanded', 'false'); }
+    if (b.nextSibling !== t) t.parentNode.insertBefore(b, t);
+  }
   function mapHooks() {
     if (page !== 'map' || !root) return;
     var was = view(), raf = 0;
     function check() {
       raf = 0; place();
       if (view() !== was) { was = view(); hideCard(); shut(); }
-      if (view() === 'map' && root.classList.contains('ring-on')) showCard('ring', root);
-      else if (cardKey === 'ring') hideCard();
+      ringSub();
       /* the Machinery's energy column carries its piece, just under the column (a phone's map is too small to read it: there it is in the Read list) */
       var z = view() === 'fin' && doc.querySelector('#isx-root g.fzg[data-z="energy"]');
       if (z && !z.querySelector('.rd-energy')) {
@@ -223,11 +242,6 @@
     new MutationObserver(later).observe(root, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'hidden'] });
     window.addEventListener('resize', later);
   }
-  /* the story builds its end card late, so the same two-second look that places the button watches it */
-  function storyEnd() {
-    var end = doc.getElementById('endcard');
-    if (end && end.classList.contains('on') && !phone()) showCard('story'); else if (cardKey === 'story') hideCard();
-  }
   function start() {
     noGL();
     makeReadWhenReady();
@@ -240,7 +254,7 @@
   function makeReadWhenReady() {
     if (page === 'home') return;
     makeRead(); mapHooks(); setTimeout(place, 1500); window.addEventListener('resize', place);
-    if (page === 'story') setInterval(function () { place(); storyEnd(); }, 2000);
+    if (page === 'story') setInterval(place, 2000);
   }
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', start); else start();
 })();

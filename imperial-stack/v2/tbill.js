@@ -242,7 +242,7 @@
       if (p.note) parts.mt.textContent = p.note;
       /* one way on, the bar's: no second “Brief me” or “Open the decision” beside his words */
       if (pg.part === 'printer') { S.printer = true; parts.pr.textContent = D.printer.k; parts.pr.hidden = false; parts.pick.innerHTML = '<button type="button" class="tb-b" data-mpo>' + esc(D.printer.go) + '</button>'; }
-      else if (pg.end) { parts.pick.innerHTML = '<button type="button" class="tb-b tb-go" data-tb="thesis">Read the preliminary thesis</button>'; }
+      else if (pg.end) { parts.pick.innerHTML = '<button type="button" class="tb-b tb-go" data-tb="thesis">Read the preliminary thesis</button><button type="button" class="rd-sub" data-rd-sub="machinery" aria-haspopup="dialog" aria-expanded="false">Subscribe</button>'; }
       type(p.s, { whole: how === 'back', cue: p.cue });   /* after the buttons: his words take the room they leave */
       if (p.thesis) { S.thesis = true; }
       if (p.src) source(p.src);
@@ -262,7 +262,7 @@
       line.classList.add('is-more');
     }
     root.classList.toggle('tb-th', S.thesis);
-    if (window.RD) { if (pg.end) window.RD.after4(true); else window.RD.hideCard(); }   /* the asks come after decision 4 */
+    if (window.RD) window.RD.hideCard();   /* the asks (form, coffee, reminder, newest piece) wait behind “Subscribe” on his last page */
     bar(); emit('page', pg);
   }
   function nextK(k, d) { var q = S.seq; k += d; while (q[k] && !valid(q[k])) k += d; return k; }
