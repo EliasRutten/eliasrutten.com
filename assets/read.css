@@ -55,7 +55,7 @@
 #isx-root .kicker .rd-btn { margin-left: 0; padding: 0 7px; min-height: 24px; font-size: 10.5px; letter-spacing: .06em; }
 #isx-root #en6-top .rd-btn { margin-right: 10px; border: 1px solid rgba(255, 210, 122, .55); color: #ffd27a; }
 /* phone: one row, as before. Read gets its own column; the two right-hand buttons close up to make the room. */
-@media (max-width: 700px) {
+@media (max-width: 700px), (min-width: 701px) and (max-width: 1000px) and (max-height: 500px) and (orientation: landscape) {
   html #isx-root.rd-in .hud-top { grid-template-columns: 40px minmax(0, 1fr) auto auto auto auto !important; column-gap: 2px !important; }
   html #isx-root.rd-in .hud-top .rd-btn { grid-area: 1 / 4; position: static; margin: 0; width: 44px; min-height: 44px; padding: 0; border: 0; background: none; font-size: 10.5px; letter-spacing: .02em; }
   html #isx-root.rd-in .hud-top .rd-btn::before { content: ""; position: absolute; width: 40px; height: 28px; border: 1px solid rgba(255, 210, 122, .55); border-radius: 99px; pointer-events: none; }
@@ -93,3 +93,8 @@ html #isx-root .rd-host .rd-pp ~ .rel { order: 2; }
 #isx-root .rd-energy { cursor: pointer; pointer-events: auto; }
 #isx-root .rd-energy text { fill: #ffd27a; font: 600 10.5px "Saira", system-ui, sans-serif; letter-spacing: .02em; text-decoration: underline; }
 @media (max-width: 700px) { #isx-root .rd-energy { display: none; } }
+/* a phone held sideways: “Subscribe” on the ring keeps its look and gets a finger-sized tap area */
+@media (min-width: 701px) and (max-width: 1000px) and (max-height: 500px) and (orientation: landscape) {
+  #isx-root #rd-ring { min-height: 44px; margin-block: -9px; border: 0; background: none; }
+  #isx-root #rd-ring::before { content: ""; position: absolute; inset: 8px 0; border: 1px solid rgba(255, 210, 122, .55); border-radius: 99px; }
+}
