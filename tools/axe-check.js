@@ -458,7 +458,7 @@ const base = process.argv[2] || 'http://127.0.0.1:8731/imperial-stack/';
     /* EN-5c-pick4 (17 Dec 2026): the ledger turned; 1944's 44 delegations; a card open (the Moscow Narodny Bank); Mexico's charts; the 2014 card */
     await run('EN-5c-pick4' + t + ': 1945, the ledger turned to dollars', '#profit', seen, w, h, en4('war2', 1));
     await run('EN-5c-pick4' + t + ': 1944, the 44 delegations', '#profit', seen, w, h, en4('y1944'));
-    await run('EN-5c-pick4' + t + ': the eurodollar, a card open', '#profit', seen, w, h, async p => { await deep('l9', 3)(p); await p.evaluate(() => { const b = [...document.querySelectorAll('.en5-ck')].find(e => e.style.visibility !== 'hidden'); if (b) b.click(); }); await p.waitForTimeout(400); });
+    await run('EN-5c-pick4' + t + ': the eurodollar, a card open', '#profit', seen, w, h, async p => { await deep('h9', 3)(p); await p.evaluate(() => { const b = [...document.querySelectorAll('.en5-ck')].find(e => e.style.visibility !== 'hidden'); if (b) b.click(); }); await p.waitForTimeout(400); });
     await run('EN-5c-pick4' + t + ': Mexico 1982, the charts', '#profit', seen, w, h, deep('l11b', 1));
     await run('EN-5c-pick4' + t + ': from 2014, its card', '#profit', seen, w, h, en4('e-14'));
     await run('EN-4' + t + ': “Tell it again”, the choice of depth', '#profit', seen, w, h, async p => { await p.waitForFunction(() => ISX.orrEnLive && ISX.en4, null, { timeout: 30000 }); await p.evaluate(() => ISX.orrEnLive.pick()); await p.waitForTimeout(600); }); }

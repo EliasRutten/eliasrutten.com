@@ -185,9 +185,8 @@
       [{ k: 'view', box: [-90, 25, 30, 62], pbox: [-78, 30, 10, 58] }, { k: 'seat', id: 'lo', at: P.london, n: 'LONDON', d: 'the eurodollar market', side: 'r', cls: 'hub' }, { k: 'seat', id: 'ny', at: P.newyork, n: 'NEW YORK', side: 'b', cls: 'sm' },
        { k: 'leg', id: 'd', a: P.newyork, b: P.london, bow: -.14, g: 'coin', n: 'dollars, offshore', ly: -10, cls: 'ln', ms: 1500 }, { k: 'lab', id: 'r', at: [-22, 36], n: 'OUTSIDE EVERY STATE’S RULEBOOK', d: 'tolerated, then encouraged, by Washington', cls: 'sm' }],
       [{ k: 'lab', id: 'sc', at: [-6, 45.5], n: 'THE STERLING CRISIS · 1957', d: 'London’s bankers turn to dollars', cls: 'ev', la: 'end' }],
-      [{ k: 'view', box: [-78, 30, 62, 64], pbox: [-14, 38, 44, 62] }, { k: 'seat', id: 'mo', at: P.moscow, n: 'MOSCOW', d: 'after Hungary, 1956', side: 'r', cls: 'b' }, { k: 'leg', id: 'sv', a: P.moscow, b: P.london, bow: .18, g: 'coin', n: 'Soviet dollars', ly: -10, cls: 'ln', ms: 1400, delay: 300 },
-       { k: 'lab', id: 'mnb', at: [5, 56.5], n: 'MOSCOW NARODNY BANK', d: 'Soviet dollars, kept in London', cls: 'sm', delay: 1200, card: CARD.mnb, ph: { at: [10, 57.5] } }],
-      [{ k: 'view', box: [-90, 25, 62, 64], pbox: [-78, 30, 44, 62] }, { k: 'leg', id: 'us', a: P.newyork, b: P.london, bow: .2, g: 'coin', n: 'US banks follow, from 1963', ly: 16, cls: 'gd', ms: 1500 },
+      [{ k: 'view', box: [-90, 25, 62, 64], pbox: [-78, 30, 44, 62] }, { k: 'seat', id: 'mo', at: P.moscow, n: 'MOSCOW', side: 'r', cls: 'b' }, { k: 'leg', id: 'sv', a: P.moscow, b: P.london, bow: .18, g: 'coin', n: 'Soviet dollars', ly: -10, cls: 'ln', ms: 1400 },
+       { k: 'leg', id: 'us', a: P.newyork, b: P.london, bow: .2, g: 'coin', n: 'US banks follow, from 1963', ly: 16, cls: 'gd', ms: 1500 },
        { k: 'lab', id: 'iet', at: [-74, 33.5], n: 'INTEREST EQUALIZATION TAX', d: 'US capital controls, July 1963', cls: 'ev' }]],
       cap: [[1, '', 'The eurodollar market', 'Helleiner (1994), pp. 81–91; Daunton (2023), p. 608.']] },
     l10a: { form: 'map', by: 's', pages: [
@@ -432,5 +431,5 @@
   E.end = function () { e0.apply(E, arguments); off(); on = ''; ledger(null); if (MAP) { MAP.destroy(); MAP = null; } if (MINI) { MINI.destroy(); if (MINI.host.parentNode) MINI.host.parentNode.removeChild(MINI.host); MINI = null; } };
   E.intro = function () { var r = i0.apply(E, arguments); if (r) try { introOn(); } catch (e) { if (window.console) console.error(e); } return r; };
   E.landOff = function () { if (INTRO) { INTRO.destroy(); INTRO = null; } return o0.apply(E, arguments); };
-  X.en5Maps = { S: S, intro: introOn };
+  X.en5Maps = { S: S, intro: introOn, CARD: CARD };
 })();

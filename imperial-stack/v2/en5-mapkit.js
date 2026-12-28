@@ -187,7 +187,8 @@
     function cardOff(back) { document.removeEventListener('click', outside, true); window.removeEventListener('keydown', escKey, true); if (!cardEl) return; var it = M.cardOf; if (cardEl.parentNode) cardEl.parentNode.removeChild(cardEl); cardEl = null; M.cardOf = null;
       if (it && it.btn) { it.btn.setAttribute('aria-expanded', 'false'); if (back && it.btn.isConnected) it.btn.focus({ preventScroll: true }); } }
     function placeCard() { if (!cardEl || !M.cardOf) return; var b = M.cardOf.btn, R = hostRect(), w = cardEl.offsetWidth, h = cardEl.offsetHeight, x = parseFloat(b.dataset.x) || 0, y = parseFloat(b.dataset.y) || 0;
-      var l = x + 18 + w > R.w - 8 ? x - 18 - w : x + 18; cardEl.style.left = Math.max(8, Math.min(R.w - w - 8, l)) + 'px'; cardEl.style.top = Math.max(8, Math.min(R.h - h - 8, y - 22)) + 'px'; }
+      var l = x + 18 + w > R.w - 8 ? x - 18 - w : x + 18; cardEl.style.left = Math.max(8, Math.min(R.w - w - 8, l)) + 'px'; var nb = document.getElementById('isx-nrb'), fl = nb && nb.offsetHeight ? Math.min(R.h, nb.getBoundingClientRect().top - host.getBoundingClientRect().top) : R.h;   /* the card ends above the box of words, its source line too (28 Dec) */
+      cardEl.style.top = Math.max(8, Math.min(fl - h - 8, y - 22)) + 'px'; }
     M.cardOff = cardOff;
     /* set the list: items keep their element (and their start) when their id stays; a new id arrives now; an id gone leaves */
     M.set = function (list, opt) {

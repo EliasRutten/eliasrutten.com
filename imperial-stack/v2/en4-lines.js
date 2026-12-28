@@ -124,8 +124,7 @@
       'The absorber of that era was the American state itself, sending dollars abroad.'], [['Marshall aid', 'bwM'], ['The pegs of 1949', 'bwP']]],
     ['l9', 'London, the hub', 'two', 'telex', '1960', ['This offshore pool of dollars, the eurodollar market, sat outside every state’s rulebook, and Washington tolerated and then encouraged it.',
       'It began in London in the late 1950s. After the sterling crisis of 1957, London’s bankers turned to lending in dollars, and the Bank of England encouraged them.',
-      'Soviet-bloc dollars came too. After the invasion of Hungary in 1956 had shown that dollars in New York could be frozen, the bloc kept them in London.',
-      'When Washington taxed the outflow of capital from 1963, American banks followed the dollars to London, and Washington let them go: the market made the dollar attractive to hold.']],   /* pick4: pages 2–4 drafts, after Helleiner ch. 4 and Daunton ch. 21 */
+      'When Washington taxed the outflow of capital from 1963, American banks followed the dollars to London, and Washington let them go: the market made the dollar attractive to hold.']],   /* pick4: pages 2–3 drafts, after Helleiner ch. 4 and Daunton ch. 21; the page on the bloc's dollars after Hungary, 1956, was cut on 28 Dec (his yes): the scene h9 tells it in his words, v2/en6b-lines.js */
     ['l10', '1971', 'l9', 'telex', '1971', ['In August 1971 the gold link was severed; the world economy remained dollar-centred, now without formal constraint on the US deficit. The result was not the resolution of contradiction but its reorganisation.'], [['the gold link was severed', 'A:nixon']]],
     ['l10a', 'Opening the borders to money', 'l10', 'telex', '1974', [
       'Then Washington chose to open the borders to money. It refused the joint capital controls that Western Europe and Japan proposed in 1972–74, and lifted its own in January 1974.',

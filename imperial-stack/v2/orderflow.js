@@ -32,7 +32,7 @@
     war: [['1914'], ['1914'], ['1914'], ['1917'], ['1918']],
     war2: [['1939'], ['1939', '1945', 'a']],
     two: [['1955']],
-    l9: [['1960'], ['1960', '1957', 'b'], ['1960', '1956', 'b'], ['1963']],
+    l9: [['1960'], ['1960', '1957', 'b'], ['1963']],
     l10a: [['1974'], ['1974', '1971', 'b'], ['1974', '1976–78', 'a']],
     l10b: [['1974', '1973', 'b'], ['1975'], ['1975', 'late 1970s', 'a']],
     l11: [['1975']],
@@ -236,11 +236,10 @@
   function maps() {   /* what has no name goes in front of the page's list: the newest names choose their room first (v2/en5-mapkit.js tidy) */
     var S = X.en5Maps && X.en5Maps.S; if (!S) return; var lo = [-0.13, 51.51], ny = [-74.0, 40.71], wa = [-77.04, 38.91], mo = [37.62, 55.75], gf = [50.1, 26.29], br = [4.35, 50.85], tk = [139.69, 35.69], mx = [-99.13, 19.43], bs = [-47.88, -15.79], ba = [-58.38, -34.6];
     var leg = function (id, o) { Object.keys(S).forEach(function (k) { if (k !== o.s) return; S[k].pages.forEach(function (L) { (L || []).forEach(function (it) { if (it.k === 'leg' && it.id === id) Object.assign(it, o.a); }); }); }); };
-    /* 1960: the dollars keep coming; 1957, sterling's crisis runs out from London; 1956, the road to New York is refused and the bloc's dollars turn to London */
-    leg('d', { s: 'l9', a: { stream: 4, sec: 6 } }); leg('sv', { s: 'l9', a: { stream: 3, sec: 5, delay: 2300 } }); leg('us', { s: 'l9', a: { stream: 5, sec: 4.4 } });
+    /* 1960: the dollars keep coming; 1957, sterling's crisis runs out from London; 1963, the bloc's dollars still come in beside the American banks' */
+    leg('d', { s: 'l9', a: { stream: 4, sec: 6 } }); leg('sv', { s: 'l9', a: { stream: 3, sec: 5 } }); leg('us', { s: 'l9', a: { stream: 5, sec: 4.4 } });
     S.l9.pages[1].unshift({ k: 'pulse', id: 'p57', at: lo, r: 120, ms: 3200, cls: 'red', until: 1 });
-    if (!PH()) S.l9.pages[2].unshift({ k: 'leg', id: 'no', a: mo, b: [-30, 56.5], bow: .1, cls: 'mf no', ms: 1500, delay: 200, until: 2 }, { k: 'stamp', id: 'fz', at: [-30, 56.5], delay: 1650, until: 2, cls: 'red' });
-    S.l9.pages[3].unshift({ k: 'pulse', id: 'p63', at: ny, r: 90, ms: 2600, cls: 'gd' });
+    S.l9.pages[2].unshift({ k: 'pulse', id: 'p63', at: ny, r: 90, ms: 2600, cls: 'gd' });
     /* January 1974: the barrier round the United States opens, and the money crosses both ways */
     S.l10a.pages[0].unshift({ k: 'gate', id: 'gt', at: wa, r: 62, delay: 700 }, { k: 'leg', id: 'o1', a: ny, b: br, bow: -.16, cls: 'ln', ms: 1300, delay: 2600, stream: 3, sec: 5 }, { k: 'leg', id: 'o2', a: br, b: ny, bow: -.16, cls: 'ln', ms: 1300, delay: 3100, stream: 3, sec: 5 });
     S.l10a.pages[1].unshift({ k: 'pulse', id: 'cn', at: wa, r: 150, ms: 3400, cls: 'red', until: 1 });

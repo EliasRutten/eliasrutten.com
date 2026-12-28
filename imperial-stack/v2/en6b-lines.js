@@ -1,5 +1,5 @@
 /* The Imperial Stack v2 · en6b-lines.js (round EN-6b, 28 Dec 2026; handoff claude/handoffs/rounds-27-dec.md, section B; spec prototypes/en-5/EN6-SPEC.md in imperial-stack-work)
-   THE HISTORY THE TELLING SKIPS. This file adds scenes to the order's telling (v2/lines.js, v2/en4-lines.js); no sentence that stood there is changed or taken away. What each
+   THE HISTORY THE TELLING SKIPS. This file adds scenes to the order's telling (v2/lines.js, v2/en4-lines.js); no sentence that stood there is changed or taken away here. On his yes of 28 Dec, two were changed where they stand: the page on Hungary, 1956 (l9) is cut, because h9 tells the Soviet dollars; “Britain’s machine again” (again) now runs backwards. What each
    scene shows is in v2/en6b-scenes.js. Core of the round: the reversal (rev): from 15 August 1971 America runs Britain's machine backwards.
    tag says whose sentence it is: 'v' his, word for word; 'vf' his, with one small change (named in the comment); 'n' a draft for him to rewrite (where src names a source, one of its sentences is his).
    src: T his thesis, From Bretton Woods to Blockchain (§) · U his draft “US dollar flows” · F his essay Multiplex Imperialism (6 Dec draft) · R his Revolutionary Minds draft (11 Dec) · P his post “$200 Oil and World War Four”
