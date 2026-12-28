@@ -1,0 +1,26 @@
+/* The Imperial Stack v2 · en6b.css (round EN-6b, 28 Dec 2026): the drawings of the new scenes, in each era's inks (the variables are v2/orderflow.css's). See v2/en6b-scenes.js */
+#isx-root .orr.en .oi-ev { --cap: #ffd98a; --int: #9fd6e8; --spd: #ffb39c; --nd: #f8f0db; }
+#isx-root .orr.en .oi-ev[data-era="type"] { --cap: #1b1712; --int: #453c31; --spd: #9c2417; --nd: #1b1712; }
+#isx-root .orr.en .oi-ev[data-era="now"] { --cap: #f0c25c; --int: #8fb4ec; --spd: #ff9c80; --nd: #eaf0fa; }
+#isx-root .orr.en .oi-ev :is(.cap6, .int6, .spd6, .cpy6) { fill: none; stroke-width: 3; stroke-linecap: round; }
+#isx-root .orr.en .oi-ev .cap6 { stroke: var(--cap); } #isx-root .orr.en .oi-ev .int6 { stroke: var(--int); stroke-dasharray: 2 7; } #isx-root .orr.en .oi-ev .spd6 { stroke: var(--spd); stroke-dasharray: 11 6; } #isx-root .orr.en .oi-ev .cap6.on { stroke-width: 4.5; } #isx-root .orr.en .oi-ev .cap6.st6 { stroke-dasharray: 20 5 4 5; } #isx-root .orr.en .oi-ev .cpy6 { stroke: #8fe6e0; stroke-dasharray: 2 6; }
+#isx-root .orr.en .oi-ev .hd6 { fill: none; stroke: var(--i); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; } #isx-root .orr.en .oi-ev .wh6 { fill: none; stroke: var(--i); stroke-width: 2.4; stroke-linecap: round; }
+#isx-root .orr.en .oi-ev .nd6 { fill: none; stroke: var(--nd); stroke-width: 2; } #isx-root .orr.en .oi-ev .ni6 { fill: var(--nd); } #isx-root .orr.en .oi-ev .nd6.us { stroke: var(--au); } #isx-root .orr.en .oi-ev .ni6.us { fill: var(--au); } #isx-root .orr.en .oi-ev .nd6.cn { stroke: #8fe6e0; } #isx-root .orr.en .oi-ev .ni6.cn { fill: #8fe6e0; } #isx-root .orr.en .oi-ev .l.cn6 { fill: #a9efea; }
+#isx-root .orr.en .oi-ev .s.hi6 { fill: var(--i); font-weight: 600; }
+#isx-root .orr.en .oi-ev .pile6 { fill: #f0c25c; stroke: #3b2a0c; stroke-width: 1; } #isx-root .orr.en .oi-ev[data-era="type"] .pile6 { fill: #e9dfc6; stroke: #1b1712; }
+#isx-root .orr.en .oi-ev .box6 { fill: #e9ddc0; stroke: #2a2016; stroke-width: 1; } #isx-root .orr.en .oi-ev .gate6 { fill: none; stroke: var(--rd); stroke-width: 3.4; stroke-linecap: round; }
+/* 1971 in the books: a slip of paper */
+#isx-root .orr.en .oi-ev .pap6 { fill: #f3ecd9; stroke: rgba(30, 22, 12, .5); stroke-width: 1; } #isx-root .orr.en .oi-ev .pa6 { fill: none; stroke: #4a4035; stroke-width: 1; } #isx-root .orr.en .oi-ev .pp6 { fill: #55707c; } #isx-root .orr.en .oi-ev .pn6 { fill: #d0755f; } #isx-root .orr.en .oi-ev .pn6.on { fill: #a4261a; }
+#isx-root .orr.en .oi-ev :is(.ph6, .px6, .pt6, .ps6) { stroke: none; fill: #1d160d; } #isx-root .orr.en .oi-ev .ph6 { font: 500 15px "Oswald", sans-serif; letter-spacing: .03em; } #isx-root .orr.en .oi-ev .px6 { font: 400 12px "Source Serif 4", Georgia, serif; fill: #3d3426; } #isx-root .orr.en .oi-ev .px6.on { font-weight: 700; fill: #8f1f14; } #isx-root .orr.en .oi-ev .pt6 { font: 600 16px "Source Serif 4", Georgia, serif; fill: #8f1f14; } #isx-root .orr.en .oi-ev .ps6 { font: 400 12px "Source Serif 4", Georgia, serif; fill: #4a4035; }
+/* the scale of the 1930s */
+#isx-root .orr.en .oi-ev .sc6 { fill: none; stroke: #1b1712; stroke-width: 2.4; stroke-linecap: round; } #isx-root .orr.en .oi-ev .sc6.b { stroke-width: 4; } #isx-root .orr.en .oi-ev .scd6 { fill: #9c2417; } #isx-root .orr.en .oi-ev .sl6 { fill: none; stroke: #453c31; stroke-width: 1.2; } #isx-root .orr.en .oi-ev .pan6 { fill: #d8cfba; stroke: #1b1712; stroke-width: 1.6; }
+/* two classes */
+#isx-root .orr.en .oi-ev :is(.ks6, .ku6, .kl6) { fill: none; stroke-width: 5; stroke-linecap: round; } #isx-root .orr.en .oi-ev .ks6 { stroke: #aebbd2; } #isx-root .orr.en .oi-ev .kd6 { fill: #eaf0fa; } #isx-root .orr.en .oi-ev .ku6 { stroke: #f0c25c; } #isx-root .orr.en .oi-ev .kl6 { stroke: #ff8a6a; stroke-dasharray: 14 8; } #isx-root .orr.en .oi-ev .ku6.d { fill: #f0c25c; stroke: none; } #isx-root .orr.en .oi-ev .kl6.d { fill: #ff8a6a; stroke: none; }
+#isx-root .orr.en .oi-ev .arc6 { fill: none; stroke: #f0c25c; stroke-width: 4; stroke-linecap: round; }
+/* the five lines that stand */
+.en5-mk .hold .rt { stroke-width: 3.2; }
+.en5-mk .st.hold .dt { stroke: var(--mk-hub); stroke-width: 2.4; }
+@media (max-width: 640px) { #isx-root .orr.en .oi-ev .ph6 { font-size: 13px; } #isx-root .orr.en .oi-ev .pt6 { font-size: 14px; } #isx-root .orr.en .oi-ev :is(.px6, .ps6) { font-size: 11px; } }
+/* the drawings are the picture: the orrery steps right back and the words grow a little */
+#isx-root .orr.en.oi-dim.oi-dim3 .orr-stage > :is(svg.orr-svg, canvas.orr-light) { opacity: .035 !important; }
+@media (min-width: 641px) { #isx-root .orr.en.oi-dim3 .oi-ev :is(.l, .s) { font-size: 15px; } #isx-root .orr.en.oi-dim3 .oi-ev[data-era="telex"] :is(.l, .s) { font-size: 16px; } #isx-root .orr.en.oi-dim3 .oi-ev[data-era="type"] :is(.l, .s) { font-size: 17px; } }

@@ -858,7 +858,7 @@
     function note() {
       if (!S0.on) return ''; var sc = wrap.dataset.scene || '';
       /* EN-6: the note belongs to the scene it stands under. The 1300s' map has its source on its panel; the camps' note stood under 1944 and the oil money */
-      var id = wrap.dataset.en || ''; if (has('arr')) return ''; if (NOTES[id]) return NOTES[id];
+      var id = wrap.dataset.en || ''; if (has('arr')) return ''; var b6 = B[S0.k]; if (b6 && b6.note && !S0.cmp) return b6.note;   /* EN-6b: a scene may carry its own note */ if (NOTES[id]) return NOTES[id];
       if (sc === 'gb') return '* An illustration: the British order is drawn, not measured.';
       if (sc === 'cw') return '* An illustration: the two camps are drawn in.';
       if (has('roy')) return '* Illustrative: the direction in which fees for patents and brands are paid. It carries no figure.';

@@ -211,9 +211,12 @@
       T(x, cy + R + (o.ph ? 20 : 30), o.ph ? d[0].replace(/^(BRITAIN’S|AMERICA’S) ORDER$/, '$1').replace('ONE WORLD MARKET', 'ONE MARKET').replace('THE ', '') : d[0], 'l', 'middle', g); T(x, cy + R + (o.ph ? 34 : 48), d[1], 's', 'middle', g); });
   }
 
+  /* EN-6b (28 Dec 2026): scenes of another file bring their own events (v2/en6b-scenes.js): add({ flag: ms }, { scene: { draw(o, kit), dim(o) } }); same hand, same clock of events, same rules at rest */
+  var MORE = {}, KIT = { E: E, T: T, P: P, W: W, eo: eo, eio: eio, mix: mix, M2: M2, Q: Q, QA: QA, flow: flow, coin: coin, cross: cross, n1: n1, lab: lab, PH: PH, still: still, put: function (h) { out.push(h); } };
+  function add(durs, scenes) { Object.keys(durs).forEach(function (f) { DUR[f] = durs[f]; }); K = Object.keys(DUR); Object.keys(scenes).forEach(function (k) { MORE[k] = scenes[k]; }); }
   function paint() {
     var o = last; if (!sheet) return; out = []; fl = {};
-    if (o && o.on && !X.root.classList.contains('en5-mapon')) { if (o.id === 'war' && o.pos) war(o); else if (o.id === 'l7') bancor(o); else if (o.id === 'l10') gold(o); else if (o.id === 'l14') claims(o); else if (o.id === 'l15') dry(o); else if (o.id === 'lmx') multiplex(o); else if (o.id === 'l18') orders(o); }
+    if (o && o.on && !X.root.classList.contains('en5-mapon')) { if (o.id === 'war' && o.pos) war(o); else if (o.id === 'l7') bancor(o); else if (o.id === 'l10') gold(o); else if (o.id === 'l14') claims(o); else if (o.id === 'l15') dry(o); else if (o.id === 'lmx') multiplex(o); else if (o.id === 'l18') orders(o); else if (MORE[o.id]) MORE[o.id].draw(o, KIT); }
     var h = out.join(''); if (h !== was) { was = h; sheet.firstChild.innerHTML = h; } flows();
   }
   function tick() { raf = 0; paint(); if (running() && !still()) raf = requestAnimationFrame(tick); else { if (still()) K.forEach(function (f) { if (T0[f] != null) T0[f] = -1e9; }); paint(); } }
@@ -225,7 +228,7 @@
     K.forEach(function (f) { var h = o.has(f); if (!h) delete T0[f]; else if (T0[f] == null) T0[f] = still() || bk ? -1e9 : now; });
     /* a page that was read before this one stands whole */
     K.forEach(function (f, i) { if (T0[f] > 0 && T0[K[i + 1]] === now && T0[f] === now && f.slice(0, 3) === (K[i + 1] || '').slice(0, 3)) T0[f] = -1e9; });
-    o.wrap.classList.toggle('oi-dim', (o.id === 'l18' && o.has('oiO1')) || o.id === 'lmx'); o.wrap.classList.toggle('oi-dim2', o.id === 'lmx' && o.has('oiM5')); o.wrap.classList.toggle('oi-dry', o.id === 'l15' && o.has('oiD2'));
+    var m6 = MORE[o.id], d6 = m6 && m6.dim ? m6.dim(o) : 0; o.wrap.classList.toggle('oi-dim', (o.id === 'l18' && o.has('oiO1')) || o.id === 'lmx' || d6 > 0); o.wrap.classList.toggle('oi-dim2', (o.id === 'lmx' && o.has('oiM5')) || d6 > 1); o.wrap.classList.toggle('oi-dim3', d6 > 2); o.wrap.classList.toggle('oi-dry', o.id === 'l15' && o.has('oiD2'));
     if (running()) { if (!raf) raf = requestAnimationFrame(tick); } paint();
   }
 
@@ -255,5 +258,5 @@
   /* the clock and the camera's memory follow the box's pages */
   function hook() { if (hook.on || typeof X.emit !== 'function') return; hook.on = 1; var e0 = X.emit; X.emit = function (n, d) { var r = e0.apply(this, arguments); if (n === 'narrator' && d && d.id === 'profit' && d.act === 'page') { leave.b = I[d.beat]; if (X.orrEnLive && X.orrEnLive.page) try { X.orrEnLive.page(); } catch (e) { /* the next beat sets it */ } } return r; }; }
   maps(); hook();
-  X.orderFlow = { clockOf: clockOf, aside: aside, free: free, draw: draw, leanOf: leanOf, hubOf: hubOf, stood: stood, leave: leave, CLOCK: CLOCK };
+  X.orderFlow = { clockOf: clockOf, aside: aside, free: free, draw: draw, leanOf: leanOf, hubOf: hubOf, stood: stood, leave: leave, CLOCK: CLOCK, add: add };
 })();
