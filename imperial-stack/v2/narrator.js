@@ -112,6 +112,10 @@
   }
   /* pages: whole sentences while they fit the room; a sentence longer than the room turns at its own semicolon, colon, dash or comma */
   function sentences(t) { var br = window.LINE ? window.LINE.breaks(t) : [], out = [], a = 0; br.forEach(function (j) { out.push(t.slice(a, j)); a = j + 1; }); out.push(t.slice(a)); return out.filter(function (s) { return s.trim(); }); }
+  /* EN-6b (28 Dec 2026): a page may say where a sentence too long for the box had better turn (turn: the words that open the next part); the parts are kept together as long as they fit */
+  function splitTurn(s, room, turn) {
+    var at = (turn || []).map(function (w) { return s.indexOf(w); }).filter(function (i) { return i > 0; }).sort(function (a, b) { return a - b; }); if (!at.length) return splitLong(s, room);
+    var L = [], acc = ''; [0].concat(at).forEach(function (a, i) { var x = s.slice(a, i < at.length ? at[i] : s.length).trim(), j = acc ? acc + ' ' + x : x; if (tall(j) <= room) acc = j; else { if (acc) L.push(acc); if (tall(x) <= room) acc = x; else { var M = splitLong(x, room); acc = M.pop(); L = L.concat(M); } } }); if (acc) L.push(acc); return L; }
   function splitLong(s, room) {
     var out = [], rest = s, guard = 0;
     while (tall(rest) > room && guard++ < 12) {
@@ -131,7 +135,7 @@
         var t = acc ? acc + ' ' + s : s;
         if (tall(t) <= room) { acc = t; return; }
         if (acc) { subs.push(acc); acc = ''; }
-        if (tall(s) <= room) acc = s; else { var L = splitLong(s, room); acc = L.pop(); L.forEach(function (x) { subs.push(x); }); }
+        if (tall(s) <= room) acc = s; else { var L = splitTurn(s, room, p.turn); acc = L.pop(); L.forEach(function (x) { subs.push(x); }); }
       });
       if (acc) subs.push(acc);
       var cues = (p.cue || []).slice(), start = (p.on || []).slice();

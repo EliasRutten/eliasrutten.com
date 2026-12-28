@@ -1,7 +1,7 @@
 /* The Imperial Stack v2 · en6b-lines.js (round EN-6b, 28 Dec 2026; handoff claude/handoffs/rounds-27-dec.md, section B; spec prototypes/en-5/EN6-SPEC.md in imperial-stack-work)
    THE HISTORY THE TELLING SKIPS. This file adds scenes to the order's telling (v2/lines.js, v2/en4-lines.js); no sentence that stood there is changed or taken away. What each
    scene shows is in v2/en6b-scenes.js. Core of the round: the reversal (rev): from 15 August 1971 America runs Britain's machine backwards.
-   tag says whose sentence it is: 'v' his, word for word; 'v*' his, with one small change (named in the comment); 'n' a draft for him to rewrite; 'vn' his sentence and a draft one.
+   tag says whose sentence it is: 'v' his, word for word; 'vf' his, with one small change (named in the comment); 'n' a draft for him to rewrite (where src names a source, one of its sentences is his).
    src: T his thesis, From Bretton Woods to Blockchain (§) · U his draft “US dollar flows” · F his essay Multiplex Imperialism (6 Dec draft) · R his Revolutionary Minds draft (11 Dec) · P his post “$200 Oil and World War Four”
    (6 Oct 2026, read on the page on 28 Dec) · C his words in chat, 15–16 Dec.
    Figures: only those run U calls safe (briefs/EN5-U-NOTES.md); no starred value. Dates of the telling run forward (v2/orderflow.js CLOCK). */
@@ -17,7 +17,7 @@
   var NEW = [
     /* ---------- Britain's order: how London became the banker ---------- */
     ['h1', 'After Napoleon, London', 'e-britain', 'type', '18  ', [
-      ['Napoleon’s Continental System, a trade embargo against Britain, bled the economies of his own allies. When Russia broke with it in 1810, the road to Moscow and the end of his empire opened.', 'v*', 'P'],   /* his: “His Continental System” */
+      ['Napoleon’s Continental System, a trade embargo against Britain, bled the economies of his own allies. When Russia broke with it in 1810, the road to Moscow and the end of his empire opened.', 'vf', 'P'],   /* his: “His Continental System” */
       ['The war against Napoleon made the City of London. Amsterdam had been occupied and its bankers scattered; London had financed the coalition that won.', 'n'],
       ['In 1817 Barings of London lent France the money to pay its war indemnity. The loser of the war borrowed from the winner’s bankers to pay the winner.', 'n'],
       ['In 1821 the pound went back to gold, and from 1822 London lent to the new republics of Latin America, until the crash of 1825. The first Latin American debt crisis was made in London.', 'n']], DRAWN],
@@ -43,7 +43,7 @@
       ['What capital controls in effect do is trap domestic capital within the country, forcing capitalists to invest domestically.', 'v', 'U'],
       ['Capitalists could not credibly threaten to leave, so they had to negotiate: with the state over investment, and with labour over wages.', 'v', 'U']], DRAWN],
     ['h6', 'The bankers and 1947', 'h5', 'telex', '1947', [
-      ['With Roosevelt gone, the New York bankers who had fought capital controls regained their influence and pushed for a rapid return to free-flowing money.', 'v*', 'U'],   /* his: “who had fought them” */
+      ['With Roosevelt gone, the New York bankers who had fought capital controls regained their influence and pushed for a rapid return to free-flowing money.', 'vf', 'U'],   /* his: “who had fought them” */
       ['For the bankers, free-flowing capital meant power. The freedom to move money is also the freedom to withhold it.', 'v', 'U'],
       ['When Britain made sterling convertible in July 1947 as the condition for an American loan, its reserves drained within weeks, much of its capital fleeing to New York.', 'v', 'U'],
       ['By 20 August, convertibility was suspended and exchange controls were back, in Britain and across Western Europe.', 'v', 'U']], DRAWN],
@@ -58,7 +58,7 @@
       ['For the world to have enough dollars, America has to run deficits; the more deficits it runs, the less its promise of gold is worth. The system depended on a fiction it would itself dissolve.', 'v', 'F']], '* An illustration: the flows of dollars are drawn, not measured.'],
     /* ---------- the reversal ---------- */
     ['rev', 'Britain’s machine, backwards', 'l10', 'telex', '1971', [
-      ['Under Nixon and Kissinger, the choice was made geopolitically. From then on, nothing outside America set a limit to what it could owe the world.', 'vn', 'T §4.3; the second sentence after C'],
+      ['Under Nixon and Kissinger, the choice was made geopolitically. From then on, nothing outside America set a limit to what it could owe the world.', 'n', 'first sentence T §4.3, the second after C'],
       ['America had run Britain’s machine for a quarter of a century: it sent out capital and took back interest. Now it ran it in reverse: it opened the doors to money so that it could take in the world’s goods and pay for them with claims on itself.', 'n', 'after C'],
       ['Britain exported its surplus capital and collected the interest. The United States draws in the world’s surplus capital and spends it.', 'v', 'F'],
       ['By issuing dollar liabilities willingly held abroad, the US temporarily resolves the global demand shortfall generated by inequality.', 'v', 'T §5.4'],
@@ -83,7 +83,7 @@
       ['AI is the ultimate contradiction: the technology that is meant to keep the world’s profits flowing to America also makes what it produces cheap enough for anyone to copy.', 'n', 'after C'],
       ['If one can access cheap Chinese open weight models with similar technological capabilities, the US crisis is terminal. Its economy has become an all-in bet on finance and technology, one that cannot fail.', 'v', 'R'],
       ['Decades of strong dollar policy have attracted the world’s capital to finance its imperial stack: it is now coming back home to roost. Capital is digging its own grave.', 'v', 'R'],
-      ['What is terminal is America’s hegemony, not the dollar system. Instability does not produce collapse; it produces reconfiguration.', 'vn', 'a draft; the second sentence T §5.4']], '* An illustration: the machine is drawn, not measured.']
+      ['What is terminal is America’s hegemony, not the dollar system. Instability does not produce collapse; it produces reconfiguration.', 'n', 'last sentence T §5.4']], '* An illustration: the machine is drawn, not measured.']
   ];
   NEW.forEach(function (d) {
     var k = pos(d[2]), prev = I[k]; if (k < 0) return;
@@ -98,6 +98,11 @@
   more('l10b', 'The difference between official and private flows, which today’s debate treats as a fact to be measured, was in 1974 a political decision.', 'v', 'U');
   more('l11b', 'When the Federal Reserve sharply tightened in 1979, global interest rates rose, capital inflows reversed, and debtor states were pushed into insolvency.', 'v', 'T §5.2');
 
+  /* where a sentence too long for the box turns the page (v2/narrator.js splitTurn): no sentence is changed */
+  var turn = function (id, k, w) { var b = I[pos(id)], p = b && b.pages[k]; if (p) p.turn = w; };
+  turn('h2', 2, ['because its own']); turn('h3', 2, ['transmitting crisis']); turn('h4', 0, ['and the lesson Allied']); turn('h44', 1, ['stabilising allied', 'and demonstrating']); turn('h5', 0, ['the “euthanasia', 'with rentier finance', 'and what Ruggie', 'openness politically']); turn('h6', 0, ['regained their influence']); turn('h6', 2, ['its reserves drained']);
+  turn('h7', 0, ['two blocs fighting', 'proxy wars from']); turn('h9', 0, ['after the Americans', 'where the US froze']); turn('h9', 1, ['decided to move', 'such as the Moscow']); turn('h13', 0, ['exporting financial', 'and framing capital']); turn('h15', 0, ['an oligarchic stratum', 'and a dispossessed']); turn('h17', 1, ['whose issuers', 'creating fresh']); turn('l11b', 5, ['and debtor states']);
+
   for (var t = 0; t < D.time.length; t++) if (D.time[t][0] === 'manager') { D.time.splice(t, 0, ['swap', '2008', 'The tether']); break; }
   var OIL = ['$200 Oil and World War Four', 'https://eliasrutten.substack.com/p/200-oil-and-world-war-four', 'Oct 2026'];
   D.subs = D.subs || {}; ['h2', 'h7', 'h16'].forEach(function (id) { D.subs[id] = OIL; });
@@ -109,7 +114,7 @@
     'Britain’s war debt to the United States, funded in 1923 at $4.6bn over 62 years: President Harding’s message to Congress, 7 February 1923. The return to gold, announced 28 April 1925: Hansard; at $4.86 to the pound: UK Parliament, Living Heritage. The end of gold: Gold Standard (Amendment) Act, 21 September 1931.',
     'US monetary gold, $20.1bn at the end of 1945 and $24.6bn at the end of 1949, of a world total of $33.3bn and $35.0bn (without the Soviet Union, the rest of Eastern Europe and China): Board of Governors of the Federal Reserve System, Banking and Monetary Statistics, Supplement, section 14, table 3.',
     'Capital controls after 1944 stood mostly abroad: Lee Ohanian, Paulina Restrepo-Echavarria, Diana Van Patten and Mark Wright, NBER working paper 31595 (2023). “Embedded liberalism”: John Ruggie, International Organization 36:2 (1982). The American loan of $3.75bn, signed 6 December 1945: Foreign Relations of the United States (FRUS) 1946, vol. V. Sterling convertible from 15 July to 20 August 1947; $175.9m lost in five days, 10–15 August: FRUS 1947, vol. III, telegram 4459.',
-    'The Yugoslav gold: $46.8m, blocked in New York, released with the settlement of 19 July 1948: FRUS 1948, vol. IV. The Soviet Union kept dollars at the Banque Commerciale pour l’Europe du Nord in the early 1950s for fear of “blocking or vesting”: Dach, International Lawyer 1:3 (written 1965), p. 393. That the Yugoslav case moved them is the author’s argument; no early source ties the two.',
+    'The Yugoslav gold: $46.8m, blocked in New York, released with the settlement of 19 July 1948: FRUS 1948, vol. IV. The Soviet Union kept dollars at the Banque Commerciale pour l’Europe du Nord in the early 1950s for fear of “blocking or vesting”: Dach, International Lawyer 1:3 (written 1965), p. 393. No early source found ties the two cases.',
     'The US current account by calendar year, 1959–1973: Bureau of Economic Analysis, International Transactions Accounts: a deficit in 1959, a surplus in every year from 1960 to 1970, a deficit of $1.4bn in 1971. The deficits of the 1960s stood in the overall balance of payments. The Interest Equalization Tax, July 1963 to 1974.',
     'The Federal Reserve’s swap lines: first with the ECB and the Swiss National Bank, 12 December 2007; fourteen central banks by 29 October 2008; $583bn outstanding on 17 December 2008: Yale Program on Financial Stability. Standing lines with the ECB, the Bank of England, the Bank of Japan, the Swiss National Bank and the Bank of Canada: Federal Reserve, press release, 31 October 2013.',
     'Russia’s reserves: the sanctions of 28 February 2022 on its central bank by the EU, the United States and their allies. The GENIUS Act, signed 18 July 2025.');
