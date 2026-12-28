@@ -366,6 +366,7 @@ const base = process.argv[2] || 'http://127.0.0.1:8731/imperial-stack/';
      old screen's levels keep their state above, opened when asked). T. Bill has three states of his own (v2/tbill.js). */
   const tbOn = async p => { await p.waitForFunction(() => ISX.tbill && ISX.tbill.on, null, { timeout: 15000 }); await p.waitForTimeout(400); };
   await run('EN-2: T. Bill on the line, the choice', '#simulator', ent, 1440, 900, async p => { await tbOn(p); await p.evaluate(() => ISX.tbill.start(2, true)); await p.waitForTimeout(500); });
+  for (const [w, h] of [[1440, 900], [390, 844]]) await run('T. Bill asks how he shall brief you, ' + w, '#simulator', ent, w, h, async p => { await tbOn(p); await p.evaluate(() => { const T = ISX.tbill; T.go(); if (!T.choosing) T.go(); }); await p.waitForTimeout(1200); });
   await run('EN-2: a decision ticket, open', '#simulator', ent, 1440, 900, async p => { await tbOn(p); await p.evaluate(() => ISX.tbill.start(7, true)); await p.waitForTimeout(1300); });
   await run('EN-2, phone: the record on the line', '#simulator', ent, 390, 844, async p => { await tbOn(p); await p.evaluate(() => ISX.tbill.start(7, true)); await p.waitForTimeout(1300); await p.evaluate(() => document.querySelector('#isx-tbk [data-sign="b"]').click()); await p.waitForTimeout(3200); await p.evaluate(() => { for (let i = 0; i < 4; i++) ISX.tbill.go(); }); await p.waitForTimeout(600); });
   await run('patch: the entry screen of the elite network', '#elite-network', ent, 1280, 760, entered);

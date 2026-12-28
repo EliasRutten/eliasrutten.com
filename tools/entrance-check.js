@@ -215,7 +215,7 @@ const QUIET = { 'isx-simtour': 'off', 'isx-insights': 'off', 'isx-tips-globe': '
       return { on: T.on, k: T.k, t: pg.t, part: pg.part, c: pg.c, typing: T.typing, lit: T.lit().join(','), nodes: [...document.querySelectorAll('#isx-rmap .fn.tb-n')].map(g => g.dataset.n).join(','), text: say ? say.textContent.trim() : '', top: l ? Math.round(l.getBoundingClientRect().top) : null, low: Math.round(low),
         font: l ? getComputedStyle(say).fontFamily : '', tk: tk ? { bottom: Math.round(tk.getBoundingClientRect().bottom), figs: tk.querySelectorAll('.tb-fig').length, opts: tk.querySelectorAll('.tb-opt').length, font: getComputedStyle(tk.querySelector('h2')).fontFamily + ' ' + getComputedStyle(tk.querySelector('.tb-fig b')).fontFamily, scroll: document.querySelector('#isx-tbk').scrollHeight - document.querySelector('#isx-tbk').clientHeight } : null,
         bar: (document.querySelector('#isx-s2bar .rt') || { dataset: {} }).dataset.id, enter: !!document.querySelector('#isx-enter'), chip: !!document.querySelector('#isx-tb-chip:not([hidden])') }; });
-    const press = async p => { await p.evaluate(() => ISX.tbill.go()); await sleep(60); };
+    const press = async p => { await p.evaluate(() => { const T = ISX.tbill; T.go(); if (T.choosing) T.way('full'); }); await sleep(60); };   /* 28 Dec 2026: after his first words the reader chooses; the walks take the complete guide */
     { const { c, p } = await page('#simulator', W, H); await sleep(3600); let s = await st(p);
       ok(tag + ' a first visit: T. Bill is on the line, no entry screen', s.on && s.k === 0 && !s.enter && s.top != null, s);
       ok(tag + ' the whole machine is lit as he begins (75 lines)', s.lit.split(',').length === 75, s.lit.split(',').length);
@@ -230,6 +230,15 @@ const QUIET = { 'isx-simtour': 'off', 'isx-insights': 'off', 'isx-tips-globe': '
       await p.evaluate(() => document.querySelector('#isx-tb-chip').click()); await sleep(900); s = await st(p);
       ok(tag + ' the chip brings him back to the reader’s place', s.on && s.k === 1, s);
       await c.close(); }
+    /* how shall he brief you? (28 Dec 2026): three cards, his advice first and alone in gold, each with its length and difficulty; each leads where it says */
+    { const { c, p } = await page('#simulator', W, H); await sleep(3200); const ask = async () => { await p.evaluate(() => { const T = ISX.tbill; T.start(0, true); T.go(); if (!T.choosing) T.go(); }); await sleep(1000); };
+      const see = () => p.evaluate(() => ({ on: ISX.tbill.on, k: ISX.tbill.k, ch: ISX.tbill.choosing, dlg: !!document.querySelector('.tbw:not(.is-out)'), th: ISX.chain.on, who: (document.querySelector('.tv-who0') || {}).innerText || '' }));
+      await ask(); const w = await p.evaluate(() => { const t = document.querySelector('.tbw'), q = [...t.querySelectorAll('.tb-way')]; return { ids: q.map(x => x.dataset.way).join(), rec: q.map(x => x.classList.contains('is-rec')).join(), lv: q.map(x => x.querySelectorAll('.tb-lvb .on').length).join(), n: q[0].querySelector('.tb-len').textContent, beats: ISX.chain.n, over: t.scrollHeight - t.clientHeight, wide: t.scrollWidth - t.clientWidth, foc: t.contains(document.activeElement) }; });
+      ok(tag + ' the choice: three cards, the thesis recommended, difficulty 1, 2, 3, the thesis’s true number of steps', w.ids === 'thesis,full,own' && w.rec === 'true,false,false' && w.lv === '1,2,3' && w.n.startsWith(w.beats + ' ') && w.foc && w.wide <= 0 && (ph || w.over <= 1), w);
+      await p.keyboard.press('Escape'); await sleep(700); let v = await see(); ok(tag + ' the choice: Escape goes back to his first words', v.on && v.k === 0 && !v.ch && !v.dlg, v);
+      await ask(); await p.click('[data-way="thesis"] button'); await sleep(900); v = await see(); ok(tag + ' “Explain it to me”: the thesis view, with T. Bill over it', !v.on && v.th && /T\. Bill explains the thesis/.test(v.who), v);
+      await p.evaluate(() => { for (let i = 0; i < 11; i++) document.querySelector('#isx-tv [data-tvn="1"]').click(); }); await sleep(400); await p.click('.tv-more button'); await sleep(700); v = await see(); ok(tag + ' the end of the thesis leads into the complete guide, past his first words', v.on && v.k === 1 && !v.th && !v.who, v);
+      await ask(); await p.click('[data-way="own"] button'); await sleep(900); v = await see(); ok(tag + ' “Explore on my own”: the free board, nothing left open, no “briefing paused”', !v.on && !v.th && !v.dlg && await p.evaluate(() => !ISX.tbill.place()), v); await c.close(); }
     for (const picks of [['b', 'b', 'a', 'a'], ['a', 'a', 'b', 'b']]) { const { c, p } = await page('#simulator', W, H); await sleep(3200);
       await p.evaluate(() => ISX.tbill.start(0, true)); await sleep(400);
       const bad = { empty: [], long: [], same: [], cover: [], ticket: [], held: [], stamp: [], ans: [] }; let prev = null, n = 0, signed = 0, backOk = null, s;

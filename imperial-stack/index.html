@@ -9254,7 +9254,7 @@ function tvBodyHTML() {
     k = 'Lit alone'; h = `<h4 class="tv-t" style="--rc:${st ? TVSC : TVC[so].c}">${fe(st ? 'The state' : TVC[so].t)}</h4>` + p('tv-say', st ? 'The desks in Washington that keep the chain from breaking.' : TVC[so].say)
       + `<p class="tv-who"><span>On the map</span>${ns.map(x => fe(FN[x][3])).join(' · ')}</p><p class="tv-ret"><button type="button" class="s2lnk" data-tvc="${so}">← Back to the chain</button></p>`;
   } else if (B.end) {
-    k = 'Where it ends'; h = `<h4 class="tv-t" style="--rc:${SMAIN.c}">The thesis</h4><blockquote class="tv-th">${richText(fe(SMAIN.thesis))}</blockquote><p class="tv-pk">In plain words</p>` + TVP.map(t => p('tv-say', t)).join('') + p('tv-pay', TVPAY);
+    k = 'Where it ends'; h = `<h4 class="tv-t" style="--rc:${SMAIN.c}">The thesis</h4><blockquote class="tv-th">${richText(fe(SMAIN.thesis))}</blockquote><p class="tv-pk">In plain words</p>` + TVP.map(t => p('tv-say', t)).join('') + p('tv-pay', TVPAY) + (window.ISX && ISX.LINES && ISX.LINES.sim ? `<p class="tv-more"><button type="button" class="tb-b tb-go" data-tvg>${fe(ISX.LINES.sim.tells.go)}</button></p>` : '');
   } else if (B.st != null) {
     k = `The state · ${B.st + 1} of ${n - 1 - TVCH}`; h = (B.lead ? p('tv-lead', B.lead) : '') + `<h4 class="tv-t" style="--rc:${TVSC}">${fe(B.t)}</h4><ul class="tv-does">${B.does.map(([a, t]) => `<li><b>${fe(FN[a][3])}</b>${fe(t)}</li>`).join('')}</ul>`
       + `<p class="tv-wo"><b>Without it</b>${fe(B.wo)}</p><p class="tv-src">Where it breaks, from the guide’s calls: ${B.dec.map(d => '“' + fe(SDEC[d].crisis.t) + '”').join(', ')}.</p>`;
@@ -9273,10 +9273,10 @@ function simTv() {
   const on = tvOn(), was = cock.classList.contains('tv-on');
   t.hidden = !on; cock.classList.toggle('tv-on', on);
   cock.querySelectorAll('[data-tv0][aria-pressed]').forEach(x => x.setAttribute('aria-pressed', String(on)));
-  if (!on) { if (was) $('tv-bd').innerHTML = ''; return; }
+  if (!on) { if (was) { $('tv-bd').innerHTML = ''; delete $('tv-bd').dataset.k; if (window.ISX && ISX.tbill && ISX.tbill.tells) ISX.tbill.tells(); } return; }
   const key = SIM.tv + ':' + SIM.tvSolo, bd = $('tv-bd'); if (bd.dataset.k === key && bd.firstChild) return;
   const ae = document.activeElement, keep = ae && bd.contains(ae) ? (ae.dataset.tvc != null ? `[data-tvc="${ae.dataset.tvc}"].tv-ch` : ae.dataset.tvn != null ? `[data-tvn="${ae.dataset.tvn}"]` : null) : null;
-  bd.dataset.k = key; bd.innerHTML = tvBodyHTML(); bd.scrollTop = 0;
+  bd.dataset.k = key; bd.innerHTML = tvBodyHTML(); bd.scrollTop = 0; if (window.ISX && ISX.tbill && ISX.tbill.tells) ISX.tbill.tells();
   if (keep) { const f = bd.querySelector(keep + ':not([disabled])') || bd.querySelector('.tv-nb.pri'); if (f) f.focus({ preventScroll: true }); }
 }
 /* the bar in the thesis view: the chain's beats, the state's, the thesis; Back, Next, ← → and the swipe move through them */
@@ -9627,7 +9627,7 @@ function simMount() {
     if (d.tvn != null) { tvGo(d.tvn === 'r' ? 0 : SIM.tv + +d.tvn); if (e.detail === 0) sFocus(SIM.tv >= TVB.length - 1 ? '#isx-tv [data-tvn="r"]' : SIM.tv <= 0 ? '#isx-tv [data-tvn="1"]' : `#isx-tv [data-tvn="${d.tvn === 'r' ? 1 : d.tvn}"]`); return; }
     if (d.tvc != null) { tvPick(+d.tvc); return; }
     if (d.tvx != null) { tvOff(e.detail === 0); return; }
-    if (d.tvg != null) { tvOff(false); if (ISX.tbill && ISX.tbill.start(null, true)) return; if (ISX.enter) ISX.enter.open('fin', true, 'levels'); return; }   /* EN-2d (14 Dec 2026): the thesis view's exit goes to T. Bill; the old level picker is only the fall-back */
+    if (d.tvg != null) { tvOff(false); if (ISX.tbill && ISX.tbill.start(ISX.tbill.place() ? null : 1, true)) return; if (ISX.enter) ISX.enter.open('fin', true, 'levels'); return; }   /* EN-2d (14 Dec 2026): the thesis view's exit goes to T. Bill; the old level picker is only the fall-back */
     if (d.b1more === 'ways') { $('b1more').hidden = true; const mb = ROOT.querySelector('[data-s4more]'); if (mb) mb.setAttribute('aria-expanded', 'false'); if (ISX.enter) ISX.enter.open('fin', true, 'levels'); return; }   /* 19 Nov: the levels are on the tab's entry screen; the place in the guide is kept */
     if (d.b1more === 'hints') { if (window.ISX.hints) ISX.hints.reset(); else stSet('isx-hints-off', null); track('Hints', { on: 'again' });
       $('b1more').hidden = true; const mb = ROOT.querySelector('[data-s4more]'); if (mb) { mb.setAttribute('aria-expanded', 'false'); mb.focus({ preventScroll: true }); } return; }   /* clarity patch (round 5b's note 5): “Hide hints” is no longer final */

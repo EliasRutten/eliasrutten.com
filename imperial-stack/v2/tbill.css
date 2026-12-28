@@ -214,3 +214,31 @@
 }
 #isx-root.rm .tbl, #isx-root.rm .tbk, #isx-root.rm .tbk .tb-tk { transition: none; }
 #isx-root.rm .tbl .tb-say i { animation: none; opacity: 1; } #isx-root.rm .tbk .tb-stamp, #isx-root.rm .tb-fl, #isx-root.rm .tbl.is-whole.is-more .tb-adv { animation: none; }
+
+/* ---------- 10 · how shall he brief you? (28 Dec 2026) Three cards in the ticket's frame: his advice in gold, the other two quiet ---------- */
+#isx-root .tbw h2 { margin: 0; } #isx-root .tbw .tb-head q { margin-top: 8px; font-size: 17px; }
+#isx-root .tbw .tb-body { padding: 26px 28px 18px; }
+#isx-root .tbw .tb-ways { display: grid; grid-template-columns: 1.14fr 1fr 1fr; gap: 14px; margin-top: 34px; }
+#isx-root .tbw .tb-way { position: relative; display: flex; flex-direction: column; padding: 22px 20px 20px; border: 1px solid rgba(228, 235, 241, .16); border-radius: 16px; background: rgba(255, 255, 255, .02); cursor: pointer; transition: border-color .2s ease, background .2s ease, transform .2s ease; }
+#isx-root .tbw .tb-way:is(:hover, :focus-within) { border-color: rgba(228, 235, 241, .5); background: rgba(255, 255, 255, .045); transform: translateY(-2px); }
+#isx-root .tbw .tb-way.is-rec { border-color: #ffd27a; background: linear-gradient(180deg, rgba(255, 210, 122, .11), rgba(255, 210, 122, .035)); box-shadow: 0 0 44px -18px #ffd27a; }
+#isx-root .tbw .tb-adv { position: absolute; left: 18px; top: 0; transform: translateY(-50%); padding: 6px 12px; border-radius: 999px; background: #ffd27a; color: #1a1206; font: 600 12.5px/1.1 Saira, sans-serif; }
+#isx-root .tbw .tb-way h3 { margin: 0; font: 600 25px/1.12 "Saira Condensed", Saira, sans-serif; letter-spacing: .03em; text-transform: uppercase; color: #fff; }
+#isx-root .tbw .tb-way p { flex: 1; margin: 10px 0 16px; font: 400 15.5px/1.48 Saira, sans-serif; color: #c9d2d9; text-wrap: pretty; }
+#isx-root .tbw .tb-len, #isx-root .tbw .tb-lv { padding-top: 10px; border-top: 1px solid rgba(228, 235, 241, .1); font: 400 13.5px/1.35 Saira, sans-serif; color: #aebac4; }
+#isx-root .tbw .tb-lv { display: flex; align-items: center; gap: 10px; margin: 10px 0 18px; } #isx-root .tbw .tb-lv b { font-weight: 600; color: #fff; }
+#isx-root .tbw .tb-lvb { flex: none; display: flex; align-items: flex-end; gap: 3px; } #isx-root .tbw .tb-lvb i { width: 5px; height: 7px; border-radius: 1.5px; background: rgba(173, 189, 201, .26); } #isx-root .tbw .tb-lvb i:nth-child(2) { height: 11px; } #isx-root .tbw .tb-lvb i:nth-child(3) { height: 15px; } #isx-root .tbw .tb-lvb i.on { background: #ffd27a; }
+#isx-root .tbw .tb-way > .tb-b { min-height: 44px; display: flex; align-items: center; justify-content: center; font: 600 15px/1 Saira, sans-serif; letter-spacing: 0; text-transform: none; border-color: rgba(228, 235, 241, .42); color: #fff; } #isx-root .tbw .tb-way > .tb-b.tb-go { border-color: #ffd27a; color: #1a1206; }
+#isx-root .tbw .tb-foot { margin-top: 16px; color: #8f9fac; }
+/* he explains the thesis: his portrait and name over the panel */
+#isx-root .s2 .tv-who0 { display: flex; align-items: center; gap: 13px; padding: 13px 16px 0 17px; } #isx-root .s2 .tv-who0 .tb-vig { --w: 42px; } #isx-root .s2 .tv-who0 b { font: 600 14px/1.25 Saira, sans-serif; color: #ffd27a; } #isx-root .s2 .tv-who0 p { margin: 2px 0 0; font: 400 14px/1.38 Saira, sans-serif; color: #e8ecef; text-wrap: pretty; } #isx-root .s2 .tv-who0 p:empty { display: none; }
+#isx-root.tv-bill .s2 .tvx .thx-h { display: none; } #isx-root.tv-bill .s2 .tvx .thx-b { padding-top: 13px; }   /* his name stands there; the way back stands at the foot of the panel and in the bar */
+#isx-root .tbl.is-hello .tb-nav :is(.tb-dots, [data-tb="alone"], [data-tb="back"]) { display: none; }
+#isx-root .s2 .tv-more { margin: 4px 0 0; } #isx-root .s2 .tv-more .tb-b { width: 100%; min-height: 44px; padding: 0 12px; font: 600 14.5px/1 Saira, sans-serif; letter-spacing: 0; text-transform: none; }
+@media (max-width: 760px) {
+  #isx-root .tbw .tb-body { padding: 16px 12px 12px; } #isx-root .tbw h2 { font-size: 23px; } #isx-root .tbw .tb-head q { margin-top: 5px; font-size: 14px; }
+  #isx-root .tbw .tb-ways { grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 22px; } #isx-root .tbw .tb-way { padding: 14px 14px 12px; } #isx-root .tbw .tb-way.is-rec { padding-top: 18px; } #isx-root .tbw .tb-way h3 { font-size: 20px; }
+  #isx-root .tbw .tb-way p { margin: 5px 0 9px; font-size: 14px; line-height: 1.4; } #isx-root .tbw .tb-len { padding: 0; border: 0; font-size: 13px; } #isx-root .tbw .tb-lv { margin: 4px 0 11px; padding: 0; border: 0; font-size: 13px; }
+}
+@media (max-height: 740px) and (min-width: 761px) { #isx-root .tbw .tb-body { padding: 18px 24px 14px; } #isx-root .tbw .tb-ways { margin-top: 26px; } #isx-root .tbw .tb-way { padding: 18px 18px 16px; } #isx-root .tbw .tb-way p { margin: 7px 0 12px; font-size: 15px; } #isx-root .tbw .tb-lv { margin-bottom: 14px; } }
+@media (prefers-reduced-motion: reduce) { #isx-root .tbw .tb-way { transition: none; } #isx-root .tbw .tb-way:is(:hover, :focus-within) { transform: none; } }

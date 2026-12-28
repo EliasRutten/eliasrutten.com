@@ -148,6 +148,17 @@
       { f: 0, rest: true, tag: 'n', cue: [['the AI build-out', [55, 58]]], s: 'You asked how the AI build-out is to be paid for. This is everybody who lends the money.' },
       { f: 3, rest: true, tag: 'n', s: 'I see to it that they keep lending. I run this machine, Mr President; allow me to show you how.', note: 'Four decisions want your signature.' }
     ],
+    /* asked right after he has named himself (28 Dec 2026): one screen, three ways in. by: what T. Bill says of it; lv: how hard, 1 to 3. {n} is the
+       number of steps the thesis view has, read from the page. Times: words at 200 a minute, plus the four decisions. Drafts. */
+    ways: { k: 'Before we begin', h: 'How shall I brief you, Mr President?', say: 'I can be brief, I can be thorough, or I can leave the room. I advise the first.', back: 'Back to the map',
+      foot: 'You can change your mind at any time.', next: 'Choose your briefing',
+      list: [
+        { id: 'thesis', rec: 'T. Bill recommends', t: 'Explain the thesis', p: 'I light the map one piece at a time: how the world’s savings come to pay for the AI build-out, and how Washington keeps them coming.', len: '{n} short steps · about 3 minutes', lv: 1, lt: 'Easy', ln: 'start here if you are new', go: 'Explain it to me' },
+        { id: 'full', t: 'The complete guide', p: 'We run the whole machine together. I bring you four decisions, you sign, and the map shows what each one sets in motion.', len: '4 decisions · about 10 minutes', lv: 2, lt: 'Medium', ln: 'some finance, terms explained', go: 'Guide me through it' },
+        { id: 'own', t: 'Decline my advice', p: 'You know this machine already. The whole board is yours, with every box, dispatch and lever, and I keep quiet until you call.', len: 'No steps · at your own pace', lv: 3, lt: 'Expert', ln: 'you find your own way', go: 'Explore on my own' }
+      ] },
+    /* what he adds in the thesis view when he is the one who explains it: at the first step, where the state steps in, and at the end */
+    tells: { k: 'explains the thesis', chain: 'Watch the map, Mr President. I light one piece at a time.', state: 'And this is where my department comes in.', end: 'That is the whole of it. Should you care to run it yourself, four decisions are waiting.', go: 'Take the complete guide' },
     /* the loop, in two lines (20 Dec 2026: the door from here into the old guide, “The loop, step by step”, is gone) */
     loop: [
       { f: 2, e: [35, 22, 36, 59, 60, 54, 58, 21], tag: 'n', cue: [['buy from the world', [35]], ['the world’s savings', [36, 22]], ['your shares', [59]], ['your bonds', [60]], ['pays for the build-out', [54, 58]], ['orders go abroad', [21]]], s: 'Americans buy from the world, and the world’s savings come back into your shares and your bonds. That pays for the build-out, whose orders go abroad again.' },
