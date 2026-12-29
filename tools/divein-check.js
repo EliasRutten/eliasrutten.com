@@ -17,6 +17,7 @@ const first = e => String(e && e.message || e).split('\n')[0].slice(0, 110);
 
 /* a fresh visitor in a fresh context: nothing stored, so the first-visit tour and the story's start screen both show. slowFonts: every font file
    waits that many ms, as on a first visit over a slow line */
+/* since 29 Dec 2026 a first visitor's press on Max's box opens the one-minute opening (welcome-check part 7); the story's own paths here come as a reader who has seen it */
 async function open(b, [W, H, D], o = {}) {
   const c = await b.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: D, isMobile: W < 641, hasTouch: W < 641 });
   await c.route('https://cdn.jsdelivr.net/**', rt => rt.fulfill({ path: LIB, contentType: 'text/javascript', headers: { 'access-control-allow-origin': '*' } }));
@@ -32,6 +33,7 @@ async function open(b, [W, H, D], o = {}) {
       for (const f of ['drawElements', 'drawArrays', 'drawElementsInstanced', 'drawArraysInstanced']) { const o = P[f]; if (o) P[f] = function (...a) { window.__draws++; return o.apply(this, a); }; }
       const um = P.uniformMatrix4fv; P.uniformMatrix4fv = function (loc, t, v) { let s = 0; for (let i = 0; i < 16; i++) s += (v[i] || 0) * (i + 1); window.__mat = s; return um.call(this, loc, t, v); }; }
   });
+  if (o.seen) await c.addInitScript(() => { try { localStorage.setItem('isx-intro', 'toured'); } catch (e) { /* no storage */ } });
   const p = await c.newPage(); p._errs = [];
   p.on('pageerror', e => p._errs.push('PAGE ' + String(e.message || e).slice(0, 160)));
   p.on('console', m => { if (m.type() === 'error' && !/GL Driver|WebGL|GPU stall|umami|Failed to load resource|dive: start failed/.test(m.text())) p._errs.push('console ' + m.text().slice(0, 160)); });
@@ -49,7 +51,7 @@ async function mapResponds(p, W) {
   const r = {};
   try { await p.waitForFunction(() => window.ISX && ISX.booted && document.querySelector('#isx-globe canvas'), null, { timeout: 45000 }); r.booted = true; } catch (e) { r.booted = false; return r; }
   /* 0. the first visit's tour: wait for it (it comes a few seconds in), then leave it as a reader does. No tour (a returning browser) is fine */
-  try { const sk = p.locator('.cq', { hasText: 'Skip' }).first(); await sk.waitFor({ state: 'visible', timeout: 16000 }); r.tour = 'shown'; await (W < 641 ? sk.tap({ timeout: 6000 }) : sk.click({ timeout: 6000 })); await sleep(900); r.tour = (await sk.isVisible().catch(() => false)) ? 'stuck' : 'skipped'; } catch (e) { r.tour = r.tour === 'shown' ? 'stuck' : 'none'; }
+  try { const sk = p.locator('.fv-skip:not(.fv-again)').first(); await sk.waitFor({ state: 'visible', timeout: 16000 }); r.tour = 'shown'; await (W < 641 ? sk.tap({ timeout: 6000 }) : sk.click({ timeout: 6000 })); await sleep(900); r.tour = (await sk.isVisible().catch(() => false)) ? 'stuck' : 'skipped'; } catch (e) { r.tour = r.tour === 'shown' ? 'stuck' : 'none'; }
   await sleep(1500);
   /* 1. the globe draws */
   const fr = () => p.evaluate(() => window.__draws);
@@ -113,7 +115,7 @@ const PATHS = {
   'story-then-map-address': async p => { await storyUp(p); await p.click('#sbegin'); await sleep(4000); await p.goto(BASE + '?map'); },
   /* map → the Story link → the browser's Back → the map answers. The tour is left first: while it is up the header is inert, by design */
   'map-story-back': async (p, W) => { await p.goto(BASE + '?map'); await p.waitForFunction(() => window.ISX && ISX.booted, null, { timeout: 60000 });
-    try { const sk = p.locator('.cq', { hasText: 'Skip' }).first(); await sk.waitFor({ state: 'visible', timeout: 16000 }); await (W < 641 ? sk.tap() : sk.click()); } catch (e) { /* no tour */ } await sleep(900);
+    try { const sk = p.locator('.fv-skip:not(.fv-again)').first(); await sk.waitFor({ state: 'visible', timeout: 16000 }); await (W < 641 ? sk.tap() : sk.click()); } catch (e) { /* no tour */ } await sleep(900);
     if (W < 641) { await press(p, W, '#isx-ph-pickb'); await sleep(500); await press(p, W, '.pp-story'); } else await press(p, W, '#isx-storyb');
     await p.waitForURL(/\/story\//, { timeout: 15000 }); await sleep(4000); await p.goBack(); },
   'story-reload-then-dash': async p => { await storyUp(p); await p.click('#sbegin'); await sleep(3500); await p.reload(); await p.waitForFunction(() => window.__ready, null, { timeout: 90000 }); await sleep(2500); const o = await p.$('#sopen'); if (o && await o.isVisible()) await o.click(); else await p.goto(BASE + '#circuit'); },
@@ -124,7 +126,7 @@ const PATHS = {
   for (const w of only) for (const name of [...Object.keys(STORY), ...Object.keys(PATHS)]) {
     if (onlyP && !onlyP.includes(name)) continue;
     const b = await chromium.launch({ args: ARGS });   /* a browser a path: software graphics run out of contexts after a few dozen pages in one browser */
-    const { c, p } = await open(b, WINS[w], { slowFonts: SLOW[name] }); let r;
+    const { c, p } = await open(b, WINS[w], { slowFonts: SLOW[name], seen: /^story-/.test(name) }); let r;
     try { if (STORY[name]) r = await STORY[name](p); else { await PATHS[name](p, WINS[w][0]); r = await mapResponds(p, WINS[w][0]); } } catch (e) { r = { ok: false, threw: String(e.message).split('\n')[0].slice(0, 200), errs: p._errs.slice(0, 5) }; }
     r.win = w; r.path = name; r.url = p.url().replace(/^https?:\/\/[^/]+/, ''); all.push(r); if (!r.ok) fails++;
     console.log((r.ok ? 'PASS ' : 'FAIL ') + w + ' · ' + name + '  ' + JSON.stringify(r).slice(0, 460));

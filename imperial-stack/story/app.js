@@ -2529,6 +2529,11 @@ window.__sj15 = () => SJ15.stat();
    two ways in, the story and the Dashboard (the Circuit), and no Recommended tag.
    SJ-17 (7 Dec): the bar, its line and Begin became two preview boxes, each a way in by itself (below). ---------- */
 const START = $('start');
+/* 29 Dec 2026 (Elias: the opening screen's main button leads through “The argument in one minute”): on a first visit Max's box opens the map's
+   one-minute opening (v2/welcome.js), whose first door is Max. Who has seen or skipped it, or finished the story, goes straight to Max. The same keys as the
+   map's own test (index.html, WL), read at the press. isx-via tells the opening that its Skip goes to the four doors, not to the map. */
+const argFirst = () => { if (!ONSITE) return false; try { const g = k => localStorage.getItem(k); return !(g('isx-tips-sim') === 'off' || /^(off|toured)$/.test(g('isx-intro') || '') || g('isx-tour') === 'off' || g('imperial-stack:story')); } catch (e) { return true; } };
+const goStory = () => { if (!argFirst()) { dive('story'); return; } if (diving || started || PEND) return; try { sessionStorage.setItem('isx-via', String(Date.now())); } catch (e) { /* Skip then goes to the map */ } DOORTO = SITE + '#circuit'; dive('dash'); };
 const WAYS = [['story', 'Story'], ['dash', 'Dashboard']];
 /* SJ-10b (Elias, 3 Dec: the start screen “should also explain that there's more beyond just the story … what is to be found where”):
    the five tabs, in the site's own words (its entry screens), drafts */
@@ -2570,11 +2575,11 @@ function fillStart() { const s = STORY.start, more = tx(s.more), cut = more.inde
   /* SJ-17: a box is pressed: the story dives in and begins; the Dashboard dives in and the map opens on this page. A new tab or window
      asked for by the reader (a middle click, Ctrl or Cmd) is left to the browser; off the site the map opens by its plain link (a page in
      a frame may not open windows by script). */
-  $('sbegin').addEventListener('click', e => { e.stopPropagation(); dive('story'); });
+  $('sbegin').addEventListener('click', e => { e.stopPropagation(); goStory(); });
   $('sopen').addEventListener('click', e => { e.stopPropagation(); if (!ONSITE || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); dive('dash'); });
   /* EN-4: the order and the Machinery, and the tabs, go to the map on this page, through the same fade as the Dashboard */
   START.querySelectorAll('a.sgo').forEach(a => a.addEventListener('click', e => { e.stopPropagation(); if (!ONSITE || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); DOORTO = a.href; dive('dash'); }));
-  START.__go = () => dive('story');   /* Enter or Space on the start screen, with nothing focused: the story */
+  START.__go = goStory;   /* Enter or Space on the start screen, with nothing focused: the story */
   arrive(); }
 /* SJ-17 (Elias, 7 Dec: “there should be a small preview, where you can feel like you "enter" the world … when you click the box the
    transition 'dives' you into this world. The same for the dashboard. Beneath the boxes should be a small amount of text explaining what
@@ -2582,8 +2587,11 @@ function fillStart() { const s = STORY.start, more = tx(s.more), cut = more.inde
    on hover or focus; under it the text (B2, B3: drafts) and what it costs. The ids stay: #sbegin is the story, #sopen the map. */
 /* the sound switch belongs to the story: it sits on the story's own line of what it costs (a row of its own pushed the collapsibles out of the window at 1366 × 768) */
 const SND = '<button type="button" id="ssnd" class="ssnd" data-snd role="switch" aria-checked="false" aria-label="Sound"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="s-on" d="M15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="s-off" d="M16 9.500l5 5M21 9.500l-5 5"/></svg><b>Sound off</b></button>';
+const storyMeta = n => argFirst() ? `The argument first · then ${n} minutes` : `All ten steps · about ${n} minutes`;
+/* back by the browser's Back, on a page kept in memory: the line under Max's box says what a press does now */
+addEventListener('pageshow', e => { const m = $('sd-story-m'); if (!e.persisted || !m) return; m.textContent = storyMeta((m.textContent.match(/(\d+) minutes/) || [0, 20])[1]); const p = START.querySelector('.ps-txt em'); if (p) p.textContent = m.textContent.replace(/^.*·\s*/, '').trim(); });
 function portal(k, l, s, mins, extra) { const st = k === 'story', id = 'sd-' + k, img = st ? 'portal-story' : 'portal-dash';
-  const txt = tx(s[k]).replace(/^\*\*[^*]+\*\*\s*·\s*/, ''), meta = st ? `All ten steps · about ${mins(STORY.words.max)} minutes` : ONSITE ? 'The full map, on this page' : 'Opens the live map in a new tab';
+  const txt = tx(s[k]).replace(/^\*\*[^*]+\*\*\s*·\s*/, ''), meta = st ? storyMeta(mins(STORY.words.max)) : ONSITE ? 'The full map, on this page' : 'Opens the live map in a new tab';
   const inner = `<span class="spic"><picture><source media="(max-width: 640px)" srcset="img/${img}-ph.jpg"><img src="img/${img}.jpg" alt="" width="880" height="495" decoding="async"></picture></span>`
     + `<span class="schip"><span class="sp">${st ? `<img src="img/max-${ST.pic}-face.jpg" alt="">` : ic('all', 16)}</span><b>${l}</b><span class="sx"> · ${st ? 'with Max Moat' : 'the Circuit, live'}</span></span>`
     + `<span class="senter" aria-hidden="true"><span>Enter</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.500 5.500L16 12l-6.500 6.500"/></svg></span>`;

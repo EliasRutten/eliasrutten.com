@@ -22,7 +22,11 @@
   var U = X.util, root = X.root, $ = X.$, frame = $('frame'), esc = U.esc, KEY = 'isx-intro';
   var mode = window.__isxWelcome || null;                 /* 'stage' | 'banner' | null, decided at boot */
   var phone = function () { return window.innerWidth < 761 || window.innerHeight < 501; };
-  var state = mode === 'stage' ? 'bare' : 'off', at = -1, film = null, ban = null, back = null, paused = false, clock = null, N = 5, SEC = 12;
+  var via = false, state = mode === 'stage' ? 'bare' : 'off', at = -1, film = null, ban = null, back = null, paused = false, clock = null, N = 5, SEC = 12;
+
+  /* 29 Dec 2026: come from Max's box on the opening screen (story/app.js, goStory): Skip goes to the four doors, where Max stands first, not to the map */
+  try { var tv = +sessionStorage.getItem('isx-via'); sessionStorage.removeItem('isx-via'); via = !!tv && Date.now() - tv < 60000; } catch (e) { /* Skip goes to the map */ }
+  function skip() { if (via && state === 'film') { doors(); return; } leave('skip'); }
 
   /* ---------- the interface, held back while the opening is on ---------- */
   var ALL = ['#isx-cmd', '#isx-tabs', '#isx-mstep', '#isx-legbox', '#isx-zoom', '#isx-mapmodes', '#isx-hint', '#isx-mapnote', '#isx-rkick', '#isx-ph-wheel',
@@ -39,7 +43,7 @@
   var K = {
     k: 'The argument in one minute',
     names: ['US profits', 'Rents', 'Build-out', 'Surpluses', 'Washington'],
-    skip: 'Skip to the map', next: 'Next', back: 'Back', pause: 'Pause', play: 'Play',
+    skip: via ? 'Skip to the choice' : 'Skip to the map', next: 'Next', back: 'Back', pause: 'Pause', play: 'Play',
     h: 'This is how America finances its imperial stack – and how the imperial stack keeps the dollar afloat.',
     where: 'Where do you want to go from here?',
     fn: 'Every figure is dated and sourced on the map. Work in progress: small mistakes and bugs may still be there, but the general thesis holds.',
@@ -170,7 +174,7 @@
       var b = e.target.closest('button, a'); if (!b) return;
       if (b.dataset.fm != null) { go(+b.dataset.fm); return; }
       if (b.dataset.fd) { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); door(b.dataset.fd); return; }
-      var a = b.dataset.fa; if (a === 'skip') leave('skip'); else if (a === 'next') next(); else if (a === 'back') prev(); else if (a === 'pause') hold(!paused); else if (a === 'again') { hold(false); go(0); }
+      var a = b.dataset.fa; if (a === 'skip') skip(); else if (a === 'next') next(); else if (a === 'back') prev(); else if (a === 'pause') hold(!paused); else if (a === 'again') { hold(false); go(0); }
     });
     /* one sideways swipe is one press */
     var x0 = null, y0 = 0;
@@ -299,7 +303,7 @@
   window.addEventListener('keydown', function (e) {
     if (!on() || e.metaKey || e.ctrlKey || e.altKey || (X.enter && X.enter.on)) return;
     var k = e.key, ctl = e.target && e.target.closest && e.target.closest('button, a[href], input'), eat = function () { e.preventDefault(); e.stopPropagation(); };
-    if (k === 'Escape') { eat(); leave('skip'); }
+    if (k === 'Escape') { eat(); skip(); }
     else if (k === 'ArrowRight') { eat(); next(); }
     else if (k === 'ArrowLeft') { eat(); prev(); }
     else if (state === 'film' && (k === 'p' || k === 'P') && !X.reduce) { eat(); hold(!paused); }
