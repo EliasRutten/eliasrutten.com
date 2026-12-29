@@ -611,7 +611,7 @@
   }
   function ghostArcs(G, cur) {
     var X = W.ISX, key = G.step && G.step.key;
-    if (!(FIN.ghost > 0) || !X || G.rev || X.view !== 'map' || lowTier() || !key || key === 'all' || key === 'mall') return [];
+    if (!(FIN.ghost > 0) || !X || G.rev || X.view !== 'map' || lowTier() || !key || key === 'all' || key === 'mall' || key === 'opening') return [];   /* 'opening': the one-minute argument draws only the flows it speaks of (v2/welcome.js) */
     var seen = {}, out = [], LL = X.data && X.data.LL; if (!LL) return [];
     cur.forEach(function (a) { seen[a.from + '>' + a.to] = 1; });
     (X.steps || []).forEach(function (st) {

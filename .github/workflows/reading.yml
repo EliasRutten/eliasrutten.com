@@ -1,0 +1,20 @@
+name: reading list
+on:
+  schedule:
+    - cron: '17 5,17 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: reading-list
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/reading-update.py
+      - run: |
+          git diff --quiet -- assets/reading.json && exit 0
+          git config user.name "reading list"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qm "Reading list: refresh from Substack" assets/reading.json
+          git push

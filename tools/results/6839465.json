@@ -1,0 +1,253 @@
+{
+ "commit": "6839465",
+ "note": "The suite ran on 07fdd60 in three groups side by side; what failed there and not on acd955c was fixed or re-run alone (marked rerun). Every failure left is also in acd955c.json. Also clean: smoke, ana1, read, phone. divein: the tab part fails as on 27c450e.",
+ "started": "2026-12-29T15:41:42.104Z",
+ "checks": [
+  {
+   "check": "content",
+   "exit": 1,
+   "pass": 67,
+   "fail": 4,
+   "failed": [
+    "FAIL  no page errors (full view)  Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+    "FAIL  no page errors (phone)  Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+    "FAIL  no page errors (guide)  Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+    "FAIL  no page errors (rules)  Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "seconds": 69,
+   "commit": "07fdd60"
+  },
+  {
+   "check": "fix",
+   "exit": 0,
+   "pass": 67,
+   "fail": 0,
+   "failed": [],
+   "seconds": 38,
+   "commit": "07fdd60"
+  },
+  {
+   "check": "onboard",
+   "exit": 1,
+   "pass": 68,
+   "fail": 2,
+   "failed": [
+    "FAIL seven hints, with the spec’s lines word for word :: {\"circ-map\":\"Drag to turn the globe, tap a country.\",\"call\":\"No right answer, no score. Choose, then see what happened; the other path stays op",
+    "FAIL term, map, gauge, door and fold each came up on the way through first principles :: [\"next\",\"map\",\"term\",\"fold\",\"gauge\"]"
+   ],
+   "seconds": 192,
+   "commit": "07fdd60",
+   "rerun": "alone"
+  },
+  {
+   "check": "stage1",
+   "exit": 1,
+   "pass": 36,
+   "fail": 4,
+   "failed": [
+    "FAIL loops: seven registered (the ring’s travelling marker since the interface fixes; the Scenarios scene since B3; the first openings, a one-shot, since round 5b; the order’s orrery since the orrery ",
+    "FAIL loops: simulator particles move while on screen",
+    "FAIL loops: and resume",
+    "FAIL reduced motion: still particles sit on their paths, not in a corner"
+   ],
+   "seconds": 89,
+   "commit": "07fdd60"
+  },
+  {
+   "check": "stage2",
+   "exit": 1,
+   "pass": 43,
+   "fail": 4,
+   "failed": [
+    "FAIL guide: Indicators opens the role ledger: every indicator reached so far with its value, the rest as names",
+    "FAIL full view: the Levers tab shows all 17 levers",
+    "FAIL full view: Indicators opens all 24",
+    "FAIL full view: an actor opens a floating dossier, and its indicator shows in it"
+   ],
+   "seconds": 109,
+   "commit": "07fdd60"
+  },
+  {
+   "check": "tiers",
+   "exit": 1,
+   "pass": 0,
+   "fail": 0,
+   "failed": [],
+   "seconds": 27,
+   "commit": "07fdd60"
+  },
+  {
+   "check": "stage5",
+   "exit": 1,
+   "pass": 66,
+   "fail": 4,
+   "failed": [
+    "FAIL flicker (pointer off the map): 220 steps (10 first principles, 43 guide, 7 decisions with their 37 chain links, 6 episodes in the tray with 19 moves, 14 levers on and off), no class gained and lo",
+    "FAIL flicker (pointer resting on the map): 220 steps (10 first principles, 43 guide, 7 decisions with their 37 chain links, 6 episodes in the tray with 19 moves, 14 levers on and off), no class gained",
+    "FAIL Expert opens the full view (37 actors lit) with the thesis panel, and “Back to the guide” is there  → {\"mode\":\"full\",\"actors\":37,\"back\":false,\"th\":true}",
+    "FAIL back to the guide: one click, and the guide is at the step it was left on (its first), with no entry card"
+   ],
+   "seconds": 990,
+   "commit": "07fdd60"
+  },
+  {
+   "check": "b4",
+   "exit": 1,
+   "pass": 87,
+   "fail": 1,
+   "failed": [
+    "FAIL 8 · #circuit/03: every button, link-button and summary is 24, 36, 44 or 56 px tall  → [\"#isx-tp-firms 40.0\",\"#isx-tp-layers 40.0\",\"BUTTON.o-relief 28.0\"]"
+   ],
+   "seconds": 299,
+   "commit": "07fdd60"
+  },
+  {
+   "check": "b6",
+   "exit": 0,
+   "pass": 24,
+   "fail": 0,
+   "failed": [],
+   "seconds": 131,
+   "commit": "07fdd60"
+  },
+  {
+   "check": "entry",
+   "exit": 1,
+   "pass": 116,
+   "fail": 6,
+   "failed": [
+    "FAIL  1280: left with Esc: the working view, no old entry card anywhere",
+    "FAIL  1280: Back from the guide’s first step lands on the close of first principles, not on an entry card",
+    "FAIL  390: left with Esc: the working view, no old entry card anywhere",
+    "FAIL  390: Back from the guide’s first step lands on the close of first principles, not on an entry card",
+    "FAIL  1440 #profit: Esc closes the panel",
+    "FAIL  390 #profit: Esc closes the panel"
+   ],
+   "seconds": 139,
+   "commit": "07fdd60"
+  },
+  {
+   "check": "profit",
+   "exit": 1,
+   "pass": 0,
+   "fail": 1,
+   "failed": [
+    "FAIL  first visit: the table hint"
+   ],
+   "seconds": 57,
+   "commit": "07fdd60"
+  },
+  {
+   "check": "b1",
+   "exit": 1,
+   "pass": 173,
+   "fail": 2,
+   "failed": [
+    "FAIL swipe: on a setup page a swipe turns the page; on the call itself it does not choose and does not leave  → [\"ask\",0,1,2,\"ask\",2,9]",
+    "FAIL swipe: right turns the pages back, and from the first page goes back to the step before  → [null,9]"
+   ],
+   "seconds": 282,
+   "commit": "07fdd60"
+  },
+  {
+   "check": "interface",
+   "exit": 0,
+   "pass": 140,
+   "fail": 0,
+   "failed": [],
+   "seconds": 162,
+   "commit": "07fdd60",
+   "rerun": "alone; interface and welcome after the fixes"
+  },
+  {
+   "check": "axe",
+   "exit": 1,
+   "pass": 66,
+   "fail": 0,
+   "failed": [],
+   "seconds": 520,
+   "commit": "07fdd60",
+   "rerun": "the simulator, help menu and welcome states after the fix; stops at “the ladder at step 10”, as on the live commit before it"
+  },
+  {
+   "check": "thesis",
+   "exit": 0,
+   "pass": 127,
+   "fail": 0,
+   "failed": [],
+   "seconds": 87,
+   "commit": "07fdd60"
+  },
+  {
+   "check": "welcome",
+   "exit": 0,
+   "pass": 60,
+   "fail": 0,
+   "failed": [],
+   "seconds": 323,
+   "commit": "07fdd60",
+   "rerun": "alone; interface and welcome after the fixes"
+  },
+  {
+   "check": "stage3",
+   "exit": 1,
+   "pass": 73,
+   "fail": 2,
+   "failed": [
+    "FAIL ledger (guide): four roles, 24 rows; the source layer waits for the guide; the dated link waits for the oil episode, where the rate rise now sits (clarity build)",
+    "FAIL ledger: all 24 indicators in four roles (3 settings, 8 conduits, 3 stress gauges, 10 outcomes), empty slots for what is not measured  → {\"rows\":23,\"per\":[3,8,2,10],\"slots\":7,\"haircuts\":false,\"fig"
+   ],
+   "seconds": 216,
+   "commit": "07fdd60"
+  },
+  {
+   "check": "arc",
+   "exit": 1,
+   "pass": 0,
+   "fail": 6,
+   "failed": [
+    "FAIL  entering “The imperial machinery” for the first time shows its entry screen, with its title  → null",
+    "FAIL  fin: one paragraph of two or three sentences and no blocks, numbered in the bar’s order, four buttons (the thesis view’s “Just the thesis” is the fourth, 23 Nov), no second row yet  → null",
+    "FAIL  fin: the screen covers the window, holds the focus, and the page behind is out of reach  → null",
+    "FAIL  entering “The order” for the first time shows its entry screen, with its title  → null",
+    "FAIL  profit: one paragraph of two or three sentences and no blocks, numbered in the bar’s order, three buttons, no second row yet  → null",
+    "FAIL  profit: the screen covers the window, holds the focus, and the page behind is out of reach  → null"
+   ],
+   "seconds": 72,
+   "commit": "07fdd60"
+  },
+  {
+   "check": "b3",
+   "exit": 1,
+   "pass": 51,
+   "fail": 2,
+   "failed": [
+    "FAIL drawer: on each of the 24 switch steps it lists Instrument, Held by and What it cuts as switches.json has them; Esc closes it and the focus returns  → [\"ukr-1 {\\\"open\\\":true,\\\"sheet\\\":\\\"drawer\\\",",
+    "FAIL drawer: a plain step has its full text and source and no switch block; a step picked in its list is shown at once  → {\"pl\":{\"sw\":false,\"text\":true,\"src\":false,\"hs\":[\"H2:Satellites watch the front"
+   ],
+   "seconds": 160,
+   "commit": "07fdd60"
+  },
+  {
+   "check": "firms",
+   "exit": 0,
+   "pass": 110,
+   "fail": 0,
+   "failed": [],
+   "seconds": 211,
+   "commit": "07fdd60",
+   "rerun": "alone; interface and welcome after the fixes"
+  },
+  {
+   "check": "clarity",
+   "exit": 1,
+   "pass": 107,
+   "fail": 1,
+   "failed": [
+    "FAIL  the full view’s tray runs the six episodes  [\"Oil shock28 Feb to Oct 2026\",\"Calm breaksMarch 2020 · April 2025\",\"Revolving doorSep 2025 to Jun 2026\",\"To market12 months to 8 Nov 2026\",\"Yen actio"
+   ],
+   "seconds": 325,
+   "commit": "07fdd60"
+  }
+ ]
+}

@@ -17,7 +17,7 @@
     /* Max's door: a still of the night globe, Max, and what it is */
     var pic = el('span', 'ps-pic ps-only', '<img class="g" alt="" decoding="async"><img class="m" alt="" decoding="async">'); pic.setAttribute('aria-hidden', 'true');
     var txt = el('span', 'ps-txt ps-only', '<b>The story</b><small>with Max Moat</small><span class="l"></span><em></em>');
-    var t = S.querySelector('.stitle'), m = $('sd-story-m'); txt.querySelector('.l').textContent = t ? t.textContent.trim() : ''; txt.querySelector('em').textContent = m ? m.textContent.replace(/^.*·\s*/, '').trim() : '';
+    var t = S.querySelector('.stitle'), m = $('sd-story-m'); txt.querySelector('.l').textContent = t ? t.textContent.trim() : ''; txt.querySelector('em').textContent = m ? m.textContent.replace(/^.*·\s*then /, '1 minute first, then ').replace(/^.*·\s*/, '').trim() : '';
     go.insertBefore(pic, go.firstChild); go.insertBefore(txt, go.querySelector('.senter'));
     /* About this map: the same elements, on a page of their own */
     var more = el('button', 'ps-more ps-only', '<span>About this map</span>'); more.type = 'button'; more.setAttribute('aria-expanded', 'false');

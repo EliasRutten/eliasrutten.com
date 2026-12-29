@@ -1,66 +1,73 @@
-/* The Imperial Stack v2 · welcome.js (18 Nov 2026; spec claude/specs/first-visit-welcome-18-nov.md)
-   The first visit to the Circuit. The page opens on the bare map (class wl-stage, set at boot): the globe, its arcs, the dark frame,
-   the title and the link home; everything else is laid out but hidden and inert. The fly-in (v2/opening.js, without its title) plays,
-   then the welcome card: the thesis, one line, “Show me around” and “Skip to the map”, and “Don’t show this again”.
-   “Show me around” is the tour: six stops, each bringing in its part of the interface (a fade and a 6 px rise) with a tip card beside
-   it; what has come in stays. “Skip to the map” and “Skip the tour” bring in all the rest at once and leave the visitor on step 00;
-   the last stop’s “Start the loop” goes to step 01.
-   When it shows: on a visit to the Circuit without a link into the map, until the visitor ticks “Don’t show this again” (isx-intro
-   'off', which also turns off every tab’s entry screen) or has taken the tour once (isx-intro 'toured': Elias, 18 Nov, “make sure the
-   tour stops if you have taken it once”; finishing it or leaving it with “Skip the tour” both count, “Skip to the map” on the welcome
-   does not). A link into the map gets no welcome, only a one-line offer of the tour while the key is unset. “Tour” in the header runs
-   the tour again from stop 1 on any tab; “Take the tour” under the globe runs it from stop 2. “#replay” clears the key.
-   Keys: Enter or → next, ← back, Esc leaves (the welcome: Skip to the map; the tour: Skip the tour). Under 600 px the card and the
-   tips are bottom sheets and a tap outside does nothing. Under reduced motion nothing fades or rises. With storage blocked the welcome
-   shows every time and the checkbox simply closes it.
-   Seam: ISX.welcome { state, at, start(stop), skip(), welcome(), stops, copy() }; ISX.tour (the old tour's seam) runs this tour.
-   Bus event: welcome { act, at }.
-   SJ-17 (Elias, 7 Dec: “I think you shouldn't even ask whether they want to be showed around … the ‘show me around’ should just start
-   right away, since there is a ‘skip the tour’ button anyway”; the card also offered the story again to visitors who had just left it):
-   the welcome card is gone. A first visit goes from the fly-in straight into the tour; its first stop carries the thesis and its
-   footnote as a lead line, so the thesis is shown without a screen to answer. The card's “Take the story” door and its second line
-   went with it. “Skip the tour” (or Esc) leaves, and counts as the tour taken, so it does not come back. */
+/* The Imperial Stack v2 · welcome.js: the first visit to the Circuit.
+   27 Dec 2026 (round first-visit; agreed 24 Dec: “the introduction screen should remain”, the dashboard first explains the thesis, then the choice):
+   THE OPENING replaces the tour of the interface (18 Nov, six stops). One minute, five moments, on the live globe with nothing else on screen:
+     1 the dollar now rests on US profits · 2 the rents come in · 3 they pay for the AI build-out · 4 the surpluses flow back into US shares ·
+     5 Washington keeps the loop turning,
+   and then four doors: Max's story, the Circuit on one's own, the order, the Machinery.
+   Each moment draws only the flows it speaks of (a globe layer that replaces the step's own while the opening is on); the fifth draws them all, so
+   the loop closes in front of the reader. The figures are the map's own, read from its live row and its steps, never typed twice.
+   It plays by itself, 12 seconds a moment, and can be paused; Next, Back and the five bars move it by hand; “Skip to the map” is always there.
+   Under reduced motion it does not play by itself and nothing glides. Keys: → or Enter next, ← back, P pause, Esc skip.
+   One size: the text keeps the height of its longest moment, so nothing jumps, and the globe gets exactly the room the text leaves (no scrolling
+   at 360 × 740; checked down to 360 × 560).
+   When it shows: on a visit to the Circuit without a link into the map, once (isx-intro 'toured' after it ends, is skipped or a door is taken; 'off'
+   is the reader's “Don't show this again” from a tab's entry screen). Not for a reader who has finished Max's story (imperial-stack:story): he has told it.
+   A link into the map gets one line that offers it. The “?” menu and the line under the globe play it again. “#replay” clears the key.
+   The bare map (class wl-stage, set at boot before the first paint) and the fly-in (v2/opening.js) are as they were.
+   Seam: ISX.welcome { state, at, film, start(moment), skip(), doors(), moments, copy() }; ISX.tour (the old name) plays the opening.
+   Bus event: welcome { act, at }. */
 (function () {
   'use strict';
   var X = window.ISX; if (!X) return;
   var U = X.util, root = X.root, $ = X.$, frame = $('frame'), esc = U.esc, KEY = 'isx-intro';
   var mode = window.__isxWelcome || null;                 /* 'stage' | 'banner' | null, decided at boot */
-  var sheet = function () { return window.innerWidth < 600; };
-  var canStore = (function () { try { localStorage.setItem('isx-wl-t', '1'); localStorage.removeItem('isx-wl-t'); return true; } catch (e) { return false; } })();
-  var state = mode === 'stage' ? 'bare' : 'off', at = -1, card = null, tip = null, ban = null, live = null, back = null, prevKey = null;
+  var phone = function () { return window.innerWidth < 761 || window.innerHeight < 501; };
+  var via = false, state = mode === 'stage' ? 'bare' : 'off', at = -1, film = null, ban = null, back = null, paused = false, clock = null, N = 5, SEC = 12;
 
-  /* ---------- the parts of the interface, in the order the tour brings them in ---------- */
-  var PARTS = [
-    ['#isx-cmd', '#isx-tabs', '#isx-mstep'],
-    ['#isx-legbox', '#isx-zoom', '#isx-mapmodes', '#isx-hint', '#isx-mapnote', '#isx-rkick', '#isx-ph-wheel'],
-    ['#isx-resbar', '#isx-vchip', '#isx-trays'],
-    ['#isx-strip', '.hud-top .seg', '#isx-ph-pickb'],
-    ['#isx-tgl', '#isx-strip .st-div', '#isx-trays'],
-    ['#isx-dock', '#isx-b4row', '.hud-top .er-ps', '.hud-top .kl', '#isx-help', '#isx-tourb', '#isx-storyb', '#isx-mis']
-  ];
-  var ALL = PARTS.reduce(function (a, b) { return a.concat(b); }, []);
+  /* 29 Dec 2026: come from Max's box on the opening screen (story/app.js, goStory): Skip goes to the four doors, where Max stands first, not to the map */
+  try { var tv = +sessionStorage.getItem('isx-via'); sessionStorage.removeItem('isx-via'); via = !!tv && Date.now() - tv < 60000; } catch (e) { /* Skip goes to the map */ }
+  function skip() { if (via && state === 'film') { doors(); return; } leave('skip'); }
+
+  /* ---------- the interface, held back while the opening is on ---------- */
+  var ALL = ['#isx-cmd', '#isx-tabs', '#isx-mstep', '#isx-legbox', '#isx-zoom', '#isx-mapmodes', '#isx-hint', '#isx-mapnote', '#isx-rkick', '#isx-ph-wheel',
+    '#isx-resbar', '#isx-vchip', '#isx-trays', '#isx-strip', '.hud-top .seg', '#isx-ph-pickb', '#isx-tgl', '#isx-dock', '#isx-b4row', '.hud-top .er-ps', '.hud-top .kl',
+    '#isx-help', '#isx-tourb', '#isx-storyb', '#isx-mis', '.rd3-lkb', '.rd3-lk', '#rd-btn'];
   var els = function (sels) { var out = []; sels.forEach(function (q) { root.querySelectorAll(q).forEach(function (e) { out.push(e); }); }); return out; };
   var shown = function (e) { return !!e && e.getClientRects().length > 0; };
 
-  /* ---------- the copy (drafts for Elias) ---------- */
-  var WL = {
-    k: 'The Imperial Stack', n: '01',
+  /* ---------- the copy (drafts for Elias; most of it is the map's own text, shortened) ---------- */
+  var live = function (id) { return ((X.live && X.live.resbar) || []).filter(function (r) { return r.id === id; })[0] || {}; };
+  var val = function (v) { return typeof v === 'function' ? v() : v; };
+  var C = X.data.C, GOLD = C.dollar, PINK = C.rent, STATE = '#ffd27a';
+  function europe() { var F = X.flows('rent'), t = F.reduce(function (a, f) { return a + (f.v || 0); }, 0), e = F.filter(function (f) { return f.from === 'R_EUR'; })[0]; return t && e ? Math.round(e.v / t * 100) : 46; }
+  var K = {
+    k: 'The argument in one minute',
+    names: ['US profits', 'Rents', 'Build-out', 'Surpluses', 'Washington'],
+    skip: via ? 'Skip to the choice' : 'Skip to the map', next: 'Next', back: 'Back', pause: 'Pause', play: 'Play',
     h: 'This is how America finances its imperial stack – and how the imperial stack keeps the dollar afloat.',
-    l: 'Follow the money on one globe: from the rents US platforms collect abroad, through the chips and the factories, back into US shares and bonds.',
-    go: 'Show me around', skip: 'Skip to the map', off: 'Don’t show this again',
-    fn: 'Work in progress: small mistakes and bugs may still be there, but the general thesis holds.'
+    where: 'Where do you want to go from here?',
+    fn: 'Every figure is dated and sourced on the map. Work in progress: small mistakes and bugs may still be there, but the general thesis holds.',
+    again: 'Watch again', offer: 'See the argument in one minute'
   };
-  function stops() {
-    var co = U.COARSE, gl = !root.classList.contains('no-gl'), ph = sheet(), PS = !!(X.phone && X.phone.on && X.view === 'map'), mis = [].some.call(root.querySelectorAll('[data-mis]'), shown);
-    return [
-      { at: ['#isx-cmd'], side: 'right', th: true, h: 'Follow the money, one step at a time.', p: 'This card tells the story; the bar below is the route. Press <em>Next</em>' + (co ? '' : ', or →,') + ' to move the money one step. Ten steps, five acts.' },
-      { at: PS ? ['#isx-globe'] : ['#isx-legbox', '#isx-zoom', '#isx-globe'], side: PS ? 'bottom' : 'left', h: 'The globe is live.', p: (gl ? (co ? 'Swipe to turn it, tap a country for its figures.' : 'Drag to turn it, click a country for its figures.') : (co ? 'Tap a country for its figures.' : 'Click a country for its figures.')) + ' Each colour is a flow; the thicker the arc, the more money it carries.' },
-      { at: PS ? ['#isx-trays'] : ['#isx-resbar', '#isx-vchip'], side: PS ? 'left' : 'right', h: 'The machine’s vital signs.', p: 'Six dated figures that move with the markets: Big Tech spending, the US deficit, who buys US shares and bonds. ' + (PS ? 'They sit under <em>Layers</em>, in <em>Figures</em>. Select one for the source.' : 'Select one for the source.' + (ph ? ' Swipe for more.' : '')) },
-      { at: PS ? ['#isx-ph-pickb'] : ['.hud-top .seg'], side: 'bottom', h: 'Six views of the same machine.', p: 'The Circuit shows the money moving; Machinery shows how Washington manages it; The order shows what it pays and to whom; Arm and Network show how it is enforced and who stands behind it. Crisis is coming.' },
-      { at: ['#isx-trays'], side: PS ? 'left' : 'bottom', h: 'Look beneath the flows.', p: (PS ? '' : 'Top right of the map: ') + '<em>Firms</em> shows who owns what and where it builds; <em>Layers</em> adds the blocs, the surpluses and the holdings of US shares.' },   /* 19 Dec: off the phone the two buttons sit on the map, top right, not at the end of the header bar */
-      { at: ['#isx-b4row', '#isx-dock'], side: 'top', h: 'Take it with you.', p: '<em>Share</em> copies a link to exactly this view. The thesis behind the map is coming soon on Substack; related pieces are there now.' + (mis ? ' Spot an error? <em>Mistake?</em> goes straight to me.' : '') + ' The <em>?</em>, top left, runs this again.', last: true }
-    ];
-  }
+  var MOM = [
+    { h: 'The dollar now rests on US profits.', p: 'Less on foreign central banks holding US debt than on foreigners owning US shares, which are claims on those profits.',
+      f: function () { return val(X.steps[0].fig); }, u: 'of US shares held abroad, against $9.3tn of Treasuries (mid-2026)', c: GOLD, on: ['USA'], pov: [6, -95, 1.95], ph: [4, -95, 1.8], min: 2.05 },
+    { h: 'The rents come in.', p: 'Users, firms and governments abroad pay US platforms for search, ads, app stores, software, cloud, AI models and card payments.',
+      f: function () { return val(X.steps[1].fig); }, u: function () { return 'of foreign revenue in their latest fiscal year, ' + europe() + '% of it from Europe'; }, c: PINK, eur: true, pov: [32, -48, 1.75], ph: [30, -48, 1.75] },
+    { h: 'They pay for the AI build-out.', p: 'Big Tech turns the rents into data centres. Much of the money leaves the US as orders for factories in Taiwan, Mexico, Korea and Southeast Asia.',
+      f: function () { return live('capex').v || val(X.steps[2].fig); }, u: 'planned for 2026 by Amazon, Alphabet, Microsoft and Meta', c: GOLD, on: ['TWN', 'MEX', 'KOR', 'VNM', 'THA', 'MYS', 'JPN', 'SGP', 'PHL'], pov: [36, 176, 1.95], ph: [34, 176, 1.95] },
+    { h: 'The surpluses flow back into US shares.', p: 'The allies who make the hardware run surpluses. What they do not consume at home comes back to Wall Street as purchases of US shares.',
+      f: function () { return live('eq').v || '$1.01tn'; }, u: function () { return 'of US shares bought from abroad, net, in the ' + (live('eq').d || '12 months to Aug 2026'); }, c: GOLD, on: ['JPN', 'KOR', 'TWN', 'SGP', 'AUS', 'NOR', 'NLD', 'DEU', 'SWE', 'DNK', 'FRA'], pov: [55, -156, 2.25], ph: [55, -156, 2.1] },
+    { h: 'Washington keeps the loop turning.', p: 'Foreign central banks are selling US debt. So Washington manufactures demand for it and keeps the bond market calm, and the build-out can borrow cheaply.',
+      f: function () { return live('off').v || val(X.steps[8].fig); }, u: function () { return 'in Treasuries held by foreign central banks, ' + (live('off').d || 'Aug 2025 → Aug 2026').replace(' → ', ' to '); }, c: STATE, on: ['USA'], pov: [48, -78, 2.05], ph: [46, -80, 2.1] }
+  ];
+  var IMG = '/imperial-stack/story/img/', STORY = '/imperial-stack/story/#begin';
+  var DOORS = [
+    { k: 'max', img: 'max-2.jpg', t: 'Let Max take you through it', l: 'The whole loop in ten steps, told by Max Moat, a tech tycoon with a jet.', m: 'The story · about 20 minutes', href: STORY },
+    { k: 'own', t: 'Explore on my own', l: 'The live globe is yours: every flow, figure and source.', m: 'The Circuit' },
+    { k: 'order', img: 'door-elias.webp', t: 'The order', l: 'From Britain’s empire to today’s interregnum.', m: 'With Elias Rutten' },
+    { k: 'mach', img: 'door-tbill.webp', t: 'The Machinery', l: 'How Washington steers the flows.', m: 'With T. Bill' }
+  ];
 
   /* ---------- bringing parts in, holding them back ---------- */
   function hide(e) { e.classList.remove('wl-in', 'wl-pop', 'wl-fade', 'wl-on'); if (!e.inert) { e.inert = true; e.dataset.wli = '1'; } }
@@ -75,13 +82,9 @@
     root.classList.add('wl-stage'); els(ALL).forEach(hide);
   }
   stage.on = function () { return root.classList.contains('wl-stage'); };
-  function bring(i, how) {   /* the parts of stop i (0-based) */
-    els(PARTS[i]).forEach(function (e) { if (i === 2 && e.id === 'isx-trays' && !(X.phone && X.phone.on)) return; show(e, how); });   /* off the phone the buttons come in with their own stop, the fifth */
-    if (i === 2 && X.phone && X.phone.on) els(['#isx-strip', '#isx-tgl']).forEach(function (e) { show(e, how); });   /* phone 1: the icon column sits inside the strip and the toggle bar, so they come in with it (the tabs, which are held back on their own, stay so) */
-  }
   function unstage(how) {   /* everything at once, then the class goes */
     if (!stage.on()) return;
-    PARTS.forEach(function (p) { els(p).forEach(function (e) { show(e, how); }); });
+    els(ALL).forEach(function (e) { show(e, how); });
     root.classList.remove('wl-stage');
     els(ALL).forEach(function (e) { if (e.dataset.wli) { e.inert = false; delete e.dataset.wli; } });
     setTimeout(function () { if (!stage.on()) els(ALL).forEach(function (e) { if (e) e.classList.remove('wl-in'); }); }, 800);
@@ -89,170 +92,200 @@
 
   /* ---------- storage ---------- */
   var key = function () { return U.stGet(KEY); };
-  function tick(on) {
-    if (!canStore) { leaveAll(); return; }                 /* storage blocked: the box simply closes it */
-    if (on) { if (key() !== 'off') prevKey = key(); U.stSet(KEY, 'off'); } else U.stSet(KEY, prevKey);
-    syncTicks(); X.emit('intro', key());
-  }
-  function syncTicks() { root.querySelectorAll('[data-wl-off]').forEach(function (i) { i.checked = key() === 'off'; }); }
-  function toured() { if (key() !== 'off') U.stSet(KEY, 'toured'); if (ban) dropBan(); }
-  var offBox = function () { return '<label class="wl-off"><input type="checkbox" data-wl-off' + (key() === 'off' ? ' checked' : '') + '> <span>' + esc(WL.off) + '</span></label>'; };
+  function toured() { if (key() !== 'off') U.stSet(KEY, 'toured'); dropBan(); }
 
-  /* ---------- the welcome card ---------- */
-  /* SJ-17: no card to answer; the tour starts at once (from the bare map, which the first visit is already on) */
-  function welcome() {
-    if (X.view !== 'map' || state === 'tour') return false;
-    if (X.tray && X.tray.close) X.tray.close();
-    X.emit('welcome', { act: 'open', at: 0 });
-    return start(1, stage.on());
+  /* ---------- the globe: only what the moment speaks of ---------- */
+  var on = function () { return state === 'film' || state === 'doors'; };
+  function arc(G, a, b, k, c) {
+    var LL = X.data.LL; if (!LL[a] || !LL[b]) return;
+    G.arcs.push({ s: LL[a], e: LL[b], color: [U.rgba(c, .3), U.rgba(c, .3)], stroke: (.12 + .95 * k) * .8, dl: 1, dg: 0, ig: 0, time: 0, label: '', from: a, to: b, track: 1, on: true });
   }
-  function placeCard() {   /* on the globe's own centre (a bottom sheet on phones: CSS) */
-    if (!card || sheet()) { if (card) card.style.left = card.style.top = ''; return; }
-    var g = $('globe'), fr = frame.getBoundingClientRect(), r = g && shown(g) ? g.getBoundingClientRect() : fr;
-    var cx = r.left + r.width / 2 - fr.left, cy = r.top + r.height / 2 - fr.top, w = card.offsetWidth / 2 + 16, h = card.offsetHeight / 2 + 16;
-    card.style.left = Math.round(Math.max(w, Math.min(fr.width - w, cx))) + 'px'; card.style.top = Math.round(Math.max(h + 70, Math.min(fr.height - h, cy))) + 'px';
+  function flowsOf(key, n, lo, hi) { var F = X.flows(key).filter(function (f) { return f.v; }).sort(function (a, b) { return b.v - a.v; }).slice(0, n), m = F.length ? F[0].v : 1; return F.map(function (f) { return { from: f.from, to: f.to, v: f.v, k: lo + (hi - lo) * f.v / m }; }); }
+  function holders(n) { var F = X.data.HOLD5.filter(function (r) { return r[2] === 'own' && r[0] !== 'CAN' && r[0] !== 'CHN' && X.data.LL[r[0]]; }).slice(0, n), m = F[0][1]; return F.map(function (r) { return { from: r[0], to: 'NYC', v: r[1], k: .3 + .6 * r[1] / m }; }); }
+  X.globeLayer(function (G) {
+    if (!on() || X.view !== 'map') return;
+    var M = MOM[state === 'doors' ? N - 1 : at], LL = X.data.LL, small = phone(); if (!M) return;
+    ['arcs', 'html', 'points', 'rings'].forEach(function (k) { G[k].length = 0; });
+    G.step = { key: 'opening', c: M.c };
+    var lab = function (ll, t, v, cls, alt, pri) { G.html.push({ ll: ll, alt: alt || .03, el: U.makeLabel(t, cls || '', v || null, pri || 1e6) }); };
+    var hub = function (k, t, c, ll) { lab(ll || LL[k], t, null, 'hub', .03, 1e9); G.points.push({ ll: LL[k], alt: .02, rad: .5, color: '#ffffff' }); if (!X.reduce) G.rings.push({ ll: LL[k], color: c || '#ffffff', r: 4, speed: 1.2, period: 1900 }); };
+    var i = state === 'doors' ? N - 1 : at;
+    if (i === 0) {   /* two columns on one scale: what the world holds of Wall Street, and of Washington's debt */
+      var brief = small || window.innerWidth < 1280, top = .42, low = top * 9.3 / 22.2, A = [38.5, -83], B = [38.5, -107];
+      G.points.push({ ll: A, alt: top, rad: 1.1, color: GOLD, label: '' }, { ll: B, alt: low, rad: 1.1, color: '#9fb4c8', label: '' });
+      lab([38.5, brief ? -64 : -58], brief ? 'US shares' : 'US shares held abroad', val(X.steps[0].fig), 'hub', top + .05, 2e9); lab([38.5, brief ? -131 : -138], brief ? 'Treasuries' : 'Treasuries held abroad', '$9.3tn', 'hub', low + .05, 1e9);
+    } else if (i === 1) {
+      flowsOf('rent', 9, .28, 1).forEach(function (f) { arc(G, f.from, f.to, f.k, PINK); lab(LL[f.from], U.NAME(f.from), U.fmtBn(f.v), '', .03, 1e6 + f.v); });
+      hub('PLAT', 'Silicon Valley', PINK);
+    } else if (i === 2) {
+      flowsOf('capex', 8, .22, 1).forEach(function (f) { arc(G, f.from, f.to, f.k, GOLD); if (['TWN', 'VNM', 'KOR', 'MEX', 'THA'].indexOf(f.to) >= 0) lab(LL[f.to], U.NAME(f.to), null, '', .03, 1e6 + f.v); });
+      hub('PLAT', 'Silicon Valley', GOLD);
+    } else if (i === 3) {
+      holders(16).forEach(function (f) { arc(G, f.from, f.to, f.k, GOLD); if (['TWN', 'KOR', 'JPN', 'NOR', 'AUS', 'DEU', 'NLD'].indexOf(f.from) >= 0) lab(LL[f.from], U.NAME(f.from), null, '', .03, f.from === 'TWN' ? 3e6 : f.from === 'KOR' ? 2e6 : 1e6 + f.v); });
+      hub('NYC', 'Wall Street', GOLD);
+    } else {   /* the loop whole */
+      flowsOf('rent', 5, .3, .9).forEach(function (f) { arc(G, f.from, f.to, f.k, PINK); });
+      flowsOf('capex', 5, .25, .85).forEach(function (f) { arc(G, f.from, f.to, f.k, C.goods); });
+      holders(9).forEach(function (f) { arc(G, f.from, f.to, f.k, GOLD); });
+      arc(G, 'NYC', 'PLAT', .9, GOLD); arc(G, 'DC', 'NYC', 1, STATE);
+      hub('PLAT', 'Silicon Valley'); hub('NYC', 'Wall Street', null, [45.5, -64]); hub('DC', 'Washington', STATE, [34, -70]);   /* the two names stand out at sea, each beside its own point */
+    }
+  });
+  /* which countries carry the moment's colour (v2/look/globe.js reads this) */
+  var EUR = 'NOR FRA SWE POL AUT HUN ROU LTU LVA EST DEU BGR GRC HRV CHE LUX BEL NLD PRT ESP IRL ITA DNK GBR SVN FIN SVK CZE CYP ISL MLT'.split(' ');
+  function look() { var M = MOM[state === 'doors' ? N - 1 : at]; film = on() && M ? { c: M.c, on: M.eur ? EUR : M.on } : null; }
+  function aim(ms) {
+    var g = X.globe, M = MOM[state === 'doors' ? N - 1 : Math.max(0, at)]; if (!g) return;
+    var P = phone() ? M.ph : M.pov, h = $('globe').getBoundingClientRect(), asp = h.width / Math.max(1, h.height), k = asp < .95 ? .95 / asp : 1;
+    var v = { lat: P[0], lng: P[1], altitude: Math.max(M.min || 0, (1 + P[2]) * k - 1) };
+    window.__rdPov = v;   /* the look, should it start late, keeps this view */
+    try { g.controls().autoRotate = false; g.pointOfView(v, X.reduce ? 0 : ms); } catch (e) { /* no globe: the words stand alone */ }
   }
-  function closeCard() { if (!card) return; var c = card; card = null; c.classList.add('wl-out'); c.inert = true; setTimeout(function () { c.remove(); }, X.reduce ? 0 : 340); }
-  /* “Skip to the map”: everything at once, step 00 */
-  function leaveAll() {
-    closeCard(); endTip(false);
-    state = 'done'; at = -1;
-    unstage('wl-fade');
-    X.emit('welcome', { act: 'skip', at: 0 });
-    focusMap();
+  function paint(ms) {
+    look();
+    try { X.renderGlobe(false); X.repaint(); if (on() && X.globe && X.globe.pathsData().length) X.globe.pathsData([]); } catch (e) { /* no globe */ }
+    if (ms != null) aim(ms);
   }
-  function focusMap() { setTimeout(function () { var z = (X.route && X.route.next && X.route.next('circuit')) || $('t-next'); if (z && shown(z)) { try { z.focus({ preventScroll: true }); } catch (e) { /* ignore */ } } }, X.reduce ? 0 : 60); }
 
-  /* ---------- the tour ---------- */
-  function buildTip() {
-    tip = document.createElement('div'); tip.className = 'wl-tip coach6'; tip.id = 'isx-wltip'; tip.tabIndex = -1; tip.hidden = true;
-    tip.setAttribute('role', 'dialog'); tip.setAttribute('aria-modal', 'false'); tip.setAttribute('aria-labelledby', 'isx-wltip-h');
-    tip.innerHTML = '<span class="wl-pt" aria-hidden="true"></span><div class="ck"><span>The tour</span></div><div class="wl-thx"></div><h3 id="isx-wltip-h"></h3><p></p><div class="wl-x"></div>'
-      + '<div class="cfoot"><span class="wl-n"></span><div class="cacts"><button type="button" class="cq" data-wt="skip">Skip the tour</button><button type="button" class="cq" data-wt="back">Back</button><button type="button" class="cgo" data-wt="next"></button></div></div>'
-      + '<div class="wl-live" aria-live="polite"></div>';
-    frame.appendChild(tip);
-    tip.addEventListener('click', function (e) { var b = e.target.closest('[data-wt]'); if (!b) return; var a = b.dataset.wt; if (a === 'next') next(); else if (a === 'back') go(at - 1); else skipTour(); });
+  /* ---------- the panel ---------- */
+  var el = null, q = function (s) { return el.querySelector(s); };
+  var ic = { pause: '<path d="M8 5v14M16 5v14"/>', play: '<path d="M8 5l11 7-11 7z" fill="currentColor" stroke="none"/>', back: '<path d="M15 5l-7 7 7 7"/>', next: '<path d="M5 12h14M13 6l6 6-6 6"/>' };
+  var svg = function (k) { return '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ic[k] + '</svg>'; };
+  function momHTML(i) { var M = MOM[i]; return '<h2>' + esc(M.h) + '</h2><p class="fv-p">' + esc(M.p) + '</p><p class="fv-f" style="--c:' + M.c + '"><b>' + esc(val(M.f)) + '</b><span>' + esc(val(M.u)) + '</span></p>'; }
+  function doorHTML(D) {
+    var pic = D.img ? '<span class="fv-pic"><img src="' + IMG + D.img + '" alt="" decoding="async"></span>' : '<span class="fv-pic fv-gl">' + '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>' + '</span>';
+    var body = pic + '<span class="fv-dt"><b>' + esc(D.t) + '</b><span>' + esc(D.l) + '</span><small>' + esc(D.m) + '</small></span><i aria-hidden="true">' + svg('next') + '</i>';
+    return D.href ? '<a class="fv-door fv-' + D.k + '" data-fd="' + D.k + '" href="' + D.href + '">' + body + '</a>' : '<button type="button" class="fv-door fv-' + D.k + '" data-fd="' + D.k + '">' + body + '</button>';
   }
-  /* stop is 1-based (1 to 7); fresh = the bare map first (a replay starts from it as well) */
-  function start(stop, fromWelcome) {
-    stop = Math.max(1, Math.min(7, +stop || 1));
-    if (X.view !== 'map') { X.setView('map'); setTimeout(function () { start(stop, fromWelcome); }, 260); return true; }
-    if (card) closeCard();
+  function build() {
+    if (el) return;
+    el = document.createElement('section'); el.className = 'fv'; el.id = 'isx-fv'; el.tabIndex = -1; el.setAttribute('aria-label', K.k); el.hidden = true;
+    el.innerHTML = '<div class="fv-in"><div class="fv-film"><p class="fv-k">' + esc(K.k) + '</p>'
+      + '<div class="fv-bars" role="group" aria-label="The five moments">' + K.names.map(function (n, i) { return '<button type="button" data-fm="' + i + '" aria-label="' + (i + 1) + ' of 5: ' + esc(n) + '"><i><i></i></i><span>' + esc(n) + '</span></button>'; }).join('') + '</div>'
+      + '<div class="fv-say"><div class="fv-now"></div><div class="fv-size" aria-hidden="true"></div></div>'
+      + '<div class="fv-ctl"><button type="button" class="fv-skip" data-fa="skip">' + esc(K.skip) + '</button><span></span><button type="button" class="fv-ib" data-fa="pause"></button><button type="button" class="fv-ib" data-fa="back" aria-label="' + K.back + '">' + svg('back') + '</button><button type="button" class="fv-next" data-fa="next">' + K.next + svg('next') + '</button></div></div>'
+      + '<div class="fv-doors" hidden><p class="fv-k">The loop closes</p><h2 tabindex="-1">' + esc(K.h) + '</h2><p class="fv-q">' + esc(K.where) + '</p><div class="fv-list">' + DOORS.map(doorHTML).join('') + '</div>'
+      + '<p class="fv-fn">' + esc(K.fn) + '</p><button type="button" class="fv-skip fv-again" data-fa="again">' + svg('back') + esc(K.again) + '</button></div></div>'
+      + '<div class="fv-live" aria-live="polite"></div>';
+    frame.appendChild(el);
+    var dk = document.createElement('i'); dk.className = 'fv-dark'; dk.id = 'isx-fvdark'; dk.setAttribute('aria-hidden', 'true'); frame.appendChild(dk);
+    q('.fv-size').innerHTML = MOM.map(function (M, i) { return '<div>' + momHTML(i) + '</div>'; }).join('');   /* the longest of the five gives the text its height */
+    el.addEventListener('click', function (e) {
+      var b = e.target.closest('button, a'); if (!b) return;
+      if (b.dataset.fm != null) { go(+b.dataset.fm); return; }
+      if (b.dataset.fd) { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); door(b.dataset.fd); return; }
+      var a = b.dataset.fa; if (a === 'skip') skip(); else if (a === 'next') next(); else if (a === 'back') prev(); else if (a === 'pause') hold(!paused); else if (a === 'again') { hold(false); go(0); }
+    });
+    /* one sideways swipe is one press */
+    var x0 = null, y0 = 0;
+    frame.addEventListener('touchstart', function (e) { if (!on()) return; x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+    frame.addEventListener('touchend', function (e) { if (!on() || x0 == null) return; var d = e.changedTouches[0].clientX - x0, v = e.changedTouches[0].clientY - y0; x0 = null; if (Math.abs(d) < 48 || Math.abs(v) > Math.abs(d)) return; if (d < 0) { if (state === 'film') next(); } else prev(); }, { passive: true });
+  }
+  /* the globe takes the room the words leave: above them on a phone, to their right elsewhere */
+  function seat() {
+    if (!el || el.hidden) return; var g = $('globe'), gb = g.parentElement.getBoundingClientRect(), hud = frame.querySelector('.hud-top').getBoundingClientRect(), fr = frame.getBoundingClientRect();
+    if (state === 'doors' && phone()) return;   /* the doors come up over the globe: it keeps its size, so nothing on it jumps */
+    var r = q('.fv-in').getBoundingClientRect(), T = hud.bottom, B, L, R = fr.right;
+    if (phone() && window.innerHeight > 500) { B = r.top + 6; L = fr.left; } else { B = Math.min(fr.bottom, window.innerHeight) - 8; L = Math.min(r.left + Math.min(r.width, 470) - 40, fr.left + fr.width * .45); }
+    [['inset', 'auto'], ['top', Math.round(T - gb.top) + 'px'], ['left', Math.round(L - gb.left) + 'px'], ['width', Math.round(R - L) + 'px'], ['height', Math.round(Math.max(160, B - T)) + 'px'], ['transform', 'none']].forEach(function (p) { g.style.setProperty(p[0], p[1], 'important'); });
+  }
+  function unseat() { var g = $('globe'); ['inset', 'top', 'left', 'width', 'height', 'transform', 'right', 'bottom'].forEach(function (k) { g.style.removeProperty(k); }); }
+
+  /* ---------- the clock: the bar that fills is the time that is left ---------- */
+  function tick() {
+    if (clock) { clock.onfinish = null; clock.cancel(); clock = null; }
+    var bars = el.querySelectorAll('.fv-bars button');
+    [].forEach.call(bars, function (b, i) { b.classList.toggle('is-done', i < at); b.classList.toggle('is-now', i === at); if (i === at) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+    var pb = q('[data-fa="pause"]'); pb.hidden = !!X.reduce; pb.innerHTML = svg(paused ? 'play' : 'pause'); pb.setAttribute('aria-label', paused ? K.play : K.pause);
+    if (X.reduce || state !== 'film') return;
+    var fill = bars[at].querySelector('i i'); if (!fill.animate) return;
+    clock = fill.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: SEC * 1000, fill: 'both' });
+    clock.onfinish = function () { if (state === 'film' && !paused) next(); };
+    if (paused || document.hidden) clock.pause();
+  }
+  function hold(v) { paused = v; if (clock) { if (v) clock.pause(); else clock.play(); } var pb = el && q('[data-fa="pause"]'); if (pb) { pb.innerHTML = svg(v ? 'play' : 'pause'); pb.setAttribute('aria-label', v ? K.play : K.pause); } }
+  document.addEventListener('visibilitychange', function () { if (clock && state === 'film' && !paused) { if (document.hidden) clock.pause(); else clock.play(); } });
+
+  /* ---------- a moment ---------- */
+  function go(i) {
+    if (i < 0) return; if (i >= N) { doors(); return; }
+    var was = state; state = 'film'; at = i;
+    q('.fv-doors').hidden = true; q('.fv-film').hidden = false; el.classList.remove('is-doors');
+    var now = q('.fv-now'); now.innerHTML = momHTML(i); if (!X.reduce) { now.classList.remove('in'); void now.offsetWidth; now.classList.add('in'); }
+    q('[data-fa="back"]').disabled = i === 0;
+    if (was === 'doors') seat();
+    paint(was === 'bare' || was === 'off' ? 1400 : 2200); tick();
+    q('.fv-live').textContent = (i + 1) + ' of 5. ' + now.textContent.replace(/([.a-z])([A-Z$~−])/g, '$1 $2');
+    X.emit('welcome', { act: 'stop', at: i + 1 });
+  }
+  function next() { if (state === 'film') go(at + 1); }
+  function prev() { if (state === 'doors') go(N - 1); else if (state === 'film' && at > 0) go(at - 1); }
+  function doors() {
+    if (state === 'doors') return; state = 'doors'; at = N; toured();
+    if (clock) { clock.onfinish = null; clock.cancel(); clock = null; }
+    var kb = el.contains(document.activeElement);
+    q('.fv-film').hidden = true; q('.fv-doors').hidden = false; el.classList.add('is-doors');
+    seat(); paint(null);
+    try { X.globe.controls().autoRotate = !X.reduce; } catch (e) { /* no globe */ }   /* the whole loop turns slowly behind the choice */
+    q('.fv-live').textContent = K.h + ' ' + K.where;
+    if (kb) q('.fv-doors h2').focus({ preventScroll: true });
+    X.emit('welcome', { act: 'doors', at: N });
+  }
+
+  /* ---------- in, and out ---------- */
+  function start(i) {
+    i = Math.max(0, Math.min(N - 1, (+i || 1) - 1));
+    if (X.view !== 'map') { X.setView('map'); setTimeout(function () { start(i + 1); }, 260); return true; }
     if (X.opening && X.opening.on) X.opening.end();
     if (X.enter && X.enter.on) X.enter.close();
     if (X.tray && X.tray.close) X.tray.close();
     if (X.sel.iso) X.select(null);
     X.stopPlay(); if (X.step !== 0) X.setStep(0);
-    var c = $('tournarr'); if (c && c.classList.contains('folded')) { var f = $('t-fold'); if (f) f.click(); }
-    if (!fromWelcome) { back = document.activeElement && document.activeElement !== document.body ? document.activeElement : null; stage(); }
-    if (ban) dropBan();
-    if (!tip) buildTip();
-    state = 'tour';
-    for (var i = 0; i < stop - 1; i++) bring(i, null);
-    at = -1; go(stop - 1);
+    if (!stage.on()) { back = document.activeElement && document.activeElement !== document.body ? document.activeElement : null; stage(); }
+    dropBan(); ready(); window.scrollTo(0, 0);
+    paused = false; el.classList.add('in'); go(i);
+    el.focus({ preventScroll: true });
+    X.emit('welcome', { act: 'open', at: i + 1 });
     return true;
   }
-  function go(i) {
-    var T = stops(); if (i < 0 || i >= T.length || state !== 'tour') return;
-    var fwd = i > at; at = i;
-    /* phones: the step's one fact is a sheet of its own; past its stop it gives way, so it does not cover what comes next */
-    for (var j = 0; j <= i; j++) bring(j, j === i && fwd ? 'wl-pop' : null);
-    render(true);
-    X.emit('welcome', { act: 'stop', at: i + 1 });
+  function ready() { build(); el.hidden = false; root.classList.add('fv-on'); document.documentElement.classList.add('fv-lock'); seat(); }
+  function clear() {
+    if (clock) { clock.onfinish = null; clock.cancel(); clock = null; }
+    state = 'done'; at = -1; film = null; try { delete window.__rdPov; } catch (e) { window.__rdPov = undefined; }
+    if (el) { el.hidden = true; el.classList.remove('in', 'is-doors'); }
+    root.classList.remove('fv-on'); document.documentElement.classList.remove('fv-lock'); unseat();
   }
-  /* what the tip points at: the first of its parts that is on screen at this size and has come in (the globe always has) */
-  function target(S) {
-    for (var i = 0; i < S.at.length; i++) { var e = root.querySelector(S.at[i]); if (!shown(e)) continue; if (S.at[i] === '#isx-globe' || !stage.on() || e.classList.contains('wl-in')) return e; }
-    return null;
+  /* a short dark between the opening and what comes next: the globe takes its own place back out of sight */
+  function dark(fn) {
+    var d = $('fvdark'); if (!d || X.reduce || !d.animate) { fn(); return; }
+    d.style.display = 'block'; var done = false, mid = function () { if (done) return; done = true; fn(); setTimeout(function () { var b = d.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 560, easing: 'ease-out', fill: 'both' }); b.onfinish = function () { b.cancel(); d.style.display = ''; }; }, 120); };
+    var a = d.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 240, easing: 'ease-in', fill: 'both' }); a.onfinish = mid; setTimeout(mid, 420);
   }
-  function render(focus) {
-    var T = stops(), S = T[at]; if (!tip || !S) return;
-    tip.querySelector('h3').textContent = S.h; tip.querySelector('h3 + p').innerHTML = S.p;
-    tip.querySelector('.wl-n').textContent = (at + 1) + ' of ' + T.length;
-    tip.classList.toggle('wl-th1', !!S.th);
-    tip.querySelector('.wl-thx').innerHTML = S.th ? '<p class="wl-th">' + esc(WL.h) + '<span class="wl-ast" aria-hidden="true">*</span></p>' : '';
-    tip.querySelector('.wl-x').innerHTML = S.last ? offBox() : S.th ? '<p class="wl-fn"><b aria-hidden="true">*</b>' + esc(WL.fn) + '</p>' : '';
-    tip.querySelector('[data-wt="next"]').innerHTML = S.last ? 'Start the loop <span aria-hidden="true">→</span>' : 'Next <span aria-hidden="true">→</span>';
-    tip.querySelector('[data-wt="back"]').hidden = at === 0;
-    tip.querySelector('[data-wt="skip"]').hidden = !!S.last;
-    tip.querySelector('.wl-live').textContent = (S.th ? WL.h + ' ' : '') + S.h + ' ' + tip.querySelector('h3 + p').textContent;
-    root.querySelectorAll('.wl-on').forEach(function (e) { e.classList.remove('wl-on'); });
-    var tgt = target(S); live = tgt;
-    if (tgt && tgt.id !== 'isx-globe') tgt.classList.add('wl-on');
-    if (at === 0) { var bar = $('tabs'); if (shown(bar)) bar.classList.add('wl-on'); }
-    if (at === 6) els(['#isx-help', '#isx-mis']).forEach(function (e) { if (shown(e)) e.classList.add('wl-on'); });
-    tip.hidden = false;
-    /* the parts take their place first (the card may have grown): then the tip is placed beside them */
-    var place1 = function () { if (!tip || stops()[at] !== undefined && at < 0) return; var t2 = target(S); place(S, t2); };
-    place1(); requestAnimationFrame(function () { place1(); requestAnimationFrame(function () { if (tip) tip.classList.add('in'); }); });
-    setTimeout(place1, 340);
-    if (focus) tip.focus({ preventScroll: true });
+  function home() {   /* the map as every other visit finds it, on step 00 */
+    clear(); unstage('wl-fade');
+    try { var g = X.globe; if (g && g.__rd3dash) g.pathsData(g.__rd3dash); } catch (e) { /* no globe */ }
+    X.renderGlobe(true); X.repaint(); if (X.renarrate) X.renarrate();
   }
-  function place(S, e) {
-    if (!tip || tip.hidden) return;
-    if (sheet()) {   /* a bottom sheet: bring what it names into view above it */
-      tip.dataset.side = 'sheet'; tip.style.left = tip.style.top = '';
-      root.classList.add('wl-lift'); root.style.setProperty('--wl-sheet', Math.round(tip.getBoundingClientRect().height) + 'px');
-      var r0 = e && e.id !== 'isx-globe' ? e.getBoundingClientRect() : null;
-      if (at === 0) { var cm = $('cmd'), tb = $('tabs'); if (shown(cm) && shown(tb)) { var a = cm.getBoundingClientRect(), b = tb.getBoundingClientRect(); r0 = { top: Math.min(a.top, b.top), bottom: Math.max(a.bottom, b.bottom) }; } }
-      if (r0) {
-        var room = window.innerHeight - tip.getBoundingClientRect().height - 16, dy = 0;
-        if (r0.bottom > room) dy = r0.bottom - room; if (r0.top + -dy < 8) dy = r0.top - 8;
-        if (Math.abs(dy) > 2) window.scrollBy({ top: dy, behavior: X.reduce ? 'auto' : 'smooth' });
-      }
-      return;
-    }
-    var fr = frame.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight, g = 16, x, y, side = S.side;
-    if (!e) { tip.dataset.side = 'free'; tip.style.left = Math.round((fr.width - w) / 2) + 'px'; tip.style.top = Math.round(fr.height * .32) + 'px'; return; }
-    var r = e.getBoundingClientRect();
-    if (e.id === 'isx-globe') r = { left: r.left + r.width * .3, right: r.right - r.width * .3, top: r.top + r.height * .3, bottom: r.bottom - r.height * .3, width: r.width * .4, height: r.height * .4 };
-    var fits = {
-      right: r.right + g + w <= fr.right - 12, left: r.left - g - w >= fr.left + 12,
-      top: r.top - g - h >= fr.top + 12, bottom: r.bottom + g + h <= fr.bottom - 12
-    };
-    var order = { right: ['right', 'top', 'bottom', 'left'], left: ['left', 'top', 'bottom', 'right'], top: ['top', 'right', 'left', 'bottom'], bottom: ['bottom', 'right', 'left', 'top'] }[side];
-    for (var i = 0; i < order.length; i++) if (fits[order[i]]) { side = order[i]; break; }
-    if (side === 'right') { x = r.right + g; y = r.top + Math.min(24, r.height / 2 - 24); }
-    else if (side === 'left') { x = r.left - g - w; y = r.top + Math.min(24, r.height / 2 - 24); }
-    else if (side === 'top') { x = r.left + r.width / 2 - w / 2; y = r.top - g - h; }
-    else { x = r.left + r.width / 2 - w / 2; y = r.bottom + g; }
-    if ((S.at[0] === '#isx-tgl' || S.at[0] === '#isx-trays') && side === 'bottom') x = r.right - w;           /* the buttons' right end: the tip hangs under them */
-    x = Math.max(fr.left + 12, Math.min(x, fr.right - w - 12)); y = Math.max(fr.top + 12, Math.min(y, fr.bottom - h - 12));
-    tip.style.left = Math.round(x - fr.left) + 'px'; tip.style.top = Math.round(y - fr.top) + 'px'; tip.dataset.side = side;
-    var pt = tip.querySelector('.wl-pt');
-    if (side === 'right' || side === 'left') { pt.style.left = ''; pt.style.top = Math.round(Math.max(18, Math.min(h - 18, r.top + Math.min(40, r.height / 2) - y))) + 'px'; }
-    else { pt.style.top = ''; pt.style.left = Math.round(Math.max(22, Math.min(w - 22, r.left + r.width / 2 - x))) + 'px'; }
+  function leave(act) {
+    if (!on()) return; var was = at; toured();
+    if (clock) clock.pause();
+    dark(function () { home(); X.emit('welcome', { act: act === 'skip' ? 'skip' : 'done', at: was + 1 }); var f = back && back.isConnected && shown(back) ? back : null; back = null; if (f) { try { f.focus({ preventScroll: true }); } catch (e) { /* ignore */ } } else focusMap(); });
   }
-  function next() {
-    var T = stops();
-    if (at < T.length - 1) { go(at + 1); return; }
-    /* “Start the loop”: the tour is taken */
-    toured(); endTip(true); state = 'done'; at = -1; unstage(null);
-    X.emit('welcome', { act: 'done', at: 7 });
-    X.stopPlay(); if (X.sel.iso) X.select(null); X.setStep(1);
-    focusMap();
+  function door(k) {
+    toured(); X.emit('welcome', { act: 'door', at: N, door: k });
+    if (k === 'own') { leave('own'); return; }
+    if (k === 'max') { var d = $('fvdark'); d.style.display = 'block'; if (!X.reduce && d.animate) { d.classList.add('all'); d.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, easing: 'ease-in', fill: 'both' }); } else d.style.opacity = 1; setTimeout(function () { location.href = STORY; }, X.reduce ? 0 : 340); return; }
+    var id = k === 'order' ? 'v-profit' : 'v-fin', v = k === 'order' ? 'profit' : 'fin';
+    dark(function () { home(); var b = $(id); if (b) b.click(); if (X.view !== v) X.setView(v); });
   }
-  function skipTour() {
-    if (state !== 'tour') return;
-    var was = at + 1; toured(); endTip(true); state = 'done'; at = -1; unstage('wl-fade');
-    X.emit('welcome', { act: 'skip', at: was });
-    var f = back && back.isConnected && shown(back) ? back : null; back = null;
-    if (f) { try { f.focus({ preventScroll: true }); } catch (e) { /* ignore */ } } else focusMap();
-  }
-  function endTip(anim) {
-    root.classList.remove('wl-lift'); root.style.removeProperty('--wl-sheet');
-    root.querySelectorAll('.wl-on').forEach(function (e) { e.classList.remove('wl-on'); });
-    if (!tip || tip.hidden) return;
-    var t = tip; t.classList.remove('in');
-    setTimeout(function () { if (state !== 'tour') t.hidden = true; }, anim && !X.reduce ? 260 : 0);
-  }
+  function focusMap() { setTimeout(function () { var z = (X.route && X.route.next && X.route.next('circuit')) || $('t-next'); if (z && shown(z)) { try { z.focus({ preventScroll: true }); } catch (e) { /* ignore */ } } }, X.reduce ? 0 : 60); }
 
   /* ---------- the deep link's offer ---------- */
   function offer() {
     if (ban || key() || U.stGet('isx-tips-sim') === 'off') return;
-    if (X.view === 'fin') return;   /* EN-2d (14 Dec 2026): the machinery has T. Bill; the Circuit's tour is not offered over its chips */
+    if (X.view === 'fin') return;   /* EN-2d (14 Dec 2026): the machinery has T. Bill; the opening is not offered over its chips */
     ban = document.createElement('div'); ban.className = 'wl-ban'; ban.id = 'isx-wlban'; ban.setAttribute('role', 'region'); ban.setAttribute('aria-label', 'New here?');
-    ban.innerHTML = '<span>New here?</span><button type="button" class="wl-bgo" data-wb="go">Take the 1-minute tour</button><button type="button" class="wl-bx" data-wb="x" aria-label="Hide this offer">×</button>';
+    ban.innerHTML = '<span>New here?</span><button type="button" class="wl-bgo" data-wb="go">' + K.offer + '</button><button type="button" class="wl-bx" data-wb="x" aria-label="Hide this offer">×</button>';
     frame.appendChild(ban); placeBan();
     ban.addEventListener('click', function (e) { var b = e.target.closest('[data-wb]'); if (!b) return; var go1 = b.dataset.wb === 'go'; dropBan(); if (go1) start(1); });
   }
@@ -261,65 +294,54 @@
     if (!ban) return;
     var h = frame.querySelector('.hud-top'), st = $('strip') || h, fr = frame.getBoundingClientRect(), hb = h ? h.getBoundingClientRect() : null, sb = st && shown(st) ? st.getBoundingClientRect() : null;
     ban.style.top = Math.round((hb ? hb.bottom - fr.top : 70) + 10) + 'px';
-    if (sheet() || !sb) { ban.style.left = ''; ban.style.transform = ''; return; }
+    if (window.innerWidth < 600 || !sb) { ban.style.left = ''; ban.style.transform = ''; return; }
     ban.style.transform = 'none'; ban.style.left = Math.round(Math.max(12, sb.right - fr.left - ban.offsetWidth)) + 'px';
   }
   function dropBan() { if (ban) { ban.remove(); ban = null; } }
 
   /* ---------- keys ---------- */
   window.addEventListener('keydown', function (e) {
-    if (e.metaKey || e.ctrlKey || e.altKey) return;
-    var k = e.key, onCtl = e.target && e.target.closest && e.target.closest('button, a[href], input, label, select, textarea');
-    if (card && state === 'welcome') {
-      if (k === 'Escape') { e.preventDefault(); e.stopPropagation(); leaveAll(); }
-      else if (k === 'ArrowRight' || k === 'ArrowLeft') { e.preventDefault(); e.stopPropagation(); }   /* the map does not step behind the card */
-      else if (k === 'Enter' && !onCtl) { e.preventDefault(); e.stopPropagation(); closeCard(); start(1, true); }
-      return;
-    }
-    if (state !== 'tour' || !tip || tip.hidden) return;
-    if (X.enter && X.enter.on) return;
-    if (k === 'Escape') { e.preventDefault(); e.stopPropagation(); skipTour(); }
-    else if (k === 'ArrowRight' && !(onCtl && onCtl.matches('input, select, textarea'))) { e.preventDefault(); e.stopPropagation(); next(); }
-    else if (k === 'ArrowLeft' && !(onCtl && onCtl.matches('input, select, textarea'))) { e.preventDefault(); e.stopPropagation(); go(at - 1); }
-    else if (k === 'Enter' && !onCtl) { e.preventDefault(); e.stopPropagation(); next(); }
+    if (!on() || e.metaKey || e.ctrlKey || e.altKey || (X.enter && X.enter.on)) return;
+    var k = e.key, ctl = e.target && e.target.closest && e.target.closest('button, a[href], input'), eat = function () { e.preventDefault(); e.stopPropagation(); };
+    if (k === 'Escape') { eat(); skip(); }
+    else if (k === 'ArrowRight') { eat(); next(); }
+    else if (k === 'ArrowLeft') { eat(); prev(); }
+    else if (state === 'film' && (k === 'p' || k === 'P') && !X.reduce) { eat(); hold(!paused); }
+    else if (state === 'film' && k === 'Enter' && !ctl) { eat(); next(); }
+    else if (k !== 'Tab' && k !== 'Enter' && k !== ' ') e.stopPropagation();   /* the map's own keys wait */
   }, true);
-  root.addEventListener('change', function (e) { if (e.target.matches && e.target.matches('[data-wl-off]')) tick(e.target.checked); });
   root.addEventListener('click', function (e) { var b = e.target.closest('[data-wl-tour]'); if (!b) return; e.preventDefault(); start(1); });
-  window.addEventListener('resize', function () { placeCard(); placeBan(); if (state === 'tour' && at >= 0) render(false); });
+  var rz = 0;
+  window.addEventListener('resize', function () { placeBan(); if (!on()) return; seat(); clearTimeout(rz); rz = setTimeout(function () { if (on()) aim(0); }, 160); });
   X.on('view', function (v) {
     if (v === 'fin') dropBan();
     if (v === 'map') return;
-    if (state === 'tour') { endTip(false); state = 'done'; at = -1; }
-    if (card) { closeCard(); state = 'done'; }
+    if (on()) clear();
     unstage(null);
   });
-  X.on('narr', function () { if (state === 'tour') setTimeout(function () { if (state === 'tour') render(false); }, 60); });
 
   /* ---------- when ---------- */
   function begin() {
     if (state !== 'bare') return;
-    if (X.view !== 'map') { unstage(null); state = 'off'; return; }
-    welcome();
+    if (X.view !== 'map') { clear(); unstage(null); state = 'off'; return; }
+    start(1);
   }
   if (mode === 'stage') {
     els(ALL).forEach(hide);   /* inert from the start: focus never lands on what is not there */
+    ready();                  /* the globe is in the opening's own place before the fly-in, so it does not move when the words arrive */
     var go1 = function () { if (!(X.opening && X.opening.wait('circuit', begin))) begin(); };
-    /* the fly-in plays first; a press during it jumps to its end, and the card follows */
     if (root.classList.contains('op-c') && !(X.opening && X.opening.on)) setTimeout(go1, 60); else go1();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(seat);
   } else if (mode === 'banner') {
     setTimeout(offer, 900);
   }
 
-  /* the seam; ISX.tour is the old Circuit tour's: “Take the tour” under the globe runs this one from stop 2 */
+  /* the seam; ISX.tour is the old tour's name, still used by “Watch the opening” under the globe and in Layers */
   X.welcome = {
-    get state() { return state; }, get at() { return at + 1; }, get staged() { return stage.on(); },
-    start: start, skip: function () { if (state === 'tour') skipTour(); else if (card) leaveAll(); }, welcome: welcome, offer: offer,
-    get stops() { return stops().map(function (S) { return { h: S.h, p: S.p.replace(/<[^>]+>/g, ''), at: S.at.slice() }; }); },
-    parts: PARTS.map(function (p) { return p.slice(); }),
-    copy: function () { return { welcome: Object.assign({}, WL), stops: this.stops }; }
+    get state() { return state; }, get at() { return at + 1; }, get staged() { return stage.on(); }, get film() { return film; }, get paused() { return paused; },
+    start: start, go: function (n) { if (on()) go(n - 1); }, next: next, pause: hold, skip: function () { leave('skip'); }, doors: function () { if (on()) doors(); }, offer: offer,
+    get moments() { return MOM.map(function (M) { return { h: M.h, p: M.p, f: val(M.f), u: val(M.u) }; }); },
+    copy: function () { return { K: Object.assign({}, K), moments: this.moments, doors: DOORS.map(function (D) { return Object.assign({}, D); }) }; }
   };
-  X.tour = {
-    open: function (user) { return start(user === false ? 1 : 2); }, close: function () { skipTour(); },
-    get on() { return state === 'tour'; }, get at() { return at; }
-  };
+  X.tour = { open: function () { return start(1); }, close: function () { leave('skip'); }, get on() { return on(); }, get at() { return at; } };
 })();
