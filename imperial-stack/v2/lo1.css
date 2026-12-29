@@ -57,3 +57,8 @@
   #isx-root .ringl.rlp > p { margin: 0; font: 400 10.5px/1.3 var(--o-txt, "Saira", sans-serif); color: var(--o-ink3, #8597a6); text-align: left; }
 }
 @media (prefers-reduced-motion: reduce) { #isx-root.ring-on.ring-c #isx-globe, #isx-root .ringl.rlp .rlp-pt i { transition: none; } }
+
+/* ---------- 2. the globe's labels stay in the globe ---------- */
+/* the globe library gives every label its own large z-index; without a stacking context of its own, those put “Norway $826bn” on top
+   of the Firms panel's title and of the firm web. The globe keeps its labels to itself. */
+#isx-root #isx-globe { isolation: isolate; }
