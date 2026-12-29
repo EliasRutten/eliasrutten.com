@@ -77,3 +77,27 @@
    face at its size, in sentence case. The thesis button and its two neighbours stand over the row of cards, not on top of it. */
 #isx-root .b3 .b3hero h2 { font: 600 clamp(40px, 4.4vw, 62px)/1.02 var(--o-hd, "Saira Condensed", sans-serif); letter-spacing: 0; text-transform: none; text-shadow: 0 4px 30px rgba(0, 0, 0, .5); }
 @media (min-width: 761px) { #isx-root.v-story #isx-frame:has(.b3gal:not(.out) .b3rail) > #isx-dock { bottom: 172px; } }
+
+/* ---------- 5. “the full picture” below the map ---------- */
+/* headings in the opening's lettering (sentence case, no capitals); a panel is as tall as what it holds, so no half-empty boxes;
+   the step's figure stands under its heading in place of an empty column; the long block of sources folds behind “Sources”,
+   as the legend, the firms and “How we count” already do (moved one tap away, nothing removed). */
+#isx-root .below .box > h3, #isx-root .below .chead h3, #isx-root .support h2, #isx-root .fold6 > span, #isx-root .support .tt2 { text-transform: none; letter-spacing: 0; }
+#isx-root .below .box > h3, #isx-root .below .chead h3 { font: 600 26px/1.15 var(--o-hd, "Saira Condensed", sans-serif); }
+#isx-root .fold6 > span { font: 600 17px/1.3 var(--o-hd, "Saira Condensed", sans-serif); }
+#isx-root .below > .row { align-items: start; }
+@media (min-width: 761px) {
+  #isx-root .below #isx-narr { grid-template-columns: minmax(0, 1fr); }
+  #isx-root .below #isx-narr > .fig { order: 1; justify-self: start; text-align: left; display: flex; align-items: baseline; gap: 14px; margin: 2px 0 6px; }
+  #isx-root .below #isx-narr > .fig > * { text-align: left; }
+  #isx-root .below #isx-narr > div:not(.fig) { order: 2; max-width: 74ch; }
+}
+#isx-root .support .bmc6.big { border-radius: 999px; text-decoration: none; }
+#isx-root .support .bmc6.big * { text-decoration: none; }
+#isx-root footer .lo-src { margin: 0 0 10px; border: 1px solid #1a2631; border-radius: 14px; background: rgba(9, 15, 22, .5); }
+#isx-root footer .lo-src > summary { list-style: none; display: flex; align-items: center; justify-content: space-between; min-height: 52px; padding: 0 17px; cursor: pointer; font: 600 17px/1.3 var(--o-hd, "Saira Condensed", sans-serif); color: var(--o-ink, #e8eef4); }
+#isx-root footer .lo-src > summary::-webkit-details-marker { display: none; }
+#isx-root footer .lo-src > summary > i { width: 9px; height: 9px; border-right: 1.6px solid #9aabba; border-bottom: 1.6px solid #9aabba; transform: rotate(45deg) translate(-2px, -2px); }
+#isx-root footer .lo-src[open] > summary > i { transform: rotate(-135deg) translate(-2px, -2px); }
+#isx-root footer .lo-src > summary:focus-visible { outline: 2px solid #ffd27a; outline-offset: 2px; border-radius: 14px; }
+#isx-root footer .lo-src > #isx-src { padding: 0 17px 14px; }
