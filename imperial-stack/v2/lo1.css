@@ -111,3 +111,13 @@
 @media (min-width: 761px) {
   #isx-root.v-arm.arm-tall #isx-tabs { box-shadow: 0 -30px 34px -4px rgba(4, 7, 11, .96), 0 14px 0 6px rgba(4, 7, 11, .96); }
 }
+
+/* ---------- 7. the six figures along the top; the small buttons in the top bar ---------- */
+/* captions one size up and in sentence case (narrower than capitals, so none runs to a third line and touches the rule) */
+@media (min-width: 1200px) {
+  #isx-root.v-map #isx-resbar .res .k { font-size: 12px !important; line-height: 1.25 !important; letter-spacing: 0 !important; text-transform: none !important; }
+  #isx-root.v-map #isx-resbar .res .rd6 { font-size: 11.5px !important; }
+}
+/* the small buttons keep one line and one ink on every tab (they were fainter outside the Circuit) */
+#isx-root .hud-top .er-home, #isx-root .hud-top #isx-wip:not(:hover), #isx-root .hud-top #isx-helpb, #isx-root .hud-top #isx-storyb, #isx-root .hud-top .rd3-lkb, #isx-root .hud-top #isx-mis { border-color: rgba(173, 189, 201, .3) !important; color: var(--o-ink2, #b2c1cd) !important; }
+#isx-root .hud-top #rd-btn { border-radius: 999px; color: var(--o-ink2, #b2c1cd); }
