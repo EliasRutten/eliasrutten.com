@@ -139,3 +139,18 @@
   #isx-root.v-story #isx-dock #isx-fs { width: 44px; min-width: 44px; padding: 0; justify-content: center; }
 }
 @media (max-width: 760px) { #isx-root.v-story #isx-dock #isx-share, #isx-root.v-story #isx-dock #isx-fs { width: 44px; height: 44px; margin: 0; border-radius: 12px; } }
+
+/* ---------- 9. the phone: the revenue map's card closes like the Circuit's (v2/lo1.js) ---------- */
+#isx-root .lo-more { display: none; }
+@media (max-width: 760px) {
+  #isx-root #isx-acard.lo-fold > p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  #isx-root #isx-acard.lo-fold > details, #isx-root #isx-acard.lo-fold > .b4fig > span, #isx-root #isx-acard.lo-fold > .b4row2 { display: none; }
+  #isx-root #isx-acard.lo-fold > .b4fig { margin-top: 8px; padding-top: 6px; min-height: 40px; align-items: center; }
+  #isx-root #isx-acard.lo-fold { padding-bottom: 10px; }
+  #isx-root #isx-acard .lo-more { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 6px 0 14px; border: 0; background: none; font: 500 13px/1 var(--o-lab, inherit); letter-spacing: .1em; color: var(--o-gold, #ecd08f); cursor: pointer; }
+  #isx-root #isx-acard.lo-fold .lo-more { position: absolute; right: 12px; bottom: 8px; }
+  #isx-root #isx-acard.lo-open .lo-more { margin: 8px 0 0 auto; display: flex; }
+  #isx-root #isx-acard.lo-open .lo-more svg { transform: rotate(180deg); }
+  #isx-root #isx-acard .lo-more:focus-visible { outline: 2px solid var(--o-gold, #ecd08f); outline-offset: 2px; border-radius: 8px; }
+  #isx-root.v-arm:has(#isx-acard.lo-fold) #isx-scene-map .globebox { height: 384px; }
+}
