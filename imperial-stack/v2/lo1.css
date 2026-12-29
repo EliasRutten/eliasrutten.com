@@ -101,3 +101,13 @@
 #isx-root footer .lo-src[open] > summary > i { transform: rotate(-135deg) translate(-2px, -2px); }
 #isx-root footer .lo-src > summary:focus-visible { outline: 2px solid #ffd27a; outline-offset: 2px; border-radius: 14px; }
 #isx-root footer .lo-src > #isx-src { padding: 0 17px 14px; }
+
+/* ---------- 6. the elite network ---------- */
+/* the travelling dots pass behind the names (the picture is drawn over the dots' canvas), so no firm's name is crossed out by one.
+   The machine keeps its readable size and the page still scrolls under the bar (his choice of 19 Nov); the bar now fades the row it
+   covers, so a half-hidden row reads as “more below”, not as cut off. */
+#isx-root.v-arm #isx-scene-arm .flatin > svg { position: relative; z-index: 1; }
+#isx-root.v-arm #isx-scene-arm .flatin > canvas { z-index: 0; }
+@media (min-width: 761px) {
+  #isx-root.v-arm.arm-tall #isx-tabs { box-shadow: 0 -30px 34px -4px rgba(4, 7, 11, .96), 0 14px 0 6px rgba(4, 7, 11, .96); }
+}
