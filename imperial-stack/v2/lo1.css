@@ -121,3 +121,21 @@
 /* the small buttons keep one line and one ink on every tab (they were fainter outside the Circuit) */
 #isx-root .hud-top .er-home, #isx-root .hud-top #isx-wip:not(:hover), #isx-root .hud-top #isx-helpb, #isx-root .hud-top #isx-storyb, #isx-root .hud-top .rd3-lkb, #isx-root .hud-top #isx-mis { border-color: rgba(173, 189, 201, .3) !important; color: var(--o-ink2, #b2c1cd) !important; }
 #isx-root .hud-top #rd-btn { border-radius: 999px; color: var(--o-ink2, #b2c1cd); }
+
+/* ---------- 8. the phone: the Arm's opening ---------- */
+@media (max-width: 760px) {
+  /* the introduction stands on dark ground, so the map's place names no longer run through it */
+  #isx-root.v-story #isx-sc-lede { left: 0; right: 0; width: auto; margin: 0; padding: 0 14px 30px; background: linear-gradient(180deg, rgba(5, 9, 15, .95) 68%, rgba(5, 9, 15, 0)); box-shadow: 0 -20px 0 rgba(5, 9, 15, .95); }
+  /* the five buttons in one row: thesis, coffee, mistake, share, full screen */
+  #isx-root.v-story #isx-b4row { grid-template-columns: minmax(0, 1fr) 44px 44px; margin-right: 122px; width: auto; align-items: center; }
+  #isx-root.v-story #isx-b4row .b4es { height: 44px; min-height: 44px; padding-left: 10px; padding-right: 8px; gap: 8px; }
+  #isx-root.v-story #isx-b4row .b4es b { font-size: 12.5px; line-height: 1.15; white-space: normal; }
+  #isx-root.v-story #isx-b4row .b4es span > :not(b) { display: none; }
+  #isx-root.v-story #isx-b4row .b4mbtn { width: 44px; min-width: 44px; padding: 0; justify-content: center; }
+  #isx-root.v-story #isx-b4row .b4mbtn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  #isx-root.v-story #isx-dock { margin-top: -40px; justify-content: flex-end; gap: 8px; pointer-events: none; }
+  #isx-root.v-story #isx-dock > * { pointer-events: auto; }
+  #isx-root.v-story #isx-dock #isx-fs .fsl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  #isx-root.v-story #isx-dock #isx-fs { width: 44px; min-width: 44px; padding: 0; justify-content: center; }
+}
+@media (max-width: 760px) { #isx-root.v-story #isx-dock #isx-share, #isx-root.v-story #isx-dock #isx-fs { width: 44px; height: 44px; margin: 0; border-radius: 12px; } }
