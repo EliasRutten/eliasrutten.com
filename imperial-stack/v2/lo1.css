@@ -62,3 +62,18 @@
 /* the globe library gives every label its own large z-index; without a stacking context of its own, those put “Norway $826bn” on top
    of the Firms panel's title and of the firm web. The globe keeps its labels to itself. */
 #isx-root #isx-globe { isolation: isolate; }
+
+/* ---------- 3. the thesis button: one pill ---------- */
+/* it had three shapes: a pill in the bar, a heavier block in the Arm's corner between two tab-shaped buttons, and a rectangle with
+   capitals below the map. Now one pill, one face, and the two small buttons beside it are round everywhere. */
+#isx-root #isx-dk-es .tt, #isx-root #isx-dk-es .ts { font: 600 13px/1.2 var(--o-txt, "Saira", sans-serif) !important; letter-spacing: .01em !important; text-transform: none !important; color: var(--o-on-thesis, #1a0d05) !important; }
+#isx-root #isx-dock .dk-bmc, #isx-root #isx-dock #isx-share { border-radius: 999px; }
+#isx-root .ctarow6 .cta6b { width: auto; min-width: 0; height: 44px; padding: 0 22px; border-radius: 999px; font: 600 14px/1.2 var(--o-txt, "Saira", sans-serif); letter-spacing: .01em; text-transform: none; }
+#isx-root .ctarow6 .cta6-th { min-width: 0; color: var(--o-on-thesis, #1a0d05); }
+@media (max-width: 760px) { #isx-root .ctarow6 .cta6b { width: 100%; } }
+
+/* ---------- 4. the Imperial arm's opening screen ---------- */
+/* the title was up to 124 px of heavy capitals (the lettering he turned down for Story, 27 Nov); now the opening's heading: the same
+   face at its size, in sentence case. The thesis button and its two neighbours stand over the row of cards, not on top of it. */
+#isx-root .b3 .b3hero h2 { font: 600 clamp(40px, 4.4vw, 62px)/1.02 var(--o-hd, "Saira Condensed", sans-serif); letter-spacing: 0; text-transform: none; text-shadow: 0 4px 30px rgba(0, 0, 0, .5); }
+@media (min-width: 761px) { #isx-root.v-story #isx-frame:has(.b3gal:not(.out) .b3rail) > #isx-dock { bottom: 172px; } }
