@@ -177,3 +177,23 @@ body.rm .fl-lid, body.rm #box { transition: none !important; } body.rm .flap .fl
 @media (min-width: 1000px) { .flap #pop[aria-label="Dossier"] li > em { grid-column: 2 / -1; text-align: left; margin-top: -3px; } .flap .pop h4 { margin-right: 34px; } }
 @media (min-width: 641px) and (max-width: 999px) { #ladder { display: none !important; } }
 @media (min-width: 1000px) { .spine .ro::after { display: block !important; } }
+
+/* ---------- MX-1 (29 Dec 2026; Elias: “way too large in any desktop version … size it down while maintaining readability, a bit larger on larger screens
+   and a bit smaller on smaller screens”). The width follows the window (it was 1,162 px everywhere, 93% of a laptop with the grips); the rows and the
+   letters follow in app.js layoutBox(). No label gets smaller. ---------- */
+@media (min-width: 1000px) {
+  #box { width: min(clamp(800px, calc(690px + 13.2vw), 1028px), calc(100% - 156px)) !important; --hh-w: clamp(112px, calc(76px + 3.2vw), 158px); padding: 11px 13px 10px; column-gap: 12px; }
+  #dmain { padding: 9px 16px 8px 18px; }
+  #bar { margin-top: 12px; gap: 10px; }
+  .hh-grille { display: none; } #stamp #st-b { white-space: normal; }
+  #next { width: clamp(168px, 12vw, 220px); }
+  .spine { width: 50px; padding: 24px 5px 26px; gap: 8px; } .spine .ro { flex-basis: 64px; gap: 3px; } .flap.L { right: calc(100% + 50px); } .flap.R { left: calc(100% + 50px); }
+}
+@media (min-width: 1000px) and (max-height: 859px) {   /* a laptop: the frame gives up its height, the passage does not */
+  #box { padding: 9px 12px 8px; } #dmain { padding: 7px 16px 5px 18px; } #rail { margin-bottom: 3px; } #name { height: 24px; } #plate, #tray { height: 26px; }
+  #dtabs { height: 33px; } #dtabs #steps { height: 25px; } #ctl button { height: 25px; } #bar { margin-top: 10px; } #navl button { height: 32px; } #next, #hh-sup { height: 34px; } #foot { height: 30px; }
+  .spine .ro { flex-basis: 58px; } .spine { padding-block: 22px 24px; gap: 7px; }
+}
+/* the figure card never runs under the dashboard: it scrolls in the room above it, and opening one fold shuts the other (console.js) */
+#figp { max-height: var(--fig-room, none); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(150, 190, 235, .4) transparent; }
+@media (min-width: 1000px) and (max-width: 1700px) { #more span { max-width: 190px; } #dtabs .stp.cur { padding: 0 11px; } #ctl { padding-left: 4px; gap: 0; } #ctl button { padding: 0 7px; min-width: 28px; } #ladder #lad-bar { display: none !important; } }

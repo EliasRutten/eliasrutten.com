@@ -26,6 +26,8 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/imperial-stack/vendor/globe.gl-2.41.4.min.js" as="script">
 <script defer src="https://cloud.umami.is/script.js" data-website-id="5cf7242b-231c-40e9-90e5-f37023bf82ec" data-do-not-track="true" data-exclude-hash="true" data-domains="eliasrutten.com,www.eliasrutten.com"></script>
+<script>/* 27 Dec 2026: the opening's door “Let Max take you through it” (v2/welcome.js) comes in with #begin: the page stays dark, without the start screen, until Max has begun (app.js, the boot); 12 s at most */(function(){if(location.hash!=='#begin')return;var d=document.documentElement;d.classList.add('st-go');setTimeout(function(){d.classList.remove('st-go');},12000);})();</script>
+<style>html.st-go::after{content:"";position:fixed;inset:0;z-index:2147483000;background:#05080d;transition:opacity .52s ease-out}html.st-go.st-up::after{opacity:0}</style>
 <link rel="stylesheet" href="base.css">
 <link rel="stylesheet" href="feel.css">
 <link rel="stylesheet" href="device.css">
@@ -36,6 +38,7 @@
 <link rel="stylesheet" href="cinema.css">
 <link rel="stylesheet" href="console.css">
 <link rel="stylesheet" href="phone.css">
+<link rel="stylesheet" href="/assets/read.css">
 <meta name="copyright" content="© 2026 Elias Rutten. All rights reserved.">
 <meta name="tdm-reservation" content="1">
 </head>
@@ -121,5 +124,6 @@
 <script src="app.js"></script>
 <script src="console.js"></script>
 <script src="phone.js"></script>
+<script src="/assets/read.js"></script>
 </body>
 </html>

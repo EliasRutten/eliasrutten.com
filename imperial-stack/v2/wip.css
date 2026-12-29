@@ -22,9 +22,6 @@
 @media (max-width: 600px) { #isx-root .wipn { left: 12px; right: 12px; top: 64px; width: auto; } }
 
 /* the welcome card's asterisk and footnote */
-#isx-root .wl-card .wl-ast { position: relative; top: -.45em; margin-left: .1em; font: 400 .7em/0 var(--sans); color: #ffb547; vertical-align: baseline; }
-#isx-root .wl-card .wl-fn { margin: 14px auto 0; max-width: 52ch; font: 400 12.5px/1.45 var(--sans); color: #9fb0c0; }
-#isx-root .wl-card .wl-fn b { color: #ffb547; font-weight: 400; margin-right: .25em; }
 #isx-root .kicker .kl { display: inline-flex; align-items: center; white-space: nowrap; }
 @media (max-width: 600px) { #isx-root .wipk { margin-left: 8px; height: 24px; padding: 0 8px 0 7px; } }
 

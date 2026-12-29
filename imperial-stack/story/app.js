@@ -1078,14 +1078,14 @@ function placeDevice() { const bar = $('bar'), tabs = $('dtabs'), foot = $('foot
   else { if (foot.parentNode !== bar) bar.insertBefore(foot, $('howto')); if (ch.parentNode !== bar) bar.insertBefore(ch, $('howto')); if (ctl.parentNode !== tabs) tabs.appendChild(ctl); } }
 function layoutBox() {
   /* SJ-6c: a short window (a laptop at 125% or 150%) keeps fewer rows and smaller letters, so the stage above keeps its room (the keynote) */
-  if (!UL.length) return; placeDevice(); const B = document.body.style, big = ST.text === 'big', rows = PH ? 7 : H < 700 ? 4 : H < 860 ? 5 : 6, want = PH ? 14.7 : H < 700 ? 16 : H < 940 ? 17.5 : 20;
+  if (!UL.length) return; placeDevice(); const B = document.body.style, big = ST.text === 'big', rows = PH ? 7 : 5, want = PH ? 14.7 : H < 700 ? 16 : H < 940 ? 17.5 : 20;
   if (COL.pixel) { const bg = PERF.gridSize(PH ? 18 : 21, 11, 15.5, 26.5) || { px: 22 }, sm = PERF.gridSize(12, 11, 10.8, 14.7);
     B.setProperty('--num-s', bg.px + 'px'); B.setProperty('--num-xs', (sm ? sm.px : 11.5) + 'px'); B.setProperty('--numx', sm ? 'var(--num)' : 'var(--lab)'); B.setProperty('--numx-ls', sm ? '0' : '.05em'); }
   else ['--num-s', '--num-xs', '--numx', '--numx-ls'].forEach(k => B.removeProperty(k));
   /* SJ-9 (P2): the character sheet stands beside the device's left edge; the two are centred as one */
   { const wg = SHEET.place(); B.setProperty('--bx', PH ? '0px' : PERF.snap((W - box.offsetWidth - wg) / 2 + wg) + 'px'); } B.setProperty('--rows', rows);
   const wS = $('lines').clientWidth - 2; let rowsOf;
-  if (COL.pixel) { const reg = LINE.fit([], wS, want, rows); let f = reg;
+  if (COL.pixel) { let reg = LINE.fit([], wS, want, rows); if (!PH && reg.px > want * 1.2) { const px = Math.round(want); reg = { px, n: 1, lead: Math.round(px * 1.6), lead0: Math.round(px * 1.42), sb: Math.round(px * .64), rows, cols: Math.floor(wS / (px * 7 / 11) + .01) }; }   /* MX-1: a small window at 100% has no grid size near the one asked for; the letters then leave the grid instead of growing a quarter */ let f = reg;
     /* larger letters: the next size up on the screen's pixel grid; where the grid has none within reach (a plain 100% screen), a third larger, off the grid */
     if (big) { const dp = PERF.dpr; let n = 0; for (let k = reg.n + 1; k <= reg.n + 3 && !n; k++) { const px = 11 * k / dp; if (px > reg.px * 1.14 && px <= reg.px * 1.5) n = k; }
       const px = n ? 11 * n / dp : Math.round(reg.px * 1.3); f = n ? LINE.leads({ px, n, rows, cols: Math.floor(wS / (px * 7 / 11) + .01) }) : { px, n, lead: Math.round(px * 1.6), lead0: Math.round(px * 1.42), sb: Math.round(px * .64), rows, cols: Math.floor(wS / (px * 7 / 11) + .01) }; }
@@ -1883,6 +1883,7 @@ const SHARE_URL = 'https://eliasrutten.com/imperial-stack/', SHARE_TEXT = 'The I
 const SHARE_TO = [   /* plain share addresses, no script and no tracking parameters from any of them */
   ['X', u => `https://x.com/intent/tweet?text=${encodeURIComponent(SHARE_TEXT)}&url=${encodeURIComponent(u)}`],
   ['LinkedIn', u => `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(u)}`],
+  ['Substack Notes', () => 'https://substack.com/notes'],
   ['Bluesky', u => `https://bsky.app/intent/compose?text=${encodeURIComponent(SHARE_TEXT + ' ' + u)}`],
   ['Reddit', u => `https://www.reddit.com/submit?url=${encodeURIComponent(u)}&title=${encodeURIComponent(SHARE_TEXT)}`],
   ['WhatsApp', u => `https://wa.me/?text=${encodeURIComponent(SHARE_TEXT + ' ' + u)}`],
@@ -1934,11 +1935,10 @@ const PLEA = (() => {
   /* Share: the phone's own share sheet; on a desktop a small menu of plain links (and the system's sheet under “More…” where there is one) */
   function shareMenu(o) { const m = $('pshare'), b = win.querySelector('.pw-share'); if (!m) return; m.hidden = !o; b.setAttribute('aria-expanded', String(!!o)); }
   async function share() { ANA('plea-share');
-    if (navigator.share && isPhone()) { try { await navigator.share({ title: 'The Imperial Stack', text: SHARE_TEXT, url: SHARE_URL }); } catch (e) { /* closed or refused */ } return; }
-    shareMenu($('pshare').hidden); }
+        shareMenu($('pshare').hidden); }
   win.addEventListener('click', async e => { const b = e.target.closest('[data-pl], [data-sh]'); if (!b) return; e.stopPropagation();
     if (b.dataset.pl === 'share') { share(); return; } if (b.dataset.pl) { ANA('plea-' + b.dataset.pl); return; }
-    const k = b.dataset.sh; if (k === 'copy') { e.preventDefault(); try { await navigator.clipboard.writeText(SHARE_URL); b.textContent = 'Link copied'; setTimeout(() => { b.textContent = 'Copy link'; }, 1800); } catch (x) { b.textContent = SHARE_URL; } return; }
+    const k = b.dataset.sh; if (k === 'Substack Notes') { e.preventDefault(); if (window.RD) window.RD.notes(SHARE_TEXT + ' ' + SHARE_URL, ok => { if (ok) b.textContent = 'Text copied: paste it'; }); return; } if (k === 'copy') { e.preventDefault(); try { await navigator.clipboard.writeText(SHARE_URL); b.textContent = 'Link copied'; setTimeout(() => { b.textContent = 'Copy link'; }, 1800); } catch (x) { b.textContent = SHARE_URL; } return; }
     if (k === 'more') { try { await navigator.share({ title: 'The Imperial Stack', text: SHARE_TEXT, url: SHARE_URL }); } catch (x) { /* closed */ } shareMenu(false); return; }
     setTimeout(() => shareMenu(false), 60); });
   win.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('pshare').hidden) { e.stopPropagation(); shareMenu(false); win.querySelector('.pw-share').focus(); } });
@@ -2303,7 +2303,7 @@ const FIGB = [
     note: '* Every economy has both. But the split that matters here runs between countries, not inside them.', folds: [['Two logics of power', 'Some leading powers ruled through territory: colonies, garrisons, borders. Others ruled through networks: trade, credit, finance. The present American order runs on networks rather than territory: the dollar, its financial markets, its technology platforms and its alliances. That is how it collects from production it does not own.'],
       ['China: partner and rival', 'Partner, because its surpluses help finance America’s deficit. Rival, because its factories undercut America’s industrial allies. And its grip on supply chains can be used as a weapon. Between the two, other states are pressed to pick a side. China leads in making things. The United States leads in finance, through the dollar network it built over decades. This order has a name: multiplex imperialism. Alliances form on some terrains while the same states fight on others.']] }],
   ['essay', '53.essay', '53.doors', 'The case against digital sovereignty', [], { text: 'Jacob Helberg, the State Department official who launched Pax Silica: “The Digital Sovereignty Trap”, U.S. Department of State on Substack, 23 June 2026.', doors: [['Read the essay', 'statedept.substack.com', 'https://statedept.substack.com/p/the-digital-sovereignty-trap']] }],
-  ['end', '53.doors', null, 'The globe is yours now.', [], { doors: [['Read: Jacob Helberg, “The Digital Sovereignty Trap”', 'U.S. Department of State on Substack, 23 June 2026', 'https://statedept.substack.com/p/the-digital-sovereignty-trap'], ['How the money is orchestrated', 'The imperial machinery', SITE + '#simulator'], ['Who sits on whose board', 'The elite network', SITE + '#elite-network', 1]] }],
+  ['end', '53.doors', null, 'The globe is yours now.', [], { doors: [['Read my essay: “A Civilisation Worth Defending”', 'Elias Rutten, 27 June 2026 · Free', 'https://eliasrutten.substack.com/p/a-civilisation-worth-defending'], ['How world orders are built and come undone', 'The order', SITE + '#profit'], ['How the money is orchestrated', 'The imperial machinery', SITE + '#simulator'], ['Read: Jacob Helberg, “The Digital Sovereignty Trap”', 'U.S. Department of State on Substack, 23 June 2026', 'https://statedept.substack.com/p/the-digital-sovereignty-trap'], ['Who sits on whose board', 'The elite network', SITE + '#elite-network', 1]] }],
 ];
 const FIGP = (() => { const el = mkPanel('figp', 'The figures'), ARW2 = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg>';
   const siteText = id => { for (const u of STORY.units) for (const q of u.site || []) if (q.id === id) return tx(q.text); return ''; };
@@ -2559,7 +2559,7 @@ function fillStart() { const s = STORY.start, more = tx(s.more), cut = more.inde
     ${doors(s, mins)}
     <div class="srow">${(() => { try { return localStorage.getItem('sj-skiptip') === '0'; } catch (e) { return false; } })() ? '' : '<p class="sskip" id="sskip"><span>It reads best in order; skip anywhere you like with <b>Moments</b> or the step tabs.</span><button type="button" aria-label="Dismiss this tip">×</button></p>'}</div>
     <p class="sfoot">${esc(tx(s.foot))}</p>
-    <p class="sbuilt">Built by one person: about ${COUNTS.hours} hours in the ${COUNTS.days} days to ${COUNTS.to}.${ONSITE ? ' Visits are counted without cookies, to see how many readers begin the story, how far they get, and whether they support or share the map.' : ''}</p>
+    <p class="sbuilt">Built by one person: about ${COUNTS.hours} hours in the ${COUNTS.days} days to ${COUNTS.to}.${ONSITE ? ' Visits are counted without cookies, to see how many readers begin the story, how far they get, and which article, subscribe, coffee and share buttons are pressed.' : ''}</p>
     <p class="sback"><a class="sbk1 cta6b cta6-th" data-an="start-thesis" href="${COUNTS.thesis}" title="A preliminary version of the thesis. The full thesis is coming soon." target="_blank" rel="noopener">${SSL}<span>Read the preliminary thesis</span></a><a class="sbk2 cta6b cta-cup" data-an="start-bmc" href="${BMC}" target="_blank" rel="noopener"><span class="cup" aria-hidden="true">☕</span><span>Buy me a coffee</span></a></p>
     <p class="slinks"><a href="${FX.links.mistake}" target="_blank" rel="noopener">Spotted a mistake? Tell me</a></p>
     <p class="srights">© 2026 Elias Rutten. To reuse any part of this, ask Elias first: <a href="https://eliasrutten.com/#contact" target="_blank" rel="noopener">eliasrutten.com/#contact</a>.</p>`;
@@ -2604,7 +2604,7 @@ function doors(s, mins) {
     <div class="sr1"><p class="sstep"><span class="shere">Start here</span></p>${portal('story', 'Story', s, mins, SND)}</div>
     <svg class="sfork" viewBox="0 0 100 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100 C 40 100, 50 34, 100 34 M0 100 C 40 100, 50 166, 100 166"/><circle cx="2" cy="100" r="3"/></svg>
     <div class="sr2"><p class="sstep">Then 2 or 3</p>
-      ${g('order', 2, ['The order', 'Elias Rutten'], 'door-elias.webp', 'History and world politics: from Britain’s empire to today’s interregnum.', 'Two depths · about 9 or 15 minutes', SITE + '#profit')}
+      ${g('order', 2, ['The order', 'Elias Rutten'], 'door-elias.webp', 'History and world politics: from Britain’s empire to today’s interregnum.', 'About 18 minutes', SITE + '#profit')}
       ${g('mach', 3, ['The Machinery', 'T. Bill'], 'door-tbill.webp', 'How Washington steers the flows.', 'Four decisions', SITE + '#simulator')}</div>
     <div class="sr3"><p class="sstep">Then explore alone</p><nav class="stabs" aria-label="The tabs">${T}</nav></div>
   </div>
@@ -3170,7 +3170,7 @@ function prewarm() { WARMING = true; const kept = []; for (const d of ARCS) { co
   try { FX.papers.forEach(d => { const im = new Image(); im.src = d.file; if (im.decode) im.decode().catch(() => 0); }); } catch (e) { /* the sheets decode when shown */ }
   return new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => { kept.forEach(([o, v, c]) => { o.visible = v; o.children[0].geometry.setDrawRange(0, c); }); WARMING = false; flowKey = ''; r(kept.length); }))); }
 let WARM = 0;
-globeReady.then(() => { let n = 0; const tryMerge = async () => { if (mergeLand() || !ST.merge || ++n > 40) { texMode(false); texK = -1; dirty = true; WARM = await prewarm(); window.__ready = true; document.body.classList.add('up'); diveReady();   /* LS-1 (A1): a press on Story that came before this moment starts its dive now */ if (Q.has('noglobe')) setTimeout(() => globe.pauseAnimation(), 1200); } else setTimeout(tryMerge, 80); }; tryMerge(); });
+globeReady.then(() => { let n = 0; const tryMerge = async () => { if (mergeLand() || !ST.merge || ++n > 40) { texMode(false); texK = -1; dirty = true; WARM = await prewarm(); window.__ready = true; document.body.classList.add('up'); diveReady(); if (location.hash === '#begin' && !started) { try { finishArrival(); begin(); } finally { const d = document.documentElement; requestAnimationFrame(() => requestAnimationFrame(() => { d.classList.add('st-up'); setTimeout(() => d.classList.remove('st-go', 'st-up'), 560); })); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* the address stays */ } } }   /* LS-1 (A1): a press on Story that came before this moment starts its dive now */ if (Q.has('noglobe')) setTimeout(() => globe.pauseAnimation(), 1200); } else setTimeout(tryMerge, 80); }; tryMerge(); });
 /* LS-1 (A1): only while the story has not begun. These lines run after the fonts have arrived; begun before that, the story got its start screen back over it */
 if (!started) { document.body.classList.add('prestart'); box.classList.add('away'); yd = 0; }
 window.__meta = () => ({ cam: ST.cam, warm: WARM, TOTAL, units: UL.length, land: !!LAND, landWhy, calls: globe.renderer().info.render.calls, fit: FITTED, anims: LINE.count(), scale: PERF.scale, levels: PERF.levels, log: PERF.log, arcs: ARCS.length, tags: TAGS.length });

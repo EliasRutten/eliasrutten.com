@@ -68,7 +68,7 @@
     els.sort((a, b) => +b.dataset.pri - +a.dataset.pri);
     const M = innerWidth < 761 ? 5 : 8;
     /* the chrome counts as taken space too: no label under the figures, the card, the key or the zoom */
-    const kept = [...document.querySelectorAll('#isx-root .hud-top, #isx-resbar, #isx-tournarr, #isx-zoom, #isx-legbox, #isx-tabs .rt, #isx-root .o-relief')].map(e => e.getBoundingClientRect()).filter(r => r.width), chrome = kept.length, hide = new Set();
+    const kept = [...document.querySelectorAll(root().classList.contains('wl-stage') ? '#isx-root .hud-top .brand, #isx-fv .fv-in' : '#isx-root .hud-top, #isx-resbar, #isx-tournarr, #isx-zoom, #isx-legbox, #isx-tabs .rt, #isx-root .o-relief')].map(e => e.getBoundingClientRect()).filter(r => r.width), chrome = kept.length, hide = new Set();
     els.forEach(e => { const r = e.getBoundingClientRect(); if (!r.width) return;
       if (kept.some(k => r.left < k.right + M && r.right > k.left - M && r.top < k.bottom + M * .6 && r.bottom > k.top - M * .6)) { hide.add(e); return; }
       kept.push(r); });

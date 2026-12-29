@@ -54,20 +54,14 @@ const ok = (name, cond, extra) => { if (!cond) fails++; console.log((cond ? 'PAS
   /* SJ-17 (Elias, 7 Dec): no welcome card; the first visit goes straight into the tour */
   await p.waitForFunction(() => ISX.tour.on, null, { timeout: 30000 }).catch(() => {}); await p.waitForTimeout(400);
   ok('tour: a first visit goes straight into the tour, over the bare map, with no card', await p.evaluate(() => !document.querySelector('#isx-wl') && document.getElementById('isx-root').classList.contains('wl-stage') && ISX.tour.on));
-  ok('tour: it starts at 1 of 6, focus on the tip, which is not modal', await p.evaluate(() => ISX.tour.on && /1 of 6/.test(document.querySelector('#isx-wltip .wl-n').textContent) && document.getElementById('isx-wltip').contains(document.activeElement) && document.getElementById('isx-wltip').getAttribute('aria-modal') === 'false'));
-  ok('tour: stop 1 marks the card', await p.evaluate(() => document.getElementById('isx-cmd').classList.contains('wl-on')));
-  const seen = [];
-  for (let i = 0; i < 5; i++) { seen.push(await p.evaluate(() => document.querySelector('#isx-wltip h3').textContent)); await p.click('#isx-wltip [data-wt="next"]'); await p.waitForTimeout(250); }
-  seen.push(await p.evaluate(() => document.querySelector('#isx-wltip h3').textContent));
-  ok('tour: six stops, six tips', seen.length === 6 && new Set(seen).size === 6, seen);
-  ok('tour: stop 5 marked the Firms and Layers group, stop 6 the dock', await p.evaluate(() => document.getElementById('isx-dock').classList.contains('wl-on') && !document.getElementById('isx-tgl').classList.contains('wl-on')));
-  await p.click('#isx-wltip [data-wt="next"]'); await p.waitForTimeout(500);
-  ok('tour: the last button starts the loop, and the tour counts as taken', await p.evaluate(() => ISX.step === 1 && !ISX.tour.on && localStorage.getItem('isx-intro') === 'toured' && !document.querySelector('.wl-on') && !document.getElementById('isx-root').classList.contains('wl-stage')));
+  /* 27 Dec 2026: the tour is the one-minute opening; tools/welcome-check.js has its moments, doors and sizes */
+  await p.click('.fv-skip:not(.fv-again)'); await p.waitForFunction(() => ISX.welcome.state === 'done', null, { timeout: 8000 }).catch(() => {}); await p.waitForTimeout(700);
+  ok('opening: “Skip to the map” leaves the whole map on step 00, and it counts as seen', await p.evaluate(() => ISX.step === 0 && !ISX.tour.on && localStorage.getItem('isx-intro') === 'toured' && !document.getElementById('isx-root').classList.contains('wl-stage')));
   await p.reload({ waitUntil: 'load' }); await p.waitForFunction(() => window.ISX && ISX.booted); await p.waitForTimeout(2500);
   ok('tour: neither the welcome nor the tour comes back on the next visit', await p.evaluate(() => !ISX.tour.on && !document.querySelector('#isx-wl')));
   await p.click('#isx-tp-layers'); await p.waitForTimeout(200); await p.click('#isx-tray-layers [data-tips="globe"]'); await p.waitForTimeout(500);
-  ok('tour: “Take the tour” in Layers brings it back at stop 2, with focus', await p.evaluate(() => ISX.tour.on && ISX.welcome.at === 2 && document.getElementById('isx-tray-layers').hidden && document.getElementById('isx-wltip').contains(document.activeElement)));
-  await p.keyboard.press('Escape'); await p.waitForTimeout(350);
+  ok('opening: “Watch the opening” in Layers plays it again, with focus', await p.evaluate(() => ISX.tour.on && ISX.welcome.at === 1 && document.getElementById('isx-tray-layers').hidden && document.getElementById('isx-fv').contains(document.activeElement)));
+  await p.keyboard.press('Escape'); await p.waitForTimeout(900);
   ok('tour: Esc ends it', await p.evaluate(() => !ISX.tour.on));
   ok('no page errors (tour)', p._errs.length === 0, p._errs); await p.context().close();
   p = await page('#circuit/07', { 'isx-tour': null, 'isx-tips-sim': null }, { wait: 2000 });
@@ -76,7 +70,7 @@ const ok = (name, cond, extra) => { if (!cond) fails++; console.log((cond ? 'PAS
   ok('tour: no first card shows (gone 19 Nov), and the tour does not start by itself', await p.evaluate(() => !ISX.tour.on && !document.querySelector('#isx-insight.in')));
   await p.waitForFunction(() => ISX.tour.on, null, { timeout: 15000 }).catch(() => {});
   await p.waitForTimeout(6000);
-  ok('tour: with the welcome kept away, it never starts by itself (the old tour that followed the first moment is gone)', await p.evaluate(() => !ISX.tour.on && !document.querySelector('#isx-wltip:not([hidden])')));
+  ok('tour: with the welcome kept away, it never starts by itself (the old tour that followed the first moment is gone)', await p.evaluate(() => !ISX.tour.on && !document.querySelector('#isx-fv:not([hidden])')));
   await p.context().close();
 
   /* ---------- 3. the Simulator: guide ---------- */
