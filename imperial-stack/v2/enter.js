@@ -228,7 +228,7 @@
     rb.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg><span>Remind me later</span>';
     [tx, tb, rb].forEach(function (b) { if (b) { b.setAttribute('role', 'menuitem'); b.tabIndex = -1; hm.appendChild(b); } });
     /* EN-4 phase 4: the analytics notice (ANA1) stood only in the introduction that “About this map” replayed; with that button gone it stands here, word for word */
-    var hn = document.createElement('p'); hn.className = 'hlpn'; hn.id = 'isx-ana-note'; hn.textContent = 'This site uses privacy-friendly analytics, without cookies, to see which pages and tabs people open and roughly where visitors come from. I use it to understand what interests people and to improve the website.'; hm.appendChild(hn);
+    var hn = document.createElement('p'); hn.className = 'hlpn'; hn.id = 'isx-ana-note'; hn.textContent = 'This site uses privacy-friendly analytics, without cookies, to see which pages and tabs people open, which article, subscribe, coffee and share buttons are pressed, and roughly where visitors come from. I use it to understand what interests people and to improve the website.'; hm.appendChild(hn);
     if (tb) { var tl = tb.querySelector('span'); if (tl) tl.textContent = 'Watch the opening'; tb.setAttribute('aria-label', 'Watch the opening: the argument in one minute'); }
     var items = function () { return [].slice.call(hm.querySelectorAll('[role="menuitem"]')).filter(function (b) { return !b.hidden; }); };
     var hset = function (on, focusFirst) {

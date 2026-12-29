@@ -5,6 +5,8 @@
 .rd-btn:hover { background: rgba(255, 210, 122, .14); }
 .rd-btn:focus-visible, .rd-panel a:focus-visible, .rd-card :focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .rd-fixed { position: fixed; top: 8px; right: 8px; z-index: 2147483000; }
+/* the phone's “globe alone” hides the top bar: Read goes with it, or it lies over the button that leaves it */
+body:has(#isx-root.ph-imm) > .rd-fixed { display: none; }
 .rd-panel, .rd-card { position: fixed; z-index: 2147483001; background: #0d1521; color: #eef2f7; border: 1px solid rgba(255, 255, 255, .16); border-radius: 14px; box-shadow: 0 18px 60px rgba(0, 0, 0, .55); font: 400 14px/1.4 "Saira", system-ui, sans-serif; text-align: left; }
 .rd-panel[hidden] { display: none; }
 .rd-panel { top: 46px; right: 12px; width: min(390px, calc(100vw - 24px)); max-height: calc(100vh - 62px); max-height: calc(100dvh - 62px); overflow: auto; overscroll-behavior: contain; }

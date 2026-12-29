@@ -227,7 +227,7 @@
       if (z && !z.querySelector('.rd-energy')) {
         var r = z.querySelector('rect.fz'), NS = 'http://www.w3.org/2000/svg', a = doc.createElementNS(NS, 'a'), t = doc.createElementNS(NS, 'text');
         a.setAttribute('class', 'rd-energy'); a.setAttribute('href', SUB + '/p/everyones-watching-anthropic-nobodys'); a.setAttribute('target', '_blank'); a.setAttribute('rel', 'noopener');
-        a.setAttribute('aria-label', 'Read: Everyone’s Watching Anthropic. Nobody’s Watching Hormuz. Free');
+        a.setAttribute('aria-label', 'Read: Anthropic and Hormuz › Everyone’s Watching Anthropic. Nobody’s Watching Hormuz. Free');
         t.setAttribute('x', +r.getAttribute('x') + 8); t.setAttribute('y', +r.getAttribute('y') + +r.getAttribute('height') + 15);
         t.textContent = 'Read: Anthropic and Hormuz ›'; a.appendChild(t); z.appendChild(a);
       }
