@@ -24,7 +24,7 @@
   function el(tag, cls, html) { var e = doc.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
   function slugOf(href) { var m = /eliasrutten\.substack\.com\/p\/([a-z0-9-]+)/.exec(href || ''); return m ? m[1] : null; }
-  function label(s) { var p = by[s]; if (s === THESIS) return 'Partly paid'; return p ? (p.a === 'paid' ? 'Paid' : 'Free') : ''; }
+  function label(s) { var p = by[s]; if (s === THESIS) return '';   /* Elias, 29 Dec 2026: no “Partly paid” anywhere; the thesis carries no mark */ return p ? (p.a === 'paid' ? 'Paid' : 'Free') : ''; }
   function when(d) { var M = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' '); return +d.slice(8) + ' ' + M[+d.slice(5, 7) - 1] + ' ' + d.slice(0, 4); }
 
   /* ---------- click counts (Umami, cookie-free): once per visit for each thing and place ---------- */
@@ -55,18 +55,12 @@
     setTimeout(function () { var a = doc.activeElement; if (a && a.tagName === 'IFRAME' && /substack\.com\/embed/.test(a.src)) count('subscribe', 'form'); }, 0);
   });
 
-  /* ---------- Free / Paid on every article link, and “Partly paid” on the thesis buttons ---------- */
+  /* ---------- Free / Paid on every article link; none on the thesis buttons (Elias, 29 Dec 2026) ---------- */
   function mark(n) {
     if (!posts.length || !n.matches) return;
     var s = slugOf(n.getAttribute('href')), txt = n.textContent || '';
     var thesis = s === THESIS || /preliminary (thesis|analysis)/i.test(txt) || n.matches('[data-an="start-thesis"], [data-tb="thesis"]');
     if (thesis) {
-      if (page === 'home' && n.closest('article')) return;   /* the card says it once, above its title */
-      if (!n.querySelector('.rd-pp') && !/partly paid/i.test(txt) && txt.trim() && !n.closest('.rd-list, #ix-list, h3, h4')) {
-        /* 27 Dec 2026: a line of its own under the button's words, never over them (it was a pill on the button's edge) */
-        var words = n.querySelector('.et') || [].filter.call(n.querySelectorAll('span'), function (x) { return /thesis|analysis/i.test(x.textContent) && !x.querySelector('span'); })[0] || n, pp = el('small', 'rd-pp', 'Partly paid');
-        words.insertBefore(pp, words.querySelector('.rel')); n.classList.add('rd-host');
-      }
       return;
     }
     if (!s || !label(s) || !txt.trim() || n.querySelector('.rd-tag') || /\b(free|paid)\b/i.test(txt) || n.closest('.rd-list, #ix-list, article, svg')) return;
@@ -86,7 +80,7 @@
 
   /* ---------- the Read list ---------- */
   var panel, btn;
-  function row(p) { return '<li><a href="' + SUB + '/p/' + p.s + '" target="_blank" rel="noopener"><b>' + esc(p.t) + '</b><small>' + when(p.d) + '</small><em class="rd-tag">' + label(p.s) + '</em></a></li>'; }
+  function row(p) { return '<li><a href="' + SUB + '/p/' + p.s + '" target="_blank" rel="noopener"><b>' + esc(p.t) + '</b><small>' + when(p.d) + '</small>' + (label(p.s) ? '<em class="rd-tag">' + label(p.s) + '</em>' : '') + '</a></li>'; }
   function fill() {
     var newest = posts.slice(0, 6), shown = newest.map(function (p) { return p.s; });
     var tab = (TAB[page === 'story' ? 'tale' : view()] || []).filter(function (s) { return by[s] && shown.indexOf(s) < 0; }).map(function (s) { return by[s]; });

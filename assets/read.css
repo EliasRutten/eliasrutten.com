@@ -29,18 +29,15 @@
 .rd-sub:focus-visible, #isx-root .rd-sub:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 #isx-root #rd-ring { float: right; margin: 6px 0 0 10px; position: relative; z-index: 1; }
 /* T. Bill's last page: his thesis button and “Subscribe” share one row under his words */
-#isx-root .tbl .tb-pick .rd-host { flex-direction: column; gap: 0; }
-#isx-root .tbl .tb-pick .rd-host .rd-pp { margin-top: 1px; }
 @media (min-width: 761px) {
   #isx-root .spot > .tbl > .tb-pick:has(.rd-sub) { flex-wrap: nowrap; justify-content: flex-end; gap: 6px; }
-  #isx-root .spot > .tbl > .tb-pick .rd-host { height: 32px; min-height: 32px; padding: 0 13px; font-size: 12.5px; line-height: 1; }
   #isx-root .spot > .tbl > .tb-pick .rd-sub { min-height: 28px; padding: 0 10px; }
 }
 @media (max-width: 760px) {
   #isx-root #rd-ring { display: inline-flex !important; min-height: 44px; margin: -7px 0 -12px 10px; padding-bottom: 7px; border: 0; background: none; } #isx-root #rd-ring::before { content: ""; position: absolute; inset: 4.5px 0 11.5px; border: 1px solid rgba(255, 210, 122, .55); border-radius: 99px; }
   #isx-root .tbl .tb-pick .rd-sub { min-height: 44px; }
 }
-@media (max-width: 380px) { #isx-root .tbl .tb-pick .rd-host { min-width: 0; letter-spacing: .02em; } #isx-root .tbl .tb-nav .tb-b { padding-inline: 10px; } }
+@media (max-width: 380px) { #isx-root .tbl .tb-nav .tb-b { padding-inline: 10px; } }
 .rd-embed { display: block; width: 100%; height: 320px; border: 0; border-radius: 10px; background: #fff; }
 .rd-row { display: flex; gap: 8px; margin-top: 8px; }
 .rd-b { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 36px; border: 1px solid rgba(255, 255, 255, .25); border-radius: 99px; background: none; color: inherit; font: 500 12px/1 "Saira", system-ui, sans-serif; text-decoration: none; cursor: pointer; }
@@ -67,9 +64,6 @@
 .rd-cup { margin: 6px 0 14px; }
 #isx-root .rd-cup a { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid rgba(255, 255, 255, .25); border-radius: 99px; color: inherit; font-size: 12px; text-decoration: none; }
 #isx-root .rd-slot { max-width: 460px; }
-/* “Partly paid”: a line of its own under the button's words, in the button's own ink; it never lies over them and nothing cuts it */
-html .rd-host .rd-pp.rd-pp, html #isx-root .rd-host .rd-pp.rd-pp { display: block !important; order: 1; position: static; margin: 2px 0 0; padding: 0; border: 0; background: none; color: inherit; font: 600 10.5px/1.15 "Saira", system-ui, sans-serif; letter-spacing: .03em !important; text-transform: none !important; white-space: nowrap; opacity: .92; }
-html #isx-root .rd-host .rd-pp ~ .rel { order: 2; }
 /* the story's last page has five doors: closer set, so all of them clear the console */
 #figp .doors:has(> :nth-child(5)) { gap: 4px; }
 #figp .doors:has(> :nth-child(5)) .door { padding-block: 4px; }

@@ -1078,14 +1078,14 @@ function placeDevice() { const bar = $('bar'), tabs = $('dtabs'), foot = $('foot
   else { if (foot.parentNode !== bar) bar.insertBefore(foot, $('howto')); if (ch.parentNode !== bar) bar.insertBefore(ch, $('howto')); if (ctl.parentNode !== tabs) tabs.appendChild(ctl); } }
 function layoutBox() {
   /* SJ-6c: a short window (a laptop at 125% or 150%) keeps fewer rows and smaller letters, so the stage above keeps its room (the keynote) */
-  if (!UL.length) return; placeDevice(); const B = document.body.style, big = ST.text === 'big', rows = PH ? 7 : H < 700 ? 4 : H < 860 ? 5 : 6, want = PH ? 14.7 : H < 700 ? 16 : H < 940 ? 17.5 : 20;
+  if (!UL.length) return; placeDevice(); const B = document.body.style, big = ST.text === 'big', rows = PH ? 7 : 5, want = PH ? 14.7 : H < 700 ? 16 : H < 940 ? 17.5 : 20;
   if (COL.pixel) { const bg = PERF.gridSize(PH ? 18 : 21, 11, 15.5, 26.5) || { px: 22 }, sm = PERF.gridSize(12, 11, 10.8, 14.7);
     B.setProperty('--num-s', bg.px + 'px'); B.setProperty('--num-xs', (sm ? sm.px : 11.5) + 'px'); B.setProperty('--numx', sm ? 'var(--num)' : 'var(--lab)'); B.setProperty('--numx-ls', sm ? '0' : '.05em'); }
   else ['--num-s', '--num-xs', '--numx', '--numx-ls'].forEach(k => B.removeProperty(k));
   /* SJ-9 (P2): the character sheet stands beside the device's left edge; the two are centred as one */
   { const wg = SHEET.place(); B.setProperty('--bx', PH ? '0px' : PERF.snap((W - box.offsetWidth - wg) / 2 + wg) + 'px'); } B.setProperty('--rows', rows);
   const wS = $('lines').clientWidth - 2; let rowsOf;
-  if (COL.pixel) { const reg = LINE.fit([], wS, want, rows); let f = reg;
+  if (COL.pixel) { let reg = LINE.fit([], wS, want, rows); if (!PH && reg.px > want * 1.2) { const px = Math.round(want); reg = { px, n: 1, lead: Math.round(px * 1.6), lead0: Math.round(px * 1.42), sb: Math.round(px * .64), rows, cols: Math.floor(wS / (px * 7 / 11) + .01) }; }   /* MX-1: a small window at 100% has no grid size near the one asked for; the letters then leave the grid instead of growing a quarter */ let f = reg;
     /* larger letters: the next size up on the screen's pixel grid; where the grid has none within reach (a plain 100% screen), a third larger, off the grid */
     if (big) { const dp = PERF.dpr; let n = 0; for (let k = reg.n + 1; k <= reg.n + 3 && !n; k++) { const px = 11 * k / dp; if (px > reg.px * 1.14 && px <= reg.px * 1.5) n = k; }
       const px = n ? 11 * n / dp : Math.round(reg.px * 1.3); f = n ? LINE.leads({ px, n, rows, cols: Math.floor(wS / (px * 7 / 11) + .01) }) : { px, n, lead: Math.round(px * 1.6), lead0: Math.round(px * 1.42), sb: Math.round(px * .64), rows, cols: Math.floor(wS / (px * 7 / 11) + .01) }; }

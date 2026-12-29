@@ -7,7 +7,7 @@
    Under 1000 px wide everything goes back to where it was (chips in the row, panels above the box). */
 (function () {
   'use strict';
-  var D = document, $ = function (i) { return D.getElementById(i); }, B = D.body, F = 300, SP = 56, mq = matchMedia('(min-width: 1000px)');
+  var D = document, $ = function (i) { return D.getElementById(i); }, B = D.body, F = 300, SP = 50, mq = matchMedia('(min-width: 1000px)');
   var el = function (t, c, h) { var e = D.createElement(t); if (c) e.className = c; if (h) e.innerHTML = h; return e; };
   var SIDE = { more: 'L', moments: 'L', 'ro-sheet': 'L', 'ro-route': 'R', 'ro-jets': 'R', 'ro-dos': 'R', 'ro-in': 'R', 'ro-out': 'R' };
   function go() {
@@ -65,6 +65,10 @@
       box.scrollLeft = 0; B.scrollLeft = 0; D.documentElement.scrollLeft = 0;
     }
     var mo = new MutationObserver(sync); Object.keys(SIDE).forEach(function (i) { mo.observe($(i), { attributes: true, attributeFilter: ['aria-expanded'] }); }); mo.observe(B, { attributes: true, attributeFilter: ['class'] });
+    /* MX-1: the room above the dashboard, for the figure card; one fold open at a time */
+    var fig = $('figp'), room = function () { if (!fig) return; var t = fig.offsetTop, h = innerHeight - box.offsetHeight - (parseFloat(getComputedStyle(box).bottom) || 0) - 26 - t; B.style.setProperty('--fig-room', Math.max(140, Math.round(h)) + 'px'); };
+    if (fig) { new ResizeObserver(room).observe(box); new ResizeObserver(room).observe(D.documentElement); room();
+      fig.addEventListener('toggle', function (e) { var d = e.target; if (!d.open || d.tagName !== 'DETAILS') return; fig.querySelectorAll('details[open]').forEach(function (o) { if (o !== d) o.open = false; }); d.scrollIntoView({ block: 'nearest', behavior: B.classList.contains('rm') ? 'auto' : 'smooth' }); }, true); }
     mq.addEventListener('change', dock); addEventListener('resize', function () { if (cur) place(cur); }); dock(); dispatchEvent(new Event('resize'));
   }
   go();
