@@ -57,7 +57,7 @@
     { h: 'They pay for the AI build-out.', p: 'Big Tech turns the rents into data centres. Much of the money leaves the US as orders for factories in Taiwan, Mexico, Korea and Southeast Asia.',
       f: function () { return live('capex').v || val(X.steps[2].fig); }, u: 'planned for 2026 by Amazon, Alphabet, Microsoft and Meta', c: GOLD, on: ['TWN', 'MEX', 'KOR', 'VNM', 'THA', 'MYS', 'JPN', 'SGP', 'PHL'], pov: [36, 176, 1.95], ph: [34, 176, 1.95] },
     { h: 'The surpluses flow back into US shares.', p: 'The allies who make the hardware run surpluses. What they do not consume at home comes back to Wall Street as purchases of US shares.',
-      f: function () { return live('eq').v || '$1.01tn'; }, u: function () { return 'of US shares bought from abroad, net, in the ' + (live('eq').d || '12 months to Aug 2026'); }, c: GOLD, on: ['JPN', 'KOR', 'TWN', 'SGP', 'AUS', 'NOR', 'NLD', 'DEU', 'SWE', 'DNK', 'FRA'], pov: [55, -156, 2.25], ph: [55, -156, 2.1] },
+      f: function () { return live('eq').v || '$399bn'; }, u: function () { return 'of US shares bought from abroad, net, in the ' + (live('eq').d || '12 months to Aug 2026'); }, c: GOLD, on: ['JPN', 'KOR', 'TWN', 'SGP', 'AUS', 'NOR', 'NLD', 'DEU', 'SWE', 'DNK', 'FRA'], pov: [55, -156, 2.25], ph: [55, -156, 2.1] },
     { h: 'Washington keeps the loop turning.', p: 'Foreign central banks are selling US debt. So Washington manufactures demand for it and keeps the bond market calm, and the build-out can borrow cheaply.',
       f: function () { return live('off').v || val(X.steps[8].fig); }, u: function () { return 'in Treasuries held by foreign central banks, ' + (live('off').d || 'Aug 2025 → Aug 2026').replace(' → ', ' to '); }, c: STATE, on: ['USA'], pov: [48, -78, 2.05], ph: [46, -80, 2.1] }
   ];

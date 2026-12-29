@@ -1030,7 +1030,7 @@
    "src": "This map’s step 05 (US goods imports by origin, 2025; blocs as on 2 Dec 2026: Pax Silica’s 26 parties, WAICO’s 37)"
   },
   "surp": {
-   "tw_ca": "19.5%",
+   "tw_ca": "20.0%",
    "kor": "$279bn",
    "kor_tech": 62,
    "cn": 724,
@@ -1038,33 +1038,33 @@
    "jp": 217,
    "us": -1180,
    "src": "This map’s step 06",
-   "src34": "Taiwan’s central bank (2025); Bank of Korea (January to August 2026); this map’s step 06",
+   "src34": "IMF World Economic Outlook, October 2026 (Taiwan, 2025); Bank of Korea (January to August 2026); this map’s step 06",
    "src35": "IMF World Economic Outlook, October 2026: current accounts, 2025 (as on this map’s order tab)",
-   "note": "SJ-10 (T12): the current vintage; the Circuit’s country table still carries the July 2026 figures ($735bn, $225bn, $216bn), to be moved in a data round"
+   "note": "SJ-10 (T12): the current vintage; the Circuit’s country table carries the same figures since D14"
   },
   "sec": {
-   "all": 1880,
-   "shares": 1010,
-   "tsy": -164,
-   "eq": 165,
+   "all": 1316,
+   "shares": 399,
+   "tsy": -166,
+   "eq": 151,
    "cay": 2160,
    "centres": 43,
    "dom": 27,
    "cust": 16,
-   "src": "US Treasury, TIC: purchases in the 12 months to August 2026; the annual survey of foreign holdings, 30 June 2025; the Federal Reserve on Cayman funds (this map’s step 07)"
+   "src": "US Treasury, TIC: purchases in the 12 months to October 2026; the annual survey of foreign holdings, 30 June 2025; the Federal Reserve on Cayman funds (this map’s step 07)"
   },
   "tools": {
-   "bills": "22%",
+   "bills": "23%",
    "band": "15–20%",
    "bb": "$6bn",
-   "src": "US Treasury (debt composition, July 2026; buyback operations from September 2026); Federal Reserve (bill purchases from December 2025; the leverage rule from April 2026); the GENIUS Act (July 2025) (this map’s step 08)"
+   "src": "US Treasury (debt composition, November 2026; buyback operations from September 2026); Federal Reserve (bill purchases from December 2025; the leverage rule from April 2026); the GENIUS Act (July 2025) (this map’s step 08)"
   },
   "centres": {
-   "rise": 245,
-   "third": 82,
+   "rise": 248,
+   "third": 95,
    "hf": 1850,
    "y10": "5.33%",
-   "src": "US Treasury, TIC (year to August 2026); Federal Reserve estimate of Cayman hedge funds’ Treasuries (end 2024) (this map’s step 08)",
+   "src": "US Treasury, TIC (year to October 2026); Federal Reserve estimate of Cayman hedge funds’ Treasuries (end 2024) (this map’s step 08)",
    "src44": "The 10-year Treasury yield’s intraday high, October 2026 (this map’s step 08)"
   },
   "wealth": {
