@@ -1,15 +1,16 @@
 /* The Imperial Stack v2 · welcome.js: the first visit to the Circuit.
    27 Dec 2026 (round first-visit; agreed 24 Dec: “the introduction screen should remain”, the dashboard first explains the thesis, then the choice):
    THE OPENING replaces the tour of the interface (18 Nov, six stops). One minute, five moments, on the live globe with nothing else on screen:
-     1 the dollar now rests on US profits · 2 the rents come in · 3 they pay for the AI build-out · 4 the surpluses flow back into US shares ·
-     5 Washington keeps the loop turning,
-   and then two choices (30 Dec 2026, Elias): get guided through the whole thesis (Max's story), or explore on one's own. The order and the Machinery are tabs of the map.
-   The first moment opens with his sentence on the guided thesis; it has 20 seconds, the others 12.
-   Each moment draws only the flows it speaks of (a globe layer that replaces the step's own while the opening is on); the fifth draws them all, so
-   the loop closes in front of the reader. The figures are the map's own, read from its live row and its steps, never typed twice.
+     1 what the world pays · 2 the rents pay for the AI build-out · 3 so the dollar rests on US profits · 4 Washington keeps the loop turning ·
+     5 whoever runs the loop can shut others out (Pax Silica),
+   and then two choices (30 Dec 2026, Elias): get guided through the whole thesis (Max's story), or explore on one's own. The latter first offers four
+   questions, one for each other tab (state 'doors', ISX.welcome.asking), or the map.
+   OPENING-2 (30 Dec 2026, Elias's yes to the proposal): first the stakes, then the loop, then the power. The guided thesis is a quiet line under every moment.
+   The loop is built up: each moment adds its own flows to those before it (a globe layer that replaces the step's own while the opening is on), so it
+   closes in front of the reader. The figures are the map's own, read from its live row, its steps and its country list, never typed twice.
    THE PRELUDE (30 Dec 2026, Elias: begin more calmly, first the globe with all its flows): at the site's front the globe fades in with every flow of the
-   overview, in the middle of the screen; two large lines follow one another (K.pre); then the globe glides to its place and the first moment begins.
-   About 13 seconds, state 'pre'; Next, a press on the globe, → or Enter goes on; Skip goes to the choice.
+   overview, in the middle of the screen; three large lines follow one another (K.pre); then the globe glides to its place and the first moment begins.
+   About 20 seconds, state 'pre'; Next, a press on the globe, → or Enter goes on; Skip goes to the choice.
    It plays by itself, 12 seconds a moment, and can be paused; Next, Back and the five bars move it by hand; “Skip to the map” is always there.
    Under reduced motion it does not play by itself and nothing glides. Keys: → or Enter next, ← back, P pause, Esc skip.
    One size: the text keeps the height of its longest moment, so nothing jumps, and the globe gets exactly the room the text leaves (no scrolling
@@ -26,7 +27,7 @@
   var U = X.util, root = X.root, $ = X.$, frame = $('frame'), esc = U.esc, KEY = 'isx-intro';
   var mode = window.__isxWelcome || null;                 /* 'stage' | 'banner' | null, decided at boot */
   var phone = function () { return window.innerWidth < 761 || window.innerHeight < 501; };
-  var via = false, state = mode === 'stage' ? 'bare' : 'off', at = -1, film = null, ban = null, back = null, paused = false, clock = null, N = 5, SEC = 12, SEC0 = 20;
+  var via = false, state = mode === 'stage' ? 'bare' : 'off', at = -1, film = null, ban = null, back = null, paused = false, clock = null, N = 5, SEC = 12;
 
   /* 29 Dec 2026: come from Max's box on the opening screen (story/app.js, goStory): Skip goes to the two choices, not to the map */
   try { var tv = +sessionStorage.getItem('isx-via'); sessionStorage.removeItem('isx-via'); via = !!tv && Date.now() - tv < 60000; } catch (e) { /* Skip goes to the map */ }
@@ -47,32 +48,42 @@
   function europe() { var F = X.flows('rent'), t = F.reduce(function (a, f) { return a + (f.v || 0); }, 0), e = F.filter(function (f) { return f.from === 'R_EUR'; })[0]; return t && e ? Math.round(e.v / t * 100) : 46; }
   var K = {
     k: 'The argument in one minute',
-    names: ['US profits', 'Rents', 'Build-out', 'Surpluses', 'Washington'],
-    pre: ['This is what our global monetary and trading system looks like', '… and it now runs on artificial intelligence'],   /* his words, 30 Dec 2026 */
+    names: ['Rents', 'Build-out', 'US profits', 'Washington', 'Power'],
+    pre: ['This is what our global monetary and trading system looks like', '… and it now runs on artificial intelligence',
+      'America has tied its allies, their savings and the global economy to a single bet on AI'],   /* his words: 30 Dec 2026, and the subtitle of “It’s War, but No One Sees It” */
     skip: via ? 'Skip to the choice' : 'Skip to the map', next: 'Next', back: 'Back', pause: 'Pause', play: 'Play',
     h: 'This is how America finances its imperial stack – and how the imperial stack keeps the dollar afloat.',
     where: 'Where do you want to go from here?',
     fn: 'Every figure is dated and sourced on the map. Work in progress: small mistakes and bugs may still be there, but the general thesis holds.',
-    /* his sentence, 30 Dec 2026; the second half keeps experts from reading the guided thesis as the beginners' version */
-    lead: ['If the following explanation is difficult for you, there is the option to ', 'get guided through the whole thesis', '. It works for everyone, experts included.'],
+    guide: ['Prefer a guide?', 'Take the whole thesis with Max'],   /* in place of the sentence before the first moment (his choice, 30 Dec 2026) */
+    ask: 'What do you want to know first?', askp: 'Each question opens its own part of the site.', map: 'Go straight to the map',
     again: 'Watch again', offer: 'See the argument in one minute'
   };
+  var PAX = Object.keys(X.data.CTY).filter(function (k) { return X.data.CTY[k].pax; });
   var MOM = [
-    { h: 'The dollar now rests on US profits.', p: 'Less on foreign central banks holding US debt than on foreigners owning US shares, which are claims on those profits.',
-      f: function () { return val(X.steps[0].fig); }, u: 'of US shares held abroad, against $9.3tn of Treasuries (mid-2026)', c: GOLD, on: ['USA'], pov: [6, -95, 1.95], ph: [4, -95, 1.8], min: 2.05 },
-    { h: 'The rents come in.', p: 'Users, firms and governments abroad pay US platforms for search, ads, app stores, software, cloud, AI models and card payments.',
+    { h: 'It starts with what the world pays.', p: 'Users, firms and governments abroad pay US platforms for search, ads, app stores, software, cloud, AI models and card payments.',
       f: function () { return val(X.steps[1].fig); }, u: function () { return 'of foreign revenue in their latest fiscal year, ' + europe() + '% of it from Europe'; }, c: PINK, eur: true, pov: [32, -48, 1.75], ph: [30, -48, 1.75] },
-    { h: 'They pay for the AI build-out.', p: 'Big Tech turns the rents into data centres. Much of the money leaves the US as orders for factories in Taiwan, Mexico, Korea and Southeast Asia.',
-      f: function () { return live('capex').v || val(X.steps[2].fig); }, u: 'planned for 2026 by Amazon, Alphabet, Microsoft and Meta', c: GOLD, on: ['TWN', 'MEX', 'KOR', 'VNM', 'THA', 'MYS', 'JPN', 'SGP', 'PHL'], pov: [36, 176, 1.95], ph: [34, 176, 1.95] },
-    { h: 'The surpluses flow back into US shares.', p: 'The allies who make the hardware run surpluses. What they do not consume at home comes back to Wall Street as purchases of US shares.',
-      f: function () { return live('eq').v || '$399bn'; }, u: function () { return 'of US shares bought from abroad, net, in the ' + (live('eq').d || '12 months to Aug 2026'); }, c: GOLD, on: ['JPN', 'KOR', 'TWN', 'SGP', 'AUS', 'NOR', 'NLD', 'DEU', 'SWE', 'DNK', 'FRA'], pov: [55, -156, 2.25], ph: [55, -156, 2.1] },
+    { h: 'The rents pay for the AI build-out.', p: 'Big Tech turns the rents into data centres. Much of the money leaves the US as orders for factories in Taiwan, Mexico, Korea and Southeast Asia.',
+      f: function () { return live('capex').v || val(X.steps[2].fig); }, u: 'planned for 2026 by Amazon, Alphabet, Microsoft and Meta', c: C.goods, on: ['TWN', 'MEX', 'KOR', 'VNM', 'THA', 'MYS', 'JPN', 'SGP', 'PHL'], pov: [36, 176, 1.95], ph: [34, 176, 1.95] },
+    { h: 'So the dollar now rests on US profits.', p: 'The allies who build the hardware put their surpluses into US shares, which are claims on those profits.',
+      f: function () { return val(X.steps[0].fig); }, u: 'of US shares held abroad, against $9.3tn of Treasuries (mid-2026)', c: GOLD, on: ['JPN', 'KOR', 'TWN', 'SGP', 'AUS', 'NOR', 'NLD', 'DEU', 'SWE', 'DNK', 'FRA'], pov: [55, -156, 2.25], ph: [55, -156, 2.1] },
     { h: 'Washington keeps the loop turning.', p: 'Foreign central banks are selling US debt. So Washington manufactures demand for it and keeps the bond market calm, and the build-out can borrow cheaply.',
-      f: function () { return live('off').v || val(X.steps[8].fig); }, u: function () { return 'in Treasuries held by foreign central banks, ' + (live('off').d || 'Aug 2025 → Aug 2026').replace(' → ', ' to '); }, c: STATE, on: ['USA'], pov: [48, -78, 2.05], ph: [46, -80, 2.1] }
+      f: function () { return live('off').v || val(X.steps[8].fig); }, u: function () { return 'in Treasuries held by foreign central banks, ' + (live('off').d || 'Aug 2025 → Aug 2026').replace(' → ', ' to '); }, c: STATE, on: ['USA'], pov: [48, -78, 2.05], ph: [46, -80, 2.1] },
+    { h: 'Whoever runs the loop can shut others out.', p: 'Washington decides who gets the chips, the cloud and the dollars. Pax Silica binds the allies and throws up a “silicon curtain” against China.',
+      f: function () { return String(PAX.length + 1); }, u: 'signatories of Pax Silica, the US-led alliance for chips and AI, by 23 October 2026', c: STATE, on: PAX.concat(Object.keys(X.data.CTY).filter(function (k) { return X.data.CTY[k].eu; })), pov: [44, 62, 2.05], ph: [42, 62, 2.05] }
   ];
   var IMG = '/imperial-stack/story/img/', STORY = '/imperial-stack/story/#begin';
   var DOORS = [
     { k: 'max', img: 'max-2.jpg', t: 'Get guided through the whole thesis', l: 'In ten steps, told by Max Moat, a tech tycoon with a jet. Beginners and experts alike will learn from it.', m: 'Story mode · about 20 minutes', href: STORY },
-    { k: 'own', t: 'Explore on my own', l: 'The live globe is yours: every flow, figure and source. The order, the Machinery and the other tabs are at the top.', m: 'The Circuit' }
+    { k: 'own', t: 'Explore on my own', l: 'Start from one of four questions, or go straight to the live globe with every flow, figure and source.', m: 'The map and its tabs' }
+  ];
+
+  /* the way into the other tabs: each answers one question */
+  var ASKS = [
+    { v: 'profit', t: 'How did this order come about?', m: 'The order' },
+    { v: 'fin', t: 'How does Washington keep it running?', m: 'The imperial machinery' },
+    { v: 'story', t: 'What happens when it is used as a weapon?', m: 'The imperial arm' },
+    { v: 'arm', t: 'Who is behind it?', m: 'The elite network' }
   ];
 
   /* ---------- bringing parts in, holding them back ---------- */
@@ -111,37 +122,26 @@
   X.globeLayer(function (G) {
     if (!on() || X.view !== 'map') return;
     if (state === 'pre') { G.html.length = 0; return; }   /* the overview's own flows, all of them, without names */
-    var M = MOM[state === 'doors' ? N - 1 : at], LL = X.data.LL, small = phone(); if (!M) return;
+    var M = MOM[state === 'doors' ? N - 2 : at], LL = X.data.LL, small = phone(); if (!M) return;
     ['arcs', 'html', 'points', 'rings'].forEach(function (k) { G[k].length = 0; });
     G.step = { key: 'opening', c: M.c };
     var lab = function (ll, t, v, cls, alt, pri) { G.html.push({ ll: ll, alt: alt || .03, el: U.makeLabel(t, cls || '', v || null, pri || 1e6) }); };
     var hub = function (k, t, c, ll) { lab(ll || LL[k], t, null, 'hub', .03, 1e9); G.points.push({ ll: LL[k], alt: .02, rad: .5, color: '#ffffff' }); if (!X.reduce) G.rings.push({ ll: LL[k], color: c || '#ffffff', r: 4, speed: 1.2, period: 1900 }); };
-    var i = state === 'doors' ? N - 1 : at;
-    if (i === 0) {   /* two columns on one scale: what the world holds of Wall Street, and of Washington's debt */
-      var brief = small || window.innerWidth < 1280, top = .42, low = top * 9.3 / 22.2, A = [38.5, -83], B = [38.5, -107];
-      G.points.push({ ll: A, alt: top, rad: 1.1, color: GOLD, label: '' }, { ll: B, alt: low, rad: 1.1, color: '#9fb4c8', label: '' });
-      lab([38.5, brief ? -64 : -58], brief ? 'US shares' : 'US shares held abroad', val(X.steps[0].fig), 'hub', top + .05, 2e9); lab([38.5, brief ? -131 : -138], brief ? 'Treasuries' : 'Treasuries held abroad', '$9.3tn', 'hub', low + .05, 1e9);
-    } else if (i === 1) {
-      flowsOf('rent', 9, .28, 1).forEach(function (f) { arc(G, f.from, f.to, f.k, PINK); lab(LL[f.from], U.NAME(f.from), U.fmtBn(f.v), '', .03, 1e6 + f.v); });
-      hub('PLAT', 'Silicon Valley', PINK);
-    } else if (i === 2) {
-      flowsOf('capex', 8, .22, 1).forEach(function (f) { arc(G, f.from, f.to, f.k, GOLD); if (['TWN', 'VNM', 'KOR', 'MEX', 'THA'].indexOf(f.to) >= 0) lab(LL[f.to], U.NAME(f.to), null, '', .03, 1e6 + f.v); });
-      hub('PLAT', 'Silicon Valley', GOLD);
-    } else if (i === 3) {
-      holders(16).forEach(function (f) { arc(G, f.from, f.to, f.k, GOLD); if (['TWN', 'KOR', 'JPN', 'NOR', 'AUS', 'DEU', 'NLD'].indexOf(f.from) >= 0) lab(LL[f.from], U.NAME(f.from), null, '', .03, f.from === 'TWN' ? 3e6 : f.from === 'KOR' ? 2e6 : 1e6 + f.v); });
-      hub('NYC', 'Wall Street', GOLD);
-    } else {   /* the loop whole */
-      flowsOf('rent', 5, .3, .9).forEach(function (f) { arc(G, f.from, f.to, f.k, PINK); });
-      flowsOf('capex', 5, .25, .85).forEach(function (f) { arc(G, f.from, f.to, f.k, C.goods); });
-      holders(9).forEach(function (f) { arc(G, f.from, f.to, f.k, GOLD); });
-      arc(G, 'NYC', 'PLAT', .9, GOLD); arc(G, 'DC', 'NYC', 1, STATE);
-      hub('PLAT', 'Silicon Valley'); hub('NYC', 'Wall Street', null, [45.5, -64]); hub('DC', 'Washington', STATE, [34, -70]);   /* the two names stand out at sea, each beside its own point */
-    }
+    var i = state === 'doors' ? N - 2 : at, name = function (F, side, ks) { F.forEach(function (f) { if (ks.indexOf(f[side]) >= 0) lab(LL[f[side]], U.NAME(f[side]), null, '', .03, f[side] === 'TWN' ? 3e6 : f[side] === 'KOR' ? 2e6 : 1e6 + f.v); }); };
+    var R = flowsOf('rent', i ? 6 : 9, .28, i ? .8 : 1), O = flowsOf('capex', 8, .22, i === 1 ? 1 : .75), H = holders(i === 2 ? 16 : 9);   /* what was drawn before steps back a little; it never goes */
+    R.forEach(function (f) { arc(G, f.from, f.to, f.k, PINK); if (!i) lab(LL[f.from], U.NAME(f.from), U.fmtBn(f.v), '', .03, 1e6 + f.v); });
+    if (i > 0) O.forEach(function (f) { arc(G, f.from, f.to, f.k, C.goods); });
+    if (i > 1) H.forEach(function (f) { arc(G, f.from, f.to, f.k, GOLD); });
+    if (i === 1) name(O, 'to', ['TWN', 'VNM', 'KOR', 'MEX', 'THA']);
+    if (i === 2) name(H, 'from', ['TWN', 'KOR', 'JPN', 'NOR', 'AUS', 'DEU', 'NLD']);
+    hub('PLAT', 'Silicon Valley', i ? null : PINK);
+    if (i > 1) hub('NYC', 'Wall Street', i === 2 ? GOLD : null, i > 2 ? [45.5, -64] : null);
+    if (i > 2) { arc(G, 'NYC', 'PLAT', .9, GOLD); arc(G, 'DC', 'NYC', 1, STATE); hub('DC', 'Washington', STATE, [34, -70]); }   /* the two names stand out at sea, each beside its own point */
   });
   /* which countries carry the moment's colour (v2/look/globe.js reads this) */
   var EUR = 'NOR FRA SWE POL AUT HUN ROU LTU LVA EST DEU BGR GRC HRV CHE LUX BEL NLD PRT ESP IRL ITA DNK GBR SVN FIN SVK CZE CYP ISL MLT'.split(' ');
-  function look() { if (state === 'pre') { film = null; return; } var M = MOM[state === 'doors' ? N - 1 : at]; film = on() && M ? { c: M.c, on: M.eur ? EUR : M.on } : null; }
-  function aim(ms) { if (state === 'pre') return; var M = MOM[state === 'doors' ? N - 1 : Math.max(0, at)]; aimAt(phone() ? M.ph : M.pov, M.min, ms); }
+  function look() { if (state === 'pre') { film = null; return; } var M = MOM[state === 'doors' ? N - 2 : at]; film = on() && M ? { c: M.c, on: M.eur ? EUR : M.on } : null; }
+  function aim(ms) { if (state === 'pre') return; var M = MOM[state === 'doors' ? N - 2 : Math.max(0, at)]; aimAt(phone() ? M.ph : M.pov, M.min, ms); }
   function aimAt(P, min, ms) {
     var g = X.globe; if (!g) return;
     var h = $('globe').getBoundingClientRect(), asp = h.width / Math.max(1, h.height), k = asp < .95 ? .95 / asp : 1;
@@ -159,7 +159,7 @@
   var el = null, q = function (s) { return el.querySelector(s); };
   var ic = { pause: '<path d="M8 5v14M16 5v14"/>', play: '<path d="M8 5l11 7-11 7z" fill="currentColor" stroke="none"/>', back: '<path d="M15 5l-7 7 7 7"/>', next: '<path d="M5 12h14M13 6l6 6-6 6"/>' };
   var svg = function (k) { return '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ic[k] + '</svg>'; };
-  function momHTML(i) { var M = MOM[i]; return (i ? '' : '<a class="fv-lead" href="' + STORY + '" data-fd="max">' + esc(K.lead[0]) + '<u>' + esc(K.lead[1]) + '</u>' + esc(K.lead[2]) + '</a>') + '<h2>' + esc(M.h) + '</h2><p class="fv-p">' + esc(M.p) + '</p><p class="fv-f" style="--c:' + M.c + '"><b>' + esc(val(M.f)) + '</b><span>' + esc(val(M.u)) + '</span></p>'; }
+  function momHTML(i) { var M = MOM[i]; return '<h2>' + esc(M.h) + '</h2><p class="fv-p">' + esc(M.p) + '</p><p class="fv-f" style="--c:' + M.c + '"><b>' + esc(val(M.f)) + '</b><span>' + esc(val(M.u)) + '</span></p>'; }
   function doorHTML(D) {
     var pic = D.img ? '<span class="fv-pic"><img src="' + IMG + D.img + '" alt="" decoding="async"></span>' : '<span class="fv-pic fv-gl">' + '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>' + '</span>';
     var body = pic + '<span class="fv-dt"><b>' + esc(D.t) + '</b><span>' + esc(D.l) + '</span><small>' + esc(D.m) + '</small></span><i aria-hidden="true">' + svg('next') + '</i>';
@@ -171,7 +171,9 @@
     el.innerHTML = '<div class="fv-pre" hidden><p></p><div><button type="button" class="fv-skip" data-fa="skip">' + esc(K.skip) + '</button><button type="button" class="fv-next" data-fa="next">' + K.next + svg('next') + '</button></div></div><div class="fv-in"><div class="fv-film"><p class="fv-k">' + esc(K.k) + '</p>'
       + '<div class="fv-bars" role="group" aria-label="The five moments">' + K.names.map(function (n, i) { return '<button type="button" data-fm="' + i + '" aria-label="' + (i + 1) + ' of 5: ' + esc(n) + '"><i><i></i></i><span>' + esc(n) + '</span></button>'; }).join('') + '</div>'
       + '<div class="fv-say"><div class="fv-now"></div><div class="fv-size" aria-hidden="true"></div></div>'
-      + '<div class="fv-ctl"><button type="button" class="fv-skip" data-fa="skip">' + esc(K.skip) + '</button><span></span><button type="button" class="fv-ib" data-fa="pause"></button><button type="button" class="fv-ib" data-fa="back" aria-label="' + K.back + '">' + svg('back') + '</button><button type="button" class="fv-next" data-fa="next">' + K.next + svg('next') + '</button></div></div>'
+      + '<div class="fv-ctl"><button type="button" class="fv-skip" data-fa="skip">' + esc(K.skip) + '</button><span></span><button type="button" class="fv-ib" data-fa="pause"></button><button type="button" class="fv-ib" data-fa="back" aria-label="' + K.back + '">' + svg('back') + '</button><button type="button" class="fv-next" data-fa="next">' + K.next + svg('next') + '</button></div><a class="fv-guide" href="' + STORY + '" data-fd="max">' + esc(K.guide[0]) + ' <u>' + esc(K.guide[1]) + '</u></a></div>'
+      + '<div class="fv-ask" hidden><h2 tabindex="-1">' + esc(K.ask) + '</h2><p class="fv-q">' + esc(K.askp) + '</p><div class="fv-list">' + ASKS.map(function (A) { return '<button type="button" class="fv-door fv-qu" data-fq="' + A.v + '"><span class="fv-dt"><b>' + esc(A.t) + '</b><small>' + esc(A.m) + '</small></span><i aria-hidden="true">' + svg('next') + '</i></button>'; }).join('') + '</div>'
+      + '<div class="fv-ctl"><button type="button" class="fv-skip" data-fa="unask">' + K.back + '</button><span></span><button type="button" class="fv-next" data-fa="map">' + esc(K.map) + svg('next') + '</button></div></div>'
       + '<div class="fv-doors" hidden><p class="fv-k">The loop closes</p><h2 tabindex="-1">' + esc(K.h) + '</h2><p class="fv-q">' + esc(K.where) + '</p><div class="fv-list">' + DOORS.map(doorHTML).join('') + '</div>'
       + '<p class="fv-fn">' + esc(K.fn) + '</p><button type="button" class="fv-skip fv-again" data-fa="again">' + svg('back') + esc(K.again) + '</button></div></div>'
       + '<div class="fv-live" aria-live="polite"></div>';
@@ -182,7 +184,8 @@
       var b = e.target.closest('button, a'); if (!b) return;
       if (b.dataset.fm != null) { go(+b.dataset.fm); return; }
       if (b.dataset.fd) { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); door(b.dataset.fd); return; }
-      var a = b.dataset.fa; if (a === 'skip') skip(); else if (a === 'next') next(); else if (a === 'back') prev(); else if (a === 'pause') hold(!paused); else if (a === 'again') { hold(false); go(0); }
+      if (b.dataset.fq) { question(b.dataset.fq); return; }
+      var a = b.dataset.fa; if (a === 'map') leave('own'); else if (a === 'unask') ask(false); else if (a === 'skip') skip(); else if (a === 'next') next(); else if (a === 'back') prev(); else if (a === 'pause') hold(!paused); else if (a === 'again') { hold(false); go(0); }
     });
     /* one sideways swipe is one press */
     var x0 = null, y0 = 0;
@@ -207,7 +210,7 @@
     var pb = q('[data-fa="pause"]'); pb.hidden = !!X.reduce; pb.innerHTML = svg(paused ? 'play' : 'pause'); pb.setAttribute('aria-label', paused ? K.play : K.pause);
     if (X.reduce || state !== 'film') return;
     var fill = bars[at].querySelector('i i'); if (!fill.animate) return;
-    clock = fill.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: (at ? SEC : SEC0) * 1000, fill: 'both' });
+    clock = fill.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: SEC * 1000, fill: 'both' });
     clock.onfinish = function () { if (state === 'film' && !paused) next(); };
     if (paused || document.hidden) clock.pause();
   }
@@ -215,7 +218,7 @@
   document.addEventListener('visibilitychange', function () { if (clock && state === 'film' && !paused) { if (document.hidden) clock.pause(); else clock.play(); } });
 
   /* ---------- the prelude ---------- */
-  var preT = 0, preI = -1, PRE = [[2600, 5200], [700, 4400]];   /* for each line: the wait before it, and how long it stands */
+  var preT = 0, preI = -1, PRE = [[2600, 5200], [700, 4400], [700, 6000]];   /* for each line: the wait before it, and how long it stands */
   function preWait(ms, fn) { clearTimeout(preT); preT = setTimeout(function again() { if (state !== 'pre') return; if (document.hidden) { preT = setTimeout(again, 400); return; } fn(); }, ms); }
   function preSay(i) {
     if (i >= K.pre.length) { go(0); return; }
@@ -246,7 +249,7 @@
   function go(i) {
     if (i < 0) return; if (i >= N) { doors(); return; }
     var was = state; state = 'film'; at = i; if (was === 'pre') preEnd();
-    q('.fv-doors').hidden = true; q('.fv-film').hidden = false; el.classList.remove('is-doors');
+    q('.fv-doors').hidden = true; q('.fv-ask').hidden = true; q('.fv-film').hidden = false; el.classList.remove('is-doors');
     var now = q('.fv-now'); now.innerHTML = momHTML(i); if (!X.reduce) { now.classList.remove('in'); void now.offsetWidth; now.classList.add('in'); }
     q('[data-fa="back"]').disabled = i === 0;
     if (was === 'doors') seat();
@@ -255,13 +258,13 @@
     X.emit('welcome', { act: 'stop', at: i + 1 });
   }
   function next() { if (state === 'pre') { if (preI < 0 || !q('.fv-pre p').classList.contains('on')) { clearTimeout(preT); preSay(preI + 1); } else preNext(); } else if (state === 'film') go(at + 1); }
-  function prev() { if (state === 'doors') go(N - 1); else if (state === 'film' && at > 0) go(at - 1); }
+  function prev() { if (state === 'doors') { if (asking()) ask(false); else go(N - 1); } else if (state === 'film' && at > 0) go(at - 1); }
   function doors() {
     if (state === 'doors') return; if (state === 'pre') preEnd(); state = 'doors'; at = N; toured();
     if (clock) { clock.onfinish = null; clock.cancel(); clock = null; }
     var kb = el.contains(document.activeElement);
-    q('.fv-film').hidden = true; q('.fv-doors').hidden = false; el.classList.add('is-doors');
-    seat(); paint(null);
+    q('.fv-film').hidden = true; q('.fv-ask').hidden = true; q('.fv-doors').hidden = false; el.classList.add('is-doors');
+    seat(); paint(1800);   /* behind the choice: the whole loop, seen from over Washington */
     try { X.globe.controls().autoRotate = !X.reduce; } catch (e) { /* no globe */ }   /* the whole loop turns slowly behind the choice */
     q('.fv-live').textContent = K.h + ' ' + K.where;
     if (kb) q('.fv-doors h2').focus({ preventScroll: true });
@@ -310,8 +313,18 @@
   }
   function door(k) {
     toured(); X.emit('welcome', { act: 'door', at: N, door: k });
-    if (k === 'own') { leave('own'); return; }
+    if (k === 'own') { ask(true); return; }
     if (k === 'max') { var d = $('fvdark'); d.style.display = 'block'; if (!X.reduce && d.animate) { d.classList.add('all'); d.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, easing: 'ease-in', fill: 'both' }); } else d.style.opacity = 1; setTimeout(function () { location.href = STORY; }, X.reduce ? 0 : 340); return; }
+  }
+  /* “Explore on my own”: four questions, each the way into a tab, or the map itself */
+  function asking() { return !!el && !q('.fv-ask').hidden; }
+  function ask(v) {
+    q('.fv-ask').hidden = !v; q('.fv-doors').hidden = v; seat();
+    q(v ? '.fv-ask h2' : '.fv-own').focus({ preventScroll: true });
+  }
+  function question(v) {
+    X.emit('welcome', { act: 'ask', at: N, ask: v });
+    dark(function () { home(); X.setView(v); });
   }
   function focusMap() { setTimeout(function () { var z = (X.route && X.route.next && X.route.next('circuit')) || $('t-next'); if (z && shown(z)) { try { z.focus({ preventScroll: true }); } catch (e) { /* ignore */ } } }, X.reduce ? 0 : 60); }
 
@@ -373,7 +386,7 @@
 
   /* the seam; ISX.tour is the old tour's name, still used by “Watch the opening” under the globe and in Layers */
   X.welcome = {
-    get state() { return state; }, get at() { return at + 1; }, get staged() { return stage.on(); }, get film() { return film; }, get paused() { return paused; },
+    get state() { return state; }, get at() { return at + 1; }, get staged() { return stage.on(); }, get film() { return film; }, get paused() { return paused; }, get asking() { return asking(); },
     start: start, go: function (n) { if (on()) go(n - 1); }, next: next, pause: hold, skip: function () { leave('skip'); }, doors: function () { if (on()) doors(); }, offer: offer,
     get moments() { return MOM.map(function (M) { return { h: M.h, p: M.p, f: val(M.f), u: val(M.u) }; }); },
     copy: function () { return { K: Object.assign({}, K), moments: this.moments, doors: DOORS.map(function (D) { return Object.assign({}, D); }) }; }

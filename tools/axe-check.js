@@ -45,13 +45,13 @@ const base = process.argv[2] || 'http://127.0.0.1:8731/imperial-stack/';
      (the old four-stop tour is gone). The key and the switches that keep it away are cleared for these states. */
   const wlFresh = { ...seen, 'isx-tips-sim': null, 'isx-tour': null, 'isx-intro': null, 'isx-enter': 'off' };
   const wlUp = async p => { await p.waitForFunction(() => ISX.tour.on && !ISX.opening.on, null, { timeout: 20000 }).catch(() => {}); await p.waitForTimeout(900); };   /* SJ-17: no card; the first visit's tour at stop 1, with the thesis */
-  const wlStop = n => async p => { await p.waitForFunction(() => ISX.welcome.state === 'film', null, { timeout: 20000 }).catch(() => {}); await p.evaluate(k => { ISX.welcome.pause(true); if (k > 5) ISX.welcome.doors(); else ISX.welcome.go(k); }, n); await p.waitForTimeout(1500); };   /* 27 Dec: the opening's moments, and the doors (6) */
+  const wlStop = n => async p => { await p.waitForFunction(() => ISX.welcome.state === 'film', null, { timeout: 20000 }).catch(() => {}); await p.evaluate(k => { ISX.welcome.pause(true); if (k > 5) { ISX.welcome.doors(); if (k > 6) document.querySelector('.fv-own').click(); } else ISX.welcome.go(k); }, n); await p.waitForTimeout(1500); };   /* 27 Dec: the opening's moments, and the doors (6) */
   await run('welcome: the first visit (the opening, moment 1)', '', wlFresh, 1440, 900, wlUp);
-  for (let n = 2; n <= 6; n++) await run('welcome: ' + (n < 6 ? 'the opening, moment ' + n : 'the four doors'), '#circuit', wlFresh, 1440, 900, wlStop(n));
+  for (let n = 2; n <= 7; n++) await run('welcome: ' + (n < 6 ? 'the opening, moment ' + n : n < 7 ? 'the two choices' : 'the four questions'), '#circuit', wlFresh, 1440, 900, wlStop(n));
   await run('welcome: the deep link’s offer', '#circuit/04', wlFresh, 1440, 900, async p => { await p.waitForSelector('#isx-wlban', { timeout: 5000 }).catch(() => {}); });
   await run('phone: Firms tray open', '#circuit/04', seen, 390, 844, click('#isx-tp-firms'));
   await run('phone: welcome, the first visit (the opening, moment 1)', '', wlFresh, 390, 844, wlUp);
-  for (let n = 2; n <= 6; n++) await run('phone: welcome, ' + (n < 6 ? 'the opening, moment ' + n : 'the four doors'), '#circuit', wlFresh, 390, 844, wlStop(n));
+  for (let n = 2; n <= 7; n++) await run('phone: welcome, ' + (n < 6 ? 'the opening, moment ' + n : n < 7 ? 'the two choices' : 'the four questions'), '#circuit', wlFresh, 390, 844, wlStop(n));
   await run('phone: welcome, the deep link’s offer', '#profit', wlFresh, 390, 844, async p => { await p.waitForSelector('#isx-wlban', { timeout: 5000 }).catch(() => {}); });
   await run('simulator, guide: opening card', '#simulator', sim(-1), 1440, 900);
   await run('simulator, guide: a step, “The mechanism” open', '#simulator', sim(2), 1440, 900, async p => { await p.evaluate(() => { document.querySelector('#isx-sn-body details.s2deep').open = true; }); await p.waitForTimeout(300); });
