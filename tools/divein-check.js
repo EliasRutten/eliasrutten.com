@@ -51,7 +51,7 @@ async function mapResponds(p, W) {
   const r = {};
   try { await p.waitForFunction(() => window.ISX && ISX.booted && document.querySelector('#isx-globe canvas'), null, { timeout: 45000 }); r.booted = true; } catch (e) { r.booted = false; return r; }
   /* 0. the first visit's tour: wait for it (it comes a few seconds in), then leave it as a reader does. No tour (a returning browser) is fine */
-  try { const sk = p.locator('.fv-skip:not(.fv-again)').first(); await p.waitForFunction(() => window.ISX && ISX.welcome && ISX.welcome.state === 'film', null, { timeout: 16000 }); await sleep(900); /* a press during the fly-in only ends the fly-in */ r.tour = 'shown'; await (W < 641 ? sk.tap({ timeout: 6000 }) : sk.click({ timeout: 6000 })); await sleep(900); r.tour = (await sk.isVisible().catch(() => false)) ? 'stuck' : 'skipped'; } catch (e) { r.tour = r.tour === 'shown' ? 'stuck' : 'none'; }
+  try { const sk = p.locator('.fv-ctl .fv-skip').first(); await p.waitForFunction(() => window.ISX && ISX.welcome && ISX.welcome.state === 'film', null, { timeout: 16000 }); await sleep(900); /* a press during the fly-in only ends the fly-in */ r.tour = 'shown'; await (W < 641 ? sk.tap({ timeout: 6000 }) : sk.click({ timeout: 6000 })); await sleep(900); r.tour = (await sk.isVisible().catch(() => false)) ? 'stuck' : 'skipped'; } catch (e) { r.tour = r.tour === 'shown' ? 'stuck' : 'none'; }
   await sleep(1500);
   /* 1. the globe draws */
   const fr = () => p.evaluate(() => window.__draws);
@@ -115,7 +115,7 @@ const PATHS = {
   'story-then-map-address': async p => { await storyUp(p); await p.click('#sbegin'); await sleep(4000); await p.goto(BASE + '?map'); },
   /* map → the Story link → the browser's Back → the map answers. The tour is left first: while it is up the header is inert, by design */
   'map-story-back': async (p, W) => { await p.goto(BASE + '?map'); await p.waitForFunction(() => window.ISX && ISX.booted, null, { timeout: 60000 });
-    try { const sk = p.locator('.fv-skip:not(.fv-again)').first(); await p.waitForFunction(() => window.ISX && ISX.welcome && ISX.welcome.state === 'film', null, { timeout: 16000 }); await sleep(900); /* a press during the fly-in only ends the fly-in */ await (W < 641 ? sk.tap() : sk.click()); } catch (e) { /* no tour */ } await sleep(900);
+    try { const sk = p.locator('.fv-ctl .fv-skip').first(); await p.waitForFunction(() => window.ISX && ISX.welcome && ISX.welcome.state === 'film', null, { timeout: 16000 }); await sleep(900); /* a press during the fly-in only ends the fly-in */ await (W < 641 ? sk.tap() : sk.click()); } catch (e) { /* no tour */ } await sleep(900);
     if (W < 641) { await press(p, W, '#isx-ph-pickb'); await sleep(500); await press(p, W, '.pp-story'); } else await press(p, W, '#isx-storyb');
     await p.waitForURL(/\/story\//, { timeout: 15000 }); await sleep(4000); await p.goBack(); },
   'story-reload-then-dash': async p => { await storyUp(p); await p.click('#sbegin'); await sleep(3500); await p.reload(); await p.waitForFunction(() => window.__ready, null, { timeout: 90000 }); await sleep(2500); const o = await p.$('#sopen'); if (o && await o.isVisible()) await o.click(); else await p.goto(BASE + '#circuit'); },

@@ -66,6 +66,15 @@ html.fv-lock { overflow: hidden; }
 /* 30 Dec 2026: the sentence before the first moment: the guided thesis is there */
 #isx-root .fv a.fv-lead { display: block; text-decoration: none; margin: 0 0 16px; padding-left: 12px; border-left: 2px solid rgba(255, 210, 122, .6); font-size: 14.5px; line-height: 1.45; max-width: 46ch; color: #b2c1cd; text-wrap: pretty; }
 #isx-root .fv-lead u { color: #ffe6b0; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255, 210, 122, .55); } #isx-root .fv-lead:hover u { color: #fff; }
+/* 30 Dec 2026: the prelude: the globe with every flow in the middle of the screen, one large line at a time over it, then it glides to its place */
+#isx-root.fv-hush #isx-globe { opacity: 0 !important; }
+#isx-root.fv-prel #isx-globe { transition: opacity 2.4s ease, transform 1.4s cubic-bezier(.5, 0, .2, 1) !important; }
+#isx-root.fv-prel .fv-in { transition: opacity .8s ease .7s; } #isx-root .fv:has(.fv-pre:not([hidden])) .fv-in { opacity: 0; visibility: hidden; transition: none; }
+#isx-root .fv-pre { position: absolute; inset: 0; pointer-events: auto; }
+#isx-root .fv-pre p { position: absolute; left: 50%; top: 66%; width: min(1000px, 74%); margin: 0; transform: translate(-50%, -50%); text-align: center; text-wrap: balance; font: 600 clamp(40px, 4.6vw, 84px)/1.08 var(--o-hd, "Saira Condensed", sans-serif); color: #fff; text-shadow: 0 0 6px rgba(3, 7, 13, .9), 0 2px 30px rgba(3, 7, 13, .95), 0 0 80px rgba(3, 7, 13, .9); opacity: 0; transition: opacity .6s ease; }
+#isx-root .fv-pre p.on { opacity: 1; transition: opacity 1.1s ease; }
+#isx-root .fv-pre::before { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 40% at 50% 66%, rgba(4, 8, 15, .62), rgba(4, 8, 15, 0) 100%); opacity: 0; transition: opacity 1s ease; } #isx-root .fv-pre:has(p.on)::before { opacity: 1; }
+#isx-root .fv-pre > div { position: absolute; left: clamp(28px, 4.6%, 84px); right: clamp(28px, 4.6%, 84px); bottom: 26px; display: flex; justify-content: space-between; align-items: center; }
 /* the text keeps the height of its longest moment */
 #isx-root .fv-say { display: grid; } #isx-root .fv-say > * { grid-area: 1 / 1; min-width: 0; }
 #isx-root .fv-size { display: grid; visibility: hidden; pointer-events: none; } #isx-root .fv-size > div { grid-area: 1 / 1; min-width: 0; }
@@ -113,6 +122,8 @@ html.fv-lock { overflow: hidden; }
 @media (min-width: 761px) and (max-height: 640px) { #isx-root .is-doors .fv-in { width: min(780px, calc(100% - 78px)); } #isx-root .fv .fv-door, #isx-root .fv :is(.fv-order, .fv-mach) { grid-column: auto; padding: 8px 12px 8px 8px; gap: 10px; background: rgba(9, 16, 26, .9); } #isx-root .fv-dt b, #isx-root .fv-max .fv-dt b { font-size: 18px; } #isx-root .fv-dt span { font-size: 13px; } #isx-root .fv button.fv-again { height: 34px; margin-top: 4px; } #isx-root .fv-pic, #isx-root .fv-max .fv-pic { width: 44px; height: 44px; } }
 /* phones: the words under the globe, the controls within a thumb's reach; the doors come up over it */
 @media (max-width: 760px) and (min-height: 501px) {
+  #isx-root .fv-pre p { top: 74%; width: calc(100% - 36px); font-size: clamp(36px, 10.6vw, 46px); } #isx-root .fv-pre::before { background: radial-gradient(90% 30% at 50% 74%, rgba(4, 8, 15, .62), rgba(4, 8, 15, 0) 100%); }
+  #isx-root .fv-pre > div { left: 16px; right: 16px; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
   #isx-root .fv { position: fixed; z-index: 45; }
   #isx-root .fv-in, #isx-root .is-doors .fv-in { left: 0; right: 0; top: auto; bottom: 0; width: auto; transform: none; padding: 4px 16px calc(10px + env(safe-area-inset-bottom, 0px)); }
   #isx-root .fv-film .fv-k { display: none; }
@@ -134,6 +145,8 @@ html.fv-lock { overflow: hidden; }
   #isx-root .fv h2 { font-size: 23px; } #isx-root .fv-p { font-size: 14.5px; } #isx-root .fv-f { margin-top: 7px; } #isx-root .fv-f b { font-size: 28px; } #isx-root .fv-ctl { margin-top: 6px; }
   #isx-root .fv-fn { display: none; } #isx-root .fv-max .fv-pic { width: 50px; height: 56px; } #isx-root .fv-doors h2 { font-size: 19px; }
 }
+/* the prelude under reduced motion: the lines simply change */
+#isx-root.rm :is(.fv-pre p, .fv-pre::before, .fv-in), #isx-root.rm.fv-prel #isx-globe { transition: none !important; }
 /* reduced motion: nothing moves, nothing plays by itself */
 #isx-root.rm :is(.wl-pop, .wl-fade, .wl-ban, .fv-now > *) { animation: none; } #isx-root.rm .fv { transition: none; }
 @media (prefers-reduced-motion: reduce) { #isx-root :is(.wl-pop, .wl-fade, .wl-ban, .fv-now > *) { animation: none !important; } #isx-root .fv { transition: none; } #isx-root .fv-bars .is-now > i > i { transform: none; } }

@@ -9751,7 +9751,9 @@ window.__isxFront = FRONT;
 const WL = FRONT ? 'stage' : stGet('isx-tips-sim') === 'off' || INTRO0 || (!REPLAY && stGet('imperial-stack:story')) /* 27 Dec: who has finished Max's story knows the thesis: straight to the map */ ? null : (start === 'map' && (REPLAY || !location.hash || location.hash === '#' || /^#\/?circuit\/?$/i.test(location.hash)) ? 'stage' : 'banner');
 window.__isxWelcome = WL;
 if (WL === 'stage') ROOT.classList.add('wl-stage');
-if (WL === 'stage' && !reduce && hasWebGL()) {
+/* 30 Dec 2026: the site's front has its own quiet start (v2/welcome.js, the prelude): the globe stays dark until it is drawn, then fades in */
+if (FRONT && hasWebGL()) { ROOT.classList.add('fv-hush'); setTimeout(() => ROOT.classList.remove('fv-hush'), 9000); }
+else if (WL === 'stage' && !reduce && hasWebGL()) {
   ROOT.classList.add('op-c');
   setTimeout(() => { if (!(window.ISX && ISX.opening && ISX.opening.on)) ROOT.classList.remove('op-c'); }, 6000);
 }

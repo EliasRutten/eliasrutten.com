@@ -7,6 +7,9 @@
    The first moment opens with his sentence on the guided thesis; it has 20 seconds, the others 12.
    Each moment draws only the flows it speaks of (a globe layer that replaces the step's own while the opening is on); the fifth draws them all, so
    the loop closes in front of the reader. The figures are the map's own, read from its live row and its steps, never typed twice.
+   THE PRELUDE (30 Dec 2026, Elias: begin more calmly, first the globe with all its flows): at the site's front the globe fades in with every flow of the
+   overview, in the middle of the screen; two large lines follow one another (K.pre); then the globe glides to its place and the first moment begins.
+   About 13 seconds, state 'pre'; Next, a press on the globe, → or Enter goes on; Skip goes to the choice.
    It plays by itself, 12 seconds a moment, and can be paused; Next, Back and the five bars move it by hand; “Skip to the map” is always there.
    Under reduced motion it does not play by itself and nothing glides. Keys: → or Enter next, ← back, P pause, Esc skip.
    One size: the text keeps the height of its longest moment, so nothing jumps, and the globe gets exactly the room the text leaves (no scrolling
@@ -28,7 +31,7 @@
   /* 29 Dec 2026: come from Max's box on the opening screen (story/app.js, goStory): Skip goes to the two choices, not to the map */
   try { var tv = +sessionStorage.getItem('isx-via'); sessionStorage.removeItem('isx-via'); via = !!tv && Date.now() - tv < 60000; } catch (e) { /* Skip goes to the map */ }
   if (window.__isxFront) via = true;   /* the site's front: Skip goes to the choice */
-  function skip() { if (via && state === 'film') { doors(); return; } leave('skip'); }
+  function skip() { if (via && (state === 'film' || state === 'pre')) { doors(); return; } leave('skip'); }
 
   /* ---------- the interface, held back while the opening is on ---------- */
   var ALL = ['#isx-cmd', '#isx-tabs', '#isx-mstep', '#isx-legbox', '#isx-zoom', '#isx-mapmodes', '#isx-hint', '#isx-mapnote', '#isx-rkick', '#isx-ph-wheel',
@@ -45,6 +48,7 @@
   var K = {
     k: 'The argument in one minute',
     names: ['US profits', 'Rents', 'Build-out', 'Surpluses', 'Washington'],
+    pre: ['This is what our global monetary and trading system looks like', '… and it now runs on artificial intelligence'],   /* his words, 30 Dec 2026 */
     skip: via ? 'Skip to the choice' : 'Skip to the map', next: 'Next', back: 'Back', pause: 'Pause', play: 'Play',
     h: 'This is how America finances its imperial stack – and how the imperial stack keeps the dollar afloat.',
     where: 'Where do you want to go from here?',
@@ -97,7 +101,7 @@
   function toured() { if (key() !== 'off') U.stSet(KEY, 'toured'); dropBan(); }
 
   /* ---------- the globe: only what the moment speaks of ---------- */
-  var on = function () { return state === 'film' || state === 'doors'; };
+  var on = function () { return state === 'pre' || state === 'film' || state === 'doors'; };
   function arc(G, a, b, k, c) {
     var LL = X.data.LL; if (!LL[a] || !LL[b]) return;
     G.arcs.push({ s: LL[a], e: LL[b], color: [U.rgba(c, .3), U.rgba(c, .3)], stroke: (.12 + .95 * k) * .8, dl: 1, dg: 0, ig: 0, time: 0, label: '', from: a, to: b, track: 1, on: true });
@@ -106,6 +110,7 @@
   function holders(n) { var F = X.data.HOLD5.filter(function (r) { return r[2] === 'own' && r[0] !== 'CAN' && r[0] !== 'CHN' && X.data.LL[r[0]]; }).slice(0, n), m = F[0][1]; return F.map(function (r) { return { from: r[0], to: 'NYC', v: r[1], k: .3 + .6 * r[1] / m }; }); }
   X.globeLayer(function (G) {
     if (!on() || X.view !== 'map') return;
+    if (state === 'pre') { G.html.length = 0; return; }   /* the overview's own flows, all of them, without names */
     var M = MOM[state === 'doors' ? N - 1 : at], LL = X.data.LL, small = phone(); if (!M) return;
     ['arcs', 'html', 'points', 'rings'].forEach(function (k) { G[k].length = 0; });
     G.step = { key: 'opening', c: M.c };
@@ -135,11 +140,12 @@
   });
   /* which countries carry the moment's colour (v2/look/globe.js reads this) */
   var EUR = 'NOR FRA SWE POL AUT HUN ROU LTU LVA EST DEU BGR GRC HRV CHE LUX BEL NLD PRT ESP IRL ITA DNK GBR SVN FIN SVK CZE CYP ISL MLT'.split(' ');
-  function look() { var M = MOM[state === 'doors' ? N - 1 : at]; film = on() && M ? { c: M.c, on: M.eur ? EUR : M.on } : null; }
-  function aim(ms) {
-    var g = X.globe, M = MOM[state === 'doors' ? N - 1 : Math.max(0, at)]; if (!g) return;
-    var P = phone() ? M.ph : M.pov, h = $('globe').getBoundingClientRect(), asp = h.width / Math.max(1, h.height), k = asp < .95 ? .95 / asp : 1;
-    var v = { lat: P[0], lng: P[1], altitude: Math.max(M.min || 0, (1 + P[2]) * k - 1) };
+  function look() { if (state === 'pre') { film = null; return; } var M = MOM[state === 'doors' ? N - 1 : at]; film = on() && M ? { c: M.c, on: M.eur ? EUR : M.on } : null; }
+  function aim(ms) { if (state === 'pre') return; var M = MOM[state === 'doors' ? N - 1 : Math.max(0, at)]; aimAt(phone() ? M.ph : M.pov, M.min, ms); }
+  function aimAt(P, min, ms) {
+    var g = X.globe; if (!g) return;
+    var h = $('globe').getBoundingClientRect(), asp = h.width / Math.max(1, h.height), k = asp < .95 ? .95 / asp : 1;
+    var v = { lat: P[0], lng: P[1], altitude: Math.max(min || 0, (1 + P[2]) * k - 1) };
     window.__rdPov = v;   /* the look, should it start late, keeps this view */
     try { g.controls().autoRotate = false; g.pointOfView(v, X.reduce ? 0 : ms); } catch (e) { /* no globe: the words stand alone */ }
   }
@@ -162,7 +168,7 @@
   function build() {
     if (el) return;
     el = document.createElement('section'); el.className = 'fv'; el.id = 'isx-fv'; el.tabIndex = -1; el.setAttribute('aria-label', K.k); el.hidden = true;
-    el.innerHTML = '<div class="fv-in"><div class="fv-film"><p class="fv-k">' + esc(K.k) + '</p>'
+    el.innerHTML = '<div class="fv-pre" hidden><p></p><div><button type="button" class="fv-skip" data-fa="skip">' + esc(K.skip) + '</button><button type="button" class="fv-next" data-fa="next">' + K.next + svg('next') + '</button></div></div><div class="fv-in"><div class="fv-film"><p class="fv-k">' + esc(K.k) + '</p>'
       + '<div class="fv-bars" role="group" aria-label="The five moments">' + K.names.map(function (n, i) { return '<button type="button" data-fm="' + i + '" aria-label="' + (i + 1) + ' of 5: ' + esc(n) + '"><i><i></i></i><span>' + esc(n) + '</span></button>'; }).join('') + '</div>'
       + '<div class="fv-say"><div class="fv-now"></div><div class="fv-size" aria-hidden="true"></div></div>'
       + '<div class="fv-ctl"><button type="button" class="fv-skip" data-fa="skip">' + esc(K.skip) + '</button><span></span><button type="button" class="fv-ib" data-fa="pause"></button><button type="button" class="fv-ib" data-fa="back" aria-label="' + K.back + '">' + svg('back') + '</button><button type="button" class="fv-next" data-fa="next">' + K.next + svg('next') + '</button></div></div>'
@@ -181,7 +187,7 @@
     /* one sideways swipe is one press */
     var x0 = null, y0 = 0;
     frame.addEventListener('touchstart', function (e) { if (!on()) return; x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
-    frame.addEventListener('touchend', function (e) { if (!on() || x0 == null) return; var d = e.changedTouches[0].clientX - x0, v = e.changedTouches[0].clientY - y0; x0 = null; if (Math.abs(d) < 48 || Math.abs(v) > Math.abs(d)) return; if (d < 0) { if (state === 'film') next(); } else prev(); }, { passive: true });
+    frame.addEventListener('touchend', function (e) { if (!on() || x0 == null) return; var d = state === 'pre' ? 0 : e.changedTouches[0].clientX - x0, v = e.changedTouches[0].clientY - y0; x0 = null; if (Math.abs(d) < 48 || Math.abs(v) > Math.abs(d)) return; if (d < 0) { if (state === 'film') next(); } else prev(); }, { passive: true });
   }
   /* the globe takes the room the words leave: above them on a phone, to their right elsewhere */
   function seat() {
@@ -208,10 +214,38 @@
   function hold(v) { paused = v; if (clock) { if (v) clock.pause(); else clock.play(); } var pb = el && q('[data-fa="pause"]'); if (pb) { pb.innerHTML = svg(v ? 'play' : 'pause'); pb.setAttribute('aria-label', v ? K.play : K.pause); } }
   document.addEventListener('visibilitychange', function () { if (clock && state === 'film' && !paused) { if (document.hidden) clock.pause(); else clock.play(); } });
 
+  /* ---------- the prelude ---------- */
+  var preT = 0, preI = -1, PRE = [[2600, 5200], [700, 4400]];   /* for each line: the wait before it, and how long it stands */
+  function preWait(ms, fn) { clearTimeout(preT); preT = setTimeout(function again() { if (state !== 'pre') return; if (document.hidden) { preT = setTimeout(again, 400); return; } fn(); }, ms); }
+  function preSay(i) {
+    if (i >= K.pre.length) { go(0); return; }
+    preI = i; var t = q('.fv-pre p'); t.textContent = K.pre[i]; t.classList.add('on'); q('.fv-live').textContent = K.pre[i];
+    preWait(PRE[i][1], preNext);
+  }
+  function preNext() {   /* the line falls away, then the next one, or the first moment */
+    var i = preI + 1; q('.fv-pre p').classList.remove('on');
+    if (i >= K.pre.length) { preWait(X.reduce ? 0 : 650, function () { go(0); }); return; }
+    preI = i - 1; preWait(X.reduce ? 0 : i ? PRE[i][0] : 0, function () { preSay(i); });
+  }
+  function mid() { var g = $('globe'), b = g.getBoundingClientRect(), f = frame.getBoundingClientRect(); if (phone() && window.innerHeight > 500) return; g.style.setProperty('transform', 'translateX(' + Math.round(f.left + f.width / 2 - (b.left + b.width / 2)) + 'px)', 'important'); }
+  function prelude() {
+    state = 'pre'; at = -1; preI = -1; root.classList.add('fv-prel'); q('.fv-pre').hidden = false; mid();
+    look(); try { X.renderGlobe(false); X.repaint(); } catch (e) { /* no globe */ }
+    aimAt(phone() ? [26, -52, 1.75] : [28, -56, 1.8], 0, 0);
+    var n = 0; (function up() {   /* dark until every flow is there (6 s at most) */
+      if (state !== 'pre') return;
+      var ok = false; try { ok = !X.globe || X.globe.arcsData().length > 8; } catch (e) { ok = true; }
+      if (!ok && ++n < 40) { setTimeout(up, 150); return; }
+      setTimeout(function () { root.classList.remove('fv-hush'); if (state !== 'pre') return; mid(); try { var c = X.globe.controls(); c.autoRotate = !X.reduce; } catch (e) { /* no globe */ } preWait(PRE[0][0], function () { preSay(0); }); }, 250);
+    })();
+    X.emit('welcome', { act: 'prelude', at: 0 });
+  }
+  function preEnd() { clearTimeout(preT); if (el) q('.fv-pre').hidden = true; root.classList.remove('fv-hush'); if (!root.classList.contains('fv-prel')) return; $('globe').style.setProperty('transform', 'none', 'important'); setTimeout(function () { root.classList.remove('fv-prel'); }, X.reduce ? 0 : 1500); }
+
   /* ---------- a moment ---------- */
   function go(i) {
     if (i < 0) return; if (i >= N) { doors(); return; }
-    var was = state; state = 'film'; at = i;
+    var was = state; state = 'film'; at = i; if (was === 'pre') preEnd();
     q('.fv-doors').hidden = true; q('.fv-film').hidden = false; el.classList.remove('is-doors');
     var now = q('.fv-now'); now.innerHTML = momHTML(i); if (!X.reduce) { now.classList.remove('in'); void now.offsetWidth; now.classList.add('in'); }
     q('[data-fa="back"]').disabled = i === 0;
@@ -220,10 +254,10 @@
     q('.fv-live').textContent = (i + 1) + ' of 5. ' + now.textContent.replace(/([.a-z])([A-Z$~−])/g, '$1 $2');
     X.emit('welcome', { act: 'stop', at: i + 1 });
   }
-  function next() { if (state === 'film') go(at + 1); }
+  function next() { if (state === 'pre') { if (preI < 0 || !q('.fv-pre p').classList.contains('on')) { clearTimeout(preT); preSay(preI + 1); } else preNext(); } else if (state === 'film') go(at + 1); }
   function prev() { if (state === 'doors') go(N - 1); else if (state === 'film' && at > 0) go(at - 1); }
   function doors() {
-    if (state === 'doors') return; state = 'doors'; at = N; toured();
+    if (state === 'doors') return; if (state === 'pre') preEnd(); state = 'doors'; at = N; toured();
     if (clock) { clock.onfinish = null; clock.cancel(); clock = null; }
     var kb = el.contains(document.activeElement);
     q('.fv-film').hidden = true; q('.fv-doors').hidden = false; el.classList.add('is-doors');
@@ -245,7 +279,7 @@
     X.stopPlay(); if (X.step !== 0) X.setStep(0);
     if (!stage.on()) { back = document.activeElement && document.activeElement !== document.body ? document.activeElement : null; stage(); }
     dropBan(); ready(); window.scrollTo(0, 0);
-    paused = false; el.classList.add('in'); go(i);
+    paused = false; el.classList.add('in'); if (window.__isxFront && state === 'bare' && i === 0) prelude(); else go(i);
     el.focus({ preventScroll: true });
     X.emit('welcome', { act: 'open', at: i + 1 });
     return true;
@@ -253,7 +287,7 @@
   function ready() { build(); el.hidden = false; root.classList.add('fv-on'); document.documentElement.classList.add('fv-lock'); seat(); }
   function clear() {
     if (clock) { clock.onfinish = null; clock.cancel(); clock = null; }
-    state = 'done'; at = -1; film = null; try { delete window.__rdPov; } catch (e) { window.__rdPov = undefined; }
+    preEnd(); root.classList.remove('fv-prel'); state = 'done'; at = -1; film = null; try { delete window.__rdPov; } catch (e) { window.__rdPov = undefined; }
     if (el) { el.hidden = true; el.classList.remove('in', 'is-doors'); }
     root.classList.remove('fv-on'); document.documentElement.classList.remove('fv-lock'); unseat();
   }
@@ -308,12 +342,12 @@
     else if (k === 'ArrowRight') { eat(); next(); }
     else if (k === 'ArrowLeft') { eat(); prev(); }
     else if (state === 'film' && (k === 'p' || k === 'P') && !X.reduce) { eat(); hold(!paused); }
-    else if (state === 'film' && k === 'Enter' && !ctl) { eat(); next(); }
+    else if ((state === 'film' || state === 'pre') && k === 'Enter' && !ctl) { eat(); next(); }
     else if (k !== 'Tab' && k !== 'Enter' && k !== ' ') e.stopPropagation();   /* the map's own keys wait */
   }, true);
   root.addEventListener('click', function (e) { var b = e.target.closest('[data-wl-tour]'); if (!b) return; e.preventDefault(); start(1); });
   var rz = 0;
-  window.addEventListener('resize', function () { placeBan(); if (!on()) return; seat(); clearTimeout(rz); rz = setTimeout(function () { if (on()) aim(0); }, 160); });
+  window.addEventListener('resize', function () { placeBan(); if (!on()) return; seat(); if (state === 'pre') mid(); clearTimeout(rz); rz = setTimeout(function () { if (on()) aim(0); }, 160); });
   X.on('view', function (v) {
     if (v === 'fin') dropBan();
     if (v === 'map') return;

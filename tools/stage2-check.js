@@ -55,7 +55,7 @@ const ok = (name, cond, extra) => { if (!cond) fails++; console.log((cond ? 'PAS
   await p.waitForFunction(() => ISX.tour.on, null, { timeout: 30000 }).catch(() => {}); await p.waitForTimeout(400);
   ok('tour: a first visit goes straight into the tour, over the bare map, with no card', await p.evaluate(() => !document.querySelector('#isx-wl') && document.getElementById('isx-root').classList.contains('wl-stage') && ISX.tour.on));
   /* 27 Dec 2026: the tour is the one-minute opening; tools/welcome-check.js has its moments, doors and sizes */
-  await p.click('.fv-skip:not(.fv-again)'); await p.waitForFunction(() => ISX.welcome.state === 'done', null, { timeout: 8000 }).catch(() => {}); await p.waitForTimeout(700);
+  await p.click('.fv-ctl .fv-skip'); await p.waitForFunction(() => ISX.welcome.state === 'done', null, { timeout: 8000 }).catch(() => {}); await p.waitForTimeout(700);
   ok('opening: “Skip to the map” leaves the whole map on step 00, and it counts as seen', await p.evaluate(() => ISX.step === 0 && !ISX.tour.on && localStorage.getItem('isx-intro') === 'toured' && !document.getElementById('isx-root').classList.contains('wl-stage')));
   await p.reload({ waitUntil: 'load' }); await p.waitForFunction(() => window.ISX && ISX.booted); await p.waitForTimeout(2500);
   ok('tour: neither the welcome nor the tour comes back on the next visit', await p.evaluate(() => !ISX.tour.on && !document.querySelector('#isx-wl')));

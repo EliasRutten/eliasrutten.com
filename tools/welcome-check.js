@@ -23,7 +23,7 @@ const HELD = ['#isx-cmd', '#isx-tabs', '#isx-legbox', '#isx-zoom', '#isx-resbar'
     await p.goto(base + hash, { waitUntil: 'load' }); await p.waitForFunction(raw => raw ? window.__ready : window.ISX && ISX.booted && ISX.welcome, !!o.raw, { timeout: 90000 }); return p;
   };
   const done = p => p.context().close(), W = p => p.evaluate(() => ({ state: ISX.welcome.state, at: ISX.welcome.at, staged: ISX.welcome.staged, paused: ISX.welcome.paused, view: ISX.view, step: ISX.step, key: (() => { try { return localStorage.getItem('isx-intro'); } catch (e) { return 'blocked'; } })() }));
-  const film = async p => { await p.waitForFunction(() => ISX.welcome.state === 'film', null, { timeout: 30000 }).catch(() => 0); return W(p); };
+  const film = async p => { await p.waitForFunction(() => ISX.welcome.state === 'film', null, { timeout: 60000 }).catch(() => 0); return W(p); };
   const seen = (p, sels) => p.evaluate(L => L.filter(q => { const e = document.querySelector('#isx-root ' + q) || document.querySelector(q); if (!e) return false; const c = getComputedStyle(e), r = e.getBoundingClientRect(); return r.width > 0 && c.visibility !== 'hidden' && +c.opacity > 0; }), sels);
   const out = p => p.waitForFunction(() => ISX.welcome.state === 'done', null, { timeout: 6000 }).then(() => p.waitForTimeout(1000), () => 0);
 
@@ -59,7 +59,7 @@ const HELD = ['#isx-cmd', '#isx-tabs', '#isx-legbox', '#isx-zoom', '#isx-resbar'
     ok('“Let Max take you through it” begins the story at once, without the start screen', await p.evaluate(() => !document.body.classList.contains('prestart') && !document.documentElement.classList.contains('st-go') && !/begin/.test(location.href))); await done(p); }
 
   if (want(4)) { console.log('4 · leaving, and coming back');
-    let p = await page(); await film(p); await p.click('.fv-skip:not(.fv-again)'); await out(p); let s = await W(p); ok('“Skip to the map” brings in the whole map', s.state === 'done' && !s.staged && s.key === 'toured' && (await seen(p, HELD)).length >= 9, s);
+    let p = await page(); await film(p); await p.click('.fv-ctl .fv-skip'); await out(p); let s = await W(p); ok('“Skip to the map” brings in the whole map', s.state === 'done' && !s.staged && s.key === 'toured' && (await seen(p, HELD)).length >= 9, s);
     await p.reload(); await p.waitForFunction(() => window.ISX && ISX.booted && ISX.welcome); await p.waitForTimeout(1500); ok('it does not come back', (await W(p)).state === 'off');
     await p.click('#isx-helpb'); await p.click('#isx-tourb'); s = await film(p); ok('“Watch the opening” in the “?” menu plays it again', s.state === 'film' && s.at === 1 && s.staged, s); await p.keyboard.press('Escape'); await out(p); ok('Escape leaves', (await W(p)).state === 'done'); await done(p);
     p = await page('#circuit', { ls: { 'imperial-stack:story': '{"finished":"2026-12-27"}' } }); await p.waitForTimeout(1500); ok('not for a reader who has finished Max’s story', (await W(p)).state === 'off'); await done(p);
@@ -83,7 +83,7 @@ const HELD = ['#isx-cmd', '#isx-tabs', '#isx-legbox', '#isx-zoom', '#isx-resbar'
     for (const [w, h] of [[1366, 768], [390, 844]]) { const p = await story({ w, h, touch: w < 761 });
       ok(`${w}: the line under the box says the argument comes first`, /argument first/.test(await p.textContent('#sd-story-m')));
       await p.click('#sbegin'); await p.waitForURL(/#circuit$/, { timeout: 15000 }); await p.waitForFunction(() => window.ISX && ISX.welcome); const s = await film(p); ok(`${w}: a first visitor's press opens the argument`, s.state === 'film' && s.at === 1, s);
-      await p.click('.fv-skip:not(.fv-again)'); await p.waitForTimeout(400); ok(`${w}: Skip goes to the two choices, not the map`, (await W(p)).state === 'doors');
+      await p.click('.fv-ctl .fv-skip'); await p.waitForTimeout(400); ok(`${w}: Skip goes to the two choices, not the map`, (await W(p)).state === 'doors');
       await p.click('.fv-max'); await p.waitForURL(/story/); ok(`${w}: Max’s door begins the story`, await running(p)); await done(p); }
     let p = await story(); await p.keyboard.press('Enter'); await p.waitForURL(/#circuit$/, { timeout: 15000 }).catch(() => 0); ok('Enter on the opening screen does the same', /#circuit$/.test(p.url()), p.url()); await done(p);
     for (const ls of [{ 'isx-intro': 'toured' }, { 'imperial-stack:story': '{"finished":"2026-12-27"}' }]) { p = await story({ ls }); await p.click('#sbegin'); ok('who has seen it goes straight to Max · ' + Object.keys(ls)[0], await running(p)); await done(p); } }
@@ -91,12 +91,22 @@ const HELD = ['#isx-cmd', '#isx-tabs', '#isx-legbox', '#isx-zoom', '#isx-resbar'
     const inFilm = async p => { const s = await film(p); return s.state === 'film' && s.at === 1; };
     for (const ls of [{}, { 'isx-intro': 'toured' }, { 'imperial-stack:story': '{"finished":"2026-12-27"}' }]) { const p = await page('', { ls }); ok('the plain address opens on the first moment · ' + (Object.keys(ls)[0] || 'first visit'), await inFilm(p), p.url());
       ok('it begins with the sentence on the guided thesis', /^If the following explanation is difficult for you, there is the option to get guided through the whole thesis\./.test(await p.textContent('.fv-now')));
-      await p.click('.fv-skip:not(.fv-again)'); await p.waitForTimeout(400); ok('Skip goes to the two choices', (await W(p)).state === 'doors'); await p.click('.fv-own'); await out(p); ok('“Explore on my own” leaves the map, and a reload stays on it', /#circuit$/.test(p.url()), p.url());
+      await p.click('.fv-ctl .fv-skip'); await p.waitForTimeout(400); ok('Skip goes to the two choices', (await W(p)).state === 'doors'); await p.click('.fv-own'); await out(p); ok('“Explore on my own” leaves the map, and a reload stays on it', /#circuit$/.test(p.url()), p.url());
       await p.reload(); await p.waitForFunction(() => window.ISX && ISX.booted && ISX.welcome); await p.waitForTimeout(1200); ok('… reloaded', (await W(p)).state === 'off'); await done(p); }
     let p = await page('story/'); ok('the story’s plain address opens on the thesis too', /imperial-stack\/$/.test(p.url()) && await inFilm(p), p.url());
     await p.click('.fv-now .fv-lead'); await p.waitForURL(/story/); ok('the sentence’s link begins the guided thesis', await p.waitForFunction(() => window.__ready && !document.body.classList.contains('prestart'), null, { timeout: 90000 }).then(() => true, () => false));
 await p.reload(); await p.waitForURL(/imperial-stack\/$/, { timeout: 15000 }).catch(() => 0); ok('a reload of the story opens on the thesis', /imperial-stack\/$/.test(p.url()), p.url()); await done(p);
     p = await page('', { ls: { 'isx-intro': 'off' } }); await p.waitForTimeout(1200); ok('“Don’t show this again” opens the map', (await W(p)).state === 'off'); await done(p);
     p = await page('#circuit/03'); await p.waitForTimeout(1200); ok('a link into the map still opens there', (await W(p)).step === 3 && (await W(p)).state === 'off'); await done(p); }
+  if (want(9)) { console.log('9 · the prelude (30 Dec 2026): the globe with every flow, two large lines, then the first moment');
+    const pre = async p => { await p.waitForFunction(() => ISX.welcome.state === 'pre' || ISX.welcome.state === 'film', null, { timeout: 30000 }); return (await W(p)).state; };
+    const line = (p, t) => p.waitForFunction(t => { const e = document.querySelector('.fv-pre p'); return e.classList.contains('on') && e.textContent.includes(t); }, t, { timeout: 30000 }).then(() => p.waitForTimeout(1200)).then(() => true, () => false);
+    for (const [w, h] of [[1366, 768], [390, 844], [360, 560], [844, 390], [1024, 600]]) { const p = await page('', { w, h, touch: w < 761 || h < 400, rm: w === 1024 }); const s = await pre(p);
+      const box = () => p.evaluate(() => { const r = document.querySelector('.fv-pre p').getBoundingClientRect(), n = document.querySelector('.fv-pre .fv-next').getBoundingClientRect(), o = r.right > n.left && r.bottom > n.top; return r.left >= 0 && r.right <= innerWidth && r.top > 50 && r.bottom < innerHeight && n.bottom <= innerHeight && !o ? 'ok' : [r.left, r.top, r.right, r.bottom, n.top]; });
+      ok(`${w} × ${h}: the first line, whole, over every flow`, s === 'pre' && await line(p, 'This is what our global monetary and trading system looks like') && await box() === 'ok' && await p.evaluate(() => ISX.globe.arcsData().length > 40), [s, await box()]);
+      ok(`${w} × ${h}: then the second`, await line(p, 'it now runs on artificial intelligence') && await box() === 'ok', await box());
+      const f = await film(p); await p.waitForTimeout(1800); ok(`${w} × ${h}: then the first moment, the globe back in its place`, f.at === 1 && await p.evaluate(() => document.querySelector('.fv-pre').hidden && getComputedStyle(document.getElementById('isx-globe')).transform === 'none' && getComputedStyle(document.querySelector('.fv-in')).opacity === '1'), f); await done(p); }
+    let p = await page(''); await pre(p); await p.click('.fv-pre .fv-skip'); await p.waitForTimeout(400); ok('Skip goes to the two choices', (await W(p)).state === 'doors'); await p.waitForTimeout(9000); ok('… and nothing of the prelude comes after it', (await W(p)).state === 'doors'); await done(p);
+    p = await page(''); await pre(p); for (let i = 0; i < 5 && (await W(p)).state === 'pre'; i++) { await p.keyboard.press('ArrowRight'); await p.waitForTimeout(900); } ok('→ goes through it by hand', (await W(p)).state === 'film' && (await W(p)).at === 1, await W(p)); await done(p); }
   ok('no page errors', !errors.length, errors); await b.close(); console.log(`\n${pass} ok, ${fail} failed`); process.exit(fail ? 1 : 0);
 })();
