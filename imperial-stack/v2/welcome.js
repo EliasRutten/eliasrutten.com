@@ -3,14 +3,15 @@
    THE OPENING replaces the tour of the interface (18 Nov, six stops). One minute, five moments, on the live globe with nothing else on screen:
      1 the dollar now rests on US profits · 2 the rents come in · 3 they pay for the AI build-out · 4 the surpluses flow back into US shares ·
      5 Washington keeps the loop turning,
-   and then four doors: Max's story, the Circuit on one's own, the order, the Machinery.
+   and then two choices (30 Dec 2026, Elias): get guided through the whole thesis (Max's story), or explore on one's own. The order and the Machinery are tabs of the map.
+   The first moment opens with his sentence on the guided thesis; it has 20 seconds, the others 12.
    Each moment draws only the flows it speaks of (a globe layer that replaces the step's own while the opening is on); the fifth draws them all, so
    the loop closes in front of the reader. The figures are the map's own, read from its live row and its steps, never typed twice.
    It plays by itself, 12 seconds a moment, and can be paused; Next, Back and the five bars move it by hand; “Skip to the map” is always there.
    Under reduced motion it does not play by itself and nothing glides. Keys: → or Enter next, ← back, P pause, Esc skip.
    One size: the text keeps the height of its longest moment, so nothing jumps, and the globe gets exactly the room the text leaves (no scrolling
    at 360 × 740; checked down to 360 × 560).
-   When it shows: on a visit to the Circuit without a link into the map, once (isx-intro 'toured' after it ends, is skipped or a door is taken; 'off'
+   When it shows: at the plain address, every time (30 Dec 2026: the site starts with the thesis); on #circuit, once (isx-intro 'toured' after it ends, is skipped or a door is taken; 'off'
    is the reader's “Don't show this again” from a tab's entry screen). Not for a reader who has finished Max's story (imperial-stack:story): he has told it.
    A link into the map gets one line that offers it. The “?” menu and the line under the globe play it again. “#replay” clears the key.
    The bare map (class wl-stage, set at boot before the first paint) and the fly-in (v2/opening.js) are as they were.
@@ -22,10 +23,11 @@
   var U = X.util, root = X.root, $ = X.$, frame = $('frame'), esc = U.esc, KEY = 'isx-intro';
   var mode = window.__isxWelcome || null;                 /* 'stage' | 'banner' | null, decided at boot */
   var phone = function () { return window.innerWidth < 761 || window.innerHeight < 501; };
-  var via = false, state = mode === 'stage' ? 'bare' : 'off', at = -1, film = null, ban = null, back = null, paused = false, clock = null, N = 5, SEC = 12;
+  var via = false, state = mode === 'stage' ? 'bare' : 'off', at = -1, film = null, ban = null, back = null, paused = false, clock = null, N = 5, SEC = 12, SEC0 = 20;
 
-  /* 29 Dec 2026: come from Max's box on the opening screen (story/app.js, goStory): Skip goes to the four doors, where Max stands first, not to the map */
+  /* 29 Dec 2026: come from Max's box on the opening screen (story/app.js, goStory): Skip goes to the two choices, not to the map */
   try { var tv = +sessionStorage.getItem('isx-via'); sessionStorage.removeItem('isx-via'); via = !!tv && Date.now() - tv < 60000; } catch (e) { /* Skip goes to the map */ }
+  if (window.__isxFront) via = true;   /* the site's front: Skip goes to the choice */
   function skip() { if (via && state === 'film') { doors(); return; } leave('skip'); }
 
   /* ---------- the interface, held back while the opening is on ---------- */
@@ -47,6 +49,8 @@
     h: 'This is how America finances its imperial stack – and how the imperial stack keeps the dollar afloat.',
     where: 'Where do you want to go from here?',
     fn: 'Every figure is dated and sourced on the map. Work in progress: small mistakes and bugs may still be there, but the general thesis holds.',
+    /* his sentence, 30 Dec 2026; the second half keeps experts from reading the guided thesis as the beginners' version */
+    lead: ['If the following explanation is difficult for you, there is the option to ', 'get guided through the whole thesis', '. It works for everyone, experts included.'],
     again: 'Watch again', offer: 'See the argument in one minute'
   };
   var MOM = [
@@ -57,16 +61,14 @@
     { h: 'They pay for the AI build-out.', p: 'Big Tech turns the rents into data centres. Much of the money leaves the US as orders for factories in Taiwan, Mexico, Korea and Southeast Asia.',
       f: function () { return live('capex').v || val(X.steps[2].fig); }, u: 'planned for 2026 by Amazon, Alphabet, Microsoft and Meta', c: GOLD, on: ['TWN', 'MEX', 'KOR', 'VNM', 'THA', 'MYS', 'JPN', 'SGP', 'PHL'], pov: [36, 176, 1.95], ph: [34, 176, 1.95] },
     { h: 'The surpluses flow back into US shares.', p: 'The allies who make the hardware run surpluses. What they do not consume at home comes back to Wall Street as purchases of US shares.',
-      f: function () { return live('eq').v || '$1.01tn'; }, u: function () { return 'of US shares bought from abroad, net, in the ' + (live('eq').d || '12 months to Aug 2026'); }, c: GOLD, on: ['JPN', 'KOR', 'TWN', 'SGP', 'AUS', 'NOR', 'NLD', 'DEU', 'SWE', 'DNK', 'FRA'], pov: [55, -156, 2.25], ph: [55, -156, 2.1] },
+      f: function () { return live('eq').v || '$399bn'; }, u: function () { return 'of US shares bought from abroad, net, in the ' + (live('eq').d || '12 months to Aug 2026'); }, c: GOLD, on: ['JPN', 'KOR', 'TWN', 'SGP', 'AUS', 'NOR', 'NLD', 'DEU', 'SWE', 'DNK', 'FRA'], pov: [55, -156, 2.25], ph: [55, -156, 2.1] },
     { h: 'Washington keeps the loop turning.', p: 'Foreign central banks are selling US debt. So Washington manufactures demand for it and keeps the bond market calm, and the build-out can borrow cheaply.',
       f: function () { return live('off').v || val(X.steps[8].fig); }, u: function () { return 'in Treasuries held by foreign central banks, ' + (live('off').d || 'Aug 2025 → Aug 2026').replace(' → ', ' to '); }, c: STATE, on: ['USA'], pov: [48, -78, 2.05], ph: [46, -80, 2.1] }
   ];
   var IMG = '/imperial-stack/story/img/', STORY = '/imperial-stack/story/#begin';
   var DOORS = [
-    { k: 'max', img: 'max-2.jpg', t: 'Let Max take you through it', l: 'The whole loop in ten steps, told by Max Moat, a tech tycoon with a jet.', m: 'The story · about 20 minutes', href: STORY },
-    { k: 'own', t: 'Explore on my own', l: 'The live globe is yours: every flow, figure and source.', m: 'The Circuit' },
-    { k: 'order', img: 'door-elias.webp', t: 'The order', l: 'From Britain’s empire to today’s interregnum.', m: 'With Elias Rutten' },
-    { k: 'mach', img: 'door-tbill.webp', t: 'The Machinery', l: 'How Washington steers the flows.', m: 'With T. Bill' }
+    { k: 'max', img: 'max-2.jpg', t: 'Get guided through the whole thesis', l: 'In ten steps, told by Max Moat, a tech tycoon with a jet. Beginners and experts alike will learn from it.', m: 'Story mode · about 20 minutes', href: STORY },
+    { k: 'own', t: 'Explore on my own', l: 'The live globe is yours: every flow, figure and source. The order, the Machinery and the other tabs are at the top.', m: 'The Circuit' }
   ];
 
   /* ---------- bringing parts in, holding them back ---------- */
@@ -151,7 +153,7 @@
   var el = null, q = function (s) { return el.querySelector(s); };
   var ic = { pause: '<path d="M8 5v14M16 5v14"/>', play: '<path d="M8 5l11 7-11 7z" fill="currentColor" stroke="none"/>', back: '<path d="M15 5l-7 7 7 7"/>', next: '<path d="M5 12h14M13 6l6 6-6 6"/>' };
   var svg = function (k) { return '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ic[k] + '</svg>'; };
-  function momHTML(i) { var M = MOM[i]; return '<h2>' + esc(M.h) + '</h2><p class="fv-p">' + esc(M.p) + '</p><p class="fv-f" style="--c:' + M.c + '"><b>' + esc(val(M.f)) + '</b><span>' + esc(val(M.u)) + '</span></p>'; }
+  function momHTML(i) { var M = MOM[i]; return (i ? '' : '<a class="fv-lead" href="' + STORY + '" data-fd="max">' + esc(K.lead[0]) + '<u>' + esc(K.lead[1]) + '</u>' + esc(K.lead[2]) + '</a>') + '<h2>' + esc(M.h) + '</h2><p class="fv-p">' + esc(M.p) + '</p><p class="fv-f" style="--c:' + M.c + '"><b>' + esc(val(M.f)) + '</b><span>' + esc(val(M.u)) + '</span></p>'; }
   function doorHTML(D) {
     var pic = D.img ? '<span class="fv-pic"><img src="' + IMG + D.img + '" alt="" decoding="async"></span>' : '<span class="fv-pic fv-gl">' + '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>' + '</span>';
     var body = pic + '<span class="fv-dt"><b>' + esc(D.t) + '</b><span>' + esc(D.l) + '</span><small>' + esc(D.m) + '</small></span><i aria-hidden="true">' + svg('next') + '</i>';
@@ -199,7 +201,7 @@
     var pb = q('[data-fa="pause"]'); pb.hidden = !!X.reduce; pb.innerHTML = svg(paused ? 'play' : 'pause'); pb.setAttribute('aria-label', paused ? K.play : K.pause);
     if (X.reduce || state !== 'film') return;
     var fill = bars[at].querySelector('i i'); if (!fill.animate) return;
-    clock = fill.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: SEC * 1000, fill: 'both' });
+    clock = fill.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: (at ? SEC : SEC0) * 1000, fill: 'both' });
     clock.onfinish = function () { if (state === 'film' && !paused) next(); };
     if (paused || document.hidden) clock.pause();
   }
@@ -263,6 +265,7 @@
   }
   function home() {   /* the map as every other visit finds it, on step 00 */
     clear(); unstage('wl-fade');
+    if (window.__isxFront && !location.hash) try { history.replaceState(null, '', '#circuit'); } catch (e) { /* the address stays */ }   /* a reload keeps the reader on the map */
     try { var g = X.globe; if (g && g.__rd3dash) g.pathsData(g.__rd3dash); } catch (e) { /* no globe */ }
     X.renderGlobe(true); X.repaint(); if (X.renarrate) X.renarrate();
   }
@@ -275,8 +278,6 @@
     toured(); X.emit('welcome', { act: 'door', at: N, door: k });
     if (k === 'own') { leave('own'); return; }
     if (k === 'max') { var d = $('fvdark'); d.style.display = 'block'; if (!X.reduce && d.animate) { d.classList.add('all'); d.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, easing: 'ease-in', fill: 'both' }); } else d.style.opacity = 1; setTimeout(function () { location.href = STORY; }, X.reduce ? 0 : 340); return; }
-    var id = k === 'order' ? 'v-profit' : 'v-fin', v = k === 'order' ? 'profit' : 'fin';
-    dark(function () { home(); var b = $(id); if (b) b.click(); if (X.view !== v) X.setView(v); });
   }
   function focusMap() { setTimeout(function () { var z = (X.route && X.route.next && X.route.next('circuit')) || $('t-next'); if (z && shown(z)) { try { z.focus({ preventScroll: true }); } catch (e) { /* ignore */ } } }, X.reduce ? 0 : 60); }
 

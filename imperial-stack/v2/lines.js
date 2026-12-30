@@ -128,13 +128,13 @@
      A block of its own: nothing above reads it. The tab's own device tells it (v2/tbill.js: his desk at the foot of the map and
      one decision ticket a call), never the shared box (Elias, 13 Dec: a tab's device comes from the tab's own logic).
      The reader is the President; T. Bill says “Mr President” and “you” (his word, 13 Dec). One track. No China here.
-     A page is what one press shows: { s, tag, f, e, all, rest }. s: the line; tag: 'v' Elias's own words, unchanged; 'n' a draft for him
-     to rewrite; 'vn' his sentence followed by a draft one. f: T. Bill's face (0 rest, 1 speaks, 2 reports, 3 smirk, 4 grave). e: the
+     A page is what one press shows: { s, tag, f, e, all, rest }. s: the line; tag: 'v' Elias's own words, unchanged; 'n' written for him,
+     taken as final on 29 Dec 2026; 'vn' his sentence followed by one of those. f: T. Bill's face (0 rest, 1 speaks, 2 reports, 3 smirk, 4 grave). e: the
      map's lines that light with the page (their indices; the boxes at their ends light with them). all: every line lit; rest: all grey.
      A call: brief (pages on the line), ticket (one screen), ans (what the map answers, one link and one line a thing that moved; fl:
      an arrow on a gauge), rec (the dated record of what Washington did, in the page's own plain voice, not his).
      Every figure is one the page already stores, with its date; rec and each figure carry their source (src). 'Link not stored' where
-     the page keeps none. ALL COPY HERE IS A DRAFT unless tagged 'v'. Listed in full in claude/handoffs/en-2-report.md.
+     the page keeps none. Elias took the draft lines of this tab as the final text on 29 Dec 2026 (the tag 'n' stays, to show whose words they are).
      EN-2b (14 Dec 2026, copy round): decision 2 tells the Fed's two operations apart (bills bought with new reserves; mortgage repayments
      put into bills, which leaves the Fed's books the same size); the rate rise of 9 Dec 2026; the printer's reason (printer.why, a second
      page); the close's cliff; the Treasury's own phrase of 19 Aug 2026. A page or an answer may carry its own source (src: the line's
@@ -149,7 +149,7 @@
       { f: 3, rest: true, tag: 'n', s: 'I see to it that they keep lending. I run this machine, Mr President; allow me to show you how.', note: 'Four decisions want your signature.' }
     ],
     /* asked right after he has named himself (28 Dec 2026): one screen, three ways in. by: what T. Bill says of it; lv: how hard, 1 to 3. {n} is the
-       number of steps the thesis view has, read from the page. Times: words at 200 a minute, plus the four decisions. Drafts. */
+       number of steps the thesis view has, read from the page. Times: words at 200 a minute, plus the four decisions. Final text since 29 Dec 2026. */
     ways: { k: 'Before we begin', h: 'How shall I brief you, Mr President?', say: 'I can be brief, I can be thorough, or I can leave the room. I advise the first.', back: 'Back to the map',
       foot: 'You can change your mind at any time.', next: 'Choose your briefing',
       list: [
@@ -168,7 +168,7 @@
     foot: 'No right answer, no score. What Washington did opens after you sign.',
     /* asked before he is dismissed (20 Dec 2026; Elias’s own words) */
     leave: { q: 'Leave T. Bill’s briefing?', p: 'You’ll go to Dispatches and Levers, and you can reopen the briefing anytime.', stay: 'Stay in briefing', go: 'Leave briefing' },
-    /* the way back into an unfinished briefing (MD-1, 22 Dec 2026; the buttons' words are Elias's, the sentences drafts) */
+    /* the way back into an unfinished briefing (MD-1, 22 Dec 2026; the buttons' words are Elias's) */
     again: { k: 'Briefing paused', on: 'Return where you left off', over: 'Start over', own: 'Explore on my own', short: 'Welcome back, Mr President. We stopped at decision {n}.',
       left: { at: 'We stopped at decision {n}, {t}. The board is yours until you return, Mr President.', open: 'As you wish, Mr President. Until you return, the board is yours.' },
       back: { at: 'Welcome back, Mr President. We stopped at decision {n}, {t}.', open: 'Welcome back, Mr President. We had only just begun.' } },
@@ -255,7 +255,7 @@
           figs: [
             ['≈$1.85tn', 'Treasuries held by hedge funds in the Cayman Islands · end of 2024, Fed staff estimate', 'Barth and others, Fed FEDS Notes, “The Cross-Border Trail of the Treasury Basis Trade” (15 Oct 2025).'],
             ['37%', 'of the new notes and bonds, net, taken by those funds · 2022 to 2024', 'Barth and others, Fed FEDS Notes (15 Oct 2025).'],
-            ['$3.0tn', 'lent to hedge funds in repo, much of it by the dealers · September 2025', 'Monin, Fed FEDS Notes (22 Jun 2026).']
+            ['$3.4tn', 'lent to hedge funds in repo, much of it by the dealers · June 2026', 'OFR Annual Report 2026 (Form PF, large hedge funds).']
           ],
           a: { t: 'Cut it', p: 'The largest banks need less capital against what they hold, so they can take more of the debt and lend more against it.', wl: 'Who gains', w: 'the largest banks, and the funds they lend to', m: ['auctions absorbed more easily', 'more lending to the funds', 'new deposits as banks buy bonds'], fig: [2],
             sig: 'Room it is. The banks will find a use for it.' },
@@ -267,7 +267,11 @@
             { e: [8], s: 'The rule is eased. The largest banks need less capital against what they hold.' },
             { e: [2], s: 'Your auctions go down more easily.' },
             { e: [62], s: 'The same room lends to the funds, so they borrow more.' },
-            { n: ['BNK', 'MMF'], f: 3, s: 'And a bank pays for a bond with a deposit it creates. New money, on somebody else’s books.' }
+            { n: ['BNK', 'MMF'], f: 3, s: 'And a bank pays for a bond with a deposit it creates. New money, on somebody else’s books.' },
+            { e: [8], n: ['FED', 'BNK'], f: 1, s: 'Then, on 10 December 2026, they came back. The Fed voted four to three to cut the surcharge on the largest banks as well. It takes effect in 2028.',
+              src: 'The surcharge rule: Federal Reserve, press release of 10 Dec 2026 (federalreserve.gov, release bcreg20261210a), in force 1 Jan 2028, approved 4 to 3 (Hogan Lovells, “Federal Reserve finalizes recalibration of the GSIB surcharge”).' },
+            { e: [8], n: ['REG', 'BNK'], f: 3, s: 'Governor Barr counts $33bn less in surcharges. And two of the banks, he says, now meet the leverage rule first. I expect they will be back, Mr President.',
+              src: 'Governor Michael S. Barr, statement of 10 Dec 2026 (federalreserve.gov, barr-statement-20261210): “reduce capital surcharges by $33 billion”; the lower risk weights make “two bank holding companies bound by leverage requirements”.' }
           ],
           b: [
             { e: [2], s: 'The auctions keep growing, and the dealers stay full.' },
@@ -275,8 +279,8 @@
             { e: [29, 61], fl: { MOV: '▲' }, s: 'In the next shock, nobody takes the bonds.' },
             { e: [10, 56, 41], fl: { Y10: '▲', MTG: '▲' }, f: 4, s: 'Long-term rates jump, and the build-out pays more.' }
           ] },
-        rec: 'The regulators cut it: a final rule of 25 November 2025, in force from 1 April 2026. The rule that would send these trades through a clearing house was adopted in December 2023; its start was put back a year, to 31 December 2026 and 30 June 2027.',
-        src: 'The leverage rule: as stored at the guide’s step 21. Clearing: Securities and Exchange Commission, Treasury clearing implementation (sec.gov/securities-topics/treasury-clearing-implementation), read 13 Dec 2026.' },
+        rec: 'The regulators cut it: a final rule of 25 November 2025, in force from 1 April 2026. The cut in the largest banks’ surcharge follows on 1 January 2028. The clearing-house rule of December 2023 was put back a year: to 31 December 2026 for cash trades, 30 June 2027 for repo.',
+        src: 'The leverage rule: as stored at the guide’s step 21. The surcharge: Federal Reserve, press release of 10 Dec 2026 (federalreserve.gov, release bcreg20261210a). Clearing: Securities and Exchange Commission, Treasury clearing implementation (sec.gov/securities-topics/treasury-clearing-implementation), read 13 Dec 2026.' },
       { k: '0-6', tab: 'Long-term rates climb', mk: 'Long end', when: 'August 2026', desk: 'The Treasury',
         brief: [
           { f: 4, e: [56, 41], tag: 'n', s: 'The thirty-year reached 5.34% on 18 August 2026, Mr President. A nineteen-year high.' },
@@ -327,7 +331,7 @@
       { f: 3, all: true, thesis: true, tag: 'n', s: 'That is how your AI build-out is financed. The room is yours.' }
     ],
 
-    /* ---------- the Treasury desk (19 Dec 2026): what T. Bill says outside the briefing. All drafts ('n') for Elias to rewrite. ----------
+    /* ---------- the Treasury desk (19 Dec 2026): what T. Bill says outside the briefing. Final text since 29 Dec 2026. ----------
        idle: the desk with nothing open, by tab. node: one sentence the moment an actor or a gauge is pressed; {id} is that indicator's own value,
        read from the page when he speaks, so a figure here can never differ from the map's. Every other figure stands in the actor's own card
        (its description, its tiles or the line it gives), with its date and source there. dispatch: his word beside each page of an episode;
@@ -348,12 +352,12 @@
       CGR: [0, 'They wrote the law that makes every stablecoin issuer hold cash and short Treasuries. I sent a note of thanks.'],
       WH: [1, 'Your own house, Mr President. The tariffs, the export controls and the investment pledges all leave from here.'],
       TSY: [1, 'My department. Bills are {bills} of the debt in the market, and with the other hand we buy back long bonds.'],
-      REG: [3, 'They cut the leverage rule for the largest banks from April 2026. There is always room for one more Treasury.'],
+      REG: [3, 'They cut the leverage rule for the largest banks from April 2026, and their surcharge from 2028. There is always room for one more Treasury.'],
       FED: [0, 'Independent, as everyone will tell you. The banks keep {res} with it, and when cash runs short it opens the tap.'],
       MMF: [2, 'They hold bills as if they were cash, Mr President. It is the kindest thing anyone does for this department.'],
       BNK: [3, 'They bid at your auctions, lend to the funds that buy the rest, and chair the committee that advises me on both.'],
       STB: [3, '{stb} of dollar tokens, backed mostly by bills and repo. The issuer keeps the yield; the holder keeps the token.'],
-      CEN: [0, 'An address rather than an owner: the Treasuries booked here rose $245bn in a year, for clients who live elsewhere.'],
+      CEN: [0, 'An address rather than an owner: the Treasuries booked here rose $248bn in a year, for clients who live elsewhere.'],
       HFD: [4, '{basis} of your bonds in the basis trade, carried on overnight money. Splendid buyers, until the night it is not renewed.'],
       INS: [0, 'Long money in search of yield. US life insurers held $85.2bn of AI-linked investments at the end of June 2026.'],
       PCR: [3, 'They pay for data centres off the platforms’ balance sheets. Out of sight is a financing technique, Mr President.'],

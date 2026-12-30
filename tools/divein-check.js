@@ -44,7 +44,7 @@ const press = (p, W, sel, o = {}) => W < 641 ? p.locator(sel).first().tap({ time
 const introOff = async (p, W) => { try { await p.evaluate(() => ISX.narrator.skip(true)); await sleep(900); } catch (e) { /* no introduction up */ } };
 const enterOff = async (p, W) => { await introOff(p, W);   /* EN-1: the order opens with its introduction on the stage, the header behind it as in the old prologue; Skip is the way on */
   try { await p.locator('#isx-enter').waitFor({ state: 'visible', timeout: 1500 }); } catch (e) { return; } for (let i = 0; i < 5 && await p.locator('#isx-enter').isVisible().catch(() => false); i++) { await sleep(1300); try { const sk = p.locator('.en-skip').first(); await (W < 641 ? sk.tap({ timeout: 3000 }) : sk.click({ timeout: 3000 })); } catch (e) { /* not ready yet */ } await sleep(900); } };
-const storyUp = async p => { await p.goto(BASE); await p.waitForFunction(() => window.__ready, null, { timeout: 90000 }); await sleep(2500); };
+const storyUp = async p => { await p.goto(BASE + 'story/?start'); await p.waitForFunction(() => window.__ready, null, { timeout: 90000 }); await sleep(2500); };
 
 /* does the map answer? Each part is a real input at the real element; a covered element fails the part (Playwright checks the hit target). */
 async function mapResponds(p, W) {
@@ -96,9 +96,9 @@ const STORY = {
   /* the story's start throws: the dive's layers must still go (Sonnet, BF-1) */
   'story-dive-throws': async p => { await storyUp(p); await p.evaluate(() => { HTMLElement.prototype.blur = function () { throw new Error('test: the start throws'); }; }); await p.click('#sbegin'); const r = await storyClean(p); r.ok = !r.sdive && !r.sland && !r.diving; return r; },
   /* LS-1 (A1): the press comes while the fonts are still loading. Before the fix the story started and the start screen came back over it */
-  'story-dive-early': async p => { await p.goto(BASE, { waitUntil: 'commit' }); await p.waitForSelector('#sbegin', { timeout: 120000 }); const early = await p.evaluate(() => !window.__ready); await p.click('#sbegin', { force: true }); const r = await storyClean(p, true); r.early = early; if (!early) { r.ok = false; r.why = 'the press was not early: the page was ready first'; } return r; },
+  'story-dive-early': async p => { await p.goto(BASE + 'story/?start', { waitUntil: 'commit' }); await p.waitForSelector('#sbegin', { timeout: 120000 }); const early = await p.evaluate(() => !window.__ready); await p.click('#sbegin', { force: true }); const r = await storyClean(p, true); r.early = early; if (!early) { r.ok = false; r.why = 'the press was not early: the page was ready first'; } return r; },
   /* Enter on the start screen, also early */
-  'story-enter-early': async p => { await p.goto(BASE, { waitUntil: 'commit' }); await p.waitForSelector('#sbegin', { timeout: 120000 }); const early = await p.evaluate(() => !window.__ready); await p.keyboard.press('Enter'); const r = await storyClean(p, true); r.early = early; return r; },
+  'story-enter-early': async p => { await p.goto(BASE + 'story/?start', { waitUntil: 'commit' }); await p.waitForSelector('#sbegin', { timeout: 120000 }); const early = await p.evaluate(() => !window.__ready); await p.keyboard.press('Enter'); const r = await storyClean(p, true); r.early = early; return r; },
 };
 const SLOW = { 'story-dive-early': 5000, 'story-enter-early': 5000 };
 const PATHS = {

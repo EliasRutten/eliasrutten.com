@@ -2413,7 +2413,7 @@
     {
      "id": "06.2",
      "text": {
-      "en": "Taiwan’s surplus with the rest of the world, its current account, reached 19.5% of GDP in 2025. Korea’s surplus for January to August 2026, $279bn, beat all of 2025 twice over.",
+      "en": "Taiwan’s surplus with the rest of the world, its current account, reached 20.0% of GDP in 2025. Korea’s surplus for January to August 2026, $279bn, beat all of 2025 twice over.",
       "nl": "",
       "es": "",
       "fr": "",
@@ -2594,7 +2594,7 @@
    "title": "The reinvestment",
    "step": 7,
    "flag": false,
-   "on": "coins pour into New York from every region; the counter reaches $1.88tn, of which $1.01tn in shares.",
+   "on": "coins pour into New York from every region; the counter reaches $1.32tn, of which $399bn in shares.",
    "max": [
     {
      "id": "07.1b",
@@ -2611,7 +2611,7 @@
     {
      "id": "07.2",
      "text": {
-      "en": "In the twelve months to August 2026, foreigners bought $1.88tn of US securities. $1.01tn of it was shares.",
+      "en": "In the twelve months to October 2026, foreigners bought $1.32tn of US securities. $399bn of it was shares.",
       "nl": "",
       "es": "",
       "fr": "",
@@ -2632,12 +2632,12 @@
    "title": "Reserves",
    "step": 7,
    "flag": false,
-   "on": "central banks’ Treasuries bar falls by $164bn while their shares bar rises by $165bn.",
+   "on": "central banks’ Treasuries bar falls by $166bn while their shares bar rises by $151bn.",
    "max": [
     {
      "id": "07.3",
      "text": {
-      "en": "Central banks used to do the buying. Their Treasuries, US government bonds, fell by $164bn that year, and they put $165bn into our shares instead.",
+      "en": "Central banks used to do the buying. Their Treasuries, US government bonds, fell by $166bn that year, and they put $151bn into our shares instead.",
       "nl": "",
       "es": "",
       "fr": "",
@@ -2809,7 +2809,7 @@
    "title": "The toolkit",
    "step": 8,
    "flag": false,
-   "on": "tool icons appear one by one: first, bills at 22% of the debt against a band at 15–20%.",
+   "on": "tool icons appear one by one: first, bills at 23% of the debt against a band at 15–20%.",
    "max": [
     {
      "id": "08.2",
@@ -2826,7 +2826,7 @@
     {
      "id": "08.3",
      "text": {
-      "en": "More short-term bills: about 22% of the debt in July 2026, above the Treasury’s own advisers’ guide of 15–20%.",
+      "en": "More short-term bills: about 23% of the debt in November 2026, above the Treasury’s own advisers’ guide of 15–20%.",
       "nl": "",
       "es": "",
       "fr": "",
@@ -2942,12 +2942,12 @@
    "title": "Havens again",
    "step": 8,
    "flag": false,
-   "on": "seven financial centres light; a bar of $245bn against the rise in all foreign holdings; Cayman’s hedge funds, $1.85tn, with a line to London.",
+   "on": "seven financial centres light; a bar of $248bn against the rise in all foreign holdings; Cayman’s hedge funds, $1.85tn, with a line to London.",
    "max": [
     {
      "id": "08.8",
      "text": {
-      "en": "Treasuries booked in seven financial centres rose $245bn in a year: three times the rise in all foreign holdings.",
+      "en": "Treasuries booked in seven financial centres rose $248bn in a year: more than two and a half times the rise in all foreign holdings.",
       "nl": "",
       "es": "",
       "fr": "",
