@@ -95,7 +95,7 @@ const HELD = ['#isx-cmd', '#isx-tabs', '#isx-legbox', '#isx-zoom', '#isx-resbar'
       await p.reload(); await p.waitForFunction(() => window.ISX && ISX.booted && ISX.welcome); await p.waitForTimeout(1200); ok('… reloaded', (await W(p)).state === 'off'); await done(p); }
     let p = await page('story/'); ok('the story’s plain address opens on the thesis too', /imperial-stack\/$/.test(p.url()) && await inFilm(p), p.url());
     await p.click('.fv-now .fv-lead'); await p.waitForURL(/story/); ok('the sentence’s link begins the guided thesis', await p.waitForFunction(() => window.__ready && !document.body.classList.contains('prestart'), null, { timeout: 90000 }).then(() => true, () => false));
-    await p.reload(); await p.waitForTimeout(2500); ok('a reload stays with the story', /\/story\/$/.test(p.url()), p.url()); await done(p);
+await p.reload(); await p.waitForURL(/imperial-stack\/$/, { timeout: 15000 }).catch(() => 0); ok('a reload of the story opens on the thesis', /imperial-stack\/$/.test(p.url()), p.url()); await done(p);
     p = await page('', { ls: { 'isx-intro': 'off' } }); await p.waitForTimeout(1200); ok('“Don’t show this again” opens the map', (await W(p)).state === 'off'); await done(p);
     p = await page('#circuit/03'); await p.waitForTimeout(1200); ok('a link into the map still opens there', (await W(p)).step === 3 && (await W(p)).state === 'off'); await done(p); }
   ok('no page errors', !errors.length, errors); await b.close(); console.log(`\n${pass} ok, ${fail} failed`); process.exit(fail ? 1 : 0);
