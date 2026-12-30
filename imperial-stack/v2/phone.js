@@ -36,7 +36,7 @@
   var pick = el('div', 'ph-pick'); pick.id = 'isx-ph-pick'; pick.setAttribute('role', 'dialog'); pick.setAttribute('aria-modal', 'true'); pick.setAttribute('aria-label', 'Tabs'); pick.inert = true;
   pick.innerHTML = '<div class="pp-sheet"><div class="pp-k">The map, in six views</div><div class="pp-l" role="group" aria-label="Tabs"></div>'
     /* SJ-10: on a phone the header has no room for the story's link, so its door is here, under the six views (draft) */
-    + '<a class="pp-story" href="/imperial-stack/story/"><span>Take the story</span><small>The loop told by Max Moat · about 20 min</small><i aria-hidden="true">→</i></a></div>';
+    + '<a class="pp-story" href="/imperial-stack/story/#begin"><span>Take the story</span><small>The loop told by Max Moat · about 20 min</small><i aria-hidden="true">→</i></a></div>';
   frame.appendChild(pick);
   function nameOf(b, c) { var s = b.querySelector('.' + c); return s ? s.textContent.trim() : b.textContent.trim(); }
   function pickSync() {
