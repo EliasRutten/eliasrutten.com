@@ -1910,7 +1910,7 @@ const PLEA = (() => {
   let seen = (() => { try { return localStorage.getItem('sj-plea') === '1'; } catch (e) { return false; } })(), on = false, from = '', pages = [], pg = 0, typed = false, t0 = 0, shown = 0;
   const win = document.createElement('div'); win.id = 'pwin'; win.setAttribute('role', 'group'); win.setAttribute('aria-label', 'Donate to Elias Rutten'); win.hidden = true;
   win.innerHTML = `<p class="pw-h">Donate to Elias Rutten</p><a class="cta6b cta6-th pw-sub" data-pl="sub" href="${SUBX}" target="_blank" rel="noopener">${SSL}<span class="lg">Subscribe on Substack</span><span class="sm">Subscribe</span></a>`
-    + `<a class="cta6b cta-cup pw-bmc" data-pl="bmc" href="${BMC}" target="_blank" rel="noopener"><span class="cup" aria-hidden="true">☕</span><span class="lg">Buy Elias a coffee</span><span class="sm">Coffee</span></a>`
+    + `<a class="cta6b cta-cup pw-bmc" data-pl="bmc" href="${BMC}" target="_blank" rel="noopener"><span class="cup" aria-hidden="true">♥&#xFE0E;</span><span class="lg">Donate to Elias</span><span class="sm">Donate</span></a>`
     + `<button type="button" class="cta6b pw-share" data-pl="share" aria-expanded="false" aria-controls="pshare">${SHAREIC}<span>Share</span></button>`
     + `<div id="pshare" role="menu" aria-label="Share the map" hidden>${SHARE_TO.map(([n, f]) => `<a role="menuitem" href="${esc(f(SHARE_URL))}" target="_blank" rel="noopener noreferrer" data-sh="${n}">${esc(n)}</a>`).join('')}<button type="button" role="menuitem" data-sh="copy">Copy link</button>${navigator.share ? '<button type="button" role="menuitem" data-sh="more">More…</button>' : ''}</div>`;
   $('says').appendChild(win);

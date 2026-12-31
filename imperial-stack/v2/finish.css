@@ -134,7 +134,7 @@
 /* the thesis, the coffee and Share stand at the end of the row of cases, in the room the row leaves for them, and no longer on the map (v2/scenes.js: the
    case is seen whole beside its title) */
 @media (min-width: 1001px) {
-  #isx-root .b3 .b3rail { right: 366px; }
+  #isx-root .b3 .b3rail { right: 426px; }
   #isx-root.v-story #isx-frame:has(.b3gal:not(.out) .b3rail) > #isx-dock { bottom: 40px; right: 30px; }
 }
 #isx-root .b4cup { display: grid; place-items: center; }
@@ -153,3 +153,50 @@
   #isx-root #isx-tabs .rt[data-id="circuit"] .rt-nx { height: 44px !important; }
 }
 @media (min-width: 1001px) and (max-width: 1120px) and (min-height: 641px) { #isx-root #isx-tabs .rt[data-id="circuit"] .rt-st { padding: 0 4px !important; } #isx-root #isx-tabs .rt[data-id="circuit"] .rt-st b { font-size: 10.5px !important; letter-spacing: 0 !important; } #isx-root #isx-tabs .rt[data-id="circuit"] .rt-s.lab { padding: 0 2px; } }
+
+/* ---------- 6. the machinery's boxes ---------- */
+#isx-root.v-fin #isx-cock.s2 .fn.pl .fnr { fill: url(#isx-pg); stroke: rgba(158, 184, 205, .26); stroke-width: 1; }
+#isx-root.v-fin #isx-cock.s2 .fn.pl:is(:hover, :focus-visible) .fnr { fill: url(#isx-pg2); stroke: color-mix(in srgb, var(--nc) 80%, #fff); }
+#isx-root.v-fin #isx-cock.s2 .fn.pl:is(.sel, .lit) .fnr, #isx-root.v-fin.tb-on #isx-cock.s2 .fn.pl.tb-n .fnr { fill: url(#isx-pg2); stroke: var(--nc); stroke-width: 1.6; }
+#isx-root .fnh { fill: none; stroke: rgba(226, 240, 252, .2); stroke-width: 1; stroke-linecap: round; pointer-events: none; }
+#isx-root .fnk { fill: color-mix(in srgb, var(--nc) 17%, #0b141d); stroke: color-mix(in srgb, var(--nc) 34%, transparent); stroke-width: .8; pointer-events: none; }
+#isx-root .fn.gh :is(.fnh, .fnk) { opacity: 0; }
+#isx-root.v-fin #isx-cock.s2 .fn.pl .fnt { font: 600 12.8px var(--o-hd, var(--display)); letter-spacing: .055em; fill: #f3f7fa; }
+#isx-root.v-fin #isx-cock.s2 .fn.gn .gb { fill: url(#isx-gg); stroke: color-mix(in srgb, var(--rc) 40%, rgba(158, 184, 205, .3)); stroke-opacity: 1; }
+#isx-root.v-fin #isx-cock.s2 .fn.gn:is(:hover, :focus-visible, .sel, .lit) .gb, #isx-root.v-fin.tb-on #isx-cock.s2 .fn.gn.tb-n .gb { stroke: var(--rc); }
+/* the sector's ground: its name on a quiet band, the colour a short mark before it */
+#isx-root.v-fin #isx-cock.s2 .fz { fill: color-mix(in srgb, var(--zc) 5%, rgba(9, 15, 23, .72)); stroke: color-mix(in srgb, var(--zc) 20%, rgba(158, 184, 205, .1)); }
+
+/* ---------- 7. Donate ---------- */
+#isx-root .hrt { flex: none; width: 17px; height: 17px; fill: currentColor; }
+#isx-root .dk-bmc .gvl { font: 600 13px/1 var(--o-txt, "Saira", sans-serif); letter-spacing: .01em; white-space: nowrap; }
+@media (min-width: 761px) {
+  #isx-root #isx-dock .dk-bmc { width: auto !important; padding: 0 16px 0 13px !important; display: flex !important; align-items: center; gap: 8px; }
+}
+@media (min-width: 1001px) and (max-width: 1239px) { #isx-root.v-map #isx-tabs #isx-dock .dk-bmc { width: 44px !important; padding: 0 !important; justify-content: center; } #isx-root.v-map #isx-tabs #isx-dock .dk-bmc .gvl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+#isx-root .gv { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 20px; background: rgba(3, 6, 10, .72); opacity: 0; transition: opacity .25s ease; outline: 0; }
+#isx-root .gv.is-in { opacity: 1; }
+#isx-root .gv-c { position: relative; box-sizing: border-box; width: min(440px, 100%); max-height: 100%; overflow: auto; display: grid; justify-items: center; text-align: center; padding: 30px 34px 18px; border: 1px solid rgba(236, 208, 143, .32); border-radius: 24px; background: linear-gradient(180deg, #172432, #0a121b 70%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 40px 90px -30px #000; transform: translateY(12px); transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
+#isx-root .gv.is-in .gv-c { transform: none; }
+#isx-root .gv img { width: 76px; height: 76px; border-radius: 50%; object-fit: cover; object-position: 50% 15%; background: #0a121b; box-shadow: 0 0 0 1px rgba(236, 208, 143, .5), 0 0 0 6px rgba(236, 208, 143, .08); }
+#isx-root .gv h2 { margin: 16px 0 0; font: 600 25px/1.15 var(--o-hd, "Saira Condensed", sans-serif); letter-spacing: .01em; text-transform: none; color: #fff; }
+#isx-root .gv p { margin: 12px 0 20px; font: 400 16.5px/1.5 var(--o-txt, "Saira", sans-serif); color: #dbe4ec; text-wrap: pretty; }
+#isx-root .gv-go { display: flex; align-items: center; justify-content: center; gap: 10px; box-sizing: border-box; width: 100%; height: 56px; border-radius: 999px; background: linear-gradient(180deg, #ffe2a3, #f3c15f); color: #1a1206; font: 600 17px/1 var(--o-txt, "Saira", sans-serif); text-decoration: none; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), 0 12px 28px -14px rgba(243, 193, 95, .8); }
+#isx-root .gv-go:hover { filter: brightness(1.06); }
+#isx-root .gv small { margin-top: 11px; font: 400 12.5px/1.35 var(--o-txt, "Saira", sans-serif); color: #9fb0be; }
+#isx-root .gv-no { all: unset; box-sizing: border-box; cursor: pointer; height: 44px; margin-top: 4px; padding: 0 18px; font: 500 14px/44px var(--o-txt, "Saira", sans-serif); color: #b8c6d2; }
+#isx-root .gv-no:hover { color: #fff; }
+#isx-root .gv-x { all: unset; box-sizing: border-box; cursor: pointer; position: absolute; right: 8px; top: 8px; width: 44px; height: 44px; text-align: center; font: 400 22px/44px var(--o-txt, "Saira", sans-serif); color: #9fb0be; }
+#isx-root .gv-x:hover { color: #fff; }
+#isx-root .gv :is(a, button):focus-visible { outline: 2px solid #ffd27a; outline-offset: 3px; border-radius: 999px; }
+@media (max-width: 480px) { #isx-root .gv-c { padding: 26px 22px 14px; } #isx-root .gv p { font-size: 15.5px; } }
+@media (prefers-reduced-motion: reduce) { #isx-root .gv, #isx-root .gv-c { transition: none; } }
+/* the machinery's bar draws its keys flat and 34 px high: here they are the same round keys as on the other tabs */
+@media (min-width: 761px) {
+  #isx-root.v-fin #isx-cock.s2 #isx-s2bar .rt #isx-dock :is(.dk-bmc, .dk-sh, .dk-fs) { height: 44px !important; min-height: 44px; border-radius: 999px !important; box-sizing: border-box; }
+  #isx-root.v-fin #isx-cock.s2 #isx-s2bar .rt #isx-dock .dk-bmc { width: auto !important; min-width: 0; padding: 0 16px 0 13px !important; border: 1px solid rgba(236, 208, 143, .42) !important; }
+  #isx-root.v-fin #isx-cock.s2 #isx-s2bar .rt #isx-dock :is(.dk-sh, .dk-fs) { width: 44px !important; border: 1px solid rgba(255, 255, 255, .14) !important; }
+}
+#isx-root :is(.bmc6, .rd-kofi, a) > .hrt { vertical-align: -3px; }
+/* below the map: the step's large figure stuck to the top while its own text scrolled underneath it */
+#isx-root .below .narr .fig { position: static; }
