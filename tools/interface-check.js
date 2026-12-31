@@ -55,7 +55,8 @@ const LINE = /^(Click|Tap) any actor or line for what it does and its sources\.$
           await p.context().close();
           continue;
         }
-        ok(`${tag}: one button, on screen, with the visible label “Full screen” as its name`, r.n === 1 && r.vis && r.text === 'Full screen' && r.labW > 40 && r.labH >= 8 && r.fontPx >= 9 && r.aria === null && r.inView && r.onTop, r);
+        const quiet = tag.includes('Scenarios') && tag.includes('390');   /* LO-1: on a phone the Arm's row holds the icon; the name stays for screen readers */
+        ok(`${tag}: one button, on screen, with the ${quiet ? 'name' : 'visible label'} “Full screen”`, r.n === 1 && r.vis && r.text === 'Full screen' && (quiet || r.labW > 40 && r.labH >= 8) && r.fontPx >= 9 && r.aria === null && r.inView && r.onTop, r);
         if (name === 'Circuit') ok(`${tag}: beside the zoom buttons, on their row, directly before +`, r.inZoom && r.zoomVis && r.sameRow && r.gap >= 0 && r.gap <= 12 && /full screen/i.test(r.zoomLabel) && !/full screen/i.test(r.dockLabel), r);
         else if (name === 'Arm') ok(`${tag}: in the dock, clear of the Arm’s tabs`, r.inDock && !r.inZoom && r.clearOfTabs && /full screen/i.test(r.dockLabel), r);
         /* B3: the Scenarios gallery has no bar and a case plays with the strip skin, so the dock (with “Full screen”) keeps its own corner there, as in the Arm */
@@ -189,7 +190,7 @@ const LINE = /^(Click|Tap) any actor or line for what it does and its sources\.$
     /* reduced motion: all lit at once, nothing moves */
     let p = await page('#circuit/ring', { wait: 2500 });
     let r = await ringState(p);
-    ok('ring: the map is dimmed to 0.2 (0.3 before)', Math.abs(r.globe - .2) < .011, r.globe);
+    ok('ring: the globe stays lit inside its ring (LO-1; dimmed to 0.2 before)', r.globe > .99, r.globe);
     ok('ring: depth: a halo and a lamp on each of the nine boxes, a gradient on each of the seven arcs, one hairline track', r.halos === 9 && r.lamps === 9 && r.grads === 7 && r.track === 1 && r.filters === 0, r);
     ok('ring: under reduced motion every arc is drawn, every station and arrowhead lit, and the marker does not travel', r.arcs.length === 7 && r.arcs.every(a => a === 0) && r.st.every(o => o > .95) && r.heads.every(o => o > .95) && r.running === 0 && !/\bfl\b/.test(r.cls), r);
     ok('ring: the marker is a registered loop', r.loops.includes('ring'), r.loops);
