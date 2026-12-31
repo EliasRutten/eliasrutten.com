@@ -33,3 +33,10 @@
   });
   window.addEventListener('pageshow', function (e) { if (e.persisted) location.reload(); });   /* back by the browser's own Back: the place may have moved on */
 })();
+/* 31 Dec 2026: from the machinery straight to the Arm (or the network) the thesis, coffee and Share buttons were gone: they had stayed behind in the
+   machinery's bar, out of sight. When a tab opens and they lie in a scene that is not on screen, they go back to their own place. */
+(function () {
+  'use strict';
+  var X = window.ISX, R = window.ISXR; if (!X || !X.on || !R || !R.release) return;
+  X.on('view', function () { setTimeout(function () { var d = document.getElementById('isx-dock'), s = d && d.closest('.scene'); if (s && !s.getClientRects().length) R.release(); }, 0); });
+})();
