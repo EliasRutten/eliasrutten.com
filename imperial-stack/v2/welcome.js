@@ -78,6 +78,9 @@
     { k: 'own', t: 'Explore on my own', l: 'Start from one of four questions, or go straight to the live globe with every flow, figure and source.', m: 'The map and its tabs' }
   ];
 
+  /* 31 Dec 2026: a reader who left Max half way goes on where they were (story/app.js, PLACE; v2/back.js) */
+  var PL = window.ISXBACK && ISXBACK.place(); if (PL) { STORY = DOORS[0].href = ISXBACK.href; DOORS[0].t = 'Go on with Max'; DOORS[0].m = 'You were at ' + ISXBACK.where(PL); }
+
   /* the way into the other tabs: each answers one question */
   var ASKS = [
     { v: 'profit', t: 'How did this order come about?', m: 'The order' },

@@ -502,6 +502,7 @@ const globe = Globe({ animateIn: false, rendererConfig: { antialias: !Q.has('noa
   .polygonsData(C.features).polygonCapCurvatureResolution(4).polygonCapColor(capCol).polygonSideColor(() => 'rgba(0,0,0,0)').polygonStrokeColor(strokeCol).polygonAltitude(.006).polygonsTransitionDuration(0)
   .arcsData([]).arcStartLat(d => d.s[0]).arcStartLng(d => d.s[1]).arcEndLat(d => d.e[0]).arcEndLng(d => d.e[1])
   .arcColor(d => d.color).arcStroke(d => d.stroke).arcDashLength(d => d.dl).arcDashGap(d => d.dg).arcDashInitialGap(d => d.ig).arcDashAnimateTime(d => d.time).arcAltitudeAutoScale(.3).arcsTransitionDuration(0)
+  .arcCircularResolution(innerWidth <= 640 ? 6 : 8).arcCurveResolution(innerWidth <= 640 ? 64 : 96)   /* 31 Dec: round tubes on a finer curve, as on the Circuit's globe (the library's own six sides showed as corners). Eight by 96: with the white bars gone the picture stays about as light as it was for a laptop's own graphics */
   .enablePointerInteraction(false);
 /* ready when the night picture is on the globe (asked of the globe itself: the library's own signal fires once, and too early here) */
 const globeReady = new Promise(r => { const t0 = performance.now(), look = () => { const m = globe.globeMaterial(); if ((m && m.map && m.map.image) || performance.now() - t0 > 9000) r(); else setTimeout(look, 60); }; setTimeout(look, 60); });
@@ -599,14 +600,16 @@ fit();
    the middle of a flight. Now nothing is rebuilt while the story runs. ---------- */
 function mkArcs(flows) {
   const out = [];
-  flows.forEach(f => { const a = at(f.from), b = at(f.to), w = (.12 + .95 * f.k) * (f.thin ? .34 : 1), lead = f.k >= .45, d = gcDist(a, b);
-    const ta = f.solid ? .85 : .17 + .27 * Math.min(1, f.k), sa = .7 + .3 * Math.min(1, f.k * 1.5), tm = ST.rm ? 0 : 1500 + d * 3100, n = lead ? 2 : 1;
-    out.push({ s: a, e: b, color: [rgba(f.c, ta), rgba(f.c, ta)], stroke: f.solid ? .8 : Math.max(f.thin ? .16 : .4, w * .72), dl: 1, dg: 0, ig: 0, time: 0, f });
+  flows.forEach(f => { const a = at(f.from), b = at(f.to), w = (.12 + .95 * f.k) * (f.thin ? .34 : 1), d = gcDist(a, b);
+    const ta = f.solid ? .85 : .24 + .3 * Math.min(1, f.k), sa = .7 + .3 * Math.min(1, f.k * 1.5), tm = ST.rm ? 0 : 1500 + d * 3100, n = f.thin ? 1 : 1 + Math.round(f.k);
+    out.push({ s: a, e: b, color: [rgba(f.c, ta), rgba(f.c, ta)], stroke: f.solid ? .8 : Math.max(f.thin ? .17 : .5, w * .84), dl: 1, dg: 0, ig: 0, time: 0, f });
     if (ST.cb && f.side != null) { const o = out[out.length - 1]; o.pat = 1; o.dl = f.side === 1 ? .05 : f.side === 2 ? .012 : 1; o.dg = f.side === 1 ? .022 : f.side === 2 ? .02 : 0; }
     if (f.solid) return;
-    for (let i = 0; i < n; i++) { const dl = .07 + .05 * f.k, dg = (lead ? .34 : .5) + rnd() * .06, ig = (i + rnd() * .3) / n;
-      out.push({ s: a, e: b, color: [rgba(f.c, sa * .45), rgba(f.ct || f.c, 1)], stroke: w * 1.2 + (f.thin ? .05 : .14), dl, dg, ig, time: tm, f });
-      if (lead && !f.thin) out.push({ s: a, e: b, color: ['rgba(255,255,255,0)', 'rgba(255,255,255,.95)'], stroke: .22, dl, dg, ig, time: tm, f }); }
+    /* 31 Dec (Elias: the flows do “not yet look as good as on the original globe”): the Circuit's own recipe. The marks were twice as long and half as
+       many, and the lead flows carried a second, plain white bar on top, cut off square at both ends: seen from afar they read as white sticks. Now short
+       comets, closer together, on a firmer track; the bright head is the comet's own (story/cinema.js) */
+    for (let i = 0; i < n; i++) { const dl = .04 + .03 * f.k, dg = .19 + rnd() * .09, ig = (i + rnd() * .6) / n;
+      out.push({ s: a, e: b, color: [rgba(f.c, sa * .55), rgba(f.ct || f.c, 1)], stroke: w * 1.15 + (f.thin ? .05 : .12), dl, dg, ig, time: tm, f }); }
   });
   return out;
 }
@@ -1173,9 +1176,22 @@ const goNext = () => { if (U < UL.length - 1) enterUnit(U + 1); };
 const nextPage = () => { PG++; swap(1, () => showPage(false)); };
 function swap(dir, fn) { const live = shownKey && !ST.rm && COL.typed && !box.classList.contains('away') && !box.classList.contains('quiet') && $('line').firstChild; shownKey = ''; hold = null; nextB.classList.remove('holding');
   if (live) { LINE.finish(); outing = true; LINE.out(dir).then(() => { outing = false; fn(); }); } else fn(); }
+/* 31 Dec (Elias: “makkelijk maken om via de story naar explore on my own te gaan … dat de progressie in de story opgeslagen zal worden”): the reader's
+   place. Every scene entered is written to this browser (sj-place), so nobody loses it: “Explore on my own” in the top bar and in the Menu goes to
+   the map, where v2/back.js shows the way back; the story's address with #resume, and “Continue” on the start screen, go on from it. Reaching the
+   end clears it. */
+const PLACE = (() => { const KEY = 'sj-place'; let hush = false;
+  const get = () => { try { const p = JSON.parse(localStorage.getItem(KEY) || 'null'); return p && UL.some(u => u.u === p.u && !u.silent) ? p : null; } catch (e) { return null; } };
+  const at = i => { const u = UL[i]; if (hush || !started || !u || u.silent || i < 1) return; if (i >= UL.length - 1) { clear(); return; }
+    try { localStorage.setItem(KEY, JSON.stringify({ u: u.u, t: u.title || '', s: String(STEPS[u.step].n || ''), at: Date.now() })); } catch (e) { /* no storage: nothing is kept, and the map shows no way back */ } };
+  const clear = () => { try { localStorage.removeItem(KEY); } catch (e) { /* no storage */ } };
+  const resume = () => { const p = get(); if (!p) { begin(); return; } wayNow = 'story'; SFX.begin(); ANA('resume-story'); hush = true; try { begin(ST.skin, true); } finally { hush = false; } jumpTo(uIx(p.u), { whole: false }); };
+  const leave = () => { if (!started) return; ANA('explore-own'); if (popOpen) closePops(); at(U); try { if (!localStorage.getItem('isx-intro')) localStorage.setItem('isx-intro', 'toured'); sessionStorage.setItem('isx-back', '1'); } catch (e) { /* no storage */ }   /* the map itself, not its opening: that is what was asked for */
+    const go = () => { location.href = FX.links.map; }; if (ST.rm || !ONSITE) go(); else fadeGo('dash', null, go); };
+  return { get, at, clear, resume, leave }; })();
 function enterUnit(i, o = {}) {
   PLEA.drop(); i = clamp(i, 0, UL.length - 1); const dir = i >= U ? 1 : -1, u = UL[i]; if (i > 0) everOn = true; viaBack = !!o.back; casc = null; sil = null; camAt = null; if (detour) { detour = false; dirty = true; } hideTip();
-  U = i; PG = o.back ? Math.max(0, u.pages.length - 1) : 0; barKey = '';
+  U = i; PG = o.back ? Math.max(0, u.pages.length - 1) : 0; barKey = ''; PLACE.at(i);
   /* SJ-6b (bug 1): coming back to a scene, by Back, a moment or the start of a step, its drawings draw themselves in again. Before, the page
      kept the time a drawing had first come in, so a second visit showed it already whole, or (from a jump) nowhere near the camera */
   Object.keys(TON).forEach(k => { if (k.startsWith(u.u + '.')) delete TON[k]; });
@@ -1330,7 +1346,7 @@ function toStepStart() { if (!started) return; const i = stepStart(); jumpTo(U =
 function fillMom() { const list = UL.filter(u => u.kind === 'scene'), open = list;   /* SJ-8 (T3): every moment is open; the story is a recommendation, never a lock */ let h = '<button class="x" type="button" aria-label="Close">×</button><h4>Menu</h4>', last = -1;
   h += `<div class="mq"><button type="button" class="mrow q" data-i="${started ? stepStart() : 0}">${RST}<span>Start of this step</span></button><button type="button" class="mrow q" data-i="0">${RST}<span>The very start</span></button><button type="button" class="mrow q" data-i="-1">${RST}<span>The start screen</span></button></div><ol class="mlist">`;
   open.forEach(u => { const sp = STEPS[u.step], here = started && (u.i === U || (UL[U].kind !== 'scene' && UL.slice(0, U).filter(q => q.kind === 'scene').pop() === u)); if (u.step !== last) { last = u.step; h += `<li class="mh" style="--c:${sp.c};--ct:${sp.ct}">${ic(sp.ic, 12)}<span>${sp.n ? sp.n + ' · ' : ''}${sp.t}</span></li>`; } h += `<li><button type="button" class="mrow${here ? ' cur' : ''}${started && u.i > KR + 1e-6 ? ' ahead' : ''}" data-i="${u.i}"><b>${esc(u.title)}</b><em>scene ${esc(u.u)}</em>${here ? '<u>you are here</u>' : ''}</button></li>`; });
-  h += `</ol><p>It reads best in order; skip anywhere you like. Moments further on are marked with a dot.</p>`; $('mom').innerHTML = MSND15 + h; SFX.paint(); }   /* SJ-15: on a phone the Sound switch lives here (the control row has no room at 360 px) */
+  h += `</ol><p>It reads best in order; skip anywhere you like. Moments further on are marked with a dot.</p>`; $('mom').innerHTML = MSND15 + h.replace('</h4>', '</h4>' + `<button type="button" id="mown"><span><b>Explore on my own</b><small>Your place in the story is kept</small></span>${ARWD}</button>`); SFX.paint(); $('mown').addEventListener('click', e => { e.stopPropagation(); PLACE.leave(); }); }   /* SJ-15: on a phone the Sound switch lives here (the control row has no room at 360 px) */
 $('moments').addEventListener('click', () => openPop('mom'));   /* SJ-11b (Elias, 3 Dec: the start-of-step key beside Back “can be frustrating”): it lives only in the Menu now (and on Home) */
 $('more').addEventListener('click', () => openPop('titles')); ['in', 'out', 'jets', 'route', 'dos'].forEach(k => $('ro-' + k).addEventListener('click', e => { e.stopPropagation(); openPop(k); }));
 document.addEventListener('click', e => { const t = e.target; if (t.closest('.pop .x')) { closePops(); return; } const mr = t.closest('.mrow'); if (mr) { const k = +mr.dataset.i; closePops(); if (k < 0) toStart(); else jumpTo(k, { fly: true }); return; } const r = t.closest('.re'); if (r) { const k = +r.dataset.u; closePops(); jumpTo(k, { fly: true }); if (r.textContent === 'Reopen') setTimeout(openDetour, 80); return; }
@@ -1631,7 +1647,7 @@ function fillTitles() { const L = LV(), n = L.filter(l => got(l[1])).length, top
    'imperial-stack:story' = { title, view, finished: ISO date, earned: n, of: N } */
 const endEl = document.createElement('div'); endEl.id = 'endcard'; $('says').appendChild(endEl);
 function fillEnd() { const L = LV(), got1 = L.filter(l => got(l[1])), t = got1.length ? got1[got1.length - 1][0] : L[0][0];
-  ANA('end-story');   /* SJ-10c: reached the end */
+  ANA('end-story');   /* SJ-10c: reached the end */ PLACE.clear();
   try { localStorage.setItem('imperial-stack:story', JSON.stringify({ title: t, view: 'story', finished: new Date().toISOString(), earned: got1.length, of: L.length })); } catch (e) { /* no storage */ }
   endEl.innerHTML = `<div class="ecard"><small>Your title</small><b>${esc(t)}</b><span>The Imperial Stack · eliasrutten.com</span></div>
     <div class="eacts"><a class="emap" href="${FX.links.map}" target="${MAPT}" rel="noopener">Open the map ${ARW}</a><button type="button" id="esave">Save the card</button><a href="${SUBS}" target="_blank" rel="noopener">Subscribe</a><a href="${COFFEE}" target="_blank" rel="noopener">Buy me a coffee</a></div>`;
@@ -1894,7 +1910,7 @@ const PLEA = (() => {
   let seen = (() => { try { return localStorage.getItem('sj-plea') === '1'; } catch (e) { return false; } })(), on = false, from = '', pages = [], pg = 0, typed = false, t0 = 0, shown = 0;
   const win = document.createElement('div'); win.id = 'pwin'; win.setAttribute('role', 'group'); win.setAttribute('aria-label', 'Donate to Elias Rutten'); win.hidden = true;
   win.innerHTML = `<p class="pw-h">Donate to Elias Rutten</p><a class="cta6b cta6-th pw-sub" data-pl="sub" href="${SUBX}" target="_blank" rel="noopener">${SSL}<span class="lg">Subscribe on Substack</span><span class="sm">Subscribe</span></a>`
-    + `<a class="cta6b cta-cup pw-bmc" data-pl="bmc" href="${BMC}" target="_blank" rel="noopener"><span class="cup" aria-hidden="true">☕</span><span class="lg">Buy Elias a coffee</span><span class="sm">Coffee</span></a>`
+    + `<a class="cta6b cta-cup pw-bmc" data-pl="bmc" href="${BMC}" target="_blank" rel="noopener"><span class="cup" aria-hidden="true">♥&#xFE0E;</span><span class="lg">Donate to Elias</span><span class="sm">Donate</span></a>`
     + `<button type="button" class="cta6b pw-share" data-pl="share" aria-expanded="false" aria-controls="pshare">${SHAREIC}<span>Share</span></button>`
     + `<div id="pshare" role="menu" aria-label="Share the map" hidden>${SHARE_TO.map(([n, f]) => `<a role="menuitem" href="${esc(f(SHARE_URL))}" target="_blank" rel="noopener noreferrer" data-sh="${n}">${esc(n)}</a>`).join('')}<button type="button" role="menuitem" data-sh="copy">Copy link</button>${navigator.share ? '<button type="button" role="menuitem" data-sh="more">More…</button>' : ''}</div>`;
   $('says').appendChild(win);
@@ -2756,12 +2772,17 @@ const ANA = (() => { const s = new Set(); return k => { if (!ONSITE || s.has(k))
 document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('#start [data-an]'); if (a) ANA(a.dataset.an); }, true);
 function begin(v, quiet) { wayNow = 'story'; started = true; SFX.begin(); if (!quiet) ANA('begin-story');   /* SJ-12: one guide; v (the old view) is ignored */ document.body.classList.remove('prestart'); START.inert = true; if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur();   /* the start screen is gone: nothing on it can still be pressed by a key */ everOn = false; seenU.clear(); KP = 0; KR = 0; INSTANT = true; instN = 4; hideTip(); closePops();
   box.classList.remove('away'); if (quiet) return; enterUnit(0, { now: true }); const c = UL[0].cams[0]; if (c) flyTo(c.y - 6, ST.rm ? 0 : 1500, ease); }
+/* the start screen's “Continue”: there only while a place is kept */
+function paintCont() { const old = $('scont'); if (old) old.remove(); const p = PLACE.get(), h = START.querySelector('.sr1'); if (!p || !h) return;
+  const b = document.createElement('button'); b.type = 'button'; b.id = 'scont'; b.innerHTML = `<span><b>Continue</b>${p.s ? ' · step ' + esc(p.s) : ''}${p.t ? ' · ' + esc(p.t) : ''}</span>${ARWD}`;
+  b.addEventListener('click', e => { e.stopPropagation(); if (diving || started || PEND || !window.__ready) return; if (ST.rm) { FS.enter(); PLACE.resume(); return; } diving = true; finishArrival(); FS.enter(); fadeGo('story', null, () => PLACE.resume()); }); if (PH) START.querySelector('.sown').before(b); else h.appendChild(b); }
 function toStart() { PLEA.drop(); started = false; START.inert = false; PAUSED = false; document.body.classList.remove('paused'); document.body.classList.add('prestart'); closePops(); hideTip(); detour = false; LINE.clear(); shownKey = ''; hold = null; casc = null; sil = null; U = 0; PG = 0; KP = 0; INSTANT = true; instN = 4;
   flyTo(0, ST.rm ? 0 : 1400, ease); box.classList.add('away'); dirty = true; barKey = ''; }
-/* SJ-11b (Elias, 3 Dec): the top bar's “Start screen” key. It wipes the reader's place (toStart sets the story back to its first scene), so the first press asks, the second within four seconds goes; one press never loses a visit */
-{ const b = $('tostart'), sp = b.querySelector('span'); let armed = 0;
-  const disarm = () => { armed = 0; clearTimeout(disarm.t); b.classList.remove('arm'); document.body.classList.remove('tostart-arm'); sp.textContent = 'Start screen'; b.setAttribute('aria-label', 'Back to the start screen'); };
-  b.addEventListener('click', e => { e.stopPropagation(); b.blur(); if (armed) { disarm(); toStart(); return; } armed = 1; b.classList.add('arm'); document.body.classList.add('tostart-arm'); sp.textContent = 'Sure? Your place is lost'; b.setAttribute('aria-label', 'Press again to go back to the start screen; your place in the story is lost'); disarm.t = setTimeout(disarm, 4000); });
+/* SJ-11b (Elias, 3 Dec): the top bar's “Start screen” key. It asked twice, because it wiped the reader's place; since 31 Dec the place is kept
+   (PLACE) and the start screen offers “Continue”, so one press goes */
+{ const b = $('tostart'); b.addEventListener('click', e => { e.stopPropagation(); b.blur(); toStart(); paintCont(); });
+  const x = document.createElement('button'); x.type = 'button'; x.id = 'toown'; x.title = 'Go to the map. Your place in the story is kept'; x.setAttribute('aria-label', 'Explore on my own: go to the map. Your place in the story is kept');
+  x.innerHTML = '<span>Explore on my own</span>' + ARWD; b.after(x); x.addEventListener('click', e => { e.stopPropagation(); PLACE.leave(); });
   window.__tostart = () => b.click(); }
 
 /* SJ-8 (T3): the start screen's tip can be dismissed, and stays dismissed */
@@ -3178,7 +3199,7 @@ function prewarm() { WARMING = true; const kept = []; for (const d of ARCS) { co
   try { FX.papers.forEach(d => { const im = new Image(); im.src = d.file; if (im.decode) im.decode().catch(() => 0); }); } catch (e) { /* the sheets decode when shown */ }
   return new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => { kept.forEach(([o, v, c]) => { o.visible = v; o.children[0].geometry.setDrawRange(0, c); }); WARMING = false; flowKey = ''; r(kept.length); }))); }
 let WARM = 0;
-globeReady.then(() => { let n = 0; const tryMerge = async () => { if (mergeLand() || !ST.merge || ++n > 40) { texMode(false); texK = -1; dirty = true; WARM = await prewarm(); window.__ready = true; document.body.classList.add('up'); diveReady(); if (location.hash === '#begin' && !started) { try { finishArrival(); begin(); } finally { const d = document.documentElement; requestAnimationFrame(() => requestAnimationFrame(() => { d.classList.add('st-up'); setTimeout(() => d.classList.remove('st-go', 'st-up'), 560); })); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* the address stays */ } } }   /* LS-1 (A1): a press on Story that came before this moment starts its dive now */ if (Q.has('noglobe')) setTimeout(() => globe.pauseAnimation(), 1200); } else setTimeout(tryMerge, 80); }; tryMerge(); });
+globeReady.then(() => { let n = 0; const tryMerge = async () => { if (mergeLand() || !ST.merge || ++n > 40) { texMode(false); texK = -1; dirty = true; WARM = await prewarm(); window.__ready = true; document.body.classList.add('up'); diveReady(); paintCont(); if (/^#(begin|resume)$/.test(location.hash) && !started) { try { finishArrival(); if (location.hash === '#resume') PLACE.resume(); else begin(); } finally { const d = document.documentElement; requestAnimationFrame(() => requestAnimationFrame(() => { d.classList.add('st-up'); setTimeout(() => d.classList.remove('st-go', 'st-up'), 560); })); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* the address stays */ } } }   /* LS-1 (A1): a press on Story that came before this moment starts its dive now */ if (Q.has('noglobe')) setTimeout(() => globe.pauseAnimation(), 1200); } else setTimeout(tryMerge, 80); }; tryMerge(); });
 /* LS-1 (A1): only while the story has not begun. These lines run after the fonts have arrived; begun before that, the story got its start screen back over it */
 if (!started) { document.body.classList.add('prestart'); box.classList.add('away'); yd = 0; }
 window.__meta = () => ({ cam: ST.cam, warm: WARM, TOTAL, units: UL.length, land: !!LAND, landWhy, calls: globe.renderer().info.render.calls, fit: FITTED, anims: LINE.count(), scale: PERF.scale, levels: PERF.levels, log: PERF.log, arcs: ARCS.length, tags: TAGS.length });

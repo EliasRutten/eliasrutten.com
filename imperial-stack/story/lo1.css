@@ -1,0 +1,59 @@
+/* LO-1 (29 Dec 2026) · the start screen on a wide window in the phone's order (phone.css, phone.js): the heading and one sentence, Max's door with
+   “Enter”, the two other narrators beside it, “Explore on my own”. Everything else that stood here (the whole introduction, the argument, the tabs,
+   the thesis, the coffee) is one press away under “About this map”, on the page phone.js already makes. Nothing is removed. Loaded last; no rule
+   here reaches 640 px and under. */
+@media (min-width: 641px) {
+  /* ---------- the front page ---------- */
+  #start:not(.ps-about) > .swin { display: block; flex: none; align-self: stretch; overflow: visible; padding: 6px 2px 0; border: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  #start:not(.ps-about) .sscroll, #start:not(.ps-about) > .stitle, #start:not(.ps-about) > .sbuilt, #start:not(.ps-about) > .sback, #start:not(.ps-about) > .slinks, #start:not(.ps-about) > .srights { display: none; }
+  #start:not(.ps-about) .skick { margin: 0 0 10px; }
+  #start:not(.ps-about) h1 { margin: 0; font-size: clamp(34px, 3.4vw, 48px); line-height: 1.04; }
+  #start:not(.ps-about) .ps-lead { display: block; max-width: 720px; margin: 10px 0 0; font: 400 clamp(15.5px, 1.25vw, 18px)/1.45 var(--txt); color: #cfdae8; text-wrap: pretty; text-shadow: 0 1px 8px #000; }
+  #start::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg, rgba(4, 8, 15, .72), rgba(4, 8, 15, .38) 34%, rgba(4, 8, 15, .8)); }
+
+  #start:not(.ps-about) > .sroute { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 16px; align-items: stretch; align-self: stretch; flex: 1 1 auto; min-height: 300px; max-height: 520px; margin: 20px 0 0; }
+  #start .sroute > svg, #start .sroute .sstep, #start .sroute .sr3 { display: none; }
+
+  /* Max's door */
+  #start .sr1 { display: flex; align-self: stretch; min-height: 0; }
+  #start .sr1 .sway { position: relative; flex: 1 1 auto; display: flex; }
+  #start .sport[data-w="story"] { position: relative; flex: 1 1 auto; width: 100%; aspect-ratio: auto; height: auto; border-radius: 22px; border-color: rgba(150, 190, 240, .34); background: #0a1528; text-align: left; box-shadow: 0 18px 40px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(214, 232, 255, .22); }
+  #start .sport[data-w="story"]::after { background: linear-gradient(90deg, rgba(5, 10, 20, .7), rgba(5, 10, 20, 0) 60%), linear-gradient(180deg, rgba(5, 10, 20, 0) 30%, rgba(5, 10, 20, .8) 90%); }
+  #start .sport[data-w="story"] .spic, #start .sport[data-w="story"] .schip { display: none; }
+  #start .ps-pic { display: block; position: absolute; inset: 0; overflow: hidden; border-radius: inherit; isolation: isolate; background: #0a1528 url(img/phone-globe.webp) 0 0 / cover no-repeat; }
+  #start .ps-pic img { display: none; }
+  #start .ps-pic::after { content: ""; position: absolute; right: 2%; top: 14px; height: calc(100% + 30px); aspect-ratio: 4 / 5; background: url(img/max-cut.webp) 50% 0 / contain no-repeat; filter: brightness(1.08) drop-shadow(0 0 16px rgba(90, 160, 255, .5));
+    -webkit-mask: linear-gradient(#000 66%, transparent 98%); mask: linear-gradient(#000 66%, transparent 98%); }
+  #start .ps-txt { display: flex; flex-direction: column; align-items: flex-start; position: absolute; z-index: 2; left: 26px; bottom: 26px; width: min(52%, 360px); white-space: normal; text-shadow: 0 1px 10px #030812, 0 0 3px #030812; }
+  #start .ps-txt b { font: 600 clamp(34px, 3.2vw, 44px)/1 var(--hd); letter-spacing: .01em; color: #fff; }
+  #start .ps-txt small { margin-top: 8px; font: 600 12px/1.2 var(--lab); letter-spacing: .14em; text-transform: uppercase; color: #ffd27a; }
+  #start .ps-txt .l { margin-top: 12px; font: 400 16px/1.42 var(--txt); color: #e3ebf5; text-wrap: balance; }
+  #start .ps-txt em { position: relative; left: 142px; top: -34px; margin-top: 70px; height: 0; font: 500 13px/1.2 var(--lab); font-style: normal; letter-spacing: .02em; color: #c4d2e3; white-space: nowrap; }
+  #start .sport[data-w="story"] .senter { position: absolute; z-index: 3; left: 26px; right: auto; top: auto; bottom: 26px; width: auto; height: 50px; opacity: 1; transform: none; padding: 0 16px 0 24px; gap: 8px; justify-content: center; border-radius: 13px 13px 22px 13px; font-size: 14px; letter-spacing: .1em; color: #1d1402;
+    background: linear-gradient(180deg, #ffd988, #eeb54e); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), 0 4px 0 #7d5516, 0 8px 16px rgba(0, 0, 0, .5); }
+  #start .sport[data-w="story"]:hover .senter { background: linear-gradient(180deg, #ffe3a3, #f3c061); }
+  #start .sport[data-w="story"] .senter span { display: inline; }
+  #start .sport[data-w="story"]:active .senter { transform: translateY(3px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), 0 1px 0 #7d5516; }
+  /* the sound switch: the corner of the door */
+  #start .sr1 .sdx, #start .sr1 .smrow { display: contents; } #start .sr1 .sdx p, #start .sr1 .smeta { display: none; }
+  #start .smrow .ssnd { position: absolute; z-index: 3; top: 14px; left: 14px; right: auto; margin: 0; border-color: rgba(190, 215, 250, .3); background: rgba(6, 12, 22, .72); color: #dbe7f6; }
+
+  /* the two other narrators, one above the other */
+  #start .sr2 { align-self: stretch; display: grid; grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; gap: 16px; min-height: 0; }
+  #start .sr2 .sdoor { grid-template-columns: 64px minmax(0, 1fr); align-content: center; margin: 0; border-radius: 18px; }
+  #start .sr2 .sdoor .snum { display: none; }
+
+  /* the foot: what the Circuit is, and the two buttons */
+  #start:not(.ps-about) > .sown { align-self: stretch; margin: 16px 0 0; gap: 12px; }
+  #start .ps-more { display: inline-flex; flex: none; align-items: center; justify-content: center; height: 48px; padding: 0 22px; border-radius: 999px; border: 1px solid rgba(150, 190, 240, .34); background: rgba(9, 16, 28, .86);
+    font: 600 12.5px/1 var(--lab); letter-spacing: .12em; text-transform: uppercase; color: #e8eff8; white-space: nowrap; cursor: pointer; }
+  #start .ps-more:hover { border-color: rgba(190, 215, 250, .6); }
+  #start .ps-more:focus-visible, #start .ps-back:focus-visible { outline: 2px solid #ffb547; outline-offset: 2px; }
+  #start:not(.ps-about) > .sfoot { margin-top: 10px; }
+
+  /* ---------- the page behind “About this map” ---------- */
+  #start.ps-about > .sroute, #start.ps-about > .sown, #start.ps-about > .stitle, #start.ps-about .ps-lead { display: none; }
+  #start.ps-about > .ps-back { display: inline-flex; flex: none; align-self: flex-start; align-items: center; gap: 6px; height: 44px; margin: 0 0 10px; padding: 0 18px 0 12px; border-radius: 999px; border: 1px solid rgba(150, 190, 240, .34); background: rgba(9, 16, 28, .86); color: #e8eff8; font: 600 12.5px/1 var(--lab); letter-spacing: .12em; text-transform: uppercase; cursor: pointer; }
+  #start.ps-about > .swin { flex: none; }
+  #start.ps-about .sscroll { max-height: none; overflow: visible; }
+}

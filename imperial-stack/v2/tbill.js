@@ -239,12 +239,12 @@
     if (tick) shut(true);
     if (pg.t === 'say') {
       face(line, p.f);
-      light(p.all ? { all: true, sweep: pg.part === 'enter' && how !== 'back' } : { e: p.e || [], n: p.n || [], fresh: how === 'back' ? [] : p.e || [] });
+      light(pg.choose && how === 'start' ? {} : p.all ? { all: true, sweep: pg.part === 'enter' && how !== 'back' } : { e: p.e || [], n: p.n || [], fresh: how === 'back' ? [] : p.e || [] });
       if (p.note) parts.mt.textContent = p.note;
       /* one way on, the bar's: no second “Brief me” or “Open the decision” beside his words */
       if (pg.part === 'printer') { S.printer = true; parts.pr.textContent = D.printer.k; parts.pr.hidden = false; parts.pick.innerHTML = '<button type="button" class="tb-b" data-mpo>' + esc(D.printer.go) + '</button>'; }
       else if (pg.end) { parts.pick.innerHTML = '<button type="button" class="tb-b tb-go" data-tb="thesis">Read the preliminary thesis</button><button type="button" class="rd-sub" data-rd-sub="machinery" aria-haspopup="dialog" aria-expanded="false">Subscribe</button>'; }
-      type(p.s, { whole: how === 'back', cue: p.cue });   /* after the buttons: his words take the room they leave */
+      type(p.s, { whole: how === 'back' || (pg.choose && how === 'start'), cue: p.cue });   /* after the buttons: his words take the room they leave */
       if (p.thesis) { S.thesis = true; }
       if (p.src) source(p.src);
       if (!pg.choose && !pg.open && !pg.end) line.classList.add('is-more');
@@ -265,6 +265,9 @@
     root.classList.toggle('tb-th', S.thesis);
     if (window.RD) window.RD.hideCard();   /* the asks (form, coffee, reminder, newest piece) wait behind “Subscribe” on his last page */
     bar(); emit('page', pg);
+    /* 31 Dec 2026 (Elias: the first seconds are “a strange view”): every line of the machine shot up at once round one small line of his. He now introduces himself
+       and asks on one screen, the machine at rest behind it; “Back to the map” shows him on the board, and the lines come up then. */
+    if (pg.choose && how === 'start') ways(true);
   }
   function nextK(k, d) { var q = S.seq; k += d; while (q[k] && !valid(q[k])) k += d; return k; }
   function go() {
@@ -280,7 +283,7 @@
   }
   function back() {
     if (!S.on || S.signing || S.asking) return;
-    if (S.choosing) { shut(false); bar(); if (line) line.focus({ preventScroll: true }); return; }
+    if (S.choosing) { var first = tick && tick.classList.contains('is-first'); shut(false); bar(); if (first) light({ all: true, sweep: true }); if (line) line.focus({ preventScroll: true }); return; }
     if (S.aside) { again(); return; }
     if (sub(-1, true)) return;
     if (S.k <= 0) return;
@@ -346,11 +349,11 @@
   }
   /* ---------- how shall he brief you? (28 Dec 2026) One screen in the ticket's own frame, three cards: the thesis explained (his advice), the complete
      guide, or no T. Bill. Each says how long it takes and how hard it is. A press anywhere on a card takes it. ---------- */
-  function ways() {
+  function ways(first) {
     var L = D.ways, PRE = 'isx-tbw', n = (X.chain && X.chain.n) || 12;
     if (tick) tick.remove(); S.choosing = true;
-    tick = document.createElement('div'); tick.className = 'tbk tbw'; tick.id = PRE; tick.setAttribute('role', 'dialog'); tick.setAttribute('aria-modal', 'true'); tick.setAttribute('aria-labelledby', PRE + '-h'); tick.tabIndex = -1; tick.dataset.t0 = Date.now();
-    tick.innerHTML = '<div class="tb-tk"><div class="tb-body"><div class="tb-head">' + vig(1) + '<div><span class="tb-m"><b>' + esc(D.who.name) + '</b> · ' + esc(L.k) + '</span><h2 id="' + PRE + '-h">' + esc(L.h) + '</h2><q>“' + esc(L.say) + '”</q></div></div><div class="tb-ways">'
+    tick = document.createElement('div'); tick.className = 'tbk tbw' + (first ? ' is-first' : ''); tick.id = PRE; tick.setAttribute('role', 'dialog'); tick.setAttribute('aria-modal', 'true'); tick.setAttribute('aria-labelledby', PRE + '-h'); tick.tabIndex = -1; tick.dataset.t0 = Date.now();
+    tick.innerHTML = '<div class="tb-tk"><div class="tb-body"><div class="tb-head">' + vig(1) + '<div><span class="tb-m"><b>' + esc(D.who.name) + '</b> · ' + esc(first ? D.meta : L.k) + '</span>' + (first ? '<p class="tb-hi">' + esc(D.enter[0].s) + '</p>' : '') + '<h2 id="' + PRE + '-h">' + esc(L.h) + '</h2><q>“' + esc(L.say) + '”</q></div></div><div class="tb-ways">'
       + L.list.map(function (w) {
         return '<div class="tb-way' + (w.rec ? ' is-rec' : '') + '" data-way="' + w.id + '" role="group" aria-labelledby="' + PRE + '-' + w.id + '">' + (w.rec ? '<span class="tb-adv">' + esc(w.rec) + '</span>' : '')
           + '<h3 id="' + PRE + '-' + w.id + '">' + esc(w.t) + '</h3><p>' + esc(w.p) + '</p><div class="tb-len">' + esc(w.len.replace('{n}', n)) + '</div>'
@@ -389,7 +392,7 @@
   }
   function open() {
     root.classList.add('tb-tk'); document.documentElement.classList.add('isx-enlock');
-    requestAnimationFrame(function () { requestAnimationFrame(function () { if (tick) { tick.classList.add('is-in'); tick.focus({ preventScroll: true }); } }); });
+    requestAnimationFrame(function () { requestAnimationFrame(function () { if (tick) { var t = tick; t.classList.add('is-in'); setTimeout(function () { t.classList.add('is-set'); }, 1100); t.focus({ preventScroll: true }); } }); });
   }
   function shut(now) {
     S.choosing = false; var t = tick; tick = null; root.classList.remove('tb-tk'); document.documentElement.classList.remove('isx-enlock'); if (!t) return;

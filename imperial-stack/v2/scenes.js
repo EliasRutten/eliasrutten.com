@@ -88,7 +88,7 @@
   }
   function galPose() {
     var b = box(), c = STORIES[S.shown < 0 ? D.idx : S.shown], ph = phone();
-    mapAt(SMAPS[c.map].tagAt, ph ? [b.W * .5, b.H * .3] : [b.W * .66, b.H * .44], ph ? 1.0 : 1.2);
+    mapAt(SMAPS[c.map].tagAt, ph ? [b.W * .5, b.H * .3] : [b.W * (b.W > 900 ? .69 : .66), b.H * .42], ph ? 1.0 : b.W > 900 ? .84 : 1.2);   /* 31 Dec 2026: on a laptop the case is seen whole, beside its title; at 1.2 the country was one blue plane under the words, its border running through them */
   }
   /* the header lies over the stage on wide screens: the corner controls start below it */
   function topFit() {

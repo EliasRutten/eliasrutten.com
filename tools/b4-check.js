@@ -261,7 +261,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
         return { bad: [...new Set(bad)], bars };
       });
       ok(`8 · ${hash}${way ? ' (' + way + ')' : ''}: every button, link-button and summary is 24, 36, 44 or 56 px tall`, !r.bad.length, r.bad);
-      ok(`8 · ${hash}${way ? ' (' + way + ')' : ''}: the bar is 56 px (in the simulator’s full view it is the 42 px foot of the Treasury Desk’s console, 19 Dec 2026)`, r.bars.every(h => Math.abs(h - (hash === '#simulator' && way === 'map' ? 42 : 56)) <= 1), r.bars);
+      ok(`8 · ${hash}${way ? ' (' + way + ')' : ''}: the bar is 56 px, the Circuit’s 68 on a laptop (its acts stand in it since 31 Dec 2026; in the simulator’s full view it is the 42 px foot of the Treasury Desk’s console, 19 Dec 2026)`, r.bars.every(h => Math.abs(h - (hash === '#simulator' && way === 'map' ? 42 : /^#circuit/.test(hash) && h > 60 ? 68 : 56)) <= 1), r.bars);
       await done(p);
     }
   }

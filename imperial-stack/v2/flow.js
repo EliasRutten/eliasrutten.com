@@ -18,12 +18,32 @@
   var rgb = function (h) { var n = parseInt(String(h || '#8597a6').slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
   var ease = function (t) { return t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; };
 
+  /* 31 Dec 2026: opening the machinery took a second and a half, and four fifths of it was the browser being asked, 20,000 times, where a point on a line lies
+     (getPointAtLength), again for each of the board's three drawings. The lines are straight runs with round corners (M, L, Q), so the points are worked out here,
+     and kept by the line's own shape. A shape this does not know is still asked of the browser. */
+  var seenD = {};
+  function walk(d) {
+    var T = d.match(/[a-zA-Z]|-?\d*\.?\d+(?:e-?\d+)?/g) || [], P = [], i = 0, x = 0, y = 0, c = '', N = function () { return +T[i++]; }, k, u, x1, y1, x2, y2;
+    while (i < T.length) {
+      if (/[a-zA-Z]/.test(T[i])) c = T[i++];
+      if (c === 'M' || c === 'L') { x = N(); y = N(); } else if (c === 'H') x = N(); else if (c === 'V') y = N();
+      else if (c === 'Q') { x1 = N(); y1 = N(); x2 = N(); y2 = N(); for (k = 1; k < 8; k++) { u = k / 8; P.push([(1 - u) * (1 - u) * x + 2 * u * (1 - u) * x1 + u * u * x2, (1 - u) * (1 - u) * y + 2 * u * (1 - u) * y1 + u * u * y2]); } x = x2; y = y2; }
+      else return null;
+      if (!isFinite(x) || !isFinite(y)) return null; P.push([x, y]);
+    }
+    if (P.length < 2) return null;
+    var S = [0], j = 1; for (k = 1; k < P.length; k++) S.push(S[k - 1] + Math.hypot(P[k][0] - P[k - 1][0], P[k][1] - P[k - 1][1]));
+    var len = S[S.length - 1], n = Math.max(2, Math.ceil(len / 4)), a = new Float32Array((n + 1) * 2), s, f; if (!len) return null;
+    for (k = 0; k <= n; k++) { s = len * k / n; while (j < S.length - 1 && S[j] < s) j++; f = S[j] > S[j - 1] ? (s - S[j - 1]) / (S[j] - S[j - 1]) : 0; a[k * 2] = P[j - 1][0] + (P[j][0] - P[j - 1][0]) * f; a[k * 2 + 1] = P[j - 1][1] + (P[j][1] - P[j - 1][1]) * f; }
+    return { len: len, n: n, a: a };
+  }
+  function ask(p) { var len = p.getTotalLength(), n = Math.max(2, Math.ceil(len / 4)), a = new Float32Array((n + 1) * 2), i, q; for (i = 0; i <= n; i++) { q = p.getPointAtLength(len * i / n); a[i * 2] = q.x; a[i * 2 + 1] = q.y; } return { len: len, n: n, a: a }; }
+
   /* the lines, sampled once for every drawing of the board: a point each 4 units along the way */
   function read() {
     var svg = $('rmap'), E = [].slice.call(svg.querySelectorAll('.fe')), R = X.sim.relations;
     first = E[0]; L = E.map(function (p) {
-      var len = p.getTotalLength(), n = Math.max(2, Math.ceil(len / 4)), a = new Float32Array((n + 1) * 2), i, q;
-      for (i = 0; i <= n; i++) { q = p.getPointAtLength(len * i / n); a[i * 2] = q.x; a[i * 2 + 1] = q.y; }
+      var d = p.getAttribute('d') || '', g = seenD[d] || (seenD[d] = walk(d) || ask(p)), len = g.len, n = g.n, a = g.a;
       var k = +p.dataset.e, c = p.getAttribute('class');
       return { p: p, i: k, len: len, n: n, a: a, c: rgb(p.getAttribute('stroke')), dot: /\b(rule|sig)\b/.test(c), from: R[k] && R[k][0], to: R[k] && R[k][1], ph: (k * .618) % 1, lit: false };
     });
