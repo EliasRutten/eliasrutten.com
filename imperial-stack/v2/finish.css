@@ -1,0 +1,30 @@
+/* The Imperial Stack v2 · finish.css (31 Dec 2026: the finishing round). Loaded after spot.css; every rule starts with #isx-root.
+   1. the way back to Max's story · 2. the Circuit's step bar */
+
+/* ---------- 1. the way back to Max's story (v2/back.js) ---------- */
+#isx-root #isx-back { position: absolute; z-index: 9; left: 20px; top: 146px; width: max-content; max-width: 286px; display: grid; grid-template-columns: minmax(0, 1fr) 30px; align-items: center; border-radius: 26px; border: 1px solid rgba(236, 208, 143, .34); background: linear-gradient(180deg, rgba(14, 22, 32, .9), rgba(7, 12, 18, .92)); box-shadow: 0 12px 30px -16px #000; transition: border-color .2s ease; }
+#isx-root #isx-back:hover { border-color: rgba(236, 208, 143, .7); }
+#isx-root #isx-back .bk-go { display: flex; align-items: center; gap: 11px; min-width: 0; min-height: 44px; padding: 4px 2px 4px 5px; border-radius: 26px; color: inherit; text-decoration: none; }
+#isx-root #isx-back img { flex: none; width: 34px; height: 34px; border-radius: 50%; object-fit: cover; object-position: 50% 12%; box-shadow: 0 0 0 1px rgba(236, 208, 143, .5); }
+#isx-root #isx-back span { display: grid; gap: 3px; min-width: 0; }
+#isx-root #isx-back b { font: 600 13px/1.1 var(--o-txt, "Saira", sans-serif); color: var(--o-gold-hi, #ffe2a3); }
+#isx-root #isx-back small { font: 400 11.5px/1.15 var(--o-txt, "Saira", sans-serif); color: var(--o-ink2, #b2c1cd); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#isx-root #isx-back small::first-letter { text-transform: uppercase; }
+#isx-root #isx-back .bk-x { all: unset; box-sizing: border-box; cursor: pointer; width: 26px; height: 44px; text-align: center; font: 400 17px/44px var(--o-txt, "Saira", sans-serif); color: var(--o-ink3, #8597a6); }
+#isx-root #isx-back .bk-x:hover { color: #fff; }
+#isx-root #isx-back :is(.bk-go, .bk-x):focus-visible { outline: 2px solid #ffd27a; outline-offset: 2px; border-radius: 22px; }
+#isx-root #isx-back .bk-n { display: none; grid-column: 1 / -1; margin: 0; padding: 7px 18px 13px; font: 400 12.5px/1.42 var(--o-txt, "Saira", sans-serif); color: var(--o-ink, #dfe7ee); }
+#isx-root #isx-back.open { border-radius: 24px; } #isx-root #isx-back.open .bk-n { display: block; }
+#isx-root:is(.wl-stage, .ring-on, .web-on) #isx-back { display: none; }
+@media (max-width: 760px) { #isx-root #isx-back { position: absolute; left: 10px; top: 10px; max-width: 262px; } #isx-root.ph-open #isx-back { display: none; } }
+@media (max-height: 500px) and (orientation: landscape) and (max-width: 1000px) { #isx-root #isx-back { left: 10px; top: 10px; } }
+
+/* ---------- 2. the Circuit's step bar ---------- */
+/* from the overview to “Start the loop” on one grid: the act above, the number and name under it, everything on the bar's own middle. Before: the act
+   names lay across the bar's top line, “Start” and “Close” hung lower than the rest, names were cut to “ASSE…” on a laptop, the thesis pill ran over
+   its own edge on a wide screen, and Play stood a line lower than the names. A step now takes the room its name needs. */
+@media (min-width: 1001px) and (min-height: 501px) {
+  #isx-root #isx-tabs .rt[data-id="circuit"] { align-items: center !important; }
+  #isx-root #isx-tabs .rt[data-id="circuit"] > * { align-self: center; }
+  #isx-root #isx-tabs .rt[data-id="circuit"] .rt-nx { margin-top: 0 !important; margin-bottom: 0 !important; }
+}
