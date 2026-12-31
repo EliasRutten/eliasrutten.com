@@ -1,0 +1,156 @@
+/* The Imperial Stack v2 · lo1.css (round LO-1, 29 Dec 2026: one look across the site)
+   Linked last, after spot.css; every rule starts with #isx-root. Older design brought to the look of the one-minute opening
+   (v2/welcome.css), the Order and the Machinery. One section per part, in the order they were built.
+   1. The closing ring: one circle round the lit globe (the drawing is in index.html, ringSVG and ringPhoneHTML). */
+
+/* ---------- 1. the closing ring ---------- */
+/* the globe is the middle of the circle: fully lit, and still (the ring's words are what is pressed) */
+#isx-root.ring-on.ring-c .globebox { opacity: 1; }
+#isx-root.ring-on.ring-c #isx-globe { transition: translate .9s cubic-bezier(.2, .8, .2, 1); }
+#isx-root .ring5b .rg-track { stroke: rgba(236, 208, 143, .2); stroke-width: 1; }
+#isx-root .ring5b .rg-arc0 { stroke: none; }
+#isx-root .ring5b .rg-arc { stroke-width: 1.7; }
+#isx-root .ring5b .rg-arcg { stroke-width: 7; stroke-opacity: .1; }
+#isx-root .ring5b .rg-in { stroke-width: 1.6; }
+/* a station: a numbered point on the circle, and beside it its name, its figure and the figure's date */
+#isx-root .ring5b .rg-b, #isx-root .ring5b.go .rg-b { fill: rgba(236, 208, 143, 0); stroke: rgba(236, 208, 143, 0); stroke-width: 1; transition: fill .2s ease, stroke .2s ease; transition-delay: 0s; }
+#isx-root .ring5b .rg-st:hover .rg-b { fill: rgba(236, 208, 143, .07); stroke: rgba(236, 208, 143, .32); }
+#isx-root .ring5b .rg-st:focus-visible .rg-b { fill: rgba(236, 208, 143, .07); stroke: #fff; stroke-opacity: 1; stroke-width: 2; }
+#isx-root .ring5b .rg-pt { fill: #070c13; stroke: none; }
+#isx-root .ring5b .rg-lp { fill: none; stroke: var(--rc); stroke-width: 1.4; }
+#isx-root .ring5b .rg-st.in .rg-lp { fill: var(--rc); stroke: none; }
+#isx-root .ring5b .rg-st:hover .rg-pt { fill: #2a2110; }
+#isx-root .ring5b .rg-num { font: 600 11.5px/1 var(--o-lab, "Chakra Petch", sans-serif); fill: var(--o-gold-hi, #ffe2a3); pointer-events: none; }
+#isx-root .ring5b text { paint-order: stroke; stroke: #04070b; stroke-width: 4px; stroke-opacity: .82; stroke-linejoin: round; }
+#isx-root .ring5b .rg-num { stroke: none; }
+#isx-root .ring5b .rg-n { font: 600 13px/1 var(--o-hd, "Saira Condensed", sans-serif); letter-spacing: .09em; text-transform: uppercase; fill: var(--rc); }
+#isx-root .ring5b .rg-t { font: inherit; letter-spacing: inherit; fill: var(--rc); }
+#isx-root .ring5b .rg-k { font: 500 9.5px/1 var(--o-lab, "Chakra Petch", sans-serif); letter-spacing: .12em; fill: var(--o-ink3, #8597a6); }
+#isx-root .ring5b .rg-v { font: 600 23px/1 var(--o-hd, "Saira Condensed", sans-serif); fill: #fff; font-variant-numeric: tabular-nums; }
+#isx-root .ring5b .rg-d { font: 400 11.5px/1 var(--o-txt, "Saira", sans-serif); letter-spacing: 0; fill: var(--o-ink2, #b2c1cd); }
+#isx-root .ring5b .rg-c2 { font: 400 11px/1 var(--o-txt, "Saira", sans-serif); fill: var(--o-ink3, #8597a6); }
+
+/* a phone: the circle on the stage, one figure at a time under it */
+@media (max-width: 760px) {
+  #isx-root.ring-ls.v-map #isx-ringl.rlp { position: fixed; z-index: 10; left: 0; right: 0; top: var(--ph-top); bottom: var(--rl-b, calc(var(--ph-peek) + 4px)); overflow: hidden; padding: 6px 12px 4px; display: flex; flex-direction: column; gap: 4px; pointer-events: none; }
+  #isx-root.ring-ls.v-map.ph-open #isx-ringl.rlp { display: none; }
+  #isx-root .ringl.rlp > * { pointer-events: auto; }
+  #isx-root .ringl.rlp button { all: unset; box-sizing: border-box; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  #isx-root .ringl.rlp button:focus-visible { outline: 2px solid #ffd27a; outline-offset: 2px; }
+  #isx-root .ringl.rlp .rlp-in { display: flex; justify-content: space-between; gap: 8px; }
+  #isx-root .ringl.rlp .rlp-in button { min-height: 44px; display: inline-flex; align-items: center; gap: 7px; padding: 0 12px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--rc) 60%, transparent); background: rgba(5, 9, 15, .62); font: 600 12px/1 var(--o-hd, "Saira Condensed", sans-serif); letter-spacing: .09em; text-transform: uppercase; color: var(--rc); }
+  #isx-root .ringl.rlp .rlp-in button b { font: 600 16px/1 var(--o-hd, "Saira Condensed", sans-serif); letter-spacing: 0; color: #fff; }
+  #isx-root .ringl.rlp .rlp-in button.now { border-color: var(--rc); background: color-mix(in srgb, var(--rc) 18%, #05090f); }
+  #isx-root .ringl.rlp .rlp-ring { position: relative; flex: 1 1 0; min-height: 150px; pointer-events: none; }
+  #isx-root .ringl.rlp .rlp-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  #isx-root .ringl.rlp .rlp-c { fill: none; stroke: #ecd08f; stroke-width: 1.4; }
+  #isx-root .ringl.rlp .rlp-pt { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; display: grid; place-items: center; pointer-events: auto; }
+  #isx-root .ringl.rlp .rlp-pt i { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; border: 1.4px solid #ecd08f; background: #070c13; font: 600 14px/1 var(--o-lab, "Chakra Petch", sans-serif); font-style: normal; color: #ffe2a3; transition: background .25s ease, color .25s ease, box-shadow .25s ease; }
+  #isx-root .ringl.rlp .rlp-pt.now i { background: #ecd08f; color: #1a1408; box-shadow: 0 0 0 6px rgba(236, 208, 143, .2); }
+  #isx-root .ringl.rlp .rlp-now { position: relative; display: grid; gap: 3px; padding: 9px 40px 9px 12px; min-height: 92px; align-content: center; border-radius: 14px; border: 1px solid rgba(173, 189, 201, .26); border-left: 2px solid var(--rc, #ffd27a); background: rgba(5, 9, 15, .78); }
+  #isx-root .ringl.rlp .rlp-now small { font: 500 10px/1.2 var(--o-lab, "Chakra Petch", sans-serif); letter-spacing: .14em; text-transform: uppercase; color: var(--o-ink3, #8597a6); }
+  #isx-root .ringl.rlp .rlp-l { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+  #isx-root .ringl.rlp .rlp-l b { font: 600 15px/1.1 var(--o-hd, "Saira Condensed", sans-serif); letter-spacing: .08em; text-transform: uppercase; color: var(--rc, #ffd27a); }
+  #isx-root .ringl.rlp .rlp-l strong { font: 600 28px/1 var(--o-hd, "Saira Condensed", sans-serif); color: #fff; white-space: nowrap; }
+  #isx-root .ringl.rlp .rlp-d { font: 400 12.5px/1.3 var(--o-txt, "Saira", sans-serif); color: var(--o-ink2, #b2c1cd); }
+  #isx-root .ringl.rlp .rlp-now > i { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-style: normal; font-size: 18px; color: var(--o-gold, #ecd08f); }
+  #isx-root .ringl.rlp > p { margin: 0; font: 400 10.5px/1.3 var(--o-txt, "Saira", sans-serif); color: var(--o-ink3, #8597a6); text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) { #isx-root.ring-on.ring-c #isx-globe, #isx-root .ringl.rlp .rlp-pt i { transition: none; } }
+
+/* ---------- 2. the globe's labels stay in the globe ---------- */
+/* the globe library gives every label its own large z-index; without a stacking context of its own, those put “Norway $826bn” on top
+   of the Firms panel's title and of the firm web. The globe keeps its labels to itself. */
+#isx-root #isx-globe { isolation: isolate; }
+
+/* ---------- 3. the thesis button: one pill ---------- */
+/* it had three shapes: a pill in the bar, a heavier block in the Arm's corner between two tab-shaped buttons, and a rectangle with
+   capitals below the map. Now one pill, one face, and the two small buttons beside it are round everywhere. */
+#isx-root #isx-dk-es .tt, #isx-root #isx-dk-es .ts { font: 600 13px/1.2 var(--o-txt, "Saira", sans-serif) !important; letter-spacing: .01em !important; text-transform: none !important; color: var(--o-on-thesis, #1a0d05) !important; }
+#isx-root #isx-dock .dk-bmc, #isx-root #isx-dock #isx-share { border-radius: 999px; }
+#isx-root .ctarow6 .cta6b { width: auto; min-width: 0; height: 44px; padding: 0 22px; border-radius: 999px; font: 600 14px/1.2 var(--o-txt, "Saira", sans-serif); letter-spacing: .01em; text-transform: none; }
+#isx-root .ctarow6 .cta6-th { min-width: 0; color: var(--o-on-thesis, #1a0d05); }
+@media (max-width: 760px) { #isx-root .ctarow6 .cta6b { width: 100%; } }
+
+/* ---------- 4. the Imperial arm's opening screen ---------- */
+/* the title was up to 124 px of heavy capitals (the lettering he turned down for Story, 27 Nov); now the opening's heading: the same
+   face at its size, in sentence case. The thesis button and its two neighbours stand over the row of cards, not on top of it. */
+#isx-root .b3 .b3hero h2 { font: 600 clamp(40px, 4.4vw, 62px)/1.02 var(--o-hd, "Saira Condensed", sans-serif); letter-spacing: 0; text-transform: none; text-shadow: 0 4px 30px rgba(0, 0, 0, .5); }
+@media (min-width: 761px) { #isx-root.v-story #isx-frame:has(.b3gal:not(.out) .b3rail) > #isx-dock { bottom: 172px; } }
+
+/* ---------- 5. “the full picture” below the map ---------- */
+/* headings in the opening's lettering (sentence case, no capitals); a panel is as tall as what it holds, so no half-empty boxes;
+   the step's figure stands under its heading in place of an empty column; the long block of sources folds behind “Sources”,
+   as the legend, the firms and “How we count” already do (moved one tap away, nothing removed). */
+#isx-root .below .box > h3, #isx-root .below .chead h3, #isx-root .support h2, #isx-root .fold6 > span, #isx-root .support .tt2 { text-transform: none; letter-spacing: 0; }
+#isx-root .below .box > h3, #isx-root .below .chead h3 { font: 600 26px/1.15 var(--o-hd, "Saira Condensed", sans-serif); }
+#isx-root .fold6 > span { font: 600 17px/1.3 var(--o-hd, "Saira Condensed", sans-serif); }
+#isx-root .below > .row { align-items: start; }
+@media (min-width: 761px) {
+  #isx-root .below #isx-narr { grid-template-columns: minmax(0, 1fr); }
+  #isx-root .below #isx-narr > .fig { order: 1; justify-self: start; text-align: left; display: flex; align-items: baseline; gap: 14px; margin: 2px 0 6px; }
+  #isx-root .below #isx-narr > .fig > * { text-align: left; }
+  #isx-root .below #isx-narr > div:not(.fig) { order: 2; max-width: 74ch; }
+}
+#isx-root .support .bmc6.big { border-radius: 999px; text-decoration: none; }
+#isx-root .support .bmc6.big * { text-decoration: none; }
+#isx-root footer .lo-src { margin: 0 0 10px; border: 1px solid #1a2631; border-radius: 14px; background: rgba(9, 15, 22, .5); }
+#isx-root footer .lo-src > summary { list-style: none; display: flex; align-items: center; justify-content: space-between; min-height: 52px; padding: 0 17px; cursor: pointer; font: 600 17px/1.3 var(--o-hd, "Saira Condensed", sans-serif); color: var(--o-ink, #e8eef4); }
+#isx-root footer .lo-src > summary::-webkit-details-marker { display: none; }
+#isx-root footer .lo-src > summary > i { width: 9px; height: 9px; border-right: 1.6px solid #9aabba; border-bottom: 1.6px solid #9aabba; transform: rotate(45deg) translate(-2px, -2px); }
+#isx-root footer .lo-src[open] > summary > i { transform: rotate(-135deg) translate(-2px, -2px); }
+#isx-root footer .lo-src > summary:focus-visible { outline: 2px solid #ffd27a; outline-offset: 2px; border-radius: 14px; }
+#isx-root footer .lo-src > #isx-src { padding: 0 17px 14px; }
+
+/* ---------- 6. the elite network ---------- */
+/* the travelling dots pass behind the names (the picture is drawn over the dots' canvas), so no firm's name is crossed out by one.
+   The machine keeps its readable size and the page still scrolls under the bar (his choice of 19 Nov); the bar now fades the row it
+   covers, so a half-hidden row reads as “more below”, not as cut off. */
+#isx-root.v-arm #isx-scene-arm .flatin > svg { position: relative; z-index: 1; }
+#isx-root.v-arm #isx-scene-arm .flatin > canvas { z-index: 0; }
+@media (min-width: 761px) {
+  #isx-root.v-arm.arm-tall #isx-tabs { box-shadow: 0 -30px 34px -4px rgba(4, 7, 11, .96), 0 14px 0 6px rgba(4, 7, 11, .96); }
+}
+
+/* ---------- 7. the six figures along the top; the small buttons in the top bar ---------- */
+/* captions one size up and in sentence case (narrower than capitals, so none runs to a third line and touches the rule) */
+@media (min-width: 1200px) {
+  #isx-root.v-map #isx-resbar .res .k { font-size: 12px !important; line-height: 1.25 !important; letter-spacing: 0 !important; text-transform: none !important; }
+  #isx-root.v-map #isx-resbar .res .rd6 { font-size: 11.5px !important; }
+}
+/* the small buttons keep one line and one ink on every tab (they were fainter outside the Circuit) */
+#isx-root .hud-top .er-home, #isx-root .hud-top #isx-wip:not(:hover), #isx-root .hud-top #isx-helpb, #isx-root .hud-top #isx-storyb, #isx-root .hud-top .rd3-lkb, #isx-root .hud-top #isx-mis { border-color: rgba(173, 189, 201, .3) !important; color: var(--o-ink2, #b2c1cd) !important; }
+#isx-root .hud-top #rd-btn { border-radius: 999px; color: var(--o-ink2, #b2c1cd); }
+
+/* ---------- 8. the phone: the Arm's opening ---------- */
+@media (max-width: 760px) {
+  /* the introduction stands on dark ground, so the map's place names no longer run through it */
+  #isx-root.v-story #isx-sc-lede { left: 0; right: 0; width: auto; margin: 0; padding: 0 14px 30px; background: linear-gradient(180deg, rgba(5, 9, 15, .95) 68%, rgba(5, 9, 15, 0)); box-shadow: 0 -20px 0 rgba(5, 9, 15, .95); }
+  /* the five buttons in one row: thesis, coffee, mistake, share, full screen */
+  #isx-root.v-story #isx-b4row { grid-template-columns: minmax(0, 1fr) 44px 44px; margin-right: 122px; width: auto; align-items: center; }
+  #isx-root.v-story #isx-b4row .b4es { height: 44px; min-height: 44px; padding-left: 10px; padding-right: 8px; gap: 8px; }
+  #isx-root.v-story #isx-b4row .b4es b { font-size: 12.5px; line-height: 1.15; white-space: normal; }
+  #isx-root.v-story #isx-b4row .b4es span > :not(b) { display: none; }
+  #isx-root.v-story #isx-b4row .b4mbtn { width: 44px; min-width: 44px; padding: 0; justify-content: center; }
+  #isx-root.v-story #isx-b4row .b4mbtn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  #isx-root.v-story #isx-dock { margin-top: -40px; justify-content: flex-end; gap: 8px; pointer-events: none; }
+  #isx-root.v-story #isx-dock > * { pointer-events: auto; }
+  #isx-root.v-story #isx-dock #isx-fs .fsl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  #isx-root.v-story #isx-dock #isx-fs { width: 44px; min-width: 44px; padding: 0; justify-content: center; }
+}
+@media (max-width: 760px) { #isx-root.v-story #isx-dock #isx-share, #isx-root.v-story #isx-dock #isx-fs { width: 44px; height: 44px; margin: 0; border-radius: 12px; } }
+
+/* ---------- 9. the phone: the revenue map's card closes like the Circuit's (v2/lo1.js) ---------- */
+#isx-root .lo-more { display: none; }
+@media (max-width: 760px) {
+  #isx-root #isx-acard.lo-fold > p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  #isx-root #isx-acard.lo-fold > details, #isx-root #isx-acard.lo-fold > .b4fig > span, #isx-root #isx-acard.lo-fold > .b4row2 { display: none; }
+  #isx-root #isx-acard.lo-fold > .b4fig { margin-top: 8px; padding-top: 6px; min-height: 40px; align-items: center; }
+  #isx-root #isx-acard.lo-fold { padding-bottom: 10px; }
+  #isx-root #isx-acard .lo-more { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 6px 0 14px; border: 0; background: none; font: 500 13px/1 var(--o-lab, inherit); letter-spacing: .1em; color: var(--o-gold, #ecd08f); cursor: pointer; }
+  #isx-root #isx-acard.lo-fold .lo-more { position: absolute; right: 12px; bottom: 8px; }
+  #isx-root #isx-acard.lo-open .lo-more { margin: 8px 0 0 auto; display: flex; }
+  #isx-root #isx-acard.lo-open .lo-more svg { transform: rotate(180deg); }
+  #isx-root #isx-acard .lo-more:focus-visible { outline: 2px solid var(--o-gold, #ecd08f); outline-offset: 2px; border-radius: 8px; }
+  #isx-root.v-arm:has(#isx-acard.lo-fold) #isx-scene-map .globebox { height: 384px; }
+}

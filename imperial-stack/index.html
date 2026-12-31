@@ -2413,6 +2413,7 @@ button.res:hover { transform: none; box-shadow: none; }
 <link rel="stylesheet" href="/imperial-stack/v2/cinema.css">
 <link rel="stylesheet" href="/imperial-stack/v2/desk.css">
 <link rel="stylesheet" href="/imperial-stack/v2/spot.css">
+<link rel="stylesheet" href="/imperial-stack/v2/lo1.css">
 <link rel="stylesheet" href="/imperial-stack/v2/finish.css">
 <link rel="stylesheet" href="/assets/read.css">
 
@@ -2565,7 +2566,7 @@ button.res:hover { transform: none; box-shadow: none; }
     </div>
   </section>
 
-  <footer><div id="isx-src"></div><div class="brandline">eliasrutten.substack.com</div><a class="bmc6 foot-bmc" href="https://www.buymeacoffee.com/ruttenelias" target="_blank" rel="noopener" aria-label="Buy me a coffee (opens Buy Me a Coffee in a new tab)"><span aria-hidden="true">☕</span> Buy me a coffee</a><p class="rights">© 2026 Elias Rutten. Quotes are welcome with credit and a link. Other reuse of the text, analysis or graphics needs written permission. Training AI models on this material, and text-and-data mining, are reserved.</p></footer>
+  <footer><details class="lo-src"><summary><span>Sources</span><i aria-hidden="true"></i></summary><div id="isx-src"></div></details><div class="brandline">eliasrutten.substack.com</div><a class="bmc6 foot-bmc" href="https://www.buymeacoffee.com/ruttenelias" target="_blank" rel="noopener" aria-label="Buy me a coffee (opens Buy Me a Coffee in a new tab)"><span aria-hidden="true">☕</span> Buy me a coffee</a><p class="rights">© 2026 Elias Rutten. Quotes are welcome with credit and a link. Other reuse of the text, analysis or graphics needs written permission. Training AI models on this material, and text-and-data mining, are reserved.</p></footer>
 </div></div>
 
 <script src="/imperial-stack/v2/perf.js"></script>
@@ -2573,6 +2574,7 @@ button.res:hover { transform: none; box-shadow: none; }
 <script src="/imperial-stack/v2/light.js"></script>
 <script src="/imperial-stack/v2/route.js"></script>
 <script src="/imperial-stack/v2/wire.js"></script>
+<script src="/imperial-stack/v2/lo1.js" defer></script>
 <script async src="/imperial-stack/vendor/globe.gl-2.41.4.min.js" onload="window.__isxGlib='ok';window.dispatchEvent(new Event('isx-glib'))" onerror="window.__isxGlib='err';window.dispatchEvent(new Event('isx-glib'))"></script>
 <script>
 (() => {
@@ -6794,53 +6796,125 @@ const RINGIN = [
 ];
 const ringWrap = (t, n) => { const out = ['']; String(t).split(' ').forEach(x => { if ((out[out.length - 1] + ' ' + x).trim().length > n) out.push(x); else out[out.length - 1] = (out[out.length - 1] + ' ' + x).trim(); }); return out; };
 const ringBW = F => Math.min(214, Math.floor((.3905 * F.w - 9.56) / 1.3905));
+/* LO-1 (29 Dec 2026, his word: “make sure the circle around the globe actually looks good”). The closing ring is one true circle drawn
+   round the lit globe: the globe fills the middle, every flow of the loop is on it (as in the fifth moment of the opening), and the seven
+   stations are numbered points on the circle with their name, figure and date beside them. No boxes. The stations are numbered 1 to 7
+   and name the step they open in small, so no number shows twice. On a phone the same circle stands on the stage with one figure at a
+   time under it. Class names are the old ones where the part still exists (rg-st, rg-t, rg-v, rg-arc, rg-ah, rg-fl, rg-track, rg-lp,
+   rg-gl; rg-b is now the station's press area), so the lighting and the travelling marker of interface.css run as before. */
+const ringGeo = F => {
+  const lw = Math.max(150, Math.min(196, Math.round(F.w * .215))), top = 104, bot = 52;
+  const R = Math.floor(Math.min(236, (F.h - top - bot) / 2, (F.w - 2 * lw - 60) / 2));
+  return { lw, R, cx: F.x + F.w / 2, cy: F.y + top + R + Math.max(0, (F.h - top - bot - 2 * R) / 2), top };
+};
 function ringSVG(W, H, F) {
-  /* the boxes narrow with the room, so that neighbours on the ring never touch.
-     Interface fixes: depth without filters (so the travelling marker repaints cheaply): each box has a soft halo, a lit
-     lamp and a hairline of light on its top edge; under the arcs runs one hairline track; each arc is drawn twice, a dim
-     rail and a lit line with a gradient along its direction, which draws round to the next station (pathLength 1, so
-     the dash is the whole arc); the arrowhead and the station light when the arc arrives. A short lit marker then
-     travels the loop, arc by arc (class fl, set by the loop registry). */
-  const bw = ringBW(F), bh = 98, n = RING.length, g = Math.max(14, Math.min(46, (F.w - 3 * bw) / 2)), wrap = Math.floor((bw - 24) / 5.6);
-  const ry = Math.max(150, Math.min(275, (F.h - bh - 34 - 8) / 1.901)), rx = Math.max(ry, Math.min(350, (F.w - bw) / 2 - 2));
-  const cx = F.x + F.w / 2, cy = F.y + (F.h - (1.901 * ry + bh + 34)) / 2 + ry + bh / 2 + 34;
-  const P = a => [cx + rx * Math.cos(a), cy + rx * 0 + ry * Math.sin(a)], ang = i => -Math.PI / 2 + i * 2 * Math.PI / n;
-  const inBox = (p, c) => Math.abs(p[0] - c[0]) < bw / 2 + 7 && Math.abs(p[1] - c[1]) < bh / 2 + 7;
-  const f1 = v => v.toFixed(1), head = (p, deg, col, cls, i) => `<path class="rg-ah${cls || ''}" style="--i:${i}" d="M0,0L-9,-4.4L-7,0L-9,4.4z" fill="${col}" transform="translate(${f1(p[0])},${f1(p[1])}) rotate(${f1(deg)})"/>`;
-  const st = (Q, x, y, col, i, kick, input) => { const v = val(Q.v);
-    return `<g class="rg-st${input ? ' in' : ''}" style="--i:${i};--rc:${col}" transform="translate(${f1(x)},${f1(y)})" role="button" tabindex="0" data-rs="${Q.s}">`
-      + `<rect class="rg-gl" x="-34" y="-30" width="${bw + 68}" height="${bh + 60}" rx="44" fill="url(#isx-rgh${input ? 'i' + i : ''})"/>`
-      + `<rect class="rg-b" width="${bw}" height="${bh}" rx="12" fill="url(#isx-rgbx)"/><path class="rg-hl" d="M14,1H${bw - 14}"/>`
-      + `<circle class="rg-lh" cx="${bw - 15}" cy="15" r="7"/><circle class="rg-lp" cx="${bw - 15}" cy="15" r="2.6"/>`
-      + `<text class="rg-n" x="13" y="17">${esc(kick)}</text><text class="rg-t" x="13" y="35">${esc(Q.t)}</text><text class="rg-v" x="13" y="61">${esc(v)}</text>`
-      + ringWrap(val(Q.d), wrap).slice(0, 2).map((l, k) => `<text class="rg-d" x="13" y="${77 + k * 12}">${esc(l)}</text>`).join('') + `</g>`; };
-  let defs = `<linearGradient id="isx-rgbx" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#121d28"/><stop offset=".55" stop-color="#0a121a"/><stop offset="1" stop-color="#070c12"/></linearGradient>`
-    + `<radialGradient id="isx-rgv" cx="${f1(cx)}" cy="${f1(cy)}" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(${f1(cx)},${f1(cy)}) scale(${f1(rx + bw / 2 + 70)},${f1(ry + bh / 2 + 70)}) translate(${f1(-cx)},${f1(-cy)})"><stop offset="0" stop-color="#03060a" stop-opacity=".62"/><stop offset=".72" stop-color="#03060a" stop-opacity=".46"/><stop offset="1" stop-color="#03060a" stop-opacity="0"/></radialGradient>`
-    + [['', '#ffd27a']].concat(RINGIN.map((Q, j) => ['i' + j, Q.c])).map(([k, c]) => `<radialGradient id="isx-rgh${k}"><stop offset="0" stop-color="${c}" stop-opacity=".46"/><stop offset=".62" stop-color="${c}" stop-opacity=".13"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`).join('');
-  let arcs = '', flow = '';
+  const { lw, R, cx, cy } = ringGeo(F), n = RING.length, f1 = v => v.toFixed(1), wrap = Math.floor(lw / 6.1), NR = 12;
+  const ang = i => -Math.PI / 2 + i * 2 * Math.PI / n, P = a => [cx + R * Math.cos(a), cy + R * Math.sin(a)];
+  const head = (p, deg, col, cls, i) => `<path class="rg-ah${cls || ''}" style="--i:${i}" d="M0,0L-8,-3.8L-6.2,0L-8,3.8z" fill="${col}" transform="translate(${f1(p[0])},${f1(p[1])}) rotate(${f1(deg)})"/>`;
+  /* a station's words: tx, ty = where the block starts; an = its anchor; the press area covers the words and the point */
+  const words = (Q, x, y, an, kick, lines) => `<text class="rg-n" x="${f1(x)}" y="${f1(y)}" text-anchor="${an}"><tspan class="rg-t">${esc(Q.t)}</tspan><tspan class="rg-k" dx="7">${esc(kick)}</tspan></text>`
+    + `<text class="rg-v" x="${f1(x)}" y="${f1(y + 25)}" text-anchor="${an}">${esc(val(Q.v))}</text>`
+    + lines.map((l, k) => `<text class="rg-d" x="${f1(x)}" y="${f1(y + 41 + k * 13.5)}" text-anchor="${an}">${esc(l)}</text>`).join('');
+  let defs = `<radialGradient id="isx-rgh"><stop offset="0" stop-color="#ffd27a" stop-opacity=".5"/><stop offset=".6" stop-color="#ffd27a" stop-opacity=".12"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>`;
+  let arcs = '', flow = '', sts = '';
   for (let i = 0; i < n; i++) {
-    let a0 = ang(i), a1 = ang(i + 1); const c0 = P(ang(i)), c1 = P(ang(i + 1));
-    while (a0 < a1 && inBox(P(a0), c0)) a0 += .01; while (a1 > a0 && inBox(P(a1), c1)) a1 -= .01;
-    const p0 = P(a0), p1 = P(a1), a1b = a1 - 7 / ((rx + ry) / 2), pb = P(a1b), deg = Math.atan2(ry * Math.cos(a1), -rx * Math.sin(a1)) * 180 / Math.PI;
-    const d = `M${f1(p0[0])},${f1(p0[1])} A${f1(rx)},${f1(ry)} 0 0 1 ${f1(pb[0])},${f1(pb[1])}`;
-    defs += `<linearGradient id="isx-rgg${i}" gradientUnits="userSpaceOnUse" x1="${f1(p0[0])}" y1="${f1(p0[1])}" x2="${f1(p1[0])}" y2="${f1(p1[1])}"><stop offset="0" stop-color="#b9862f"/><stop offset=".55" stop-color="#ffd27a"/><stop offset="1" stop-color="#fff0c4"/></linearGradient>`;
+    const a0 = ang(i) + (NR + 3) / R, a1 = ang(i + 1) - (NR + 4) / R, p0 = P(a0), p1 = P(a1), pb = P(a1 - 6 / R), deg = a1 * 180 / Math.PI + 90;
+    const d = `M${f1(p0[0])},${f1(p0[1])} A${f1(R)},${f1(R)} 0 0 1 ${f1(pb[0])},${f1(pb[1])}`;
+    defs += `<linearGradient id="isx-rgg${i}" gradientUnits="userSpaceOnUse" x1="${f1(p0[0])}" y1="${f1(p0[1])}" x2="${f1(p1[0])}" y2="${f1(p1[1])}"><stop offset="0" stop-color="#c9973f"/><stop offset=".6" stop-color="#ffd27a"/><stop offset="1" stop-color="#fff0c4"/></linearGradient>`;
     arcs += `<path class="rg-arc0" d="${d}"/><path class="rg-arcg" style="--i:${i}" d="${d}" pathLength="1"/><path class="rg-arc" style="--i:${i}" d="${d}" pathLength="1" stroke="url(#isx-rgg${i})"/>` + head(p1, deg, '#fff0c4', '', i);
     flow += `<path class="rg-fl rg-flg" style="--i:${i}" d="${d}" pathLength="1"/><path class="rg-fl" style="--i:${i}" d="${d}" pathLength="1"/>`;
   }
-  let h = `<svg viewBox="0 0 ${W.toFixed(0)} ${H.toFixed(0)}" width="${W.toFixed(0)}" height="${H.toFixed(0)}" role="group" aria-label="The ring: seven stations of the dollar loop and its two inputs, each with its own figure">`;
-  const c0 = P(ang(0)); let ins = '';
-  RINGIN.forEach((Q, j) => {
-    const x = j ? c0[0] + bw / 2 + g : c0[0] - bw / 2 - g - bw, y = c0[1] - bh / 2 - 34, ex = j ? c0[0] + bw / 2 + 4 : c0[0] - bw / 2 - 4, sx = j ? x : x + bw, my = y + bh / 2 + 12, eb = j ? ex + 7 : ex - 7;
-    const d = `M${f1(sx)},${f1(my)} C${f1((sx + eb) / 2)},${f1(my)} ${f1((sx + eb) / 2)},${f1(c0[1] + 10)} ${f1(eb)},${f1(c0[1] + 10)}`;
-    arcs += `<path class="rg-in" d="${d}" pathLength="1" stroke="${Q.c}"${j ? ' data-dash' : ''}/>` + head([ex, c0[1] + 10], j ? 180 : 0, Q.c, ' in', 0);
-    flow += `<path class="rg-fl rg-flg" style="--i:${n - 1};--fc:${Q.c}" d="${d}" pathLength="1"/><path class="rg-fl" style="--i:${n - 1};--fc:${Q.c}" d="${d}" pathLength="1"/>`;
-    ins += st(Q, x, y, Q.c, j, 'STEP ' + String(Q.s).padStart(2, '0') + ' · ' + Q.k.toUpperCase(), true);
+  RING.forEach((Q, i) => {
+    const a = ang(i), p = P(a), c = Math.cos(a), s = Math.sin(a), lines = ringWrap(val(Q.d), wrap).slice(0, 3), bh = 46 + lines.length * 13.5;
+    let x, y, an;
+    if (i === 0) { an = 'middle'; x = p[0]; y = p[1] - NR - 12 - bh + 12; }                     /* the top: the words stand over the point */
+    else if (s > .8) { an = c > 0 ? 'start' : 'end'; x = p[0] + (c > 0 ? 1 : -1) * (NR + 10); y = p[1] + 6; }   /* the two at the bottom: beside and a little under */
+    else { an = c > 0 ? 'start' : 'end'; x = p[0] + (c > 0 ? 1 : -1) * (NR + 12); y = p[1] - bh / 2 + 12; }   /* the sides: level with the point */
+    const bx = an === 'middle' ? x - lw / 2 : an === 'start' ? p[0] - NR - 3 : x - lw, bw = an === 'middle' ? lw : lw + NR * 2 + 13 + (s > .8 ? -2 : 0);
+    const by = Math.min(y - 14, p[1] - NR - 3), b2 = Math.max(y - 14 + bh, p[1] + NR + 3);
+    sts += `<g class="rg-st" style="--i:${i};--rc:#ffd27a" role="button" tabindex="0" data-rs="${Q.s}" aria-label="${esc((i + 1) + ' of ' + n + ': ' + (Q.tl || Q.t) + ', ' + val(Q.v) + ', ' + val(Q.dl) + '. Opens step ' + Q.s)}">`
+      + `<rect class="rg-b" x="${f1(bx)}" y="${f1(by)}" width="${f1(bw)}" height="${f1(b2 - by)}" rx="10"/>`
+      + `<circle class="rg-gl" cx="${f1(p[0])}" cy="${f1(p[1])}" r="${NR + 15}" fill="url(#isx-rgh)"/><circle class="rg-pt" cx="${f1(p[0])}" cy="${f1(p[1])}" r="${NR}"/><circle class="rg-lp" cx="${f1(p[0])}" cy="${f1(p[1])}" r="${NR}"/>`
+      + `<text class="rg-num" x="${f1(p[0])}" y="${f1(p[1] + 4.2)}" text-anchor="middle">${i + 1}</text>`
+      + words(Q, x, y, an, 'step ' + String(Q.s).padStart(2, '0'), lines) + `</g>`;
   });
-  h += `<defs>${defs}</defs><ellipse class="rg-vg" cx="${f1(cx)}" cy="${f1(cy)}" rx="${f1(rx + bw / 2 + 70)}" ry="${f1(ry + bh / 2 + 70)}" fill="url(#isx-rgv)"/>`
-    + `<ellipse class="rg-track" cx="${f1(cx)}" cy="${f1(cy)}" rx="${f1(rx)}" ry="${f1(ry)}"/>` + arcs + `<g class="rg-flow" aria-hidden="true">${flow}</g>` + ins;
-  RING.forEach((Q, i) => { const p = P(ang(i)); h += st(Q, p[0] - bw / 2, p[1] - bh / 2, '#ffd27a', i, 'STEP ' + String(Q.s).padStart(2, '0') + (i === n - 1 ? ' · BACK TO CAPEX' : ''), false); });
-  h += `<text class="rg-c1" x="${cx.toFixed(1)}" y="${(cy - 10).toFixed(1)}" text-anchor="middle">THE LOOP</text><text class="rg-c2" x="${cx.toFixed(1)}" y="${(cy + 12).toFixed(1)}" text-anchor="middle">Each figure keeps its own period and measure.</text><text class="rg-c2" x="${cx.toFixed(1)}" y="${(cy + 27).toFixed(1)}" text-anchor="middle">They are not meant to add up.</text>`;
+  /* the two inputs stand over the circle, left and right of the first station, and run in to it along the top */
+  const p0 = P(ang(0)); let ins = '';
+  RINGIN.forEach((Q, j) => {
+    const sg = j ? 1 : -1, x = p0[0] + sg * (lw / 2 + 46), y = F.y + 14, an = j ? 'start' : 'end', lines = ringWrap(val(Q.d), wrap).slice(0, 3), bh = 46 + lines.length * 13.5;
+    const sx = x - sg * 12, my = y + 20, ex = p0[0] + sg * (NR + 4), d = `M${f1(sx)},${f1(my)} C${f1(sx - sg * 30)},${f1(my)} ${f1(p0[0] + sg * (lw / 2 + 6))},${f1(p0[1])} ${f1(ex + sg * 7)},${f1(p0[1])}`;
+    arcs += `<path class="rg-in" d="${d}" pathLength="1" stroke="${Q.c}"${j ? ' data-dash' : ''}/>` + head([ex, p0[1]], j ? 180 : 0, Q.c, ' in', 0);
+    flow += `<path class="rg-fl rg-flg" style="--i:${n - 1};--fc:${Q.c}" d="${d}" pathLength="1"/><path class="rg-fl" style="--i:${n - 1};--fc:${Q.c}" d="${d}" pathLength="1"/>`;
+    ins += `<g class="rg-st in" style="--i:${j};--rc:${Q.c}" role="button" tabindex="0" data-rs="${Q.s}" aria-label="${esc(Q.t + ', ' + Q.k + ': ' + val(Q.v) + ', ' + val(Q.dl) + '. Opens step ' + Q.s)}">`
+      + `<rect class="rg-b" x="${f1(j ? x - 6 : x - lw - 2)}" y="${f1(y - 14)}" width="${lw + 8}" height="${f1(bh)}" rx="10"/><circle class="rg-gl" cx="${f1(sx)}" cy="${f1(my)}" r="1" fill="none"/><circle class="rg-lp" cx="${f1(sx)}" cy="${f1(my)}" r="3"/>`
+      + words(Q, x, y, an, Q.k + ' · step ' + String(Q.s).padStart(2, '0'), lines) + `</g>`;
+  });
+  let h = `<svg viewBox="0 0 ${W.toFixed(0)} ${H.toFixed(0)}" width="${W.toFixed(0)}" height="${H.toFixed(0)}" role="group" aria-label="The ring: seven stations of the dollar loop and its two inputs, each with its own figure">`;
+  h += `<defs>${defs}</defs><circle class="rg-track" cx="${f1(cx)}" cy="${f1(cy)}" r="${f1(R)}"/>` + arcs + `<g class="rg-flow" aria-hidden="true">${flow}</g>` + ins + sts;
+  const nl = ['Each figure keeps its own', 'period and measure. They', 'are not meant to add up.'];
+  h += nl.map((l, k) => `<text class="rg-c2" x="${f1(cx)}" y="${f1(cy + R + 20 + k * 13.5)}" text-anchor="middle">${l}</text>`).join('');
   return h + '</svg>';
+}
+/* the whole loop on the globe while the ring is open: rents in, orders out, the surpluses back to Wall Street, Wall Street to the
+   platforms, Washington to Wall Street (the same picture as the opening's fifth moment, v2/welcome.js) */
+function ringGlobe(G) {
+  if (!ringOn || view !== 'map') return;
+  ['arcs', 'html', 'points', 'rings'].forEach(k => { G[k].length = 0; });
+  const arc = (a, b, k, c) => { if (!LL[a] || !LL[b]) return; G.arcs.push({ s: LL[a], e: LL[b], color: [rgba(c, .34), rgba(c, .34)], stroke: (.12 + .95 * k) * .8, dl: 1, dg: 0, ig: 0, time: 0, label: '', from: a, to: b, track: 1, on: true }); };
+  const top = (key, m, lo, hi) => { const L = flowsFor(key).filter(f => f.v).sort((a, b) => b.v - a.v).slice(0, m), mx = L.length ? L[0].v : 1; L.forEach(f => arc(f.from, f.to, lo + (hi - lo) * f.v / mx, key === 'rent' ? '#ff5d8f' : C.goods)); };
+  top('rent', 5, .3, .9); top('capex', 5, .25, .85);
+  const Hd = HOLD5.filter(r => r[2] === 'own' && r[0] !== 'CAN' && r[0] !== 'CHN' && LL[r[0]]).slice(0, 9); Hd.forEach(r => arc(r[0], 'NYC', .3 + .6 * r[1] / Hd[0][1], '#ffd27a'));
+  arc('NYC', 'PLAT', .9, '#ffd27a'); arc('DC', 'NYC', 1, '#9aa4ff');
+  ['PLAT', 'NYC', 'DC'].forEach(k => { if (LL[k]) G.points.push({ ll: LL[k], alt: .02, rad: .5, color: '#ffffff' }); });
+}
+/* the globe stands inside the circle: its box is moved so that its centre is the circle's, and the camera steps back until the globe
+   is r wide. Called with nothing, the globe goes back to its own place (the step's view returns with the next render). */
+let ringAimed = false, ringAlt = 0;
+function ringAim(vx, vy, r) {
+  const host = $('globe'); if (!host) return;
+  if (vx == null) { if (!ringAimed) return; ringAimed = false; host.style.translate = ''; return; }
+  const was = host.style.translate; host.style.translate = 'none'; const hr = host.getBoundingClientRect(); host.style.translate = was;   /* translate, not transform: the page's own rules own the box's transform */
+  if (hr.width < 2 || hr.height < 2) return;
+  host.style.translate = `${(vx - hr.left - hr.width / 2).toFixed(1)}px ${(vy - hr.top - hr.height / 2).toFixed(1)}px`;
+  if (!globe) { ringAimed = true; return; }
+  try {
+    const fov = ((globe.camera() && globe.camera().fov) || 50) * Math.PI / 360, t = Math.min(.9, r / (hr.height / 2) * Math.tan(fov)), alt = 1 / Math.sin(Math.atan(t)) - 1;
+    const p = globe.pointOfView(), first = !ringAimed;
+    globe.pointOfView({ lat: 36, lng: first ? -152 : p.lng, altitude: alt }, reduce || !first ? 0 : 1150);
+    /* the step under the ring may still be flying to its own view (a longer glide ends last): hold the ring's distance once those have landed */
+    ringAlt = alt; if (first) [1250, 3300].forEach(ms => setTimeout(() => { try { if (ringOn && ringAimed && Math.abs(globe.pointOfView().altitude - ringAlt) > .05) { const q = globe.pointOfView(); globe.pointOfView({ lat: 36, lng: q.lng, altitude: ringAlt }, reduce ? 0 : 500); } } catch (e) { /* ignore */ } }, ms));
+  } catch (e) { /* no globe: the circle stands alone */ }
+  ringAimed = true;
+}
+/* a phone: the circle with its seven numbered points on the stage, the two inputs over it, and under it one station at a time. A tap
+   on a point shows its figure; a tap on the figure opens its step. When the ring opens, the figures pass once, one after the other. */
+let ringPK = '0', ringWT = 0;
+const ringItem = k => k[0] === 'i' ? RINGIN[+k.slice(2)] : RING[+k];
+function ringPhoneHTML() {
+  return `<div class="rlp-in">${RINGIN.map((Q, j) => `<button type="button" data-rk="in${j}" style="--rc:${Q.c}"><span>${esc(Q.t)}</span><b>${esc(val(Q.v))}</b></button>`).join('')}</div>`
+    + `<div class="rlp-ring"><svg aria-hidden="true"><circle class="rlp-c"/></svg>${RING.map((Q, i) => `<button type="button" class="rlp-pt" data-rk="${i}" aria-label="${esc((i + 1) + ' of ' + RING.length + ': ' + (Q.tl || Q.t))}"><i>${i + 1}</i></button>`).join('')}</div>`
+    + `<button type="button" class="rlp-now" data-rs=""><small></small><span class="rlp-l"><b></b><strong></strong></span><span class="rlp-d"></span><i aria-hidden="true">→</i></button>`
+    + `<p>Each figure keeps its own period and measure. They are not meant to add up.</p>`;
+}
+function ringPick(k, byHand) {
+  const list = $('ringl'); if (!list || !list.querySelector('.rlp-now')) return;
+  if (byHand) clearInterval(ringWT);
+  ringPK = k; const Q = ringItem(k), now = list.querySelector('.rlp-now'), inp = k[0] === 'i';
+  list.querySelectorAll('[data-rk]').forEach(b => { const on = b.dataset.rk === k; b.classList.toggle('now', on); b.setAttribute('aria-pressed', String(on)); });
+  now.dataset.rs = Q.s; now.style.setProperty('--rc', inp ? Q.c : '#ffd27a');
+  now.querySelector('small').textContent = (inp ? Q.k : (+k + 1) + ' of ' + RING.length) + ' · opens step ' + String(Q.s).padStart(2, '0');
+  now.querySelector('b').textContent = Q.tl || Q.t; now.querySelector('strong').textContent = val(Q.v); now.querySelector('.rlp-d').textContent = val(Q.dl);
+}
+function ringPhonePlace(walk) {
+  const list = $('ringl'), box = list && list.querySelector('.rlp-ring'); if (!box) return;
+  const cmd = $('cmd').getBoundingClientRect(); list.style.setProperty('--rl-b', Math.max(0, window.innerHeight - cmd.top + 4).toFixed(0) + 'px');
+  const r = box.getBoundingClientRect(), R = Math.max(60, Math.floor(Math.min(r.width / 2 - 26, r.height / 2 - 24))), cx = r.width / 2, cy = r.height / 2, n = RING.length;
+  const c = box.querySelector('.rlp-c'); c.setAttribute('cx', cx); c.setAttribute('cy', cy); c.setAttribute('r', R);
+  box.querySelectorAll('.rlp-pt').forEach((b, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / n; b.style.left = (cx + R * Math.cos(a)).toFixed(1) + 'px'; b.style.top = (cy + R * Math.sin(a)).toFixed(1) + 'px'; });
+  ringAim(r.left + cx, r.top + cy, R * .75);
+  if (walk === false) { ringPick(ringPK); return; }
+  clearInterval(ringWT); ringPick('0');
+  if (!reduce) { let i = 0; ringWT = setInterval(() => { i++; if (!ringOn || i >= n) { clearInterval(ringWT); return; } ringPick(String(i)); }, 1500); }
 }
 function ringListHTML() {
   const li = (Q, col, kick) => `<li style="--rc:${col}"><button type="button" data-rs="${Q.s}"><small>${esc(kick)}</small><b>${esc(Q.tl || Q.t)}</b><strong>${esc(val(Q.v))}</strong><span>${esc(val(Q.dl))}</span></button></li>`;
@@ -6852,8 +6926,8 @@ function ringDraw(keep) {
   if (!host) { sc.insertAdjacentHTML('beforeend', '<div class="ring5b" id="isx-ring" hidden></div>'); host = $('ring'); host.addEventListener('click', ringClick); host.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { const g = e.target.closest('[data-rs]'); if (g) { e.preventDefault(); ringClick(e); } } }); }
   if (!list) { cmd.insertAdjacentHTML('beforeend', '<div class="ringl" id="isx-ringl" role="group" aria-label="The ring: seven stations of the dollar loop and its two inputs" hidden></div>'); list = $('ringl'); list.addEventListener('click', ringClick); }
   host.hidden = list.hidden = !ringOn;
-  if (!ringOn) { host.innerHTML = ''; list.innerHTML = ''; host.classList.remove('go', 'lit', 'fl'); clearTimeout(ringLT); return; }
-  list.innerHTML = ringListHTML();
+  if (!ringOn) { host.innerHTML = ''; list.innerHTML = ''; list.classList.remove('rlp'); host.classList.remove('go', 'lit', 'fl'); clearTimeout(ringLT); clearInterval(ringWT); ROOT.classList.remove('ring-c'); ringAim(); return; }
+  if (!ringGlobe.on) { ringGlobe.on = true; GLAY.push(ringGlobe); }
   const r = sc.getBoundingClientRect(), cr = cmd.getBoundingClientRect(), hud = ROOT.querySelector('.hud-top'), bar = $('tabs');
   /* RD-3: the figures may run as a rail along the top (the dock-rail): then the ring sits under it, not beside it */
   const rb = $('resbar'), rbR = rb && rb.getClientRects().length ? rb.getBoundingClientRect() : null, rail = !!rbR && rbR.width > r.width * .6, rbr = rbR && !rail ? rbR.right : 0;
@@ -6863,19 +6937,24 @@ function ringDraw(keep) {
      If nothing around the ring has changed size there is nothing to redraw: the observer also reports once when it starts, and a
      redraw then would cut the lighting short. */
   const sig = [r.width, r.height, F.x, F.y, F.w, F.h].map(Math.round).join();
+  const phone = window.innerWidth <= 760, G0 = ringGeo(F);
+  if (keep && phone && list.querySelector('.rlp-ring')) { ringPhonePlace(false); return; }
   if (keep && host._sig === sig && host.firstChild) return;
   host._sig = sig;
   if (!keep) { host.classList.remove('go', 'lit', 'fl'); clearTimeout(ringLT); }
-  const asList = window.innerWidth <= 760 || ringBW(F) < 176 || F.h < 440;   /* too little room for the ring: the same boxes as a list */
+  const asList = phone || G0.R < 150;   /* too little room for the circle and its words: a phone gets the circle with one figure at a time, a small window the list */
+  list.classList.toggle('rlp', phone); list.innerHTML = phone ? ringPhoneHTML() : ringListHTML();
+  ROOT.classList.toggle('ring-c', phone || !asList);
   ROOT.classList.toggle('ring-ls', asList);
   host.innerHTML = asList ? '' : ringSVG(r.width, r.height, F);
+  if (phone) ringPhonePlace(!keep); else if (!asList) ringAim(r.left + G0.cx, r.top + G0.cy, G0.R * .84); else ringAim();
   void host.offsetWidth; host.classList.toggle('still', !!reduce); host.classList.add('go');
   /* once the loop has closed (the last arc has drawn round to capex), the marker may travel: the registry decides whether it does */
   if (!keep) ringLT = setTimeout(() => { if (ringOn) { host.classList.add('lit'); ISXP.sync(); } }, reduce ? 0 : RING_LIT);
   ISXP.sync();
   if (!host._ro && 'ResizeObserver' in window) { host._ro = new ResizeObserver(() => { clearTimeout(ringRT); ringRT = setTimeout(() => { if (ringOn) ringDraw(true); }, 140); }); [sc, cmd, rb].forEach(e => { if (e) host._ro.observe(e); }); }
 }
-function ringClick(e) { const g = e.target.closest('[data-rs]'); if (!g) return; stopPlay(); setStep(+g.dataset.rs); const nx = RT && RT.next('circuit'); if (nx && e.detail === 0) nx.focus({ preventScroll: true }); }
+function ringClick(e) { const pk = e.target.closest('[data-rk]'); if (pk) { ringPick(pk.dataset.rk, true); return; } const g = e.target.closest('[data-rs]'); if (!g || !g.dataset.rs) return; stopPlay(); setStep(+g.dataset.rs); const nx = RT && RT.next('circuit'); if (nx && e.detail === 0) nx.focus({ preventScroll: true }); }
 /* the card on the ring: step 10's own two sentences, three doors of equal weight into the other tabs, and a way round again.
    A door is a real link (#simulator, #elite-network, #imperial-arm), in its tab's own hue from the top strip. */
 const RDOORS = [
@@ -6892,7 +6971,7 @@ function ringCard() {
   $('t-p').textContent = (a + ' ' + b).trim();
   $('t-x').innerHTML = `<div class="rgk">Where next</div><div class="rgdw"><div class="rgdoors" role="group" aria-label="Where next: four ways on from the loop">${RDOORS.map(D => `<a class="rgdoor" href="#${D.h}" data-door="${D.h}" style="--dc:${D.c}"><b>${esc(D.t)}</b><span>${esc(D.s)}</span><i aria-hidden="true">→</i></a>`).join('')}</div></div><div class="rgacts"><button type="button" class="rglnk" data-ring="again">Start again</button></div><p class="rgfine">Select a station to open its step. * Source under review.</p>`;
 }
-function ringOff() { if (!ringOn) return; ringOn = false; ROOT.classList.remove('ring-on', 'ring-ls'); fsPlace(); ringDraw(); try { if (globe) globe.controls().autoRotateSpeed = .35; } catch (e) { /* ignore */ } emit('ring', false); }
+function ringOff() { if (!ringOn) return; ringOn = false; ROOT.classList.remove('ring-on', 'ring-ls'); fsPlace(); ringDraw(); try { if (globe) { const sp = STEPS[step].pov, gr = $('globe').getBoundingClientRect(), ga = gr.width / Math.max(1, gr.height), gk = ga < .95 ? .95 / ga : 1; globe.pointOfView({ lat: sp.lat, lng: sp.lng, altitude: (1 + sp.altitude) * gk * (window.innerWidth > 760 ? 1.05 : 1) - 1 }, reduce ? 0 : 900); } } catch (e) { /* ignore */ } try { if (globe) globe.controls().autoRotateSpeed = .35; } catch (e) { /* ignore */ } emit('ring', false); }
 function ringSet(on) {
   on = !!on && circMode === 'dollar' && view === 'map';
   if (!on) { if (!ringOn) return; ringOff(); buildTabs(); narr6(); renderGlobe(false); routeSync(); return; }
@@ -8544,7 +8623,17 @@ function simCamTarget() {
     const tv = tvOn() ? tvLit().cam : null;   /* thesis view: a phone frames what the beat in hand lights */
     if (!tv && (!on || b < 0 || (b >= L.beats.length && L.main))) return sFull();
     const act = tv ? null : simActive(), R = SIM.R, set = tv || (act ? enodes([...act]) : new Set([...R.n, ...R.tmp])); if (!set.size || set.size > 30) return sFull();
-    let [x0, y0, x1, y1] = simBox(set); x0 -= 14; x1 += 14; y0 -= 36; y1 += 14;
+    let [x0, y0, x1, y1] = simBox(set);
+    /* LO-1 (29 Dec 2026): a step whose relation runs across the whole board shrank the board to a thumbnail no one can read. The phone then
+       frames where the relation arrives (its receiving boxes, or the first of them), at a size the names can be read; the strip under the map
+       still names both ends, and the whole board is one press away in the full view. */
+    const lim = (svg.clientWidth || 360) / .7;
+    if (!tv && act && act.size && x1 - x0 + 28 > lim) {
+      const tg = [...new Set([...act].map(i => FE[i][1]))]; let bx = simBox(new Set(tg));
+      if (bx[2] - bx[0] + 28 > lim) bx = simBox(new Set([tg[0]]));
+      [x0, y0, x1, y1] = bx; cock.dataset.z = 'mid';
+    }
+    x0 -= 14; x1 += 14; y0 -= 36; y1 += 14;
     const ar = svg.clientWidth / Math.max(1, svg.clientHeight) || (MAPW + 6) / (MAPH + 6);
     let w = Math.max(x1 - x0, 300), h = y1 - y0; const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
     if (w / h > ar) h = w / ar; else w = h * ar;
