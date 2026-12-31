@@ -23,8 +23,132 @@
 /* from the overview to “Start the loop” on one grid: the act above, the number and name under it, everything on the bar's own middle. Before: the act
    names lay across the bar's top line, “Start” and “Close” hung lower than the rest, names were cut to “ASSE…” on a laptop, the thesis pill ran over
    its own edge on a wide screen, and Play stood a line lower than the names. A step now takes the room its name needs. */
-@media (min-width: 1001px) and (min-height: 501px) {
+@media (min-width: 1001px) and (min-height: 641px) {
+  #isx-root.v-map { --bb: 68px; }
   #isx-root #isx-tabs .rt[data-id="circuit"] { align-items: center !important; }
-  #isx-root #isx-tabs .rt[data-id="circuit"] > * { align-self: center; }
-  #isx-root #isx-tabs .rt[data-id="circuit"] .rt-nx { margin-top: 0 !important; margin-bottom: 0 !important; }
+  #isx-root #isx-tabs .rt[data-id="circuit"] > * { align-self: center; border: 0 !important; }
+  #isx-root #isx-tabs .rt[data-id="circuit"] > .rt-route { align-self: stretch; padding: 0 10px 0 4px; }
+  #isx-root #isx-tabs .rt[data-id="circuit"] > .rt-route::after { top: 18px; bottom: 18px; right: 0; }
+  #isx-root #isx-tabs .rt[data-id="circuit"] .rt-nx { margin: 0 0 0 12px !important; height: 46px !important; width: auto; min-width: 196px; }
+  #isx-root #isx-tabs .rt[data-id="circuit"] .rt-nx > span { gap: 5px; }
+  #isx-root #isx-tabs .rt[data-id="circuit"] .rt-nx b { font-size: 13px !important; letter-spacing: .06em !important; overflow: visible; }
+  /* one grid for every act: 18 px for its name, 38 for its steps */
+  #isx-root #isx-tabs .rt[data-id="circuit"] .rt-s.lab { flex: var(--w, 1) 1 auto; grid-template-rows: 17px 38px; align-content: center; row-gap: 2px; padding: 0 5px; }
+  #isx-root #isx-tabs .rt[data-id="circuit"] .rt-s + .rt-s::before { top: 14px; bottom: 14px; background: linear-gradient(180deg, transparent, rgba(255, 255, 255, .14) 30%, rgba(255, 255, 255, .14) 70%, transparent); }
+  #isx-root #isx-tabs .rt[data-id="circuit"] .rt-s.lab .rt-sl { display: inline-flex !important; align-items: center; align-self: center; justify-self: start; height: 17px; padding: 0 0 0 4px !important; gap: 6px; font-size: 10.5px !important; line-height: 17px !important; letter-spacing: .12em !important; overflow: visible; color: var(--o-ink3) !important; }
+  #isx-root #isx-tabs .rt[data-id="circuit"] .rt-s.lab.cur .rt-sl { color: color-mix(in srgb, var(--sc) 55%, #fff) !important; }
+  #isx-root #isx-tabs .rt[data-id="circuit"] .rt-s.lab .rt-sl .lg { overflow: visible; }
+  #isx-root #isx-tabs .rt[data-id="circuit"] .rt-s.act .rt-sl .sm { min-width: 20px; height: 15px; font-size: 9.5px !important; line-height: 15px !important; }
+  #isx-root #isx-tabs .rt[data-id="circuit"] .rt-s.lab .rt-ms { align-items: stretch; height: 38px; }
+  #isx-root #isx-tabs .rt[data-id="circuit"] .rt-st { flex: 1 1 auto; min-height: 38px !important; height: 38px; gap: 4px; padding: 0 8px !important; }
+  #isx-root #isx-tabs .rt[data-id="circuit"] .rt-st b { margin: 0 !important; line-height: 1.1 !important; overflow: visible; }
+  #isx-root #isx-tabs .rt[data-id="circuit"] .rt-st small { font-size: 10px !important; }
+  /* Play: on the middle of the step row, not on the names' line */
+  #isx-root #isx-tabs .rt[data-id="circuit"] .rt-st.rt-ic { flex: 0 0 30px; padding: 0 !important; gap: 0; }
+  #isx-root #isx-tabs .rt[data-id="circuit"] .rt-st.rt-ic small { display: none; }
+  #isx-root #isx-tabs .rt[data-id="circuit"] .rt-st.rt-ic b { font-size: 12px !important; }
+}
+/* a laptop up to 1439 px: no room for every name, so the numbers stand alone and the act in hand spells its steps out */
+@media (min-width: 1001px) and (max-width: 1439px) and (min-height: 641px) {
+  #isx-root #isx-tabs .rt[data-id="circuit"] .rt-s.lab:not(.cur) .rt-st small { font-size: 11.5px !important; }
+  #isx-root #isx-tabs .rt[data-id="circuit"] .rt-nx { min-width: 172px; }
+}
+@media (min-width: 1440px) and (max-width: 1599px) and (min-height: 641px) {
+  #isx-root #isx-tabs .rt[data-id="circuit"] .rt-st { padding: 0 5px !important; }
+  #isx-root #isx-tabs .rt[data-id="circuit"] .rt-s.lab { padding: 0 2px; }
+  #isx-root #isx-tabs .rt[data-id="circuit"] .rt-st b { font-size: 10.5px !important; letter-spacing: 0 !important; }
+  #isx-root #isx-tabs .rt[data-id="circuit"] .rt-nx { min-width: 172px; }
+}
+
+/* ---------- 3. Substack and Buy Me a Coffee ---------- */
+/* one family: the thesis in Substack's orange with a soft light from above instead of a flat block with a glow; the coffee as a drawn cup in gold (it
+   was an emoji, which every computer draws its own way), in the same round key as Share */
+#isx-root #isx-dk-es, #isx-root .ctarow6 .cta6-th { background: linear-gradient(180deg, #ff8145 0%, #ff6719 46%, #f35a0c 100%) !important; border: 0 !important; box-shadow: inset 0 1px 0 rgba(255, 224, 200, .55), inset 0 0 0 1px rgba(255, 170, 120, .28), 0 8px 20px -12px rgba(255, 103, 25, .8) !important; transition: filter .2s ease, box-shadow .2s ease; }
+#isx-root #isx-dk-es:hover, #isx-root .ctarow6 .cta6-th:hover { filter: brightness(1.07); box-shadow: inset 0 1px 0 rgba(255, 232, 214, .7), inset 0 0 0 1px rgba(255, 190, 150, .4), 0 10px 26px -10px rgba(255, 103, 25, .95) !important; }
+#isx-root :is(.cup, .cupi) { flex: none; display: inline-block; width: 20px; height: 20px; font-size: 0 !important; line-height: 0; color: inherit; background: currentColor; filter: none !important; vertical-align: -5px;
+  -webkit-mask: var(--cup) center / contain no-repeat; mask: var(--cup) center / contain no-repeat;
+  --cup: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 10h12v5.2a4.3 4.3 0 0 1-4.3 4.3H8.800a4.3 4.3 0 0 1-4.3-4.300z'/%3E%3Cpath d='M16.5 11.400h1.300a2.450 2.450 0 0 1 0 4.900h-1.4'/%3E%3Cpath d='M8.3 7.200c-.9-1.1.9-1.7 0-2.900M12.6 7.200c-.9-1.1.9-1.7 0-2.9'/%3E%3C/svg%3E"); }
+@media (min-width: 761px) {
+  #isx-root #isx-dock #isx-dk-es { padding-left: 18px !important; padding-right: 20px !important; gap: 11px; }
+  #isx-root #isx-dock :is(.dk-bmc, .dk-sh) { width: 40px !important; height: 40px !important; align-self: center; margin-left: 8px; border-radius: 999px !important; display: grid; place-items: center; padding: 0; transition: border-color .2s ease, background .2s ease; }
+  #isx-root #isx-dock .dk-bmc { color: var(--o-gold-hi, #ffe2a3) !important; border: 1px solid rgba(236, 208, 143, .42) !important; background: linear-gradient(180deg, rgba(236, 208, 143, .16), rgba(236, 208, 143, .05)) !important; }
+  #isx-root #isx-dock .dk-bmc:hover { border-color: rgba(255, 226, 163, .85) !important; background: linear-gradient(180deg, rgba(236, 208, 143, .28), rgba(236, 208, 143, .1)) !important; }
+  #isx-root #isx-dock .dk-sh { border: 1px solid rgba(255, 255, 255, .14) !important; background: rgba(255, 255, 255, .03) !important; }
+  #isx-root #isx-dock .dk-sh:hover { border-color: rgba(255, 255, 255, .36) !important; }
+}
+/* the related piece under the thesis: two lines at most, inside the pill */
+@media (min-width: 1700px) and (min-height: 641px) {
+  #isx-root.v-map #isx-tabs #isx-dk-es { height: 50px !important; width: 276px !important; max-width: none !important; }
+  #isx-root.v-map #isx-tabs #isx-dk-es .rel { max-width: none; font-size: 10.5px !important; line-height: 1.2 !important; color: #2c1304 !important; }
+}
+#isx-root .ctarow6 .cta-cup { color: var(--o-gold-hi, #ffe2a3); border: 1px solid rgba(236, 208, 143, .42); background: linear-gradient(180deg, rgba(236, 208, 143, .16), rgba(236, 208, 143, .05)); }
+#isx-root .ctarow6 .cta-cup:hover { border-color: rgba(255, 226, 163, .85); background: linear-gradient(180deg, rgba(236, 208, 143, .28), rgba(236, 208, 143, .1)); box-shadow: none; }
+/* between 1001 and 1239 px the thesis keeps its mark only (its name stays for screen readers and in the tip), so the steps never run into each other */
+@media (min-width: 1001px) and (max-width: 1239px) and (min-height: 641px) {
+  #isx-root.v-map #isx-tabs #isx-dk-es { width: 44px !important; min-width: 44px !important; padding: 0 !important; justify-content: center !important; }
+  #isx-root.v-map #isx-tabs #isx-dk-es .et { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; clip: rect(0 0 0 0) !important; white-space: nowrap !important; }
+  #isx-root #isx-tabs .rt[data-id="circuit"] .rt-st { padding: 0 6px !important; }
+}
+
+/* ---------- 4. the machinery ---------- */
+/* its first screen: he names himself and asks, the machine at rest behind him */
+#isx-root .tbw.is-first { background: radial-gradient(120% 100% at 50% 45%, rgba(4, 8, 13, .8), rgba(3, 6, 10, .93)); }
+#isx-root .tbw.is-first .tb-hi { margin: 0; font: 500 19px/1.3 var(--o-txt, "Saira", sans-serif); color: var(--o-gold-hi, #ffe2a3); text-wrap: balance; }
+#isx-root .tbw.is-first h2 { margin-top: 6px; }
+#isx-root:has(.tbw.is-first.is-in:not(.is-out)) .tbl { visibility: hidden; }
+#isx-root .tbw.is-first .tb-head > div, #isx-root .tbw.is-first .tb-way { opacity: 0; transform: translateY(8px); }
+#isx-root .tbw.is-first.is-in .tb-head > div, #isx-root .tbw.is-first.is-in .tb-way { opacity: 1; transform: none; transition: opacity .5s ease, transform .5s cubic-bezier(.2, .8, .2, 1), border-color .2s ease, background .2s ease, box-shadow .2s ease; }
+#isx-root .tbw.is-first.is-in .tb-head > div { transition-delay: .12s; }
+#isx-root .tbw.is-first.is-in:not(.is-set) .tb-way:nth-child(1) { transition-delay: .3s; } #isx-root .tbw.is-first.is-in:not(.is-set) .tb-way:nth-child(2) { transition-delay: .4s; } #isx-root .tbw.is-first.is-in:not(.is-set) .tb-way:nth-child(3) { transition-delay: .5s; }
+@media (max-width: 760px) { #isx-root .tbw.is-first .tb-hi { font-size: 14.5px; } }
+@media (prefers-reduced-motion: reduce) { #isx-root .tbw.is-first :is(.tb-head > div, .tb-way) { opacity: 1 !important; transform: none !important; transition: none !important; } }
+#isx-root.rm .tbw.is-first :is(.tb-head > div, .tb-way) { opacity: 1 !important; transform: none !important; transition: none !important; }
+/* the figures: a drawer from under its plate and one kind of gauge, the reading in white and first to the eye, its name and date quiet beside it */
+#isx-root.v-fin #isx-cock.s2 .gt { opacity: 1; }
+#isx-root.v-fin #isx-cock.s2 .gt .gtb { fill: #0c1721; stroke: rgba(170, 192, 210, .2); stroke-width: 1; }
+#isx-root.v-fin #isx-cock.s2 .gt:is(:hover, :focus-visible) .gtb { fill: #13212e; stroke: color-mix(in srgb, var(--rc) 60%, #6d8294); }
+#isx-root.v-fin #isx-cock.s2 .gt .gtm { opacity: .95; }
+#isx-root.v-fin #isx-cock.s2 .gt .gtk { font: 500 8.4px var(--o-lab, var(--mono)); letter-spacing: .07em; fill: #93a5b4; }
+#isx-root.v-fin #isx-cock.s2 .gt .gtv { font: 600 12.4px var(--o-hd, var(--display)); letter-spacing: .02em; fill: #f4f8fb; }
+#isx-root.v-fin #isx-cock.s2 .gt .gfv { opacity: .85; }
+#isx-root.v-fin #isx-cock.s2 .fn.gn .gb { fill: #0d1722; stroke-opacity: .42; }
+#isx-root.v-fin #isx-cock.s2 .fn.gn .gname { font-weight: 500; letter-spacing: .07em; }
+#isx-root.v-fin #isx-cock.s2 .fn.gn .gval { font-weight: 600; }
+#isx-root.v-fin #isx-cock.s2 .fn.gn .gline { fill: #8fa1b0; }
+#isx-root.v-fin #isx-cock.s2 .fn.gn .gtrend { font-size: 9.5px; fill: color-mix(in srgb, var(--rc) 60%, #c4d0da); }
+#isx-root.v-fin #isx-cock.s2 .fn.gn .gport { r: 2px; }
+/* the four headline readings in the corner: one quiet strip with room round each */
+@media (min-width: 761px) {
+  #isx-root.v-fin #isx-cock.s2 .b1ind { border-radius: 999px !important; }
+  #isx-root.v-fin #isx-cock.s2 .b1ind .tk { padding: 0 6px 0 22px; gap: 7px; } #isx-root.v-fin #isx-cock.s2 .b1ind .tk:has(+ .tk-l) { padding-right: 15px; }
+  #isx-root.v-fin #isx-cock.s2 .b1ind .tk::before { left: 11px; top: 50%; bottom: auto; width: 5px; height: 5px; margin-top: -2.5px; border-radius: 50%; opacity: 1; }
+  #isx-root.v-fin #isx-cock.s2 .b1ind .tk-l { padding: 0 16px 0 14px; }
+  #isx-root.v-fin #isx-s2bar #isx-dock .dk-fs { width: 40px !important; height: 40px !important; align-self: center; margin-left: 8px; padding: 0; display: grid; place-items: center; border: 1px solid rgba(255, 255, 255, .14) !important; border-radius: 999px !important; background: rgba(255, 255, 255, .03) !important; }
+  #isx-root.v-fin #isx-s2bar #isx-dock .dk-fs:hover { border-color: rgba(255, 255, 255, .36) !important; }
+}
+/* a dispatch's dates never run into its small picture of the board */
+@media (min-width: 1100px) and (max-width: 1699px) { #isx-root.v-fin #isx-cock.s2.full.spot-on .tr-play .mm { width: 56px; } #isx-root.v-fin #isx-cock.s2.full.spot-on .tr-play .pchip { padding-right: 10px; } }
+@media (min-width: 1100px) and (max-width: 1599px) { #isx-root.v-fin #isx-cock.s2.full.spot-on .tr-play .mm { opacity: .4; } }
+
+/* ---------- 5. the Arm ---------- */
+/* the thesis, the coffee and Share stand at the end of the row of cases, in the room the row leaves for them, and no longer on the map (v2/scenes.js: the
+   case is seen whole beside its title) */
+@media (min-width: 1001px) {
+  #isx-root .b3 .b3rail { right: 366px; }
+  #isx-root.v-story #isx-frame:has(.b3gal:not(.out) .b3rail) > #isx-dock { bottom: 40px; right: 30px; }
+}
+#isx-root .b4cup { display: grid; place-items: center; }
+/* Full screen, where it stands in the bar (the ring's last stop): the same round key as its two neighbours */
+@media (min-width: 761px) {
+  #isx-root.v-map #isx-tabs #isx-dock .dk-fs { position: relative; width: 40px !important; min-width: 40px !important; height: 40px !important; align-self: center; margin-left: 8px; padding: 0 !important; display: grid; place-items: center; border: 1px solid rgba(255, 255, 255, .14) !important; border-radius: 999px !important; background: rgba(255, 255, 255, .03) !important; }
+  #isx-root.v-map #isx-tabs #isx-dock .dk-fs[hidden] { display: none !important; }
+  #isx-root.v-map #isx-tabs #isx-dock .dk-fs:hover { border-color: rgba(255, 255, 255, .36) !important; }
+  #isx-root.v-map #isx-tabs #isx-dock .dk-fs .fsl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+/* a low window (1366 by 650 to 760): the bar gives the card its room back */
+@media (min-width: 1001px) and (min-height: 641px) and (max-height: 760px) {
+  #isx-root.v-map { --bb: 60px; }
+  #isx-root #isx-tabs .rt[data-id="circuit"] .rt-s.lab { grid-template-rows: 16px 35px; row-gap: 1px; }
+  #isx-root #isx-tabs .rt[data-id="circuit"] .rt-s.lab .rt-ms, #isx-root #isx-tabs .rt[data-id="circuit"] .rt-st { height: 35px; min-height: 35px !important; }
+  #isx-root #isx-tabs .rt[data-id="circuit"] .rt-nx { height: 44px !important; }
 }

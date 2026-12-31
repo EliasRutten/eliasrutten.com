@@ -543,7 +543,7 @@
       + '<p class="q">“Like in Gramsci’s time, we are currently not in a ‘new world order’ as many like to wishfully think, we are in an interregnum.”</p>'
       + '<p class="src">From “A Civilisation Worth Defending”, 27 June 2026</p>'
       + '<p class="go6"><a class="b pri" href="https://eliasrutten.substack.com/p/a-civilisation-worth-defending" target="_blank" rel="noopener">Read the whole essay, free</a><button type="button" class="b" data-to="fin">Next tab: The imperial machinery <span aria-hidden="true">›</span></button><button type="button" class="b" data-to="work">Explore today’s order <span aria-hidden="true">›</span></button></p>'
-      + '<p class="rd-cup"><a href="https://www.buymeacoffee.com/ruttenelias" target="_blank" rel="noopener"><span aria-hidden="true">☕</span> Buy me a coffee</a></p><div class="rd-slot"></div></div>'   /* EN-6: the way forward stands first, under his words */
+      + '<p class="rd-cup"><a href="https://www.buymeacoffee.com/ruttenelias" target="_blank" rel="noopener"><span class="cup" aria-hidden="true">☕</span> Buy me a coffee</a></p><div class="rd-slot"></div></div>'   /* EN-6: the way forward stands first, under his words */
       + '<button type="button" class="cue">Where to go next<i aria-hidden="true"></i></button></div>'
       + '<div class="depths"><h3 class="dh">From here</h3><div class="cards">' + cmpH + cardH + '</div>'
       + '<p class="skip"><button type="button" class="sk" data-to="work"><b>Stay on today’s order</b> <span aria-hidden="true">→</span></button><button type="button" class="sk" data-to="own"><b>Explore on my own</b> <span aria-hidden="true">→</span></button></p></div>';
