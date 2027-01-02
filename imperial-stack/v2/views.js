@@ -259,16 +259,16 @@
   var OPS = [
     ['Fund the deficit with bills', 'Treasury', 'Bills 23.0% of marketable debt (31 Oct 2026); net bill issuance $906bn in the 12 months to June 2026', 'US Treasury, Monthly Statement of the Public Debt (31 Oct 2026); CME Group (6 Aug 2026)', 0],
     ['Buy back long bonds', 'Treasury', 'Up to $6bn per operation from 9 Sep 2026, three times the standard $2bn; up to $70bn expected “for liquidity support” (4 Nov 2026)', 'Reuters (20 Aug and 4 Nov 2026)', 1],
-    ['The Fed buys bills', 'Fed', 'About $40bn in the first month, from 12 Dec 2025; $25bn from April, $10bn from May, paused from August 2026; bill holdings $580.7bn (11 Nov 2026)', 'New York Fed (10 Dec 2025); Fed H.4.1 via FRED WSHOBL (11 Nov 2026)', 2],
+    ['The Fed buys bills', 'Fed', 'About $40bn in the first month, from 12 Dec 2025; $25bn from April, $10bn from May, paused from August 2026; bill holdings $605.9bn (30 Dec 2026)', 'New York Fed (10 Dec 2025); Fed H.4.1 (30 Dec 2026)', 2],
     ['Uncap the repo backstop', 'Fed', 'The $500bn cap removed on 11 Dec 2025', 'New York Fed (10 Dec 2025)', 14],
     ['Free up the big banks', 'Regulators', 'Tier 1 requirements at the bank subsidiaries down $219bn (28%); final rule 25 Nov 2025, in force 1 Apr 2026', 'Federal Reserve, FDIC, OCC; statement by Governor Barr (25 Nov 2025)', 3]
   ];
   function desksHTML() {
     var H = ['The Treasury funds the deficit with bills', 'The Treasury buys back long bonds', 'The Fed buys the bills', 'The banks hold the rest, with lower capital requirements'];
-    var HF = ['Bills 23.0% of marketable debt (31 Oct 2026)', 'Up to $6bn per operation from 9 Sep 2026', 'Reserve management purchases from 12 Dec 2025; bill holdings $580.7bn (11 Nov 2026)', '$219bn lower requirements at the bank subsidiaries, in force 1 Apr 2026'];
+    var HF = ['Bills 23.0% of marketable debt (31 Oct 2026)', 'Up to $6bn per operation from 9 Sep 2026', 'Reserve management purchases from 12 Dec 2025; bill holdings $605.9bn (30 Dec 2026)', '$219bn lower requirements at the bank subsidiaries, in force 1 Apr 2026'];
     return '<div class="vw-desks" data-rel="TSY~FED"><div class="dk tsy"><div class="pk">Desk one</div><h4>US Treasury</h4><p>Decides what debt to sell: bills or bonds, and which bonds to buy back.</p></div>'
       + '<div class="dline"><span class="pk">Coordination: contested.</span><span>Central-bank independence is the question.</span></div>'
-      + '<div class="dk fed"><div class="pk">Desk two</div><h4>Federal Reserve</h4><p>Sets the policy rate, buys bills to keep reserves ample, and stands behind repo.</p>' + fig('Fed balance sheet', '$6.76tn', '11 Nov 2026', 'Fed H.4.1 via FRED (data round)') + '</div></div>'
+      + '<div class="dk fed"><div class="pk">Desk two</div><h4>Federal Reserve</h4><p>Sets the policy rate, buys bills to keep reserves ample, and stands behind repo.</p>' + fig('Fed balance sheet', '$6.75tn', '30 Dec 2026', 'Fed H.4.1 (31 Dec 2026)') + '</div></div>'
       + '<button type="button" class="vw-go play" data-vplay="door">Run the episode “The revolving door” ›<small>Speculative: its links are connections, not a recorded plan.</small></button>'
       + '<section class="vw-p ops"><div class="pk">The operations · each is a lever on the map, dated</div><ul class="vw-ops">' + OPS.map(function (o) { return '<li><button type="button" class="vw-lev" data-vlev="' + o[4] + '"><b>' + e(o[0]) + '</b><span>' + e(o[1]) + '</span></button><p>' + e(o[2]) + '</p>' + src(o[3]) + '</li>'; }).join('') + '</ul></section>'
       + '<div class="vw-rds">'

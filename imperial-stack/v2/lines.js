@@ -361,7 +361,7 @@
       HFD: [4, '{basis} of your bonds in the basis trade, carried on overnight money. Splendid buyers, until the night it is not renewed.'],
       INS: [0, 'Long money in search of yield. US life insurers held $85.2bn of AI-linked investments at the end of June 2026.'],
       PCR: [3, 'They pay for data centres off the platforms’ balance sheets. Out of sight is a financing technique, Mr President.'],
-      Y10: [4, '{y10}, the close of 17 December. Every bond and loan behind the build-out is priced off it, and the mortgages besides.'],
+      Y10: [4, '{y10}, the close of 30 December. Every bond and loan behind the build-out is priced off it, and the mortgages besides.'],
       MOV: [1, 'The MOVE stands at {move}. When this needle jumps, the funds on borrowed money must sell, and what they sell is your bonds.'],
       MKM: [3, 'They trade your statements in milliseconds, Mr President, which is faster than anyone here can check them.'],
       HYP: [2, '{capex} of spending planned for 2026. Their own cash no longer covers it, which is where my department comes in.'],
